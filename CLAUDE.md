@@ -40,7 +40,8 @@ Approved build plan: [workflows/planning/build-plan-v1.md](workflows/planning/bu
 | `design-library/assets/icons/` | Original, self-authored SVG icon set + `manifest.json` / `LICENSE.md` (license-clean; not corpus-extracted). The `icon-vocabulary.md` resolution table lives in `shared-tokens/`, not here — every skill and contract resolves it from that path |
 | `design-library/indexes/` | JSON indexes: by-archetype, by-section, by-family, by-source |
 | `workflows/learning/observations/` | Raw per-slide observation records (pre-synthesis) |
-| `workflows/generation/` | Output contracts + `build_pptx.py`, which turns `pptx-json/v0` into a real editable `.pptx` (native shapes, tables and charts; every shape named for its `section_id`) |
+| `workflows/retrieval/` | Fit-scoring rules + `slide-plan.contract.md` — the plan is retrieval's input and the bridge from source compression to design choice |
+| `workflows/generation/` | Output contracts + `build_pptx.py`, which turns `pptx-json/v0` into a real editable `.pptx` (native shapes, tables and charts; every shape named for its `section_id`), and `prefit.py`, which tests plan-vs-family feasibility before geometry exists |
 | `docs/` | Taxonomies, naming/library conventions, review checklist, confidence rubric |
 | `.claude/agents/` | Subagent definitions with model tiers and escalation rules |
 
@@ -121,6 +122,27 @@ habits do not.
    specified constructions which do not behave as written. `build_pptx.py` now catches the
    mechanical subset (legibility floor, off-canvas geometry, cross-section overlap); none of that
    replaces opening the file.
+
+## Generation governance (added 2026-07-31)
+
+Four rules bind the serving path, in order:
+
+1. **Plan before retrieval.** A slide plan entry
+   ([slide-plan.contract.md](workflows/retrieval/slide-plan.contract.md), schema-validated)
+   carries intent, must-include evidence, density target, proof mode, appendix eligibility and
+   forbidden simplifications. Retrieval without one cannot certify any candidate as eligible.
+2. **Retrieval answers in two tiers** — *eligible* (safe without escalation) and *review*
+   (requires written orchestrator rationale). Both tiers always appear; an empty eligible tier
+   is a finding, never a reason to relax the test. Rules in
+   [fit-scoring.md](workflows/retrieval/fit-scoring.md).
+3. **Pre-fit before geometry.** `prefit.py` blocks generation when planned density cannot fit
+   the chosen family at the legibility floor. It removes wasted build-render cycles; it does
+   **not** remove the obligation to look at the render.
+4. **Bounded iteration.** Three build→render→inspect cycles per slide, then the slide is
+   `clean`, `accepted-with-waivers` (waivers logged with evidence in the consuming project's
+   `design-plan.md`), or `unresolved` and escalated to a human. Legibility, off-canvas
+   geometry, replication rules, anti-patterns and the plan's forbidden simplifications are
+   never waivable.
 
 ## Adopted defaults (from approved plan §9; overridable by owner)
 

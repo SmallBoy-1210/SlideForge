@@ -6,9 +6,14 @@ description: Generate an editable slide artifact (slide-spec JSON, PPTX-compatib
 # Generate Slide From Spec
 
 Implements the four output contracts in `workflows/generation/`. Input = a chosen
-`spec_id` (or a composed section plan from retrieval) + content for the slots. If no spec
-was chosen yet, stop and point the requester to `retrieve-design-options` — this skill never
-selects designs (FR-9).
+`spec_id` (or a composed section plan from retrieval) + a **slide plan** entry
+(`workflows/retrieval/slide-plan.contract.md`) carrying the content, its `density_target`,
+`must_include` evidence and `forbidden_simplifications`. If no spec was chosen yet, stop and
+point the requester to `retrieve-design-options` — this skill never selects designs (FR-9).
+
+Every slide ends in exactly one of three states — `clean`, `accepted-with-waivers`, or
+`unresolved` (step 8). Reporting a deck done without stating the state of each slide is an
+incomplete generation.
 
 ## Procedure
 
@@ -30,10 +35,27 @@ selects designs (FR-9).
      `workflows/generation/diagram-construction.md`. Check each block's `provenance` —
      `engineered` blocks (2x2, pyramid, issue tree) carry no corpus confidence; say so when
      presenting the result, same as any other review-required candidate.
-4. **Emit `slide-spec-json/v0`** first (contract: `workflows/generation/slide-spec-json.contract.md`)
+4. **Pre-fit feasibility — before any geometry exists.** Run
+   `python workflows/generation/prefit.py <plan>.json --family <spec_id> [--slide <id>]`.
+   It checks the plan entry's `density_target`, `must_include` volume, `proof_mode` and
+   `register` against the family's declared zone geometry at the legibility floor, and prints
+   the family's prose `content_fit_rules`, its `anti_patterns`, and the plan's
+   `forbidden_simplifications` for you to judge — it never guesses at prose.
+
+   **Exit 2 = BLOCK: do not generate.** The finding names the fix — move an
+   `appendix_eligible` item, re-plan the slide, or choose a denser family. Generating anyway
+   buys a full build-render-inspect cycle to rediscover what the arithmetic already said.
+   `CHECK` findings and notes are advisory: decide, and record the decision.
+
+   This does **not** replace looking at the render (step 8) — visual failure modes stay
+   invisible to arithmetic. It removes the wasted cycles, not the inspection. Note that ~20%
+   of family specs declare no machine-readable zone sizes; against those, pre-fit reports the
+   word-budget check as unperformed rather than passing it silently.
+
+5. **Emit `slide-spec-json/v0`** first (contract: `workflows/generation/slide-spec-json.contract.md`)
    — it is the source of truth the other formats derive from. Honor `replication_rules`
    (fixed) vs `flexible_rules`; never violate a listed anti_pattern.
-5. **Derive the requested format(s)**:
+6. **Derive the requested format(s)**:
    - **PPTX JSON** per `pptx-json.contract.md` — percent geometry, every shape carries
      `meta.section_id`, native constructs (real text boxes/tables/charts). **Then build the actual
      file**: `python workflows/generation/build_pptx.py <slide>.pptx.json -o <slide>.pptx`. This is
@@ -44,14 +66,14 @@ selects designs (FR-9).
      `<section_id>/<part>`, PowerPoint 2016+ safe.
    - **HTML preview** per `html-preview.contract.md` — single self-contained file, CSS Grid
      from layout_zones, tokens as CSS custom properties, caption bar with spec metadata.
-6. **Write outputs.** When generating for a downstream/consuming project (the common case),
+7. **Write outputs.** When generating for a downstream/consuming project (the common case),
    write into *that project's own workspace* — e.g. `<project>/slideforge/design-plan.md` +
    `<project>/slideforge/specs/slide-N.json` — not only under SlideForge's own `output/`.
    This is the audit trail that lets anyone verify the library was actually used rather than
    consulted in passing and then abandoned for a generic template. Report: files, token
    substitutions made, content-fit warnings, and traceability line (spec_id, library
    version/timestamp from `indexes/library-index.json`).
-7. **Look at what you generated (mandatory for any visual format).** A slide can pass schema
+8. **Look at what you generated (mandatory for any visual format).** A slide can pass schema
    validation, honor every `replication_rule`, and still be wrong — the failure modes are visual
    and invisible in JSON. Render and inspect before reporting done:
    ```
@@ -79,10 +101,43 @@ selects designs (FR-9).
    ```
    PowerPoint opening the file at all is itself a validation — a malformed deck fails here.
 
-   Iterate render → inspect → fix until the slide is right. Report what the first render got wrong;
-   that record is how the library improves.
+   Iterate render → inspect → fix. Report what the first render got wrong; that record is how
+   the library improves.
 
-8. **Multi-slide verification (mandatory, do not skip):** before declaring a multi-slide
+   **Stop rules — the loop is bounded.** "Until it's right" has no terminal state, and on dense
+   evidence-heavy slides there may be no perfect fit at any budget. Allow **three** full
+   build→render→inspect cycles per slide, then classify the slide as exactly one of:
+
+   - **`clean`** — zero build warnings, and the render shows no defect. Ship it.
+   - **`accepted-with-waivers`** — the slide is fit to deliver, but something was consciously
+     let through. Each waiver is logged (format below). Legitimate: a text-fit warning the
+     render disproves (the estimator over-predicts by design), an advisory `CHECK` from pre-fit,
+     a deliberate `flexible_rules` departure. **Never waivable:** anything below the legibility
+     floor, off-canvas geometry, a violated `replication_rule` or `anti_pattern`, a broken
+     `forbidden_simplifications` entry from the plan, or a factual change to content made to win
+     space. Those are re-plan territory, not waivers.
+   - **`unresolved`** — three cycles spent and a real defect remains, or a non-waivable rule can
+     only be satisfied by breaking another. **Stop and escalate to the human** with: the current
+     render, the specific defect, what was tried in each cycle, and the two or three options you
+     see (cut content / change family / re-plan the slide / relax a stated constraint). Do not
+     silently ship it, and do not keep iterating past the budget hoping it converges.
+
+   A fourth cycle is permitted only when a cycle produced *new information that changes the
+   diagnosis* — e.g. the render revealed the defect was a different section than assumed. Say so
+   when taking it.
+
+   **Waiver log format.** Waivers live in the consuming project's `design-plan.md` under a
+   `## Waivers` heading, one line each, never only in chat:
+
+   ```
+   - slide `body-proposal` · text-fit warning on `sec-stat/m2` — estimator projected 12% vs 6%
+     box; render at 110dpi shows two clean lines with margin. Accepted 2026-07-31.
+   ```
+
+   State: slide, the warning, why it is acceptable, and the evidence that settles it. A waiver
+   without evidence is just a warning someone decided to ignore.
+
+9. **Multi-slide verification (mandatory, do not skip):** before declaring a multi-slide
    generation done, list the archetype/family chosen per slide. If the same family repeats
    across slides whose content briefs were actually different in purpose, stop — that is the
    "one uniform template for every slide" anti-pattern, and it is a generation failure, not an

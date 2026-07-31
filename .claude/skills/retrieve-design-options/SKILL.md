@@ -11,11 +11,18 @@ requester or present one option as "the" design.
 
 ## Procedure
 
-1. **Parse the request** into: `slide_intent` (map free text to a slide archetype via
-   `docs/slide-archetype-taxonomy.md`; note the mapping), `sections_wanted[]` (map content
-   elements to section archetypes via `docs/section-archetype-taxonomy.md`),
-   `content_profile` (counts/volumes), `register` (bookend|content|appendix; default
-   content), `style_hints`.
+1. **Parse the request.** The proper input is a **slide plan** entry
+   (`workflows/retrieval/slide-plan.contract.md`). If the requester supplied one, validate it
+   against `design-library/schemas/slide-plan.schema.json` and project it: `slide_intent`
+   (from `intent` + `slide_archetype_hint`, mapped via `docs/slide-archetype-taxonomy.md` —
+   note the mapping, and say so when you override the hint), `sections_wanted[]` (from
+   `proof_mode` + `must_include`, via `docs/section-archetype-taxonomy.md`), `content_profile`
+   (`density_target` + counted `must_include`), `register`, `style_hints`.
+
+   If no plan was supplied, **offer to draft one** from the brief before scoring — it takes one
+   pass and it is the difference between matching an archetype label and matching the
+   communication job. Proceeding without one is allowed, but then no candidate is eligible
+   (see step 4) and the response must say why.
 2. **Generate candidates** from `design-library/indexes/`:
    - `by-archetype.json` → primary-match family specs;
    - secondary matches (specs whose sources carried the intent as secondary) — mark
@@ -26,7 +33,19 @@ requester or present one option as "the" design.
    section-fit (coverage, required-integrity, content-fit penalties), overall = 0.6/0.4
    blend. Read the actual spec files for `content_fit_rules`/`anti_patterns` before scoring
    content-fit.
-4. **Respond** with the top ≤ 5, each carrying: spec_id + file link, overall/slide/section
+4. **Split into two tiers and respond.** Apply the eligibility test in fit-scoring.md's
+   "Two-tier output" section to every candidate, then return the top ≤ 5 **under two explicit
+   headings**:
+   - **Eligible (safe to use without escalation)** — passed every eligibility condition.
+   - **Review (requires orchestrator rationale)** — each one names its `trigger`, what
+     accepting it costs, and what would clear it.
+
+   Both headings always appear, even when eligible is empty — that is a finding worth stating
+   plainly ("the library has no safe answer for this plan entry"), never a reason to relax the
+   test. A review candidate may absolutely be the right choice; it just may not be chosen
+   silently, and the rationale belongs in the consuming project's `design-plan.md`.
+
+   Each candidate carries: spec_id + file link, overall/slide/section
    scores, per-section `matched[] / missing[] / extra_required[]`, confidence + status, and
    ALL mandatory warnings (review-required, single-source, brand `token_overrides` to
    replace, register mismatch, triggered anti-patterns, **`block_choice_required`**).

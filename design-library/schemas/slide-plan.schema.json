@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://slideforge.local/schemas/slide-plan.schema.json",
+  "title": "Slide Plan",
+  "description": "The bridge artifact between source compression and design retrieval. See workflows/retrieval/slide-plan.contract.md.",
+  "type": "object",
+  "required": ["deck_intent", "slides"],
+  "additionalProperties": false,
+  "properties": {
+    "deck_intent": {
+      "type": "string",
+      "minLength": 10,
+      "description": "One sentence: what the whole deck must accomplish."
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Source documents this plan compresses."
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/definitions/slide_plan_entry"}
+    }
+  },
+  "definitions": {
+    "slide_plan_entry": {
+      "type": "object",
+      "required": [
+        "slide_id", "intent", "register", "must_include",
+        "density_target", "proof_mode", "appendix_eligible", "forbidden_simplifications"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slide_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Stable kebab-case id, unique within the deck. Never a positional name like slide-2."
+        },
+        "intent": {
+          "type": "string",
+          "minLength": 15,
+          "description": "One sentence stating what this slide argues, not what it is about."
+        },
+        "slide_archetype_hint": {
+          "type": "string",
+          "description": "Optional taxonomy archetype. Retrieval may override and must say so."
+        },
+        "register": {
+          "type": "string",
+          "enum": ["bookend", "content", "appendix"]
+        },
+        "must_include": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Evidence that compression may not drop.",
+          "items": {
+            "type": "object",
+            "required": ["claim"],
+            "additionalProperties": false,
+            "properties": {
+              "claim": {"type": "string", "minLength": 3},
+              "source_ref": {"type": "string"},
+              "evidence_grade": {
+                "type": "string",
+                "enum": ["V", "PV", "E", "U"],
+                "description": "verified | partially verified | estimate | unverified"
+              }
+            }
+          }
+        },
+        "density_target": {
+          "type": "string",
+          "enum": ["sparse", "moderate", "dense", "maximum"],
+          "description": "Zone/word budget at the 12pt floor. See the contract's density table."
+        },
+        "proof_mode": {
+          "type": "object",
+          "required": ["preferred"],
+          "additionalProperties": false,
+          "properties": {
+            "preferred": {"$ref": "#/definitions/proof_mode_value"},
+            "acceptable": {
+              "type": "array",
+              "items": {"$ref": "#/definitions/proof_mode_value"}
+            }
+          }
+        },
+        "appendix_eligible": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Content demotable to an appendix on overflow. Empty means nothing may move."
+        },
+        "forbidden_simplifications": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 10},
+          "description": "Prohibitions with reasons. Empty is legitimate but must be deliberate."
+        },
+        "decision_ask": {
+          "type": "string",
+          "description": "For closing slides: what the audience is asked to approve."
+        },
+        "style_hints": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "proof_mode_value": {
+      "type": "string",
+      "enum": ["table", "chart", "diagram", "stat-cluster", "cards", "timeline", "prose"]
+    }
+  }
+}
