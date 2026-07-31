@@ -167,6 +167,44 @@ def container(ch, name, box, runs, color, sec, block="blk.insight-card.001"):
     return [s]
 
 
+def rail(ch, name, box, label, color, sec):
+    """Edge-hugging colour rail carrying rotated category text — a per-band wayfinding device.
+
+    `rotation` is -90 so the label reads bottom-to-top, the orientation the source decks use.
+    The rail is a *band label*, not decoration: its colour is what distinguishes one content band
+    from the next, so each band gets its own.
+    """
+    r = _need(ch, "rail")
+    return [{"shape_type": "rect", "name": name, "xywh_pct": box, "fill": color,
+             "rotation": 0,
+             "meta": {"section_id": sec, "device": "rail"}},
+            {"shape_type": "textbox", "name": name + "/label",
+             "xywh_pct": [box[0] + box[2] / 2 - box[3] / 2, box[1] + box[3] / 2 - box[2] / 2,
+                          box[3], box[2]],
+             "rotation": -90,
+             "text": {"align": "center", "v_align": "middle", "runs": [
+                 {"text": label, "size_pt": r.get("size_pt", 12), "bold": True,
+                  "color": r.get("text", "#FFFFFF")}]},
+             "chrome": True, "meta": {"section_id": sec, "device": "rail"}}]
+
+
+def chip_strip(ch, labels, y, sec, colors=None):
+    """Preview chips in a bottom strip — one per idea the deck goes on to pitch."""
+    c = _need(ch, "chip_strip")
+    n = len(labels)
+    w = (c.get("span", 91.6) - (n - 1) * 1.0) / n
+    out = []
+    for i, lab in enumerate(labels):
+        out.append({"shape_type": c.get("shape", "roundrect"), "name": f"{sec}/chip{i+1}",
+                    "xywh_pct": [c.get("x", 4.2) + i * (w + 1.0), y, w, c.get("h", 5.4)],
+                    "fill": (colors[i] if colors else c["fill"]),
+                    "text": {"align": "center", "v_align": "middle", "runs": [
+                        {"text": lab, "size_pt": c.get("size_pt", 12), "bold": True,
+                         "color": c.get("text", "#FFFFFF")}]},
+                    "meta": {"section_id": sec, "device": "chip_strip"}})
+    return out
+
+
 def rule(ch, name, x0, x1, y, color, sec):
     """Thin separator between stacked sub-blocks. Between them — never through their text."""
     r = _need(ch, "rule")

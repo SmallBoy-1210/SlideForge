@@ -5,6 +5,14 @@ description: Synthesize or update the design library from observation records - 
 
 # Build Design Library
 
+> **Path resolution.** Every `design-library/…`, `workflows/…` and `docs/…` path below is
+> relative to the **SlideForge library root** — the directory three levels above this `SKILL.md`
+> (`<root>/.claude/skills/<this-skill>/SKILL.md`). Resolve them against that root, **not** against
+> the current working directory. When SlideForge is installed as a plugin the cwd is the
+> *consuming* project, so a bare relative path silently resolves to the wrong place — and finds
+> nothing, rather than erroring. The bundled Python scripts already anchor themselves this way
+> (`Path(__file__).resolve().parents[2]`), so they can be invoked from any directory.
+
 Orchestrator-led synthesis (PRD Stage 6). Derives everything under `design-library/` (except
 `schemas/`) from `workflows/learning/observations/` + recorded orchestrator decisions.
 

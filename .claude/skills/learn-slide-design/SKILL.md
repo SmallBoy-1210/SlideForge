@@ -5,6 +5,14 @@ description: Ingest and learn slide design intelligence from new sample decks/PD
 
 # Learn Slide Design
 
+> **Path resolution.** Every `design-library/…`, `workflows/…` and `docs/…` path below is
+> relative to the **SlideForge library root** — the directory three levels above this `SKILL.md`
+> (`<root>/.claude/skills/<this-skill>/SKILL.md`). Resolve them against that root, **not** against
+> the current working directory. When SlideForge is installed as a plugin the cwd is the
+> *consuming* project, so a bare relative path silently resolves to the wrong place — and finds
+> nothing, rather than erroring. The bundled Python scripts already anchor themselves this way
+> (`Path(__file__).resolve().parents[2]`), so they can be invoked from any directory.
+
 Runs the learning pipeline (PRD Stages 3-5) for **new** sources only, per FR-10. Existing
 observation records are never re-generated unless explicitly asked.
 

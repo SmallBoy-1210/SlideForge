@@ -5,6 +5,14 @@ description: Retrieve candidate slide designs from the design library for a slid
 
 # Retrieve Design Options
 
+> **Path resolution.** Every `design-library/…`, `workflows/…` and `docs/…` path below is
+> relative to the **SlideForge library root** — the directory three levels above this `SKILL.md`
+> (`<root>/.claude/skills/<this-skill>/SKILL.md`). Resolve them against that root, **not** against
+> the current working directory. When SlideForge is installed as a plugin the cwd is the
+> *consuming* project, so a bare relative path silently resolves to the wrong place — and finds
+> nothing, rather than erroring. The bundled Python scripts already anchor themselves this way
+> (`Path(__file__).resolve().parents[2]`), so they can be invoked from any directory.
+
 Implements `workflows/retrieval/fit-scoring.md` (read it first — it is the contract).
 Authority rule (FR-9, PRD §21): return ranked candidates with fit detail; NEVER pick for the
 requester or present one option as "the" design.

@@ -2,6 +2,8 @@
 description: Ingest new sample files only (manifests + renders), without classification
 argument-hint: [folder (default: Case Competition PPT)]
 ---
+> Paths below resolve against the **SlideForge library root** — two levels above this command file (`<root>/.claude/commands/`), not the current working directory.
+
 
 Ingestion-only pass for: $ARGUMENTS (default `Case Competition PPT/`).
 

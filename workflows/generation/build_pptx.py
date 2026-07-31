@@ -23,6 +23,7 @@ Usage: python workflows/generation/build_pptx.py <slide.pptx.json> [-o out.pptx]
 """
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -177,6 +178,23 @@ class Builder:
                     self.unknown_tokens.append(f"{val} at {_path}.{key}")
             else:
                 self.resolve_tokens(val, f"{_path}.{key}")
+
+    @staticmethod
+    def rotated_box(pct, rotation):
+        """Axis-aligned footprint of a box rotated about its own centre.
+
+        Without this, a vertical rail label — a wide, short text box turned -90 degrees — is
+        measured in its *unrotated* orientation and reported off-canvas while rendering perfectly
+        inside the rail. PowerPoint rotates about the centre, so the honest test is the rotated
+        extent, not the authored one.
+        """
+        if not rotation:
+            return pct
+        x, y, w, h = pct
+        th = math.radians(float(rotation))
+        c, s = abs(math.cos(th)), abs(math.sin(th))
+        w2, h2 = w * c + h * s, w * s + h * c
+        return [x + w / 2 - w2 / 2, y + h / 2 - h2 / 2, w2, h2]
 
     def check_bounds(self, pct, name):
         """Geometry outside the canvas is always a bug, and always invisible in the JSON.
@@ -1150,12 +1168,14 @@ class Builder:
                 self.add_line(slide, spec, name)
                 continue
             if kind == "icon":
-                self.check_bounds(spec["xywh_pct"], name)
+                self.check_bounds(
+                    self.rotated_box(spec["xywh_pct"], spec.get("rotation")), name)
                 self.add_icon(slide, spec, name)
                 continue
-            self.check_bounds(spec["xywh_pct"], name)
+            box = self.rotated_box(spec["xywh_pct"], spec.get("rotation"))
+            self.check_bounds(box, name)
             self.check_text_fits(spec, name)
-            placed.append((name, (spec.get("meta") or {}).get("section_id"), spec["xywh_pct"],
+            placed.append((name, (spec.get("meta") or {}).get("section_id"), box,
                            bool(spec.get("underlay"))))
             x, y, w, h = self.box(spec["xywh_pct"])
             if kind == "textbox":

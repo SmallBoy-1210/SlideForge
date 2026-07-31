@@ -1,6 +1,8 @@
 ---
 description: Rebuild all design-library indexes and archetype READMEs from specs on disk
 ---
+> Paths below resolve against the **SlideForge library root** — two levels above this command file (`<root>/.claude/commands/`), not the current working directory.
+
 
 Run the deterministic index rebuild:
 

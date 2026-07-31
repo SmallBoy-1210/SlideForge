@@ -37,7 +37,7 @@ Approved build plan: [workflows/planning/build-plan-v1.md](workflows/planning/bu
 | `design-library/sections/` | Level 3: reusable section-archetype library |
 | `design-library/families/` | Level 4: design-family variants within archetypes |
 | `design-library/blocks/` | Level 5: component block schemas — 27 blocks, all `provenance: corpus`, including **6** parametric diagrams (funnel, flywheel, pyramid, issue-tree, 2x2, process-flow). The three formerly-`engineered` diagrams earned corpus evidence and were flipped |
-| `design-library/assets/icons/` | **Three MIT icon sets** (Feather at root, Tabler 3.46.0, Phosphor with six weights) forming the `Feather → Tabler → Phosphor` resolution cascade — see `LICENSE.md`, which supersedes the earlier "self-authored" claim. **128 MB / 34.7k files, ~48x the rest of the library combined**; see the packaging note below before shipping it anywhere. The `icon-vocabulary.md` resolution table lives in `shared-tokens/`, not here — every skill and contract resolves it from that path |
+| `design-library/assets/icons/` | **Three MIT icon sets** (Feather at root, Tabler 3.46.0, Phosphor with six weights) forming the `Feather → Tabler → Phosphor` resolution cascade — see `LICENSE.md`, which supersedes the earlier "self-authored" claim. **SVG only — 9.4 MB / 15.6k files** after the 2026-07-31 prune that removed 118.9 MB of unreferenced payload (Tabler's vendored `.github` preview images, Phosphor `PNGs/`, `Fonts/`, `SVGs Flat/`, and Tabler's build tooling); `.gitignore` already excluded all of it. The icon engine parses SVG path data into native editable shapes, so raster and webfont formats can never be used here. The `icon-vocabulary.md` resolution table lives in `shared-tokens/`, not here — every skill and contract resolves it from that path |
 | `design-library/indexes/` | JSON indexes: by-archetype, by-section, by-family, by-source |
 | `workflows/learning/observations/` | Raw per-slide observation records (pre-synthesis) |
 | `workflows/retrieval/` | Fit-scoring rules + `slide-plan.contract.md` — the plan is retrieval's input and the bridge from source compression to design choice |
@@ -148,6 +148,32 @@ Four rules bind the serving path, in order:
    `design-plan.md`), or `unresolved` and escalated to a human. Legibility, off-canvas
    geometry, replication rules, anti-patterns and the plan's forbidden simplifications are
    never waivable.
+
+## Packaging: installable as a Claude Code plugin (added 2026-07-31)
+
+`.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json` make this repo directly
+installable — `/plugin marketplace add <repo>` then `/plugin install slideforge@slideforge`. The
+manifest points at the existing `.claude/{skills,commands,agents}/` rather than moving them.
+
+**What actually ships is what git tracks: 17,127 files / 21.1 MB.** The 1.63 GB working tree is
+almost entirely gitignored corpus (`Case Competition PPT/` 591 MB, `source-materials/` 959 MB,
+`output/`), so a plugin install clones ~21 MB. Of that, 9.4 MB is the icon SVGs and 8.7 MB the
+observation records; the design intelligence itself — 127 families, 27 blocks, 33 sections,
+indexes, schemas, tokens, contracts, skills — is **2.7 MB**.
+
+**Two path regimes, and only one was ever a problem.** The Python scripts (`build_pptx.py`,
+`prefit.py`, `validate_specs.py`) anchor on `Path(__file__).resolve().parents[2]`, so they were
+already portable — verified by driving a simulated plugin cache from an unrelated working
+directory: 199 shapes built, 150 SVG-derived freeform icons resolved, 0 hardcoded absolute paths.
+The **skills and commands are markdown read by the model**, and their ~49 relative paths would
+resolve against the *consuming* project's cwd — silently finding nothing rather than erroring.
+Every path-bearing skill and command now opens with a path-resolution note fixing the root at
+"three levels above this SKILL.md" (two for commands). If you add a skill that references
+`design-library/…`, add that note too.
+
+**Re-learning does not travel.** `learn-slide-design` and `build-design-library` ship, but the
+source decks they consume are gitignored, so a consumer can extend the library only by supplying
+their own corpus. The observation records ship for traceability, not for re-derivation.
 
 ## Adopted defaults (from approved plan §9; overridable by owner)
 
