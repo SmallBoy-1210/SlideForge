@@ -59,7 +59,7 @@ borders — and chooses chart/data colours separately; the two coincide only by 
 corroborated at scale by `blk.section-header-chip.001` (395 links / 30 decks), the most-used
 component in the corpus.
 
-### The anchor colour: one unbroken spine — `derived` · 0.80 · 77 scored decks
+### The anchor colour: one unbroken spine — `derived` · 0.80 · 78 scored decks
 
 **What separates a deck that reads as one artefact from one that reads as three is a single
 colour role present on essentially every page — not how many colours it uses, and not how evenly
@@ -70,7 +70,7 @@ most-persistent colour role (`seen_on` spans in `_deck-tokens.yaml`).
 
 | Cohort | anchor coverage | colour roles | mean coverage, all roles |
 |---|---|---|---|
-| consistency ≥ 0.85 (n=39) | **0.98** | 4.6 | 0.60 |
+| consistency ≥ 0.85 (n=40) | **0.98** | 4.6 | 0.60 |
 | consistency < 0.60 (n=12) | **0.86** | 4.2 | 0.59 |
 
 **The two null results carry as much weight as the hit.** Colour *count* does not predict
@@ -86,18 +86,21 @@ neither of which is a design rule. The effect survives every cut:
 
 | Cut | n | corr | low → high |
 |---|---|---|---|
-| all scored decks | 77 | +0.48 | 0.86 → 0.98 |
-| excl. Asian-Paints/Canvas | 63 | +0.40 | 0.84 → 0.98 |
+| all scored decks | 78 | +0.49 | 0.86 → 0.98 |
+| excl. Asian-Paints/Canvas | 64 | +0.40 | 0.84 → 0.98 |
 | excl. test1-9 | 72 | +0.55 | 0.83 → 0.99 |
 | excl. both | 58 | +0.49 | 0.77 → 0.99 |
-| each multi-deck team collapsed to one voice | 52 | +0.43 | 0.87 → 0.98 |
+| each multi-deck team collapsed to one voice | 52 | +0.54 | 0.86 → 0.99 |
 
 **Why it matters for generation:** this is precisely the property a slide-at-a-time generator
 cannot see, because no single slide exhibits it. Enforced by `check_anchor_coverage` in
 `build_pptx.py`, which warns below 0.90 — a threshold sitting between the two cohorts.
 
-*Sample caveat:* 77 of 89 decks. Twelve are excluded — ten lack `seen_on` page spans and two
-(`strategy-kotak`, `test1`) have `_deck-tokens.yaml` files that do not parse as YAML.
+*Sample caveat:* 78 of 89 decks. The eleven excluded lack `seen_on` page spans, so coverage
+cannot be computed for them. Two files (`strategy-kotak`, `test1`) were originally excluded for a
+different reason — their `_deck-tokens.yaml` would not parse — and were repaired once
+`validate_specs.py` was extended to cover `observations/`; `test1` now qualifies, and including it
+moved the headline correlation +0.48 → +0.49 and the team-collapsed cut +0.43 → +0.54.
 
 ### The dashed-border container, decoupled from colour — 0.85 · 21 decks / 19 voices
 **The corpus's strongest cross-brand device**, against 11 decks that use solid borders exclusively.

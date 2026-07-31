@@ -1,6 +1,23 @@
-"""Validate design-library spec frontmatter against the JSON schemas.
+"""Validate design-library specs *and* the raw learning records against the JSON schemas.
 
-Covers family specs (design-spec.schema.json) and block docs (block-schema.schema.json).
+Covers:
+  - family specs        design-library/families/*.md        design-spec.schema.json
+  - block docs          design-library/blocks/*.md          block-schema.schema.json
+  - observation records observations/*/pNNN.yaml            observation-record.schema.json
+  - deck token reports  observations/*/_deck-tokens.yaml    parse + required-key check
+
+**Why the last two were added.** For most of this project the validator globbed only
+`design-library/`, so "0 failures" was a true statement about the *synthesised* library and said
+nothing at all about the 1,100+ raw records underneath it — the layer where hand-editing actually
+happens. Pointing it at `observations/` immediately surfaced two unparseable `_deck-tokens.yaml`
+files and five records with free text in an enum field. Neither had ever been reported, because
+nothing looked.
+
+There is no schema for `_deck-tokens.yaml`; the check there is a YAML parse plus the core keys
+that 87 of 89 files already carry. That is deliberately weaker than a schema and is marked as
+such — inventing constraints for 89 heterogeneous prose-heavy reports would encode guesses as
+rules, which is the failure this library keeps guarding against.
+
 Usage: python workflows/learning/validate_specs.py
 """
 import json
@@ -68,9 +85,67 @@ def check(folder: str, schema_file: str) -> int:
     return fails
 
 
+OBS = REPO / "workflows" / "learning" / "observations"
+# Present in 87 of 89 deck-token reports. Used as a floor, not a schema — see module docstring.
+DECK_TOKEN_KEYS = ("source_id", "color_system", "typography", "iconography",
+                   "chart_treatment", "consistency_score")
+
+
+def load_yaml(path: Path):
+    """Whole-file YAML. Observation records and token reports are plain YAML, not frontmatter."""
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        return Unparseable(exc)
+
+
+def check_observations() -> int:
+    schema = json.loads(
+        (SCHEMA_DIR / "observation-record.schema.json").read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema, registry=REGISTRY)
+    fails = 0
+    for f in sorted(OBS.glob("*/p*.yaml")):
+        rel = f"{f.parent.name}/{f.name}"
+        rec = load_yaml(f)
+        if isinstance(rec, Unparseable):
+            print(f"  FAIL observations/{rel}: not valid YAML — {rec.reason}")
+            fails += 1
+            continue
+        if not isinstance(rec, dict):
+            print(f"  FAIL observations/{rel}: top level is {type(rec).__name__}, expected mapping")
+            fails += 1
+            continue
+        for err in validator.iter_errors(rec):
+            print(f"  FAIL observations/{rel}: {'/'.join(map(str, err.path))}: {err.message[:110]}")
+            fails += 1
+    return fails
+
+
+def check_deck_tokens() -> int:
+    fails = 0
+    for f in sorted(OBS.glob("*/_deck-tokens.yaml")):
+        rel = f"{f.parent.name}/{f.name}"
+        rec = load_yaml(f)
+        if isinstance(rec, Unparseable):
+            print(f"  FAIL observations/{rel}: not valid YAML — {rec.reason}")
+            fails += 1
+            continue
+        if not isinstance(rec, dict):
+            print(f"  FAIL observations/{rel}: top level is {type(rec).__name__}, expected mapping")
+            fails += 1
+            continue
+        missing = [k for k in DECK_TOKEN_KEYS if k not in rec]
+        if missing:
+            print(f"  FAIL observations/{rel}: missing key(s) {', '.join(missing)}")
+            fails += 1
+    return fails
+
+
 def main() -> int:
     total = check("families", "design-spec.schema.json")
     total += check("blocks", "block-schema.schema.json")
+    total += check_observations()
+    total += check_deck_tokens()
     print(f"total failures: {total}")
     return 1 if total else 0
 

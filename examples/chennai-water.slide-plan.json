@@ -1,0 +1,45 @@
+{
+  "deck_intent": "Executive summary: Chennai water — problem, model, ask",
+  "slides": [
+    {
+      "slide_id": "body-proposal",
+      "intent": "The proposal pays for itself and protects the people it touches — approve the pilot.",
+      "slide_archetype_hint": "executive-summary",
+      "register": "content",
+      "must_include": [
+        {
+          "claim": "₹233.6 cr new receipts over ten years",
+          "source_ref": "report §7",
+          "evidence_grade": "E"
+        },
+        {
+          "claim": "Year-6 DSCR 1.69x against a 1.30x covenant",
+          "source_ref": "report §8",
+          "evidence_grade": "PV"
+        },
+        {
+          "claim": "Coverage ≈17%, band 12–22%",
+          "source_ref": "report §7",
+          "evidence_grade": "E"
+        }
+      ],
+      "density_target": "dense",
+      "proof_mode": {
+        "preferred": "stat-cluster",
+        "acceptable": [
+          "diagram",
+          "cards"
+        ]
+      },
+      "appendix_eligible": [
+        "price derivation",
+        "kill criteria detail"
+      ],
+      "forbidden_simplifications": [
+        "do not drop the coverage band — an unqualified 17% overstates the claim",
+        "do not move the decision ask off this slide; it is the close"
+      ],
+      "decision_ask": "Approve two government orders and an 18-month four-area pilot."
+    }
+  ]
+}

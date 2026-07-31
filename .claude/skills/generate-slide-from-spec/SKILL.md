@@ -91,6 +91,21 @@ incomplete generation.
      is moved and a sibling still claims the old track.
    - **Overflow**, clipped text, and rows that escape the 16:9 stage.
 
+   **Check conformance to the spec you claimed, not just to itself.** Every other check
+   validates a slide against its own geometry; none asks whether it drew the family it named.
+   Run:
+   ```
+   python workflows/generation/conformance.py <deck>.pptx.json
+   ```
+   It tests each slide's built shapes and colours against the defining traits in its family's
+   `design_family` slug, and exits 1 on drift. On the first delivered deck this found 3 of 12
+   slides that drew *none* of a trait their family is named for — a `chevron-nav` slide with no
+   chevron, a `pink-border-pill-quadrant` slide with no pink, a `dashed-outline` slide with no
+   dashes. All three passed every other check. A missing trait is not automatically wrong (deck
+   brand may legitimately override a family colour) but it always demands an answer: either
+   restore the trait, or record why the override is deliberate. Silence here is the renderer
+   drawing house style over the library's choice.
+
    **For PPTX, inspect the real file, not the HTML preview.** A structurally perfect `.pptx` can
    still be visually wrong, and two chart bugs were found exactly this way:
    ```

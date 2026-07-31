@@ -1,0 +1,187 @@
+"""Spec conformance: did the generator actually draw the family it claimed?
+
+The failure this exists to catch, found on a delivered deck: slide 5 of the BDC deck declared
+`spec.diagnosis.pink-border-pill-quadrant.001` and rendered navy-and-amber rounded rectangles.
+No pink. No pills. Retrieval had chosen a distinctive family and the generator drew its own
+house style over the top — and every other check passed, because the *shapes* were fine.
+
+That deck used 12 distinct families across 12 slides. Family selection was not the problem;
+the renderer collapsing 12 identities into one was. Nothing in the pipeline noticed, because
+every existing check validates a slide against itself (geometry in bounds, text fits, type
+legible) and none validates it against the spec it claims to implement.
+
+**Method.** A family's `design_family` slug is a hyphen-delimited list of its defining traits
+(`pink-border-pill-quadrant` = pink + border + pill + quadrant). Each trait that maps to
+something observable in `pptx-json` becomes a testable assertion about the built deck. Traits
+with no mechanical mapping are listed as unchecked rather than silently passed.
+
+**Match slug tokens on word boundaries, never as substrings.** Naive substring matching finds
+"red" in 13 family slugs; 12 of them are *sco-red*, *colo-red*, *mirro-red*, *numbe-red*. One
+is the colour. The same trap turned "Syne" into "Synergies" elsewhere in this repo. Split on
+hyphens and compare whole tokens.
+
+Usage:
+    python workflows/generation/conformance.py <deck>.pptx.json [--verbose]
+"""
+import argparse
+import colorsys
+import json
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parents[2]
+FAMILIES = REPO / "design-library" / "families"
+
+# Trait token -> how to detect it in a built slide. Only traits with an honest mechanical
+# test appear here; everything else is reported as unchecked.
+COLOR_TRAITS = {
+    "pink": (300, 350), "red": (350, 10), "orange": (10, 40), "gold": (40, 55),
+    "amber": (35, 50), "yellow": (50, 65), "green": (80, 160), "teal": (160, 200),
+    "blue": (200, 250), "navy": (210, 250), "purple": (250, 300), "crimson": (340, 360),
+    "maroon": (340, 360),
+}
+SHAPE_TRAITS = {
+    "chevron": lambda s: s.get("shape_type") == "chevron",
+    "pill": lambda s: s.get("shape_type") == "roundrect",
+    "rounded": lambda s: s.get("shape_type") == "roundrect",
+    "donut": lambda s: s.get("shape_type") == "donut"
+    or (s.get("chart") or {}).get("type") == "donut",
+    "table": lambda s: s.get("shape_type") == "table",
+    "chart": lambda s: s.get("shape_type") == "chart",
+    "arrow": lambda s: "arrow" in str(s.get("shape_type", "")) or s.get("arrow"),
+    "dashed": lambda s: bool((s.get("line") or {}).get("dash")),
+    "dotted": lambda s: str((s.get("line") or {}).get("dash", "")).startswith("dot"),
+    "outline": lambda s: bool(s.get("line")) and not s.get("fill"),
+    "border": lambda s: bool(s.get("line")),
+    "photo": lambda s: s.get("shape_type") in ("image", "picture"),
+    "gradient": lambda s: isinstance(s.get("fill"), dict),
+}
+# Traits that describe arrangement rather than any single shape.
+def _grid_like(shapes, cols):
+    """A grid can be drawn as repeated boxes OR as one native table/chart.
+
+    Caught as a false positive on a real deck: `plain-captioned-grid` rendered its grid as a
+    single `table` shape — structurally a grid, and correct — while a box-position test saw
+    one filled rectangle and cried drift. A table IS the arrangement.
+    """
+    if any(s.get("shape_type") in ("table", "chart") for s in shapes):
+        return True
+    boxes = [s["xywh_pct"] for s in shapes if s.get("xywh_pct") and s.get("fill")]
+    xs = {round(b[0]) for b in boxes}
+    ys = {round(b[1]) for b in boxes}
+    return len(xs) >= cols and len(ys) >= 2
+
+
+ARRANGEMENT_TRAITS = {
+    "quadrant": lambda sh: _grid_like(sh, 2),
+    "matrix": lambda sh: _grid_like(sh, 2),
+    "grid": lambda sh: _grid_like(sh, 2),
+}
+# Vocabulary that is real but carries no mechanical test — reported, never guessed.
+UNCHECKABLE = {
+    "dashboard", "pitch", "hero", "plain", "nav", "evidence", "dense", "closer", "banner",
+    "band", "persona", "diagram", "card", "stack", "research", "financial", "feature",
+    "chassis", "benefit", "appendix", "annotated", "timeline", "suite", "brief", "block",
+    "segment", "pair", "anchored", "shared", "compression", "invert", "split", "rail",
+}
+
+
+def hex_to_hue(h):
+    h = str(h).lstrip("#")
+    if len(h) != 6:
+        return None
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hue, light, sat = colorsys.rgb_to_hls(r, g, b)
+    if sat < 0.12 or light < 0.06 or light > 0.96:
+        return None                      # greys and near-black/white carry no hue
+    return hue * 360
+
+
+def in_range(hue, lo, hi):
+    return (lo <= hue <= hi) if lo <= hi else (hue >= lo or hue <= hi)
+
+
+def slug_tokens(slug):
+    return [t for t in re.split(r"[-_]", str(slug).lower()) if t]
+
+
+def load_families():
+    out = {}
+    for p in FAMILIES.glob("*.md"):
+        m = re.match(r"^---\n(.*?)\n---", p.read_text(encoding="utf-8", errors="replace"), re.S)
+        if not m:
+            continue
+        try:
+            fm = yaml.safe_load(m.group(1))
+        except yaml.YAMLError:
+            continue
+        if isinstance(fm, dict) and fm.get("spec_id"):
+            out[fm["spec_id"]] = (p, fm)
+    return out
+
+
+def check_slide(shapes, fm):
+    """-> (missing[], satisfied[], unchecked[])"""
+    traits = slug_tokens(fm.get("design_family", ""))
+    hues = [h for h in (hex_to_hue(s.get("fill")) for s in shapes) if h is not None]
+    hues += [h for h in (hex_to_hue((s.get("line") or {}).get("color")) for s in shapes)
+             if h is not None]
+    missing, ok, unchecked = [], [], []
+    for t in traits:
+        if t in COLOR_TRAITS:
+            lo, hi = COLOR_TRAITS[t]
+            (ok if any(in_range(h, lo, hi) for h in hues) else missing).append(f"{t} (colour)")
+        elif t in SHAPE_TRAITS:
+            (ok if any(SHAPE_TRAITS[t](s) for s in shapes) else missing).append(f"{t} (shape)")
+        elif t in ARRANGEMENT_TRAITS:
+            (ok if ARRANGEMENT_TRAITS[t](shapes) else missing).append(f"{t} (arrangement)")
+        elif t not in UNCHECKABLE:
+            unchecked.append(t)
+    return missing, ok, unchecked
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("deck")
+    ap.add_argument("--verbose", action="store_true")
+    a = ap.parse_args()
+
+    doc = json.loads(Path(a.deck).read_text(encoding="utf-8"))
+    fams = load_families()
+    lines, offenders = [], 0
+
+    for i, sl in enumerate(doc["slides"], 1):
+        spec_id = (sl.get("design_ref") or {}).get("spec_id", "")
+        if spec_id not in fams:
+            lines.append(f"s{i}  {spec_id or '(no design_ref)'} — not a library family, skipped")
+            continue
+        path, fm = fams[spec_id]
+        missing, ok, unchecked = check_slide(sl["shapes"], fm)
+        if missing:
+            offenders += 1
+            lines.append(
+                f"s{i}  DRIFT  claims '{fm.get('design_family')}' but drew none of: "
+                f"{', '.join(missing)}")
+            if ok:
+                lines.append(f"       honoured: {', '.join(ok)}")
+        elif a.verbose:
+            lines.append(f"s{i}  ok     {fm.get('design_family')} — {', '.join(ok) or 'no testable traits'}")
+        if unchecked and a.verbose:
+            lines.append(f"       unchecked traits (no mechanical test): {', '.join(unchecked)}")
+
+    n = len(doc["slides"])
+    lines.append(f"\n{offenders} of {n} slide(s) drew none of a defining trait their family names.")
+    if offenders:
+        lines.append(
+            "A missing trait is not automatically a bug — the deck's own brand may legitimately "
+            "override a family's colour. It IS a bug when the trait is the family's identity and "
+            "nothing replaced it: that is the renderer drawing house style over the spec.")
+    sys.stdout.buffer.write(("\n".join(lines) + "\n").encode("utf-8", "replace"))
+    sys.exit(1 if offenders else 0)
+
+
+if __name__ == "__main__":
+    main()
