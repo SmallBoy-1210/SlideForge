@@ -615,7 +615,11 @@ class Builder:
             # Page furniture is exempt. The floor exists so a reader can take in the ARGUMENT at
             # distance; footers, page numbers and nav labels are wayfinding you glance at, and
             # holding them to body size makes them shout. Content must never claim this exemption.
-            if pt < self.min_pt and not (chrome or spec.get("chrome")):
+            # A run with no visible glyphs — a "\n" or spaces used as a vertical spacer — has
+            # nothing to read, so the floor does not apply to it. Flagging those was a false
+            # positive by the check's own purpose, and false positives are what teach an author
+            # to skim past real ones.
+            if pt < self.min_pt and run.text.strip() and not (chrome or spec.get("chrome")):
                 self.warnings.append(
                     f"s{self.slide_no} {name}: {pt}pt is below the {self.min_pt}pt legibility floor "
                     f"(text: {run.text[:40]!r})")

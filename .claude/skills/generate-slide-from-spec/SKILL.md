@@ -52,10 +52,27 @@ incomplete generation.
    of family specs declare no machine-readable zone sizes; against those, pre-fit reports the
    word-budget check as unperformed rather than passing it silently.
 
-5. **Emit `slide-spec-json/v0`** first (contract: `workflows/generation/slide-spec-json.contract.md`)
+5. **Build the chassis before writing any drawing code.** Call
+   `chassis.starter_chassis(spec_id)` (`workflows/generation/chassis.py`). It names the structural
+   devices the family declares and returns its `visual_summary` / `replication_rules` /
+   `token_overrides` for you to read and fill in — frame weight and colour, nav tab count and
+   fills, pill shape, connector dash, container style. Then render through the device functions in
+   that module, which take the chassis as an argument.
+
+   **Never define drawing constants at the top of a generator.** That is precisely how the first
+   delivered deck rendered twelve distinct families as one look: its `card()` drew a roundrect with
+   a fixed neutral fill because those constants were copied from the previous deck's script.
+   Conformance measured the damage at 3 of 12 slides drawing *none* of a device their family is
+   named for. A chassis makes the devices data, so nothing survives being copied.
+
+   `chassis.py` raises rather than falling back when a device is undefined — a house default drawn
+   silently is the failure being prevented. Worked examples across three different device
+   vocabularies: `examples/spec-conformant-slide.py` and `examples/chassis-two-families.py`.
+
+6. **Emit `slide-spec-json/v0`** first (contract: `workflows/generation/slide-spec-json.contract.md`)
    — it is the source of truth the other formats derive from. Honor `replication_rules`
    (fixed) vs `flexible_rules`; never violate a listed anti_pattern.
-6. **Derive the requested format(s)**:
+7. **Derive the requested format(s)**:
    - **PPTX JSON** per `pptx-json.contract.md` — percent geometry, every shape carries
      `meta.section_id`, native constructs (real text boxes/tables/charts). **Then build the actual
      file**: `python workflows/generation/build_pptx.py <slide>.pptx.json -o <slide>.pptx`. This is
@@ -66,14 +83,14 @@ incomplete generation.
      `<section_id>/<part>`, PowerPoint 2016+ safe.
    - **HTML preview** per `html-preview.contract.md` — single self-contained file, CSS Grid
      from layout_zones, tokens as CSS custom properties, caption bar with spec metadata.
-7. **Write outputs.** When generating for a downstream/consuming project (the common case),
+8. **Write outputs.** When generating for a downstream/consuming project (the common case),
    write into *that project's own workspace* — e.g. `<project>/slideforge/design-plan.md` +
    `<project>/slideforge/specs/slide-N.json` — not only under SlideForge's own `output/`.
    This is the audit trail that lets anyone verify the library was actually used rather than
    consulted in passing and then abandoned for a generic template. Report: files, token
    substitutions made, content-fit warnings, and traceability line (spec_id, library
    version/timestamp from `indexes/library-index.json`).
-8. **Look at what you generated (mandatory for any visual format).** A slide can pass schema
+9. **Look at what you generated (mandatory for any visual format).** A slide can pass schema
    validation, honor every `replication_rule`, and still be wrong — the failure modes are visual
    and invisible in JSON. Render and inspect before reporting done:
    ```
@@ -152,7 +169,7 @@ incomplete generation.
    State: slide, the warning, why it is acceptable, and the evidence that settles it. A waiver
    without evidence is just a warning someone decided to ignore.
 
-9. **Multi-slide verification (mandatory, do not skip):** before declaring a multi-slide
+10. **Multi-slide verification (mandatory, do not skip):** before declaring a multi-slide
    generation done, list the archetype/family chosen per slide. If the same family repeats
    across slides whose content briefs were actually different in purpose, stop — that is the
    "one uniform template for every slide" anti-pattern, and it is a generation failure, not an

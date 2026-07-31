@@ -37,7 +37,7 @@ Approved build plan: [workflows/planning/build-plan-v1.md](workflows/planning/bu
 | `design-library/sections/` | Level 3: reusable section-archetype library |
 | `design-library/families/` | Level 4: design-family variants within archetypes |
 | `design-library/blocks/` | Level 5: component block schemas — 27 blocks, all `provenance: corpus`, including **6** parametric diagrams (funnel, flywheel, pyramid, issue-tree, 2x2, process-flow). The three formerly-`engineered` diagrams earned corpus evidence and were flipped |
-| `design-library/assets/icons/` | Original, self-authored SVG icon set + `manifest.json` / `LICENSE.md` (license-clean; not corpus-extracted). The `icon-vocabulary.md` resolution table lives in `shared-tokens/`, not here — every skill and contract resolves it from that path |
+| `design-library/assets/icons/` | **Three MIT icon sets** (Feather at root, Tabler 3.46.0, Phosphor with six weights) forming the `Feather → Tabler → Phosphor` resolution cascade — see `LICENSE.md`, which supersedes the earlier "self-authored" claim. **128 MB / 34.7k files, ~48x the rest of the library combined**; see the packaging note below before shipping it anywhere. The `icon-vocabulary.md` resolution table lives in `shared-tokens/`, not here — every skill and contract resolves it from that path |
 | `design-library/indexes/` | JSON indexes: by-archetype, by-section, by-family, by-source |
 | `workflows/learning/observations/` | Raw per-slide observation records (pre-synthesis) |
 | `workflows/retrieval/` | Fit-scoring rules + `slide-plan.contract.md` — the plan is retrieval's input and the bridge from source compression to design choice |
@@ -138,7 +138,12 @@ Four rules bind the serving path, in order:
 3. **Pre-fit before geometry.** `prefit.py` blocks generation when planned density cannot fit
    the chosen family at the legibility floor. It removes wasted build-render cycles; it does
    **not** remove the obligation to look at the render.
-4. **Bounded iteration.** Three build→render→inspect cycles per slide, then the slide is
+4. **Devices come from the family, never from a copied constant.** Generators build a chassis
+   (`workflows/generation/chassis.py`) from the chosen spec's declared devices and render through
+   it; `conformance.py` then verifies the built deck actually drew them. The first delivered deck
+   retrieved 12 distinct families and rendered them as one look because its helpers held fixed
+   fills and borders — 3 of 12 slides drew none of a device their family is named for.
+5. **Bounded iteration.** Three build→render→inspect cycles per slide, then the slide is
    `clean`, `accepted-with-waivers` (waivers logged with evidence in the consuming project's
    `design-plan.md`), or `unresolved` and escalated to a human. Legibility, off-canvas
    geometry, replication rules, anti-patterns and the plan's forbidden simplifications are
