@@ -59,6 +59,46 @@ borders — and chooses chart/data colours separately; the two coincide only by 
 corroborated at scale by `blk.section-header-chip.001` (395 links / 30 decks), the most-used
 component in the corpus.
 
+### The anchor colour: one unbroken spine — `derived` · 0.80 · 77 scored decks
+
+**What separates a deck that reads as one artefact from one that reads as three is a single
+colour role present on essentially every page — not how many colours it uses, and not how evenly
+the rest of the palette is applied.**
+
+Derived by correlating each deck's `consistency_score` against the page-coverage of its
+most-persistent colour role (`seen_on` spans in `_deck-tokens.yaml`).
+
+| Cohort | anchor coverage | colour roles | mean coverage, all roles |
+|---|---|---|---|
+| consistency ≥ 0.85 (n=39) | **0.98** | 4.6 | 0.60 |
+| consistency < 0.60 (n=12) | **0.86** | 4.2 | 0.59 |
+
+**The two null results carry as much weight as the hit.** Colour *count* does not predict
+consistency (4.6 vs 4.2), and neither does mean coverage across all roles (0.60 vs 0.59). So
+*"use fewer colours"* and *"apply the whole palette everywhere"* are both **unsupported by this
+corpus**. Only the top role separates the cohorts.
+
+**Robustness — the confounds here are severe and were tested rather than assumed.** The
+low-consistency cohort is 38% Asian-Paints/Canvas decks against 11% in the high cohort, and 61%
+of high-cohort decks belong to multi-deck teams against 31% of low. A naive comparison would have
+"learned" *don't be an Asian Paints team* and *be an experienced team with a house template*,
+neither of which is a design rule. The effect survives every cut:
+
+| Cut | n | corr | low → high |
+|---|---|---|---|
+| all scored decks | 77 | +0.48 | 0.86 → 0.98 |
+| excl. Asian-Paints/Canvas | 63 | +0.40 | 0.84 → 0.98 |
+| excl. test1-9 | 72 | +0.55 | 0.83 → 0.99 |
+| excl. both | 58 | +0.49 | 0.77 → 0.99 |
+| each multi-deck team collapsed to one voice | 52 | +0.43 | 0.87 → 0.98 |
+
+**Why it matters for generation:** this is precisely the property a slide-at-a-time generator
+cannot see, because no single slide exhibits it. Enforced by `check_anchor_coverage` in
+`build_pptx.py`, which warns below 0.90 — a threshold sitting between the two cohorts.
+
+*Sample caveat:* 77 of 89 decks. Twelve are excluded — ten lack `seen_on` page spans and two
+(`strategy-kotak`, `test1`) have `_deck-tokens.yaml` files that do not parse as YAML.
+
 ### The dashed-border container, decoupled from colour — 0.85 · 21 decks / 19 voices
 **The corpus's strongest cross-brand device**, against 11 decks that use solid borders exclusively.
 Its border hue is *never stable* — orange, green, violet, navy, red, black, cyan, gold and magenta

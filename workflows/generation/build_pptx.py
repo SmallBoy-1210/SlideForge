@@ -69,6 +69,63 @@ def rgb(v):
     return RGBColor.from_string(str(v).lstrip("#").upper()) if v else None
 
 
+# "No Style, No Grid". A table created by python-pptx inherits Medium Style 2 Accent 1, which
+# draws its own white cell borders on top of whatever fills the deck declared — see the table
+# section of pptx-json.contract.md.
+TABLE_NO_STYLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"
+EDGES = ("lnL", "lnR", "lnT", "lnB")   # schema order within a:tcPr; must be respected
+
+# The dashed-border container is the corpus's strongest cross-brand device — 0.85 confidence,
+# 21 decks / 19 independent voices, referenced by 75 of 127 family specs — and until now the
+# builder could not draw one, so every spec calling for it rendered silently solid. Modelled as a
+# *shape* token: `colors.md` records that its hue is never stable (orange, green, violet, navy,
+# red, black, cyan, gold and magenta all appear, sometimes several on one page), so `dash` is
+# deliberately independent of `color`.
+DASHES = {
+    "solid": "solid", "dash": "dash", "dashed": "dash",
+    "dot": "sysDot", "dotted": "sysDot", "round-dot": "sysDot", "square-dot": "sysDash",
+    "long-dash": "lgDash", "dash-dot": "dashDot", "long-dash-dot": "lgDashDot",
+}
+
+
+def apply_dash(ln_el, dash):
+    """Set a:prstDash on a line element. Written at the XML level because it serves both shape
+    outlines and table cell borders, and python-pptx exposes `dash_style` only on the former."""
+    if not dash:
+        return
+    val = DASHES.get(str(dash).lower())
+    if val is None or val == "solid":
+        return
+    for old in ln_el.findall(qn("a:prstDash")):
+        ln_el.remove(old)
+    ln_el.append(ln_el.makeelement(qn("a:prstDash"), {"val": val}))
+
+
+def set_cell_borders(cell, edges):
+    """Set explicit per-edge borders on a table cell. `edges` maps 'L'/'R'/'T'/'B' to
+    (colour, width_pt), or to None for an explicit no-line."""
+    tcPr = cell._tc.get_or_add_tcPr()
+    for tag in EDGES:                                   # clear any existing
+        for el in tcPr.findall(qn("a:" + tag)):
+            tcPr.remove(el)
+    for tag in reversed(EDGES):                         # re-insert at front, reversed -> in order
+        if tag[-1] not in edges:
+            continue
+        spec = edges[tag[-1]]
+        ln = tcPr.makeelement(qn("a:" + tag), {})
+        if spec is None:
+            ln.append(ln.makeelement(qn("a:noFill"), {}))
+        else:
+            colour, pt = spec[0], spec[1]
+            ln.set("w", str(int(float(pt) * 12700)))
+            fill = ln.makeelement(qn("a:solidFill"), {})
+            clr = fill.makeelement(qn("a:srgbClr"), {"val": str(colour).lstrip("#").upper()})
+            fill.append(clr)
+            ln.append(fill)
+            apply_dash(ln, spec[2] if len(spec) > 2 else None)
+        tcPr.insert(0, ln)
+
+
 class Builder:
     def __init__(self, doc: dict, min_pt: float):
         self.doc = doc
@@ -578,6 +635,7 @@ class Builder:
         if line:
             shape.line.color.rgb = rgb(line.get("color", "#000000"))
             shape.line.width = Pt(float(line.get("width_pt", 1)))
+            apply_dash(shape.line._get_or_add_ln(), line.get("dash"))
         else:
             shape.line.fill.background()
         if hasattr(shape, "shadow"):
@@ -596,6 +654,17 @@ class Builder:
         # table's zebra tint is recorded as optional and deck-owned, never an Office default.
         table.horz_banding = bool(spec["table"].get("banding", False))
         table.first_row = bool(spec["table"].get("header_row", True))
+        # Strip the inherited table style outright. Suppressing its banding (above) was only half
+        # the fix: the style also draws white cell borders, which slice a solid navy header band
+        # into five detached chips and — worse — cut the zebra tint into per-column blocks. That
+        # directly violates the ruled-comparison-table block's own visual rule, "row tint runs
+        # across all option columns so the eye tracks a criterion horizontally". Borders are now
+        # opt-in via `rules`, exactly as banding is.
+        style_el = table._tbl.find(qn("a:tblPr"))
+        if style_el is not None:
+            sid = style_el.find(qn("a:tableStyleId"))
+            if sid is not None:
+                sid.text = spec["table"].get("table_style_id", TABLE_NO_STYLE)
         band_fill = spec["table"].get("body_fill")
         widths = spec["table"].get("col_widths_pct")
         if widths:
@@ -630,6 +699,49 @@ class Builder:
                     run.font.color.rgb = rgb(
                         spec["table"].get("header_text", "#FFFFFF") if is_head
                         else spec["table"].get("body_text", "#15202B"))
+                # Work out this cell's fill *before* its borders, because the seam fix needs it.
+                if is_head and header_fill:
+                    fills = spec["table"].get("header_fills")
+                    cell_fill = fills[c] if fills and c < len(fills) else header_fill
+                elif not is_head:
+                    tint = spec["table"].get("zebra_fill")
+                    cell_fill = tint if (tint and r % 2 == 0) else (band_fill or "#FFFFFF")
+                else:
+                    cell_fill = None
+
+                # Borders: explicit none everywhere, then `rules` on top. `horizontal` draws
+                # between body rows (the corpus's ruled look); `vertical` between columns, which
+                # the corpus uses far more sparingly.
+                #
+                # Seam fix: a filled cell also gets a hairline border in *its own fill colour*.
+                # Removing the inherited style killed the white gridlines but left a one-pixel
+                # lighter seam at every column boundary — measured at 300dpi as (76,108,136)
+                # against a (18,60,98) band. That is not a drawn border, it is two adjacent
+                # rectangles meeting on a fractional coordinate and each antialiasing against the
+                # page. No border setting removes it; painting the boundary in the fill colour
+                # covers it. Set `seam_fix: false` to see the raw geometry.
+                edges = {e: None for e in "LRTB"}
+                if cell_fill and spec["table"].get("seam_fix", True):
+                    edges = {e: (cell_fill, 0.75) for e in "LRTB"}
+                hr = spec["table"].get("rules", {}).get("horizontal")
+                vr = spec["table"].get("rules", {}).get("vertical")
+                # Apply each rule to *both* cells sharing the edge. Setting only the upper cell's
+                # bottom let the lower cell's seam-fix border paint its own fill straight over the
+                # rule — a dashed amber rule under a navy header simply vanished, because the body
+                # cell below was drawing a white top edge on the same boundary.
+                if hr:
+                    rule = (hr.get("color", "#C7D2DC"), hr.get("width_pt", 0.75), hr.get("dash"))
+                    if r < nrows - 1:
+                        edges["B"] = rule
+                    if r > 0:
+                        edges["T"] = rule
+                if vr:
+                    rule = (vr.get("color", "#C7D2DC"), vr.get("width_pt", 0.75), vr.get("dash"))
+                    if c < ncols - 1:
+                        edges["R"] = rule
+                    if c > 0:
+                        edges["L"] = rule
+                set_cell_borders(cell, edges)
                 if is_head and header_fill:
                     fills = spec["table"].get("header_fills")
                     cell.fill.solid()
@@ -786,6 +898,8 @@ class Builder:
             self.build_slide(sl.get("shapes", []))
         self.check_family_variety(families)
         self.check_palette_drift(decks)
+        self.check_stroke_drift(decks)
+        self.check_anchor_coverage(decks)
         return self.prs
 
     def check_family_variety(self, families):
@@ -806,6 +920,112 @@ class Builder:
                     f"family {spec} reused on slides {nums} with differing purposes "
                     f"({'; '.join(sorted(purposes))}) — check this is not the uniform-template "
                     f"anti-pattern")
+
+    def check_anchor_coverage(self, decks):
+        """Require one colour that appears on every slide — the corpus's clearest polish signal.
+
+        Derived from the 89-deck corpus by correlating each deck's `consistency_score` against the
+        page-coverage of its most-persistent colour role (`shared-tokens/colors.md`, "anchor
+        colour"). Across 77 scored decks the correlation is +0.48, and it survives every
+        confound cut: +0.40 excluding Asian-Paints/Canvas, +0.55 excluding test1-9, +0.49
+        excluding both, +0.43 with each multi-deck team collapsed to one voice. High-consistency
+        decks carry their anchor on 98-99% of pages; fragmented ones on 77-87%.
+
+        **The two null results are what make this worth checking.** Colour *count* does not
+        predict consistency (4.6 roles in high decks vs 4.2 in low), and neither does mean
+        coverage across all roles (0.60 vs 0.59). So "use fewer colours" and "apply the whole
+        palette everywhere" are both unsupported by this corpus. What separates a deck that reads
+        as one artefact from one that reads as three is a single unbroken spine — and that is
+        exactly the property a slide-at-a-time generator loses, because no single slide can
+        show it.
+        """
+        if len(decks) < 3:
+            return                       # a spine is not a meaningful idea on one or two slides
+        per_slide = []
+        for i, sl in enumerate(decks, 1):
+            found = set()
+
+            def collect(node):
+                if isinstance(node, dict):
+                    vals = node.values()
+                elif isinstance(node, list):
+                    vals = node
+                elif isinstance(node, str):
+                    if len(node) == 7 and node.startswith("#"):
+                        try:
+                            int(node[1:], 16)
+                            found.add(node.upper())
+                        except ValueError:
+                            pass
+                    return
+                else:
+                    return
+                for v in vals:
+                    collect(v)
+            collect(sl)
+            per_slide.append(found)
+        n = len(per_slide)
+        tally: dict[str, int] = {}
+        for s in per_slide:
+            for c in s:
+                # White/black are page background and default text, not a deck spine.
+                if c not in ("#FFFFFF", "#FEFEFE", "#000000"):
+                    tally[c] = tally.get(c, 0) + 1
+        if not tally:
+            return
+        best, hits = max(tally.items(), key=lambda kv: kv[1])
+        coverage = hits / n
+        # Threshold sits between the corpus cohorts (low 0.77-0.87, high 0.98-0.99). Measured as
+        # a *ratio*, not as "does some colour appear everywhere": a themed six-slide deck has
+        # seven universal colours, so a binary test can never fire and would measure nothing.
+        if coverage >= 0.90:
+            return
+        missing = [str(i) for i, s in enumerate(per_slide, 1) if best not in s]
+        self.warnings.append(
+            f"anchor: the deck's most persistent colour {best} reaches only {hits}/{n} slides "
+            f"({coverage:.0%}) — absent from slide {','.join(missing)}. Corpus decks that read as "
+            f"one artefact carry an anchor on 98-99% of pages; fragmented ones 77-87% (n=77, "
+            f"corr +0.48, robust to team and sponsor confounds — see shared-tokens/colors.md). "
+            f"Colour *count* is not the issue; an unbroken spine is.")
+
+    def check_stroke_drift(self, decks):
+        """Flag one border colour drawn at several weights across a deck.
+
+        Same family as palette drift, and deliberately quieter about it. A 1.0 vs 1.25pt rule in
+        the same hue is suspicious — nobody picks a 25% weight change for one panel among six —
+        but it is *not* the open-and-shut case a 1/765 colour difference is, because weight
+        legitimately encodes hierarchy: a 2pt callout border beside a 1pt panel border is good
+        design, not drift. So this reports only when one colour carries several weights, never
+        when several colours differ in weight, and it names the majority so the fix is obvious.
+        """
+        by_colour: dict[str, dict] = {}
+
+        def collect(node, sl):
+            if isinstance(node, dict):
+                ln = node.get("line")
+                if isinstance(ln, dict) and ln.get("color"):
+                    key = str(ln["color"]).upper()
+                    w = round(float(ln.get("width_pt", 1)), 2)
+                    by_colour.setdefault(key, {}).setdefault(w, set()).add(sl)
+                for v in node.values():
+                    collect(v, sl)
+            elif isinstance(node, list):
+                for v in node:
+                    collect(v, sl)
+
+        for i, sl in enumerate(decks, 1):
+            collect(sl, i)
+        for colour, weights in sorted(by_colour.items()):
+            if len(weights) < 2:
+                continue
+            ranked = sorted(weights.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+            (maj, maj_sl), rest = ranked[0], ranked[1:]
+            detail = "; ".join(
+                f"{w}pt on slide {','.join(str(s) for s in sorted(sl))}" for w, sl in rest)
+            self.warnings.append(
+                f"stroke: {colour} is drawn at {len(weights)} different weights — {maj}pt on "
+                f"{len(maj_sl)} slide(s), then {detail}. If they are the same role, pick one; if "
+                f"the weight is carrying hierarchy, it is fine.")
 
     def check_palette_drift(self, decks):
         """Flag colours that are *nearly* the same across a deck — the mirror of family variety.

@@ -103,7 +103,8 @@ The 12-mark budget is enforced too: exceeding it emits a warning naming the bloc
 | Native charts (bar, donut) | `slide-4` | works; 2 bugs found and fixed |
 | **Freeform polygons** | `slide-7` funnel | works — per-tier taper computed from `taper_ratio` |
 | **Connectors** | `slide-7` 2x2 axes | works |
-| Native tables | `slide-8` | works; **2** bugs found and fixed — default style override, and cell anchoring (`v_align`). Note `slide-8` is the *only* table in the test set, so table coverage rests on one case |
+| Native tables | `slide-8` | works; **4** bugs found and fixed — default style override, cell anchoring (`v_align`), inherited gridlines + antialiasing seams, and rules written to only one of the two cells sharing an edge. Note `slide-8` is the *only* table in the test set, so table coverage rests on one case |
+| Dashed borders | `dash-test` | works — 6 dash styles on shape outlines and on table rules, verified round-tripping through the saved file |
 | Autoshapes (chevron, rect) | all three | works, including adjustment handles |
 
 **Freeform and connectors working is the load-bearing result.** They are the sole reason
@@ -124,6 +125,100 @@ The pattern across all three: **python-pptx silently supplies an Office default 
 does not set something explicitly** — per-series colour on a donut, `show_value` on data labels,
 table style. None of them raise an error, and none are visible in the JSON or the shape tree. Only
 opening the file surfaces them.
+
+### Dashed borders — `line.dash`, and table `rules`
+
+**The corpus's strongest cross-brand device could not be drawn at all.** `colors.md` records the
+dashed-border container at 0.85 confidence, 21 decks / 19 independent voices, against 11 decks
+using solid borders exclusively — and **75 of 127 family specs (59%) reference it.** Every one of
+them rendered silently solid, because the builder had no dash support. This is the same failure
+shape as the Office-default family, arriving from the opposite direction: not a default that
+overrides the spec, but a spec instruction with nowhere to land.
+
+```json
+"line":  { "color": "@navy", "width_pt": 1.5, "dash": "dash" }
+"rules": { "horizontal": { "color": "@amber", "width_pt": 1, "dash": "dash" },
+           "vertical":   { "color": "@muted", "width_pt": 0.75, "dash": "dot" } }
+```
+
+Accepted: `dash` · `dot` · `long-dash` · `dash-dot` · `square-dot` · `solid`. Works on shape
+outlines and on table cell rules.
+
+**`dash` is deliberately independent of `color`,** because the token is a *shape*, not a colour:
+its hue is never stable across the corpus — orange, green, violet, navy, red, black, cyan, gold
+and magenta all appear, sometimes two or three on one page, keyed to meaning rather than brand.
+
+Two defects found while testing, both only visible in a render:
+
+- **A rule must be written to both cells sharing the edge.** Setting only the upper cell's bottom
+  let the lower cell's seam-fix border paint its own fill over it — a dashed amber rule under a
+  navy header simply vanished.
+- **Table cell seams.** Removing the inherited table style killed the white gridlines but left a
+  one-pixel lighter seam at every column boundary, measured at 300 dpi as `(76,108,136)` against a
+  `(18,60,98)` band. It is not a drawn border — it is two adjacent rectangles meeting on a
+  fractional coordinate, each antialiasing against the page, so no border setting removes it.
+  Filled cells now take a hairline border in *their own fill colour*, which covers it. Disable
+  with `seam_fix: false`.
+
+### One thing deliberately NOT built
+
+Section-header chip widths vary 22.0–32.0 across a six-slide deck for the same role, and a
+uniformity check would be easy to add. **`blk.section-header-chip.001` specifies fill, colour
+tiers, label length and what is/isn't a chip — and says nothing about width.** Enforcing
+uniformity would impose a rule the library never learned from the corpus. Recorded here so the
+observation is not lost, and so the next person does not re-derive it and quietly build the check.
+
+### Deck theme — `theme.palette` and `theme.fonts`
+
+Optional top-level object, fully backward-compatible: a doc without `theme` behaves exactly as
+before.
+
+```json
+{ "contract": "pptx-json/v0",
+  "theme": { "palette": { "navy": "#123D63", "ink": "#15202B", "muted": "#5C6B79" },
+             "fonts":   { "body": "Aptos", "heading": "Aptos Display" } },
+  "slides": [ … ] }
+```
+
+Any string value anywhere in the document may be `"@token"`, resolved in a **single pass at load**
+rather than at each of the ~24 colour call sites — so a token is already a hex string by the time
+any shape is built. An **unknown token is a hard error**, naming the token, its JSON path and the
+declared palette; left to reach `RGBColor.from_string` it dies as
+`invalid literal for int() with base 16: '@N'` from inside python-pptx, naming neither.
+
+`fonts.body` replaces what were three separate hardcoded `"Calibri"` defaults — the same
+silent-Office-default family as the four bugs above. **No test slide declared a font at all**, so
+every deck built before this was silently Calibri.
+
+#### Why this exists: `check_palette_drift`
+
+Assembling six previously-single slides into one deck surfaced **15 near-duplicate colour pairs**,
+and one slide was off-palette on *every* core colour:
+
+| Role | Five slides | The sixth | Δ /765 |
+|---|---|---|---|
+| Navy | `#123D63` | `#1B3A5C` | 19 |
+| Ink | `#15202B` | `#16202B` | **1** |
+| Muted | `#5C6B79` | `#5D6B78` | **2** |
+| Cream | `#FDF4E4` | `#FDF3E2` | 3 |
+
+Nobody chooses a one-unit colour difference. That is a model transcribing hex by hand, one slide
+at a time, with nothing holding the palette — invisible per slide, and precisely why a correct set
+of slides can still feel unfinished. `check_palette_drift` is the mirror of `check_family_variety`:
+that one catches too much sameness, this one too little consistency.
+
+Two calibration notes, both learned from false positives on the first run:
+
+- **Rank by outlier shape, not by distance.** Sorting on Δ alone buried the navy (Δ19) below
+  deliberately distinct panel tints (Δ8), so the single most consequential drift fell off the end
+  of the list.
+- **An outlier requires *disjoint* slide sets.** `#E8F0F5` and `#EAF2EC` both appear on slide 2 —
+  a blue panel beside a green one, close in RGB and far apart in meaning. Only when the minority
+  spelling appears on slides that never use the majority one is it a substitution rather than a
+  companion.
+
+Tokenising the deck took all six off-palette warnings to zero and left only the three genuine
+same-slide accents.
 
 ### Table cell vertical anchoring — `v_align` / `header_v_align`
 
