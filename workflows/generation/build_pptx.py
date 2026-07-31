@@ -88,7 +88,20 @@ class Builder:
         self.body_font = (self.theme.get("fonts") or {}).get("body", "Calibri")
         self.heading_font = (self.theme.get("fonts") or {}).get("heading", self.body_font)
         if self.palette:
+            self.unknown_tokens: list[str] = []
             self.resolve_tokens(self.doc)
+            if self.unknown_tokens:
+                # Fail here, not later. Left in place, `@navy-dark` reaches RGBColor.from_string
+                # and dies as `invalid literal for int() with base 16: '@N'` from inside
+                # python-pptx — a stack trace that names neither the token nor the shape. A
+                # mistyped token is a typo with an obvious fix; it should read like one.
+                uniq = sorted(set(self.unknown_tokens))
+                raise SystemExit(
+                    f"theme error: {len(uniq)} unknown token(s): {', '.join(uniq)}\n"
+                    f"  declared in theme.palette: "
+                    f"{', '.join('@' + k for k in sorted(self.palette)) or '(none)'}\n"
+                    f"  locations: {'; '.join(self.unknown_tokens[:6])}"
+                    f"{' …' if len(self.unknown_tokens) > 6 else ''}")
 
     def resolve_tokens(self, node, _path="doc"):
         """Replace every `@token` string in the document with its palette value, in place."""
@@ -104,9 +117,7 @@ class Builder:
                 if tok in self.palette:
                     node[key] = self.palette[tok]
                 else:
-                    self.warnings.append(
-                        f"unknown theme token {val!r} at {_path}.{key} — left as-is, which will "
-                        f"fail colour parsing. Known: {', '.join(sorted(self.palette)) or 'none'}")
+                    self.unknown_tokens.append(f"{val} at {_path}.{key}")
             else:
                 self.resolve_tokens(val, f"{_path}.{key}")
 
@@ -850,14 +861,36 @@ class Builder:
             for b in cols[i + 1:]:
                 d = dist(a, b)
                 if 0 < d <= tol:
-                    pairs.append((d, a, b))
-        for d, a, b in sorted(pairs)[:12]:
+                    # Rank outliers above near-misses. Sorting by distance alone buries the most
+                    # consequential case: a deck's primary navy on five slides against a different
+                    # navy on the sixth sits 19 units apart and would fall off the end of the list,
+                    # while a pair of deliberately distinct panel tints 8 units apart leads it. The
+                    # majority-vs-one shape of the evidence matters more than the numeric gap.
+                    # Disjointness is what separates an outlier from a deliberate accent. Two
+                    # tints that both appear *on the same slide* coexist on purpose — a blue panel
+                    # beside a green one differs by little in RGB and a lot in meaning. Only when
+                    # the minority spelling appears on slides that never use the majority one is
+                    # it a substitution rather than a companion.
+                    na, nb = len(seen[a]), len(seen[b])
+                    disjoint = not (seen[a] & seen[b])
+                    outlier = disjoint and ((na >= 3 and nb == 1) or (nb >= 3 and na == 1))
+                    pairs.append(((0 if outlier else 1), d, a, b))
+        cap = 15
+        for rank, d, a, b in sorted(pairs)[:cap]:
             sa = ",".join(str(x) for x in sorted(seen[a]))
             sb = ",".join(str(x) for x in sorted(seen[b]))
-            note = " — almost certainly transcription drift" if d <= 5 else ""
+            if rank == 0:
+                lead, tail = ("one slide is off-palette: ",
+                              " — the majority spelling is almost certainly the intended one")
+            else:
+                lead, tail = ("", " — almost certainly transcription drift" if d <= 5 else "")
             self.warnings.append(
-                f"palette: {a} (slide {sa}) and {b} (slide {sb}) differ by only {d}/765{note}. "
-                f"If they mean the same thing, declare one `theme.palette` token and use it.")
+                f"palette: {lead}{a} (slide {sa}) and {b} (slide {sb}) differ by only "
+                f"{d}/765{tail}. If they mean the same thing, declare one `theme.palette` token "
+                f"and use it.")
+        if len(pairs) > cap:
+            self.warnings.append(
+                f"palette: {len(pairs) - cap} further near-duplicate pair(s) not shown.")
         if self.palette:
             named = {v.upper() for v in self.palette.values()}
             stray = [c for c in cols if c not in named]
@@ -891,4 +924,79 @@ class Builder:
                 self.check_bounds(spec["xywh_pct"], name)
                 self.add_icon(slide, spec, name)
                 continue
-            self.check_bounds(spec["xywh_pct"],
+            self.check_bounds(spec["xywh_pct"], name)
+            self.check_text_fits(spec, name)
+            placed.append((name, (spec.get("meta") or {}).get("section_id"), spec["xywh_pct"],
+                           bool(spec.get("underlay"))))
+            x, y, w, h = self.box(spec["xywh_pct"])
+            if kind == "textbox":
+                shape = slide.shapes.add_textbox(x, y, w, h)
+                if spec.get("fill"):
+                    shape.fill.solid()
+                    shape.fill.fore_color.rgb = rgb(spec["fill"])
+            elif kind in SHAPES:
+                shape = slide.shapes.add_shape(SHAPES[kind], x, y, w, h)
+                self.style(shape, spec)
+                # `adjusts` sets several handles: BLOCK_ARC needs all three
+                # ([start_angle_deg, end_angle_deg, ring_thickness]) to become a flywheel segment.
+                if spec.get("adjusts") and shape.adjustments:
+                    for i, val in enumerate(spec["adjusts"][:len(shape.adjustments)]):
+                        shape.adjustments[i] = float(val)
+                elif spec.get("adjust") is not None and shape.adjustments:
+                    shape.adjustments[0] = float(spec["adjust"])
+            else:
+                self.warnings.append(f"{name}: unsupported shape_type {kind!r} — skipped")
+                continue
+            shape.name = name
+            if spec.get("rotation") is not None:
+                shape.rotation = float(spec["rotation"])
+            if spec.get("text"):
+                self.write_text(shape.text_frame, spec["text"], name, spec.get("chrome", False))
+        self.check_overlaps(placed)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("source")
+    ap.add_argument("-o", "--out")
+    ap.add_argument("--min-pt", type=float, default=12.0,
+                    help="legibility floor; text below this is reported")
+    args = ap.parse_args()
+
+    src = Path(args.source)
+    doc = json.loads(src.read_text(encoding="utf-8"))
+    b = Builder(doc, args.min_pt)
+    prs = b.build()
+    out = Path(args.out) if args.out else src.with_suffix("").with_suffix(".pptx")
+    prs.save(str(out))
+
+    # Warnings quote slide text, and slide text contains arrows, rupee signs and dashes. On a
+    # Windows cp1252 console that crashes the CLI *after* a successful build — the deck is on disk
+    # and the run looks like a failure. Report through a codec-safe writer instead.
+    def say(msg):
+        enc = getattr(sys.stdout, "encoding", None) or "utf-8"
+        sys.stdout.write(str(msg).encode(enc, "replace").decode(enc) + "\n")
+
+    ref = doc.get("design_ref", {})
+    print = say  # noqa: A001 - deliberate shadow for the rest of this function
+    print(f"wrote {out}")
+    sl = doc.get("slides")
+    if sl:
+        n = sum(len(x.get("shapes", [])) for x in sl)
+        print(f"  {len(sl)} slides, {n} shapes  ({ref.get('deck', 'deck')})")
+        for i, x in enumerate(sl, 1):
+            d = x.get("design_ref") or {}
+            print(f"    s{i:<2} {d.get('spec_id', '(composed)')}")
+    else:
+        print(f"  spec: {ref.get('spec_id', '(none)')}  shapes: {len(doc.get('shapes', []))}")
+    if b.warnings:
+        print(f"  {len(b.warnings)} warning(s):")
+        for w in b.warnings:
+            print(f"    - {w}")
+    else:
+        print(f"  no warnings (legibility floor {args.min_pt}pt)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
