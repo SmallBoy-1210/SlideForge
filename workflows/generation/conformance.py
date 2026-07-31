@@ -20,6 +20,22 @@ with no mechanical mapping are listed as unchecked rather than silently passed.
 is the colour. The same trap turned "Syne" into "Synergies" elsewhere in this repo. Split on
 hyphens and compare whole tokens.
 
+**The ceiling of this method, measured.** Slug-token checking catches devices the slug NAMES. It
+structurally cannot catch two other kinds, both found by probing the first delivered deck by hand:
+
+1. *Devices declared only in prose.* `scenario-results-chassis` says nothing about donuts in its
+   slug, while its replication_rules name a multi-ring donut with a centre total as the family's
+   shared cost device. The deck drew none. No slug predicate will ever see that.
+2. *Conjunctions.* `pill-banner-diagnosis-recap` wants a banner that is a rounded pill. Checked
+   token-wise, `pill` passes on any roundrect anywhere and `banner` passes on any wide filled
+   band, so a plain rectangular band under unrelated rounded cards satisfies both — and the
+   family's actual device is absent.
+
+Hand-probing put true drift on that deck at 6 of 12 slides; this file reports 4. Treat a clean run
+as "no slug-named device is missing", never as "the deck honours its specs". Closing the gap needs
+the generator to declare its chassis (`chassis.py`) so the built deck can be checked against the
+devices its author actually intended, rather than against the handful the slug happens to name.
+
 Usage:
     python workflows/generation/conformance.py <deck>.pptx.json [--verbose]
 """
@@ -84,17 +100,42 @@ def _grid_like(shapes, cols):
     return len(xs) >= cols and len(ys) >= 2
 
 
+def _rail(shapes):
+    """A colour rail is a filled edge-hugging band taller than it is wide."""
+    for s in shapes:
+        b, f = s.get("xywh_pct"), s.get("fill")
+        if b and f and (b[0] < 4 or b[0] + b[2] > 96) and b[3] > 40 and b[2] < 12:
+            return True
+    return False
+
+
+def _banner(shapes):
+    """A banner spans most of the canvas width as a filled band."""
+    return any(s.get("fill") and s.get("xywh_pct") and s["xywh_pct"][2] > 70
+               and s["xywh_pct"][3] < 20 for s in shapes)
+
+
 ARRANGEMENT_TRAITS = {
     "quadrant": lambda sh: _grid_like(sh, 2),
     "matrix": lambda sh: _grid_like(sh, 2),
     "grid": lambda sh: _grid_like(sh, 2),
+    # These three were in UNCHECKABLE and should not have been. Removing them from the blind spot
+    # doubled the measured drift on the first delivered deck, from 3 of 12 slides to 6: a
+    # `color-rail` family with no rail, a `pill-banner` family with no banner, a
+    # `scenario-results-chassis` whose declared cost device is a multi-ring donut and which drew
+    # none. Every one of those passed the checker while missing the family's identity, which is
+    # worse than not checking at all — it reads as a clean bill of health.
+    "rail": _rail,
+    "banner": _banner,
+    "stack": lambda sh: sum(1 for s in sh if s.get("fill") and s.get("xywh_pct")
+                            and s["xywh_pct"][2] > 25) >= 3,
 }
 # Vocabulary that is real but carries no mechanical test — reported, never guessed.
 UNCHECKABLE = {
-    "dashboard", "pitch", "hero", "plain", "nav", "evidence", "dense", "closer", "banner",
-    "band", "persona", "diagram", "card", "stack", "research", "financial", "feature",
+    "dashboard", "pitch", "hero", "plain", "nav", "evidence", "dense", "closer",
+    "band", "persona", "diagram", "card", "research", "financial", "feature",
     "chassis", "benefit", "appendix", "annotated", "timeline", "suite", "brief", "block",
-    "segment", "pair", "anchored", "shared", "compression", "invert", "split", "rail",
+    "segment", "pair", "anchored", "shared", "compression", "invert", "split",
 }
 
 
