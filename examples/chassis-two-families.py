@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(r"C:\Users\soura\Documents\SlideForge\workflows\generation")))
-from chassis import banner, chevron_strip, connector, container, pill_header, rule  # noqa: E402
+from chassis import (banner, chevron_strip, connector, container, declare,  # noqa: E402
+                     pill_header, rule)
 
 OUT = Path(r"C:\Users\soura\AppData\Local\Temp\claude\c--Users-soura-Documents-SlideForge"
            r"\7d78d939-3139-4bb0-b33c-7f3faf65f382\scratchpad\s4s8.pptx.json")
@@ -28,7 +29,6 @@ CH4 = {
                       "h": 4.6},
     "banner": {"fill": PLUM, "text": W, "size_pt": 14},          # replication_rule 1
     "pill": {"shape": "roundrect", "size_pt": 12, "text": W},
-    "connector": {"dash": None, "width_pt": 1.4},                # thin rule dividers, solid
     "container": {"shape": "rect", "fill": TINT_P, "line_pt": 1.0},
     "rule": {"width_pt": 0.9, "dash": None},
 }
@@ -97,8 +97,6 @@ CH8 = {
     "_family": "dashed-outline-persona-dashboard",
     "container": {"shape": "roundrect", "dash": "dash", "line_color": DASH_INK, "line_pt": 1.3},
     "pill": {"shape": "rect", "size_pt": 12, "text": INK},
-    "connector": {"dash": "dash", "width_pt": 1.1},
-    "rule": {"width_pt": 0.9, "dash": "dash"},
 }
 sh8 = [{"shape_type": "textbox", "name": "sec-slide-title/claim", "xywh_pct": [4, 5.5, 92, 7.5],
         "text": {"align": "center", "v_align": "middle", "wrap": True, "runs": [
@@ -173,6 +171,7 @@ json.dump({"contract": "pptx-json/v0",
                                "review_rationale": "confidence 0.62, single-source; adopted for "
                                                    "its centrepiece-diagram-plus-rationale-column "
                                                    "structure, which is exactly this argument.",
+                               "chassis": declare(CH4),
                                "blocks": ["blk.section-header-chip.001"]}, "shapes": sh4},
                {"design_ref": {"spec_id": "spec.customer-persona.dashed-outline-persona-dashboard.001",
                                "purpose": "stakeholder-map", "tier": "review",
@@ -180,6 +179,7 @@ json.dump({"contract": "pptx-json/v0",
                                                    "dashed containers keep four parallel "
                                                    "stakeholders visually equal, which a filled "
                                                    "card grid does not.",
+                               "chassis": declare(CH8),
                                "blocks": ["blk.persona-card.001"]}, "shapes": sh8}]},
           open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(f"wrote {OUT}  (s4: {len(sh4)} shapes, s8: {len(sh8)} shapes)")

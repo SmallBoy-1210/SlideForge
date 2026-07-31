@@ -31,10 +31,23 @@ structurally cannot catch two other kinds, both found by probing the first deliv
    band, so a plain rectangular band under unrelated rounded cards satisfies both — and the
    family's actual device is absent.
 
-Hand-probing put true drift on that deck at 6 of 12 slides; this file reports 4. Treat a clean run
-as "no slug-named device is missing", never as "the deck honours its specs". Closing the gap needs
-the generator to declare its chassis (`chassis.py`) so the built deck can be checked against the
-devices its author actually intended, rather than against the handful the slug happens to name.
+Hand-probing put true drift on that deck at 6 of 12 slides; the slug pass reports 4.
+
+**That gap is why `design_ref.chassis` exists, and why it is the authoritative check.** When a
+generator declares its devices (`chassis.declare()`), each device stamps `meta.device` on the
+shapes it draws, and `check_chassis` requires every declared device to appear with its declared
+parameters. All three failure classes the slug method misses are then caught, verified against the
+real artifacts:
+
+- *prose-only device* — a `cost_device: {shape: donut}` a slug never mentions is reported missing;
+- *conjunction* — `banner: {shape: roundrect}` drawn as a plain rect reports
+  "declared shape 'roundrect', drew ['rect']";
+- *parameter evaporation* — `container: {dash: dash}` rendered solid reports
+  "declared dash 'dash', drew solid", which is precisely the add_line bug that shipped silently.
+
+Slides carrying a chassis use that path; slides without one fall back to the slug pass, so decks
+built before this still get the weaker check rather than none. Treat a clean *slug* run as "no
+slug-named device is missing" — only a clean *chassis* run means the deck drew what it claimed.
 
 Usage:
     python workflows/generation/conformance.py <deck>.pptx.json [--verbose]
@@ -193,6 +206,56 @@ def check_slide(shapes, fm):
     return missing, ok, unchecked
 
 
+def check_chassis(shapes, chassis):
+    """Verify a built slide against the chassis its generator declared.
+
+    This is the authoritative check; the slug pass below is a fallback for decks predating it.
+    It is stronger in exactly the two places the slug method fails:
+
+    - A device named only in a family's prose is still checked, because the author had to declare
+      it in the chassis to draw it at all.
+    - Conjunctions hold. A chassis saying `banner: {shape: "roundrect"}` is satisfied only by a
+      shape stamped `device: banner` that is actually a roundrect, so a plain rectangular band
+      beside unrelated rounded cards no longer passes.
+
+    Returns (missing[], undefined[], mismatched[]).
+    """
+    drawn = {}
+    for s in shapes:
+        dev = (s.get("meta") or {}).get("device")
+        if dev:
+            drawn.setdefault(dev, []).append(s)
+    missing, undefined, mismatched = [], [], []
+    for dev, cfg in (chassis or {}).items():
+        if cfg == "undefined":
+            undefined.append(dev)
+            continue
+        got = drawn.get(dev)
+        if not got:
+            missing.append(dev)
+            continue
+        if not isinstance(cfg, dict):
+            continue
+        # Declared parameters must survive into the artifact. `dash` is checked explicitly
+        # because it was silently dropped on connectors for every deck built before it was
+        # fixed — declaring a device is worthless if its defining parameter evaporates.
+        want_shape = cfg.get("shape")
+        if want_shape and not any(s.get("shape_type") == want_shape for s in got):
+            mismatched.append(f"{dev}: declared shape {want_shape!r}, drew "
+                              f"{sorted({s.get('shape_type') for s in got})}")
+        if cfg.get("dash") and not any((s.get("line") or {}).get("dash") for s in got):
+            mismatched.append(f"{dev}: declared dash {cfg['dash']!r}, drew solid")
+        for key in ("color", "fill", "line_color", "active_fill"):
+            want = cfg.get(key)
+            if not isinstance(want, str) or not want.startswith("#"):
+                continue
+            seen = {str(s.get("fill", "")).upper() for s in got}
+            seen |= {str((s.get("line") or {}).get("color", "")).upper() for s in got}
+            if want.upper() not in seen:
+                mismatched.append(f"{dev}: declared {key} {want}, not present in what it drew")
+    return missing, undefined, mismatched
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("deck")
@@ -204,7 +267,24 @@ def main():
     lines, offenders = [], 0
 
     for i, sl in enumerate(doc["slides"], 1):
-        spec_id = (sl.get("design_ref") or {}).get("spec_id", "")
+        ref = sl.get("design_ref") or {}
+        spec_id = ref.get("spec_id", "")
+        declared = ref.get("chassis")
+        if declared:
+            miss, undef, bad = check_chassis(sl["shapes"], declared)
+            if miss or undef or bad:
+                offenders += 1
+                lines.append(f"s{i}  CHASSIS DRIFT  {spec_id}")
+                for d in miss:
+                    lines.append(f"       declared device '{d}' was never drawn")
+                for d in undef:
+                    lines.append(f"       device '{d}' left undefined — the family declares it "
+                                 f"and this slide draws nothing for it")
+                for m in bad:
+                    lines.append(f"       {m}")
+            elif a.verbose:
+                lines.append(f"s{i}  ok     chassis: {', '.join(sorted(declared))}")
+            continue
         if spec_id not in fams:
             lines.append(f"s{i}  {spec_id or '(no design_ref)'} — not a library family, skipped")
             continue

@@ -79,7 +79,7 @@ def frame(ch, sec="sec-frame"):
     return [{"shape_type": "rect", "name": f"{sec}/border",
              "xywh_pct": f.get("inset_box", [0.8, 0.8, 98.4, 98.4]),
              "line": {"color": f["color"], "width_pt": f.get("width_pt", 6.0)},
-             "underlay": True, "meta": {"section_id": sec}}]
+             "underlay": True, "meta": {"section_id": sec, "device": "frame"}}]
 
 
 def nav_strip(ch, labels, active, y=3.4, sec="sec-nav-tabs"):
@@ -96,7 +96,7 @@ def nav_strip(ch, labels, active, y=3.4, sec="sec-nav-tabs"):
                         {"text": labels[i] if i < len(labels) else f"{i+1:02d}",
                          "size_pt": n.get("size_pt", 12), "bold": i == active,
                          "color": n.get("text", "#FFFFFF")}]},
-                    "chrome": True, "meta": {"section_id": sec}})
+                    "chrome": True, "meta": {"section_id": sec, "device": "nav_strip"}})
     return out
 
 
@@ -114,7 +114,7 @@ def chevron_strip(ch, labels, active, y=3.4, sec="sec-nav-tabs"):
                     "text": {"align": "center", "v_align": "middle", "runs": [
                         {"text": lab, "size_pt": c.get("size_pt", 12), "bold": i == active,
                          "color": c.get("text", "#FFFFFF")}]},
-                    "chrome": True, "meta": {"section_id": sec}})
+                    "chrome": True, "meta": {"section_id": sec, "device": "chevron_strip"}})
     return out
 
 
@@ -127,7 +127,7 @@ def banner(ch, text, box, sec="sec-key-message"):
              "text": {"align": b.get("align", "left"), "v_align": "middle", "wrap": True,
                       "runs": [{"text": "  " + text, "size_pt": b.get("size_pt", 14),
                                 "bold": True, "color": b.get("text", "#FFFFFF")}]},
-             "meta": {"section_id": sec}}]
+             "meta": {"section_id": sec, "device": "banner"}}]
 
 
 def pill_header(ch, name, box, label, color, sec):
@@ -139,7 +139,7 @@ def pill_header(ch, name, box, label, color, sec):
              "text": {"align": "left", "v_align": "middle", "runs": [
                  {"text": "  " + label, "size_pt": p.get("size_pt", 12), "bold": True,
                   "color": p.get("text", "#FFFFFF")}]},
-             "meta": {"section_id": sec, "block": "blk.section-header-chip.001"}}]
+             "meta": {"section_id": sec, "block": "blk.section-header-chip.001", "device": "pill"}}]
 
 
 def connector(ch, name, frm, to, color, sec):
@@ -147,7 +147,7 @@ def connector(ch, name, frm, to, color, sec):
     c = _need(ch, "connector")
     return [{"shape_type": "line", "name": name, "from_pct": frm, "to_pct": to,
              "line": {"color": color, "width_pt": c.get("width_pt", 1.5), "dash": c.get("dash")},
-             "meta": {"section_id": sec}}]
+             "meta": {"section_id": sec, "device": "connector"}}]
 
 
 def container(ch, name, box, runs, color, sec, block="blk.insight-card.001"):
@@ -161,7 +161,7 @@ def container(ch, name, box, runs, color, sec, block="blk.insight-card.001"):
          "line": {"color": c.get("line_color") or color, "width_pt": c.get("line_pt", 1.2),
                   "dash": c.get("dash")},
          "text": {"align": "left", "v_align": "top", "wrap": True, "runs": runs},
-         "meta": {"section_id": sec, "block": block}}
+         "meta": {"section_id": sec, "block": block, "device": "container"}}
     if c.get("fill"):
         s["fill"] = c["fill"]
     return [s]
@@ -172,4 +172,31 @@ def rule(ch, name, x0, x1, y, color, sec):
     r = _need(ch, "rule")
     return [{"shape_type": "line", "name": name, "from_pct": [x0, y], "to_pct": [x1, y],
              "line": {"color": color, "width_pt": r.get("width_pt", 0.9), "dash": r.get("dash")},
-             "meta": {"section_id": sec}}]
+             "meta": {"section_id": sec, "device": "rule"}}]
+
+
+def declare(ch):
+    """The JSON-safe chassis to embed in a slide's `design_ref.chassis`.
+
+    This is what makes a deck self-verifying. `conformance.py` reads it and requires that every
+    device declared here actually appears in the built shapes, with its declared parameters — a
+    far stronger test than guessing devices from the family slug, which sees only the words that
+    happen to be in the name and cannot express a conjunction like "a banner that is a pill".
+
+    Devices left `None` are emitted as `undefined` rather than dropped, so an unfinished chassis
+    is visible in the artifact instead of looking like a family with fewer devices.
+
+    **A chassis is a claim about THIS slide, not a catalogue of the family's vocabulary.** Declare
+    only the devices this slide draws; conformance requires every one of them to appear. The first
+    run of the chassis check failed both worked examples for exactly this — they declared a
+    `connector` device neither slide used. That is the check earning its keep: a device you named
+    and did not draw is either a device you forgot to draw, or a claim you should not have made.
+    If a family device has no place on this slide, leaving it out is the honest signal, and worth
+    a moment's thought about whether the family still fits.
+    """
+    out = {}
+    for k, v in ch.items():
+        if k.startswith("_"):
+            continue
+        out[k] = "undefined" if v is None else v
+    return out
