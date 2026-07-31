@@ -1,0 +1,66 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p042
+source_id: src.finance-exchequer-iima-netmeds
+page: 42
+slide_archetype: risk-mitigation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Sonnet pass-2 review agrees with pass-1: fourth slide in the p039-046 risk-mitigation matrix sequence ("Stranding/abandonment risk"), same template, no reclassification needed.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck navigation tab strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'top-band'
+    section_purpose: 'Confirms deck position within the Network Mobilization section.'
+    expected_content_type: '7 section labels with chevron separators + 3-segment colour progress bar'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-title
+    section_name: 'Risk-analysis title banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'top-band'
+    section_purpose: 'State the topic scope of the section-level risk analysis as a full-width banner heading, identical wording to the rest of the p039-046 sequence.'
+    expected_content_type: 'Single-line, full-sentence topic headline in white text on a solid teal band'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-risk-table
+    section_name: 'Risk/mitigation matrix'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'center'
+    section_purpose: 'Present "Stranding/abandonment risk" (demand side fears losing offers, supply side fears weak retention) alongside severity reads and a paired mitigation-strategy row.'
+    expected_content_type: '2-row x 5-column grid: risk name, demand-side impact text, supply-side impact text, two colour-coded severity cells (Low/Medium/High), then a mitigation row repeating the same column structure'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A vertical rotated pill tag ("Internal") sits to the left of the table - first "Internal"-tagged slide in the sequence, following two "External" slides'
+      - 'Severity cells: High (recent years) / Medium (initial years)'
+      - 'Supply-side mitigation cell contains a nested sub-bulleted list (three short reasons) rather than plain prose - a variant of the mitigation cell''s usual paragraph form'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; top-band: full-width teal title banner; body: bordered 5-column matrix table with a rotated category-tag pill to its left'
+  reading_flow: 'Nav strip, then title banner, then left-to-right across the table header row, then top-to-bottom through the risk row and the mitigation row'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1AA3A3 (title band + table header teal)'
+    - '#E8607A (high-impact red/coral)'
+    - '#F2C230 (medium-impact amber/gold)'
+    - '#D8F1F0 (mitigation-row pale-mint fill)'
+    - '#FFFFFF (risk-row white fill)'
+  fonts: 'Sans-serif throughout; bold for the table header row and the risk name, regular weight for narrative cells'
+  spacing_rhythm: 'Table cells use generous internal padding; two-row structure separated only by fill-colour change'
+  icon_style: 'None'
+  chart_treatments: 'Severity communicated purely through solid cell-fill colour (a mini heat-map), no chart/axis'
+candidate_block_schemas:
+  - 'Risk/mitigation matrix block (same as p039-041)'
+  - 'Rotated vertical category-pill tag (External/Internal) placed left of the table'
+  - 'Nested sub-bullet list inside a mitigation cell - a text-density variant of the standard prose mitigation cell'
+family_hints:
+  - 'Same dominant risk-mitigation matrix family as p039-041/p043-046'
+quality_flags: []

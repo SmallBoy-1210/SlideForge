@@ -1,0 +1,101 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p011
+source_id: src.marketing-asian-paints-canvas-2024
+page: 11
+slide_archetype: solution-overview
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: 'Reclassified from recommendation on render review, mirroring the p009 correction:
+    title reads ''IDEA 2/4: Self-Help Kiosks'' — a naming/kicker label for the second of four
+    parallel concept pitches, not an imperative claim sentence. Layout is the identical
+    5-zone solution-overview composition as p009 (title, problem-solution chain, hero mockup,
+    persona quote cluster, benefit tiles). Kept recommendation as secondary since the slide
+    still implicitly argues for the idea.'
+sections:
+  - section_id: sec-idea-title
+    section_name: 'Idea name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Names concept 2 of 4 and its one-line label.'
+    expected_content_type: 'short bold-italic title phrase with idea counter (''IDEA 2/4: ...'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical white bold italic on red-orange banner treatment as p009/p013/p014.'
+  - section_id: sec-problem-solution-chain
+    section_name: 'Problem-to-goal reasoning chain'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'upper-band (below title)'
+    section_purpose: 'Explains the customer hesitation problem, the kiosk fix, the accessibility goal, and the desired foot-traffic/experience outcome.'
+    expected_content_type: '4 short prose boxes linked by arrow connectors'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same peach-box, yellow-chevron treatment as p009''s equivalent section.'
+  - section_id: sec-hero-mockup
+    section_name: 'Kiosk-in-mall hero image'
+    section_archetype: hero-visual
+    parent_slide_archetype: solution-overview
+    relative_position: left-half
+    section_purpose: 'Establishes the physical form and setting of the kiosk concept with a photoreal mall-atrium scene.'
+    expected_content_type: 'full-bleed photoreal image of a customer interacting with a branded kiosk in a shopping mall'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Black-bordered rectangular frame, same treatment as p009''s hero image; kiosk screen shows a sample interior-design render and shade swatches.'
+  - section_id: sec-main-attractions
+    section_name: 'Customer-voice quote cluster'
+    section_archetype: persona-card
+    parent_slide_archetype: solution-overview
+    relative_position: center-right
+    section_purpose: 'Voices customer reasons for liking the kiosk''s convenience and low-commitment exploration, radiating from one illustrated persona.'
+    expected_content_type: 'illustrated persona (male, business-casual) with 4 radiating first-person quote callouts under a purple header'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Quote bubbles are the same red rounded-rectangle shape as p009; persona differs (male vs. female) between the two idea slides.'
+  - section_id: sec-customer-benefits
+    section_name: 'Benefit-pill row'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'lower-right (bottom-strip of right column)'
+    section_purpose: 'States the concrete customer-facing payoffs of the kiosk idea.'
+    expected_content_type: 'icon + short caption, 3 parallel tiles in different accent colors'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Always 3 tiles (magenta / orange / pink), matching p009''s benefit-row pattern exactly.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: idea title; upper-band: 4-box problem-solution-goal chain; left-half: hero photo of kiosk in mall; center-right: persona quote cluster under purple header; lower-right: 3-tile benefit row under purple header'
+  reading_flow: 'top-to-bottom banner then chain, then left-to-right between hero image and stacked right column'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#EE3A21 (title banner red-orange)'
+    - '#F9C89A (problem-chain peach box)'
+    - '#5B1F8C (purple section headers)'
+    - '#E8443D (quote-bubble red)'
+    - '#F14FA0 (magenta benefit tile)'
+    - '#F9B233 (orange/yellow benefit tile)'
+  fonts: 'sans-serif throughout; bold italic uppercase title banner, regular body text, bold benefit captions'
+  spacing_rhythm: 'even 4-across grid in the reasoning chain; generous padding around the hero photo; tight 3-up benefit grid'
+  icon_style: 'flat 2-color vector icons in circular badges (compass/decision/thumbs-up), same family as p009'
+  chart_treatments: 'not applicable — no charts on this page'
+candidate_block_schemas:
+  - '4-step problem-solution-goal-benefit chain: peach boxes linked by solid yellow chevron arrows, fixed count of 4'
+  - 'persona speech-bubble quote cluster: central illustrated figure with radiating red quote callouts'
+  - '3-up benefit tile row: icon + colored-background caption, one purple section header above'
+family_hints:
+  - 'Identical 5-zone solution-overview composition reused verbatim from p009 with new imagery/personas — strong evidence of a repeatable slide template within this deck'
+  - 'Purple horizontal section-header bars used consistently for sub-headings'
+quality_flags:
+  - classification-revised-sonnet-pass2

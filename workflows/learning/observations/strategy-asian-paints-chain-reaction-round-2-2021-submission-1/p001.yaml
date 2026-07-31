@@ -1,0 +1,84 @@
+observation_id: 'obs.strategy-asian-paints-chain-reaction-round-2-2021-submission-1.p001'
+source_id: 'src.strategy-asian-paints-chain-reaction-round-2-2021-submission-1'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook title slide with competition logo (Chain Reaction), deck opener position, large central title ''The Incredibles'', team member names and credentials, sparse background content, decorative network visualizations. Verified against render on sonnet-pass2 extraction; no reclassification needed.'
+sections:
+  - section_id: 'sec-logo-lockup'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left corner'
+    section_purpose: 'Identifies the sponsoring brand (asianpaints) and the competition (Chain Reaction) at the deck opener.'
+    expected_content_type: 'two-mark logo lockup: asianpaints swirl mark plus wordmark, stacked beside a chain-link icon and ''CHAIN REACTION'' wordmark'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Both marks sit together in a single top-left lockup rather than opposite corners.'
+  - section_id: 'sec-slide-title'
+    section_name: 'Team Name Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center (upper-middle)'
+    section_purpose: 'States the presenting team''s chosen name as the slide''s single focal text.'
+    expected_content_type: 'short bold phrase, 1-3 words'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rendered bold, centered, in the deck''s red accent color against the light background — the largest and highest-contrast text on the page.'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Team Member Credentials'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center (lower-middle)'
+    section_purpose: 'Names each team member with their internship and academic affiliation to establish credibility.'
+    expected_content_type: 'name + parenthetical (internship, college) per line'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Bold italic sans-serif, one line per member, no photos or avatars present — text-only attribution.'
+      - '3 members listed; count flexes with team size.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Decorative Network/Growth Illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-strip (full-width, extending to right edge)'
+    section_purpose: 'Sets an analytics/growth tone via decorative imagery rather than carrying any data or argument.'
+    expected_content_type: 'illustrative low-poly triangle mesh network plus a stylized bar-and-line combo chart, no axis labels or data values'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The bar/line chart shape is purely decorative (no labeled axes, no legend, no values) — do not read it as an evidence-block or chart-zone.'
+      - 'Orange-to-red low-poly mesh sweeps diagonally from bottom-left, culminating in the chart illustration at bottom-right.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: logo lockup | center: title above team-member list | bottom-strip sweeping to right edge: decorative mesh + chart hero art'
+  reading_flow: 'top-left logo, then centered title, then team names beneath, then eye drawn diagonally to the decorative bottom-right illustration'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#E5E5E5 to #FFFFFF light gray-to-white background gradient'
+    - '#E31E24 bold red title text and asianpaints ''paints'' wordmark accent'
+    - '#000000 body/credential text'
+    - '#F5A623 orange and #6B2C91 purple mesh-network accents (asianpaints brand palette)'
+  fonts: 'sans-serif throughout; title bold ~28-32pt in red; credential lines bold italic ~16-18pt in black'
+  spacing: 'generous whitespace; sparse composition with all text content confined to the vertical center third'
+  icon_style: 'no discrete icons; decorative low-poly triangle/node mesh functions as the sole graphic device'
+  chart_treatments: 'one decorative bar-and-line combo illustration embedded in the hero mesh — stylistic only, no data encoded'
+candidate_block_schemas:
+  - 'combined single-corner logo lockup (asianpaints mark + Chain Reaction wordmark stacked together in one top-left zone, not opposite-corner pair)'
+  - 'decorative low-poly triangular mesh network culminating in a stylized bar/line chart illustration, used as title-slide hero art with no data values or axis'
+family_hints:
+  - 'red as the primary title/accent color, consistent with asianpaints brand red'
+  - 'bold italic sans-serif used for credential/attribution lines'
+  - 'low-poly triangle mesh in orange/purple/red as a recurring brand-texture motif'
+  - 'single combined top-left logo lockup rather than split opposite-corner branding'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

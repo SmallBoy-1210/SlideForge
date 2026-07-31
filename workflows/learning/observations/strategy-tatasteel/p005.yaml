@@ -1,0 +1,98 @@
+observation_id: obs.strategy-tatasteel.p005
+source_id: src.strategy-tatasteel
+page: 5
+slide_archetype: 'candidate:use-case-mapping'
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  escalation_reason: 'New candidate archetype proposed (per escalation ladder, any candidate: goes to orchestrator regardless of score). Judged against the ''artefact vs genuine purpose'' standard requested: this is NOT a topic-domain restatement — its distinguishing signal is a specific compositional pattern (an annotated exploded-product diagram with percentage-quantified zone callouts + a color-coded threat/opportunity legend + parallel component-by-component rationale tables) that recurs as this deck''s own explicit nav-tab category (''Use-Case Mapping'', active and content-consistent here, unlike p004 where the same tab was active but content mismatched). Recommend orchestrator evaluate for promotion; do not treat as decided.'
+  rationale: 'Primary changed from pass-1''s solution-overview to candidate:use-case-mapping: the slide''s entire purpose is mapping a solution (Giga-casting / AM Steel) onto specific car components with quantified applicability (%), not pitching/naming the solution as a big idea (no product-name framing or pillar structure, which would indicate solution-overview) — that purpose is now secondary. NOTE FOR ORCHESTRATOR: the task brief attributed a ''candidate:use-case-mapping'' pass-1 proposal to p003 of this source, but p003''s render (market-sizing + method-comparison table) shows no use-case-mapping signal at all; this pattern is unambiguously present on p005 instead, where the stored pass-1 record already carried an (unprefixed) secondary_archetype: use-case-mapping. Likely a page-attribution error upstream of this extraction pass — flagging rather than silently correcting, since it affects which page anchors the candidate''s evidence.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: 'candidate:use-case-mapping'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress; 4th tab (''Use-Case Mapping'') active, correctly matching this slide''s content (contrast p004).'
+    expected_content_type: '6-segment chevron strip, 1 active'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-legend
+    section_name: 'Threat/opportunity color legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: 'candidate:use-case-mapping'
+    relative_position: 'top-left'
+    section_purpose: 'Define the red/green color coding used across the car-diagram callouts.'
+    expected_content_type: '2 color-swatch + label pairs'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-case-studies
+    section_name: 'Case studies (Porsche, VW)'
+    section_archetype: evidence-block
+    parent_slide_archetype: 'candidate:use-case-mapping'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Ground the AM-steel applicability claim with real-world OEM precedents.'
+    expected_content_type: '2 brand logos + short precedent descriptions'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-car-diagram-callouts
+    section_name: 'Annotated car cutaway with zone callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: 'candidate:use-case-mapping'
+    relative_position: 'center (full width, spanning left/right callout columns)'
+    section_purpose: 'Map Giga-casting replacement threat vs. AM-steel opportunity onto specific physical car zones, each quantified by % of the zone''s value.'
+    expected_content_type: 'translucent exploded-view car image + 4 labeled callout groups (Front Structure, Rear Structure, Cabin & Mid-Body, Battery Pack), each with 2-4 component boxes carrying a % figure and red/green fill'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Considered blk.issue-tree.001 for the leader-line connectors from callout boxes to the car image, but rejected: there is no root statement or parent-child logical decomposition — these are spatial pointer callouts onto an image (textbook annotation-layer), not an argument tree.'
+      - 'No existing block_id matches this exploded-diagram-plus-quantified-callout pattern; recorded as a candidate_block_schema below.'
+  - section_id: sec-rationale-tables
+    section_name: 'Component-by-component rationale (Giga-Casting vs AM)'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: 'candidate:use-case-mapping'
+    relative_position: 'bottom-half'
+    section_purpose: 'Justify, component by component, why Giga-Casting fits some zones and AM Steel fits others.'
+    expected_content_type: '2-column (Component/Area, Reason) tables, one for each method, ~4-5 rows each'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Vertical rotated rail label (''Rationality GIGA Vs AM'') on the left edge repeats the vertical-rail variant of blk.section-header-chip.001 seen on p002''s left panel.'
+      - '2 fixed rationale tables (Giga-Casting works / AM works better), the latter visually split across two sub-tables for column-width reasons — still one repeated pattern, count = 2 methods.'
+quality_flags: ['pass1-content-mismatch-corrected']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Chevron nav top. Upper region (dashed-border outer frame): legend top-left, case-studies box below it, center = translucent car cutaway with 4 labeled callout groups surrounding it (Front/Rear Structure, Cabin & Mid-Body, Battery Pack). Lower half (separate dashed frame): vertical rail label on the left, 3 side-by-side rationale tables to its right.'
+  reading_flow: 'Nav -> legend -> case studies -> car diagram callouts (clockwise: front -> rear -> cabin -> battery) -> down to rationale tables (left-to-right).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#F4A0A0 (high-threat red-pink callout fill)'
+    - '#B7E4A0 (AM-opportunity green fill)'
+    - '#5B2C8C (purple header bars/arrow-chip shapes)'
+    - '#E8D4F5 (light lavender table rows)'
+  fonts: 'Bold sans-serif for zone headers and % figures (largest numerals in the callouts); regular sans for rationale text.'
+  spacing_rhythm: 'Dashed outer frames grouping the upper diagram section and lower rationale-table section separately; consistent purple arrow-chip headers reused from p002/p003/p004.'
+  icon_style: 'Two brand logos (Porsche, VW) as photographic/vector marks; no pictogram icons elsewhere on this slide.'
+  chart_treatments: 'No charts; a technical cutaway/exploded product illustration serves as the diagram base, annotated with percentage-labeled callout boxes.'
+candidate_block_schemas:
+  - 'Exploded/cutaway product diagram with quantified, color-coded zone callout boxes connected by leader lines — a distinct annotation pattern not yet in the block library.'
+family_hints:
+  - 'Purple arrow-chip headers (''REAR STRUCTURE'', ''Why Giga-Casting will work'') continue the section-header-chip grammar seen throughout this deck, now in an arrow/chevron silhouette variant.'
+  - 'This slide is the strongest candidate:use-case-mapping evidence in the source; see escalation_reason for the page-attribution discrepancy vs. the task brief.'

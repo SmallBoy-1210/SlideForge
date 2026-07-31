@@ -1,0 +1,105 @@
+observation_id: 'obs.others-pwc.p002'
+source_id: 'src.others-pwc'
+page: 2
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: red key-message-banner states the diagnostic frame (''Eight Actionable Steps... AI Enhancing Four Key Areas''). Left is a planetary-boundaries radial diagram showing current-state breaches (situational/current-state analysis, not a recommendation). Centre column categorises the breaches into ''5 Overarching Levers''; right column expands these into 8 concrete action steps, 4 tagged with a small purple ''AI'' badge. Purpose is establishing the sustainability problem landscape and where AI can help -- diagnostic framing, no single prescribed action yet. Classification confirmed unchanged.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'left: framework-diagram-zone'
+  - 'center-right: option-column'
+  - 'right: annotation-layer'
+  - 'bottom: source-footnote-strip'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Diagnostic headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States the slide''s framing claim: 8 actionable sustainability steps, 4 AI-enhanceable.'
+    expected_content_type: 'Full-width two-line bold claim on red background'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-planetary-wheel'
+    section_name: 'Planetary boundaries radial diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third'
+    section_purpose: 'Shows the current-state breach of planetary safety boundaries as situational evidence for the diagnosis.'
+    expected_content_type: 'Radial/rose diagram with 9 labelled wedges, colour-graded from green (safe) to red (breached), plus a supporting blue callout box above and a citation line below'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Known scientific ''planetary boundaries'' framework diagram -- treat as framework-diagram-zone (labelled structure encoding a relationship/status), not a plain data chart.'
+  - section_id: 'sec-levers-list'
+    section_name: 'Five overarching levers'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center (cols 4-5)'
+    section_purpose: 'Categorises the boundary problems into 5 overarching intervention levers, bridging wheel-diagram evidence to the action-step list.'
+    expected_content_type: '1 header box + 5 stacked labelled blue boxes'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Not an option-column: these are sequential categorisation stages feeding an arrow to the right, not parallel alternatives being compared.'
+  - section_id: 'sec-action-steps'
+    section_name: 'Eight action steps'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-third'
+    section_purpose: 'Expands the 5 levers into 8 concrete action steps; green rows are those AI can catalyse.'
+    expected_content_type: '1 header box + 8 stacked labelled boxes, 4 in green'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-ai-badges'
+    section_name: 'AI-enabled step badges'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-third (overlay, top-right corner of 4 boxes)'
+    section_purpose: 'Flags which of the 8 action steps are AI-enhanceable.'
+    expected_content_type: 'Small purple square tag reading ''AI'', attached to 4 of the 8 action-step boxes'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-source-footnote'
+    section_name: 'Source citation'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-left corner'
+    section_purpose: 'Cites the data source for the planetary-boundaries diagram.'
+    expected_content_type: 'Small italic ''Source: ...'' line'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Full-width red banner top. Below, three roughly equal columns: left = planetary-boundaries wheel with a blue callout above and source line below; centre = ''5 Overarching Levers'' header + 5 stacked boxes; right = ''8 action steps'' header + 8 stacked boxes (4 green, 4 light blue) with small purple AI tags, linked to the centre column by a grey arrow.'
+  reading_flow: 'Banner -> left wheel (current-state evidence) -> centre levers -> arrow -> right action steps -> AI badges -> source line at bottom.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#C00000 (red banner)'
+    - '#4472C4 (blue callout boxes)'
+    - '#9DC3E6 (light blue action-step boxes)'
+    - '#70AD47 (green AI-enabled action-step boxes)'
+    - 'radial wedge gradient from green (safe) through orange to red (breached)'
+    - '#7030A0 (purple AI tag)'
+  fonts:
+    - 'Sans-serif throughout; banner text bold white on red'
+    - 'Box headers white bold on blue; box body dark text on light fills'
+  spacing_rhythm: 'Three-column grid with consistent box heights and even vertical stacking rhythm in centre/right columns.'
+  icon_style: 'No icons; diagram relies on colour-coded geometry (wedges, boxes, arrow).'
+  chart_treatments: 'Radial/rose diagram with an implicit radial axis (''increasing risk''), colour-graded fill by boundary status.'
+candidate_block_schemas:
+  - 'Categorisation-cascade block: wedge/evidence diagram -> categorised lever list -> arrow -> expanded action-step list, 3 columns wide.'
+  - 'Small square corner-badge annotation tag (''AI'') attachable to any list box to flag AI relevance -- recurs across pp.2-9 of this deck.'
+family_hints:
+  - 'Red PwC banner is the fixed slide-title/key-message block reused across the deck.'
+  - 'Blue-family colour-coding (dark blue headers, light blue boxes, green = AI highlight) used consistently for structured list content.'
+quality_flags: []

@@ -1,0 +1,75 @@
+observation_id: obs.test5.p011
+source_id: src.test5
+page: 11
+slide_archetype: recommendation
+classification:
+  confidence: 0.87
+  classified_by: haiku-pass1
+  rationale: 'Scenario comparison results across all four options (AS-IS, 1, 2, 3) with comprehensive cost table and cost curve showing optimal point at Scenario 2 (17 WHs); business recommendations on cost, mapping flexibility, sensitivity, and risk resilience drive the recommendation of Scenario 2; visually verified: key-message-banner at top, left-third shows comparison table with all scenarios (framework-diagram-zone), center shows cost curve chart with optimization annotation, right-third contains business recommendations callout box (next-step-callout)'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: Orients the audience within the deck flow, highlighting "Conclusion" as the active section.
+    expected_content_type: 6-tab horizontal strip; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-scenario-comparison-table
+    section_name: All-scenario comparison table
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: recommendation
+    relative_position: left (full height)
+    section_purpose: Lays out service-level and cost-leg parameters for all 4 scenarios side by side, with the recommended scenario visually boxed.
+    expected_content_type: 12-row x 4-column data table (Parameters vs. AS-IS/Scenario 1/2/3), one column outlined for emphasis
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Scenario 2 column is outlined with a dark border to draw the eye to the recommended option'
+  - section_id: sec-total-cost-curve
+    section_name: Total cost trend across scenarios
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: right-top
+    section_purpose: Visually confirms Scenario 2 as the cost-optimal point among the 4 options.
+    expected_content_type: Small 4-point line chart (labeled by scenario) + 1 bullet stating the optimum
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-business-recommendations
+    section_name: Business recommendations panel
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: right-bottom
+    section_purpose: States the recommended scenario and the business rationale (cost, flexibility, sensitivity, risk resilience) behind it.
+    expected_content_type: Boxed panel with a navy header ("Business Recommendations") and 4 bullets, each with a bolded lead-in phrase
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip | left (full height): 12-row x 4-column scenario comparison table | right-top: total-cost line chart | right-bottom: boxed business-recommendations panel'
+  reading_flow: 'nav strip, then left table scanned row-by-row across scenario columns, then right column top (cost curve) to bottom (recommendations)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0176B magenta pill header ("Results")'
+    - '#E1BEE7 light-purple table header row fill'
+    - '#C8E6C9 light-green alternating table row fill'
+    - '#12235A navy header bar on the recommendations panel'
+    - '#FDF3D8 cream fill for the recommendations panel body'
+  font_family_body: 'plain sans-serif; bold spans for scenario names and key figures'
+  font_family_display: 'bold sans-serif pill/panel headers, consistent with other pages'
+  weight_contrast: 'high — bold navy panel header and bolded lead-in phrases against regular recommendation body text'
+  spacing_rhythm: 'left dense data table with alternating row banding; right column two stacked blocks separated by generous whitespace'
+  icon_style: 'small up/down colored arrow glyphs beside total-cost percentage deltas in the table'
+  chart_treatment: 'small 4-point line/cost-curve chart; alternating-row comparison data table with an emphasis outline on the recommended column'
+candidate_block_schemas:
+  - 'Emphasis-outlined column within a comparison table to visually flag the recommended option'
+  - 'Boxed recommendation panel: colored header bar + bulleted body with bolded lead-ins (this deck''s only recommendation-panel instance)'
+family_hints:
+  - 'Closing analytical slide of the internal-template family; combines the comparison-table pattern from earlier scenario pages with a dedicated recommendation-panel block not seen elsewhere in the deck'
+quality_flags: []

@@ -1,0 +1,105 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-2.p006
+source_id: src.marketing-asian-paints-canvas-2020-2
+page: 6
+slide_archetype: implementation
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: go-to-market
+  rationale: 'Detailed marketing execution plan with blog content example, channel-by-channel targeting matrix, stakeholder management table with roles/challenges/costs, and sales forecasts. Shows how the GTM strategy gets executed operationally. Confirmed on visual check: cost figures, stakeholder action plans, and a channel-by-channel budget table dominate the slide - clear implementation/execution-detail signals with the go-to-market plan as the thing being executed.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-section deck navigation chevron'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Orients the reader within the deck flow, marking this slide as the Marketing Strategy section.'
+    expected_content_type: 'five arrow-chevron labels with "Marketing Strategy" highlighted gold and the rest red'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-blog-example
+    section_name: 'DIY Nautical Shelf blog content example'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'top-left'
+    section_purpose: 'Grounds the content-marketing plan in a concrete worked example of the blog format and identifies a specific execution gap (missing blog-to-product mapping) plus its fix.'
+    expected_content_type: 'blog post screenshot/mockup image + Description/USP/Missing/Solution labeled bullet breakdown'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-repeat-purchase-loop
+    section_name: 'Subscription Box Model repeat-purchase loop'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'left column, mid'
+    section_purpose: 'Shows the mechanical cycle by which an influencer-driven challenge converts into a recurring subscription purchase.'
+    expected_content_type: 'four boxes in a closed loop (New Kit Introduced, Influencer makes a creative DIY video, Influencer passes on a challenge, Consumer buys the kit and accepts the challenge) connected by curved directional arrows, captioned "Subscription Box Model / Repeat Purchase Loop"'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-expected-sales
+    section_name: 'Expected monthly sales figures'
+    section_archetype: stat-cluster
+    parent_slide_archetype: implementation
+    relative_position: 'left column, below the loop diagram'
+    section_purpose: 'Quantifies the near-term revenue expectation split by offline vs online channel.'
+    expected_content_type: 'two bold inline figures: "Expected offline monthly sales: 5-6 Lacs" and "Expected online monthly sales: 13-16 Lacs"'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stakeholder-table
+    section_name: 'Stakeholder challenges, action plan and cost table'
+    section_archetype: owner-responsibility-box
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-left'
+    section_purpose: 'Assigns each affected stakeholder group (painters, interior designers, retail shops, print media) a specific challenge, mitigating action, and monthly cost, then totals offline marketing spend.'
+    expected_content_type: 'three-column table (Stakeholders / Challenges & Action Plan / Monthly cost) with 4 rows plus an "Offline marketing cost" total row'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-channel-matrix
+    section_name: 'Digital and offline channel cost matrix'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'right two-thirds, full-height'
+    section_purpose: 'Details every planned marketing channel with its execution specifics, targeting approach, and modeled monthly cost.'
+    expected_content_type: 'four-column table (Medium / Details / TG-Targeting Approach / Monthly cost) covering 7 channel rows (Google AdWords, Experience Rooms, Video, Social Media, Blogs/News, Website/App, Email marketing) with per-line cost formulas'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-cost-totals
+    section_name: 'Total marketing cost summary'
+    section_archetype: stat-cluster
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-right'
+    section_purpose: 'Rolls the channel matrix up into headline online, offline, and grand-total marketing budget figures.'
+    expected_content_type: 'three highlighted boxes: Total online marketing cost (~5,00,000), Total offline marketing cost (~11,80,000), Total marketing cost (~16,80,000)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: deck-nav chevron. Left column: blog content example (upper), repeat-purchase loop diagram (mid), expected-sales figures, and a stakeholder cost table (lower). Right two-thirds: a dense channel-by-channel cost matrix spanning nearly full height, with three total-cost boxes anchoring the bottom-right corner.'
+  reading_flow: 'Top-down on the left through blog example, loop diagram, sales figures, and stakeholder table; in parallel, top-down on the right through the channel matrix into the cost-total boxes at the bottom.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#F2A900 (gold channel-name header cells)'
+    - '#F4B183 (peach/orange "Details" column header)'
+    - '#D9E8D3 (pale-green stakeholder table row shading)'
+    - '#ED7D31 (orange cost-total highlight boxes)'
+    - '#2E75B6 (blue grand-total highlight box)'
+  fonts: 'Sans-serif throughout; bold table column headers; regular table body text; small captions on the loop diagram boxes.'
+  spacing: 'Two large tables dominate the layout with tight row spacing and thin cell borders; the loop diagram uses generously spaced boxes with curved connector arrows; dashed border frames the blog-example image.'
+  icon_style: 'Minimal - mostly directional arrows in the loop diagram; no illustrative icon set beyond that.'
+  chart_treatment: 'No axis charts; all quantitative content is tabular (cost matrix, stakeholder table) or single-line stat callouts.'
+candidate_block_schemas:
+  - 'Four-box closed-loop cycle diagram with curved directional arrows and a descriptive caption underneath.'
+  - 'Three-column stakeholder table pairing a role/group with a challenge-plus-action description and a cost figure.'
+  - 'Four-column channel-cost matrix (medium / detail / targeting approach / monthly cost) with per-row cost formulas shown inline.'
+  - 'Highlighted cost-total box trio (online/offline/grand total) closing a budget breakdown.'
+family_hints:
+  - 'Gold/orange header-row coloring on the channel matrix echoes the gold deck-nav highlight and orange band on p004''s solution cards - a shared warm-accent token for "current focus" content.'
+  - 'This is the most table-and-number-dense slide observed in the deck so far, contrasting with the icon/diagram-heavy treatment on p003 and p005.'
+quality_flags: []

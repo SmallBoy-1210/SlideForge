@@ -1,0 +1,82 @@
+observation_id: obs.test8.p016
+source_id: src.test8
+page: 16
+slide_archetype: comparison
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Final page of "Why Quinoa?: Quinoa vs Chia Seeds" - page 3 of 3. Continues
+    comparative analysis with "The B Vitamins" (comparison table for thiamine, riboflavin,
+    niacin, vitamin B6, folate), "Minerals" (3 cards comparing calcium, iron, potassium),
+    "Omega-3 and Omega-6" (2 sections with detailed fatty acid comparisons and tables).
+    Comprehensive nutrient comparison concluding the chia seeds series. Visually verified.'
+sections:
+- section_id: sec-slide-title
+  section_name: Why Quinoa vs Chia Seeds series title
+  section_archetype: slide-title
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: Frame this page as part 3 (final) of the prose-comparison series
+    justifying quinoa over chia seeds.
+  expected_content_type: short centered bold title, identical wording to p014 and
+    p015
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-nutrient-insight-cards
+  section_name: B Vitamins/Minerals/Omega comparison cards
+  section_archetype: insight-card
+  parent_slide_archetype: comparison
+  relative_position: full-bleed
+  section_purpose: Conclude the nutrient-by-nutrient comparison with B-vitamin, mineral,
+    and omega fatty-acid data, several with embedded mini tables.
+  expected_content_type: 'bordered card: heading + bolded-claim prose, several embedding
+    a 2-column quinoa-vs-chia-seeds mini data table with bold-green standout values'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - '6 cards across 3 labeled bands: 1 wide ''The B Vitamins'' card (with table),
+    3 ''MINERALS'' cards (Calcium/Iron/Potassium), 2 ''OMEGA-3 AND OMEGA-6'' cards
+    (each with a table).'
+  - Embedded mini-tables bold the higher/standout value in green per row - the only
+    page in this series with color-coded highlighting.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: centered bold series title. Below, 3 stacked labeled bands:
+    wide ''The B Vitamins'' card with table, ''MINERALS'' row of 3 cards, ''OMEGA-3
+    AND OMEGA-6'' row of 2 cards each with an embedded table.'
+  reading_flow: Title establishes series subject; bands read top-to-bottom, cards/tables
+    within each band read left-to-right, closing the 3-page series.
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF background'
+  - '#A9C9E8 light-blue outer border'
+  - '#1A1A1A black bold title/lead-in text'
+  - '#4CAF50 green bold standout values in embedded tables'
+  - '#B0B0B0 thin gray card borders'
+  font_tendencies: Sans-serif; bold black card headings; bold-green numeric standout
+    values within embedded tables; bold lead-in clause + regular-weight remainder
+    in prose.
+  spacing_rhythm: Densest page of this sub-series - 6 cards plus 3 embedded tables
+    fill most of the canvas with little leftover whitespace.
+  icon_style: None - text/border-only cards, consistent with p014-p015.
+  chart_treatments: None true chart - embedded elements are small 2-column comparison
+    tables with green-highlighted standout cells.
+candidate_block_schemas:
+- 'labeled-insight-card-grid: thin-bordered cards with a heading + bold-lead-in prose,
+  grouped under small-caps category labels - reused schema from p014/p015'
+- 'green-highlight-mini-table: 2-column (Quinoa vs Chia Seeds) embedded table with
+  the higher/standout value bolded in green per row'
+family_hints:
+- Final installment of the plain-white insight-card comparison sub-family (p014-p016);
+  this page introduces green-highlighted standout values in embedded mini-tables,
+  a convention not seen on p014/p015 - worth confirming if it's intentional emphasis
+  or inconsistent application.
+quality_flags:
+- 'coherence-reviewed-accepted: legitimate comparison WITHOUT a criterion-row/option-column.
+  A card-grid comparison — bordered insight-cards grouped under nutrient-category
+  labels, each pairing a topic heading with a comparative claim in prose. Render-verified
+  2026-07-29. The published family comparison--insight-card-grid describes exactly
+  this structure; the criterion-row signature covers the ruled-matrix variant only.'

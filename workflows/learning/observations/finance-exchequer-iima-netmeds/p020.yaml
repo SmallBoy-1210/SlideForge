@@ -1,0 +1,72 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p020
+source_id: src.finance-exchequer-iima-netmeds
+page: 20
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  rationale: 'Split-column macro-environment analysis: ''OPPORTUNITIES'' and ''THREATS''
+    headers, each with Economic/Demographic/Political/Industry-Specific sub-categories
+    and supporting bullets. Structured external analysis — diagnosis confirmed on
+    review. Note: unlike every other content slide in this batch, this slide has
+    no separate full-width slide-title banner; the two column headers themselves
+    carry the titling function.'
+coarse_sections:
+- 'header-left: key-message-banner'
+- 'header-right: key-message-banner'
+- 'opportunities: evidence-block'
+- 'threats: evidence-block'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows current position in the deck flow.'
+  expected_content_type: '7 chevron labels + tri-colour underline + logo badge'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-opportunities
+  section_name: 'Opportunities column'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: left-half
+  section_purpose: 'Catalogues positive external (macro-environmental) factors favouring the platform, organised by driver category.'
+  expected_content_type: 'solid-colour header bar (''Opportunities'') + bold category labels (Economic, Demographic, Political, Industry Specific) each with 2-3 bullet points'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'The column''s own solid-colour header bar functions as its title in lieu of a slide-wide title banner — a deviation from the p13-p19 template.'
+- section_id: sec-threats
+  section_name: 'Threats column'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: diagnosis
+  relative_position: right-half
+  section_purpose: 'Catalogues external risks/threats to the platform, organised by driver category, in the mitigation-less caveat-list variant of risk-mitigation-box.'
+  expected_content_type: 'solid-colour header bar (''Threats'') + bold category labels (Economic & Political, Industry Specific) each with 2-5 bullet points'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; body: two equal-width columns separated by a vertical rule, each with its own solid-colour header bar (Opportunities / Threats) and stacked bold sub-category + bullet lists beneath; no separate title banner above the columns.'
+  reading_flow: 'left column top-to-bottom (Economic → Demographic → Political → Industry Specific), then right column top-to-bottom (Economic & Political → Industry Specific)'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'column header bars: bright cyan-teal approx #29B6C4'
+  - 'column body fill: very pale cyan approx #DFF4F4'
+  - 'body text: near-black'
+  font_tendencies: 'bold all-caps sans-serif for column headers and sub-category labels; regular weight for bullet text'
+  spacing_rhythm: 'tight bullet spacing to fit dense content; both columns aligned to a shared baseline grid'
+  icon_style: 'none — plain bullet points'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'twin opportunity/threat column block: solid-colour header bar + repeating (bold sub-category label + bullet list) groups, mirrored left/right'
+family_hints:
+- 'cyan header-bar colour here is brighter/more saturated than the teal used for the p13-p19 title banners — possibly a distinct SWOT-specific accent variant within the same family'
+quality_flags:
+- 'content-overflow-bottom-edge — last Opportunities bullet (''Low Threat of New Entrants'') is cut off at the slide''s bottom edge in this render'
+- 'no-standalone-slide-title-banner — breaks from the deck''s otherwise-consistent title-banner pattern'

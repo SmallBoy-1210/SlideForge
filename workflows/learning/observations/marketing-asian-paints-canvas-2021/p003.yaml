@@ -1,0 +1,192 @@
+observation_id: obs.marketing-asian-paints-canvas-2021.p003
+source_id: src.marketing-asian-paints-canvas-2021
+page: 3
+slide_archetype: customer-persona
+classification:
+  confidence: 0.8
+  classified_by: sonnet-pass2
+  secondary_archetype: diagnosis
+  rationale: 'Re-scored from pass-1''s 0.90. Verified against render: the slide''s
+    largest, most detailed zone is the "DIY Customer Profile" grid (demographics/social/behavioural
+    attributes plus a determinants factor matrix), which matches customer-persona
+    as the primary purpose. However roughly a third of the slide (the "Reasons not
+    to buy" / "Reasons to buy" columns and the underlying tone of "Primary Research
+    Insights") functions as gap/diagnosis evidence rather than profile-building, so
+    I am recording diagnosis as a secondary archetype and lowering confidence slightly
+    from pass-1 to reflect that mixed signal. Note: this profile has no persona photo/name
+    -- it profiles the aggregate "DIY Customer" segment via attribute categories,
+    a variant of persona-card without portraiture.'
+sections:
+- section_id: sec-deck-nav
+  section_name: Four-part deck section tabs
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: customer-persona
+  relative_position: top-band
+  section_purpose: Shows deck position with "Customer" highlighted.
+  expected_content_type: 4 chevron-shaped tab labels, one highlighted
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-slide-title
+  section_name: Primary Research Insights banner
+  section_archetype: slide-title
+  parent_slide_archetype: customer-persona
+  relative_position: top-band (row 2, full-width)
+  section_purpose: Functions as the slide's de facto title, framing everything below
+    as primary-research-derived.
+  expected_content_type: short bold banner label
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-nonbuyers-reasons
+  section_name: Non-buyer reasons-not-to-buy
+  section_archetype: evidence-block
+  parent_slide_archetype: customer-persona
+  relative_position: left-half
+  section_purpose: Presents survey-backed reasons non-buyers avoid the DIY category.
+  expected_content_type: bulleted list with embedded percentage stats
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-buyers-reasons
+  section_name: Current-buyer reasons-to-buy
+  section_archetype: evidence-block
+  parent_slide_archetype: customer-persona
+  relative_position: right-half (left-sub)
+  section_purpose: Presents survey-backed reasons current buyers engage in DIY, paired
+    against the non-buyer column.
+  expected_content_type: bulleted list with embedded percentage stats
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-economic-necessity
+  section_name: Economic Necessity callout
+  section_archetype: insight-card
+  parent_slide_archetype: customer-persona
+  relative_position: right-half (right-sub, upper)
+  section_purpose: Frames buyer motivation as economic necessity moderated by personal
+    (emotional/social) factors, feeding the determinants below.
+  expected_content_type: boxed heading + short bullet list
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-diy-profile-framework
+  section_name: DIY Customer Profile grid
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: customer-persona
+  relative_position: center (full-width band, mid-slide)
+  section_purpose: Structures the DIY customer profile into Demographics / Social
+    / Behavioural attribute columns, linked via a "Determinants" arrow to a Factors
+    matrix (Town Class, Education, Age, Marital Status, Residential Status, Number
+    of Adults) -- the slide's centerpiece.
+  expected_content_type: three labeled attribute-bullet columns + a linked 2-column
+    factor grid
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - This zone combines several logically distinct sub-parts (three attribute columns
+    plus a factor matrix) under one orange banner header; treated as one framework
+    zone because no internal border separates them into independent panels.
+- section_id: sec-target-group-matrix
+  section_name: Target Group Matrix
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-left
+  section_purpose: Segments the target group along innovator/early-adopter and simple/complex-to-use
+    axes.
+  expected_content_type: 2x2-style labeled quadrant grid
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.two-by-two-matrix.001
+  section_specific_rules:
+  - Genuine 2x2 quadrant grid (innovator/early-adopter x simple/complex-to-use). Linked
+    to blk.two-by-two-matrix.001 on 2026-07-29 after render verification — the link
+    was absent because extraction predates the block's re-parameterisation.
+- section_id: sec-involvement-spectrum
+  section_name: Product involvement spectrum
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-right
+  section_purpose: Places DIY products (stickers through spray paints/wallpaper sticks
+    to traditional paints) along a low-to-high consumer-involvement spectrum.
+  expected_content_type: horizontal gradient axis with product labels positioned along
+    it
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-quote-callouts
+  section_name: Verbatim customer/retailer quotes
+  section_archetype: quote-block
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-strip (above footnote)
+  section_purpose: Grounds the profile in two verbatim voice-of-customer quotes (a
+    student and a paint retailer).
+  expected_content_type: two short italic quotes with attribution lines
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-source-footnote
+  section_name: Sources footnote
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-strip (full-width)
+  section_purpose: Cites the research underlying the persona data.
+  expected_content_type: small italic single-line source citation list
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip; row 2: "Primary Research Insights" banner; row 3:
+    Non-Buyers (left-half) | Current Buyers + Economic Necessity (right-half); row
+    4 (full-width): "DIY Customer Profile" framework grid; bottom-half: Target Group
+    Matrix (bottom-left) | Involvement Spectrum (bottom-right); bottom-strip: two
+    quotes then source footnote'
+  reading_flow: Top-down through nav and title banner, then left-to-right across the
+    paired Non-Buyer/Buyer columns, down into the full-width profile grid, then left-to-right
+    across the two bottom frameworks, ending at the quotes and footnote.
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#E8354A (crimson red -- active nav tab, banner)'
+  - '#F2A900 (mustard gold -- inactive nav tabs, profile-grid banner)'
+  - '#2B1B4E (deep purple/navy -- section banners)'
+  - '#FFF4B8 (pale yellow -- Economic Necessity callout fill)'
+  - '#FFFFFF (background/card fill)'
+  font_tendencies: Sans-serif; bold white text on colored banners for section headers;
+    bold black lead-in phrases within bullets (e.g. "48% don't consider"); regular
+    weight for supporting bullet text; italic for the two verbatim quotes and the
+    footnote.
+  spacing_rhythm: Very tight -- dashed/dotted rule lines subdivide the profile grid
+    into sub-columns with minimal padding; this is the densest page observed so far
+    in the deck.
+  icon_style: Minimal; mostly text-and-rule-driven with a single bold directional
+    arrow ("Determinants") connecting the Economic Necessity box to the Factors matrix.
+  chart_treatment: No charts on this page; all data is presented as bulleted stats
+    or tabular/matrix grids.
+candidate_block_schemas:
+- 'Paired evidence columns: two side-by-side stat-and-bullet blocks under contrasting
+  headers (Non-Buyers vs. Current Buyers)'
+- 'Attribute-category column set: labeled bullet columns (Demographics/Social/Behavioural)
+  feeding a linked factor matrix'
+- 2x2-style quadrant grid with axis labels (Target Group Matrix)
+- Low-to-high gradient spectrum bar with positioned product labels
+- Dual verbatim quote strip with italic attribution
+family_hints:
+- Same tri-color nav/banner system as p002, reused for section headers within a customer-focused
+  slide
+- Heavy reliance on dashed/dotted internal rules to subdivide dense grids rather than
+  whitespace
+- Recurring paired-column pattern (two contrasting groups side by side) appears across
+  multiple slides in this deck
+quality_flags:
+- sections-uncertain
+- 'coherence-reviewed-accepted: legitimate customer-persona WITHOUT a persona-card.
+  The centre zone profiles one aggregate segment (demographics, social behaviour,
+  behavioural traits, needs) as an attribute grid rather than a photo/name card, because
+  it profiles a segment and not a named individual. Render-verified 2026-07-29. The
+  persona-card signature is not a necessary condition for this archetype; this record
+  is an accepted variant, not a defect.'

@@ -1,0 +1,58 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p009'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 9
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.95
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render confirms: bare white canvas, bold two-line "THANK YOU" / "Q&A with the Jury" text, brand lockup in the corner, nothing else. Final-position recap + engagement prompt is textbook conclusion. Pass-1 label and near-identical confidence retained.'
+sections:
+  - section_id: 'sec-thank-you'
+    section_name: 'Thank you sign-off'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center (left-of-center)'
+    section_purpose: 'Close the presentation with a simple recap/sign-off line.'
+    expected_content_type: 'bold short text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-qa-prompt'
+    section_name: 'Q&A engagement prompt'
+    section_archetype: 'next-step-callout'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center (left-of-center, below sign-off)'
+    section_purpose: 'Invite the jury to ask questions, the deck''s final forward-pointing action.'
+    expected_content_type: 'bold short text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-brand-lockup'
+    section_name: 'Brand lockup corner mark'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'top-right'
+    section_purpose: 'Carry the deck-wide Asian Paints x Chain Reaction brand mark through to the closing slide.'
+    expected_content_type: 'small logo lockup'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Bare white canvas; thin decorative tick strip (top edge, deck chrome, same as every content page); brand lockup (top-right corner); two-line bold text roughly center, slightly left of true center; thin decorative dot/gear strip (bottom edge, deck chrome).'
+  reading_flow: 'Straight to the centered two-line text; logo and chrome strips are peripheral and read last, if at all.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#FFFFFF', name: 'white (background)' }
+    - { hex: '#1B1B1B', name: 'near-black (bold text)' }
+    - { hex: '#4B2683', name: 'purple (logo wordmark)' }
+    - { hex: '#E63329', name: 'red (logo wordmark)' }
+  font_tendencies: 'Bold sans-serif, all-caps for "THANK YOU", title-case bold for "Q&A with the Jury" — same weight, no size hierarchy between the two lines.'
+  spacing_rhythm: 'Almost entirely negative space; the two-line text block is the only real content mass on the canvas.'
+  icon_style: 'None beyond the standard brand lockup and the deck''s recurring thin chrome strips.'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Closing slide does NOT reuse the title slide''s full-bleed yellow collage template (p001) — unlike blk.split-band-bookend.001''s corpus pattern of one shared master for title/divider/close, this deck''s bookend beats use two unrelated templates (loud collage for open, bare white for close).'
+quality_flags: []

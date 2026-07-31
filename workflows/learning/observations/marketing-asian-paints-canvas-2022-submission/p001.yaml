@@ -1,0 +1,80 @@
+observation_id: obs.marketing-asian-paints-canvas-2022-submission.p001
+source_id: src.marketing-asian-paints-canvas-2022-submission
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: title slide with Asian Paints logo, ''CANVAS 2022'' badge, tagline ''Stroke your way through endless possibilities'' in large script-style display type, team name ''Lucknow Nawabs / IIM LUCKNOW'', and three plain-text team member names (Singeri Setty Kiran Kumar, Ankur Singh Sengar, Shivani Gupta). Sparse left-column text over a full-bleed dark purple-to-black gradient background carrying a large decorative 3D tech/network illustration on the right half. No body argument, evidence, or claim present. Pass-1 rationale confirmed accurate.'
+sections:
+  - section_id: sec-logo
+    section_name: 'Brand logo and campaign badge'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-left'
+    section_purpose: 'Establishes brand identity (Asian Paints) and names the competition/event (Canvas 2022) before any content.'
+    expected_content_type: 'company logo + campaign name badge'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Badge (campaign name) sits directly beneath the logo mark, not beside it.'
+      - 'Orange rounded-rectangle fill distinguishes the campaign badge from the logo itself.'
+  - section_id: sec-title
+    section_name: 'Deck tagline / display title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'left-third, mid-height'
+    section_purpose: 'Carries the campaign''s creative tagline as the slide''s largest textual element.'
+    expected_content_type: 'two-line display headline'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Set in a casual script/hand-drawn display font, distinct from the sans-serif used everywhere else on the slide.'
+  - section_id: sec-team-attribution
+    section_name: 'Institution and team member names'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-left'
+    section_purpose: 'Identifies the submitting team and institution; no portraits present.'
+    expected_content_type: 'institution/team name line + 3 stacked plain-text names'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Institution/team line is smaller and set above the member names, which are larger and evenly vertically spaced.'
+      - 'No photos or avatars accompany the names, ruling out persona-card.'
+  - section_id: sec-hero-visual
+    section_name: 'Decorative tech/network illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'right-half, full-bleed'
+    section_purpose: 'Sets an innovation/digital-transformation tone for the deck; carries no labels or data.'
+    expected_content_type: 'abstract 3D illustration (floating icon cubes, network node lines, human hand silhouette)'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Illustration bleeds off the right and bottom edges of the canvas.'
+      - 'Thin white line-icons (person, bar chart, gear, globe, lightbulb) are embedded inside the floating cubes.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Left third: logo top, tagline mid, team attribution bottom, all left-aligned in a single vertical column. Right two-thirds: full-bleed decorative hero illustration on a dark purple gradient background, bleeding off the right/bottom edges.'
+  reading_flow: 'Top-to-bottom down the left column (logo -> tagline -> team names); the hero illustration functions as ambient background, not a reading step.'
+  density: sparse
+token_readings:
+  dominant_colors: 'deep purple/violet gradient background (approx #3A1160 to #170824), orange campaign-badge accent (approx #F3941F), white text, thin magenta/pink line accents (approx #E91E8C)'
+  font_tendencies: 'casual script-style display font for the tagline (high contrast with the rest of the deck); plain sans-serif (regular weight) for team names and the institution line; strong size hierarchy (tagline >> institution line > member names)'
+  spacing_rhythm: 'generous whitespace around the left text column; consistent vertical gaps between stacked team-member names'
+  icon_style: 'thin white line-art icons (person, bar chart, gear, globe, lightbulb) embedded inside floating 3D cubes; futuristic/tech aesthetic'
+  chart_treatments: 'none present on this slide'
+candidate_block_schemas:
+  - 'logo-lockup block: brand wordmark logo stacked directly above a rounded-rectangle campaign-name badge'
+  - 'team-attribution list block: small institution/team line followed by 3+ stacked plain-text member names, no photos'
+  - 'hero illustration block: dark gradient background + floating 3D icon-cubes connected by thin network node-lines + human hand silhouette reaching toward the cubes'
+family_hints:
+  - 'dark gradient cover with tech/innovation motif (icon cubes, network nodes) signals a digital-transformation creative theme for this deck'
+  - 'orange rounded-badge treatment for the sub-brand/event name recurs as a logo companion and reappears (smaller) on interior slides'
+  - 'script-style display font is used only on this cover slide; interior slides revert to plain sans-serif'
+quality_flags: []

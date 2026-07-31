@@ -1,0 +1,77 @@
+observation_id: obs.strategy-avalon-suntzu.p014
+source_id: src.strategy-avalon-suntzu
+page: 14
+slide_archetype: comparison
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Heatmap and decision matrix evaluating all segments and subsegments across criteria (market size, competition, import dependency, tech complexity, regulatory barriers, innovation potential). Signals: matrices, side-by-side scoring, comparison criterion rows with YES/NO/Maybe decisions. Core comparison archetype.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: comparison
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Key Segments Analysis" active; Avalon Consulting logo at the far right.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red, logo at the right end'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-title
+    section_name: 'Heatmap & decision matrix label'
+    section_archetype: slide-title
+    parent_slide_archetype: comparison
+    relative_position: 'top-band, below nav, centered'
+    section_purpose: 'Name the slide''s content zone below - a plain topic label, not a claim sentence.'
+    expected_content_type: 'small red dashed-border banner, bold red all-caps text ("HEATMAP & DECISION MATRIX")'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-decision-matrix
+    section_name: '16-subsegment weighted-criteria heatmap table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: 'center-left, majority'
+    section_purpose: 'Score all 16 subsegments (grouped under the 4 segments) against 6 weighted criteria, producing a Final Score, a YES/No/Maybe verdict per subsegment, and a rolled-up Final Segment Score per segment group.'
+    expected_content_type: '16-row x 10-column table: weight header row, per-criterion color-graded score cells (green=favorable to red=unfavorable, 1-9), Final Score, YES/No/Maybe verdict cell (green/yellow/red fill), and a merged Final Segment Score cell per 4-row segment group, with navy full-width segment-name divider bands'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Re-classified from a hypothetical framework-diagram-zone reading to comparison-criterion-row: this is a literal data table (criteria as columns cutting across all subsegment "options"), not a diagram encoding relationships - matches the taxonomy''s comparison-criterion-row signal ("row labels on the left of a matrix, scores/checks per option") directly.'
+  - section_id: sec-recommendation-callouts
+    section_name: 'Segment pick-up recommendations'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: comparison
+    relative_position: 'right edge'
+    section_purpose: 'State the recommended next action for each of the four segment groups based on its rolled-up Final Segment Score.'
+    expected_content_type: '4 dashed-border colored arrow callouts (one per segment group), each a short imperative/verdict phrase, pointing left at that segment''s score column'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Callout border/arrow color escalates with verdict strength: purple (defer/conditional), green (highest recommended), red (least chance of success) - a semantic color-coding worth preserving in any downstream reuse.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip, then a small centered dashed-border title banner. Center-left: the full heatmap/decision table spanning most of the canvas width and height, divided into 4 navy-banded segment groups of 4 subsegment rows each. Right edge: 4 dashed-border recommendation-arrow callouts, one per segment group, vertically aligned to that group''s rows.'
+  reading_flow: 'Nav strip, title banner, then the table top-to-bottom by segment group and left-to-right across criteria columns, with the right-edge recommendation callouts read alongside each group.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red header row, nav-strip active tab, least-chance recommendation callout)'
+    - '#1F3864 (navy segment-group divider bands)'
+    - 'green-to-red gradient (heatmap score cells, most-favorable green to most-unfavorable red)'
+    - '#5B2C82 (purple recommendation callouts, deferred/conditional segments)'
+    - '#2E8B57 (green recommendation callout, highest-recommended segment; matching green Final Segment Score cell fill)'
+  font_tendencies: 'Bold white sans-serif on the red header row and navy segment bands; bold dark-navy numerals in score cells; bold green/red/orange YES/No/Maybe verdict text; bold colored text matching each recommendation callout''s border hue.'
+  spacing_rhythm: 'Strict table grid, uniform row height, merged cells for the rollup Final Segment Score per 4-row group; recommendation callouts vertically centered against their corresponding group band.'
+  icon_style: 'No icons - arrow shapes are the only non-text/non-table graphic device.'
+  chart_treatments: 'No conventional chart; the heatmap table''s color-graded cells function as the chart substitute (continuous green-to-red scale reused from p13''s heatmap legend).'
+candidate_block_schemas:
+  - 'Color-graded criterion-scoring heatmap table with a rollup verdict column and segment-group banding - distinct from blk.colored-cell-gantt.001 (which shades by time-phase, not by score value); a new "heatmap-decision-table" block may be warranted if this recurs elsewhere in the corpus.'
+family_hints:
+  - 'Green-to-red heatmap gradient is a direct visual callback to the rating-scale legend introduced on p13, confirming the two slides are a paired methodology-then-results sequence.'
+  - 'Dashed-border colored-arrow recommendation callout is a new annotation device for this deck, distinct from the speech-bubble callouts on p9-p11 and the elbow-connector issue trees on p8/p12/p13.'
+quality_flags: []

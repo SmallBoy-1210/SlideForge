@@ -1,0 +1,71 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2024.p008'
+source_id: 'src.marketing-asian-paints-canvas-2024'
+page: 8
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.72
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'section-divider'
+  rationale: 'Pass-1''s solution-overview call with secondary:agenda is largely supported - the slide pitches ''4 Big Ideas'' with a pillar-structure of four preview thumbnails and a hero lightbulb graphic before detailed exploration, matching solution-overview''s signals directly. However, since section-divider was promoted to the canonical taxonomy on 2026-07-26, it is now a better secondary fit than agenda: this slide marks the boundary into the next four sections of the deck rather than listing the whole deck''s structure (which agenda requires). Swapped secondary_archetype from agenda to section-divider and slightly lowered confidence from pass-1''s 0.75 to 0.72 to reflect the genuine two-way hybrid.'
+  escalation_reason: 'True hybrid between solution-overview and the newly canonical section-divider archetype - both signals (pillar-structure/hero-mockup vs. sparse-canvas/boundary-marking) are present and roughly equally weighted. Requesting orchestrator confirmation of the primary/secondary assignment even though confidence is above the 0.70 threshold.'
+sections:
+  - section_id: 'sec-heading'
+    section_name: '4 Big Ideas heading'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-left, mid-height'
+    section_purpose: 'Announces the number and existence of the team''s solution concepts (''4 Big Ideas'') before any of the four ideas is explained in detail.'
+    expected_content_type: 'large two-tone display text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Breaks from the red top-banner title convention used on pages 2-7 - title text is placed mid-canvas rather than in a full-width top bar, marking this as a visually distinct ''divider/hero'' slide type within the deck.'
+  - section_id: 'sec-idea-thumbnails'
+    section_name: 'Four idea preview thumbnails'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-left, horizontal row of 4'
+    section_purpose: 'Visually previews the four upcoming solution concepts as a pillar structure, one circular teaser image per idea, before each is detailed on later slides.'
+    expected_content_type: '4 circular photographic/AI-generated thumbnail images in a row, each with a drop shadow'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'No visible text captions are rendered under any of the four thumbnails in this static render - possible PPT-animation-reveal content not captured; treat labeling as an open content gap.'
+      - 'One thumbnail (2nd from left) shows an interactive kiosk/screen mockup, which would independently qualify as a product-mockup section if it appeared alone rather than as one of four parallel teaser images.'
+  - section_id: 'sec-hero-graphic'
+    section_name: 'Lightbulb-gears hero graphic'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right third, vertically centered'
+    section_purpose: 'Reinforces the ''big ideas'' concept tone through a decorative lightbulb-made-of-gears illustration, carrying no data of its own.'
+    expected_content_type: 'single large decorative composite icon graphic'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reuses the same flat multi-color gear/lightbulb icon style first seen in the page-2 approach-flow icons, suggesting a shared icon asset library.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left and bottom: thin red diagonal/triangular accent bars framing an otherwise white canvas; center-left: ''4 BIG IDEAS'' heading; bottom-left: row of 4 circular idea-preview thumbnails; right third: large decorative lightbulb-gears graphic'
+  reading_flow: 'heading read first, then the four thumbnails scanned left-to-right, with the hero graphic read last as a tone-setting accent on the right.'
+  density: 'sparse'
+token_readings:
+  dominant_colors: 'white canvas background (a departure from the red-banner-topped pages 2-7)'
+  accent_colors: 'purple (approx #6B2C91) for ''4'' and ''BIG''; coral-red (approx #FF6B5B) for ''IDEAS''; red diagonal corner/bottom accent bars matching the deck''s red banner hue'
+  font_tendencies: 'very large bold sans-serif display numerals and headline words, no body copy on this slide at all'
+  spacing_rhythm: 'sparse composition with wide open whitespace, unusual for this deck - most other slides in the batch are dense'
+  icon_style: 'reused flat multi-color gear/lightbulb composite icon (matches page 2); thumbnails are photographic/AI-rendered images rather than icons'
+  chart_treatment: 'not applicable - no charts on this slide'
+candidate_block_schemas:
+  - 'circular-thumbnail-idea-preview: circular photo with a black ring border and drop shadow, no visible caption, repeated in a horizontal row'
+  - 'hero-icon-graphic-lightbulb-gears: large decorative composite icon reused from elsewhere in the deck as a tone-setting element'
+family_hints:
+  - 'this is the first slide in the batch to depart from the red-top-banner header convention, using corner/edge accent bars instead - suggests the deck has a separate ''divider/hero'' template distinct from its ''content'' template.'
+  - 'reuse of the identical lightbulb-gears icon from page 2 confirms a single icon asset shared across both templates.'
+  - 'sparse, image-forward composition here contrasts sharply with the dense, text/box-forward composition of pages 2-7.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected - coarse_sections placed the heading at ''top'' as a key-message-banner; render shows ''4 BIG IDEAS'' positioned center-left at mid-height, not in a top banner, and it is a topic label rather than a claim sentence - relabeled slide-title and repositioned.'
+  - 'hybrid-classification-flagged - genuine ambiguity between solution-overview (pillar-structure + hero-mockup signals) and the newly canonical section-divider (large heading on a mostly empty, non-argumentative canvas); flagged for orchestrator per rubric even though confidence is at 0.72.'
+  - 'content-gap-noted - the 4 idea thumbnails render with no visible text captions; may be an animation-reveal effect not captured in the static PNG.'

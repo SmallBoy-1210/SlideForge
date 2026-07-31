@@ -1,0 +1,126 @@
+observation_id: 'obs.prod-analytics-publicis-sapient-prod-spotlight.p008'
+source_id: 'src.prod-analytics-publicis-sapient-prod-spotlight'
+page: 8
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.82
+  classified_by: 'sonnet-pass2'
+  rationale: 'Same finding as p007: the right-hand ''Wire-Frames'' zone is a bare teal header over blank white space -- no mockups, screens or annotations are actually rendered. Removing the ui-wireframe secondary carried over from the normalized candidate:product-mockup-specification slug, since no wireframe content is observable. Primary content is a fully-realized MVP feature pitch for the car-selling and food/dine-in business lines (feature panels, impact boxes/Venn diagram, metrics strip) -- solution-overview fits cleanly. Confidence raised slightly (0.80 -> 0.82).'
+  original_candidate_slug: 'candidate:product-mockup-specification'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band'
+    section_purpose: 'Names the MVP feature areas covered by this slide.'
+    expected_content_type: 'single-line descriptive headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''key-message-banner'' -- gerund-phrase description, no claim sentence, plain serif treatment; flagged pass1-content-mismatch-corrected.'
+  - section_id: 'sec-feature-car'
+    section_name: 'Car-selling feature offerings'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-third, upper'
+    section_purpose: 'Specifies the MVP feature set proposed for the car-selling business line.'
+    expected_content_type: '2 sub-headed bullet groups (Choose best car for you; Provide car loans) with bolded orange key terms'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-feature-food'
+    section_name: 'Food/dine-in feature offerings'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-third, lower'
+    section_purpose: 'Specifies the MVP feature set proposed for the food/restaurant business line.'
+    expected_content_type: '2 sub-headed bullet groups (Restaurant Table pre-bookings; E-wallet, Scan & Pay) with bolded orange key terms'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-impact-car'
+    section_name: 'Car-selling user impact'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-third, upper'
+    section_purpose: 'States the expected benefit of the car-selling features.'
+    expected_content_type: '2 tinted boxes, each one short benefit statement'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Tint colors: pale green (lower prices), pale orange (easier loans).'
+  - section_id: 'sec-impact-food'
+    section_name: 'Food/dine-in user impact'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-third, lower'
+    section_purpose: 'Shows how the food features compound to drive engagement.'
+    expected_content_type: '3-circle Venn diagram (High Usage frequency / Increased user spending / Feeling of privilege) converging on ''Engage more'''
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-wireframe-placeholder'
+    section_name: 'Wire-Frames zone (unpopulated)'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-third'
+    section_purpose: 'Reserved zone intended to hold annotated app wireframes; not populated in this render.'
+    expected_content_type: 'phone/app screen mockups (none actually present)'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bare teal header bar over blank white space, identical treatment to p007 -- no mockup content rendered.'
+  - section_id: 'sec-metrics-strip'
+    section_name: 'Success metrics to track'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-band'
+    section_purpose: 'Names the KPIs that will measure this feature launch''s success.'
+    expected_content_type: 'row of icon + short-label metric tiles (New users, Growth in Restaurants bookings, # of Customer reviews, Stickiness ratio, NPS Score, Conversion rate)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules: []
+  - section_id: 'sec-logo'
+    section_name: 'Publicis Sapient logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-left'
+    section_purpose: 'Brand identification corner mark.'
+    expected_content_type: 'small wordmark logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: 'widescreen 16:9'
+  zone_map: 'top: slide-title; body: 3 columns (feature panels stacked 2-high | impact items stacked 2-high | blank wire-frames zone); bottom: full-width metrics strip; bottom-left: logo'
+  reading_flow: 'title -> car feature panel -> car impact boxes -> food feature panel -> food impact Venn -> (right column intentionally blank) -> metrics strip along the bottom'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#79B4BE (teal panel-header bars)'
+    - '#D9711F (orange bolded key terms)'
+    - '#DDEBD8 (pale green impact box)'
+    - '#F6E3D3 (pale orange impact box)'
+    - '#BFBFBF and #E8B98A (Venn diagram circle fills, gray/peach)'
+  font_tendencies: 'serif title; sans-serif body; bold orange key-term emphasis within bullet text'
+  spacing_rhythm: '3-column layout mirroring p007, with two stacked feature/impact panel pairs instead of one; bottom metrics strip evenly spaced'
+  icon_style: 'flat colored icons in the metrics strip (people, fork-plate, review-checklist, balance-scale, gauge, funnel); no icons within the Venn diagram itself'
+  chart_treatments: '3-circle Venn diagram as a qualitative relationship diagram, not a data chart'
+candidate_block_schemas:
+  - 'Feature-offering panel (same schema as p007, repeated twice on this slide for two business lines).'
+  - 'Tinted user-impact stack (same schema as p007, 2-up here vs 3-up there).'
+  - '3-circle Venn convergence diagram labeled with a synthesized central outcome term.'
+  - 'Bottom metrics strip (same schema as p007, different metric set).'
+family_hints:
+  - 'Directly mirrors p007''s layout template (title / features+impact / blank wireframe zone / metrics strip / logo); together p007-p008 form a matched MVP-pitch pair.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

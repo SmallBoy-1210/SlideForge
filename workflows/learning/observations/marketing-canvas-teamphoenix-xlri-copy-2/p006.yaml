@@ -1,0 +1,168 @@
+observation_id: obs.marketing-canvas-teamphoenix-xlri-copy-2.p006
+source_id: src.marketing-canvas-teamphoenix-xlri-copy-2
+page: 6
+slide_archetype: go-to-market
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: Reclassified on re-reading the render. Pass-1's own description was mostly
+    about the promotion/campaign content (the '#DesignYourOwnSpace' feature set, the
+    'apna ghar apni duniya' campaign name, and the social/outdoor/OTT channel mix)
+    yet it assigned 'financial-projection' as the primary archetype at 0.8 confidence
+    — a mismatch between the evidence cited and the label chosen. By canvas share,
+    roughly three-quarters of the slide (need-statement banner, campaign feature list,
+    app mockup, and channel-tactics boxes) is channel/campaign strategy, i.e. go-to-market
+    signals (campaign phases, channel mixes); only the bottom-right quadrant is the
+    financial-projections table. The title itself also leads with 'Promotion Strategy'
+    before 'Financial Projections'. Reclassified primary to go-to-market with financial-projection
+    recorded as secondary_archetype rather than escalated, since 0.75 clears the usable
+    threshold and the hybrid is a confident one (title order and canvas majority agree
+    on go-to-market as primary).
+sections:
+- section_id: sec-title
+  section_name: Slide title band
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: top-band
+  section_purpose: 'Names the two linked topics: promotion strategy and its financial
+    payoff.'
+  expected_content_type: single-line title text on a full-width red band
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-need-statement
+  section_name: Need-to-campaign bridge
+  section_archetype: key-message-banner
+  parent_slide_archetype: go-to-market
+  relative_position: top-left, upper
+  section_purpose: Connects the customer need identified earlier in the deck to the
+    campaign identity being introduced here.
+  expected_content_type: dashed-border need statement + arrow + stylized campaign
+    wordmark ('apna ghar apni duniya')
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Dashed border matches the 'Key Insight' treatment on p002, marking this as a synthesized
+    takeaway rather than raw content.
+- section_id: sec-campaign-features
+  section_name: '#DesignYourOwnSpace feature set'
+  section_archetype: insight-card
+  parent_slide_archetype: go-to-market
+  relative_position: left-half, center
+  section_purpose: Details the platform features that operationalize the campaign's
+    user-generated-design concept.
+  expected_content_type: 3 icon+text rows (viewer/creator accounts; scrapbook bookmarking;
+    community blog) inside a bordered '#DesignYourOwnSpace'-labeled box
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Shares an outer bordered container with sec-app-mockup below it; the two are visually
+    one continuous box even though their content types differ.
+- section_id: sec-app-mockup
+  section_name: ap'peal app engagement mockup
+  section_archetype: product-mockup
+  parent_slide_archetype: go-to-market
+  relative_position: left-half, lower
+  section_purpose: Shows how the campaign features surface inside the ap'peal mobile
+    app, including a social/subscribe hook (#WeeklyPicasso).
+  expected_content_type: phone-in-hand mockup image + 'ap peal' logo + 2-paragraph
+    description + subscribe icon
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-channel-tactics
+  section_name: Media channel mix
+  section_archetype: insight-card
+  parent_slide_archetype: go-to-market
+  relative_position: right-half, upper
+  section_purpose: Lists the paid/earned media channels that will carry the campaign
+    beyond the app.
+  expected_content_type: 3 boxes (social platforms with Pinterest/Instagram icons;
+    outdoor-media bullets; brand-placement-in-content bullets), each with a small
+    supporting thumbnail image
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules: []
+- section_id: sec-financial-table
+  section_name: Financial projections table
+  section_archetype: evidence-block
+  parent_slide_archetype: go-to-market
+  relative_position: right-half, lower
+  section_purpose: Quantifies the market opportunity and AP's targeted capture of
+    it over a 3-year horizon, backing the campaign investment case.
+  expected_content_type: 6-row x 3-year (2019-2021) numeric table (Furniture Market,
+    Online decor market, Pepperfry's market share, AP's Share, Targeted Avg. Transaction
+    Value, Targeted No. of Buyers)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Row-shaded (light green) table rather than a chart; no visible source citation
+    or assumption note accompanying the figures on this slide.
+- section_id: sec-logo-footer
+  section_name: Brand and institution logo lockups
+  section_archetype: logo-strip
+  parent_slide_archetype: go-to-market
+  relative_position: bottom-corners
+  section_purpose: Provides consistent AP and XLRI attribution.
+  expected_content_type: two small logo marks
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: Full-width red title band at top. Below it, left half holds (top-to-bottom)
+    the dashed need-statement/campaign-name bridge, the '#DesignYourOwnSpace' feature
+    box, and the app-mockup box. Right half holds (top-to-bottom) three channel-tactic
+    boxes and a shaded 'Financial Projections' table in the bottom-right quadrant.
+    AP and XLRI logos sit in the bottom corners.
+  reading_flow: 'Top-to-bottom, left-to-right: title, then the need-to-campaign bridge,
+    then down the left column (features, app), then down the right column (channels,
+    financial table).'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'red title band, approx #C00000'
+  - orange/purple 'ap peal' and campaign wordmark logos
+  - 'yellow bridging arrow, approx #FFC000'
+  - 'blue ''#DesignYourOwnSpace'' label chip, approx #1F6FC0'
+  - 'light-green shaded financial-table rows, approx #D9EAD3'
+  - black text and box borders on white background
+  font_tendencies: Sans-serif body text; large stylized script/display lettering for
+    the campaign wordmark ('apna ghar apni duniya'), a one-off departure from the
+    deck's otherwise plain sans-serif; bold black headers on the financial table.
+  spacing_rhythm: Thin black-bordered boxes consistent with the rest of the deck;
+    the financial table uses row banding (light green) instead of cell borders, a
+    treatment unique to this page.
+  icon_style: Flat black silhouette icons (people, folder, chat bubbles) for the feature
+    list; full-color brand icons (Pinterest, Instagram) for the channel-mix box; a
+    phone-in-hand photo for the app mockup.
+  chart_treatment: Tabular, not charted — the financial data is a shaded data table
+    with no accompanying bar/line chart.
+  background_motif: Plain white background; no paint-splash border (consistent with
+    p004/p005).
+candidate_block_schemas:
+- 'need-to-campaign-bridge: dashed need-statement box + arrow + stylized campaign
+  wordmark'
+- 'feature-icon-row: black silhouette icon + heading + descriptive paragraph, repeated
+  for each platform feature'
+- 'shaded-financial-table: light-green row banding, metric labels on the left, year
+  columns across the top, no chart pairing'
+family_hints:
+- One-off large stylized script wordmark for the campaign name breaks from the deck's
+  otherwise uniform sans-serif system — a deliberate register shift to mark the 'big
+  idea' name
+- Financial table uses row-shading instead of the thin-black-border cell treatment
+  used everywhere else in the deck, suggesting tables and text-grids are treated as
+  a distinct block family from the argument/evidence boxes
+- Continues the no-paint-splash, plain-white-background treatment shared with p004/p005
+quality_flags:
+- pass1-content-mismatch-corrected
+- duplicate-of:obs.marketing-asian-paints-canvas.p006

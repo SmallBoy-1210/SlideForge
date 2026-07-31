@@ -1,0 +1,94 @@
+observation_id: obs.others-redefine.p002
+source_id: src.others-redefine
+page: 2
+slide_archetype: problem-framing
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render, confirms pass-1''s primary archetype: ''Introduction to ESG'' establishes foundational context (E/S/G definitions, a reporting-framework diagram, a company value-chain overview) rather than diagnosing a specific problem or recommending action. Confidence nudged down slightly from 0.85 to 0.80: the slide is dense with three distinct framework visuals and no single unifying claim, which is a slightly weaker problem-framing signal than a textbook example.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Section progress strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show where this slide sits within the deck''s 9-part structure'
+    expected_content_type: 'row of chevron tabs, one per deck section'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 9 tabs (Introduction, Data Collection, Data Architecture, Reporting, Actionable Insights, S.C. Integration, Roadmap, Cost Analysis, Conclusion), identical dark-teal chevron fill throughout with no visibly distinct highlight color for the current tab in this render -- if intended, the current-section highlight is too subtle to confirm visually and should not be assumed present without checking the source PPTX.', 'This exact strip recurs unchanged on every body slide p002-p009 of this deck.']
+  - section_id: sec-title
+    section_name: 'Introduction to ESG'
+    section_archetype: slide-title
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'Label the slide''s topic as a plain phrase, not a claim'
+    expected_content_type: 'short plain-text heading'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Plain black regular-weight text, not bolded/underlined -- distinct from the bold claim-sentence key-message-banner titles used on p003 onward in this deck.']
+  - section_id: sec-esg-pillars
+    section_name: 'E / S / G pillar definitions'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'left-half'
+    section_purpose: 'Define the three ESG pillars as foundational vocabulary for the rest of the deck'
+    expected_content_type: '3 stacked rows, each a colored letter tile (E/S/G) beside a dashed-border definition paragraph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 3 rows, color-coded per pillar (green E, blue S, peach/orange G), each a large colored square letter tile paired with a dashed-outline text box.']
+  - section_id: sec-esg-framework-diagram
+    section_name: 'ESG reporting framework diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'right-half (upper)'
+    section_purpose: 'Map the landscape of ESG standards/rating bodies onto a 4-quadrant framework'
+    expected_content_type: 'pinwheel/4-arrow diagram (Global Goals & Principles, Reporting Frameworks, Ratings, Verification) surrounded by ~15 partner/standard-body logos'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['4-arrow pinwheel center graphic under a black ''ESG Framework'' header bar; logos (GRI, BRSR, SASB, CDSB, TCFD, ISO, ecovadis, Bloomberg, Sustainalytics, MSCI, etc.) arranged loosely around it rather than in a strict grid.']
+  - section_id: sec-value-chain
+    section_name: 'XY Corp value chain'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Show the company''s end-to-end value chain as the scope over which ESG applies'
+    expected_content_type: 'left-to-right icon chain of value-chain stages with arrows, plus 2 side callout icons'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['6 main stages (R&D, Procurement & Supply Chain, Manufacturing, Distribution & Logistics, Sales & Marketing, Aftermarket Services) each an icon + bold heading + 2-3 bullet sub-points, connected by black arrows; 2 extra unconnected icon callouts (Sustainability, Industry Relations) sit at the far right, outside the arrow chain.']
+  - section_id: sec-footer
+    section_name: 'Source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-strip (thin)'
+    section_purpose: 'Cite the external source for the value-chain/ESG framing content'
+    expected_content_type: 'single small URL line'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Single plain-text (non-hyperlinked-looking) URL bottom-left, tiny font -- narrower footnote treatment than the blue-hyperlink style seen later in the deck (e.g., p004 source line).']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top nav strip; title below it; body splits into left-half (3-row E/S/G definitions) and right-half (pinwheel framework diagram with surrounding logos); full-width value-chain icon row across the bottom; thin footnote strip at the very bottom'
+  reading_flow: 'nav -> title -> left E/S/G definitions -> right framework diagram -> bottom value-chain row -> footnote'
+  density: dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1B4B66 (nav-strip dark teal)', '#8BC34A (green E tile)', '#29ABE2 (blue S tile)', '#F4A97A (peach G tile)', '#000000 (black header bars/text)']
+  fonts: 'sans-serif throughout; plain-weight slide title, bold black section header bars (white text on black), regular body text in dashed-border/definition boxes'
+  spacing_rhythm: 'moderate -- clear rule-line separators between the 4 body quadrants (E/S/G panel, framework diagram, value chain), dashed borders used specifically for the E/S/G definition boxes'
+  icon_style: 'flat monochrome-line icons for the value-chain row (microscope, dolly, gears, truck, laptop-megaphone, headset) -- a different, more minimal icon family than the colorful flat icons on p001''s hero band'
+  chart_treatment: 'none -- no plotted charts on this page, only diagrams and logo grids'
+candidate_block_schemas:
+  - 'colored-letter-tile + dashed-border definition row, repeated 3x for E/S/G'
+  - '4-arrow pinwheel framework diagram with surrounding logo cloud'
+  - 'value-chain icon row: icon + bold heading + bullet sub-points, connected by arrows, with extra unconnected side callouts'
+family_hints:
+  - 'black header bars with white text used consistently to label body panels -- likely a recurring block across this whole deck'
+  - 'dark-teal chevron nav strip identical across all body slides -- strong family/template signal for this deck'
+quality_flags: []

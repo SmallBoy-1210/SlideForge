@@ -1,0 +1,82 @@
+observation_id: obs.strategy-ab-inbev.p015
+source_id: src.strategy-ab-inbev
+page: 15
+slide_archetype: appendix
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Verified against render: flat-color stat tiles on packaging-type share, market size (2024/2030), CAGR figures, and soft-drink-type share; a sourced news-article screenshot on a labeling regulation; and a stacked bar chart of market value by soft-drink type 2018-2030. Dense sourced market-sizing backup confirms `appendix` unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Identify this as backup page 3 of 4 and name its subject (market dynamics).'
+    expected_content_type: 'short bold title text with page-of-set indicator'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: plain topic label with a (3/4) counter, no claim sentence — slide-title.'
+  - section_id: sec-market-stat-row
+    section_name: 'Packaging, market-size, CAGR, and soft-drink-type stat tiles'
+    section_archetype: stat-cluster
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (below title, full-width)'
+    section_purpose: 'Present six headline market-sizing figures as a single scannable row: largest packaging segment, market size in 2024/2030, CAGR pre/post-2024, and largest soft-drink-type segment.'
+    expected_content_type: '6 flat-color rectangular tiles: 2 elaborated (icon + big % + caption + supporting paragraph) flanking a 2x2 grid of 4 simple tiles (value + short caption)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Pass-1 tagged the left tile alone as stat-cluster; corrected/expanded to cover the full 6-tile row, which reads as one contiguous stat zone.'
+      - 'Two tile richness levels within the same row (icon+paragraph vs. bare value+caption) — a deliberate emphasis hierarchy, not an inconsistency.'
+  - section_id: sec-news-evidence
+    section_name: 'Sourced news-article screenshot'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-left (two-fifths width)'
+    section_purpose: 'Ground the market-dynamics argument in a real published source on energy-drink labeling regulation.'
+    expected_content_type: 'full news-site screenshot (masthead + headline + byline)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 tagged this chart-zone; corrected to evidence-block — it is a sourced article screenshot, not a chart.'
+  - section_id: sec-market-value-chart
+    section_name: 'Market value by soft-drink type, 2018-2030'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-right (three-fifths width)'
+    section_purpose: 'Show the market''s value growth and category mix shift from 2018 to 2030.'
+    expected_content_type: 'stacked column chart, 13 year-columns, 5-category legend, 2 value callouts (0.74B / 1.01B)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Small "Source: Mordor Intelligence" line sits directly beneath the chart — attached as this chart''s own source caption rather than a slide-wide source-footnote-strip.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: red title bar; upper strip: 6 flat-color stat tiles (lavender packaging card, 4 small market-size/CAGR tiles, mint soft-drink-type card); lower strip: news-article screenshot (left two-fifths), stacked bar chart + legend + source line (right three-fifths)'
+  reading_flow: 'top band, then left-to-right across the stat-tile row, then left-to-right across the bottom row (article screenshot, then chart)'
+  density: dense
+token_readings:
+  dominant_colors:
+    title_red: '#C0272D'
+    tile_lavender: '#DCD6F5'
+    tile_teal: '#2FBFAE'
+    tile_gold: '#F0A93E'
+    tile_purple: '#8B6FD9'
+    tile_blue: '#3E7FBF'
+    tile_mint: '#C9EDE0'
+  typography: 'Sans-serif bold for all big numerals and tile headings; regular-weight supporting paragraphs in the two elaborated tiles; the news-article screenshot carries its own serif masthead typography (Economic Times), distinct from the deck''s system font.'
+  spacing_rhythm: 'Full-width row of 6 edge-to-edge color tiles (no gaps, no borders) directly below the title band; bottom row split roughly 40/60 between the article screenshot and the chart.'
+  icon_style: 'Large flat black line-icon pictograms (PET water bottles, an energy-drink can with a lightning bolt) centered within the two elaborated stat tiles; no icons elsewhere on the page.'
+  chart_treatments: 'Stacked column chart with 13 year-columns, a 5-category color legend, and two direct value callouts (0.74B in 2024, 1.01B in 2030) labeled above their bars; stat tiles use flat color-block fills with no chart chrome (no axes/gridlines) as the deck''s KPI-highlight convention.'
+candidate_block_schemas:
+  - 'Flat full-bleed color-block stat tile (icon or none + oversized numeral + short caption, optionally + supporting paragraph, no border/ring) — distinct from blk.stat-ring-badge.001''s ring-outline convention; recurs 6x on this page alone and may recur elsewhere in the deck''s appendix.'
+family_hints:
+  - 'This page''s flat color-tile convention differs from p013''s striped-table convention and p011''s bordered-chart-box convention — the appendix set does not use one uniform data-presentation family, worth noting for family clustering.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: top-band was tagged key-message-banner (-> slide-title); bottom-left was tagged chart-zone but is a sourced news-article screenshot (-> evidence-block)'

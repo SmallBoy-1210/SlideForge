@@ -1,0 +1,150 @@
+observation_id: obs.finance-exchequer-iima-submission.p002
+source_id: src.finance-exchequer-iima-submission
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: Analysis of current healthcare market situation via macro data (Indian
+    GDP growth, healthcare expenditure per capita, population demographics). Three
+    charts with supporting bullet points establish "as-is" condition. "Indian Healthcare
+    witnessing positive transformation" banner and detailed challenges for retail
+    pharmacy segment indicate diagnostic purpose of understanding market forces.
+sections:
+- section_id: sec-deck-nav
+  section_name: Section-flow chevron banner
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: Shows the four-stage analysis flow (Sector Analysis > Growth Drivers
+    and Verticals > Industry Attractiveness > Competitive Landscape) that structures
+    this run of slides.
+  expected_content_type: 4 chevron-shaped labels in sequence
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - No chevron is highlighted to mark the current slide, unlike a typical position
+    indicator - functions more as a static section-flow banner than a true 'you are
+    here' marker.
+  - Identical banner reused verbatim on pp003-004 of this source.
+- section_id: sec-key-message
+  section_name: Indian Healthcare witnessing positive transformation banner
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: States the slide's single takeaway that Indian healthcare is undergoing
+    positive transformation, framing the charts below as supporting evidence.
+  expected_content_type: one-line bold claim, centered, white text on red fill
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-chart-row
+  section_name: Macro indicator chart trio
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: middle-upper, 3-column row
+  section_purpose: Presents three macro data charts (GDP growth, healthcare expenditure
+    per capita, population age-mix) establishing the market backdrop for the diagnosis.
+  expected_content_type: combo bar+line chart; vertical bar chart; 100%-stacked bar
+    chart
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each chart has its own title and legend; columns are equal width and vertically
+    aligned.
+- section_id: sec-chart-rationale-row
+  section_name: Bulleted takeaways under each chart
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: middle, 3-column row directly beneath chart row
+  section_purpose: Explains in 2-3 bullets what each chart above implies for the healthcare
+    market thesis.
+  expected_content_type: 2-3 arrow-bulleted lines per column
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Bullet count varies 2-3 per column but each column stays paired 1:1 with the chart
+    directly above it.
+- section_id: sec-pharma-sector-text
+  section_name: Indian Pharma Sector narrative bullets
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-band, left column
+  section_purpose: Gives market-position facts (global rank, growth rate, product-mix
+    split) about the Indian pharma sector under a red section header.
+  expected_content_type: 4 dash-bulleted lines, some bold figures
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-pharma-chart
+  section_name: Indian pharmacy market growth bar chart
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-band, center column
+  section_purpose: Shows year-by-year market-size growth (2020-2025E) with a CAGR
+    annotation.
+  expected_content_type: horizontal bar chart with value labels + diagonal CAGR arrow
+    annotation
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - CAGR arrow and caption function as an annotation-layer overlay on the chart rather
+    than a separate section.
+- section_id: sec-challenges-box
+  section_name: Challenges for retail pharmacy checklist
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-band, right column
+  section_purpose: Lists structural challenges facing retail pharmacy (margins, counterfeits,
+    inventory, documentation) as the mitigation-less challenges variant of this archetype.
+  expected_content_type: 4 labeled bullet items with bold red lead-in phrase + explanatory
+    clause, inside a red-dashed border box
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Five horizontal bands: (1) chevron nav strip; (2) full-width key-message
+    banner; (3) 3-column chart row (GDP | healthcare expenditure | age-group population);
+    (4) 3-column bullet-rationale row aligned beneath each chart; (5) bottom band
+    split into left ''Indian Pharma Sector'' text, center pharma growth chart, and
+    right ''Challenges for Retail Pharmacy'' dashed box.'
+  reading_flow: Top-to-bottom through five bands; left-to-right across the three chart/rationale
+    columns in bands 3-4; left-to-right across the three zones of band 5.
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#C00000 (banner/header red)'
+  - '#3F9E97 (teal chart bars)'
+  - '#F4978E (coral/salmon chart bars)'
+  - '#1A1A1A (body text)'
+  - '#FFFFFF (background)'
+  - '#D9D9D9 (gridlines/box fill)'
+  font_tendencies: Sans-serif throughout (Calibri-like); bold white caps on red banners,
+    regular-weight black body bullets, bold black data labels on charts.
+  spacing_rhythm: Tight five-band vertical stack with thin white gutters; three-column
+    and two-column sub-grids keep consistent left-margins across bands.
+  icon_style: No icons on this slide; purely chart- and text-based.
+  chart_treatments: Flat 2-D combo (bar+line) and stacked/simple bar charts; direct
+    value labels on bars, light horizontal gridlines only, legend placed below each
+    chart, one added arrow+caption annotation on the bottom chart for CAGR.
+candidate_block_schemas:
+- 'chevron-flow-nav-strip: 4 arrow-chevron labeled stages, full-width red banner,
+  no highlight state for the current stage'
+- 'kpi-chart-with-bullet-rationale: chart (bar/line/stacked) paired with 2-3 bullet
+  insights beneath, repeated 3x in a row'
+- 'annotated-bar-chart-with-cagr-arrow: horizontal bar chart with a diagonal arrow
+  annotation showing CAGR trend'
+- 'dashed-border-callout-list: red-dashed rounded rectangle containing bulleted/labeled
+  risk or challenge items'
+family_hints:
+- Deck uses a case-competition red/maroon corporate template with a persistent 4-stage
+  chevron header - same header repeats verbatim on pp002-004, a strong family-clustering
+  signal for this source.
+- Flat two-tone chart palette (teal + coral) reused across chart types.
+quality_flags:
+- duplicate-of:obs.finance-exchequer-iima-round-1.p002

@@ -1,0 +1,54 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p013
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 13
+slide_archetype: conclusion
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Deck closer: sparse canvas, final position, "THANK YOU!" display text, institute/sponsor logos. No recap or new argument. Confirmed against render.'
+sections:
+  - section_id: sec-logo-header
+    section_name: 'Institute + platform logo header'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: top-band
+    section_purpose: 'Close the deck with the same institute + sponsor branding shown on the title slide.'
+    expected_content_type: 'two logo/wordmark images'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-thankyou
+    section_name: 'Thank You display text'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: center-left
+    section_purpose: 'Signal the end of the presentation with a large closing salutation.'
+    expected_content_type: 'one large bold display phrase'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - '"THANK YOU!" functions as this deck''s bookend display-title slot (same dark-purple/gold template as p001), not a condensed argument conclusion — reclassified from pass-1''s executive-takeaway to slide-title since there is no summarized takeaway sentence, just a salutation.'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms the split-band-bookend template is reused verbatim across title (p001) and closer (this page), only the central text changing — matches the block''s documented "one master, three uses" replication rule.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-center-left: institute logo+wordmark | top-right corner: sponsor wordmark | center-left: large "THANK YOU!" text | bottom edge: thin gold/orange footer band'
+  reading_flow: 'top logos -> large closing text'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'deep indigo/purple background, approx #2A1145'
+    - 'gold/amber display text and footer band, approx #E0A83B'
+    - 'white logo wordmark text'
+  fonts: 'bold sans-serif display type for "THANK YOU!"; regular bold sans for the institute wordmark'
+  weight_contrast: 'high — single bold display phrase against a plain dark field'
+  spacing_rhythm: 'generous whitespace, text left-of-center, no lower content'
+  icon_style: 'none beyond the two institutional/program logo marks'
+  chart_treatments: 'none'
+quality_flags: []

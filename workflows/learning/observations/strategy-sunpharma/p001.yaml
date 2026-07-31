@@ -1,0 +1,87 @@
+observation_id: obs.strategy-sunpharma.p001
+source_id: src.strategy-sunpharma
+page: 1
+slide_archetype: team-intro
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: title ''TEAM - THE MARKETERS'' / ''IIM Lucknow'',
+    sponsor logo top-right, and three capsule-shaped persona cards each with a name
+    and a headshot photo on a brick backdrop. Textbook team-intro; no disagreement
+    with pass-1.'
+sections:
+- section_id: sec-hero-photo
+  section_name: 'Institution hero photograph'
+  section_archetype: hero-visual
+  parent_slide_archetype: team-intro
+  relative_position: 'left-third, full-height'
+  section_purpose: 'Establish the host institution''s campus/setting as a full-bleed decorative image; sets tone rather than carrying data.'
+  expected_content_type: 'full-bleed sepia-toned photograph (IIM Lucknow monument/globe sculpture)'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.split-band-bookend.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Photo is desaturated/warm-toned to match the terracotta accent palette used elsewhere on the slide.'
+  - 'Occupies exactly the left third of the canvas, full bleed top-to-bottom, hard vertical edge against the white content panel.'
+- section_id: sec-logo
+  section_name: 'Sponsor logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: team-intro
+  relative_position: 'top-right corner'
+  section_purpose: 'Brand the slide with the case sponsor identity.'
+  expected_content_type: 'single logo image (Sun Pharma wordmark + icon)'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Only one logo present (sponsor); no separate institution crest logo is used — the institution is represented by the hero photo and text subtitle instead.'
+- section_id: sec-title
+  section_name: 'Team and institution title'
+  section_archetype: slide-title
+  parent_slide_archetype: team-intro
+  relative_position: 'top-center, over the right two-thirds'
+  section_purpose: 'Name the team and its host institution as the slide''s header.'
+  expected_content_type: 'two-line bold title: team name, then institution name'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Bold sans-serif, warm-brown ink, centered over the white panel; no full sentence/claim, so this is a plain topic label (slide-title), not key-message-banner.'
+- section_id: sec-persona-cards
+  section_name: 'Team member persona cards'
+  section_archetype: persona-card
+  parent_slide_archetype: team-intro
+  relative_position: 'center band, right two-thirds, below the title'
+  section_purpose: 'Introduce each of the three team members by name and face.'
+  expected_content_type: 'name label + circular-crop headshot photo per member'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Capsule/stadium-shaped card: solid terracotta fill on the upper half carries the name in bold white text, and a circular-crop headshot occupies the lower half against a red-brick backdrop.'
+  - 'Always exactly 3 cards, equal width, evenly spaced, for a 3-person team.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left-third: full-bleed hero photograph; top-right corner: sponsor logo; top-center (right two-thirds): two-line title; center band (right two-thirds): row of 3 equal-width capsule persona cards'
+  reading_flow: 'title top-center, then subtitle, then left-to-right across the three persona cards; hero photo on the left is peripheral/decorative and read last or not at all'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#C1652C (persona-card terracotta fill)'
+  - '#6B5642 (title/subtitle warm-brown ink)'
+  - '#8A9BAE (desaturated sky in hero photo)'
+  font_tendencies: 'bold sans-serif for title and names; no serif anywhere; moderate weight contrast between bold headings and regular body text (none present here beyond names)'
+  spacing_rhythm: 'three equal-width cards with even gutters; generous whitespace between the hero photo band and the persona-card row'
+  icon_style: 'none present on this slide beyond the sponsor logo mark'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'Capsule/stadium-shaped persona card: colored name-plate on the upper half, circular-crop photo on the lower half, deployed in a row of 3 — no existing block schema in design-library/blocks matches this shape; closest neighbors (stat-ring-badge, insight-card) are not persona-photo containers, so left unlinked pending more occurrences.'
+family_hints:
+- 'warm terracotta/brown palette distinct from typical corporate blue'
+- 'capsule/stadium card motif for persona display'
+- 'left photo-band + right white text-panel split composition, echoing blk.split-band-bookend.001''s bookend template even though this is a team-intro page rather than a title/divider/closer'
+- 'sepia/desaturated photography treatment for decorative hero imagery'
+quality_flags: []

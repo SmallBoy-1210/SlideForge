@@ -1,0 +1,89 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p024
+source_id: src.marketing-asian-paints-canvas-2024
+page: 24
+slide_archetype: solution-overview
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.82
+  rationale: '''IDEA 2/4: CASABLEND AI'' presents the big-idea solution with hero interior mockup, customer process flow (4-step journey), persona-driven attractions, and customer benefits. Pitch plus visualize plus pillar structure signals.'
+sections:
+  - section_id: sec-title
+    section_name: 'Idea title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Names the idea being pitched and its position in a four-idea series.'
+    expected_content_type: 'short title phrase with idea numbering and product name'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-process-flow
+    section_name: 'Customer journey process row'
+    section_archetype: implementation-step
+    parent_slide_archetype: solution-overview
+    relative_position: upper-band
+    section_purpose: 'Walks through the 4-step customer journey for using the CasaBlend AI decor-matching feature.'
+    expected_content_type: '4 sequential text boxes joined by chevron arrows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Sequence is conveyed purely by left-to-right chevron connectors; boxes carry no explicit step numerals (1/2/3/4), a weaker match to implementation-step''s usual numbered-step signal.'
+  - section_id: sec-hero-mockup
+    section_name: 'Styled-room hero visual'
+    section_archetype: hero-visual
+    parent_slide_archetype: solution-overview
+    relative_position: left-column
+    section_purpose: 'Sets the aspirational tone for the idea with an AI-generated styled-room visualization.'
+    expected_content_type: 'single large stylized interior render'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-attractions-persona
+    section_name: 'Main attractions persona quotes'
+    section_archetype: quote-block
+    parent_slide_archetype: solution-overview
+    relative_position: right-upper
+    section_purpose: 'Voices four customer-facing reasons the feature appeals, attributed to an illustrated generic customer persona rather than a named individual.'
+    expected_content_type: 'illustrated avatar surrounded by 4 speech-bubble quotes'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Borderline fit: closest taxonomy match is quote-block (verbatim first-person voice-of-customer lines) rather than persona-card (which expects attributes/descriptors, not quotes) or insight-card (icon plus heading, not speech-bubble quotes tied to one avatar). Recorded as a judgment call, not escalated, since quote-block covers the pattern adequately.'
+  - section_id: sec-benefits-row
+    section_name: 'Customer benefits strip'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-right
+    section_purpose: 'Names three customer benefits of the feature as an icon-plus-label grid.'
+    expected_content_type: 'icon plus short label per benefit'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band title; upper band 4-step process row spanning full width; lower-left large hero image; lower-right persona quote cluster over a 3-icon benefits strip'
+  reading_flow: 'top-band process steps left-to-right first, then down into the hero image (left) and persona/benefits (right) read top-to-bottom'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#F03C1E (banner)'
+    - '#FBC26B (process-step boxes, orange-tan)'
+    - '#F5A623 (chevron arrows)'
+    - '#E8443E (quote bubbles)'
+    - '#7A1FA2 (purple sub-banners)'
+    - '#1FA0A0 / #E86A9A (hero image teal/pink)'
+  fonts: 'sans-serif; bold italic white banner title, bold white on purple sub-banners, black regular process/quote text'
+  spacing_rhythm: 'even 4-column process row; hero image roughly half-canvas height; quote bubbles radiate symmetrically around the avatar'
+  icon_style: 'flat colour icon glyphs (person with cross/check, flexing figure, people holding stars) for the benefits strip; one illustrated flat-style human avatar for the persona'
+  chart_treatments: 'not applicable'
+candidate_block_schemas:
+  - 'numbered-step-chevron-row: 4 boxes joined by small chevron arrows, sequential process narration'
+  - 'avatar-with-radiating-quote-bubbles: central illustrated figure with 4 speech bubbles pointing outward, each a first-person quote'
+  - 'icon-benefit-strip: icon over coloured label box, repeated 3x'
+family_hints:
+  - 'Orange/yellow chevron connectors here versus purple chevrons on p020 - chevron colour appears to vary by slide purpose rather than being fixed'
+  - 'Coloured solid-fill label boxes (magenta/orange/pink) under icons echo the workstream-lane colour coding on p020, suggesting a shared palette of accent fills reused across sections'
+  - 'AI-generated stylised hero imagery (bold teal/pink palette) distinct from the photographic imagery used in promotional-plan cards'
+quality_flags: []

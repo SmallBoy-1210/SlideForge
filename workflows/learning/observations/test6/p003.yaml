@@ -1,0 +1,90 @@
+observation_id: obs.test6.p003
+source_id: src.test6
+page: 3
+slide_archetype: go-to-market
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: Explicit "Go to Market Strategy" title over three columns of red-headed dashed-border strategy cards (Value Proposition, Target Group, Consumer Gains | Partnerships, Promotion | Consumer Connect, Emotional Appeal, Insurer Gains)
+sections:
+  - section_id: sec-slide-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: Name the slide's topic (go-to-market strategy) before the card grid
+    expected_content_type: "Small badge icon + bold navy headline"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Same icon + arrow-rule treatment as p002/p004"
+  - section_id: sec-annex-tag
+    section_name: Annex Cross-Reference Link
+    section_archetype: "annex-reference-tag"
+    parent_slide_archetype: go-to-market
+    relative_position: top-right corner
+    section_purpose: Point the reader to a related backup/appendix slide (a sample advertisement mock-up)
+    expected_content_type: "Short italic underlined red hyperlink-style phrase ('Sample Advertisement')"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Identical styling/position to the annex-link on p002 and p004, different link text"
+  - section_id: sec-left-column-cards
+    section_name: Value Proposition / Target Group / Consumer Gains Cards
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: left-third
+    section_purpose: Cover the value proposition, target segment, and consumer-side gains of the strategy
+    expected_content_type: "3 stacked red-header dashed-border cards, each a short paragraph or numbered benefit list"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Same dashed-border/red-pill-header card block as p002"
+      - "Icon precedes each header pill"
+  - section_id: sec-center-column-cards
+    section_name: Partnerships / Promotion Cards
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: center
+    section_purpose: Detail the partner types and promotional channels enabling the go-to-market plan
+    expected_content_type: "2 stacked red-header cards: one long partner-category bullet list, one channel bullet list, icon-led bullets"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Center-column cards are taller than the side columns to fit 2 grouped topics instead of 3"
+  - section_id: sec-right-column-cards
+    section_name: Consumer Connect / Emotional Appeal / Insurer Gains Cards
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: right-third
+    section_purpose: Cover consumer engagement mechanics and both-sided value (consumer emotional appeal plus insurer gains)
+    expected_content_type: "3 stacked red-header dashed-border cards, mixed short-paragraph and numbered-list content"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Same card block as the left column; column widths are roughly equal across all three columns"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: icon + navy title 'Go to Market Strategy', arrow-rule, red annex-link top-right | 3-column grid below: left column = 3 stacked cards (Value Proposition, Target Group, Consumer Gains); center column = 2 stacked cards (Partnerships, Promotion); right column = 3 stacked cards (Consumer Connect, Emotional Appeal, Insurer Gains)"
+  reading_flow: "Top-band title, then left-to-right across the 3 columns, top-to-bottom within each column (marketing-mix card grid)"
+  density: dense
+token_readings:
+  dominant_colors: ["#16305C (navy)", "#E8262E (red)", "#FFFFFF (white)"]
+  font_tendency: "Sans-serif; bold for card headers/keywords, regular weight for body text"
+  weight_contrast: "Moderate, consistent with p002"
+  spacing_rhythm: "8 cards across 3 columns, consistent internal card padding, columns separated by generous gutters"
+  icon_style: "Flat white line-icons on solid red rounded badges, one per card header, matching p002"
+  chart_treatments: "n/a"
+candidate_block_schemas:
+  - "dashed-border-red-header-card (same schema as p002), reused 8 times in a 3-column grid"
+  - "3-column marketing-mix grid layout"
+family_hints:
+  - "Confirms dashed-border-red-header-card as a recurring block across the branded family (p002, p003)"
+  - "Annex-cross-reference-tag recurs a second time here, same position/style as p002"
+quality_flags:
+  - "candidate-section-archetype-proposed"

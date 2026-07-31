@@ -1,0 +1,97 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p006
+source_id: src.prod-analytics-makemytripyoungturks
+page: 6
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: ''MVP Rollout with Metrics-Driven Validation to Maximize Early Adoption'' imperative headline recommends a phased approach, backed by a feature-prioritization table, success-metrics framework, native-vs-custom trade-off table, and a 2-phase hybrid execution path. Clear recommendation with rationale and expected impact. Archetype confirmed, no change; several section labels corrected (see quality_flags) — pass-1 mislabeled 3 of 6 zones as chart-zone/stat-cluster when none contain a plotted chart or big numerals.'
+sections:
+  - section_id: sec-title
+    section_name: 'Recommendation headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'States the recommended rollout approach and its goal'
+    expected_content_type: 'single-line bold claim headline (''MVP Rollout with Metrics-Driven Validation to Maximize Early Adoption'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-feature-priority-table
+    section_name: 'Feature prioritization and rollout table'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'left column, full height'
+    section_purpose: 'Scores and sequences candidate features via a RICE-style framework to justify the MVP rollout order'
+    expected_content_type: '6-row table (Feature, R, I, C, E, Score, Rollout) with a dashed-outline highlight on the selected MVP1 rows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from chart-zone: this is a scored data table with no plotted axes or bars.'
+  - section_id: sec-success-metrics
+    section_name: 'Success-metrics framework'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'center column, upper'
+    section_purpose: 'Defines the specific metrics that will validate adoption success at each booking stage'
+    expected_content_type: '3x5 icon-headed grid of metric-name cells (Pre-Booking/Booking/Post-Booking x 5 interaction categories)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Corrected from stat-cluster: cells contain metric-name labels, not numeric values — closer to a measurement framework than a stat display.'
+  - section_id: sec-native-custom-tradeoff
+    section_name: 'Native vs. custom implementation trade-off'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: recommendation
+    relative_position: 'right column, upper'
+    section_purpose: 'Weighs Google Maps (native) vs. Mapbox (custom) across 4 factors to support the platform decision'
+    expected_content_type: '4-row x 2-column comparison table with an ''optimal choice'' marker per cell'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-funnel-metrics
+    section_name: 'Funnel metrics to track'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'center column, lower band'
+    section_purpose: 'Highlights the top-line funnel KPIs the team will track post-launch'
+    expected_content_type: '4 icon + short-label cards (Vibe Filter Adoption, Funnel Conversion Rate, Bounce Rate Reduction, Rev. per map-led booking)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Corrected from stat-cluster: no numeric values are shown, only icon + label pairs — fits insight-card better.'
+  - section_id: sec-hybrid-path
+    section_name: 'Hybrid execution path'
+    section_archetype: phase-row
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-right'
+    section_purpose: 'States the recommended 2-phase execution sequence: launch on Google Maps, then evolve to custom Mapbox after validation'
+    expected_content_type: '2 chevron phase blocks, each with a one-line goal'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top: key-message banner; body organized as 3 unequal vertical columns under card headers — left: ''Feature Prioritization & Rollout Plan'' (scored table); center, split top/bottom: ''Success Metrics Across Booking Stages'' (icon-grid) over ''Funnel Metrics to Track Success'' (4 icon cards); right, split top/bottom: ''Native vs. Custom Implementation Trade-off'' (comparison table) over ''Hybrid Execution Path'' (2-phase chevron)'
+  reading_flow: 'left-to-right across the 3 columns, top-to-bottom within the center and right columns, concluding at the bottom-right hybrid execution path as the resolved recommendation'
+  density: very-dense
+token_readings:
+  dominant_colors: 'navy header bars/table header cells approx #13234F, lighter blue table header rows approx #BEE3F0; green-dashed highlight boxes marking the chosen MVP1 rows; light-green shading marking the optimal trade-off cells'
+  fonts: 'bold sans-serif card headers; tabular sans-serif numerals in the RICE table'
+  spacing: 'dense table rows; tight card padding across all three columns'
+  icon_style: 'simple black line icons (book, winged coin, map-route) atop the metrics grid; flat pictograms (network node, funnel, declining bar, banknote) for the funnel-metrics cards'
+  chart_treatments: 'none — all data is shown as tables or grids, no plotted charts despite pass-1''s chart-zone label'
+candidate_block_schemas:
+  - 'RICE-style scored feature table with dashed-outline highlight on selected rows'
+  - 'icon-headed metric-name matrix (category rows x journey-stage columns)'
+  - '4-across icon + label insight-card row with no card border, just icon + bold short caption'
+  - '2-phase chevron ''execution path'' block with a per-phase goal line'
+family_hints:
+  - 'green dashed-border highlight is this deck''s convention for marking selected/recommended table rows'
+  - 'chevron phase-block motif (used both for marketing phases on p007 and this execution path) is a recurring shape token'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: ''top-left: chart-zone'' was actually a scored feature table with no chart — corrected to evidence-block'
+  - 'pass1-content-mismatch-corrected: both ''top-center: stat-cluster'' (metric-name grid, no numerals) and ''middle: stat-cluster'' (icon+label funnel-metric cards, no numerals) were mislabeled — corrected to evidence-block and insight-card respectively'

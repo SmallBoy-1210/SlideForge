@@ -1,0 +1,57 @@
+observation_id: obs.test8.p011
+source_id: src.test8
+page: 11
+slide_archetype: comparison
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: "Comparison slide \"Why Quinoa?: Quinoa vs Millets\" - page 1 of 3. Evaluates quinoa against millets using side-by-side comparison matrix format. \"Table 1: Comparison of the macronutrient content of millet and quinoa\" with columns for whole grain, moisture, protein, total fat, total dietary fibre, carbohydrate, energy. Rows compare quinoa, bajra millet, jowar millet, ragi millet, little millet. Clear comparative matrix scoring format supporting solution recommendation. Visually verified."
+sections:
+  - section_id: sec-slide-title
+    section_name: "Why Quinoa vs Millets series title"
+    section_archetype: slide-title
+    parent_slide_archetype: comparison
+    relative_position: top-band
+    section_purpose: "Frame this page as part 1 of a 3-page macronutrient/mineral/vitamin comparison series justifying quinoa over millets."
+    expected_content_type: "short centered bold title, constant across the 3-page series"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nutrient-comparison-table
+    section_name: "Macronutrient comparison table"
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: full-bleed
+    section_purpose: "Provide a data-dense reference table comparing quinoa's macronutrient profile against 4 millet varieties, substantiating the 'why quinoa' choice."
+    expected_content_type: "small gray table caption above a full-width data grid; whole-grain names as row labels, nutrient measures as column headers"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "5 rows (quinoa + 4 millet varieties); numeric values right-aligned per column."
+      - "No color-coding or cell highlighting applied in this table."
+      - "No source-footnote strip is present on this page, unlike the deck's infographic-family pages."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top-band: centered bold series title. Below it, left-aligned small gray table caption,
+    then a full-width bordered data grid occupying the upper-middle of the canvas. Roughly
+    the bottom 35% of the canvas is empty white space.
+  reading_flow: "Title establishes the comparison's subject; caption names the specific table; grid delivers the data."
+  density: moderate
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#1A1A1A black table text/rules"
+    - "#6E6E6E gray caption text"
+  font_tendencies: "Sans-serif; bold black caps title; bold caps column headers; regular numeric data; light gray caption text."
+  spacing_rhythm: "Simple bordered grid with generous cell padding; large unused whitespace below the table."
+  icon_style: "None."
+  chart_treatments: "None - this is a plain data table, not a chart, despite pass-1's coarse 'chart-zone' label."
+candidate_block_schemas:
+  - "captioned-comparison-grid: small gray 'Table N: ...' caption above a bordered data grid, row-labeled by option (grain) and column-labeled by criterion (nutrient)"
+family_hints:
+  - "Plain-white, single-table appendix/comparison sub-family (p011-p013) - no dashed zones, no icons, generous bottom whitespace, contrasts with the dense dashed-zone infographic pages (p002-p006)."
+  - "This 3-page 'Quinoa vs Millets' series (p011-p013) reuses one fixed title + one table per page - a clean repeatable comparison-series template."
+quality_flags: []

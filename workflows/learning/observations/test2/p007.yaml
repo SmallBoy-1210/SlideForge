@@ -1,0 +1,80 @@
+observation_id: obs.test2.p007
+source_id: src.test2
+page: 7
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: "Deck closer with 'Thank you!' message and team credentials; final position signals end of presentation. Confirmed: identical template to p001 (hero photo, logo lockup, team credit row) minus the subtitle line, functioning as a matched cover/close pair."
+
+sections:
+  - section_id: sec-hero-background
+    section_name: "Full-bleed cityscape hero photograph"
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: full-bleed
+    section_purpose: "Closes the deck with atmospheric photography matching the opener, signaling narrative bookend."
+    expected_content_type: "full-bleed background photograph with dark color-wash overlay (different city crop than p001)"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-logo-strip
+    section_name: "Institute and competition logo lockup"
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: top-band
+    section_purpose: "Repeats institutional/competition branding on the closing slide."
+    expected_content_type: "2 logos: IIM Kozhikode wordmark+crest top-left, circular competition/team emblem top-right"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-closing-message
+    section_name: "'Thank you!' closing statement"
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: left-two-thirds
+    section_purpose: "Signals the end of the presentation; stands in for a conclusion statement even though it is a valediction rather than a recap sentence."
+    expected_content_type: "single large 2-word headline, no supporting body text"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "No recap/summary text accompanies the headline -- purely a sign-off, unlike a typical data-bearing executive-takeaway."
+
+  - section_id: sec-team-cards
+    section_name: "Team Kollaborators credit row"
+    section_archetype: persona-card
+    parent_slide_archetype: conclusion
+    relative_position: bottom-right
+    section_purpose: "Re-credits the three student authors on the closing slide."
+    expected_content_type: "circular headshot photo + name caption, x3"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Full-bleed photo background; top-left/top-right logo corners; large 'Thank you!' text left-center; team credit row bottom-right -- composition identical to p001."
+  reading_flow: "top-left logo -> central-left 'Thank you!' -> bottom-right team credits"
+  density: sparse
+
+token_readings:
+  dominant_colors:
+    - "#13202E (dark navy photo-wash overlay)"
+    - "#FFFFFF (headline white)"
+    - "#B9E7D2 (mint label accent)"
+  fonts: "Same bold rounded display sans-serif as p001, single large headline, no subtitle."
+  spacing_rhythm: "matches p001 exactly: wide left margin, bottom-right credit cluster"
+  icon_style: "none -- photographic and portrait-based"
+  chart_treatments: "n/a"
+
+candidate_block_schemas:
+  - "Circular headshot avatar + name-caption row (repeatable team-credit block; identical to p001)"
+  - "Full-bleed color-washed hero photograph background for cover/closer slides"
+
+family_hints:
+  - "Near-exact template match to p001 -- strong evidence these two slides define a single 'hero-photo bookend' family within this deck"
+
+quality_flags: []

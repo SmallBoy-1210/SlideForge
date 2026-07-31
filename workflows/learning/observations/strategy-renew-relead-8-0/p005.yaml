@@ -1,0 +1,145 @@
+observation_id: obs.strategy-renew-relead-8-0.p005
+source_id: src.strategy-renew-relead-8-0
+page: 5
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: market-sizing
+  rationale: 'Confirmed against render: "Industry Analysis" title with a full claim-bearing subtitle diagnosing India''s RE market shift, followed by Key Challenges, Growth Drivers, Policy Push, and Revenue Sources zones — a textbook diagnosis composition. Secondary market-sizing retained for the current/projected GW-by-source table and the $30B->$70-80B revenue-market figures, though these function more as supporting evidence for the diagnosis than a standalone TAM/SAM/SOM buildup.'
+sections:
+  - section_id: sec-title
+    section_name: 'Industry Analysis title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide''s topic.'
+    expected_content_type: 'short topic label'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message
+    section_name: 'Industry pivot claim subtitle'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width, below title)'
+    section_purpose: 'State the so-what of the whole slide: the shift from cheap daytime power to reliable round-the-clock green power.'
+    expected_content_type: 'one italicized full-width sentence with inline bold emphasis'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine claim sentence (unlike the plain topic-label banners on p002/p003) — italic, full-width, but on a plain white background rather than an accent fill.'
+  - section_id: sec-key-challenges
+    section_name: 'Key Challenges In India'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: diagnosis
+    relative_position: 'upper-band (full-width, 3-col row)'
+    section_purpose: 'Enumerate the structural problems (DISCOM risk, grid lag, import dependence) that motivate the diagnosis.'
+    expected_content_type: '3 solid pale-green cards, each a bold heading + 2-sentence paragraph'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'Mitigation-less caveats-list variant of risk-mitigation-box, matching the taxonomy''s broadened definition.'
+  - section_id: sec-growth-drivers
+    section_name: 'Growth Drivers in Indian Market'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (middle)'
+    section_purpose: 'Ground the industry-pivot claim in specific growth-driver facts (installed-capacity milestone, storage cost curve, demand-shape change).'
+    expected_content_type: '3 icon + bold-lead + paragraph rows, stacked vertically in bordered boxes'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Icon + text rows exceed blk.icon-label-list.001''s "≤ 6 words" label constraint (same recurring near-miss as p002/p003) — not linked.'
+  - section_id: sec-policy-push
+    section_name: 'Policy Push for Decarbonisation'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center-third (middle)'
+    section_purpose: 'Show the causal/sequential relationship between three policy levers (mandated procurers, time-of-day tariffs, open access rules) driving the market shift.'
+    expected_content_type: '3 labeled policy items joined top-to-bottom by one continuous downward block arrow, each with a supporting paragraph'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A single-width vertical arrow connecting three same-size labeled segments — not a taper (rejected blk.funnel-diagram.001/blk.pyramid-diagram.001: no narrowing or widening), not a cycle (rejected blk.flywheel-diagram.001: one-way, not closed), not a branching decomposition (rejected blk.issue-tree.001: linear, not root-to-branches). Recorded as a candidate vertical-arrow policy cascade with no current library match.'
+  - section_id: sec-revenue-sources
+    section_name: 'Revenue Sources'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (middle)'
+    section_purpose: 'Ground the industry diagnosis in the revenue-pool facts (energy sales, carbon credits, services/O&M) available to players.'
+    expected_content_type: '3 dashed-border items, each a label chip + paragraph + icon'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'Dashed-border variant of blk.insight-card.001, same convention as p003''s Operational Efficiency column.'
+  - section_id: sec-renewable-sources-table
+    section_name: 'Renewable Energy Sources and Trends table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-band (left ~65%)'
+    section_purpose: 'Provide the sourced current/projected capacity data and competitive context per RE source that underpins the whole diagnosis.'
+    expected_content_type: '5-row x 5-column data table (Source, Current, Projected, Key Players logos, Key Insight) + footnote'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A genuine table, not a chart — corrected from pass-1''s "chart-zone" coarse label (no axes/plotted marks anywhere; per-cell text and logos only).'
+      - 'Each Key Players cell prefixes the market-leader logo with a small gold crown icon — a distinctive per-cell "leader" marker worth tracking as a recurring device if seen again.'
+  - section_id: sec-market-shifts
+    section_name: 'Land, Capacity-Mix & Financing shifts'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-band (center, beside the table)'
+    section_purpose: 'Add three further structural-shift facts (land/ecology, capacity-mix, financing) alongside the sourced table.'
+    expected_content_type: '3 rounded-outline cards, each a header chip + 1-2 sentence paragraph'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+  - section_id: sec-competitive-landscape
+    section_name: 'Competitive Landscape logo groups'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right'
+    section_purpose: 'Situate the diagnosis against named domestic and global competitors.'
+    expected_content_type: '5 company logos split into a Domestic group of 3 and a Global group of 2-3, each group labeled'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Plain grouped logo display, no diagram or connecting geometry — corrected from pass-1''s "framework-diagram-zone" coarse label.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top-left title + full-width italic claim subtitle; a full-width dark-green "Key Challenges In India" banner over 3 pale-green cards; below that a 3-column row of dark-green banners (Growth Drivers / Policy Push / Revenue Sources) each with their own stacked content; bottom band = a wide dark-green "Renewable Energy Sources and Trends" banner over a 5-row data table plus 3 stacked shift cards, with a separate "Competitive Landscape" banner and logo groups occupying the bottom-right; thin light-green decorative footer bar along the very bottom edge.'
+  reading_flow: 'Title -> claim subtitle -> Key Challenges row -> left-to-right across Growth Drivers / Policy Push / Revenue Sources -> down into the Renewable Sources table and adjacent shift cards -> Competitive Landscape logos at bottom-right.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (section banners)' }
+    - { hex: '#A5D6A7', name: 'pale saturated green (Key Challenges cards)' }
+    - { hex: '#E8F5E0', name: 'pale green (label chips within Growth Drivers/Revenue Sources/table header)' }
+    - { hex: '#FFFFFF', name: 'canvas/card background' }
+    - { hex: '#8BC34A', name: 'light green (footer bar)' }
+  font_tendencies: 'Sans-serif throughout; bold white text on dark-green banners; bold black headings on light cards; italic used specifically for the claim subtitle (only italic instance seen in the deck so far); inline bold emphasis on key figures/terms is a consistent deck-wide convention.'
+  spacing_rhythm: 'Same tight dashboard rhythm as p002/p003 — near-zero gutters, consistent banner height, consistent card corner-radius.'
+  icon_style: 'Flat, colorful pictograms (lightbulb/growth, coins, moon-cloud, recycle/lightning, dollar-CO2, two people talking) plus small gold crown icons marking market leaders within the data table — a new denotative-marker icon use not seen on earlier pages.'
+  chart_treatments: 'No axes-based charts anywhere on this slide despite pass-1''s chart-zone label — all quantification is tabular (the RE-sources table) or inline bolded figures.'
+candidate_block_schemas:
+  - 'Crown-icon market-leader marker prefixed to a logo inside a data-table cell — a small but distinctive recurring device worth tracking.'
+  - 'Vertical single-width arrow linking 3 stacked labeled policy items top-to-bottom (Policy Push for Decarbonisation) — no taper/cycle/branch, so none of the 5 diagram blocks apply; a genuinely new candidate shape if it recurs.'
+family_hints:
+  - 'Same dark-green banner + light-card system as p002/p003, now applied to a diagnosis-type slide rather than executive-summary — confirms this dashboard-infographic register is the deck''s house style, not specific to one slide archetype.'
+  - 'First appearance of a genuine data table (Renewable Energy Sources and Trends) in this deck, styled consistently with the banner/chip system used elsewhere.'
+quality_flags:
+  - pass1-content-mismatch-corrected

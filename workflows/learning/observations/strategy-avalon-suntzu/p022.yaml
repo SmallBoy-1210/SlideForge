@@ -1,0 +1,67 @@
+observation_id: obs.strategy-avalon-suntzu.p022
+source_id: src.strategy-avalon-suntzu
+page: 22
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render - resolves pass-1''s 0.65 process/market-sizing escalation. The title banner explicitly reads "APPENDIX E: Medical Devices Value Chain & Segment wise market size in India" - a fifth consecutive appendix page (A-E, p018-p022) in the identical red-banner-plus-Avalon-logo register. Pass-1''s hybrid read was directionally right about the slide''s two content halves (a value-chain process flow and a market-share pie chart) but missed that both are bundled under one explicit Appendix label, which resolves what looked like a 50/50 archetype tie: this is backup material combining two related analyses, not a body-deck process or market-sizing slide competing for primacy.'
+  escalation_reason: 'Escalation resolved: the apparent process-vs-market-sizing tie was a taxonomy-fit artifact of pass-1 not registering the "APPENDIX E" title; both halves are now recorded as sections beneath one appendix classification, matching the pattern already corrected on p021.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix E title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Label the slide as backup value-chain and market-size detail.'
+    expected_content_type: 'bold white title on full-width red banner, "APPENDIX E: Medical Devices Value Chain & Segment wise market size in India", Avalon Consulting logo top-right'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-value-chain-process
+    section_name: 'Medical device development value-chain flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: 'left two-thirds'
+    section_purpose: 'Trace the medical-device value chain from initial idea through research, design, regulatory review, and commercialization.'
+    expected_content_type: 'blue "Medical Device Process" header bar over a two-lane flowchart: a starburst "Great Idea!" prompt feeding a Technology/Business Evaluation -> IP Protection chain and a 4-step Create Team -> Concept & Design -> Prototype -> Redesign chain, both merging via a bracket into Proof-of-Concept Testing -> Regulatory Design Phase -> FDA21 CFR/ISO callout -> Commercialization, with a grey "Need Expertise" side-panel'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Rejected blk.issue-tree.001: this is a linear sequential process with two parallel chains converging at one bracket-merge point, not a root node branching outward into parallel children - the connector direction and logic run the opposite way from a decomposition tree, so forcing the match would misrepresent the content''s argument structure.'
+  - section_id: sec-market-share-chart
+    section_name: 'Medical device market-share pie chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'right one-third'
+    section_purpose: 'Break down India''s medical device market by segment to size the opportunity referenced elsewhere in the deck.'
+    expected_content_type: 'single pie chart, 7 segments (Diagnostic Imaging 30%, Consumables 16%, IV Diagnostics 10%, Patient Aids 9%, Orthopaedic & Prosthetics 7%, Dental Products 3%, Other medical devices 25%), each with a bordered callout box and leader line stating the label and percentage'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Callout boxes with leader lines are an annotation-layer overlay; kept attached to this chart-zone section per the taxonomy''s decorative-element rule.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: full-width red title banner with logo at right. Left two-thirds: blue-headed value-chain flowchart with a starburst callout, colored process boxes, and directional arrows. Right one-third: red-titled pie chart with 7 leader-lined percentage callouts.'
+  reading_flow: 'Title, then the value chain left-to-right/top-to-bottom through its two converging chains, in parallel with the pie chart read clockwise from its largest (Diagnostic Imaging) segment.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red title banner, pie-chart title, callout percentage text)'
+    - '#1F6FB2 (blue "Medical Device Process" header bar)'
+    - 'pastel yellow/tan, teal, light green, light blue, grey (value-chain process-box fills, one hue per stage type)'
+    - 'navy, blue, orange, grey, gold, light blue, green (7 pie-chart wedge hues)'
+  font_tendencies: 'Bold white sans-serif on the title banner and blue process header; bold gold/brown sans-serif sub-headings ("Research & Discovery", "Design & Development/Commercialization"); regular black sans-serif inside process boxes; bold red sans-serif for all pie-chart labels and percentages.'
+  spacing_rhythm: 'Vertical arrow-linked chain spacing on the left with one bracket-merge point; even radial wedge spacing on the pie chart with externally anchored callout boxes avoiding overlap.'
+  icon_style: 'One starburst badge ("Great Idea!") - the only illustrative shape; otherwise plain rectangles and a native pie chart.'
+  chart_treatments: 'Standard 2D pie chart with external leader-lined data-label callouts - a plainer treatment than the 3D bubble/area charts on p018/p019, but still native and editable.'
+candidate_block_schemas: []
+family_hints:
+  - 'Fifth consecutive appendix page (A-E) confirms the deck-wide convention: every appendix page carries the identical red-banner-plus-Avalon-logo header regardless of the very different content types housed beneath it (tables, bubble chart, phase columns, decision tree, and now a process flow + pie chart).'
+  - 'Correctly rejecting an issue-tree match here (converging linear chains, not a branching root) is a useful negative data point alongside the genuine match on p021.'
+quality_flags:
+  - pass1-content-mismatch-corrected

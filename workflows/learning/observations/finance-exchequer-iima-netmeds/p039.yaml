@@ -1,0 +1,70 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p039
+source_id: src.finance-exchequer-iima-netmeds
+page: 39
+slide_archetype: risk-mitigation
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Risk/Challenge table showing "Penguin problem" with demand/supply side impacts and mitigation strategies. Paired risk-mitigation structure with impact colouring (low/high). Strong risk-mitigation archetype signals. Sonnet pass-2 review agrees - this is the first of an eight-slide risk-mitigation sequence (p039-046) sharing one template.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck navigation tab strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'top-band'
+    section_purpose: 'Confirms deck position within the Network Mobilization section.'
+    expected_content_type: '7 section labels with chevron separators + 3-segment colour progress bar'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-title
+    section_name: 'Risk-analysis title banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'top-band'
+    section_purpose: 'State the topic scope of the section-level risk analysis as a full-width banner heading; functions as the recurring header for this eight-slide risk sequence (p039-046) rather than a distinct per-slide claim.'
+    expected_content_type: 'Single-line, full-sentence topic headline in white text on a solid teal band'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Wording is identical across p039-p046 - the banner names the analysis type, not the specific risk on that slide (that lives in the table''s Risk/Challenge column instead)'
+  - section_id: sec-risk-table
+    section_name: 'Risk/mitigation matrix'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'center'
+    section_purpose: 'Present one named risk to network mobilization ("Penguin problem") alongside its demand-side and supply-side impact narratives, a colour-coded severity read for recent vs. initial years, and a paired mitigation-strategy row.'
+    expected_content_type: '2-row x 5-column grid: risk name, demand-side impact text, supply-side impact text, two colour-coded severity cells (Low/Medium/High), then a mitigation row repeating the same column structure'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A vertical rotated pill tag ("External") sits to the left of the table, categorising this risk within an External/Internal taxonomy applied consistently across p039-046'
+      - 'Severity cells are colour-filled only (no numeric score) - Low/Medium/High mapped to a fixed pale-yellow > amber > red heat scale'
+      - 'Mitigation row includes an embedded product-screenshot exhibit (a Netmeds promotional banner) illustrating the "subsidize early adopters" tactic - an inline supporting visual rather than a separate section'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; top-band: full-width teal title banner; body: bordered 5-column matrix table with a rotated category-tag pill to its left'
+  reading_flow: 'Nav strip, then title banner, then left-to-right across the table header row, then top-to-bottom through the risk row and the mitigation row'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1AA3A3 (title band + table header teal)'
+    - '#E8607A (high-impact red/coral)'
+    - '#F2C230 (medium-impact amber/gold)'
+    - '#FBE9A6 (low-impact pale cream-yellow)'
+    - '#D8F1F0 (mitigation-row pale-mint fill)'
+    - '#FFFFFF (risk-row white fill)'
+  fonts: 'Sans-serif throughout; bold for the table header row and the risk name, regular weight for narrative cells'
+  spacing_rhythm: 'Table cells use generous internal padding; the two-row structure (risk / mitigation) is separated only by a fill-colour change, no rule line'
+  icon_style: 'None beyond the embedded promotional screenshot'
+  chart_treatments: 'Severity communicated purely through solid cell-fill colour (a mini heat-map), no chart/axis'
+candidate_block_schemas:
+  - 'Risk/mitigation matrix block: header row (Risk/Challenge, Demand Side, Supply Side, 2x Impact) + risk row (white) + mitigation row (mint), reused verbatim across 8 slides (p039-046) with only text/colour/tag varying'
+  - 'Rotated vertical category-pill tag (External/Internal) placed left of the table'
+  - 'Inline supporting screenshot/mockup embedded within a mitigation cell (here: a Netmeds promotional banner)'
+family_hints:
+  - 'This risk-mitigation matrix is the dominant family pattern across p039-046 - near-identical grid, only the named risk, severity colours, and External/Internal tag change'
+  - 'Occasional embedded product screenshots (p039, p040, p043) act as illustrative proof points inside the mitigation cell'
+quality_flags: []

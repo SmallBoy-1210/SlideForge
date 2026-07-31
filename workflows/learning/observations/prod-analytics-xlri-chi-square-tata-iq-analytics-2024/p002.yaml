@@ -1,0 +1,132 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p002
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Hypothesis testing slide analyzing correlation between continuous variables (Loan Term, CLTV, DTI, Interest Rate) and credit scores. Approach section shows methodology workflow (filter data, visualize, determine relationship, calculate Pearson coefficient). Analysis section presents scatter plots showing data distributions and evidence-block with Pearson correlation coefficient table (showing no linear correlation for any factor). Concluding text confirms findings. Signals: methodical investigation of relationships, statistical evidence, data visualization, empirical findings.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem 1 title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the statistical problem under investigation (topic label, not a claim).'
+    expected_content_type: 'single-line bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain topic label ("Problem 1 - Correlation between continuous variables"), not a full claim sentence — correctly slide-title rather than key-message-banner; this deck consistently titles diagnosis slides with the problem statement, not a so-what conclusion.'
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered analytical method (filter, visualize, determine relationship, calculate Pearson coefficient) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this "framework-diagram-zone", but the taxonomy reserves that archetype for 2x2/funnel/pyramid/Venn/flywheel/issue-tree consulting frameworks. This is a labeled sequential-stage row using chevron shapes, which the taxonomy explicitly names as the phase-row signal ("chevrons or adjacent blocks with stage names + descriptions") — corrected to phase-row.'
+      - 'Considered linking blk.chevron-nav-strip.001 (visual chevron shape matches) but rejected: that block is defined as deck-level wayfinding with an active/highlighted segment, appearing on every content slide; these 4 chevrons are one-time method-narration text with no active-state highlighting and do not repeat as navigation across the deck.'
+      - 'Pale green fill, no numbering — steps read left-to-right only via the chevron arrow shape itself.'
+  - section_id: sec-analysis-charts
+    section_name: 'Scatter plots: Loan Term / CLTV / DTI / Interest Rate vs Credit Score'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (full-width row)'
+    section_purpose: 'Visually test whether each continuous factor relates to credit score.'
+    expected_content_type: '4 scatter plots, each with labeled x/y axes and a titled variable name'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Genuine chart-zone: real plotted axes and data-point clouds in solid green, not a table — confirmed against the render.'
+  - section_id: sec-transition-text
+    section_name: 'No-effect interim conclusion'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (below charts)'
+    section_purpose: 'Bridge from the visual scatter-plot read to the numeric confirmation that follows, stating the provisional finding.'
+    expected_content_type: '1-2 sentence bolded-claim paragraph on a pale-green box'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold run ("there seems to be no effect of these factors on the credit score") carries the claim; rest of sentence is regular weight — standard corpus emphasis pattern.'
+  - section_id: sec-correlation-table
+    section_name: "Pearson's correlation coefficient table"
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-left'
+    section_purpose: 'Provide the quantified statistical proof behind the scatter-plot observation.'
+    expected_content_type: '3-column x 4-row table: Factors / Pearson coefficient / Result'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Solid-green header row, alternating pale-green body rows — this is a real data table, not a chart-zone.'
+  - section_id: sec-alteryx-pipeline
+    section_name: 'Alteryx pipeline screenshot'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right'
+    section_purpose: 'Show the data-processing workflow used to compute the correlation, as methodological proof.'
+    expected_content_type: 'screenshot of a node-and-connector ETL canvas with a bold green caption heading'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This is a literal software-tool screenshot (Alteryx workflow canvas), not a consulting framework diagram — kept as evidence-block rather than framework-diagram-zone; recurs in this same form on multiple pages of this deck (candidate recurring block, see candidate_block_schemas).'
+  - section_id: sec-bottom-takeaway
+    section_name: 'Final confirmation line'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: "State the slide's bottom-line conclusion in one boxed sentence."
+    expected_content_type: '1-2 sentence bolded-claim paragraph, full-width pale-green strip'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this zone "annotation-layer" (callouts/arrows on a chart), but there is no pointer or chart annotation here — it is a boxed closing statement at the bottom edge, matching executive-takeaway signals ("boxed", bottom placement, visual emphasis) far better.'
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Footer-strip lockup variant of dual-logo-header, consistent with the deck-chrome pattern documented for that block.'
+quality_flags:
+  - 'diagnosis-typical-key-message-banner-absent: this deck titles diagnosis slides with plain problem labels rather than a so-what claim sentence — note for family/archetype synthesis.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title; below: 4-chevron approach row; center: 4-panel scatter chart row; below-center: transition text box; bottom-left: correlation table; bottom-right: Alteryx pipeline screenshot; bottom strip: takeaway text + footer logos; far-left edge: thin full-height green accent rail'
+  reading_flow: 'title -> Approach (left to right through 4 chevrons) -> Analysis charts (left to right) -> interim text -> table + pipeline side by side -> bottom takeaway'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons, table header, scatter points)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, callout strips, alternating table rows)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+  fonts:
+    - 'Bold green sans-serif for section labels ("Approach", "Analysis") and slide title'
+    - 'Regular dark-grey/black sans-serif for body/chart text, with inline bold for claim phrases'
+  spacing_rhythm: 'Horizontal rule under the title; consistent full-width bands stacked top-to-bottom with narrow gutters'
+  icon_style: 'None on this page beyond the tiny circular CHI mark in the footer'
+  chart_treatments: 'Tableau-style scatter plots, uniform axis styling, single-hue (green) data points across all 4 charts'
+candidate_block_schemas:
+  - 'Alteryx/ETL pipeline screenshot with bold caption heading, appearing to recur across this deck as the standard "how we computed this" proof element — worth tracking as a potential recurring block once more pages confirm it.'
+  - '4-step pale-green chevron process row with no numbering, plain-text steps inside each arrow — distinct from blk.chevron-nav-strip.001 (see rejection note above); potential new candidate block for methodology narration.'
+family_hints:
+  - 'Single-hue (green) deck identity: same green used for headings, chevrons, chart points, and table header — very low color variety for a stats-heavy deck.'
+  - 'Recurring 4-part rhythm (title -> Approach chevrons -> Analysis -> table+pipeline) likely to repeat across the diagnosis run in this deck.'

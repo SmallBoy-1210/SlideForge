@@ -1,0 +1,88 @@
+observation_id: obs.strategy-ab-inbev.p016
+source_id: src.strategy-ab-inbev
+page: 16
+slide_archetype: appendix
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Verified against render: a 4-persona customer-testimonial table (photo, quote, segment fit, target group, disposable income), a repeated pair of primary-research charts (consumption frequency, purchase factors), and a regulatory-insights panel (major regulators + allowable substance limits with chemical-structure icons). Dense multi-panel research backup confirms `appendix` unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Identify this as backup page 4 of 4 and name its subject (market research).'
+    expected_content_type: 'short bold title text with page-of-set indicator'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s implicit key-message-banner framing: plain topic label with a (4/4) counter, no claim sentence — slide-title.'
+  - section_id: sec-testimonials-table
+    section_name: 'Customer testimonial persona table'
+    section_archetype: persona-card
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (below title, full-width)'
+    section_purpose: 'Ground the target-customer definition in four named personas, each with a verbatim testimonial and segment/targeting attributes.'
+    expected_content_type: 'table: 4 persona rows x 5 columns (photo+name/role, testimonial quote, segment fit, target group, disposable income)'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Persona-card content (real photo + name/age/role + descriptors) delivered as table rows rather than separate bordered cards — the archetype (persona identity + attributes) holds even though this family renders it tabularly.'
+      - 'Black "Customer Testimonials" header bar above the table matches blk.section-header-chip.001''s solid-fill bar convention.'
+  - section_id: sec-research-datapoints
+    section_name: 'Primary research datapoints recap'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-left (roughly half-width)'
+    section_purpose: 'Recap the consumption-frequency and purchase-factor survey charts as supporting research evidence.'
+    expected_content_type: '5-slice pie chart + 7-category bar chart, under a black header bar'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical in content to the two charts on p014 (sec-consumption-frequency, sec-purchase-factors) — a deliberate recap/consolidation into the final appendix page, not a pass-1 duplication error.'
+  - section_id: sec-regulatory-insights
+    section_name: 'Regulatory insights panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-right (roughly half-width)'
+    section_purpose: 'Document the regulatory bodies and allowable substance limits relevant to energy-drink formulation.'
+    expected_content_type: 'black "Major Regulators" tile + 3 regulator tiles (FDA/EFSA/FSSAI) + 4 icon+value+label substance-limit items'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Substance-limit row (chemical-structure icon + bold red value + substance name, x4) matches blk.icon-label-list.001''s icon+short-label enumeration pattern closely.'
+      - 'Regulator row (FDA/EFSA/FSSAI acronym tiles + country) is a milder variant of the same icon-label-list idiom using text marks instead of pictograms.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: red title bar; upper-mid: full-width customer-testimonial table (4 rows); bottom-left: research-datapoints recap box (pie + bar chart); bottom-right: regulatory-insights box (regulators + substance limits)'
+  reading_flow: 'top band, then top-to-bottom down the testimonial rows, then left-to-right across the bottom pair (datapoints recap, then regulatory insights)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    title_red: '#C0272D'
+    header_black: '#1A1A1A'
+    header_text_yellow: '#F5E400'
+    table_header_yellow: '#FFF200'
+    stripe_peach: '#F7DDC8'
+    stripe_mint: '#D9EAD3'
+  typography: 'Sans-serif throughout; bold black-on-yellow table column headers; bold persona name/age/role lines; italic-style quoted testimonial text; bold red substance-limit values.'
+  spacing_rhythm: 'Full-width 4-row alternating-tint table; two bottom boxes each headed by a black solid-fill title bar, roughly equal half-width split.'
+  icon_style: 'Real photographic portraits for the 4 personas; small chemical-structure line diagrams (taurine, inositol) plus a coffee-bean icon and a vitamin-droplet icon for the substance-limit row.'
+  chart_treatments: 'Pie chart with external leader-line labels and vertical bar chart with value labels — both identical to the charts on p014, recapped here rather than newly introduced.'
+candidate_block_schemas: []
+family_hints:
+  - 'Third appendix page in a row to use a black solid-fill header bar for sub-section labeling ("Customer Testimonials", "Primary Research Datapoints", "Regulatory Insights") — consistent with blk.section-header-chip.001''s bar variant, reinforcing it as this deck''s standard zone-label device.'
+quality_flags:
+  - 'content-note: sec-research-datapoints duplicates p014''s consumption-frequency and purchase-factor charts verbatim — recorded as an intentional recap, not corrected or removed.'

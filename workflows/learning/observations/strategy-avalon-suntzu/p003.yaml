@@ -1,0 +1,88 @@
+observation_id: obs.strategy-avalon-suntzu.p003
+source_id: src.strategy-avalon-suntzu
+page: 3
+slide_archetype: executive-summary
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Continuation of executive summary ("EXECUTIVE SUMMARY (2/2)" topic label). Shows the 4 key segments identified, the 6 evaluation-criteria used to score them, a Balanced Scorecard mapping of goals, and a scored segments/subsegments recommendation panel with probability figures. Dense, structured, condenses the solution logic at executive level.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Executive Summary (2/2) topic label'
+    section_archetype: slide-title
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band'
+    section_purpose: 'Identify the slide as part 2 of 2 of the executive summary.'
+    expected_content_type: 'arrow-shaped red chip reading "EXECUTIVE SUMMARY (2/2)"'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: the text is a topic label, not a claim sentence with a so-what — per taxonomy this is slide-title.'
+  - section_id: sec-segment-framework
+    section_name: 'Key segments and evaluation-criteria tree'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: executive-summary
+    relative_position: 'left-column, top half'
+    section_purpose: 'Name the four product segments considered and lay out the six criteria used to evaluate them.'
+    expected_content_type: '4 photo+label category cards above a root-and-branches evaluation-criteria tree (root "6 Evaluation Metrics" branching to 6 criteria labels)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.issue-tree.001
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Corrected from pass-1''s stat-cluster label: there are no oversized numerals here, this is a segmentation + criteria-tree framework.'
+      - 'The evaluation-criteria tree has 6 sibling branches, above blk.issue-tree.001''s typical 2-5 branch_count parameter, but uses the identical root-rect + elbow-connector + child-rect construction.'
+  - section_id: sec-balanced-scorecard
+    section_name: 'Balanced Scorecard grid'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: executive-summary
+    relative_position: 'right-column, top half'
+    section_purpose: 'Map the recommended actions onto the four Balanced Scorecard perspectives.'
+    expected_content_type: '4x3 grid: perspective labels down the left column, 3 goal statements per row'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+  - section_id: sec-segments-recommended
+    section_name: 'Segments and subsegments recommendation panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: executive-summary
+    relative_position: 'bottom half, full-width'
+    section_purpose: 'State which segments and subsegments Life Guard should pursue, with a scored rationale and probability of success.'
+    expected_content_type: '4 parallel columns (one per segment), each a colored category rail + 4 scored subsegment rows (check/partial-check/cross icons) + probability-of-success footer'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Corrected from pass-1''s framework-diagram-zone: this is the slide''s scored recommendation panel, not a geometric relationship diagram.'
+      - 'No existing block matches the checkmark/cross scoring device precisely; see candidate_block_schemas.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width red topic chip at top. Upper half split into two columns: left = 4 segment cards + evaluation-criteria tree; right = Balanced Scorecard grid. Lower half is one full-width recommendation panel with 4 parallel scored columns (01-04).'
+  reading_flow: 'Top band, then left-to-right across the upper half (segments/criteria then scorecard), then down into the full-width recommendation panel read left-to-right by segment number.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red section-header bars)'
+    - '#6A2C91 (purple criteria-tree box borders)'
+    - '#111111 / navy (black perspective chips, navy row borders in scorecard)'
+    - '#8A6D3B and greens/oranges (segment-rail colors: gold, dark grey, orange, green)'
+  font_tendencies: 'Bold sans-serif headers throughout; large bold serif-free numerals (01-04) leading each recommendation column.'
+  spacing_rhythm: 'Tightly packed grid with thin rules separating the four recommendation columns; consistent card padding in the segment-cards row.'
+  icon_style: 'Green circle checkmark / amber circle partial-check / red circle cross as a 3-state scoring glyph set, reused across all 4 recommendation columns.'
+  chart_treatments: 'No line/bar charts on this slide; the "charts" here are the criteria tree and the scored table/panel.'
+candidate_block_schemas:
+  - 'Four-column checklist-scorecard: colored vertical category rail + rows of check/partial-check/cross icons + probability-percentage footer per column — no existing block matches; strong candidate for a new comparison/option block once corroborated elsewhere.'
+family_hints:
+  - 'Root-and-branches tree construction (6 evaluation criteria) reappears in this deck''s p8 issue tree, suggesting a house style for decomposition diagrams.'
+  - '3-state check/partial/cross glyph set could recur as a scoring convention across comparison-type slides in this deck.'
+quality_flags:
+  - pass1-content-mismatch-corrected

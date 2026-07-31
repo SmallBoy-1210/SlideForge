@@ -1,0 +1,108 @@
+observation_id: obs.marketing-asian-paints-canvas.p002
+source_id: src.marketing-asian-paints-canvas
+page: 2
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Clear customer-persona archetype showing three detailed persona segments (Young Professional, Young Professional couple, Households) with structured attributes (General Description, Purchase options, Cost, Needs & Influence). Right side shows Qualitative Research findings with Customer and Retailer Insights. Bottom shows customer journey stages (Need Recognition -> Search Information -> Evaluate Alternatives -> Purchase -> Post-purchase Evaluation). Multiple persona cards with complete demographic and behavioral information. Verified against the p002.png render: all three persona columns, both insight columns, the Key Insight box, and the five-stage journey strip match exactly.'
+sections:
+  - section_id: 'sec-title-personas'
+    section_name: 'Left-panel header: Customer Personas'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-left, roughly 2-22% width band'
+    section_purpose: 'Label the left half of the slide as the customer-persona content zone'
+    expected_content_type: 'short orange-banner heading text'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-title-research'
+    section_name: 'Right-panel header: Qualitative Research'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-right, roughly 61-82% width band'
+    section_purpose: 'Label the right half of the slide as the qualitative-research findings zone'
+    expected_content_type: 'short orange-banner heading text'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-persona-matrix'
+    section_name: 'Three customer persona profiles (Young Professional / Young Professional couple / Households)'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'center-left, roughly 62% of canvas width, spans most of the height'
+    section_purpose: 'Present three named customer segments with parallel attribute rows (general description, purchase options, cost, need and influence)'
+    expected_content_type: '3 columns x 4 attribute rows of paragraph text, each column headed by a colored segment-name banner (blue/olive/red)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Row labels (General Description, Purchase options, Cost, Need & Influence) sit in rotated black vertical bars on the left edge of the matrix, shared across all three columns - the same row-label-bar treatment recurs on p003''s capability matrix.'
+  - section_id: 'sec-research-quotes'
+    section_name: 'Customer and Retailer verbatim insight quotes'
+    section_archetype: 'quote-block'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-right block, roughly 62-94% width, 11-70% height'
+    section_purpose: 'Surface first-person verbatim quotes from customers and retailers as qualitative research evidence'
+    expected_content_type: '4 rows x 2 columns of quoted statements; the right column is row-labeled by retailer type (Local furniture retailer x2, Pepperfry, Home by Lifestyle)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-key-insight'
+    section_name: 'Key Insight takeaway box'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'right column, below the quotes, roughly 70-85% height'
+    section_purpose: 'Condense the qualitative research into one synthesized takeaway distinct from the panel header'
+    expected_content_type: 'single boxed paragraph under a red ''Key Insight'' banner'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-customer-journey'
+    section_name: 'Customer decision-journey strip'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-band under the persona matrix, roughly 11-88% width, 89-97% height'
+    section_purpose: 'Map the five-stage customer decision journey (Need Recognition through Post-purchase Evaluation) as the connective framework underlying the persona attributes above'
+    expected_content_type: '5 pin-marker labels on a horizontal connecting line'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Corner logo marks'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-left and bottom-right corners, on the colorful background border outside the white canvas'
+    section_purpose: 'Brand/institutional attribution (Asian Paints, XLRI)'
+    expected_content_type: '2 logo marks'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Full-bleed colorful paint-splash/torn-paper texture border framing a centered white content canvas. Within the canvas: top-left orange banner ''Customer Personas'' over a 3-column x 4-row attribute matrix (left roughly 62% width); top-right orange banner ''Qualitative Research'' over a 2-column x 4-row quote grid plus a ''Key Insight'' box beneath it (right roughly 35% width); a 5-stage customer-journey pin strip runs beneath the persona matrix; AP and XLRI logos sit at the bottom corners on the textured background.'
+  reading_flow: 'Left-to-right across the two orange-banner headers first, then top-to-bottom within each half (persona attribute rows on the left; quote rows then Key Insight on the right); the journey strip at bottom-left is read last, closing the persona narrative.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'orange (panel banners, approx #C87A2B)'
+    - 'brand red #C00000 (retailer/customer insight banners plus Key Insight banner)'
+    - 'navy blue, olive green, red segment-header banners (persona columns)'
+    - 'multicolor paint-splash background texture (reds/oranges/teals/purples)'
+    - 'white content canvas'
+    - 'black borders/text'
+  fonts: 'Sans-serif throughout; white bold text on colored banners; regular black body text in bordered cells; row labels in white text on solid black vertical bars.'
+  spacing_rhythm: 'Tight, evenly-ruled grid cells with thin black borders across both the persona matrix and the quote grid; consistent banner-then-box pattern per column.'
+  icon_style: 'Map-pin markers on the journey strip; no other iconography - a photography-free page.'
+  chart_treatments: 'Not applicable - no charts; the journey strip is a labeled line-and-marker diagram, not a chart.'
+candidate_block_schemas:
+  - 'Rotated black vertical row-label bar shared across a multi-column attribute matrix (recurs as the AP Homes/beautifulhomes.com row labels on p003).'
+  - 'Colored segment-header banner (one hue per column) topping a bordered paragraph cell, repeated per persona/insight column.'
+  - 'Horizontal pin-marker journey strip: labeled stage captions beneath evenly spaced pin icons on a connecting line.'
+  - 'Boxed quote cell styled as a plain bordered rectangle rather than classic quotation-mark styling.'
+family_hints:
+  - 'Orange panel-header banners here pair with the brand-red banners seen elsewhere in the deck (p001, p003-p006) - orange appears to be a consistent secondary accent alongside the primary brand red.'
+  - 'Colored column-header trio (blue/olive/red) echoes the navy/olive/red-orange persona-nameplate coloring on p001 and the phase-chevron coloring on p005 - a recurring 3-way color-coding convention.'
+  - 'Rotated black row-label bar is a strong recurring structural block, reappearing on p003.'
+quality_flags: []

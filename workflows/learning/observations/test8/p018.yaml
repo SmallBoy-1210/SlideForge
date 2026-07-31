@@ -1,0 +1,54 @@
+observation_id: obs.test8.p018
+source_id: src.test8
+page: 18
+slide_archetype: appendix
+classification:
+  confidence: 0.91
+  classified_by: haiku-pass1
+  rationale: Appendix slide "Super Oats Nutritional Contents" displaying detailed nutritional comparison table. Rows include energy (kcal), proteins, carbs, fibre (soluble/insoluble), fat (saturated), micronutrients (sodium, potassium, copper, zinc, calcium, phosphorous, magnesium). Columns compare Saffola Masala Oats, Quinoa, Super Oats (per 100g), and % change vs Saffola. Dense backup data supporting solution nutritional superiority claims. High density typical of appendix. Visually verified.
+sections:
+  - section_id: sec-slide-title
+    section_name: "Super Oats Nutritional Contents title"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Label the backup data as the proposed product's full nutritional breakdown."
+    expected_content_type: "short centered bold title"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nutrition-comparison-table
+    section_name: "Nutrient-by-nutrient comparison table"
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: full-bleed
+    section_purpose: "Provide granular nutrient-by-nutrient reference data comparing the base product, the added ingredient, and the proposed blend, including percentage deltas, to substantiate nutritional-superiority claims made earlier in the deck."
+    expected_content_type: "multi-row/multi-column data grid: nutrient name + unit, 3 product value columns, 1 percent-change column; blank spacer rows separate macro vs micronutrient groups"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Blank spacer row and a 'Micronutrients' sub-header row divide macro- from micro-nutrient groups within the same grid."
+      - "No color-coding on values despite the presence of a signed percent-change column."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top-band: centered bold title. Below: a single large bordered data grid spanning nearly
+    the full canvas width and most of its height, with a small blank spacer row splitting
+    macro- and micro-nutrient sections.
+  reading_flow: "Title names the subject; eye scans the grid top-to-bottom by nutrient, left-to-right by product/percent-change."
+  density: dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#1A1A1A black table text/rules"
+  font_tendencies: "Sans-serif; bold black centered title; bold column headers; regular numeric data."
+  spacing_rhythm: "Single large bordered grid filling most of the canvas; minimal surrounding whitespace compared to the p011-p013 table pages."
+  icon_style: "None."
+  chart_treatments: "None - plain data table."
+candidate_block_schemas:
+  - "grouped-nutrient-data-table: single grid with macro-nutrient rows, a blank/sub-header spacer row, then micro-nutrient rows, plus a signed percent-change column - reused table convention from p011-p013"
+family_hints:
+  - "Plain-white, single-table appendix page, structurally similar to the p011-p013 comparison tables but denser (fills most of the canvas rather than leaving large bottom whitespace)."
+quality_flags: []

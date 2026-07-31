@@ -1,0 +1,76 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p005
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 5
+slide_archetype: process
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2): customer journey shown as 3 swimlanes (PRE-ORDER, DURING ORDER, POST-ORDER), each a left-to-right chain of 5-6 outlined chevron steps grouped under bold sub-captions (Discovery & Exploration, Decision-Making, Purchase Intent, etc.). This is mechanism/flow logic, not scheduling — process confirmed over roadmap/timeline. Two step-clusters (5 boxes in Pre-Order, 2 in During Order) carry a red dashed emphasis border, singling out exactly the 7 steps that reappear as pain points on p006 — a deliberate forward cross-reference, noted as an annotation-layer section.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Customer Journey title'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band (centered)'
+    section_purpose: 'Name the slide''s topic; a plain topic label.'
+    expected_content_type: 'short title, all caps, 2 words'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-phase-lanes
+    section_name: 'Pre/During/Post-order swimlane labels'
+    section_archetype: workstream-lane
+    parent_slide_archetype: process
+    relative_position: 'left-edge (3 lanes stacked: upper/middle/lower third)'
+    section_purpose: 'Group the journey steps into 3 macro phases of the shopping journey, each anchoring one horizontal chevron chain.'
+    expected_content_type: 'bold 2-line lane label (e.g. ''PRE-ORDER''), x3'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-process-steps
+    section_name: 'Chevron journey steps'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'center (full-width, 3 rows of 5-6 chevrons)'
+    section_purpose: 'Enumerate the granular actions a customer takes within each journey phase, in strict left-to-right sequence.'
+    expected_content_type: 'unfilled outline chevron/arrow shape with a short step label inside, chained left-to-right, x~18 total'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Chevrons are unfilled outline shapes (white stroke, transparent/background-colored interior) rather than solid-fill — text sits directly on the dark-teal canvas inside each chevron.'
+      - 'Clusters of 2-3 adjacent chevrons carry a shared bold sub-caption beneath them (e.g. ''Discovery & Exploration'' under Browsing/Search and Filter/Product Evaluation/Wishlist Creation) — a secondary grouping layer between the lane label and individual steps.'
+  - section_id: sec-emphasis-annotations
+    section_name: 'Pain-point forward-reference highlight'
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: 'center (overlaid on 2 step clusters: upper-lane steps 2-6, middle-lane steps 1-2)'
+    section_purpose: 'Flag exactly the 7 steps that will be diagnosed as pain points on the following slide (p006), cross-referencing forward within the deck.'
+    expected_content_type: 'red dashed rectangle outline wrapping a contiguous run of chevrons, x2 instances'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-teal background with a scatter-dot texture in the top-left/top-right corners and a curved teal-to-white wave graphic in the bottom-left corner; centered title band; below it, 3 stacked swimlanes each pairing a left lane label with a rightward chain of outlined chevron steps; bold sub-captions sit beneath clusters of 2-5 chevrons; red dashed boxes overlay 2 specific step clusters.'
+  reading_flow: 'Title, then top-to-bottom through the 3 lanes, left-to-right along each lane''s chevron chain, pausing at the two red-dashed emphasis clusters.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#0B3A40', name: 'dark teal (deck brand background, consistent with p001-p004)' }
+    - { hex: '#FFFFFF', name: 'white (chevron outlines, text, lane labels)' }
+    - { hex: '#D6262A', name: 'red (dashed emphasis boxes, same hue as p004''s highlight)' }
+  fonts:
+    heading: 'bold white sans-serif, all caps (title, lane labels)'
+    body: 'regular sans-serif sentence case for step labels; bold sans for sub-group captions'
+    weight_contrast: 'moderate (bold lane labels/captions vs. regular step text)'
+  spacing_rhythm: 'even chevron width and gap within each lane; consistent vertical spacing between the 3 lanes'
+  icon_style: 'none — pure text-in-shape diagram, no icons used on this slide'
+  chart_treatments: 'none — this is a flow diagram, not a chart'
+candidate_block_schemas:
+  - 'Outlined (unfilled) chevron process chain grouped into swimlanes with sub-group captions beneath clusters of steps — structurally similar in spirit to blk.chevron-nav-strip.001 (segmented chevron row) but serves body-content process narration across 3 repeated lanes rather than single-row deck wayfinding; not linked as the same block given the different function, count, and fill treatment (outline vs. filled/highlighted-active).'
+family_hints:
+  - 'Dark-teal brand background recurs for a fifth consecutive page, reinforcing the deck-wide shared background token.'
+  - 'Red dashed emphasis convention reappears (3rd occurrence after p004''s persona highlight), now used as a deliberate forward cross-reference to p006''s pain points — a consistent deck-wide "dashed red = flagged for follow-up" device.'
+  - 'Chevrons here are unfilled/outline style, contrasting with the corpus''s more common solid-fill chevron treatment (blk.chevron-nav-strip.001 variants) — a distinct family trait for this source.'
+quality_flags: []

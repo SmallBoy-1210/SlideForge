@@ -1,0 +1,88 @@
+observation_id: obs.strategy-ashok-leyland.p012
+source_id: src.strategy-ashok-leyland
+page: 12
+slide_archetype: go-to-market
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Render-confirmed: title ''LAUNCHING PRODUCT: PROMOTION PLAN'', nav strip with Market Entry active. Top: a 2-year-plus quarterly timeline (''Year 1: Foundation & Awareness'' / ''Year 2: Scaling & Expansion'') with 8 short activity chevrons. Left: a mock promotional memo/flyer image (''MEMO - CARE CRUISER'' attribute card). Center-right: a radial ''Strategy'' hub with 4 numbered promotional pillars (Key Healthcare Allies, HealthWave Insights content marketing, Trade shows & workshops, Collaborative promotion), each with icon, bullets, and social-platform logos. Channel mix and campaign phasing over quarters confirms go-to-market.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (promotion plan)'
+    expected_content_type: 'centered bold white heading on dark navy bar'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck-phase chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band, below title'
+    section_purpose: 'Show deck phase position (Market Entry active)'
+    expected_content_type: '6-segment chevron strip, one active'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-promo-timeline
+    section_name: 'Quarterly promotional activity timeline'
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: 'upper band, full width'
+    section_purpose: 'Sequence promotional activities across Year 1 and Year 2 quarters'
+    expected_content_type: '2 phase-group labels + 8 chevron activity blocks'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-promo-memo
+    section_name: 'Promotional memo mockup'
+    section_archetype: hero-visual
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-third'
+    section_purpose: 'Show a sample marketing collateral piece for the product'
+    expected_content_type: 'single flyer/memo image with product photo and attribute list'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-strategy-pillars
+    section_name: 'Promotional-strategy pillar radial'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'center-right two-thirds'
+    section_purpose: 'Detail 4 promotional strategy pillars arranged around a central ''Strategy'' hub'
+    expected_content_type: 'central label node + 4 numbered icon+bullets panels, one per quadrant'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Radial 4-panel layout resembles a 2x2 spatial arrangement but panels are topical (channel pillars), not axis-plotted — does not qualify as blk.two-by-two-matrix.001']
+  - section_id: sec-footer
+    section_name: 'Team + institution + sponsor footer band'
+    section_archetype: team-attribution
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome crediting team and sponsor'
+    expected_content_type: 'team name + members + institution + sponsor logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + nav + quarterly timeline; left-third: promo memo mockup; center-right: 4-quadrant strategy-pillar radial around a central hub; footer strip'
+  reading_flow: 'top-down: title/nav -> timeline -> then left memo, right radial pillars read clockwise from top-left'
+  density: dense
+token_readings:
+  dominant_colors: ['navy/light-gray timeline header bands (~#0B1F4D, ~#D8D8D8)', 'light-blue quarter chevrons (~#2472C8)', 'orange phase-number circles (~#F0821E)', 'brand social-icon colors (Facebook blue, Instagram gradient, YouTube red, Twitter blue, Snapchat yellow)']
+  fonts: 'Bold serif title; sans-serif timeline/pillar text'
+  spacing_rhythm: '8 evenly-spaced quarterly chevrons; 4-quadrant pillar layout balanced around a central oval hub'
+  icon_style: 'flat icons (crystal ball, laptop-network, speech bubbles, people group) plus verbatim social-platform brand logos'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Central hub-and-4-quadrant radial layout for strategy pillars, distinct from the deck''s more common linear/tree diagrams'
+family_hints:
+  - 'Verbatim social-platform logos (Facebook/Instagram/YouTube/Twitter/Snapchat) used as channel icons rather than generic icon-pack glyphs'
+quality_flags: []

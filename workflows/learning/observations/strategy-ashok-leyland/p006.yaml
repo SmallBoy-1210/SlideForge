@@ -1,0 +1,99 @@
+observation_id: obs.strategy-ashok-leyland.p006
+source_id: src.strategy-ashok-leyland
+page: 6
+slide_archetype: market-sizing
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Render-confirmed: title ''TOTAL POTENTIAL MARKET SIZE'', nav strip with Market Size active, ''DOMESTIC MARKET SIZE'' vs ''INTERNATIONAL MARKET SIZE'' toggle banner. Top-down TAM build shown as a left-to-right chain of navy boxes (6 Lakh villages -> 50% lacking access -> 30,000 trucks needed -> 10% Y1 penetration -> 3,000 Year-1 sales -> Rs22,500 Cr Year-1 revenue), with a parallel repurchase-cycle chain beneath. Left inset: 3 stacked green population-funnel boxes (140 Cr -> ~100 Cr rural -> target population). Bottom: a 30-year green area chart of vehicle-sales growth with annotated inflection points. Textbook TAM/SAM/SOM quantification confirms market-sizing.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (total potential market size)'
+    expected_content_type: 'centered bold white heading on dark navy bar'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck-phase chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band, below title'
+    section_purpose: 'Show deck phase position (Market Size active)'
+    expected_content_type: '6-segment chevron strip, one active'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-scope-toggle
+    section_name: 'Domestic vs. international scope banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: market-sizing
+    relative_position: 'below nav strip'
+    section_purpose: 'Indicate this slide covers the domestic portion of the market-sizing exercise'
+    expected_content_type: 'two arrow-shaped banners, one highlighted (active scope)'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-tam-calc-chain
+    section_name: 'Top-down TAM calculation chain'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'center, full width, two rows'
+    section_purpose: 'Walk through the top-down arithmetic from villages to Year-1 revenue, plus the repurchase-cycle logic'
+    expected_content_type: '6-box arrow chain (villages -> trucks -> sales -> revenue) + parallel repurchase chain'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['This is a linear arrow-connected calculation chain, not a canonical 2x2/funnel/pyramid shape — no parametric diagram block forced']
+  - section_id: sec-population-funnel
+    section_name: 'Population-to-target stat stack'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-left'
+    section_purpose: 'Show the population base narrowing to the target population'
+    expected_content_type: '3 stacked big-number boxes connected by arrows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-growth-chart
+    section_name: '30-year market expansion chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom, full width'
+    section_purpose: 'Project vehicle-sales growth over a 30-year horizon with annotated growth-rate shifts'
+    expected_content_type: 'green gradient area chart, 2025-2055, with 3 callout annotations'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-footer
+    section_name: 'Team + institution + sponsor footer band'
+    section_archetype: team-attribution
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome crediting team and sponsor'
+    expected_content_type: 'team name + members + institution + sponsor logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + nav + scope banner; center: 2-row calculation chain; bottom-left: population stat stack; bottom: full-width growth area chart; footer strip'
+  reading_flow: 'top-down, then left-to-right along the calculation chain, then down into the growth chart'
+  density: dense
+token_readings:
+  dominant_colors: ['dark navy calc boxes (~#0B1F4D)', 'mint-green repurchase chain and population boxes (~#39E6A0)', 'green gradient area chart (~#2FBE8F fading to white)', 'orange annotation text (~#F0821E)', 'red growth-rate callout (~#D0342C)']
+  fonts: 'Bold serif title; sans-serif box labels and chart annotations'
+  spacing_rhythm: 'evenly spaced 6-box horizontal chain with connecting arrows; chart occupies roughly the bottom 40% of the canvas'
+  icon_style: 'none beyond simple arrow connectors'
+  chart_treatments: 'single-series gradient-filled area chart with inline text annotations pointing to inflection years (native chart, not flattened image)'
+candidate_block_schemas:
+  - 'Left-to-right arrow-linked calculation-box chain for build-up market sizing (distinct from the funnel shape used one page later)'
+family_hints:
+  - 'Green is used specifically for population/repurchase/growth figures, distinguishing it from the navy used for one-time calculation steps'
+quality_flags: []

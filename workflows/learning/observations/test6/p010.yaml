@@ -1,0 +1,75 @@
+observation_id: obs.test6.p010
+source_id: src.test6
+page: 10
+slide_archetype: research-methodology
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: Three Google Forms pie charts (loss-avoidance preference, plan purchase intent, insurer help areas) with n=156 respondents; continuation of primary survey evidence
+sections:
+  - section_id: sec-title
+    section_name: Survey Header
+    section_archetype: slide-title
+    parent_slide_archetype: research-methodology
+    relative_position: top-band
+    section_purpose: State the survey source and sample size, continuing the header from p009
+    expected_content_type: "Plain black centered text stating survey name + respondent count"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Identical text/style to p009's title"
+  - section_id: sec-loss-avoidance-chart
+    section_name: Loss-Avoidance Preference Chart
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: r1c1
+    section_purpose: Measure demand for loss-avoidance features beyond compensation
+    expected_content_type: "Single native pie chart, yes/no split"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Native Google Forms styling, matches p009's chart treatment"
+  - section_id: sec-purchase-intent-chart
+    section_name: Plan Purchase Intent Chart
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: r1c2
+    section_purpose: Quantify which insurance plan variant respondents would most likely buy
+    expected_content_type: "Single native pie chart with a 4-option legend"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Native Google Forms styling"
+  - section_id: sec-help-areas-chart
+    section_name: Insurer Help-Areas Chart
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: "r2c1 (bottom-left, wider)"
+    section_purpose: Identify which life areas respondents want insurer support in
+    expected_content_type: "Single native pie chart with a long tail of small categories and a paginated legend"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Legend is long enough to paginate within the source tool ('1/2' page control visible) — visual evidence this is a raw unedited export, not a redesigned chart"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: plain black centered title 'Google Form Responses(156 Respondents)' | r1c1: loss-avoidance pie chart | r1c2: plan-purchase-intent pie chart | r2c1 (wider, bottom-left): insurer-help-areas pie chart with paginated legend | r2c2 empty"
+  reading_flow: "Title, then left-to-right across row 1, then the single wider chart in row 2"
+  density: moderate
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (title/labels)", "Google default palette matching p009"]
+  font_tendency: "Google Forms default sans-serif for chart labels/legends; plain black title"
+  weight_contrast: "Low"
+  spacing_rhythm: "Asymmetric grid (3 charts instead of 4), generous whitespace where the 4th chart would be"
+  icon_style: "None"
+  chart_treatments: "Unedited native pie-chart exports, identical treatment to p009"
+candidate_block_schemas:
+  - "native-survey-chart-grid (same schema as p009, partially filled)"
+family_hints:
+  - "Direct continuation/pairing with p009 — same title, same native chart-export family"
+  - "Only page in this pair with a paginated chart legend, evidence the underlying data was not simplified before pasting"
+quality_flags: []

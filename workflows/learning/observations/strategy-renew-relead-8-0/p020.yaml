@@ -1,0 +1,110 @@
+observation_id: obs.strategy-renew-relead-8-0.p020
+source_id: src.strategy-renew-relead-8-0
+page: 20
+slide_archetype: financial-projection
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Titled "ROI Analysis for Offshore Hybrid farms + Hydrogen". Presents
+    financial projections and unit economics through Assumptions table (tender win
+    rate, turbine degradation, CAPEX, policy), Metrics table with gross
+    electricity, grid/hydrogen splits, hydrogen output (0.315 Mt/yr), and
+    Impact/Avoided emissions analysis. Includes Budget requirements (Rs2.38 lakh
+    crore upfront + Rs4,543 crore/yr OPEX), output, unit economics, and commercial
+    rationale.'
+  verification_note: 'Render confirms all three tables use the deck''s own dark-green
+    header-chip styling (matching blk.section-header-chip.001, same hue as
+    p013/p014) rather than a pasted-in screenshot - unlike p016-p019, this page is
+    genuinely deck-authored, just plainer than the pages before the p015 divider
+    (regular-weight black title instead of bold green). Kept as financial-projection
+    with no override; noted because it breaks the "zero chrome" pattern otherwise
+    consistent across this appendix section.'
+coarse_sections: []
+sections:
+  - section_id: sec-title
+    section_name: 'ROI Analysis heading'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: top-left
+    section_purpose: 'Names the financial analysis topic.'
+    expected_content_type: 'plain headline, 1 line'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Regular-weight black text, not the bold green slide-title treatment used on p012-p014 - a lighter-touch but still deck-consistent (green table chrome below) register.'
+  - section_id: sec-assumptions-table
+    section_name: 'Assumptions table'
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: left-half (upper)
+    section_purpose: 'States the explicit modeling assumptions (win rate, degradation, CAPEX/OPEX, policy) behind the ROI figures.'
+    expected_content_type: '3-column native table (Assumption / Base / Comment), 6 rows'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dark-green header row matches the deck''s section-header-chip convention exactly (same hue as p013/p014 chips).'
+  - section_id: sec-budget-callout
+    section_name: 'Budget/output/economics callout'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: financial-projection
+    relative_position: left-half (lower)
+    section_purpose: 'Condenses the analysis into four bottom-line statements: budget required, output, unit economics, and commercial priority.'
+    expected_content_type: 'dashed-border box, 4 bullets with bold lead-in phrases'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dashed teal border with bold inline lead-ins (Budget required: / Output: / Unit economics: / Commercial:) matches the insight-card dashed-emphasis convention seen in sec-risk-overview on p013.'
+  - section_id: sec-metrics-table
+    section_name: 'Metrics table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: right-half (upper)
+    section_purpose: 'Shows the derived operating metrics (gross electricity, grid/hydrogen split, hydrogen output) with their calculation basis.'
+    expected_content_type: '3-column native table (Metric / Value / Derivation), 4 rows'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-emissions-table
+    section_name: 'Avoided emissions table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: right-half (lower)
+    section_purpose: 'Quantifies avoided CO2 emissions from grid displacement and green-hydrogen substitution as an ESG/impact justification.'
+    expected_content_type: '3-column native table (Item / Value / Assumption), 3 rows incl. a bolded total'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bottom row ("Total avoided emissions") is bolded to distinguish the summed total from its two components - a native table-total convention.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: plain title. left column: assumptions table (top), dashed budget/economics callout (bottom). right column: metrics table (top), avoided-emissions table (bottom).'
+  reading_flow: 'left column top-to-bottom (assumptions -> conclusions), then right column top-to-bottom (derivation -> impact)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E36', name: 'dark green (native table header rows)', approx: true }
+    - { hex: '#1F5C4E', name: 'dashed teal border (budget callout)', approx: true }
+    - { hex: '#000000', name: 'plain black text', approx: true }
+    - { hex: '#FFFFFF', name: 'white canvas / table body', approx: true }
+  font_tendencies: 'plain sans-serif throughout; bold used only for key figures inline and table header labels, matching the deck''s inline-bold-figure convention'
+  spacing_rhythm: 'clean native-table grid, consistent row heights, generous column gutters - the most orderly page in this appendix range'
+  icon_style: 'none'
+  chart_treatments: 'none - three native data tables, no charts'
+candidate_block_schemas: []
+family_hints:
+  - 'restores the deck''s green section-header-chip convention after three chrome-free pages (p016-p019) - shows the appendix section is not uniformly degraded, native financial tables keep house style while imported market/technical evidence does not'
+quality_flags: []

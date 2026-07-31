@@ -1,0 +1,89 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p021
+source_id: src.marketing-asian-paints-canvas-2024
+page: 21
+slide_archetype: financial-projection
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.88
+  rationale: 'Multi-year revenue/cost projections with profitability forecast chart. Clear signals of financial bridging and forecasting across 2024-2028 horizon.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: top-band
+    section_purpose: 'States the slide topic as a short label.'
+    expected_content_type: 'short title phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-cost-table
+    section_name: 'Cost estimates table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: left-column
+    section_purpose: 'Itemizes one-time and annual cost heads with amounts backing the cost side of the financial model.'
+    expected_content_type: '3-column table (cost head, frequency, cost in INR)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Alternating white/magenta row shading for scanability; header row in red fill, sub-header ''Cost Estimates'' on a purple banner.'
+  - section_id: sec-revenue-table
+    section_name: 'Revenue estimate table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: right-column
+    section_purpose: 'Itemizes revenue streams with underlying assumptions and resulting revenue figures.'
+    expected_content_type: '3-column table (revenue stream, assumptions, revenue in INR)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Alternating white/pink row shading; explicit unit-economics assumptions spelled out per row (counts, conversion percentages, price points).'
+  - section_id: sec-profitability-chart
+    section_name: 'Profitability projection chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: bottom-left
+    section_purpose: 'Shows projected profitability growth from 2024-2028 to support the financial-projection narrative.'
+    expected_content_type: 'vertical bar chart, 5 years, single series'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-trend-annotation
+    section_name: 'Growth-trend arrow overlay'
+    section_archetype: annotation-layer
+    parent_slide_archetype: financial-projection
+    relative_position: bottom-left
+    section_purpose: 'Emphasizes the upward trend across the projection years shown in the bar chart.'
+    expected_content_type: 'red diagonal trend arrow overlaid on the bars'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Layered directly on top of sec-profitability-chart; not an independent zone.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band title; left half cost table over bar chart; right half revenue table (taller, fills full column height)'
+  reading_flow: 'left column top-to-bottom (table then chart) mirrored by right column top-to-bottom (table only)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#F03C1E (banner)'
+    - '#7A1FA2 (sub-banner purple)'
+    - '#F0524A / #F2A0C8 (table row shading, red/magenta/pink)'
+    - '#6A2E9C (chart bars)'
+    - '#FF0000 (trend arrow)'
+  fonts: 'sans-serif; bold italic white ''FINANCIALS'' title on red, bold white on purple sub-banners, regular black table body text, tabular numeral alignment for currency'
+  spacing_rhythm: 'dense tabular rows, minimal padding, small font size to fit long assumption strings'
+  icon_style: 'none'
+  chart_treatments: 'simple vertical bar chart, single series, INR y-axis in lakhs/crores notation, hand-drawn-style red arrow annotation for trend emphasis'
+candidate_block_schemas:
+  - 'two-column financial-table-pair: parallel cost/revenue tables under matching purple sub-banners'
+  - 'bar-chart-with-trend-arrow: vertical bar chart overlaid with a hand-drawn-style diagonal arrow'
+family_hints:
+  - 'Purple sub-banners (''Cost Estimates''/''Revenue Estimate'') match the lavender/purple secondary-header family seen on pp017-020'
+  - 'Red header bar plus alternating magenta/pink row shading is a distinct tabular-data treatment not seen on earlier pages in this batch'
+quality_flags:
+  - 'dense-table-small-text - legibility of the assumptions column is tight even at 150dpi'

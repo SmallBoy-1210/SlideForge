@@ -1,0 +1,103 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p009
+source_id: src.marketing-asian-paints-canvas-2020
+page: 9
+slide_archetype: reference-list
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Closing appendix slide labeled ''APPENDIX'' (kicker) / ''References'' (title). Entire body is bibliography/link material: a left-column list of plain hyperlinks (no numbering, contrary to the original pass-1 note), a bordered box of secondary research-firm names (EMIS, Frost and Sulivan, Marketline, BCG Reports, Newspaper articles) under an unboxed ''Euromonitor'' label, and a right-side embedded academic citation (''The International Review of Retail, Distribution and Consumer Research'') with a bar chart figure and a further source hyperlink beneath it. No recap or CTA (rules out conclusion) and no dense backup table (rules out appendix as slide archetype); confirms reference-list.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix kicker + References title'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: top-left
+    section_purpose: 'Labels the slide as backup/appendix material and names the section as References.'
+    expected_content_type: 'two-tier kicker + title text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Two-tier header: bold caps kicker (''APPENDIX'') in accent maroon/purple above a larger regular-weight black title (''References'').'
+      - 'No page number or navigation tab visible in this crop.'
+  - section_id: sec-logo-strip
+    section_name: 'Brand lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: reference-list
+    relative_position: top-right
+    section_purpose: 'Reinforces brand/campaign identity in the fixed corner position used across the deck.'
+    expected_content_type: 'logo + campaign badge image'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Asian Paints swirl logo stacked above a red ''CANVAS 2020'' badge, appears to be a fixed deck-wide element rather than slide-specific content.'
+  - section_id: sec-hyperlink-list
+    section_name: 'Primary reference link list'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'left-half (upper-to-mid)'
+    section_purpose: 'Provides the raw bibliography of external web sources supporting the deck''s research claims.'
+    expected_content_type: '7 plain-text hyperlink lines, some wrapping to 2 lines'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Links use default blue/underline hyperlink styling, not the deck accent color, and carry no numbering or bullets.'
+      - 'One stray '')'' character trails the first link, likely a leftover formatting artifact rather than a citation marker.'
+      - 'Generous vertical spacing between lines (roughly one blank-line gap each) despite dense text content.'
+  - section_id: sec-source-box
+    section_name: 'Secondary research-source box'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'left-half (lower)'
+    section_purpose: 'Names the market-research firms and secondary sources (beyond the hyperlinked articles) that informed the analysis.'
+    expected_content_type: 'unboxed label (''Euromonitor'') followed by a bordered vertical list of 5 source names'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Thin black rectangle border groups the boxed names (EMIS, Frost and Sulivan, Marketline, BCG Reports, Newspaper articles); ''Euromonitor'' sits above the box, unboxed.'
+      - 'No bullets or numbering inside the box, just stacked plain text with generous line spacing.'
+  - section_id: sec-citation-figure
+    section_name: 'Embedded academic citation and chart'
+    section_archetype: evidence-block
+    parent_slide_archetype: reference-list
+    relative_position: 'right-half (middle-to-lower)'
+    section_purpose: 'Reproduces a specific academic source as supporting evidence, including its original data figure, rather than just linking to it.'
+    expected_content_type: 'scanned/screenshotted journal header + bar chart + figure caption + one source hyperlink'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Retains the source document''s own serif typography and chart styling rather than being restyled to deck fonts/colors, indicating a pasted screenshot rather than a native chart.'
+      - 'Bar chart shows percentage labels above each bar (51%, 12%, 10%, 12%, 8%, 6%, 1%) over wrapped categorical labels; caption reads ''Figure 1. Reasons for undertaking DIY.'''
+      - 'A ResearchGate hyperlink for the same paper sits directly beneath the figure, functioning as the citation''s own footnote.'
+layout:
+  canvas_aspect: '16:9 widescreen (~1.78:1)'
+  zone_map: 'top-left: kicker+title (''APPENDIX''/''References''); top-right: logo strip (Asian Paints logo + Canvas 2020 badge); left-half upper-to-mid: vertical hyperlink list (7 references); left-half lower: unboxed ''Euromonitor'' label above a bordered box of 5 research-source names; right-half middle-to-lower: embedded academic citation with bar chart, caption, and a further source hyperlink; full-width bottom strip beneath all content: faint low-opacity decorative watermark of paint-product photography.'
+  reading_flow: 'Top-down, left-to-right: kicker/title read first, eye then catches the top-right logo, then descends the left-column hyperlink list into the bordered source-name box at bottom-left, while the right-column citation figure (chart + caption + link) is scanned as a parallel secondary block roughly level with the lower half of the left column.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - 'maroon/purple kicker text (~#6B1F5C)'
+    - 'black body/title text (~#1A1A1A)'
+    - 'standard hyperlink blue, underlined (~#1155CC)'
+    - 'white canvas background (~#FFFFFF)'
+    - 'lavender/purple chart bar fill (~#8482C4), from the embedded scanned figure'
+    - 'faint desaturated watermark band across the bottom (multi-color product photography at low opacity, likely ~10-15%)'
+  font_tendencies: 'Slide-native text is sans-serif throughout (looks like Calibri or similar): bold caps for the kicker, regular weight for the title and body. The embedded citation/chart block breaks this pattern with its own serif academic typography and native chart labeling, confirming it is a pasted screenshot rather than a redrawn chart.'
+  spacing_rhythm: 'Hyperlink list uses a consistent generous vertical gap (roughly one blank line) between entries; the bordered source box uses similarly loose vertical spacing between the 5 stacked names.'
+  icon_style: 'No content icons on this slide; only the fixed brand logo mark (swirl icon) in the top-right corner.'
+  chart_treatment: 'Single embedded (not native) vertical bar chart with percentage value labels above each bar, light gridline scale on the y-axis (0-100%), wrapped multi-line categorical x-axis labels, and a below-chart italic figure caption — all retaining the original journal source''s visual treatment rather than the deck''s chart style.'
+candidate_block_schemas:
+  - 'Hyperlink-list block: repeated list-item rows of plain underlined-blue link text, variable line count, some entries wrapping across two lines.'
+  - 'Bordered source-name list block: thin-rule rectangle containing a vertical stack of plain-text research-firm names, preceded by an unboxed category label above the border.'
+  - 'Embedded citation-figure block: pasted screenshot combining a journal header line, a bar chart with value-labeled bars, a figure caption, and a trailing source hyperlink as a single visual unit.'
+family_hints:
+  - 'Two-tier kicker+title header (bold accent-color caps kicker over larger regular-weight black title) likely recurs across this deck''s section/appendix-style slides.'
+  - 'Fixed top-right brand lockup (logo + campaign-year badge) appears to be a deck-wide template element rather than slide-specific content.'
+  - 'Faint low-opacity product-photography watermark band across the bottom edge of the canvas, decorative only and cropped by foreground content.'
+  - 'Hyperlinks left in default blue-underline browser/Office styling rather than the deck''s accent palette, suggesting unedited paste-in text on this reference slide.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

@@ -1,0 +1,110 @@
+observation_id: obs.others-renew.p007
+source_id: src.others-renew
+page: 7
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render p007.png (nav: Capitalization Plan / EcoManage both active, printed page "6"). This is the content pass-1 originally filed as p006.yaml (one-page-late shift, see p003.yaml note). Opens with an italicized key-message-banner sentence naming and pitching the EcoManage tool, then breaks it into a rationale stat-cluster ("Why Digitalisation?"), a 4-module pillar diagram, a tech-stack breakdown, and a functional deep-dive -- classic solution-overview signals (product name/brand, pillar structure, hero pitch before detail). Confirmed at pass-1''s original confidence.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'center-left: framework-diagram-zone'
+  - 'center-center: framework-diagram-zone'
+  - 'center-right: insight-card'
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "Capitalization Plan" and its sub-topic "EcoManage" both active.'
+    expected_content_type: '7-segment chevron strip (fixed root + 6 phases, 2 concurrently highlighted) + brand wordmark'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'Both "Capitalization Plan" and "EcoManage" chevrons are dark-filled simultaneously, showing EcoManage as a nested sub-topic of Capitalization Plan -- a parent+child dual-highlight pattern distinct from the single-phase highlight seen on pp003-006'
+  - section_id: sec-key-message-banner
+    section_name: 'EcoManage pitch statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'States the slide''s core claim: EcoManage is a modular tool helping firms decarbonize.'
+    expected_content_type: 'one italicized full-sentence claim, full width'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-why-digitalisation
+    section_name: 'Why digitalisation? rationale stats'
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Quantifies the scale of the decarbonization opportunity AI/digital tools can address, motivating EcoManage''s existence.'
+    expected_content_type: '2 oversized circular stat badges (gigatonnes, $ trillions) + 3 small bar-chart-with-icon savings figures + 1 cumulative-savings callout box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.stat-ring-badge.001]
+  - section_id: sec-modular-design-chain
+    section_name: 'High-level modular design (4 modules)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Names the 4 sequential modules that make up the EcoManage platform.'
+    expected_content_type: '4 overlapping numbered circular icon badges in a horizontal chain, each with a caption beneath'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    section_specific_rules:
+      - 'Visually a linear chain of 4 overlapping circles (numbered 1-4), not a radial/arc arrangement -- deliberately not linked to blk.flywheel-diagram.001, which requires a closed circular arc arrangement around a center; this is a one-way sequence, not a reinforcing cycle'
+  - section_id: sec-incorporated-technologies
+    section_name: 'Incorporated technologies'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: center
+    section_purpose: 'Explains the 4 underlying technology categories (Sensors & IoT, Cloud Storage, ML & AI, Blockchain) that power EcoManage, closing with a "Our Big Idea" summary callout.'
+    expected_content_type: '4 stacked bands, each a vertical color-rail category label + icon + heading + 2-3 bullet points; ends in one small circular "Our Big Idea" icon+sentence callout'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.insight-card.001, blk.section-header-chip.001]
+    section_specific_rules:
+      - 'Vertical color-rail rotated-caption labels (Sensors & IoT / Cloud Storage / ML & AI / Blockchain) on the panel''s left edge are a direct match to blk.section-header-chip.001''s "vertical color rails with rotated caps labels" variant -- corroborating evidence for that variant'
+  - section_id: sec-deep-dive-functionality
+    section_name: 'Deep dive in functionality'
+    section_archetype: implementation-step
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third'
+    section_purpose: 'Walks through how each of the 4 modules functions end-to-end, as a 3-step input-to-outcome flow per module.'
+    expected_content_type: '4 stacked rows, each a module header chip + 3 sequential boxes joined by arrow connectors'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each module''s 3-box flow reads left-to-right (input capture -> processing/framework -> outcome/evaluation), repeated identically in structure across all 4 modules (Emission Management, Smart Energy, Renewable Procurement, Carbon Credit)'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); banner strip (italic pitch sentence); 3 vertical thirds below -- left (Why Digitalisation stats upper / Modular Design chain lower), center (Incorporated Technologies 4-band stack + Big Idea callout), right (Deep Dive Functionality 4-row flow); footer source strip'
+  reading_flow: 'top nav, banner claim, then left-to-right across the 3 thirds, top-to-bottom within each'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'mid sage band fill, approx #A8CC9A'
+    - 'pale mint fill, approx #DCEBD3'
+    - 'white background'
+    - 'multi-hue flat tech icons (blue cloud, yellow lightning, teal/blue chip, black blockchain links)'
+  typography: 'bold sans header chips; italic bold sans for the key-message banner; regular sans body throughout; oversized bold numerals in the stat badges'
+  spacing_rhythm: 'dashed-border 3-column grouping; tight vertical rhythm within the Incorporated Technologies stack'
+  icon_style: 'flat colored line/duotone icons throughout (sensors, cloud, AI chip, blockchain, truck) -- denser and more varied icon use than earlier pages'
+  chart_treatment: 'none (stat badges and flow diagrams only, no axis charts)'
+candidate_block_schemas:
+  - 'circular numbered module chain (4 overlapping icon circles in a horizontal sequence, captioned beneath)'
+  - '3-box arrow-linked mini process flow, repeated once per named module in a vertical stack'
+family_hints:
+  - 'dashed-border 3-column zone grouping, consistent deck-wide'
+  - 'vertical color-rail category labels recur (also seen on p009''s BaaS breakdown), suggesting a deck-wide "Components/Technologies" template family'
+  - 'stat-ring-badge cluster reused as the deck''s default "why this matters" opener, echoing its use pattern on p002'
+quality_flags: [pass1-content-mismatch-corrected]

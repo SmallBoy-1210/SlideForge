@@ -1,0 +1,85 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p012
+source_id: src.prod-analytics-winzoboss5-national
+page: 12
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2, no change to archetype/confidence). Textbook deck closer: ''Thank You for your time!'' with team attribution (''Team ProdCircles (IIML)''), sparse centered layout, no body argument or recap data, final position. The deck-navigation-tab chevron strip present on every content slide (p002-p011) is absent here, confirming blk.chevron-nav-strip.001''s documented rule that the strip is dropped on the closing slide.'
+sections:
+  - section_id: sec-header-logo
+    section_name: 'Header brand crest'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top-band (left)'
+    section_purpose: 'Persistent small WinZo BOSS Season 5 crest in the header, carried over from every other slide.'
+    expected_content_type: '1 small logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['No chevron nav segments accompany it here -- the deck-navigation-tab strip is dropped on this closing slide, consistent with blk.chevron-nav-strip.001''s documented replication rule.']
+  - section_id: sec-thankyou-message
+    section_name: 'Thank you closing statement'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'center'
+    section_purpose: 'Deliver the final closing statement to the audience.'
+    expected_content_type: '1 short centered sentence'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-team-credit
+    section_name: 'Team credit line'
+    section_archetype: team-attribution
+    parent_slide_archetype: conclusion
+    relative_position: 'center (below thank-you message)'
+    section_purpose: 'Identify the presenting team on the closing slide.'
+    expected_content_type: '1 bold centered line'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-footer-logo
+    section_name: 'Footer brand watermark'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Persistent WinZo brand watermark in the footer.'
+    expected_content_type: '1 logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Mostly blank white canvas with a thin purple-gradient top-band (small header crest, no nav chevrons) and a purple bottom-strip (team tag left, watermark logo center). Center of the slide holds the thank-you message and team credit line.'
+  reading_flow: 'top header crest -> center thank-you message -> center team credit -> bottom footer'
+  density: sparse
+token_readings:
+  dominant_colors: ['#4B2E83 to #6A3FA0 (purple gradient header/footer bands)', '#FFFFFF (white canvas)', '#000000 (black body text)']
+  font_tendencies: 'Regular sans-serif for the thank-you line; bold sans-serif for the team credit line -- otherwise unstyled compared to every other slide in the deck.'
+  spacing_rhythm: 'Extremely sparse; only the top and bottom bands carry any color or texture.'
+  icon_style: 'None beyond the small header crest and footer watermark logo.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms the split-band-bookend-style header/footer chrome persists even on the sparsest slide, bookending the deck alongside p001''s title slide.'
+quality_flags:
+  - 'render-anomaly-noted: an extremely low-contrast (near-white-on-white) line of text is faintly visible at the very top of the canvas, legible only on close inspection: ''WinZO Fantasy : Standalone Multi-Sport Fantasy App''. It does not match this slide''s conclusion content and is not rendered as usable content (no visible contrast, not part of the readable layout) -- most likely a leftover/orphaned text box from a duplicated template slide rather than intentional design. Recorded here as an observed anomaly rather than fabricated into a section, per instructions not to invent content; orchestrator may want to check the source PPTX for a hidden/mis-styled slide element.'

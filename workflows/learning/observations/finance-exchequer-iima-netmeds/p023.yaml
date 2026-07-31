@@ -1,0 +1,103 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p023
+source_id: src.finance-exchequer-iima-netmeds
+page: 23
+slide_archetype: 'candidate:company-profile'
+classification:
+  confidence: 0.55
+  classified_by: sonnet-pass2
+  secondary_archetype: process
+  rationale: 'Render confirms a two-column ''COMPANY PROFILE'' slide (deck-nav breadcrumb
+    highlights ''Company overview''). Left half is a cyclical process diagram (''Business
+    synopsis'': disease diagnosis to ship-to-patient flow, 6 blue 3D chevron nodes
+    with side-annotated checks). Right half profiles the company''s real leadership:
+    3x photo+name/title management cards plus a 4-name ''Board Members'' table (no
+    photos). Pass-1''s ''process'' + ''team-intro'' pair each describe only one half;
+    neither is the slide''s true single purpose, and ''team-intro'' (deck-team credentials)
+    is a poor fit for a profiled company''s actual management roster.'
+  escalation_reason: 'True hybrid: business-process visual and company-leadership
+    roster coexist with no single dominant communicative purpose, under a generic
+    ''Company Profile'' background/context intent not covered by the current taxonomy.
+    Proposing candidate:company-profile (background slide profiling the analyzed
+    company''s operating model + leadership); the same banner/section recurs on
+    p024 (financials+funding). Flagging for orchestrator: confidence below 0.70
+    and a new candidate archetype.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck section breadcrumb'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: top-band
+    section_purpose: 'Shows progress through the deck''s 7 major sections, highlighting ''Company overview''.'
+    expected_content_type: '7-item horizontal chevron breadcrumb + tri-color progress bar beneath'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Current section rendered in bold/dark text vs. greyed-out siblings.'
+      - 'Progress bar beneath uses 3 teal shades mirroring section groupings; repeats on every content slide in the deck.'
+  - section_id: sec-slide-title
+    section_name: 'Company Profile title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: top-band
+    section_purpose: 'Names the slide''s topic.'
+    expected_content_type: 'Short title text (''COMPANY PROFILE'') on a full-width solid teal drop-shadowed banner'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-business-synopsis
+    section_name: 'Business synopsis process diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: left-half
+    section_purpose: 'Illustrates the order-fulfillment/prescription-verification operating process end to end.'
+    expected_content_type: '6-node cyclical flow diagram (blue 3D chevron/box nodes) around a central icon collage, connected by directional arrows with side-annotation text'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Nodes are styled as blue 3D rectangular blocks arranged in a rough hexagon/circle.'
+      - 'Side annotation callouts (e.g. ''Order review + storage during transportation check'') pair with specific arrows to explain checks performed at each step.'
+  - section_id: sec-management
+    section_name: 'Management leadership cards'
+    section_archetype: persona-card
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: right-half-upper
+    section_purpose: 'Introduces the company''s founder and co-founders.'
+    expected_content_type: 'Photo + name/title line, repeated for 3 leaders'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Photo sourcing/style is inconsistent (one color studio shot, two greyscale headshots), suggesting mixed image sources.'
+      - 'Photo/text arrangement alternates left-right down the column.'
+  - section_id: sec-board-members
+    section_name: 'Board members roster'
+    section_archetype: team-attribution
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: right-half-lower
+    section_purpose: 'Lists board members by name, without portraits.'
+    expected_content_type: '4-cell single-row table of plain-text names under a ''Board Members'' light-cyan label header'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Table cells are filled with the deck''s light-cyan/teal accent color; no photos, distinguishing this from sec-management (persona-card).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav breadcrumb + netmeds logo (top-right corner); below: full-width title banner; body split by a dashed vertical divider into left half (process diagram) and right half (management cards stacked above board-members table)'
+  reading_flow: 'top-down through nav and title, then left-to-right across the two-column body (process diagram first, then management/board)'
+  density: moderate
+token_readings:
+  dominant_colors: ['#1E8F8A (title banner teal)', '#DCF3F1 (light-cyan sub-header labels/table fill)', '#2E86C1 (process-diagram block blue)', '#FFFFFF background', '#000000 body text']
+  font_tendencies: 'Sans-serif throughout (Segoe UI/Calibri-like); title all-caps bold ~28-32pt, sub-headers (''Business synopsis'', ''Management'', ''Board Members'') regular-weight ~22-24pt on light-cyan chips, body text ~18-20pt'
+  spacing_rhythm: 'Left column tightly packed around the diagram; right column has notable unused whitespace below the board-members table'
+  icon_style: 'One flat illustrative icon collage (mobile phone + medicine icons) at the diagram''s center; otherwise no icon set used'
+  chart_treatments: 'none on this page'
+candidate_block_schemas:
+  - 'Light-cyan bold-label header chip used both as a sub-section header (''Business synopsis'', ''Management'', ''Board Members'') and reused elsewhere in the deck as a table row/column label'
+  - 'Blue 3D chevron/box process node, repeated 6x in a cyclical arrangement with connecting arrows'
+family_hints:
+  - 'Drop-shadowed solid-teal title banner matches the same block used on p024''s ''COMPANY PROFILE'' page, confirming both are one paired sub-section'
+  - 'Light-cyan label-chip sub-headers recur as a family signature across this deck''s body slides'
+quality_flags: []

@@ -1,0 +1,108 @@
+observation_id: obs.strategy-ey-quest.p011
+source_id: src.strategy-ey-quest
+page: 11
+slide_archetype: implementation
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Detailed implementation plan with execution roadmap. Title: "Here You
+    Go - 1 Year Implementation Roadmap & Promotional Plan." Signals: Gantt-style timeline
+    (Jan-25 through Dec-25), six activity rows with colored duration bars, resource
+    descriptions per activity, plus a promotional-strategy breakdown (marketing channels,
+    driver partnerships, local-business campaigns) and a phase-wise promotional S-curve.
+    Confirmed by sonnet-pass2 against render — content and page position both match
+    pass-1 exactly, no shift affects this page.'
+sections:
+- section_id: sec-slide-title
+  section_name: Slide title + deck chrome
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: top-band
+  section_purpose: Name the 1-year implementation and promotional plan.
+  expected_content_type: topic-label headline
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  section_specific_rules:
+  - 'CORRECTED from pass-1 coarse label "key-message-banner": descriptive topic label,
+    not a claim sentence — reclassified slide-title.'
+- section_id: sec-gantt-table
+  section_name: 12-month activity Gantt table
+  section_archetype: workstream-lane
+  parent_slide_archetype: implementation
+  relative_position: top-band (below title, full-width)
+  section_purpose: Show the schedule and duration of the 6 core implementation workstreams
+    across the launch year.
+  expected_content_type: 'table: 6 activity-lane rows x 12 month columns (Jan-25...Dec-25),
+    each lane containing 1-2 colored duration bars with inline task labels, red arrow
+    icon per lane'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.colored-cell-gantt.001
+  section_specific_rules:
+  - 'Strong match to blk.colored-cell-gantt.001: native-table schedule with contiguous
+    colored cell runs rather than a true Gantt-chart object — reinforces that block''s
+    corpus evidence beyond its original 2-deck source.'
+- section_id: sec-marketing-plan
+  section_name: Mobile app marketing plan (traditional)
+  section_archetype: evidence-block
+  parent_slide_archetype: implementation
+  relative_position: bottom-left
+  section_purpose: Enumerate traditional/offline promotional tactics.
+  expected_content_type: 5x (photo/illustration + bold tactic name + 1-2 line description)
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  section_specific_rules:
+  - Items use photographic/illustrated visuals rather than simple icon glyphs, but
+    follow the same enumerated visual+label+description structure as blk.icon-label-list.001
+    — noted as a photographic variant.
+  section_archetype_original: icon-label-list
+- section_id: sec-promotional-phase-chart
+  section_name: Phase-wise promotional S-curve
+  section_archetype: chart-zone
+  parent_slide_archetype: implementation
+  relative_position: bottom-right
+  section_purpose: Show how download volume is expected to grow across Launch / Growth
+    / Steady phases with the tactics active at each stage.
+  expected_content_type: S-curve line chart with 3 phase labels on the x-axis, each
+    annotated with a bulleted list of active tactics/metrics
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos, then the full-width 12-month Gantt table below
+    it; bottom-left: marketing-plan icon-label list; bottom-right: phase-wise promotional
+    S-curve chart.'
+  reading_flow: top title -> Gantt table read left-to-right across months, top-to-bottom
+    across activities -> bottom row read left (tactics) then right (resulting growth
+    curve).
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#6A3FA0 / #FFF200 / #ED1C24 / #2E7D32 / #1A237E / #B71C1C / #29ABE2 (one distinct
+    color per Gantt-lane task bar)'
+  - '#1C75BC (section header bars)'
+  fonts: sans-serif; bold table header row; regular task-bar inline labels.
+  spacing_rhythm: dense bordered Gantt grid up top; bottom band splits roughly 45/55
+    between the marketing-plan list and the promotional chart.
+  icon_style: red arrow icon per Gantt lane; photographic/illustrated tactic images
+    in the marketing-plan list; QR-code signage photo.
+  chart_treatments: native-table colored-cell Gantt substitute (no chart object) for
+    the schedule; a genuine S-curve line chart with callout annotations for the promotional
+    ramp.
+candidate_block_schemas: []
+family_hints:
+- Only Gantt/schedule instance in this single-deck sample — reinforces blk.colored-cell-gantt.001's
+  existing corpus evidence with a third source deck.
+quality_flags: []

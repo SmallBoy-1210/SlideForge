@@ -1,0 +1,66 @@
+observation_id: 'obs.prod-analytics-salesforce-round2.p005'
+source_id: 'src.prod-analytics-salesforce-round2'
+page: 5
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.88
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: ''Introducing Dr. Astro: Closing the Post-Discharge Gap'' -- introduces the product''s three-pillar feature structure (Feature 1/2/3) before implementation detail, mapping each journey pain point to the feature that solves it and the resulting patient/hospital benefit. Concept-level pitch, not a UI walkthrough or execution plan.'
+sections:
+  - section_id: 'sec-header'
+    section_name: 'Title + one-line takeaway subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band'
+    section_purpose: 'Name the solution being introduced and its framing subtitle.'
+    expected_content_type: 'bold azure headline + one-line black subtitle sentence + thin gradient accent rule beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-feature-table'
+    section_name: 'Feature-to-pain-point-to-benefit mapping table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center (full-width, below header)'
+    section_purpose: 'Map each of the solution''s three pillar features to the journey pain point it solves, the consequence if unsolved, and the benefit delivered to patient and hospital.'
+    expected_content_type: '5-column table grouped by 3 feature bands, each row: icon + journey step + pain point + consequence + patient benefit + hospital benefit'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Feature-group header rows span the full table width, introducing each feature (''Feature 1/2/3'') with a one-line description before its data rows.'
+      - 'First column of each data row carries a small line icon.'
+      - 'Pass-1 mislabeled this section comparison-criterion-row (an options-vs-criteria matrix pattern); corrected to evidence-block since the table maps features to supporting pain-point/benefit facts rather than scoring competing options.'
+  - section_id: 'sec-nav'
+    section_name: 'Deck progress breadcrumb'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Show where this slide sits within the deck''s 9-part structure.'
+    expected_content_type: '9 chevron labels with the current stage highlighted + a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header. center: one large 5-column table spanning nearly the full canvas, subdivided into 3 feature-group bands. footer: nav strip.'
+  reading_flow: 'header, then the table top to bottom through each feature group''s rows, then footer nav.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'header row: dark navy-purple, approx #41497B'
+    - 'feature-group bands: light blue fill approx #BFE1F7 with navy text'
+    - 'consequence column cells: pale red-pink tint, highlighting risk'
+    - 'row striping: alternating white / very light blue'
+  font_tendencies: 'Sans-serif regular for table cells; bold white-on-blue text for feature-group header bands.'
+  spacing_rhythm: 'Tight, dense table-row rhythm with thin gridlines; unusually low negative space for this deck.'
+  icon_style: 'Simple flat monochrome black-outline icons per row (calendar-check, bell, thumbs-up, pill, plus-heart, clipboard, pill-clock, home-heart).'
+  chart_treatments: 'none (table only)'
+candidate_block_schemas:
+  - 'feature-benefit-table-row: icon-cell + step label + pain-point + consequence (highlighted) + 2 benefit columns'
+  - 'feature-group-header-band: full-width colored bar with feature number/name + one-line description spanning all columns'
+family_hints:
+  - 'Red/pink-tinted consequence cells reuse the same ''problem'' color coding seen on p004''s pain-point flags.'
+  - 'The Feature 1/2/3 grouping-band pattern is a strong candidate to recur wherever this deck presents a pillar/feature structure.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

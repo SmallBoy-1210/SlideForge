@@ -1,0 +1,70 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p023
+source_id: src.marketing-asian-paints-canvas-2024
+page: 23
+slide_archetype: appendix
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Explicit ''APPENDIX 1/4'' label signals backup material. Visual evidence of store visits with photographs and minimal commentary. High density typical of appendix.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Labels this as the first of four appendix slides documenting a store visit.'
+    expected_content_type: 'short title phrase with appendix numbering'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-photo-1
+    section_name: 'Team-at-store photograph'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: left-third
+    section_purpose: 'Documents an in-person store visit by two team members among paint stock, as backup evidence for the field research.'
+    expected_content_type: 'single photograph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Re-classified from pass-1''s hero-visual: this is documentary field-research photography supporting the appendix''s backup-evidence purpose, not decorative/thematic hero imagery (hero-visual per taxonomy is tone-setting with no data; here the photos are the primary evidentiary content of the slide).'
+  - section_id: sec-photo-2
+    section_name: 'In-store signage close-up'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center-third
+    section_purpose: 'Close-up documentation of the in-store Beautiful Homes Contest promotional signage referenced elsewhere in the deck''s promotional plans.'
+    expected_content_type: 'single photograph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-photo-3
+    section_name: 'Signage with team member photograph'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: right-third
+    section_purpose: 'Documents the same in-store signage plus a team member and surrounding shelf display as further field evidence.'
+    expected_content_type: 'single photograph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band title; body: 3 equal-width bordered photographs side by side'
+  reading_flow: 'left-to-right across the three photos'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#F03C1E (banner)'
+    - '#000000 (photo borders)'
+    - 'mixed photographic colours (paint-can pinks/oranges, teal signage)'
+  fonts: 'sans-serif bold italic white banner title; no other on-slide text'
+  spacing_rhythm: 'three equal columns, thin black photo frames, minimal gutter'
+  icon_style: 'none'
+  chart_treatments: 'not applicable'
+candidate_block_schemas:
+  - 'bordered-photo-triptych: 3 equal-width black-bordered photographs in a row, no captions, under a title banner'
+family_hints:
+  - 'Photographic evidence used plainly with no annotation/callouts, contrasting with p018''s annotated mural photo - suggests appendix slides drop the callout/annotation treatment used in body slides'
+quality_flags: []

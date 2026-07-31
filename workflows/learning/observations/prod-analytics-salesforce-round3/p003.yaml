@@ -1,0 +1,104 @@
+observation_id: 'obs.prod-analytics-salesforce-round3.p003'
+source_id: 'src.prod-analytics-salesforce-round3'
+page: 3
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.92
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: two fully worked persona cards (Andrew, Emma) with named individuals, photos, demographics, current-state pain points, future-state outcomes, and "when I am / I want / so that I can" statements -- textbook customer-persona signals. Pass-1 classification confirmed unchanged.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band-left'
+    section_purpose: 'Names the slide and frames it as a deeper look at two patient personas.'
+    expected_content_type: 'headline + one-line descriptive subtitle beneath it'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 read the subtitle line ("Diving deeper into the lives of two different patients") as a separate key-message-banner; corrected here -- it is a plain descriptive kicker with no claim, so it is folded into slide-title, not treated as its own banner section (pass1-content-mismatch-corrected).'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Salesforce logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-right'
+    section_purpose: 'Carries the sponsor brand mark.'
+    expected_content_type: 'single logo mark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-persona-primary'
+    section_name: 'Primary persona: Andrew'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'left-half'
+    section_purpose: 'Profiles the primary target patient in depth to ground later design decisions in a concrete user.'
+    expected_content_type: 'name + demographic bullets + photo + phase label + current-state list + future-state list + a "when/I want/so that" statement, anchored by a small role-icon badge'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Current-state items marked with red X icons in a pink-fill box; future-state items marked with green check icons in a green-fill box -- a consistent red/green treatment used deck-wide for as-is vs to-be content.'
+      - 'Solid-border container distinguishes this as the "Primary" persona.'
+  - section_id: 'sec-persona-secondary'
+    section_name: 'Secondary persona: Emma'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'right-half'
+    section_purpose: 'Profiles a secondary target patient segment to show the design also serves a lower-acuity, tech-comfortable user.'
+    expected_content_type: 'same structure as the primary persona card: name + demographic bullets + photo + phase label + current/future state lists + statement'
+    visual_priority: 1
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Dashed-border container (vs. the primary card''s solid border) signals its "secondary/supporting" status -- consistent with the dashed-vs-solid convention seen on p002.'
+  - section_id: 'sec-takeaway'
+    section_name: 'Why we chose Andrew'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-band-full-width'
+    section_purpose: 'States the bottom-line justification for prioritizing the primary persona over the secondary one.'
+    expected_content_type: 'single bold sentence in a full-width accent-colored band'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 labeled this band key-message-banner; corrected to executive-takeaway because it is a boxed, bottom-placed, "why we chose X" conclusion distinct from the title, matching that archetype''s definition more precisely (pass1-content-mismatch-corrected).'
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the audience and marks this slide as the "Personas" step.'
+    expected_content_type: 'row of chevron labels with current step darkened, plus a circular page-number badge'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same 9-item chevron set as p002, with "Personas" now the darkened/current item.'
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + subtitle (left), logo (right), divider. main body: two side-by-side persona cards (Andrew left, solid border; Emma right, dashed border), each internally split into photo, demographic bullets, current-state (red) and future-state (green) boxes, and a bottom statement row with a small role-icon badge. bottom band: full-width takeaway statement. footer: deck-navigation chevron strip + page badge.'
+  reading_flow: 'Title first, then left-to-right comparison of the two persona cards top-to-bottom within each (demographics, then current state, then future state, then statement), landing on the bottom takeaway band before the footer.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'title text bright blue, approx #1E88E5'
+    - 'persona card fill, pale blue approx #EAF0FB (primary) vs pale gray approx #F2F2F5 (secondary)'
+    - 'current-state box fill pink/red, approx #FBDCDC with red X icon approx #D93025'
+    - 'future-state box fill light green, approx #DFF3DF with green check icon approx #34A853'
+    - 'takeaway band navy, approx #142B6F with white text'
+  font_tendencies: 'Sans-serif; bold for persona names and section sub-headers (Current state, Potential future state); regular weight for bullet text; the bottom takeaway band uses bold white text on navy for maximum contrast.'
+  spacing_rhythm: 'Two symmetric card containers with consistent internal padding; thin horizontal rule separates the top demographic/photo zone from the bottom statement row within each card.'
+  icon_style: 'Small circular icon badges (org-chart icon for Andrew, clock icon for Emma) label each persona''s guiding theme (Post-Discharge Confidence / Ongoing-Health Support); red X and green check glyphs used consistently for negative/positive list items.'
+  chart_treatments: 'None; purely text and icon-list based.'
+candidate_block_schemas:
+  - 'twin-persona-card: solid-border "primary" card + dashed-border "secondary" card, each with photo, demographic bullets, red current-state box, green future-state box, and a themed statement row with an icon badge.'
+  - 'red-x-green-check-state-list: paired boxes contrasting current-state pain points against future-state outcomes using a consistent red/green icon-and-fill convention.'
+family_hints:
+  - 'Solid-vs-dashed border convention (primary vs. secondary/supporting) recurs from p002''s solution panel, suggesting a deck-wide visual-hierarchy rule rather than a one-off choice.'
+  - 'Red/green current-vs-future state box treatment is a strong reusable pattern likely to recur on any before/after or as-is/to-be section in this family.'

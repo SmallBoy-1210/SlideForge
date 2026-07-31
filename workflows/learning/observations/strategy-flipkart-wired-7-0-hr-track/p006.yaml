@@ -1,0 +1,103 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p006
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 6
+slide_archetype: diagnosis
+classification:
+  archetype: diagnosis
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: a 3x3 importance-vs-importance grid plots employee pain
+    points on ''Employees'' importance (vertical) against ''Flipkart'' importance (horizontal),
+    color-coded to reveal where organizational and employee priorities align or conflict — a
+    genuine root-cause/as-is analysis. Pass-1 archetype confirmed, but its rationale''s ''2x2
+    importance-impact matrix'' description does not match the render (it is a 3x3 grid, not a
+    2x2) — corrected.'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Employee Personas'' still highlighted (same active tab as p005).'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Active tab unchanged from p005 despite this slide clearly being pain-point analysis rather than persona profiling — either this slide belongs to the same deck section as p005 in the author''s own structure, or the nav strip lagged one slide behind its content; recorded as observed, not corrected, since it reflects the source file as-is.'
+- section_id: sec-title-chip
+  section_name: 'Slide topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band'
+  section_purpose: 'Name the slide''s analytical topic (pain-point prioritization) before the matrix.'
+  expected_content_type: 'short noun-phrase topic label on a green pill'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - '''Employee Pain Point Prioritization'' is a topic label, not a claim — kept as slide-title, matching the correction pattern already applied on p004-p005 for this deck''s green pill headers.'
+- section_id: sec-priority-matrix
+  section_name: 'Employee vs. Flipkart importance grid'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'center-left (dominant)'
+  section_purpose: 'Reveal alignment and misalignment between what employees value most and what Flipkart currently prioritizes, cell by cell.'
+  expected_content_type: '3x3 grid, vertical axis ''Employees'' (Less/Somewhat/Most Important), horizontal axis ''Flipkart'' (Less/Somewhat/Most Important), 9 color-coded cells each holding 1-3 pain-point labels'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Considered but rejected blk.two-by-two-matrix.001: that block''s anatomy is explicitly 4 equal quadrants from one vertical + one horizontal axis line. This grid has 3 bands per axis (9 cells), not 2x2 — a genuinely different cell count, not a stylistic variant. Structurally and rhetorically this is the same family of device (independent-axes positioning matrix, and the footnote explicitly cites ''Kano model & Eisenhower matrix'' as its inspiration, the same genre the 2x2 block was engineered for) — flagging for orchestrator as adjacent evidence that may warrant generalizing that block to an NxN parameter rather than a fixed 2x2, rather than linking it as-is.'
+  - 'Color coding (green/red/blue cells) is a diagnostic overlay distinct from the axis-and-quadrant structure itself; its meaning is explained by the adjacent legend section.'
+- section_id: sec-alignment-legend
+  section_name: 'Color-coding legend'
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-third'
+  section_purpose: 'Explain what the green and red cell colors in the matrix mean so the diagnostic reading is unambiguous.'
+  expected_content_type: '2 color swatches (green, red) each with a 1-sentence italic explanation'
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Blue cells (repetitive work / tax saving / feedback mechanism-adjacent low-importance cells) appear in the matrix but have no corresponding legend swatch — an unexplained third color in the source design itself, not an extraction gap.'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality and source line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Cite the frameworks (Kano model, Eisenhower matrix) that inspired the prioritization structure.'
+  expected_content_type: '''Flipkart Confidential'' + framework citation + small logo'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; green topic pill header; large 3x3 matrix occupying the left two-thirds with vertical/horizontal axis labels; legend swatches with italic captions in the right third; footer strip.'
+  reading_flow: 'Nav strip -> topic header -> matrix read top-to-bottom, left-to-right by cell, cross-referencing color against the legend on the right -> footer'
+  density: dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#B85C56', name: 'dusty red misalignment cell' }
+  - { hex: '#5C8A2E', name: 'olive green alignment cell' }
+  - { hex: '#1F6FB2', name: 'mid-blue low-priority cell' }
+  - { hex: '#FFCB05', name: 'yellow axis labels/arrows' }
+  font_tendencies: 'Bold white sans-serif cell labels on colored fills; italic yellow sans-serif for legend captions — italics again marking explanatory/supporting text, consistent with p003.'
+  spacing_rhythm: 'Rigid 3x3 grid with equal cell sizing; axis labels and arrows occupy a consistent margin outside the grid rather than inside it.'
+  icon_style: 'None on this slide — pure grid + text, no pictograms.'
+  chart_treatments: 'Custom-built axis-labeled color-coded grid (not a native chart object) functioning as a positioning/prioritization matrix.'
+candidate_block_schemas:
+- '3x3 (not 2x2) dual-axis positioning grid with per-cell color coding for alignment/misalignment — structurally adjacent to blk.two-by-two-matrix.001 but with 9 cells instead of 4; see rejection reasoning on sec-priority-matrix.'
+family_hints:
+- 'Second occurrence of the green pill topic-header device used purely as slide-title (p004, p006) vs. its earlier zone-header role (p002-p003) — consistent block, flexible role.'
+quality_flags:
+- pass1-content-mismatch-corrected

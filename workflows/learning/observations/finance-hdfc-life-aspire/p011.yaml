@@ -1,0 +1,88 @@
+observation_id: obs.finance-hdfc-life-aspire.p011
+source_id: src.finance-hdfc-life-aspire
+page: 11
+slide_archetype: implementation
+classification:
+  confidence: 0.91
+  classified_by: haiku-pass1
+  rationale: 'Titled ''Feasibility Analysis & Implementation Plan''. Visual check confirms: left table scores the four proposed strategies (Cross-Bundling, App/Website Improvement, Investor Education/News Partnerships, Payment Rewards & Flexibility) against Expected Growth, Impact, Success Probability, and Risk, with a bordered bottom-line callout beneath; right side stacks a 5x5 probability-vs-impact ''Success Matrix'' heat map above a 5-row Year 1-5 ''Implementation Timeline'' table. Matches the implementation archetype''s signals of phased execution planning with owners/metrics/timing, though most of the slide is feasibility scoring rather than owners/workstreams.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Feasibility Analysis & Implementation Plan header'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'top-left'
+    section_purpose: 'Names the slide as the feasibility assessment and execution plan for the proposed strategies.'
+    expected_content_type: 'bold blue header text with HDFC Life logo top-right and a dashed rule beneath'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-strategy-assessment-table
+    section_name: 'Strategy feasibility table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: implementation
+    relative_position: 'left column, roughly 55% width, upper 80%'
+    section_purpose: 'Scores each of the four proposed strategies against growth, impact, success-probability, and risk criteria to support prioritization.'
+    expected_content_type: '4-row x 5-column table (numbered dark-blue strategy-name cell, then Expected APE/NBP Growth, Impact, Success Probability, and Risk cells), Impact/Success-Probability cells traffic-light shaded'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each row is numbered 1-4 with a black circular badge that also appears on the Success Matrix, tying the two visuals together.'
+  - section_id: sec-key-takeaway-box
+    section_name: 'Feasibility bottom-line callout'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-left, below the strategy table'
+    section_purpose: 'States the bottom-line conclusion of the feasibility analysis: Cross-Bundling is the most lucrative near-term option.'
+    expected_content_type: 'dashed-border box with a single bold-lead-in sentence in blue text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-success-matrix
+    section_name: 'Success Matrix heat map'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: implementation
+    relative_position: 'top-right'
+    section_purpose: 'Plots the four strategies on an impact-vs-probability grid to visualize relative feasibility/success likelihood.'
+    expected_content_type: '5x5 red/amber/green heat-map grid with Impact (x-axis: Very Low-Very High, weighted 0.05-0.8) and Probability (y-axis: Very Low-Very High, weighted 0.05-0.9), numbered dot markers (1-4) plotting each strategy'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Structurally a classic risk-matrix even though labeled ''Success Matrix'' - reuses the probability x impact RAG-grid convention typically applied to risk assessment.'
+  - section_id: sec-implementation-timeline
+    section_name: 'Implementation Timeline table'
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-right'
+    section_purpose: 'Sequences the rollout of the four strategies plus a fifth retention action across Year 1-5.'
+    expected_content_type: '5-row table, Year (1-5) column + one-line strategy/action description column, dark-blue header bar'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: title + logo. Left column (~55% width): 4-row feasibility table on top, bordered bottom-line callout box beneath. Right column (~45% width): ''Success Matrix'' 5x5 heat map on top, ''Implementation Timeline'' 5-row table beneath.'
+  reading_flow: 'Top-to-bottom title first, then left-to-right across the two columns: feasibility table -> takeaway box on the left, success matrix -> timeline table on the right, with numbered badges cross-linking the left table to the heat map.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (title)'
+    - '#1F4E8C (dark-blue table header cells and Success Matrix/Timeline banner bars)'
+    - '#F4B8B8 approx (salmon-pink High/negative-leaning cells)'
+    - '#FDE9A8 approx (pale-yellow Medium cells)'
+    - '#D9EAD3 approx (pale-green Risk-description cell background)'
+    - '#8FD14F / #FFD24C / #E8453C (green/yellow/red heat-map cells)'
+  fonts: 'Sans-serif; bold blue slide title; bold white text in table header rows; plain sans-serif body text in data cells; black circular numbered badges (1-4) in a bold contrasting font.'
+  spacing: 'Dense 5-column x 4-row table with consistent cell padding; right column stacks two banner-headed blocks (Success Matrix, Implementation Timeline) with even vertical spacing; heat-map grid cells are uniform squares with axis labels running along the right and bottom edges.'
+  icon_style: 'No decorative icons on this slide - purely tabular/data-driven aside from the numbered circular badges.'
+  chart_treatment: 'Classic RAG (red-amber-green) heat-map / success-probability matrix with axis-weight labels and numbered plot markers; paired with a straightforward two-column sequential data table for the timeline.'
+candidate_block_schemas:
+  - 'Numbered-badge table row (black circle 1-4) mapping a named strategy to Growth/Impact/Success-Probability/Risk cells with traffic-light cell shading - a multi-criteria assessment block reusable beyond this slide.'
+  - '5x5 RAG heat-map grid with Impact x Probability axis labels and numbered dot markers - a classic risk/success-matrix block.'
+  - 'Bordered callout box with a bold lead-in sentence at the foot of a table - matches the deck''s executive-takeaway boxed-conclusion pattern.'
+family_hints:
+  - 'Numbered black-circle badges (1-4) are reused identically between the left table''s rows and the heat-map''s dot markers, cross-referencing the two visuals as one coherent system - useful for family/block linkage.'
+  - 'Traffic-light (red/yellow/green) cell shading is a new semantic color use in this deck, distinct from the blue/green/orange conventions seen on earlier pages - worth tracking as its own token if it recurs in other decks.'
+quality_flags: []

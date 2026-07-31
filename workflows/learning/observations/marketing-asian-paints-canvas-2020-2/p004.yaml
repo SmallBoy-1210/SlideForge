@@ -1,0 +1,76 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-2.p004
+source_id: src.marketing-asian-paints-canvas-2020-2
+page: 4
+slide_archetype: solution-overview
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Eight product/service concept cards (Washable Base Paint, Custom Stencil/Wallpaper, DIY Custom Furniture, Wall in a Box, Speciality DIY Paint Packages, Speciality DIY Craft Products, Removable/Temporary Paints, Home Décor Consulting) each with icon + name + idea description, presented as a menu of candidate solutions before any single option is evaluated or chosen - core solution-overview signal.'
+  escalation_reason: 'Corrected from pass-1: dropped the "recommendation" secondary_archetype. On visual check there is no imperative headline, no highlighted/chosen card, and no scoring - all 8 cards share an identical neutral 3-band structure (description/rationale/challenges), which is a solution menu, not an evaluated recommendation. Also proposing a new candidate:legend-key section archetype for the color-band and icon legends (no existing archetype fits a small explanatory key strip); flagging for orchestrator per the candidate-archetype rule even though overall slide confidence is comfortably above 0.70.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-section deck navigation chevron'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Orients the reader within the deck flow, marking this slide as the Product Mix section.'
+    expected_content_type: 'five arrow-chevron labels with "Product Mix" highlighted gold and the rest red'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-solution-cards
+    section_name: 'Eight product/service concept cards'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (2-row x 4-col grid, full-width)'
+    section_purpose: 'Presents eight candidate DIY-adjacent product and service ideas in parallel, each self-contained, ahead of any downstream evaluation or selection.'
+    expected_content_type: 'card title + 2-5 small classification icons + three stacked color-banded text blocks (idea description, rationale, challenges and mitigation), repeated 8x in a 2x4 grid'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Every card repeats an identical fixed internal 3-band sub-structure (gold "Idea Description", blue "Idea Rationale", orange "Challenges & Mitigation") - a strong, near-universal candidate block schema for this deck.'
+      - 'Each card also carries a small row of classification icons (diamond=Upsell/Support Core, triangle=Adjacent Categories, star=New Category) plus channel icons (retail/online/in-house/strategic-partnership/JV), decoded by the legend sections below.'
+  - section_id: sec-band-color-legend
+    section_name: 'Idea-band color-key legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-right, above the card grid'
+    section_purpose: 'Explains what the gold/blue/orange color bands inside every card mean before the reader reaches the grid.'
+    expected_content_type: 'three small color-filled labels: IDEA DESCRIPTION (gold), IDEA RATIONALE (blue), CHALLENGES & MITIGATION (orange)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-icon-legend
+    section_name: 'Classification and channel icon legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip, full-width'
+    section_purpose: 'Decodes the small classification and channel icons repeated on every card.'
+    expected_content_type: 'row of icon-plus-label pairs: diamond=Upsell/Support Core Product Range, triangle=Adjacent Categories, star=New Category, plus retail/online/in-house/strategic-partnership/JV glyphs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: deck-nav chevron. Below it, a small three-part color legend sits top-right above the grid. Body: a strict 2-row x 4-column grid of solution cards fills the remaining canvas. A full-width icon legend runs along the bottom edge.'
+  reading_flow: 'Left-to-right, top-row-then-bottom-row across the eight cards; within each card, top-to-bottom through title, icon row, and the three color bands.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#B08D2E (gold/olive "Idea Description" band)'
+    - '#1F5FA8 (blue "Idea Rationale" band)'
+    - '#C0622A (orange/brown "Challenges & Mitigation" band)'
+    - '#E7E7E7 (light-gray card header background)'
+    - '#C0272D (red diamond/star classification icons)'
+  fonts: 'Sans-serif throughout; bold black card titles; bold white text set inside each colored band; small caption text in the legends.'
+  spacing: 'Strict, evenly gapped 2x4 grid with uniform card heights and thin white gutters; each card''s internal 3-band stack uses consistent vertical proportions across all 8 cards.'
+  icon_style: 'Mixed geometric classification glyphs (red diamond/triangle/star) alongside flat line icons (house, storefront, handshake, mobile phone, building) for channel type.'
+  chart_treatment: 'None - purely card-grid content, no charts.'
+candidate_block_schemas:
+  - 'Solution-idea card: title + classification/channel icon row + fixed 3-band color-coded text stack (description/rationale/challenges), repeated 8x.'
+family_hints:
+  - 'The fixed 3-band color convention (gold/blue/orange) inside every card is a strong, reusable family signature specific to this deck''s "idea vetting" slides - worth checking for recurrence in other Product Mix slides across the corpus.'
+  - 'Small classification icon system (diamond/triangle/star + channel glyphs) plus matching bottom legend strip is a distinct icon-vocabulary pattern not seen on the research/insight slides (p002-p003).'
+quality_flags:
+  - 'Proposed new candidate:legend-key section archetype (two instances on this slide: color-band legend, icon legend) - no existing taxonomy entry fits a small explanatory key strip; flagging for orchestrator review before further use.'

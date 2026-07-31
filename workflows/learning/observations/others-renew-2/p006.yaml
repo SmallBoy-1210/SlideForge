@@ -1,0 +1,90 @@
+observation_id: obs.others-renew-2.p006
+source_id: src.others-renew-2
+page: 6
+slide_archetype: solution-overview
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  rationale: 'Verified against render p006.png. ''Digital Renewable Solutions Tool
+    (3/3)'' - closes the 3-part solution pitch with key benefits and USP, no execution
+    detail yet. Matches solution-overview as the final beat of the pitch sequence.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: 'Name the slide as covering CEMS benefits and USP.'
+  expected_content_type: 'bold header label + one italic descriptive phrase'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''The main benefits of CEMS Tool and USP of the product solutions'' is a noun phrase with no claim clause (pass1-content-mismatch-corrected).'
+- section_id: sec-key-benefits-grid
+  section_name: 'Key benefits 2x2 grid'
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: left (~1/2 width)
+  section_purpose: 'Present the four key benefits of using CEMS.'
+  expected_content_type: '2x2 grid of header-chip cards mixing bullet lists, icon rows, and small process-arrow callouts'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-usp-platform
+  section_name: 'USP integrated platform + modularity'
+  section_archetype: evidence-block
+  parent_slide_archetype: solution-overview
+  relative_position: 'right, upper/lower band'
+  section_purpose: 'Summarize the platform''s integration layers and modularity claims.'
+  expected_content_type: '3-row labeled table (Information/Operations/Benchmarking) plus a 2-card modularity row'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 recommendation-panel/framework-diagram-zone split at bottom-left/bottom-center: no distinct recommendation-panel or geometric diagram exists in this region on the actual render - it is a labeled evidence table (pass1-content-mismatch-corrected).'
+- section_id: sec-usp-future-outlook
+  section_name: 'Future-oriented outlook hub'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: right (middle band)
+  section_purpose: 'Show four future-facing capabilities radiating from a central CEMS hub label.'
+  expected_content_type: 'center hub label (''CEMS'') surrounded by 4 labeled capability boxes'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Static hub-and-spoke arrangement, not a labeled cyclical flow (no curved connecting arrows), so blk.flywheel-diagram.001 is not linked here.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title band; left half = 2x2 Key-benefits card grid; right half = Integrated-platform table (top) + Future-outlook hub grid (middle) + Modularity row (bottom).'
+  reading_flow: 'Title -> left column top-to-bottom -> right column top-to-bottom.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - header chips, title bar, dark table rows)'
+  - '#dbead2 (pale green fill)'
+  - '#e6e6e6 (light grey label rows in the Integrated Platform table)'
+  - '#ffffff (page background)'
+  font_tendencies: 'Bold sans-serif chip/table headers, regular sans body, bold inline emphasis on capability names (''AI Driven Predictive Capabilities'').'
+  spacing_rhythm: 'Dashed-border cards on the left; solid-line table rows and a peach center-circle callout (''CEMS'') on the right - two slightly different container styles on one slide.'
+  icon_style: 'Small black/outline icons (pie-slice icon, clock, coins, lightbulb, tag icons) and a peach filled circle used as a hub label rather than an icon.'
+  chart_treatments: 'None - no chart objects; the pie-slice icon (Competitive Advantage) is a decorative pictogram, not a data pie chart.'
+candidate_block_schemas:
+- 'Hub-and-spoke capability diagram: one center circular label surrounded by 4 bordered capability boxes with no connecting lines - distinct from the flywheel/cycle block since there is no directional or cyclical relationship implied.'
+family_hints:
+- 'Same insight-card + section-header-chip vocabulary as p002-p005, confirming a stable in-deck family.'
+quality_flags:
+- pass1-content-mismatch-corrected

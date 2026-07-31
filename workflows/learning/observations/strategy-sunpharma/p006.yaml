@@ -1,0 +1,166 @@
+observation_id: obs.strategy-sunpharma.p006
+source_id: src.strategy-sunpharma
+page: 6
+slide_archetype: recommendation
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Resolving pass-1''s hybrid flag after re-reading the render. Primary
+    = recommendation: the slide''s key message is an imperative directive (''Sun
+    must treat AI as an enabler within its R&D framework and not a stand-alone moonshot''),
+    followed by 3 explicit R&D-strategy recommendations (Specialty Focus, DTx pivot,
+    FMCH leverage) each with a ''What to do?''/''Why''/KPI structure and a boxed
+    recommendation-panel treatment. Secondary = solution-overview: this is ''S2''
+    in the same pillar sequence as p005 (''S1'') and p007, and it does introduce
+    concrete product elements (DTx patch photo, wellness-app screenshot, health-dashboard
+    screenshot) at concept level. Kept as a genuine, confident hybrid (primary >=
+    0.70 with secondary recorded) rather than escalating, since the title''s communicative
+    purpose is unambiguously directive/recommending, not merely introducing a solution.'
+  escalation_reason: 'Flagging for orchestrator awareness only (not below-threshold):
+    this page also contains the corpus''s first genuine 2x2 positioning-matrix occurrence
+    (blk.two-by-two-matrix.001, an engineered block with zero prior corpus evidence)
+    - see sec-fmch-2x2. Worth confirming the block''s confidence score is revisited.'
+sections:
+- section_id: sec-title
+  section_name: 'R&D pillar topic title'
+  section_archetype: slide-title
+  parent_slide_archetype: recommendation
+  relative_position: 'top-band, full-width'
+  section_purpose: 'Name the R&D pillar (S2) with a slogan-style tagline.'
+  expected_content_type: '''S2'' kicker + noun-phrase title (no verb/claim)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from an earlier key-message-banner reading: ''From Molecules to Mindshare - R&D for the Win'' has no verb/claim, it is a slogan-style label — the genuine so-what claim is the separate boxed sentence below (see sec-rd-philosophy-claim). Flagged pass1-content-mismatch-corrected.'
+- section_id: sec-rd-philosophy-claim
+  section_name: 'R&D philosophy claim banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: recommendation
+  relative_position: 'top band, full-width, below the title'
+  section_purpose: 'State the slide''s single takeaway: treat AI as an enabler within the R&D framework, not a stand-alone moonshot.'
+  expected_content_type: 'one full declarative sentence in a bordered box'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Genuine complete-sentence claim with a clear so-what (''Sun must treat AI as an enabler... and not a stand-alone moonshot'') — the discriminator that separates this from the plain-label title above.'
+- section_id: sec-proseek-callout
+  section_name: 'PROSEEK precedent callout'
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: 'second band, left, below the claim banner'
+  section_purpose: 'Ground the recommendation in a real precedent: Sun''s PROSEEK AI initiative, reframed from failure to lesson.'
+  expected_content_type: 'solid orange badge box, ''PROSEEK:'' + strikethrough ''A Failure'' + ''A Lesson'''
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Strikethrough typographic device signals reframing (failure -> lesson) — a distinctive rhetorical device not seen on earlier pages of this deck.'
+- section_id: sec-recommendation-statement
+  section_name: 'R&D philosophy guardrails'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: 'second band, right of the PROSEEK callout, full remaining width'
+  section_purpose: 'Give 3 concrete guardrails implementing the R&D philosophy claim.'
+  expected_content_type: '3 peach-boxed guardrail statements (Collaborate Rather than Build Alone; Prioritise Translational R&D; Modular/Milestone-Based Spending)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-specialty-focus
+  section_name: 'Specialty Focus recommendation column'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: 'left-column'
+  section_purpose: 'Recommend concentrating R&D in Dermatology/Oncology/Ophthalmology for margin uplift.'
+  expected_content_type: 'brand-logo strip + ''What to do?'' action list + KPI trio'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Row of ~10 existing Sun Pharma specialty-drug brand logos functions as portfolio-breadth evidence attached to this panel, not a standalone logo-strip section (it is argument support, not deck branding).'
+- section_id: sec-dtx-pivot-text
+  section_name: 'DTx pivot recommendation text'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: 'center-column, upper'
+  section_purpose: 'Recommend a digital-therapeutics pivot for portfolio diversification.'
+  expected_content_type: '''Why DTx?'' and ''Sun''''s Advantage'' two-column rationale boxes'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-dtx-product-visuals
+  section_name: 'DTx product visuals'
+  section_archetype: product-mockup
+  parent_slide_archetype: recommendation
+  relative_position: 'center-column, bottom'
+  section_purpose: 'Show concrete DTx product artifacts supporting the pivot recommendation.'
+  expected_content_type: '3 flat image thumbnails: physical DTx patch product photo, wellness-app screen graphic, health-dashboard screen graphic'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'blk.product-mockup-flow.001 considered and rejected: none of the three thumbnails show a visible device bezel/frame (one is a plain product photo, the other two are flat screen-graphic crops without hardware chrome) — this is evidentiary product imagery, not the framed-screen-sequence pattern that block describes.'
+- section_id: sec-fmch-2x2
+  section_name: 'FMCH core-idea positioning matrix'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: recommendation
+  relative_position: 'right-column, upper-middle'
+  section_purpose: 'Position 4 FMCH strategic moves (Translate, Bridge, Validate, Scale) against R&D-leverage and consumer-proximity axes.'
+  expected_content_type: '2x2 grid, vertical axis ''Degree of R&D Leverage'' (Low-High), horizontal axis ''Level of Consumer Proximity'' (Clinical-Consumer-facing), one bold heading + short description per quadrant'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.two-by-two-matrix.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Genuine conceptual-variant 2x2 matrix: 4 axis-end labels (High/Low, Clinical/Consumer-facing) plus one short conceptual label+description per quadrant, no plotted dots — matches blk.two-by-two-matrix.001''s conceptual variant exactly. First corpus occurrence of this previously zero-evidence engineered block.'
+- section_id: sec-fmch-insight-callout
+  section_name: 'FMCH strategic-lever insight'
+  section_archetype: insight-card
+  parent_slide_archetype: recommendation
+  relative_position: 'right-column, middle, below the 2x2 matrix'
+  section_purpose: 'State the bottom-line reframe: FMCH is a brand-trust lever, not just a product speciality.'
+  expected_content_type: 'single starred, italicized, dash-bordered callout sentence'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-fmch-journey
+  section_name: 'FMCH customer trust journey'
+  section_archetype: phase-row
+  parent_slide_archetype: recommendation
+  relative_position: 'right-column, bottom'
+  section_purpose: 'Sequence how FMCH product encounters build brand visibility, credibility, and trust.'
+  expected_content_type: '3 chevron-arrow stage headers (Discovery, Trial & Use, Trust Formation) each with a description line and an icon+label caption below'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Chevron stage headers considered against blk.chevron-nav-strip.001 and rejected: that block is deck-level wayfinding repeated across every slide, whereas this is a one-off content-level journey sequence local to this slide.'
+  - 'Bottom icon+label captions (Brand Visibility/Scientific credibility/Brand trust) match blk.icon-label-list.001''s anatomy directly.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: plain-label title, then full-width claim banner; second band: PROSEEK callout + 3-guardrail recommendation panel; body: 3 columns (Specialty Focus | DTx pivot text + product visuals | FMCH 2x2 matrix + insight callout + journey row)'
+  reading_flow: 'title, top recommendation row, then left-to-right across the 3 body columns, top-to-bottom within the FMCH column'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#C1652C (header chip / accent orange)'
+  - '#FCE3D0 (light peach panel fills)'
+  - '#1B2A4A (dark navy axis lines and connector arrows)'
+  font_tendencies: 'bold sans-serif headers/chips; regular sans-serif body with bold inline emphasis; strikethrough used once for a rhetorical reframe'
+  spacing_rhythm: 'peach-boxed statement rows repeated within each column; consistent header-chip bars per zone'
+  icon_style: 'sparse — only the bottom journey row uses small flat icons (eye, shield, badge); most of the slide is text/table-driven'
+  chart_treatments: 'one 2x2 conceptual positioning matrix (new device on this page) plus dashed connector lines linking the DTx and FMCH columns via a starred cross-reference'
+candidate_block_schemas: []
+family_hints:
+- 'terracotta/peach palette and header-chip convention continue from p001-p005'
+- 'strikethrough rhetorical device (failure -> lesson) is a one-off, not yet a repeated pattern'
+- 'dashed connector lines cross-referencing a shared point (starred Commercial Synergy) between two columns'
+quality_flags:
+- hybrid-classification-resolved
+- pass1-content-mismatch-corrected

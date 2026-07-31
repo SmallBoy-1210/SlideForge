@@ -1,0 +1,101 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p003'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 3
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.90
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render confirms as-is supply-chain process mapping (plant to depot to dealer flow) with an explicit "Gaps" section calling out root causes (preset routing, manual vehicle selection, ad-hoc loading, rigid sequencing) tied to cost/efficiency consequences — textbook diagnosis. Pass-1 label retained; confidence essentially unchanged.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Depot-to-dealer topic banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'Name the process being examined (current depot-to-dealer working).'
+    expected_content_type: 'headline text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reclassified from pass-1''s key-message-banner: a topic label ("Understanding Current Depot to Dealer Working"), not a so-what claim sentence — corrected per taxonomy rule.'
+      - 'Same gradient-fill-in-dashed-border banner grammar as p002''s title.'
+  - section_id: 'sec-supply-chain-map'
+    section_name: 'Plant-to-depot network diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'upper-left (two-thirds)'
+    section_purpose: 'Show the current physical flow of goods from plants through transhipment/RDP/MDP depots to the dealer, with a real store photo grounding the endpoint.'
+    expected_content_type: 'icon nodes (factory, forklift, warehouse) + directional arrows + embedded stat callouts + one real photo'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Embeds small stat callouts inline ("45+ Plant & OPCs", "8+ Transhipment") — micro stat-cluster elements nested inside the diagram rather than a separate section.'
+      - 'Dashed red arrow + italic caption ("Entire Delivery is managed by 3rd Party CFA Vendor") functions as an annotation-layer callout on top of the diagram, not a separate zone.'
+      - 'Green check + "Plant to Depot" chip marks the one leg of the chain considered adequate, contrasting with the gap-flagged legs analyzed elsewhere on the slide.'
+  - section_id: 'sec-chain-steps'
+    section_name: 'Breaking the depot-to-dealer chain (6-step flow)'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'upper-right (two-thirds)'
+    section_purpose: 'Decompose the depot-to-dealer leg into its six operational steps and flag which steps carry process gaps via color.'
+    expected_content_type: '6 rectangular icon+heading nodes joined by directional arrows, each with a 1-2 line sub-caption below'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    section_specific_rules:
+      - 'Each node (icon + heading + sub-caption) individually matches blk.icon-label-list.001''s anatomy; the overall connecting shape — plain rectangular nodes joined left-to-right by arrows, no loop-back on this slide — matches the recurring rectangular process-flow chain motif flagged from the sibling submission-1 deck; recorded as its own candidate_block_schema since no existing block covers the connector-chain shape itself.'
+      - 'Two nodes (Route Selection: pink fill; Vehicle Selection + Loading at Bay: yellow fill) are pre-highlighted in the same colors used by the Gaps panel below — a deliberate cross-section color code linking diagnosis to root cause, not a family styling choice.'
+  - section_id: 'sec-fleet-management'
+    section_name: 'Fleet management facts'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (lower)'
+    section_purpose: 'State who operates delivery and how freight cost is calculated, grounding the cost claims made elsewhere.'
+    expected_content_type: 'label + 2-3 short fact lines with bolded figures'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bolded figure ("20-30% Total Cost") is the section''s only real number — a supporting fact, not a stat-cluster (no oversized numeral treatment).'
+  - section_id: 'sec-gaps-panel'
+    section_name: 'Gaps identified (4-column)'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-strip (full-width, 4-col row)'
+    section_purpose: 'State the four concrete process gaps the diagnosis surfaced and their operational consequences — the slide''s root-cause payload.'
+    expected_content_type: 'color-coded left accent bar + bold heading + description + 1-2 bullet consequences, x4'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Uses a left accent-bar (pink/yellow) instead of insight-card''s usual full border or header chip — a family variant of the same header+body parallel-grid pattern, still linkable.'
+      - 'Fourth column''s bar is split pink+yellow, visually signaling that "Linear Route-Vehicle Allocation" combines both preceding gap categories.'
+      - 'Intro sentence above the 4 columns states the so-what ("...analysis...revealed gaps in routing and vehicle selection, offering optimization scope") that the slide-title itself lacks.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title banner (top-band) -> upper two-thirds split into left supply-chain network diagram and right 6-step process chain under a "Breaking the Chain" label -> lower-left Fleet Management facts box -> bottom-strip 4-column Gaps panel spanning full width.'
+  reading_flow: 'Title -> supply chain map (left-to-right physical flow) -> process chain (left-to-right steps, colored gaps pre-flagged) -> Fleet Management facts -> Gaps panel (left-to-right, matching the diagram''s color code).'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2683', name: 'indigo/purple (labels, dashed borders)' }
+    - { hex: '#F7941E', name: 'orange (title banner gradient, Gaps label gradient)' }
+    - { hex: '#F4A6A6', name: 'pink (Route Selection node, gap accent bar)' }
+    - { hex: '#FBC02D', name: 'yellow (Vehicle Selection/Loading nodes, gap accent bars)' }
+    - { hex: '#1F3B8C', name: 'navy blue (RDP building icon)' }
+  font_tendencies: 'Bold sans-serif purple/white labels; bold italic red for called-out risk phrases ("Pre-Set route for Cities", "Vehicle is selected manually", "randomly load"); regular sans body text; bold-italic for key consequence phrases in the Gaps panel.'
+  spacing_rhythm: 'Dense multi-row grid bounded by a single dashed purple outer frame; consistent small icon+arrow rhythm across the 6-step chain.'
+  icon_style: 'Flat multi-color pictograms (factory, forklift, warehouse buildings, clipboard, route/pin, cart, truck, worker, phone) — denotative, one per process step or facility type.'
+  chart_treatments: 'None — process flow only, no axes/bars.'
+candidate_block_schemas:
+  - 'Rectangular process-flow chain: plain rectangular/dashed nodes joined left-to-right by solid directional arrows, each node icon+heading+sub-caption, some nodes fill-highlighted to flag a root cause. Same family as the sibling submission-1 deck''s recurring chain motif, but linear here (no loop-back observed on this page). Matches none of the five existing parametric diagram blocks.'
+  - 'Color-coded cross-reference: diagram nodes and a downstream findings panel share an accent color code (pink/yellow) to link a highlighted step to its named gap — a recurring annotation technique worth tracking as its own convention.'
+family_hints:
+  - 'Gradient orange banner + dashed purple frame is this deck''s consistent title/label grammar (also seen p002).'
+  - 'Left accent-bar variant of insight-card (no border/header chip) recurs as this deck''s "findings row" treatment.'
+  - 'Bold italic red text is reserved specifically for calling out the manual/ad-hoc failure points within an otherwise neutral-colored diagram — a targeted emphasis convention.'
+quality_flags: ['pass1-content-mismatch-corrected']

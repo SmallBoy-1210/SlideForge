@@ -1,0 +1,52 @@
+observation_id: obs.test4.p007
+source_id: src.test4
+page: 7
+slide_archetype: section-divider
+classification:
+  confidence: 0.7
+  classified_by: haiku-pass1
+  rationale: Section divider with "ANNEXURE" label in large text, signals start of
+    backup/dense detail content; minimal design care and no body argument, matching
+    appendix archetype signals
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26
+    boundary rule: a bare APPENDIX/ANNEXURE card carries no backup material and is
+    structurally a divider. See docs/slide-archetype-taxonomy.md.'
+sections:
+- section_id: sec-annexure-title
+  section_name: Annexure divider title
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: center
+  section_purpose: Marks the transition from core narrative to backup/appendix content
+  expected_content_type: single bold word
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Single bold caps word ('ANNEXURE') in yellow, centered, no supporting copy or
+    branding elsewhere on the slide
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: full-bleed blue background, single centered word, no other content
+  reading_flow: single focal point, center
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#0F3B96 deep blue background'
+  - '#FFC220 yellow display text'
+  font_tendencies: Bold sans-serif caps, large scale — consistent with the deck's
+    other display-text moments (p1, p6)
+  spacing_rhythm: Extreme negative space, characteristic of a pure section-divider
+    slide
+  icon_style: Faint background circuit-line texture only; no triangle motif or logo
+    present here (unlike p1/p6, which add the yellow triangle and brand lockup)
+  chart_treatments: none
+candidate_block_schemas:
+- 'Section-divider slide: single bold caps word centered on a full-bleed brand-color
+  background'
+family_hints:
+- Simpler divider treatment than the cover/closer bookend (no triangle motif, no logo)
+  — a third, more minimal 'section-break' sub-family
+quality_flags:
+- appendix-divider-boundary

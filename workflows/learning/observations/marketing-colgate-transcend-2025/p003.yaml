@@ -1,0 +1,78 @@
+observation_id: 'obs.marketing-colgate-transcend-2025.p003'
+source_id: 'src.marketing-colgate-transcend-2025'
+page: 3
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.90
+  classified_by: 'sonnet-pass2'
+  rationale: 'Corrected against the render: this page (the Consumer Persona chapter''s only slide) shows three stacked frameworks: a Perception Map (2x2 bubble chart plotting Colgate and rival brands on quality-vs-utility/aesthetic axes), a 5-stage Customer Journey Mapping grid (Recognition of Need through Post-Purchase Decision, with Actions/Emotions/Pain Points/Wants rows), and a Cohort Segmentation row of three fully-built personas (Shop-Savvy Sam, Caring Mom Madhavi, Officer Goer Ramesh) each with goals, habits/triggers and barriers. No recommendation content appears anywhere on this page, so the pass-1 hybrid call (customer-persona plus recommendation secondary, confidence 0.70) does not hold here; that rationale text actually described this deck''s p004 render. Re-classified as an unambiguous customer-persona slide at higher confidence.'
+sections:
+  - section_id: 'sec-nav'
+    section_name: 'Deck chapter navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-chapter chevron strip with ''Consumer Persona'' highlighted.'
+    expected_content_type: 'row of 8 arrow-shaped tab labels, one highlighted'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same fixed 8-tab set as every other content slide in this deck; only the active tab changes.'
+  - section_id: 'sec-perception-map'
+    section_name: 'Brand perception 2x2 map'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'left-third, upper-body'
+    section_purpose: 'Position Colgate Premium and Colgate Base against competitor brands on a quality/utility-versus-aesthetic map, setting up why a premium tier exists to target.'
+    expected_content_type: '2x2 axis chart with color-coded bubble labels, one bubble per brand'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bubbles are flat-colored circles labeled directly with brand names, sized without a visible legend; only axis end-labels (Advanced/Basic, Functional/Aesthetic, Perceived Quality/Utility) anchor the space.'
+  - section_id: 'sec-journey-map'
+    section_name: 'Customer journey mapping grid'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'center-right, upper-body, spans roughly 70pct of width'
+    section_purpose: 'Trace the consumer''s 5-stage decision journey (need recognition through post-purchase) to surface the emotions and pain points premiumization tactics must address.'
+    expected_content_type: '5-column by 4-row grid: stage headers, then User Actions / Emotions / Pain Points / Wants-Needs rows, with emoji markers in the Emotions row'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Emotions row uses small emoji icons rather than text, a more informal touch than the rest of the deck''s flat/corporate icon style.'
+      - 'Could also be read as a phase-row (5 sequential stages); classified here as framework-diagram-zone because each stage carries a 4-row attribute matrix rather than a single description, matching the taxonomy''s broader consulting-framework signal.'
+  - section_id: 'sec-cohort-personas'
+    section_name: 'Cohort segmentation persona cards'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-band, full-width'
+    section_purpose: 'Anchor the whole slide''s purpose by giving the recommendation-builders three concrete, named target personas with goals, habits/triggers and barriers.'
+    expected_content_type: '3 persona cards, each a circular avatar icon plus name/age/role plus italic quote, then Goals / Habits & Triggers / Barriers rows, plus a representative product thumbnail per persona'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 3 personas, evenly spaced columns, sharing one intro illustration plus insight blurb at the far left of the row.'
+      - 'Each persona card names a representative product pairing at the bottom (e.g. Colgate Visible White for Shop-Savvy Sam).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; upper-body left-third: Perception Map bubble chart; upper-body center-right: Customer Journey Mapping 5-stage grid; bottom-band full-width: Cohort Segmentation intro blurb plus 3 persona cards'
+  reading_flow: 'top-down then left-to-right: nav, then perception map scanned briefly on the left while the journey grid is read stage-by-stage left to right, then a full-width drop to the 3 persona cards read left to right'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'Same deck red/white palette; red header bars for ''Perception Map'', ''Customer Journey Mapping'' and ''Cohort Segmentation''; dark-red persona-card fills; pastel emoji colors are the only non-red/white hues on the slide'
+  font_tendencies: 'Consistent bold red-header-white-text convention; italic sans-serif for stage names and persona quotes; regular sans-serif for table body text'
+  spacing_rhythm: 'Dashed red-outline separators between the 3 major zones and thin dividers between persona columns'
+  icon_style: 'Flat-colored circular avatar icons for personas; colorful emoji for emotions; otherwise plain'
+  chart_treatments: 'Minimalist bubble/scatter chart with axis lines only, no gridlines, no legend, direct in-bubble labeling'
+candidate_block_schemas:
+  - 'customer-journey-matrix: N sequential stage columns by fixed attribute rows (actions/emotions/pain points/needs), one icon or emoji per cell'
+  - 'persona-card-with-quote: circular avatar plus name/age/role plus italic first-person quote plus 3 labeled attribute rows plus a representative product thumbnail'
+family_hints:
+  - 'Emoji used for emotional/human cues, a softer register than the rest of the deck''s corporate iconography'
+  - 'Persona cards use flat circular avatar icons rather than photos, unlike the title slide''s real headshots'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

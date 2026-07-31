@@ -1,0 +1,99 @@
+observation_id: 'obs.others-rb-global-challenge.p005'
+source_id: 'src.others-rb-global-challenge'
+page: 5
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.72
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'process'
+  rationale: 'Reclassified from pass-1''s process (0.9). Title ''THE PROBLEM - Transit Scenarios'' explicitly continues this deck''s problem/diagnosis thread from p002-p004, and each of the four persona rows is an as-is walkthrough of a real daily routine (a diagnosis signal per the taxonomy) used as evidence for WHERE contamination touchpoints occur, not a mechanism the team is proposing. The visual form is genuinely a chevron step-flow (process''s core signal), so this is a real hybrid — recorded as diagnosis primary / process secondary rather than escalated outright, since the title''s explicit ''problem'' framing and narrative continuity with p004 tip the purpose reading above the 0.70 line. Flagging for orchestrator awareness given the closeness of the call.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: The Problem - Transit Scenarios'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic (persona transit scenarios) without asserting a claim.'
+    expected_content_type: 'topic label + qualifier phrase, bold white on gradient bar'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Re-classified from pass-1''s key-message-banner to slide-title: no claim sentence, just a topic label with a sub-qualifier — same recurring pass-1 pattern as p002-p004. flag: pass1-content-mismatch-corrected.'
+  - section_id: 'sec-personas'
+    section_name: 'Four persona profile cards'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left column (4 stacked rows)'
+    section_purpose: 'Grounds each transit scenario in a concrete, relatable individual to make the abstract contamination-pathway argument tangible.'
+    expected_content_type: 'icon + bold category label (e.g. ''HOSPITALS, CLINICS'') + bordered box with a one-line descriptor (e.g. ''20 year-old visiting ailing father'')'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'No photos/portraits — text descriptor + category icon only, a text-only variant of persona-card consistent with this deck''s team-attribution treatment on p001 (also no portraits).'
+      - 'Icon per row is a small flat blue line icon (medical bag, pencil-ruler, chart-arrow, house-with-people) denoting the persona''s domain, distinct in style from the right-column legend icons.'
+  - section_id: 'sec-journey-lanes'
+    section_name: 'Four touchpoint-journey flows'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center column (4 stacked lanes, one per persona)'
+    section_purpose: 'Walks through each persona''s actual daily sequence of surface contacts, highlighting the single highest-risk touchpoint per lane.'
+    expected_content_type: '4-step grey chevron/arrow flow per lane, plain sentences describing each step, one step boxed in a dashed red outline as the flagged risk moment'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'The dashed red highlight box on one step per lane (e.g. ''Passes three doors to reach father''s ward'') is an annotation-layer callout tied to this section, not a separate zone — it marks the specific touchpoint the deck is arguing is highest-risk.'
+      - 'Functions equivalently to blk.chevron-nav-strip.001''s grammar (sequential labeled segments with one emphasized) but applied to narrative steps rather than deck navigation — not the same block (no wayfinding/active-tab function), so not linked.'
+  - section_id: 'sec-infestation-legend'
+    section_name: 'Infestations touchpoint legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right column (header once at top, then 3-item icon+label list per row)'
+    section_purpose: 'Enumerates the specific contaminated objects/surfaces relevant to each persona''s environment, keying the general ''infestations'' concept to concrete items.'
+    expected_content_type: '''INFESTATIONS'' header once (dashed pink border) + 4 sets of 3 icon+label rows (e.g. Bed Frames/Monitor Desks/Medical Equipt. for the hospital lane)'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Re-classified from pass-1''s annotation-layer: this column is a legend/key (fixed icon-to-category mapping, not a callout tied to a chart), while the true annotation-layer on this slide is the dashed red step-highlight boxes in sec-journey-lanes. flag: pass1-content-mismatch-corrected.'
+      - 'Icon style here is black line-art (bed frame, monitor, IV bag, picnic table, handshake, bookshelf, sofa, coffee cup, bus, fork-and-knife, hanger) — visually distinct from the colored persona icons in the left column, though both follow the icon+label grammar of blk.icon-label-list.001.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, identical position and content to p002-p004.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | 4 stacked rows, each: left persona-card | center 4-step chevron flow (one step dashed-highlighted) | right icon+label legend items | one-time ''INFESTATIONS'' legend header top-right | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title sets the scenario framing; within each of the 4 rows the eye reads persona card first (who), then the chevron flow left-to-right (what they do, with the dashed box flagging the risk step), then the legend items on the right (what gets contaminated); rows are read top-to-bottom hospital → school → office → domestic.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start, legend-header outline)' }
+    - { hex: '#4B2D72', name: 'deep purple (title-bar gradient end)' }
+    - { hex: '#BEBEBE', name: 'grey (chevron flow box fill)' }
+    - { hex: '#2E5C8A', name: 'steel-blue (persona-card outlines)' }
+    - { hex: '#C0392B', name: 'red (dashed touchpoint-highlight boxes)' }
+    - { hex: '#3B4652', name: 'dark slate (footer rule)' }
+  font_tendencies: 'Bold sans all-caps for persona category labels and the ''INFESTATIONS'' header; italic regular sans for persona descriptor text (a distinct treatment from other body text in the deck); regular sans with bold-emphasis phrases inside the flow steps.'
+  spacing_rhythm: 'Four evenly-spaced horizontal lanes separated by dashed magenta rules — a strict swimlane grid, the densest layout seen in the deck so far.'
+  icon_style: 'Two icon families on one slide: colored flat-line persona-domain icons (left) vs. black line-art object icons (right legend) — a family inconsistency worth tracking.'
+  chart_treatments: 'None — no charts; all data is process/sequence text plus the legend list.'
+candidate_block_schemas:
+  - 'Persona-lane touchpoint-journey block: icon+label persona card, paired with a 4-step chevron flow (one step dashed-highlighted) and a category-specific icon+label legend, repeated as 4 parallel lanes — a distinctive composite not matched by any single existing block; closest partial matches are blk.icon-label-list.001 (legend + persona icon/label) and blk.chevron-nav-strip.001 (step-flow grammar, different purpose).'
+family_hints:
+  - 'Dashed-red annotation convention (marking the single most important element) parallels the dashed-magenta emphasis convention used for the takeaway callouts on p002-p004 — same family rule (dashed = ''pay attention here''), different color per content type (red for a flow-step risk vs. magenta for a boxed conclusion).'
+  - 'Mixed icon families (colored vs. black line-art) on one slide suggests at least some assets are stock/sourced rather than from one consistent custom set — consistent with p004''s similar observation.'
+quality_flags: ['sections-uncertain']

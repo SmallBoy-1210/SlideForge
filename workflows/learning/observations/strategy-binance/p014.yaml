@@ -1,0 +1,46 @@
+observation_id: obs.strategy-binance.p014
+source_id: src.strategy-binance
+page: 14
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Deck closer with "Thank You!" message and Binance logo (duplicate of page 9). Sparse content, closing signal. Textbook conclusion slide. Verified against render: pixel-for-pixel identical to p009 - confirmed genuine duplicate, no change.'
+sections:
+  - section_id: sec-thankyou
+    section_name: 'Closing message'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'center'
+    section_purpose: 'Signals the end of the presentation.'
+    expected_content_type: 'short display text (''Thank You!'')'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'center (above title)'
+    section_purpose: 'Reinforces the client brand at the close.'
+    expected_content_type: 'single centered logo mark'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'identical to p009: top-band thin gold accent bar; center Binance diamond logo above ''Thank You!'' text with an underscoring rule; bottom-band thin gold accent bar; no nav strip.'
+  reading_flow: 'logo -> closing text'
+  density: sparse
+token_readings:
+  dominant_colors: ['#F0B90B (gold accent bars + logo + rule)', '#000000 (bold title text)', '#FFFFFF (background)']
+  fonts: 'sans-serif; bold for ''Thank You!'''
+  spacing_rhythm: 'very sparse, centered composition with large surrounding whitespace'
+  icon_style: 'single brand mark only'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'exact duplicate of p009 (same "Thank You!" bookend slide appearing twice in the deck, at p009 and p014) - a deck-authoring redundancy, not a distinct design variant; both instances corroborate blk.split-band-bookend.001.'
+quality_flags: ['duplicate-of-p009']

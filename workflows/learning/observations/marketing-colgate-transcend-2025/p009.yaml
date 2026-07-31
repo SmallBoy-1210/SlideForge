@@ -1,0 +1,104 @@
+observation_id: obs.marketing-colgate-transcend-2025.p009
+source_id: src.marketing-colgate-transcend-2025
+page: 9
+slide_archetype: financial-projection
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Financial-projection slide showing the one-year investment case for premium-segment growth. Top: 8-stage chevron deck-navigation strip with ''Projections'' as the active (white) stage. Upper band: ''Expected Returns from Premium segment'' stat-cluster giving Modern Trade (1.8 to 2.52 Prem Index, targeting 40% growth) and E-commerce (1.2 to 1.56 Prem Index, targeting 30% growth) rows, plus a bracketed 1.4X/1.5X expected-revenue pair targeting an estimated 3-5% annual revenue growth. Center band: ''Cost Estimates'' block with 4 fixed-cost boxes (AR Feature Development Rs 5 Cr, VR Kiosks at 5000 MTs Rs 25 Cr, in-store planograms and banners Rs 36.25 Cr, miscellaneous expenses Rs 3 Cr) and 4 variable-cost boxes (digital advertising Rs 20 Cr, promotions and discounts Rs 30 Cr, MT kiosks and planogram maintenance Rs 9 Cr, dedicated support staff Rs 3.75 Cr), rolling up to a ''Total 1-year Costs = Rs 132 Cr'' banner. Bottom band: ''Way Forward'' next-step-callout with 3 cards (Geographical Expansion, Product Diversification, ESG initiatives) laid over an arrow motif. Pass-1''s coarse_sections mislabeled the center band as a framework-diagram-zone and the bottom band as ''lower-right: recommendation-panel'' -- neither matches the render: the center band is a stat-cluster of bordered cost cards and the bottom band is a full-width next-step-callout. Corrected in the full section extraction below.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck section chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Shows the slide''s position (Projections) within the eight-stage deck flow via a chevron progress strip.'
+    expected_content_type: '8 short stage labels in sequential chevron shapes, current stage rendered in a contrasting (white) chevron'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Chevron count is fixed at 8 across the deck; only the highlighted (white) chevron changes per slide.'
+      - 'Chevrons render in red with white text except the current-stage chevron, which inverts to white fill with dark text.'
+  - section_id: sec-premium-returns
+    section_name: 'Expected returns from premium segment metric block'
+    section_archetype: stat-cluster
+    parent_slide_archetype: financial-projection
+    relative_position: 'upper-band, full-width'
+    section_purpose: 'Quantifies the premium-segment index and revenue uplift expected from the recommended Modern Trade and E-commerce strategies.'
+    expected_content_type: 'paired before-to-after index values (e.g. 1.8 to 2.52) with connecting arrows and italic percentage-growth captions, plus a bracketed revenue-multiple pair (1.4X / 1.5X)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly two channel rows (Modern Trade, E-commerce) each carry a current-to-expected index pair and one revenue multiple; the row structure repeats per channel but the channel count (2) is fixed for this slide.'
+      - 'A red full-width label banner (''Expected Returns from Premium segment'') sits inside the section''s dashed border as its heading, not as a separate key-message-banner section.'
+  - section_id: sec-cost-estimates
+    section_name: 'Fixed and variable cost estimate boxes'
+    section_archetype: stat-cluster
+    parent_slide_archetype: financial-projection
+    relative_position: 'center-band, full-width'
+    section_purpose: 'Itemizes the one-year investment required to execute the premium strategy, split into fixed and variable cost lines.'
+    expected_content_type: '8 bordered boxes (4 fixed-cost, 4 variable-cost), each with a short label, a dashed divider, and a bold currency value in Cr'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Boxes are grouped under two sub-headers (Fixed Costs, Variable Costs) separated by a vertical divider; box count could flex with content but is currently 4 and 4.'
+      - 'All values use the ''X Cr'' currency shorthand; bold black numerals sit over a thin red rounded-rectangle border.'
+  - section_id: sec-total-cost
+    section_name: 'Total one-year cost summary banner'
+    section_archetype: stat-cluster
+    parent_slide_archetype: financial-projection
+    relative_position: 'center-lower band, full-width'
+    section_purpose: 'States the single rolled-up total (Rs 132 Cr) of the cost estimate boxes above it as a standalone confirming figure.'
+    expected_content_type: 'one bold italic headline number on a full-width red banner'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Uses the same red full-width banner treatment as the other section header banners on this slide, but carries a computed total rather than a label.'
+  - section_id: sec-way-forward
+    section_name: 'Way forward next-step cards'
+    section_archetype: next-step-callout
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-band, full-width'
+    section_purpose: 'Proposes the three forward-looking strategic moves to pursue after the first year of the premium-segment plan.'
+    expected_content_type: '3 bordered cards (Geographical Expansion, Product Diversification, ESG initiatives), each with a bold heading and a 1-2 line description, laid over a large rightward-arrow motif'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Card count is fixed at 3; a translucent pink rightward chevron/arrow image sits behind the cards reinforcing forward motion.'
+      - 'Section is introduced by a small red ''Way Forward'' label banner at its left edge rather than a full-width heading banner.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: 8-stage chevron nav strip (Projections active); upper-band: dashed-outline stat-cluster ''Expected Returns from Premium segment'' spanning 3 metric columns; center-band: dashed-outline ''Cost Estimates'' block with fixed-cost boxes (left) and variable-cost boxes (right); center-lower band: full-width ''Total 1-year Costs'' banner; bottom-band: ''Way Forward'' label plus 3 next-step cards over an arrow motif; footer strip: angled red brand shape and Colgate Transcend logo bottom-right.'
+  reading_flow: 'Top-to-bottom by banded section, left-to-right within each band: nav strip reads left-to-right; metric and cost rows read left-to-right; way-forward cards read left-to-right along the arrow.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'Colgate red #E4032B (approx) -- banners, borders, chevrons, bold labels'
+    - 'white #FFFFFF -- canvas background and active nav chevron'
+    - 'black #000000 -- bold numeric values and card body text'
+    - 'muted blue-gray #3B5A82 (approx) -- used only for the Expected Revenue bracket/annotation, breaking the otherwise all-red annotation palette'
+  font_tendencies: 'Sans-serif throughout (Calibri/Arial-style); bold weight for headings, labels and numeric values; italic red for explanatory captions and growth-percentage call-outs; heaviest weight reserved for the standalone ''Total 1-year Costs'' figure.'
+  spacing_rhythm: 'Content is organized into dashed-border rounded-rectangle groups with generous internal padding; cost boxes sit in a single evenly-gutted row; full-width banners substitute for the horizontal-rule-under-label pattern seen elsewhere in the deck.'
+  icon_style: 'No icons; emphasis is carried entirely by bordered boxes, arrows, and color/weight contrast.'
+  chart_treatments: 'No charts; quantitative change is shown via before-arrow-after numeral pairs rather than bar/line charts.'
+  watermark_note: 'A diagonal ''Crack Tank'' watermark overlays the slide; this is a competition/repository artifact, not part of the deck''s design system, and should not be read as a token.'
+candidate_block_schemas:
+  - 'Chevron deck-navigation strip: N sequential arrow-shaped tabs, current stage inverted to white fill.'
+  - 'Before-arrow-after metric pair: two bold numerals joined by a rightward arrow with an italic red caption stating the percentage driving the change.'
+  - 'Bracketed dual-metric pair: two related values joined by a curly bracket with one shared annotation.'
+  - 'Rounded-rectangle cost card: short label, dashed divider rule, bold currency value.'
+  - 'Full-width red label banner reused as an internal section heading (appears at least 3 times on this slide).'
+  - '3-card next-step row laid over a large directional-arrow background image.'
+family_hints:
+  - 'Repeated dashed red-outline grouping boxes are the primary content-clustering device on this slide.'
+  - 'Red full-width banners double as both top-level slide-title bands (seen elsewhere in the deck) and internal sub-section headers here.'
+  - 'Currency is consistently expressed as the ''Rs X Cr'' shorthand.'
+  - 'Italic red caption style is used specifically for cause/driver annotations placed next to numbers.'
+  - 'The brand palette is limited to red/white/black with a single blue departure in one annotation, suggesting the blue may be an unintentional inconsistency rather than a deliberate token.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

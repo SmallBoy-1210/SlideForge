@@ -1,0 +1,152 @@
+observation_id: 'obs.strategy-sparsh-iimb-submission.p002'
+source_id: 'src.strategy-sparsh-iimb-submission'
+page: 2
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.78
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'implementation'
+  rationale: 'Pass-1 flagged this as a hybrid; render review confirms it genuinely is one, but a confident one (primary >= 0.70 with secondary recorded, so no escalation needed). Primary purpose is still recommendation: a grey OBJECTIVE/RECOMMENDATION box states the chosen action (build a motorized+non-motorized system with schools/community), and a blue boxed executive-takeaway restates it explicitly (''Recommendation: Using the public transport...''). Secondary implementation is substantial, not incidental: a 4-step ''Steps for Accessibility Planning'' process row, a Consolidation network diagram, transport-mode sub-cards, and a 4-row Stakeholders Management responsibility list all describe execution mechanics. Confirms pass-1''s primary/secondary split; confidence set at the lower end of ''solid'' given how much of the canvas is implementation detail relative to the recommendation statement itself.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section chevron strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'Shows the six deck sections (Transportation, Gender Gap, Parenting Awareness, Therapy Follow up, Govt. Collaboration, Technology) as chevron tabs with the current one highlighted, orienting the reader within the deck.'
+    expected_content_type: '6 chevron-shaped tab labels, 1-3 words each, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Active tab (Transportation) is rendered in a solid darker navy fill; inactive tabs use lighter blue tints — same grammar as blk.chevron-nav-strip.001''s active-state rule.'
+  - section_id: 'sec-topic-title'
+    section_name: 'Topic banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'Restates the active chevron''s topic (''Transportation'') as a plain full-width label — a topic marker, not a claim sentence.'
+    expected_content_type: 'single bold word/phrase, centered, white on navy'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is a bare topic label (one word), not a so-what sentence — correctly slide-title rather than key-message-banner.'
+  - section_id: 'sec-objective'
+    section_name: 'Objective statement'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'r2c1 (left half of the grey OBJECTIVE/RECOMMENDATION box)'
+    section_purpose: 'States the underlying goal (improve rural transport infrastructure, raise school attendance regularity) that the recommendation is meant to satisfy.'
+    expected_content_type: '2 bullet points'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Separated from the recommendation half by a thin vertical red rule inside one shared grey box.'
+  - section_id: 'sec-recommendation-actions'
+    section_name: 'Recommended actions'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'r2c2 (right half of the grey OBJECTIVE/RECOMMENDATION box)'
+    section_purpose: 'States the concrete recommended actions: identify problem locations, build a motorized + non-motorized transport system using schools and community.'
+    expected_content_type: '2 bullet points'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-steps-process'
+    section_name: 'Accessibility planning steps'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'center (full-width row beneath ''Steps for Accessibility Planning'' banner)'
+    section_purpose: 'Lays out the 4-stage method (Data Collection, Create Accessibility Indicators, Prioritization, Implementation) used to turn the recommendation into a rollout, including the underlying indicator formula.'
+    expected_content_type: '4 rounded-rect callouts, bold stage name + 1-2 line description, connected left-to-right by arrows'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'One step (Create Accessibility Indicators) embeds a small math formula (children count x (travel time - standard)) rather than plain prose — an outlier among the four otherwise-parallel steps.'
+  - section_id: 'sec-consolidation-diagram'
+    section_name: 'Village consolidation network diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-left (within the Recommendations panel)'
+    section_purpose: 'Illustrates how nearby villages can be consolidated to a single school via a small node-and-path network, backing the ''Consolidation'' recommendation.'
+    expected_content_type: 'node diagram (circle=school, triangles=villages, dashed lines=gravel paths) + 3-item shape legend'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Not a canonical framework shape (2x2/funnel/pyramid/tree) — a bespoke geographic-network sketch; no parametric block matches it.'
+  - section_id: 'sec-transport-options'
+    section_name: 'Motorized transport sub-recommendations'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-center-left (within the Recommendations panel)'
+    section_purpose: 'Details the two motorized-transport mechanisms (repurposed government buses; village-local autos) that implement the consolidation recommendation.'
+    expected_content_type: '2 bordered cards, each icon + heading + 2-3 checkmarked bullet lines'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Outer card uses a dashed-border heading strip over a solid-border body box — matches the insight-card dashed/solid convention seen elsewhere in the corpus.'
+  - section_id: 'sec-recommendation-takeaway'
+    section_name: 'Boxed recommendation restatement'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-center-left (base of the Recommendations panel)'
+    section_purpose: 'Condenses the whole Recommendations panel into one italicized bottom-line sentence, distinct from and more concise than sec-recommendation-actions above.'
+    expected_content_type: 'one bold italic sentence in a blue-outlined box'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-stakeholders'
+    section_name: 'Stakeholder responsibilities'
+    section_archetype: 'owner-responsibility-box'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-right'
+    section_purpose: 'Assigns who must act for the transport plan to work: local government, schools, parents, and community, each with its specific responsibility.'
+    expected_content_type: '4 icon + 1-2 line description rows'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Icons are flat, colorful, denotative (government building, school building, parent figures, joined hands) — one per row, consistent left alignment.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav strip; below it: navy topic banner; r2: grey OBJECTIVE|RECOMMENDATION split box; r3: navy ''Steps'' banner + 4-step arrow chain; bottom-left ~60%: navy ''Recommendations'' banner over consolidation diagram + 2 transport cards + blue takeaway box; bottom-right ~40%: navy ''Stakeholders Management'' banner over 4 icon rows'
+  reading_flow: 'top chevron strip, then topic banner, then left-to-right across the objective/recommendation box, then left-to-right across the 4-step process chain, then down through the Recommendations column on the left while the Stakeholders column on the right is read as a parallel, independent block'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #1F3864 (dark navy) — all section-header bars and chevron active tab'
+    - 'approx #8FAADC (mid blue) — inactive chevron tabs and card borders'
+    - 'approx #D9D9D9 (light grey) — objective/recommendation box fill'
+    - 'approx #2E5395 (blue) — italic recommendation-takeaway text and dashed borders'
+    - 'flat multicolor icon fills (red-roofed building, green-roofed school, orange/pink figures, mixed-tone handshake)'
+  fonts:
+    - 'sans-serif throughout'
+    - 'section-header bars: bold white, all-caps or title-case'
+    - 'body text: regular weight black, small size given density'
+    - 'recommendation takeaway line: bold italic blue, only italic text on the page'
+  spacing_rhythm: 'tight, near-edge-to-edge stacking of full-width bands; minimal padding between nested boxes given the amount of content'
+  icon_style: 'flat, filled, denotative pictograms (vehicles, buildings, people, handshake) sized consistently within their rows'
+  chart_treatments: 'none — all diagrams are schematic (node network, process arrows), no axes/data charts on this page'
+candidate_block_schemas:
+  - 'Full-width navy banner used repeatedly as a zone label (Transportation / Steps for Accessibility Planning / Recommendations / Stakeholders Management) — the bar variant of blk.section-header-chip.001.'
+  - '4-stage rounded-callout chain connected by arrows, one stage embedding a math formula — a bespoke sequential process shape, distinct from chevron-nav-strip (no active/inactive state, this is content not navigation).'
+family_hints:
+  - 'Heavy reliance on full-width navy bars for zone labeling rather than pills/chips — a bar-only variant within the section-header-chip family.'
+  - 'Dashed-border-header + solid-border-body card convention recurs across sub-boxes (Consolidation, transport-mode cards) — consistent with insight-card''s dashed-for-emphasis rule.'
+quality_flags: []

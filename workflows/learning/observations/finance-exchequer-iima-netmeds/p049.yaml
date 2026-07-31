@@ -1,0 +1,122 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p049
+source_id: src.finance-exchequer-iima-netmeds
+page: 49
+slide_archetype: 'candidate:business-model-canvas'
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.55
+  secondary_archetype: 'diagnosis'
+  rationale: 'Full-canvas Business Model Canvas (1/3) describing Netmeds'' own current
+    business model (customer relationships, key resources, customers) via a bordered
+    3-column table. This is a structured as-is description, not a pitch for a new
+    idea (rules out solution-overview) and not a root-cause analysis (rules out a
+    clean diagnosis fit either). No existing taxonomy entry cleanly covers a Business
+    Model Canvas description page.'
+  escalation_reason: 'Confidence below 0.70 and no existing archetype is a clean
+    fit; proposing candidate:business-model-canvas for orchestrator review. Pass-1
+    had scored this solution-overview at 0.70 (borderline); re-scored down after
+    visual verification because the slide describes the existing/current business,
+    not a proposed new one.'
+sections:
+- section_id: sec-deck-nav
+  section_name: 'Deck navigation breadcrumb + progress bar'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: top-band
+  section_purpose: 'Shows deck-wide progress: 7-item chevron breadcrumb with the
+    current section (Business Model) greyed out/highlighted, plus a 3-segment tri-color
+    progress bar underneath.'
+  expected_content_type: 'chevron strip of 7 section names + tri-color progress
+    bar + small corner logo'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Present on every content slide in this deck; absent (bar only, no chevron text)
+    on section-divider slides.'
+- section_id: sec-slide-title
+  section_name: 'Business Model Canvas + Morris (1/3) banner'
+  section_archetype: slide-title
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: top-band
+  section_purpose: 'Names the framework being applied and its pagination within
+    a 3-part sequence; highlights the analytical lens (Morris) in an accent color.'
+  expected_content_type: 'single-line heading text with one color-highlighted keyword
+    and a \"(n/3)\" pagination suffix'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-framework-canvas
+  section_name: 'Business Model Canvas 3-column grid'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: body-full
+  section_purpose: 'Structures the slide''s content into 3 strategic questions (competitive
+    position, source of competence, value creation target), each heading a column
+    of the canvas.'
+  expected_content_type: 'bordered table with a 3-cell teal header row of bold gold-text
+    questions above 3 columns'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-evidence-cells
+  section_name: 'BMC cell bullet content'
+  section_archetype: evidence-block
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: body-full
+  section_purpose: 'Supplies the sourced facts/figures backing each canvas cell
+    (e.g. fulfilment-center counts, SKU counts, pin-code coverage) as bolded sub-heading
+    + bullet/numbered list.'
+  expected_content_type: 'bold sub-heading followed by 3-8 short bullet or numbered
+    facts, some with quantified stats'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Cell count and stack order (Customer Relationships/Time-Scope-Size over Key
+    Resources/Key Activities over Customers) is fixed for this page but flexes across
+    the 3-part BMC sequence.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'row 1: deck-nav chevron strip + tri-color progress bar + netmeds logo
+    (top-right); row 2: full-width teal slide-title banner; body: 3-column bordered
+    canvas table filling the remaining canvas, each column split into an upper and
+    lower cell.'
+  reading_flow: 'top-to-bottom past the nav and title, then left-to-right across
+    the three canvas columns, reading each column top cell to bottom cell.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1E9C98 (teal banner/header fill)'
+  - '#F5A623 (gold accent text for question labels and the word ''Morris'')'
+  - '#FFFFFF (canvas/table background)'
+  - '#111111 (near-black body text)'
+  - '#A9E0DA (light-mint nav progress segment)'
+  - '#3FAE49 (green nav progress segment)'
+  font_tendencies: 'sans-serif throughout (Calibri-like); bold weight for cell sub-headings
+    (e.g. ''Key Resources''); regular weight for bullet body copy; no serif observed
+    anywhere on the slide.'
+  spacing_rhythm: 'tight, uniform bullet line-spacing inside cells; generous column
+    gutters; banner sits flush against the table top edge with a drop-shadow separating
+    it from the canvas below.'
+  icon_style: 'none observed on this page'
+  chart_treatments: 'not applicable - no charts, only a bordered table/canvas grid'
+candidate_block_schemas:
+- 'bmc-three-question-header-row: full-width teal band split into 2-3 merged cells,
+  each posing a bold gold-text strategic question above its column'
+- 'bmc-cell-bullet-list: bordered table cell with a bold black sub-heading followed
+  by a numbered or bulleted fact list; cell height flexes with content and can overflow
+  the slide''s bottom edge'
+family_hints:
+- 'teal-and-gold Netmeds corporate palette reused across all Business Model section
+  slides'
+- 'consulting frameworks rendered as literal bordered tables rather than free-form
+  shapes'
+- 'recurring chevron deck-nav strip + tri-color segment progress bar anchors every
+  content slide'
+quality_flags:
+- 'taxonomy-gap: no existing slide archetype cleanly covers a Business Model Canvas
+  description page - escalating candidate:business-model-canvas for orchestrator
+  review (same issue on p050, p051)'
+- 'cell content in the bottom-left cell is clipped by the slide edge (list item
+  8 runs off-canvas), suggesting a minor overflow issue in the source deck itself'

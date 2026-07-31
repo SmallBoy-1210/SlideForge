@@ -1,0 +1,152 @@
+observation_id: 'obs.prod-analytics-salesforce-round1.p004'
+source_id: 'src.prod-analytics-salesforce-round1'
+page: 4
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Comprehensive solution overview: headline introduces the ''Discharge Coach'' product name. Left section presents hero features in hexagon cards (Result Conversion, Pill Count Monitoring, Booking Flow, Post-Op Checklist, Wearable Sync, Data Translation). Center shows existing tool integrations (logos + capabilities) and a bot-flow process (Entry/Plan -> Daily Monitoring -> Risk-Based Escalation -> Plan Transition). Right side displays a feature-prioritization matrix with RICE scoring. Bottom shows third-party integrations and bot capability icons. Far right displays an implementation roadmap with a phased timeline. Clear product naming, pillar structure, and roadmap align to solution-overview. Re-verified against render p004.png -- content and archetype confirmed, no change.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title and subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide topic and previews its three sub-parts (solution, prioritisation, roadmap).'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-discharge-coach-features'
+    section_name: 'Discharge Coach hero feature set'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-column, upper-band'
+    section_purpose: 'Names the product (''Discharge Coach'') and introduces its six core capabilities as the slide''s hero content.'
+    expected_content_type: 'icon + title + 1-sentence description, in hexagon-shaped cards'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 hexagon cards (Result Conversion, Pill Count Monitoring, Booking Flow, Post-Op Checklist, Wearable Sync, Data Translation); the hexagon shape is distinct from the rounded-rectangle insight cards used elsewhere in this deck, likely a family variant reserved for the named product''s pillar features.'
+  - section_id: 'sec-third-party-integrations'
+    section_name: 'Third-party integration suggestions'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-column, lower-band'
+    section_purpose: 'Suggests candidate third-party services (pharmacy, nutrition, drug-safety data) the solution could integrate.'
+    expected_content_type: '3 logos + a 1-line capability caption each'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 3 (GoodRx, EDAMAM, FDA).'
+  - section_id: 'sec-tool-integrations'
+    section_name: 'Existing Salesforce tool integrations'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-column, upper-band'
+    section_purpose: 'Lists the existing Salesforce platform components the solution builds on and what each contributes.'
+    expected_content_type: 'logo + 1-line capability caption, x6'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 (Einstein, Agentforce, MuleSoft, FHIR, Service Cloud, Customer 360).'
+  - section_id: 'sec-bot-flow'
+    section_name: 'Bot Flow process chevron'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-column, middle-band'
+    section_purpose: 'Explains the core mechanism of the Discharge Coach bot as a sequence of stages from entry to graduation.'
+    expected_content_type: 'stage name + short description, in a two-row chevron/arrow sequence'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 7 stages across two connected rows (Entry & Plan Activation, Daily Adherence Monitoring, Risk-Based Escalation, Plan Transition/Graduation; Plan Delivery & Explanation, Adaptive Plan Modification, Ongoing Engagement & Follow-up).'
+  - section_id: 'sec-bot-capability-icons'
+    section_name: 'Bot capability icon row'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-column, bottom-band'
+    section_purpose: 'Enumerates discrete bot capabilities as a small icon-plus-label row.'
+    expected_content_type: 'icon + short label, x6-7'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Bot Reminder, Patient Replies, Bot Follow-up, Missed Sessions Alert, Mood Tracking, Mood Alert, AI Agent Flow -- terser than sec-tool-integrations, functions as a capability tag row rather than a description card.'
+  - section_id: 'sec-solution-prioritization'
+    section_name: 'RICE feature-prioritization table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column, upper-band'
+    section_purpose: 'Scores candidate features against Reach/Impact/Confidence/Effort criteria to justify build sequencing.'
+    expected_content_type: 'table, 7 feature rows x 5 scored columns (Reach, Impact, Confidence, Effort, RICE Score)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is a literal data table, not a chart -- keeping it out of chart-zone per the known pass-1 defect of mislabeling tables as chart-zone.'
+  - section_id: 'sec-roadmap'
+    section_name: 'Implementation roadmap arrow'
+    section_archetype: 'timeline-band'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column, lower-band'
+    section_purpose: 'Sequences delivery of the solution''s components from immediate (P0) to long-term (P3) with month-range markers.'
+    expected_content_type: 'large horizontal arrow with 7 icon markers and month-range captions, ends labeled Immediate P0 / Long-term P3'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section tracker'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Shows the slide''s position within the deck''s four-part narrative arc.'
+    expected_content_type: '4 phase labels + connecting line + circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Tab 3 (''Solutions & Roadmap'') filled/highlighted here, page badge ''03''.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-right-corner'
+    section_purpose: 'Credits the case sponsor.'
+    expected_content_type: '1 logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + subtitle. Body splits into three dashed-bordered columns: left (~30%) holds 6 hexagon feature cards over a 3rd-party-integration logo strip; center (~40%) holds 6 tool-integration logo cards over an 8-step ''Bot Flow'' chevron over a 7-icon capability row; right (~30%) holds a 7-row RICE prioritisation table over a horizontal roadmap arrow. Bottom-strip: 4-tab deck-navigation tracker with page badge ''03''.'
+  reading_flow: 'top title, then left-to-right across the three columns (features -> integrations/bot-flow -> prioritisation/roadmap), each column read top-to-bottom; bottom nav strip last.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'brand blue #4C8DF0 (hexagon cards, chevron arrows, table header)'
+    - 'navy #0A2A5E (section header labels)'
+    - 'white #FFFFFF background'
+    - 'light-gray #F2F2F2 (table row banding)'
+  font_tendencies: 'sans-serif throughout; bold blue section headers, bold stage names within chevrons, regular-weight description text; table uses bold header row only.'
+  spacing_rhythm: 'three-column grid with dashed dividers; each column internally stacks 2-3 stacked sub-panels with tight vertical spacing given the very-dense content load.'
+  icon_style: 'flat white-line icons on solid blue hexagon/rounded-rect fills for features and capabilities; small flat colour icons (red/orange/purple/blue/green) for the bottom capability-icon row, breaking from the deck''s usual monochrome-blue icon treatment.'
+  chart_treatment: 'no charts; one literal data table (RICE prioritisation) and one arrow-based roadmap timeline, both non-chart structured content.'
+candidate_block_schemas:
+  - 'hexagon feature card: icon + bold title + 1-sentence description inside a hexagon silhouette, repeated in an offset 3-2-1 grid.'
+  - 'chevron process row: bold stage name + short description under a directional arrow shape, chained left-to-right, wrapping across two rows.'
+  - 'RICE/criteria table: header row of weighted criteria, one row per candidate item, rightmost column a computed composite score.'
+  - 'roadmap arrow band: single large horizontal arrow spanning ''Immediate'' to ''Long-term'', with evenly spaced icon+label markers and month-range captions above/below.'
+family_hints:
+  - 'Hexagon card shape appears only on this page -- likely a family variant reserved for naming/introducing a named product, distinct from the rounded-rectangle cards used for research/metrics content elsewhere in the deck.'
+  - 'Same dashed-border column zoning and navy header-label convention as pp002-003, reinforcing the deck-wide design system.'
+  - 'Deck-navigation tracker and sponsor logo corner continue as fixed furniture on every content page (pp002-004 observed so far).'
+quality_flags:
+  - 'very-dense'

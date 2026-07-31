@@ -1,0 +1,197 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p006
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 6
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: 'Confirms pass-1. Render shows 4 named product-idea cards (Washable Base
+    Paint, Custom Stencil/Wallpaper, DIY Custom Furniture, Wall in a Box) laid out
+    in parallel columns, each carrying an icon-coded category tag, a description,
+    a rationale, and challenges/mitigation -- the repeated-card pillar structure and
+    product-naming-before-detail pattern are solution-overview''s core signals. Recommendation
+    stays secondary: the rationale bands argue for these ideas but there is no explicit
+    chosen-option framing or expected-impact statement distinguishing one idea as
+    ''the'' recommendation over the others.'
+  original_candidate_slug: candidate:column-group-legend
+sections:
+- section_id: sec-deck-nav
+  section_name: Deck progress chevron strip
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: Shows where this slide sits in the deck's fixed narrative flow
+    and highlights the current section.
+  expected_content_type: 5 fixed chevron labels (Research, Insights, Product Mix,
+    Marketing Strategy, Market Landscape) with the current one highlighted
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Product Mix'' is now the gold-highlighted step, confirming the deck has advanced
+    a section since p002-p005.'
+- section_id: sec-logo
+  section_name: Brand and competition logo mark
+  section_archetype: logo-strip
+  parent_slide_archetype: solution-overview
+  relative_position: top-right
+  section_purpose: Persistent brand/competition identification in the deck's fixed
+    corner slot.
+  expected_content_type: 'stacked logo images: company brand mark + competition/edition
+    wordmark'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Asian Paints logo above a red 'CANVAS 2020' wordmark badge, top-right corner,
+    consistent placement across the deck.
+- section_id: sec-band-legend
+  section_name: Idea Description / Rationale / Challenges column-group legend
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: solution-overview
+  relative_position: top-band, left-of-center, below nav
+  section_purpose: Explains, once for the whole slide, what the three stacked color
+    bands inside every product card beneath it mean.
+  expected_content_type: 3 short solid-color header labels (IDEA DESCRIPTION dark-maroon,
+    IDEA RATIONALE purple, CHALLENGES & MITIGATION gold) placed side by side
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - No existing taxonomy entry cleanly names a slide-wide legend labeling the meaning
+    of repeated color bands used inside a card grid below it; proposing candidate:column-group-legend
+    rather than force-fitting an existing archetype -- flagged for orchestrator review.
+  - Colors here (maroon/purple/gold) are reused exactly as the fill colors of the
+    three stacked bands in every product card beneath.
+  _orig: {}
+- section_id: sec-idea-washable-paint
+  section_name: Washable Base Paint idea card
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: column 1 of 4
+  section_purpose: 'Pitches one specific product idea at concept level: what it is,
+    why it works, and what stands in its way.'
+  expected_content_type: title + category-tag icon row + 3 stacked color bands (description,
+    rationale, challenge/mitigation text)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Icon row uses a small shape glyph (diamond/triangle/star) to mark category (Upsell/Adjacent/New)
+    plus channel icons (house, storefront, phone, handshake) to mark go-to-market
+    model -- both drawn from the shared bottom legend.
+- section_id: sec-idea-stencil-wallpaper
+  section_name: Custom Stencil/Wallpaper idea card
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: column 2 of 4
+  section_purpose: 'Pitches a second product idea at concept level: what it is, why
+    it works, and what stands in its way.'
+  expected_content_type: title + category-tag icon row + 3 stacked color bands (description,
+    rationale, challenge/mitigation text)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Rationale band explicitly segments its audience ('Stencils are Starter DIY users.
+    Home Décor enthusiasts pay premium...'), a slightly more analytical rationale
+    style than the other three cards.
+- section_id: sec-idea-custom-furniture
+  section_name: DIY Custom Furniture idea card
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: column 3 of 4
+  section_purpose: 'Pitches a third product idea at concept level: what it is, why
+    it works, and what stands in its way.'
+  expected_content_type: title + category-tag icon row + 3 stacked color bands (description,
+    rationale, challenge/mitigation text)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Carries the widest icon row of the four cards (5 icons: star, house, storefront,
+    phone, handshake), signaling the broadest category/channel scope.'
+- section_id: sec-idea-wall-in-box
+  section_name: Wall in a Box idea card
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: column 4 of 4
+  section_purpose: 'Pitches a fourth product idea at concept level: what it is, why
+    it works, and what stands in its way.'
+  expected_content_type: title + category-tag icon row + 3 stacked color bands (description,
+    rationale, challenge/mitigation text)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Only card whose challenge/mitigation band proposes a material-science fix (alternative
+    plastic-based material) rather than a process or marketing fix, reflecting its
+    physical-kit nature.
+- section_id: sec-icon-legend
+  section_name: Category and channel icon legend
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-band, full width
+  section_purpose: Defines the meaning of every small icon used across the four idea
+    cards above, functioning as a slide-wide key.
+  expected_content_type: 7 icon-plus-label pairs in a single row (Upsell/Support Core,
+    Adjacent Categories, New Category, Traditional Retail, Online, In-House, Strategic
+    Partnership, JV/Acquisitions)
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - No taxonomy entry cleanly covers a bottom-of-slide icon-definition key (distinct
+    from source-footnote-strip, which is text-only sourcing rather than a visual-icon
+    key); proposing candidate:icon-legend-strip -- flagged for orchestrator review.
+  - Recurs verbatim on p007, confirming this is a stable, reusable legend for the
+    whole Product Mix section rather than a one-off.
+  _orig: {}
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'Top band: chevron nav plus logo, then a 3-label column-group legend row
+    (left-of-center). Body: 4 equal-width product-idea columns, each a title/icon-row
+    header over 3 stacked color bands (maroon description, purple rationale, gold
+    challenge). Bottom band: a single-row 7-item icon legend spans the full width.'
+  reading_flow: Top nav -> band-legend row -> left to right across the 4 idea columns,
+    reading top-to-bottom within each (title -> icons -> description -> rationale
+    -> challenge) -> bottom icon legend.
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'dark maroon (approx #5C0A0A) -- Idea Description band'
+  - 'purple (approx #5B2E91) -- Idea Rationale band'
+  - 'gold (approx #F2B705) -- Challenges & Mitigation band'
+  - 'light gray (approx #E6E6E6) -- card title bar'
+  - 'red (approx #C0202D) -- shape-glyph category icons and diamond markers'
+  - 'green (approx #3B8E4F) -- in-house/JV icon accents in the legend'
+  font_tendencies: Sans-serif throughout; bold black card titles on light-gray bars;
+    bold white uppercase for the 3 band-legend labels; plain white body text inside
+    each color band (justified alignment); plain black bold-label pairs in the bottom
+    icon legend.
+  spacing_rhythm: Rigid 4-column grid with equal gutters; each card's 3 bands are
+    vertically stacked with a small triangular 'flag' notch at the top-left of each
+    band as a recurring seam decoration; bottom legend items are evenly spaced in
+    one row.
+  icon_style: Flat solid-color geometric shape glyphs (diamond/triangle/star) for
+    idea category, paired with flat single-color pictograms (house, storefront, smartphone,
+    handshake, chess-pieces) for go-to-market model -- a consistent small-icon vocabulary
+    reused across all 4 cards and defined once in the bottom legend.
+  chart_treatment: None -- purely a structured text/icon card grid.
+candidate_block_schemas:
+- 'Four-column repeated idea card: title bar + category/channel icon row + 3 stacked
+  color-banded text sections (description/rationale/challenge), with a small triangular
+  notch decoration at each band seam.'
+- 'Slide-wide icon legend strip: icon + short label pairs in one row, defining a shared
+  icon vocabulary used elsewhere on the same slide.'
+family_hints:
+- Maroon/purple/gold three-band card structure recurs identically on p007, confirming
+  a fixed solution-overview template for this deck's Product Mix section.
+- Small triangular notch decoration at each color-band seam is a distinctive, easily-identifiable
+  family marker for this deck's card components.
+- The icon+legend vocabulary (category shape + channel pictogram) is shared across
+  all product-idea slides in this section, suggesting it is authored once and reused
+  rather than redrawn per card.
+quality_flags:
+- sections-uncertain

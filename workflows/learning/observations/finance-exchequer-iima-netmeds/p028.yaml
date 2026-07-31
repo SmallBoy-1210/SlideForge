@@ -1,0 +1,62 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p028
+source_id: src.finance-exchequer-iima-netmeds
+page: 28
+slide_archetype: diagnosis
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: timeline
+  rationale: 'Confirms pass-1 diagnosis classification. Visual form is a chronological boustrophedon (S-shaped) timeline band, which would make timeline the form-level read, but the communicative purpose is diagnostic: cataloguing the obstacles/challenges the company confronted (founding, ecommerce adoption, customer acquisition, delivery, COVID, competition), not merely dating events. Per the classification guidance (classify by purpose, not visual form), diagnosis remains primary; timeline recorded as secondary since the delivery mechanism is a dated axis. Confidence nudged from 0.70 to 0.72 after full-image review confirmed the single continuous zigzag band (not a separate evidence-block as pass-1''s coarse_sections suggested).'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: timeline-band'
+  - 'bottom: evidence-block'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Major Setting-Up Challenges Faced).'
+    expected_content_type: 'short title-case headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-challenges-timeline
+    section_name: 'Boustrophedon challenges timeline'
+    section_archetype: timeline-band
+    parent_slide_archetype: diagnosis
+    relative_position: center
+    section_purpose: 'Chronologically sequence and diagnose the major obstacles the company faced from founding through the COVID period.'
+    expected_content_type: '8 dated/labeled milestone callouts (bold sub-heading + 1-3 line description) arranged along a two-row, S-shaped arrow band'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Single continuous thick blue arrow band reverses direction between row 1 (left-to-right) and row 2 (right-to-left), connected at the right edge, terminating in a left-pointing arrowhead.'
+      - 'White circular node markers sit on the band beneath/above each callout; callouts alternate above the band (row 1) and below the band (row 2).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | center: two-row S-shaped timeline band with 4 milestone callouts per row | bottom: empty'
+  reading_flow: 'Title, then left-to-right along row 1 (Founded -> Ecommerce -> Customer base -> Delivery), drop down at the right edge, then right-to-left along row 2 (Logistics -> Marketing -> Cashless -> Bulk-buying -> Competition).'
+  density: dense
+token_readings:
+  dominant_colors: 'Solid blue (~#29ABE2) timeline band, white node circles, blue sub-headings, black body text, white background.'
+  font_tendencies: 'Sans-serif; milestone sub-headings colored blue and bold/semi-bold; description lines regular weight black; slightly smaller body text than other slides in this batch to fit 8 blocks.'
+  spacing_rhythm: 'Four evenly spaced callouts per row; consistent gap between band and text blocks; the reversing turn at the right edge is tight to conserve space.'
+  icon_style: 'None — plain filled circle markers only, no pictorial icons.'
+  chart_treatments: 'Not applicable — timeline band, no data chart.'
+candidate_block_schemas:
+  - 'S-shaped (boustrophedon) two-row timeline arrow band with circular node markers and alternating above/below text callouts (heading + description), terminating in an arrowhead.'
+family_hints:
+  - 'Solid-fill directional arrow-band motif recurs across process/timeline slides in this deck (compare p030 chevron stages) but here bent into two rows to fit 8 events.'

@@ -1,0 +1,68 @@
+observation_id: obs.prod-analytics-salesforce-round3.p014
+source_id: src.prod-analytics-salesforce-round3
+page: 14
+slide_archetype: go-to-market
+classification:
+  confidence: 0.93
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: explicit ''Go-To-Market Strategy'' header + ''Leveraging the Salesforce ecosystem for a scalable and efficient market entry'' subtitle. Three sequential phase columns (Soft Launch Q1 -> AppExchange Launch & Testimonial Building Q2 -> Summary Q3&Q4), each containing target-selection/positioning/channel-scaling detail, channel mixes (AppExchange, Salesforce Events, Account-based Marketing, Sales Enablement, Digital Marketing) and phase-bound goals. This is a strong, unambiguous match to go-to-market''s discriminating signals (channel mix, campaign phasing). No disagreement with pass-1''s slide-level call; confidence and classified_by left unchanged. Sections below correct a significant pass-1 section-labelling defect: the three phase columns were each given a different, unrelated archetype label instead of being recognised as one repeated phase-row.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Go-To-Market Strategy title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'States the slide topic and frames the three-phase layout as the market-entry plan'
+    expected_content_type: 'short bold title + one-sentence descriptive subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''key-message-banner'' label: the subtitle is a plain descriptive framing line, not a claim/argument sentence, and there is no separate accent-coloured banner element on this slide -- this is a slide-title band like the others in the deck'
+  - section_id: sec-gtm-phase-columns
+    section_name: 'Soft Launch / AppExchange Launch / Summary phase columns'
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: 'full-width, 3-column row'
+    section_purpose: 'Sequences the market-entry plan into three time-bound phases, each detailing its own targeting, positioning/channel activity, and goals'
+    expected_content_type: 'chevron-style phase header (name + quarter/month range) over 2-3 nested sub-panels of detail (criteria lists, structured programme blocks, channel-mix call-outs, or goal figures)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Corrected from pass-1, which split this single repeated 3-column structure into three unrelated archetypes (''left: phase-row'', ''center: framework-diagram-zone'', ''right: stat-cluster''). All three columns share the same phase-row purpose and structure and are recorded here as one repeated section.'
+      - 'Column 1 (Soft Launch) nests Target Selection + Pilot Program Structure + Phase success metrics; column 2 (AppExchange Launch) nests Product Positioning + AppExchange Strategy + Channel Goals; column 3 (Summary) nests four labelled channel-mix groups (Salesforce Events, Account based Marketing, Sales Enablement, Digital Marketing), each a short bulleted list under an icon-labelled tag'
+  - section_id: sec-deck-nav
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: footer-strip
+    section_purpose: 'Shows the slide''s position within the deck''s narrative structure (GTM Strategy tab active)'
+    expected_content_type: 'row of section-name chevrons with the current section highlighted, plus a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; body: 3 equal-width phase columns each headed by a chevron-shaped phase label and a quarter/month sub-header, each containing 2-4 nested bordered sub-panels; footer-strip: deck-navigation chevrons'
+  reading_flow: 'top-to-bottom then strict left-to-right across the 3 phase columns, then top-to-bottom within each column through its nested sub-panels'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B9BE0 cyan slide-title'
+    - '#0A2A5E navy chevron phase headers and sub-panel header bars'
+    - '#CFE4F7 light-blue sub-panel fill'
+    - '#FFFFFF canvas / card background'
+  font_tendency: 'sans-serif; bold white-on-navy chevron and header labels, bold black emphasis phrases within body copy (e.g. ''8-12 existing Salesforce Health Cloud customers'')'
+  spacing_rhythm: 'strict 3-column grid with matched-height nested sub-panels; tight, even spacing between stacked bullet rows within each channel tag'
+  icon_style: 'small colour illustrative icons throughout (target/dartboard, robot cluster, rocket/agent, event flag, people group, arrow-up graph, megaphone) leading each labelled sub-block; same mixed stock-icon family as prior pages'
+  chart_treatment: 'no true chart; the ''Channel Goals'' and ''Phase success metrics'' boxes present numbers as plain labelled text values, not plotted data'
+candidate_block_schemas:
+  - 'chevron phase header: arrow-shaped navy bar naming a phase, with a lighter sub-bar underneath giving the quarter/month range'
+  - 'labelled channel-mix tag: coloured pill/tag naming a channel (e.g. ''Salesforce Events''), paired with a short bulleted list of tactics'
+  - 'goal metrics strip: dark box with 2-4 short labelled numeric goals in a row (e.g. ''15 paid customers'', ''$150k ARR target'')'
+family_hints:
+  - '3-column phase-row block is structurally identical to the tiered-card pattern on p013 and the phase-progression block on p012 -- likely one reusable 3-across block schema used for tiers, phases, and stages throughout this deck'
+  - 'panel-header-bar convention (navy bar, bold white centered text) again used for every nested sub-panel, consistent with p010/p011/p012/p013'
+quality_flags:
+  - pass1-content-mismatch-corrected

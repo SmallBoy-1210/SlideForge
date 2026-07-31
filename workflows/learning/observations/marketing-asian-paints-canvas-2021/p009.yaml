@@ -1,0 +1,91 @@
+observation_id: obs.marketing-asian-paints-canvas-2021.p009
+source_id: src.marketing-asian-paints-canvas-2021
+page: 9
+slide_archetype: appendix
+classification:
+  confidence: 0.95
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1; rationale re-verified against the render and matches exactly. Full-width red banner reads ''Appendix – Survey Responses''. Three numbered backup items fill the canvas: (1) a bar chart of ''Reasons for Buying DIY'' with percentage labels, (2) a bar chart of ''Reasons for not buying DIY'' with percentage labels, and (3) ''Marketing cost calculations'' -- a dense multi-column table (Medium / Details / TG-Targeting approach / Monthly cost) with an embedded-Excel icon caption above it and blue-highlighted total rows at the bottom (online, offline, and grand total marketing cost). High density, reduced design polish (raw chart labels, formula-style cost cells) and the explicit ''Appendix'' title are textbook signals for this archetype; no disagreement with pass-1.'
+sections:
+  - section_id: sec-title-banner
+    section_name: 'Appendix – Survey Responses title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band, full width'
+    section_purpose: 'Labels the slide as backup survey-response material within the appendix, orienting the reader before the dense content below.'
+    expected_content_type: 'short topic label text (not a claim sentence), centered, on accent-colored band'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Styled with a full-width red accent band and bold white centered text, visually resembling a key-message-banner treatment, but the text itself (''Appendix – Survey Responses'') is a topic label, not a so-what claim -- classified as slide-title on content grounds despite banner-like styling. Same red-banner-title convention appears on other slides in this deck (e.g. p007).'
+      - 'Asian Paints logo plus red ''CANVAS 2021'' badge sits fixed in the top-right corner, overlapping the banner''s right edge.'
+  - section_id: sec-chart-buying-diy
+    section_name: 'Reasons for Buying DIY bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'left-half, upper band'
+    section_purpose: 'Presents backup survey data on why consumers choose to buy/do DIY, supporting an argument made earlier in the deck.'
+    expected_content_type: 'numbered heading (''1. Reasons for Buying DIY'') + single-series vertical bar chart with 6 categories and percentage labels'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Numbered ''1.'' prefix ties this heading to the sequential appendix item list (1, 2, 3) spanning the slide.'
+      - 'Bars use a diagonal-hatch texture fill rather than a solid color; percentage value is labeled directly above each bar (51%, 12%, 17%, 11%, 8%, 1%).'
+      - 'Y-axis is fixed at 0-100% in 20% gridline increments regardless of the data''s actual range (max value only 51%); category labels are rotated roughly 30-45 degrees beneath the axis.'
+  - section_id: sec-chart-notbuying-diy
+    section_name: 'Reasons for not buying DIY bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'left-half, lower band'
+    section_purpose: 'Presents the paired backup survey data on why consumers do not buy/do DIY, completing the buy/no-buy comparison started above it.'
+    expected_content_type: 'numbered heading (''2. Reasons for not buying DIY'') + single-series vertical bar chart with 5 categories and percentage labels'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Mirrors sec-chart-buying-diy''s treatment exactly: same 0-100%/20%-increment axis, same diagonal-hatch bar fill, same above-bar percentage labels and rotated category labels (48%, 10%, 22%, 19%, 1%) -- a paired-comparison chart pattern reused verbatim below its counterpart.'
+  - section_id: sec-marketing-cost-table
+    section_name: 'Marketing cost calculations table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'right-half, full height'
+    section_purpose: 'Provides the detailed channel-by-channel cost math backing the marketing budget figure referenced elsewhere in the deck, fully transparent down to rate x volume formulas.'
+    expected_content_type: 'numbered heading (''3. Marketing cost calculations'') + small embedded-file icon/caption + a 4-column table (Medium, Details, TG/Targeting approach, Monthly cost) grouped by channel, ending in 3 highlighted total rows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A small green Excel-application icon with the caption ''Microsoft Excel Worksheet'' sits above the table, just under the ''3.'' heading, signaling the table content originates from an embedded/linked spreadsheet object rather than a natively built table.'
+      - 'Header row uses a dark navy fill with bold white text; body rows are plain white with thin gridlines and multi-row grouping under each Medium (e.g. Google Adwords spans Search network + Display network rows).'
+      - 'Monetary values are shown as transparent formulas (e.g. ''₹48(CPC) * 2000(Clicks) = ₹96000'') rather than final figures alone, favoring calculation auditability over visual cleanliness.'
+      - 'Three light-blue-highlighted rows at the bottom bold the Total online marketing cost (₹7,68,000), Total offline marketing cost (₹6,80,000), and Total marketing cost (~₹14,48,000), matching the total cited on the go-to-market slide (p007) and closing the loop between the strategy claim and its backup math.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band, full width: red title banner (''Appendix – Survey Responses'') with corner logo badge. Left half splits into an upper bar chart (item 1, Reasons for Buying DIY) and a lower bar chart (item 2, Reasons for not buying DIY). Right half, spanning nearly the full slide height, holds item 3: a heading + Excel-icon caption at the top, followed by the marketing-cost table that runs down through grouped channel rows to three blue-highlighted total rows near the bottom edge. A thin decorative red/orange/yellow stripe runs along the very bottom edge of the canvas.'
+  reading_flow: 'Top banner first (orientation); then left column top-to-bottom as items 1 then 2 (paired bar charts); in parallel/afterward, right column read as item 3 -- heading, file-source caption, then the table scanned top-to-bottom ending at the highlighted total-cost rows.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'red (approx #E2231A) -- title banner background and decorative bottom stripe segment'
+    - 'dark navy (approx #1F2A44) -- table header row fill'
+    - 'light blue (approx #DCE9F5) -- highlighted total-cost rows at table bottom'
+    - 'black/dark gray -- chart bars (hatch pattern), body text, headings'
+    - 'white -- slide background and table body rows'
+    - 'orange/yellow -- decorative bottom-edge stripe segments alongside the red'
+  font_tendencies: 'Sans-serif throughout (Arial/Calibri-like). Bold white title text on the red banner; bold black numbered headings (1., 2., 3.) introducing each item; regular-weight small sans-serif text inside the dense cost table; bold white table header-row text on the navy fill; bold text on the blue-highlighted total rows for emphasis.'
+  spacing_rhythm: 'Left column keeps generous vertical white space between the two stacked bar charts; the right-side table is packed tightly with minimal row padding and small font size to fit the full channel breakdown in one column, producing a deliberate density contrast between the two halves of the slide.'
+  icon_style: 'One small literal application icon (green Microsoft Excel spreadsheet glyph) used to flag an embedded/linked source file, rather than a custom icon from the deck''s illustrative icon set -- flat, out-of-system, functional labeling only.'
+  chart_treatment: 'Simple single-series vertical bar charts with a diagonal-hatch/textured fill instead of solid color; percentage value labeled directly above each bar; fixed 0-100% axis in 20% increments regardless of actual data range; category labels rotated roughly 30-45 degrees beneath the axis; no legend needed (single series each).'
+candidate_block_schemas:
+  - 'Numbered bar-chart block: numeral + heading text + single-series vertical bar chart with above-bar percentage labels, fixed 0-100%/20%-increment axis, diagonal-hatch fill, and rotated category labels -- reused twice on this slide for a paired comparison.'
+  - 'Cost-breakdown table block: multi-column table (Medium / Details / Approach / Cost) with channel-grouped row spans, formula-style cost cells, and blue-highlighted total rows at the bottom.'
+  - 'Embedded-file-reference tag: small literal application icon + caption naming the source file type, placed just under a section heading.'
+family_hints:
+  - 'Full-width red title banner with bold centered white text and a fixed top-right logo badge is a consistent Asian Paints Canvas title treatment, reused even on a plain topic-label appendix slide (compare p007''s key-message-banner use of the same red band).'
+  - 'Diagonal-hatch bar fill instead of solid color is a distinctive, deck-recognizable chart texture, not the plain-fill style seen in more polished body slides.'
+  - 'Numbered sub-section headings (1., 2., 3.) are used here specifically to organize dense appendix content into discrete, independently scannable zones -- an appendix-specific organizing device.'
+  - 'Blue-highlighted total rows in financial tables mark calculation call-outs, echoing a shared totals/summary-emphasis convention likely reused on other financial backup slides in this deck.'
+quality_flags:
+  - very-dense

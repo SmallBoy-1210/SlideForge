@@ -1,0 +1,63 @@
+observation_id: obs.test6.p014
+source_id: src.test6
+page: 14
+slide_archetype: financial-projection
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: Unit-economics backup - premium-score-to-premium lookup table (1000->6000 through 100->15000, avg 7928.97) with the formula and constants (b=5000, a=1000000) boxed alongside; plain annexure styling
+sections:
+  - section_id: sec-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: top-band
+    section_purpose: Label this backup slide as the premium-formula worked example
+    expected_content_type: "Plain black centered text"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain appendix-family title styling"
+  - section_id: sec-premium-lookup-table
+    section_name: Premium Score Lookup Table
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: left-third
+    section_purpose: Show the resulting premium at each Premium Score value
+    expected_content_type: "2-column table, 10 score/premium row pairs plus a bolded average-premium total row"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Header row shaded light blue, otherwise plain gridlines"
+      - "Bottom row bolded as the summary statistic (avg premium)"
+  - section_id: sec-formula-box
+    section_name: Premium Formula and Constants Box
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: right-third
+    section_purpose: State the constants and formula that generate the lookup table's values
+    expected_content_type: "2x2 boxed table: 2 named constants (b, a) beside the formula statement"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Thin-ruled box, no dashed border or icon — plain appendix styling consistent with the rest of the post-divider section"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: plain black centered title 'Premium Calculation' | left-third: 2-column lookup table (Premium Score 1000->100, Premium Calculated 6000->15000) with an 'Avg Premium' total row | right-third: boxed 2-row constants table (Assured Premium Amount b=5000, Awarding Constant a=1000000) beside the formula statement"
+  reading_flow: "Title, then left table (the lookup/output) read alongside the right box (the formula/inputs that generate it) — roughly simultaneous left-right reading since the right box explains the left table's derivation"
+  density: moderate
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (text)", "#DCE6F1-ish (light-blue header shading on the lookup table)"]
+  font_tendency: "Plain default sans-serif, minimal bold (only the header row and total row)"
+  weight_contrast: "Low"
+  spacing_rhythm: "Two simple boxed/table zones side by side, generous right-side whitespace"
+  icon_style: "None"
+  chart_treatments: "n/a"
+candidate_block_schemas:
+  - "formula-worked-example: paired lookup-table + constants/formula box demonstrating a calculation"
+family_hints:
+  - "Continues the plain appendix family (matches p006/p007/p009/p010 title and table styling); light-blue header shading here echoes p013's slightly more 'branded' table treatment rather than the fully plain black-gridline tables on p006/p007/p012"
+quality_flags: []

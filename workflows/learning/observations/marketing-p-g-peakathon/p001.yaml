@@ -1,0 +1,83 @@
+observation_id: obs.marketing-p-g-peakathon.p001
+source_id: src.marketing-p-g-peakathon
+page: 1
+slide_archetype: team-intro
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Classic team introduction slide. Title ''TEAM PEAK PERFORMERS'' with P&G/PEAKathon/Herbal Essences branding. Central team photograph with three members, names and attributions at bottom (Kritika Agrawal, Anuj Maheshwari, Vibha Patawari). Clear visual emphasis on team identity and credentials. Render-verified 2026-07-26 by sonnet-pass2 extraction; slide-archetype agreed, no change.'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'Sponsor / competition / brand logo header'
+    section_archetype: logo-strip
+    parent_slide_archetype: team-intro
+    relative_position: top-band
+    section_purpose: 'Establishes competition and brand affiliation (P&G, PEAKathon, Herbal Essences) before any content begins.'
+    expected_content_type: '3 aligned logos on a white strip'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Recurring deck-wide header chrome, not unique to this slide.'
+      - 'P&G logo left, PEAKathon event wordmark centered and largest, Herbal Essences logo right.'
+  - section_id: sec-slide-title
+    section_name: 'Team name title'
+    section_archetype: slide-title
+    parent_slide_archetype: team-intro
+    relative_position: top-band
+    section_purpose: 'States the team''s name as a plain topic label beneath the branding header.'
+    expected_content_type: 'short bold headline, partially color-highlighted'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 recorded this zone as key-message-banner; corrected to slide-title because ''TEAM PEAK PERFORMERS'' is a topic label with no verb/claim, not a so-what sentence.'
+      - 'The word ''PEAK'' is rendered in gold italic to echo the PEAKathon brand name.'
+  - section_id: sec-hero-photo
+    section_name: 'Team group photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: team-intro
+    relative_position: center
+    section_purpose: 'Establishes team identity visually via a group portrait on a campus backdrop.'
+    expected_content_type: 'full-color photograph of three people, waist-up, campus building background'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'IIM Lucknow institutional logo overlaid on the top-right corner of the photo.'
+      - 'A faint diagonal ''Crack Tank'' watermark crosses the photo; this is a raster artifact baked into the source render, never a design signal.'
+  - section_id: sec-team-attribution
+    section_name: 'Team member name strip'
+    section_archetype: team-attribution
+    parent_slide_archetype: team-intro
+    relative_position: bottom-band
+    section_purpose: 'Names the three individual team members shown in the photo above.'
+    expected_content_type: '3 equal-width solid-fill blocks, one name per block, no photos/roles'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 3 blocks aligned under the photo width; plain-text attribution (no per-person portraits), so team-attribution rather than persona-card.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: white logo strip (P&G left / PEAKathon center / Herbal Essences right) | below: full-width gray title band | center: single large team photo (~55% of canvas height) with a small institution logo at its top-right corner | bottom: 3-column navy name strip flush under the photo'
+  reading_flow: 'top-down: branding header -> title -> photo -> names'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#0d2748 navy (title text, name blocks)'
+    - '#ffffff white (header + background)'
+    - '#f2b90c gold/amber (PEAK wordmark accent, PEAKathon logo)'
+    - '#a6a6a6 warm gray (title band fill)'
+  fonts: 'sans-serif throughout; bold condensed caps for the title band, medium-weight sans for the name labels'
+  spacing_rhythm: 'generous margins, single centered content column, heavy negative space typical of a title/intro slide'
+  icon_style: 'no icons besides photographic sponsor/institution logos'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'three-name-strip: row of equal-width solid-fill blocks, one team-member name per block, sitting flush under a group photo'
+  - 'tri-logo-header: white full-width band holding a sponsor logo (left), competition wordmark (center, largest), and brand logo (right)'
+family_hints:
+  - 'navy + gold + white palette established on the first slide and expected to recur as the deck''s primary token set'
+  - 'gray full-width banner used for title text rather than a solid accent fill'
+quality_flags:
+  - pass1-content-mismatch-corrected

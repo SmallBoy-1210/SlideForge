@@ -1,0 +1,71 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p005'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 5
+slide_archetype: 'competitive-landscape'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'risk-mitigation'
+  rationale: 'Confirmed pass-1''s competitive-landscape call (title ''Learning from the Best-The Home Depot'' plus a competitor capability profile and six capability tag-boxes analyzing Home Depot''s D2C strategy). Added secondary_archetype risk-mitigation because the bottom half is a clean, independent risk-mitigation-box pattern: a Problem/Hypothesis/Mitigation table with per-row Effort and Impact gauge icons, matching the taxonomy''s ''risk-matrix cells'' signal almost exactly. This is recorded as secondary rather than promoted to primary because the slide title and top half both frame it as a competitor case study first, with the risk analysis presented as a derived consequence of applying that learning to Asian Paints'' own D2C strategy.'
+sections:
+  - section_id: 'sec-title-banner'
+    section_name: 'Learning from the Best title banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Frames the slide as a case study of a benchmark competitor, The Home Depot.'
+    expected_content_type: 'banner headline text'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-competitor-profile'
+    section_name: 'Home Depot company profile'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'top-left'
+    section_purpose: 'Establishes a factual profile of Home Depot as the benchmark competitor: scale, history, and digital-transformation milestones.'
+    expected_content_type: '4 numbered facts with highlighted figures'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-capability-tags'
+    section_name: 'Home Depot capability tag grid'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'top-center/right, 2 rows x 3 columns'
+    section_purpose: 'Highlights six specific tactics/capabilities Home Depot uses to manage omnichannel D2C (data sharing, experimentation, unified app, price fairness, in-store pickup, experience centers).'
+    expected_content_type: 'dashed-border card with a heading and a 2-3 line description'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-risk-mitigation-table'
+    section_name: 'D2C expansion challenges table'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'bottom-half, full-width'
+    section_purpose: 'Identifies risks of aggressive D2C expansion paired with hypotheses and mitigations, scored qualitatively by effort and impact.'
+    expected_content_type: 'table rows of problem / hypothesis / mitigation text plus 2 gauge icons per row'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Rotated left-edge label (''Brand value Scalability Partners'') groups the rows into implicit categories — treat as a sub-grouping label, not a separate section.'
+layout:
+  canvas_aspect: '16:9 widescreen (~1.78:1)'
+  zone_map: 'top-band: orange full-width title banner; row1: 5 side-by-side bordered boxes (Company in focus + 3 dashed-border capability tags); row2: 3 more dashed-border capability tags aligned beneath row1''s right boxes; mid-band: orange banner ''Challenges with aggressive D2C Expansion''; bottom: risk table with rotated left-edge label, Problem/Hypothesis/Mitigation columns, and Efforts/Impact gauge-icon columns'
+  reading_flow: 'title, left-to-right through the Company-in-focus facts, across the 2x3 capability-tag grid (top row then bottom row), down to the Challenges banner, then through the risk-table rows with gauge icons scanned last on the right edge'
+  density: 'very-dense'
+token_readings:
+  dominant_colors: 'orange banners (approx #F5A623/#FDB44B); red dashed borders on capability tags (approx #E63946); red-highlighted key figures in body text; tan/peach row shading in the risk table (approx #FBCB8F); multicolor traffic-light gauge dials (green-yellow-red); white background; two-tone purple/red title text'
+  fonts: 'sans-serif; bold box headers on dashed-border tags; condensed body text to fit density; bold red for emphasized statistics'
+  spacing_rhythm: 'tight, minimal padding; three distinct container styles coexist — dashed-border tags, solid orange banners, and plain shaded table rows'
+  icon_style: 'small semicircular gauge/speedometer icons (green-yellow-red zones with a needle), used twice per risk row for Effort and Impact — a distinctive icon-as-data-visualization treatment'
+  chart_treatments: 'gauge/dial mini-indicators for qualitative low/medium/high scoring, not standard bar/line/pie charts'
+candidate_block_schemas:
+  - 'dashed-red-border capability tag box (orange header + white body), repeated 6x'
+  - 'gauge/speedometer effort-impact indicator pair, repeated per risk row (~6 instances) — strong recurring block for the risk-mitigation-box archetype family'
+  - 'risk-table row: problem/hypothesis/mitigation text plus two gauge icons'
+family_hints:
+  - 'Dashed-border tag-box treatment is distinctive to this slide within the 8-page sample — may indicate a ''competitor-analysis'' sub-family within the deck.'
+  - 'Gauge-icon risk visualization is a strong, distinctive block worth capturing in the block library specifically for the risk-mitigation-box section archetype.'
+quality_flags: []

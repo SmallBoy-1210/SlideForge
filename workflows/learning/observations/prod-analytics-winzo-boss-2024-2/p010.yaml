@@ -1,0 +1,103 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p010
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 10
+slide_archetype: implementation
+classification:
+  confidence: 0.86
+  classified_by: sonnet-pass2
+  rationale: 'Rebuilt from the actual render for this filename (the record previously stored here described content belonging to render p011.png, the KPI dashboard). Content: a dated Feature Roadmap timeline (Sep through Mar, 5 phases with elaboration bullets) plus a Communication Strategy & Product Adoption band covering marketing channels and an onboarding-support flow. Phases + dates + execution detail match implementation cleanly; classification itself agrees with the original pass-1 read, only the page assignment was wrong.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding; "Roadmap" tab now highlighted'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-roadmap-label
+    section_name: 'Feature Roadmap banner'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'upper-band'
+    section_purpose: 'Name the roadmap zone as a topic heading'
+    expected_content_type: 'short phrase on a solid purple full-width banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-roadmap-timeline
+    section_name: 'Dated phase timeline with elaboration boxes'
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: 'upper-middle band'
+    section_purpose: 'Sequence the 5 delivery phases against calendar months, with 2-line elaboration under each'
+    expected_content_type: 'horizontal road-metaphor axis with 5 gold pin markers (phase label above, month below) and 6 lavender elaboration boxes beneath (Development splits into Backend/Frontend sub-boxes)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'No distinct swimlane structure is present (no left-side lane labels with horizontal bars) - this is a single timeline axis with inline elaboration, not a workstream-lane, despite the Backend/Frontend split suggesting parallel tracks'
+  - section_id: sec-adoption-label
+    section_name: 'Communication Strategy & Product Adoption banner'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'lower-band'
+    section_purpose: 'Name the launch-support zone as a topic heading'
+    expected_content_type: 'short phrase on a solid purple full-width banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-communication-strategy
+    section_name: 'Marketing channel list'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-left'
+    section_purpose: 'Enumerate the marketing channels used to promote new features at launch'
+    expected_content_type: '2 sub-columns (Digital Marketing, In-App Promotions), each 3 icon + heading + description rows'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A rotated "Communication Strategy" rail label runs along this sub-column''s left edge, the same zone-kicker convention seen on p002/p006'
+  - section_id: sec-product-adoption-flow
+    section_name: 'Onboarding support process flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-right'
+    section_purpose: 'Show how onboarding support elements (tutorials, tracking, FAQs) connect into one adoption process'
+    expected_content_type: '5 dashed-border icon+heading+description boxes connected by dotted directional arrows in a wrapped 3+2 layout'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Rejected blk.icon-label-list.001 here: unlike the plain enumerated communication-strategy list, these 5 items are chained by directional arrows into an explicit process order, matching the S-flow idiom from p008/p009 rather than a non-sequential list'
+      - 'A rotated "Product Adoption" rail label runs along this sub-column''s right edge'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; upper band: Feature Roadmap banner + horizontal dated timeline with elaboration boxes; lower band: Communication Strategy & Product Adoption banner, split into a left sub-column (marketing channels, rail-labeled "Communication Strategy") and a right sub-column (adoption process flow, rail-labeled "Product Adoption")'
+  reading_flow: 'top nav, then upper timeline left-to-right by date, then lower band left-to-right across the two rail-labeled sub-columns'
+  density: dense
+token_readings:
+  dominant_colors: ['#5c2d91 purple full-width banners', '#2b2b3a dark road/timeline base with white dashed lane lines', '#e8a94a gold pin markers', '#ede4f7 lavender elaboration/description boxes']
+  background_treatment: 'white canvas, dark road-graphic band for the timeline, purple banners as section dividers'
+  font_tendencies: 'bold sans-serif white-on-purple banners; bold black phase and month labels; regular sans body for elaboration and channel descriptions'
+  spacing_rhythm: 'moderate density - road timeline gets generous horizontal spacing, lower band reverts to tighter icon-row spacing'
+  icon_style: 'colorful flat icons for marketing channels (megaphone/content/email) and adoption steps (assistance, video-play, analytics, chat/FAQ) - a return to the colorful register seen on p002/p005'
+  chart_treatments: 'none - the timeline uses a road/pin metaphor rather than a chart axis'
+candidate_block_schemas:
+  - 'horizontal road-metaphor timeline: dark road graphic with dashed lane lines, gold pin/teardrop markers per phase, phase label above and date below each pin, elaboration boxes beneath - a distinct roadmap idiom not matching any existing timeline or Gantt block'
+  - 'wrapped dashed-box process flow connected by dotted arrows (adoption steps) - same family as the S-flow diagrams on p008/p009, reinforcing it as a recurring deck-wide process-diagram convention worth formalizing as a candidate block'
+family_hints:
+  - 'rotated rail-label convention (here: "Communication Strategy" / "Product Adoption") continues from p002/p006, now confirmed on 3+ pages - strong candidate for a named recurring block once synthesis reviews the full deck'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'page-shift-corrected'

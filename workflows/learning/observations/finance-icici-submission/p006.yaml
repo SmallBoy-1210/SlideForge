@@ -1,0 +1,51 @@
+observation_id: obs.finance-icici-submission.p006
+source_id: src.finance-icici-submission
+page: 6
+slide_archetype: section-divider
+classification:
+  confidence: 0.90
+  classified_by: sonnet-pass2
+  rationale: 'Genuine disagreement with pass-1: the pass-1 p006 record described a bottom-up TAM table and a statistical distribution curve, but the actual p006.png render is a single centered word "Appendix" on an otherwise blank white canvas (only the standard corner logos and bottom gear-watermark strip besides it). That dense-table/distribution-curve content is what actually appears on p007.png. This looks like a page-index swap between the two pass-1 records rather than a genuine classification disagreement about the same content. Re-classifying this page against its real render: it matches the newly-promoted section-divider archetype exactly (one large section label on a mostly empty canvas, no argument/evidence/recommendation of its own) rather than appendix (which per taxonomy denotes the dense backup material itself). p007 is re-classified as appendix to carry the swapped content.'
+sections:
+  - section_id: sec-section-name
+    section_name: 'Appendix divider label'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: center
+    section_purpose: 'Marks the boundary between the main submission and the backup/appendix material that follows.'
+    expected_content_type: 'single word or short phrase, large regular-weight text'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Blue text, not bold -- lighter weight than the orange bold headlines used on argument slides, reinforcing its purely structural role.'
+  - section_id: sec-logo-strip
+    section_name: 'Corner logo furniture'
+    section_archetype: logo-strip
+    parent_slide_archetype: section-divider
+    relative_position: top-corners
+    section_purpose: 'Persistent brand/competition identification carried even on structural divider slides.'
+    expected_content_type: 'ICICI logo (top-left) + Beat the Curve badge (top-right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: ICICI logo; top-right: competition badge; dead-center (both axes): single word "Appendix"; bottom edge: gear-watermark strip; all remaining canvas blank white.'
+  reading_flow: 'Single-glance read of the centered word, framed only by the two corner logos.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'background white #FFFFFF'
+    - 'divider text navy-blue approx #1F3C88'
+  font_tendencies: 'Sans-serif, large point size, regular (non-bold) weight -- notably lighter-weight than the bold argument headlines used elsewhere in the deck.'
+  spacing_rhythm: 'Large empty margins on all sides; text centered on both axes.'
+  icon_style: 'None.'
+  chart_treatments: 'Not applicable.'
+candidate_block_schemas:
+  - 'centered single-word section-divider label'
+family_hints:
+  - 'Plain-white section-divider variant (no accent-color fill, unlike some other decks'' section dividers) balanced only by the standard corner-logo furniture.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

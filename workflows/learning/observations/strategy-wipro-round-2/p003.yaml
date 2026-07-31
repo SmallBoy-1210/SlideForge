@@ -1,0 +1,109 @@
+observation_id: 'obs.strategy-wipro-round-2.p003'
+source_id: 'src.strategy-wipro-round-2'
+page: 3
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Clear pain-point analysis: title explicitly states "Identification of Pain Points", multiple evidence blocks (nested-circle chart, bar chart, text boxes) document current problems in BFSI space, comparison of issues across segments (NEOBANKs vs OTHERS).'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Identification of Pain Points in The BFSI space'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-left'
+    section_purpose: 'Names the pain-point identification exercise this slide documents.'
+    expected_content_type: 'plain topic phrase with a vertical accent bar'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-banking-chart'
+    section_name: 'Digital-transformation adoption chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Shows that only 55% of banks started digital transformation before 2021 and just 12% (of that 55%) hit 75%+ of their goals, evidencing that 45% have not even begun.'
+    expected_content_type: 'nested/concentric circle chart (55% outer, 12% inner) with 2 pointer-line callout boxes and a headline stat sentence above'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Callout boxes are connected to specific circle segments by thin pointer/arrow lines — an annotation-layer treatment folded into this chart rather than split into its own section.'
+  - section_id: 'sec-insurance-threat-chart'
+    section_name: 'Insurance growth-threat bar chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Ranks 5 business threats to insurance growth prospects by severity percentage (Pandemic and Cyber Attack both 100%, Technological Changes 86%, Limited skills 80%, Protectionism 29%).'
+    expected_content_type: 'horizontal bar chart, 5 bars, each paired with a small icon; rotated axis-title on the left'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'One bar label (''Technological Changes'') is rendered in red text rather than the deck''s default dark color — emphasis on the figure the takeaway sentence below repeats (86%).'
+  - section_id: 'sec-banking-painpoints'
+    section_name: 'Banking decision/service/resource pain points'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-left'
+    section_purpose: 'Details 3 specific banking-sector pain points: ineffective decision-making, standardized-services mismatch, and resource management inefficiency.'
+    expected_content_type: '3 bordered rows, each a bold purple sub-heading + explanatory sentence'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This box is partially overlapped/occluded by the ''Insurance companies face the below issues'' box beneath it, and its own last row is cut off by the bar chart — a layout crowding issue on this slide, recorded as observed.'
+  - section_id: 'sec-insurance-painpoints'
+    section_name: 'Insurance-specific issues'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center (below sec-banking-painpoints)'
+    section_purpose: 'Details 4 insurance-specific operational issues: static communication, heavy documentation, financial-record requirements, and slow fund disbursal.'
+    expected_content_type: 'bold purple header + 4-row bordered list'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-option-columns'
+    section_name: 'Neobanks vs Others considerations'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-third'
+    section_purpose: 'Compares 2 market-segment perspectives — Neobanks (6 yellow points + a purple takeaway banner) and Others/incumbents (6 lavender points) — on their respective digital-strategy needs and threats.'
+    expected_content_type: '2 vertically-labeled segments, each a 2x3 grid of short bordered statements'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Vertical rotated segment labels (''NEOBANKS'', ''OTHERS'') read top-to-bottom between the two columns of each segment — same rotated-label idiom pattern as the sparsh deck''s vertical rails, executed as individually stacked letters here rather than a solid rail.'
+      - 'The Neobanks segment embeds its own key-message-style purple takeaway banner (''Neo banks are power-house of digital infrastructure...'') between its point-grid and the Others segment below — a nested claim statement inside the option-column zone.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title; left column: nested-circle chart over insurance-threat bar chart; center: banking pain-points box overlapping an insurance pain-points box; right column: Neobanks 2x3 grid + takeaway banner, then Others 2x3 grid; bottom-strip: footnotes + footer'
+  reading_flow: 'title, then left column top-to-bottom through the two charts, then center pain-point boxes, then right column top-to-bottom through Neobanks then Others'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #6A3FA0 / #8E5FC2 (purple tones) — donut chart, section sub-headings, Others-segment purple takeaway banner'
+    - 'approx #FCE9A8 (pale yellow) — Neobanks grid cells'
+    - 'approx #D9CCEB (pale lavender) — Others grid cells'
+    - 'approx #2E75B6 (blue) — insurance threat bar chart bars'
+    - 'red text emphasis on one bar label'
+  fonts:
+    - 'sans-serif body text throughout'
+    - 'serif display numerals (55%, 12%, 86%) for emphasis stats — same serif-for-emphasis pattern seen on p002''s chart title'
+    - 'bold purple sub-headings for evidence-block rows'
+  spacing_rhythm: 'crowded — at least one visible box-overlap (banking pain points vs insurance pain points) from content exceeding its allotted space'
+  icon_style: 'small monochrome/duotone icons beside each bar-chart bar (gavel, wrench, database, download-shield, virus) — denotative per-threat icons'
+  chart_treatments: 'nested/concentric nested-circle chart for 2 related percentages; horizontal bar chart with per-bar icons and inline value labels'
+candidate_block_schemas: []
+family_hints:
+  - 'Pointer-line callouts attached to a chart (banking donut) recur as this deck''s annotation convention, similar in spirit to p002''s footnote-marker style.'
+quality_flags: []

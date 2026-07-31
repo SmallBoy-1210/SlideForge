@@ -1,0 +1,90 @@
+observation_id: 'obs.prod-analytics-salesforce-round2.p011'
+source_id: 'src.prod-analytics-salesforce-round2'
+page: 11
+slide_archetype: 'kpi-dashboard'
+classification:
+  confidence: 0.88
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'risk-mitigation'
+  rationale: 'PAGE-SHIFT NOTE: pass-1 had duplicated this same content across both p010 and p011 (both rationales described ''Key Metrics & Pitfall Mitigations''); the true p010 render is actually the Compliance and Trust page (corrected in obs.prod-analytics-salesforce-round2.p010) and had no accurate record of its own before this pass. Verified directly against the p011.png render: title ''Key Metrics & Pitfall Mitigations''. A 4-column grid of target KPIs with trend arrows (kpi-dashboard), plus a bottom pitfalls-to-mitigations pairing table (risk-mitigation) and a second-order-consequences quadrant.'
+sections:
+  - section_id: 'sec-header'
+    section_name: 'Title + one-line takeaway subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'top-band'
+    section_purpose: 'Name the metrics topic and its framing subtitle.'
+    expected_content_type: 'bold azure headline + one-line black subtitle sentence + thin gradient accent rule beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-kpi-grid'
+    section_name: 'Target KPI grid by category'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'top-band (below header, full-width 4-column grid)'
+    section_purpose: 'Enumerate the target KPIs across patient, feature, hospital-ops, and negative/risk-metric categories that will measure success.'
+    expected_content_type: '4 navy-header columns, each listing 3-4 metric rows (bold metric name + target range/threshold + trend-arrow icon + 1-line rationale)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'First row of the first three columns is boxed/red-outlined and labeled ''North Star'' to mark the single primary success metric.'
+      - 'Red/green vertical arrow icon signals whether the metric should trend down or up.'
+  - section_id: 'sec-second-order'
+    section_name: 'Second-order consequences quadrant'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'bottom-left (2x2 grid beside a vertical navy tab)'
+    section_purpose: 'Surface anticipated second-order organizational/ethical consequences of adopting the solution.'
+    expected_content_type: 'vertical rotated tab label + 2x2 grid of icon+phrase callouts'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-pitfalls-mitigations'
+    section_name: 'Pitfalls and mitigations pairing table'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'bottom-right'
+    section_purpose: 'Pair anticipated adoption pitfalls with their corresponding mitigation actions.'
+    expected_content_type: '2-column table (Pitfalls | Mitigations), navy headers, 2 paired rows'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Rows align left (pitfall) to right (mitigation) as directly paired remedies -- a textbook two-part risk-mitigation-box pattern.'
+  - section_id: 'sec-nav'
+    section_name: 'Deck progress breadcrumb'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Show where this slide sits within the deck''s 9-part structure (final content page).'
+    expected_content_type: '9 chevron labels with the current stage highlighted + a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header. below: full-width 4-column KPI grid. bottom-left: vertical ''Second Order Consequences'' tab + 2x2 icon-callout grid, separated by a dotted horizontal divider from the KPI grid above. bottom-right: 2-column Pitfalls/Mitigations table. footer: nav strip.'
+  reading_flow: 'header, then the 4-column KPI grid left-to-right, then down into the second-order-consequences quadrant (left) and pitfalls/mitigations table (right) in parallel, then footer nav.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'column headers: navy, approx #16325C'
+    - 'North Star callout border: red, approx #E03C31'
+    - 'trend arrows: red approx #D3342D (down), green approx #2E844A (up)'
+    - 'metric cell fill: light blue tint, approx #DCEEFC'
+    - 'pitfalls/mitigations cell fill: lavender tint, approx #E7E3F7'
+  font_tendencies: 'Sans-serif throughout; bold navy column headers; bold colored metric names; regular black rationale text.'
+  spacing_rhythm: 'Even 4-column grid rhythm above; a dotted horizontal divider separates it from the denser bottom band.'
+  icon_style: 'Bold color trend-arrow glyphs; flat black line icons in the second-order-consequences quadrant (bar-chart-check, handshake-shield, stressed figure holding a rock, scale of justice).'
+  chart_treatments: 'none literal (trend arrows communicate direction, not plotted charts)'
+candidate_block_schemas:
+  - 'kpi-metric-row: bold metric name+target range + directional trend-arrow icon + 1-line rationale, stacked in a navy-headed column, repeated across 4 parallel columns'
+  - 'north-star-callout: red-outlined variant of the metric row marking the single primary success measure'
+  - 'pitfall-mitigation-pair-row: two-column table row directly pairing a named pitfall with its mitigation action'
+family_hints:
+  - 'Red-outline ''flagship/primary'' callout convention reused a third time in this deck (after p003''s primary-persona box and p006''s MVP bracket) -- a strong deck-wide family signal for ''this is the one that matters most''.'
+  - 'Vertical rotated navy tab label (also seen on p004''s ''IMPACT'' tab) recurs as this deck''s convention for labeling a side-grouped block of consequences.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

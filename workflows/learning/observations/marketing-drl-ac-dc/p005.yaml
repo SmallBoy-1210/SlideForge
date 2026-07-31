@@ -1,0 +1,125 @@
+observation_id: obs.marketing-drl-ac-dc.p005
+source_id: src.marketing-drl-ac-dc
+page: 5
+slide_archetype: go-to-market
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.85
+  secondary_archetype: recommendation
+  rationale: 'Pass-1 labeled this "recommendation" (0.9) with sections top:key-message-banner / center-left:recommendation-panel / center-right:chart-zone / bottom:phase-row. The bottom phase-row is real, but the "chart-zone" is actually a plain profit-percentage data table (defect-class table-labeled-as-chart-zone) and the top is a bare topic label, not a banner claim. The page''s dominant, distinctive content is the Direct/Partner/Hybrid/Outsourced channel-model mix mapped to a 5-year bucket-transition plan - a textbook go-to-market signal (channel mix + campaign phasing) that is more specific than the generic "recommendation" label. Reclassified go-to-market primary, recommendation retained as secondary since concrete per-bucket actions are specified.'
+sections:
+- section_id: sec-brand-header
+  section_name: 'Sponsor + campaign logo strip'
+  section_archetype: logo-strip
+  parent_slide_archetype: go-to-market
+  relative_position: 'top-band'
+  section_purpose: 'Brand the page with the sponsor logo and the deck''s own wordmark.'
+  expected_content_type: 'two logo/wordmark marks'
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-slide-title
+  section_name: 'Section topic label'
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: 'top-band, center'
+  section_purpose: 'Name the current deck section/topic ("GTM Optimisation"); it is a bare label, not a claim.'
+  expected_content_type: 'short topic label, all-caps'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Bare topic word, no complete claim - corrected from pass-1''s key-message-banner label.'
+- section_id: sec-nav-tabs
+  section_name: 'Deck section tab strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: go-to-market
+  relative_position: 'top-band, below header'
+  section_purpose: 'Show where this slide sits among the deck''s seven named sections.'
+  expected_content_type: '7 short section labels, one highlighted'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-bucket-scale-diagram
+  section_name: 'Revenue-threshold vertical scale'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: go-to-market
+  relative_position: 'far-left column, full height'
+  section_purpose: 'Restate the revenue thresholds separating Big/Medium/Small buckets as the spine the rest of the slide''s table aligns to.'
+  expected_content_type: 'vertical scale with 5 value markers ($0mn-$100mn+) plus 3 bracket category labels'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-gtm-model-recommendation-table
+  section_name: 'Current vs. recommended GTM model per bucket'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: go-to-market
+  relative_position: 'center column, full height'
+  section_purpose: 'Compare today''s GTM model per bucket against the recommended target model and transition action.'
+  expected_content_type: '4 rows x 2 columns: row label (Direct/Partner/Hybrid/Outsourced) + current-state cell + recommended-action paragraph'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-profit-model-table
+  section_name: 'Annual revenue x profit-by-model table'
+  section_archetype: evidence-block
+  parent_slide_archetype: go-to-market
+  relative_position: 'right column, upper-third'
+  section_purpose: 'Supply the margin evidence that justifies which GTM model wins at each revenue level.'
+  expected_content_type: '3-row x 4-column percentage table'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'This is a plain data table, not a chart - pass-1 mislabeled it chart-zone.'
+- section_id: sec-gtm-tradeoffs
+  section_name: 'GTM trade-offs and considerations'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: go-to-market
+  relative_position: 'right column, middle'
+  section_purpose: 'Flag the cost/benefit tension in standardizing a single GTM model (speed vs. margin, working-capital effects).'
+  expected_content_type: 'icon + short paragraph, x2'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+- section_id: sec-five-year-transition-band
+  section_name: '5-year bucket-transition chevron'
+  section_archetype: phase-row
+  parent_slide_archetype: go-to-market
+  relative_position: 'bottom band, full width'
+  section_purpose: 'Show the intended multi-year progression of countries moving up the bucket ladder under the recommended GTM mix.'
+  expected_content_type: '3 stage-circles (Small/Medium/Big) connected by arrows, each with a short annotation'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen (3000x1688px render)'
+  zone_map: 'Top: logo (L) / plain title "GTM OPTIMISATION" (C) / wordmark (R); nav-tab strip below. Far-left: vertical revenue-scale diagram. Center: 2-column "Current Recommendation" vs "Our Recommendations" table across 4 GTM-model rows. Right: profit-by-model table + trade-offs box. Bottom: full-width 5-year transition chevron.'
+  reading_flow: 'Left vertical scale anchors the bucket definitions; center table gives the per-bucket model recommendation; right column supplies profit-margin evidence and caveats; bottom band shows the multi-year transition path.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '~#5B3A9E purple panel/table headers'
+  - '~#7B4FC0 mid-purple filled stage-circles in the bottom chevron'
+  - '~#FFFFFF white table bodies / canvas'
+  - '~#E8A33D orange/gold icon accents in the trade-offs box'
+  font_tendencies: 'Bold sans for row labels, headers, and dollar/percentage figures; regular sans for recommendation prose.'
+  spacing_rhythm: 'Four-column macro-grid (scale / recommendation table / evidence table+tradeoffs / -) with a full-width band closing the bottom; consistent panel padding.'
+  icon_style: 'Sparse - mostly text/tables; the trade-offs box uses two orange line icons (clock, leaping-fish motif).'
+  chart_treatments: 'None - the only quantitative displays are plain data tables; no bar/line/pie charts present despite pass-1 labeling one area chart-zone.'
+candidate_block_schemas:
+- 'Vertical value-scale diagram with pill markers and bracket category labels'
+- 'Two-column current-vs-recommended comparison table, repeated per model row'
+- 'Percentage profit-by-model table'
+- 'Chevron progress band with stage-circles and side annotations (Small -> Medium -> Big)'
+family_hints:
+- 'Orange icon accent in the trade-offs box differs from the pink/green coding seen on p003 - may track the active nav-tab section rather than a universal category code (see p006-p007, also orange-accented).'
+quality_flags:
+- pass1-content-mismatch-corrected
+- archetype-reclassified

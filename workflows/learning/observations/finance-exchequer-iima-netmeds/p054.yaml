@@ -1,0 +1,95 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p054
+source_id: src.finance-exchequer-iima-netmeds
+page: 54
+slide_archetype: competitive-landscape
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  note: 'India''s e-health landscape showing competitor categories with logo grids;
+    clear competitor positioning'
+  rationale: 'Confirmed via render: 5 rounded-bracket category groups (ePharmacy,
+    Tele-Consultation, Medical Supplies, Home Healthcare, Personal Healthcare),
+    each containing a small grid of competitor/adjacent-player logos - a market
+    map, not a head-to-head scoring matrix (rules out comparison). Agree with pass-1.'
+sections:
+- section_id: sec-deck-nav
+  section_name: 'Deck navigation breadcrumb + progress bar'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: competitive-landscape
+  relative_position: top-band
+  section_purpose: 'Shows deck-wide progress via chevron breadcrumb and tri-color
+    progress bar.'
+  expected_content_type: 'chevron strip of 7 section names + tri-color progress
+    bar + small corner logo'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-slide-title
+  section_name: '''India''''s E-Health Landscape'' banner'
+  section_archetype: slide-title
+  parent_slide_archetype: competitive-landscape
+  relative_position: top-band
+  section_purpose: 'Names the market being mapped.'
+  expected_content_type: 'single-line heading text'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-category-map
+  section_name: '5-category market-map structure'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: competitive-landscape
+  relative_position: body-full
+  section_purpose: 'Segments the e-health market into 5 functional categories (ePharmacy,
+    Tele-Consultation, Medical Supplies, Home Healthcare, Personal Healthcare) as
+    the organizing structure for the logo grids beneath each.'
+  expected_content_type: '5 rounded-bracket outlines, each capped with a 1-2 line
+    category label'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-competitor-logos
+  section_name: 'Per-category competitor logo grids'
+  section_archetype: logo-strip
+  parent_slide_archetype: competitive-landscape
+  relative_position: body-full
+  section_purpose: 'Populates each category bracket with the specific companies
+    that compete in it, positioning Netmeds within the ePharmacy group alongside
+    MedLife, 1mg and PharmEasy.'
+  expected_content_type: '2x2 to 2x3 grid of company logo tiles per category'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Exactly 5 logo groups on this slide, one per category bracket; tile count per
+    group varies (4-5 logos).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'row 1: deck-nav chevron strip + progress bar + logo; row 2: teal slide-title
+    banner; body: 5 equally-spaced vertical column groups across the full width,
+    each capped by a rounded-bracket outline and category label, containing a logo
+    grid beneath.'
+  reading_flow: 'left-to-right across the 5 category groups, top-to-bottom within
+    each group''s logo grid.'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#1E9C98 (teal banner and bracket-outline color)'
+  - '#FFFFFF (canvas background)'
+  - 'mixed brand colors from each logo tile (teal netmeds, orange MedLife, coral
+    1mg, green PharmEasy, navy Practo, red MediBuddy, maroon BookMEDS, black cure.fit,
+    red HealthifyMe, etc.)'
+  font_tendencies: 'sans-serif category labels in dark grey/black; logo typography
+    itself is each brand''s own (not part of the deck''s type system).'
+  spacing_rhythm: 'even horizontal gutters between the 5 groups; logo tiles roughly
+    uniform size within each group.'
+  icon_style: 'logos only, no custom icon set used'
+  chart_treatments: 'not applicable'
+candidate_block_schemas:
+- 'category-bracket-logo-grid: a rounded-corner bracket outline capped with a bold
+  category label, containing a small grid of competitor/partner logos, repeated
+  side-by-side to build a market map'
+family_hints:
+- 'first instance in this deck of a logo-based market-map/competitive-landscape
+  treatment, reusing the teal brand color only for the structural brackets/labels,
+  not the logos themselves'
+quality_flags: []

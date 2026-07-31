@@ -1,0 +1,97 @@
+observation_id: 'obs.others-rb-global-challenge.p003'
+source_id: 'src.others-rb-global-challenge'
+page: 3
+slide_archetype: 'problem-framing'
+classification:
+  confidence: 0.82
+  classified_by: 'sonnet-pass2'
+  rationale: 'Reclassified from pass-1''s process (0.85). This is the ''2/2'' continuation of p002''s problem-framing slide (same header pattern ''THE SOCIAL ISSUE WE ARE ADDRESSING - 2/2''), narrowing from general disease-outbreak scale to one specific transmission route (surfaces) with supporting research evidence and a containment-need takeaway. There is a category-selection + drill-down device, but no ordered input-output mechanism or numbered step sequence that would justify process — the content is still evidence for the problem, not an explanation of a mechanism the team designed. Kept the same archetype as its paired slide for narrative continuity.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: The Social Issue We Are Addressing - 2/2'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic of this slide as the second half of a paired two-slide problem statement.'
+    expected_content_type: 'short topic label + part counter (''2/2''), bold white on gradient bar'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Re-classified from pass-1''s key-message-banner to slide-title, same reasoning as p002: plain topic label, no claim sentence. flag: pass1-content-mismatch-corrected.'
+      - 'Pixel-identical gradient-bar treatment to p002''s title, confirming these two slides share one template instance.'
+  - section_id: 'sec-transmission-categories'
+    section_name: 'Routes-of-transmission category selector'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'center (below sub-heading, above evidence panel)'
+    section_purpose: 'Enumerates the possible disease-transmission routes and singles out one (surfaces) as the route this slide will substantiate, using a highlight + arrow to link the selection to the evidence panel below.'
+    expected_content_type: 'sub-heading (''Routes of Transmission'') + intro sentence + row of 5 plain-text category boxes (Air, Surfaces, Direct Contact, Vectors, Vehicles), one shaded grey, with a downward arrow from the shaded box to the panel below'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Not a true framework diagram (no 2x2/pyramid/tree geometry) — it is a flat category list with one item highlighted and an arrow encoding ''this is the one we drill into''; recorded as framework-diagram-zone per the taxonomy''s ''labeled structure encoding relationships'' signal (the highlight+arrow is the relationship), but flagged as a borderline fit for orchestrator awareness.'
+      - 'Rejected blk.two-by-two-matrix.001/blk.pyramid-diagram.001/blk.issue-tree.001: this is a single flat row of independent category labels, not a quadrant grid, tiered hierarchy, or root-and-branch decomposition — none of the three engineered diagram blocks apply.'
+  - section_id: 'sec-evidence-detail'
+    section_name: 'Surface-transmission evidence panel'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-left to bottom-center (rounded-outline panel)'
+    section_purpose: 'Substantiates the ''surfaces'' route selected above with a sourced news image and quantified research findings.'
+    expected_content_type: 'one credited stock/news image (NDTV.com, coronavirus survival-on-surfaces headline) + 3 arrow-bulleted research facts with bold inline figures'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Image carries an explicit source credit (NDTV.com) and a study-headline caption, distinguishing it from p002''s uncredited stock cartoon tiles — stronger evidentiary framing here.'
+  - section_id: 'sec-takeaway-callout'
+    section_name: 'Containment-need takeaway callout'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-right (boxed)'
+    section_purpose: 'Distills the surface-transmission evidence into a single condensed conclusion about the need for containment.'
+    expected_content_type: 'one bold centered sentence + a hand-and-shield icon, inside a dashed rounded box'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same dashed-border-callout device as p002''s sec-takeaway-callout (position, border style, bold centered conclusion text) but with a different icon (hand+shield vs. warning triangle) matched to this slide''s specific conclusion — confirms a repeating per-slide takeaway-callout component in this deck.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, identical position and content to p002.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | upper-center: ''Routes of Transmission'' sub-heading + intro sentence | center: 5-box category row (one shaded, arrow down) | bottom-left/center (rounded outline): image + evidence bullets | bottom-right (dashed box): takeaway callout | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title bar sets the topic, sub-heading narrows to transmission routes, eye scans the 5 category boxes left-to-right and lands on the shaded ''Surfaces'' box, follows the arrow down into the evidence panel (image + bullets), then right to the dashed conclusion callout.'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start, sub-heading text/underline, evidence-panel outline, callout border)' }
+    - { hex: '#4B2D72', name: 'deep purple (title-bar gradient end)' }
+    - { hex: '#BFBFBF', name: 'grey (highlighted/selected category box fill)' }
+    - { hex: '#2E5C8A', name: 'steel-blue (category-box outlines)' }
+    - { hex: '#3B4652', name: 'dark slate (footer rule, subtitle chip)' }
+  font_tendencies: 'Bold sans all-caps for the title bar and category-box labels; bold magenta sans for the ''Routes of Transmission'' sub-heading; regular sans body bullets with bold inline emphasis — same sans-only system as p002.'
+  spacing_rhythm: 'Evenly spaced 5-box row (equal width, equal gaps) transitions into an organic rounded-outline panel below — a rare mix of rigid grid (category row) and soft-edged container (evidence panel) on one slide.'
+  icon_style: 'Single flat/gradient hand-and-shield icon (muted red/blue/purple) inside the takeaway callout — a different glyph from p002''s warning triangle, matched per-slide to the specific conclusion; no icons on the category boxes.'
+  chart_treatments: 'None — no chart or data visualization; the category row is a plain label grid, not a chart.'
+candidate_block_schemas:
+  - 'Highlight-and-arrow category selector: a row of parallel plain-text option boxes with one shaded and an arrow leading into an elaboration panel below — a drill-down/selection device distinct from a true framework diagram; not yet a named block.'
+  - 'Per-slide dashed-border takeaway callout with a topic-matched icon (warning triangle on p002, hand+shield here) recurring in a fixed bottom-right position — candidate repeating component for this deck, likely present on further pages.'
+family_hints:
+  - 'Confirms p002/p003 share one template exactly (title-bar gradient, footer brand lockup, dashed-callout convention) — same design family within this deck.'
+  - 'Rounded/organic panel outline (evidence-detail box) alongside a rigid box grid (category row) is a distinct mixed-geometry trait worth tracking for family clustering.'
+quality_flags: []

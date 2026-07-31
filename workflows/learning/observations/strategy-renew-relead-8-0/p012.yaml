@@ -1,0 +1,152 @@
+observation_id: obs.strategy-renew-relead-8-0.p012
+source_id: src.strategy-renew-relead-8-0
+page: 12
+slide_archetype: recommendation
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: "Sustainable Growth Strategy 3 – Long Term" title with a claim subtitle on localized MSME/data-center energy solutions, a rationale zone, a 4-pillar Growth Strategy panel, and a full MSME Segment Selection methodology culminating in a genuine plotted Impact-Ease 2x2 matrix and 3 selected-segment detail cards. Unchanged from pass-1; several coarse labels refined (see section notes), most importantly the plotted matrix, which is this deck''s first real corpus evidence for the previously zero-evidence blk.two-by-two-matrix.001.'
+sections:
+  - section_id: sec-title
+    section_name: 'Sustainable Growth Strategy 3 title'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Name the strategy and its time horizon.'
+    expected_content_type: 'short topic label'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message
+    section_name: 'Localized energy solutions claim subtitle'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width, below title)'
+    section_purpose: 'State the so-what: deliver localized energy for MSMEs, industrial clusters, and data centers needing RTC power.'
+    expected_content_type: 'one-line claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-why-this-move-now
+    section_name: 'Why this move? / Why now?'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Justify the MSME/cluster focus both structurally (why this move) and in terms of timing (why now).'
+    expected_content_type: 'two sub-chip-labeled columns, each 3 arrow-bulleted bold-lead + sentence items'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Two rationale sub-groups ("Why this move?" pale-blue chip, "Why now?" pale-blue chip) share one banner and one visual treatment — kept as a single section rather than split, since neither sub-group is independently a "major zone."'
+  - section_id: sec-growth-strategy
+    section_name: 'Growth Strategy pillars'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'right-half (upper)'
+    section_purpose: 'State the four concrete components of the recommended growth strategy (target segments, data centers, BES+EMS integration, partnerships).'
+    expected_content_type: '4 columns, each a bold-lead heading + paragraph + bottom-right icon'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'These four columns are complementary parts of one strategy (not alternatives to choose between), which is why recommendation-panel fits better than option-column here.'
+      - 'Icon + paragraph exceeds blk.icon-label-list.001''s "≤ 6 words" constraint — same recurring deck-wide near-miss, not linked.'
+  - section_id: sec-msme-selection-intro
+    section_name: 'MSME Segment Selection methodology'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-quarter (lower)'
+    section_purpose: 'Explain the 2-step method (score all 21 NIC segments, then deep-dive the top 3) behind the segment-selection analysis below.'
+    expected_content_type: 'two labeled paragraphs (Step 1, Step 2)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-metrics-scoring
+    section_name: 'Impact/Ease scoring criteria'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: recommendation
+    relative_position: 'left-quarter (lower, below the methodology text)'
+    section_purpose: 'Define the four scoring criteria (2 Impact + 2 Ease sub-metrics, 5 points each) used to place every segment on the matrix beside it.'
+    expected_content_type: 'vertical "Metrics Analysed" lane label + 4 criterion rows, each a bold criterion name + description + 5-point score bar'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Row-labels-on-the-left-of-a-matrix structure with a per-row score — matches comparison-criterion-row more precisely than pass-1''s "stat-cluster" coarse label (there are no oversized standalone numerals here, only per-criterion point allocations).'
+  - section_id: sec-impact-ease-matrix
+    section_name: 'Impact-Ease Matrix for 21 Industry Segments'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'center (lower, spanning ~35% of width)'
+    section_purpose: 'Plot all 21 NIC industry segments by Impact (x-axis) and Ease (y-axis) to visually justify selecting Manufacturing (C), Logistics & Cold Storage (I), and Data Centres (J) as the top-right (high-impact, high-ease) picks.'
+    expected_content_type: '2x2-quadrant scatter plot, 21 labeled circular data points (A-U), 3 highlighted in orange (C, I, J)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.two-by-two-matrix.001
+    section_specific_rules:
+      - 'Genuine plotted 2x2 positioning matrix — 21 real, defensible data points on two independent axes (Impact, Ease), not a conceptual quadrant-label variant. This is corpus-grounding evidence for blk.two-by-two-matrix.001, previously an engineered block with zero corpus occurrences.'
+      - 'The 3 orange-highlighted points (C, I, J) cross-reference directly to the 3 selected-segment cards (sec-selected-segments) via matching circled-letter badges — an annotation-layer-style link between the two sections.'
+  - section_id: sec-selected-segments
+    section_name: 'Selected segment detail cards'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third (lower, upper part)'
+    section_purpose: 'Detail why each of the 3 matrix-selected segments (Manufacturing, Logistics & Cold Storage, Data Centres) fits ReNew''s offering.'
+    expected_content_type: '3 solid dark-green cards, each icon + circled-letter badge + heading + 3 bullet items'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'Aligned equal-size grid of exactly 3 — a clean parallel-deployment match for blk.insight-card.001; corrected from pass-1''s "framework-diagram-zone" coarse label (these are cards, not a geometric diagram).'
+      - 'Circled letter badges (C, I, J) match the matrix''s highlighted points one-to-one — see sec-impact-ease-matrix.'
+  - section_id: sec-where-to-tap-markets
+    section_name: 'Where to Tap & adjacent markets'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third (lower, bottom part)'
+    section_purpose: 'Extend the segment selection with specific geographies and adjacent market categories sharing the same BES/EMS requirement profile.'
+    expected_content_type: 'small India map icon + 2 highlighted green callout boxes ("Where to Tap", "Data processing...") + a 3-item arrow-bulleted list of adjacent markets'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s "insight-card" coarse label: this is a mixed text/list zone, not a card grid.'
+  - section_id: sec-new-focus-tab
+    section_name: 'New Focus vertical tab'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: recommendation
+    relative_position: 'right-edge (full-height vertical ribbon)'
+    section_purpose: 'Flag the slide''s bottom-line focus area (Data Centers & Similar Markets) as a persistent edge label.'
+    expected_content_type: 'rotated (vertical) text on a solid green ribbon along the full right edge'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Unusual placement (vertical right-edge ribbon rather than a bottom box) for an executive-takeaway — functions as a persistent margin label rather than a closing statement.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top-left title + full-width claim subtitle; upper band splits into "Focus on industrial/MSME clusters" (left half, Why-this-move/Why-now sub-columns) and "Growth Strategy" (right half, 4 pillar columns); lower band = "MSME Segment Selection" spanning full width: methodology text + scoring-criteria lane (left quarter), the plotted Impact-Ease matrix (center), and 3 selected-segment cards plus Where-to-Tap detail (right third); a vertical "New Focus" ribbon runs the full height of the right edge; a Step 1 | Step 2 labeled footer bar spans the bottom.'
+  reading_flow: 'Title -> claim subtitle -> Focus rationale (left) alongside Growth Strategy pillars (right) -> MSME Segment Selection: methodology and scoring criteria (left) feeding the matrix (center) feeding the 3 selected-segment cards and adjacent-market detail (right) -> New Focus tab.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (banners, selected-segment cards, New Focus ribbon)' }
+    - { hex: '#F0F0F0', name: 'light grey (page background wash behind the upper-band panels)' }
+    - { hex: '#DCE8F2', name: 'pale blue ("Why this move?"/"Why now?" sub-chips)' }
+    - { hex: '#F5A623', name: 'orange (highlighted matrix data points C, I, J)' }
+    - { hex: '#E8F5E0', name: 'pale green (score bars, callout boxes, footer bar)' }
+    - { hex: '#FFFFFF', name: 'matrix plot background' }
+  font_tendencies: 'Sans-serif throughout; bold green for section headers and key lead phrases; bold black for criterion names; plain grey/black body text; light-grey circular data-point labels on the matrix.'
+  spacing_rhythm: 'Denser grey-washed panel backgrounds in the upper band contrast with a cleaner white lower band; consistent thin-rule borders separate all sub-panels.'
+  icon_style: 'Small flat two-tone pictograms at the foot of each Growth Strategy column (network, building, lightbulb, handshake) and inside each selected-segment card (factory, warehouse racks, server building) — same corporate icon family as p002/p003/p005/p011.'
+  chart_treatments: 'One genuine plotted scatter/quadrant chart (Impact-Ease matrix) — the deck''s first true 2x2 positioning plot with real per-item data rather than a conceptual label-per-quadrant matrix.'
+candidate_block_schemas: []
+family_hints:
+  - 'This is the strongest evidence yet in this deck for a real, data-driven 2x2 positioning matrix — worth prioritizing when re-scoring blk.two-by-two-matrix.001''s confidence.'
+  - 'Reuses the flat two-tone corporate icon family (not p010''s isometric style), consistent with the other "growth strategy" pillar slides (p008, p009, p011).'
+quality_flags: []

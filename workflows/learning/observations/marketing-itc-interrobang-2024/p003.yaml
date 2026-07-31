@@ -1,0 +1,110 @@
+observation_id: obs.marketing-itc-interrobang-2024.p003
+source_id: src.marketing-itc-interrobang-2024
+page: 3
+slide_archetype: diagnosis
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: competitive-landscape
+  rationale: 'Render-verified: primary purpose is as-is market diagnosis — a full-sentence key-message-banner ("Detailed comparison of major industry players...") frames a 5-criteria x 4-competitor benchmarking matrix, a marketing funnel exposing an awareness-to-purchase gap (only 3% conversion), and the deck''s 3 customer personas. Adding secondary_archetype: competitive-landscape because the dominant visual mass (the logo grid + criterion-row feature table) matches that archetype''s signals almost exactly ("competitor logo grids, feature tables" per taxonomy); kept diagnosis as primary since the slide''s claim (the funnel/conversion gap) is the so-what, not the competitor table itself. Pass-1 primary archetype and confidence retained; adding the secondary label is a refinement, not a disagreement.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show current position in the deck (Industry Analysis active).'
+    expected_content_type: '10-tab chevron strip, "Industry Analysis" tab in solid maroon/dark-red fill, others in lighter orange tint'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Active-tab fill color (dark maroon) differs slightly from p002''s active-tab color (rust orange) — confirms active-state contrast is achieved via a darker shade of the same hue family, not a fixed separate color.'
+  - section_id: sec-key-message
+    section_name: 'Section claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'State the so-what of the industry-analysis section as a full claim sentence.'
+    expected_content_type: 'one full sentence on a solid yellow band: "Detailed comparison of major industry players... Tailored target customer personas have been given with market review."'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine claim sentence with a so-what (previews both the competitor table and the persona section below) — correctly distinguished from a bare topic label, which would instead be slide-title.'
+  - section_id: sec-competitor-matrix
+    section_name: 'Competitor benchmarking matrix'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-two-thirds (full-height band below banner)'
+    section_purpose: 'Benchmark 4 named competitors across 5 criteria to justify the market positioning argument.'
+    expected_content_type: '5 row labels (Digital Health, USP, Type of Content, Campaigns and Major Posts, Key Insights) x 4 competitor columns (Mangaldeep, Cycle, Zed Black, Phool), each cell holding logo+follower-counts, bullet text, campaign images/hashtags, or a dashed-border key-insight callout'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dotted red rule lines separate every row and column — a distinct grid-line treatment from the dashed-orange separators used on p002; both function as zone dividers.'
+      - 'Bottom "Key Insights" row cells are dashed-border callout boxes matching blk.insight-card.001''s dashed-emphasis variant, nested inside the larger matrix rather than standing alone.'
+      - 'This is a genuine data table with row/column structure, correctly kept out of chart-zone (no axes/bars/lines present).'
+  - section_id: sec-market-funnel
+    section_name: 'Marketing funnel / conversion gap'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Visualize the drop-off from brand awareness to purchase to justify the diagnosis that awareness exists but conversion is weak.'
+    expected_content_type: 'chip header "Market Overview" + "Marketing Funnel" label + 4-tier tapering funnel graphic (Awareness/Consideration/Conversion/Loyalty) + oval "~3%" conversion badge + dashed-border insight note'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.funnel-diagram.001
+      - blk.stat-ring-badge.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Funnel is a genuine 4-tier tapering trapezoid stack with a warm brown-to-red gradient — a strong second corpus occurrence for blk.funnel-diagram.001 (previously single-sourced from src.test2 p6); this instance uses gradient fill rather than solid single-hue tiers, a variant worth noting for that block''s confidence re-evaluation.'
+      - 'The "~3%" oval badge matches blk.stat-ring-badge.001''s "colored-outline ellipse around big numeral" variant exactly.'
+  - section_id: sec-customer-persona
+    section_name: 'Customer persona trio'
+    section_archetype: persona-card
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Restate the deck''s 3 target personas with named individuals, ages, and behavior/need detail, deepening the segmentation first shown on p002.'
+    expected_content_type: 'chip header "Customer Persona" + 3 rows, each a circular orange-tinted portrait photo + name/age/role + a bordered Behavior/Need text box'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same 3 segments as p002''s sec-segmentation (Homemaker/Professional/Religious), now individually named (Manohari 32, Nikhil 36, Sundaram 74) with structured Behavior/Need fields — confirms this is a recurring, elaborating persona set rather than a one-off.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav chevron strip | banner: full-width yellow key-message sentence | left-two-thirds: 5x4 competitor comparison matrix (chip header) | right-third-upper: market-overview chip + marketing funnel + conversion stat badge | right-third-lower: customer-persona chip + 3 persona rows'
+  reading_flow: 'nav -> yellow claim banner -> left-to-right/top-to-bottom through the competitor matrix -> right column funnel (awareness->conversion gap) -> right column personas'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#B5451D', name: 'burnt orange (chip headers, matrix header bar)' }
+    - { hex: '#7A1F12', name: 'dark maroon (active nav tab, some header fills)' }
+    - { hex: '#F2C230', name: 'yellow (key-message banner fill)' }
+    - { hex: '#CC2A1E', name: 'dotted-red rule lines (matrix grid separators)' }
+    - { hex: '#FFFFFF', name: 'white cell backgrounds' }
+  fonts:
+    - 'bold sans-serif all-caps for chip/section headers and row-label column'
+    - 'regular sans-serif bullets for cell body text; bold for hashtag campaign names and key figures'
+  spacing_rhythm: 'tight matrix grid with thin dotted rule lines; right column has more breathing room around the funnel and persona cards'
+  icon_style: 'brand social-platform glyphs (Instagram, Facebook, YouTube icons in black circles) used as data labels, not decorative icons'
+  chart_treatments: 'one tapering funnel diagram (gradient-filled) as the only non-tabular data visualization; no bar/line/pie charts'
+candidate_block_schemas:
+  - 'Dotted-red-rule 5x4 benchmarking matrix with nested dashed-border insight cells — a compound of comparison-criterion-row + insight-card; no single existing block captures the whole matrix, recording as a candidate compound pattern to watch for reuse.'
+family_hints:
+  - 'Second occurrence of blk.funnel-diagram.001 in this deck/corpus, now with gradient fill instead of solid hue — family variation to capture at synthesis.'
+  - 'Second occurrence of blk.stat-ring-badge.001''s oval-outline variant.'
+  - 'Persona set (Homemaker/Professional/Religious) recurs verbatim from p002 with added individual names/ages — confirms a deck-wide standing persona library rather than one-off content.'
+quality_flags:
+  - very-dense

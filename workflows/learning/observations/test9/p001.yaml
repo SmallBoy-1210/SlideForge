@@ -1,0 +1,129 @@
+observation_id: obs.test9.p001
+source_id: src.test9
+page: 1
+slide_archetype: executive-summary
+classification:
+  confidence: 0.72
+  classified_by: haiku-pass1
+  secondary_archetype: diagnosis
+  rationale: '"Recap - Round 1 submission" condenses the prior deck''s whole argument (customer, journey problems 1-4, strategy, three ideas); heavy diagnosis content (phygital-gap journey analysis) is the runner-up purpose.'
+sections:
+  - section_id: sec-slide-title
+    section_name: "Recap - Round 1 submission title banner"
+    section_archetype: slide-title
+    parent_slide_archetype: executive-summary
+    relative_position: top-band
+    section_purpose: Names the slide as a recap of the team's Round 1 submission, orienting the reader before the condensed recap content.
+    expected_content_type: short kicker/title phrase
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Full-width rounded-pill purple banner, centered white bold text, thin orange rule spans the full canvas width just below it."
+  - section_id: sec-target-customer-persona
+    section_name: Target Customer / Intent-to-buy profile
+    section_archetype: persona-card
+    parent_slide_archetype: executive-summary
+    relative_position: left-third
+    section_purpose: Summarizes the target customer segment (behavioral and demographic traits) that grounds the rest of the recap.
+    expected_content_type: labeled icon list of traits + short behavioral bullet clusters (2-3 lines each)
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "No portrait/photo; icon + short trait label pairs stacked vertically inside a purple-bordered box (\"Target Customer\") followed by an unboxed \"Intent to buy\" behavior sub-list."
+  - section_id: sec-journey-maps
+    section_name: Fashion & Cosmetics phygital-gap journey maps
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: executive-summary
+    relative_position: center
+    section_purpose: Diagnoses the offline-vs-online experience gap ("phygital gap") across the two product categories that motivates the strategy below.
+    expected_content_type: dual-line node-and-connector journey diagram (offline row / online row) with vertical gap markers and stage labels
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Repeats exactly twice: one row for \"Category: Fashion & accessories\", one for \"Category: Cosmetics\"; each pink category tag anchors its diagram."
+      - "Highlighted red-outline callout boxes mark the specific journey stages the ideas below will address."
+  - section_id: sec-problem-callouts
+    section_name: Problem 1-4 diagnosis boxes
+    section_archetype: insight-card
+    parent_slide_archetype: executive-summary
+    relative_position: right-third
+    section_purpose: States the discrete customer problems uncovered by the journey diagnosis, feeding directly into the strategy statement.
+    expected_content_type: purple label pill ("PROBLEM n") + 2-3 line prose explanation
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Problems 1-3 sit beside the Fashion journey row; Problem 4 sits beside the Cosmetics row."
+  - section_id: sec-strategy-banner
+    section_name: Strategy statement
+    section_archetype: key-message-banner
+    parent_slide_archetype: executive-summary
+    relative_position: bottom-strip
+    section_purpose: States the single unifying takeaway ("so-what") that ties the diagnosis to the three ideas below.
+    expected_content_type: one-sentence claim, full width
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Same rounded purple-pill banner treatment as the slide title, reused as a mid-page divider/claim."
+  - section_id: sec-idea-preview-chips
+    section_name: IDEA 1/2/3 preview badges
+    section_archetype: insight-card
+    parent_slide_archetype: executive-summary
+    relative_position: bottom-strip
+    section_purpose: Previews the three solution ideas that the following slides will each pitch in detail.
+    expected_content_type: "purple \"IDEA n\" pill + pink name pill + small themed icon"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 3 chips (Myntra E-Wardrobe, Myra AI-Lifestyle Influencer, Augmented Reality Virtual Makeup), evenly spaced along the bottom edge."
+  - section_id: sec-brand-logo
+    section_name: Myntra logo mark
+    section_archetype: logo-strip
+    parent_slide_archetype: executive-summary
+    relative_position: bottom-right
+    section_purpose: Brand attribution watermark.
+    expected_content_type: single small logo mark
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >
+    top-band: title pill. Below the orange rule: left-third target-customer/persona
+    panel; center holds two stacked journey-map rows (Fashion, then Cosmetics), each
+    flanked on the right by problem-callout boxes. bottom-strip: strategy banner over
+    a row of 3 idea-preview chips. bottom-right corner: small logo.
+  reading_flow: "top title -> left persona context -> center journey diagnosis read top-to-bottom with right-hand problem call-outs read alongside each row -> bottom strategy claim -> idea preview chips left-to-right."
+  density: dense
+token_readings:
+  dominant_colors:
+    - hex: "#5B2C8C"
+      name: deep purple (title pills, diagram nodes, problem-label pills)
+    - hex: "#EC1279"
+      name: myntra pink/magenta (category tags, online-journey markers)
+    - hex: "#FFFFFF"
+      name: white canvas
+    - hex: "#D98F35"
+      name: thin gold/orange header rule (approx)
+    - hex: "#1A1A1A"
+      name: near-black body text
+  font_tendencies: "Sans-serif throughout (Segoe UI/Calibri-like); bold white text on purple pill banners; regular-weight dark body text; italic used for behavioral/emphasis phrases (\"Intent to buy\", \"Does not apply makeup regularly\")."
+  spacing_rhythm: "Tight, dense grid with thin horizontal rule separating header from body; consistent small-padding boxes for problem callouts; vertical rhythm driven by the two stacked journey rows."
+  icon_style: "Small flat, multi-color line/glyph icons (pin, person, phone, mobile-notification) inside the persona list; no icon fills or shadows."
+  chart_treatments: "Custom dumbbell/dot-and-line journey diagrams (not native charts) with dashed vertical connectors labeled \"phygital gap\"; no bar/pie/line charts on this slide."
+candidate_block_schemas:
+  - "Purple rounded-pill title/claim banner: full-width, centered white bold text — reused for both slide title and mid-page strategy statement."
+  - "Pink \"Category: X\" tag chip, top-left of a content group, rounded rectangle."
+  - "Dual-line (offline/online) node-and-connector journey map with vertical dashed \"gap\" indicators and a red-outline highlight box on the stage under diagnosis."
+  - "Purple label pill + prose problem callout box, stacked in a right-hand column."
+  - "IDEA badge chip: purple \"IDEA n\" pill + pink name pill + small themed icon, bottom row."
+family_hints:
+  - "Myntra brand system: deep purple + magenta two-tone accent palette on white canvas, rounded-pill banners, thin gold/orange rule under the header — consistent across the whole test9 deck."
+  - "Diagram-heavy family: uses bespoke node-and-connector diagrams rather than native bar/line/pie charts for journey and gap visualization."
+quality_flags: []

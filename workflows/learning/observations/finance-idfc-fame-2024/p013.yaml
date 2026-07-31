@@ -1,0 +1,96 @@
+observation_id: obs.finance-idfc-fame-2024.p013
+source_id: src.finance-idfc-fame-2024
+page: 13
+slide_archetype: appendix
+classification:
+  confidence: 0.89
+  classified_by: haiku-pass1
+  rationale: '"APPENDIX (3/4): E-Way Bill Integration and NETC FAStag API Flow" showing technical system documentation with process diagrams and flowcharts. Dense backup technical detail.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Appendix 3/4 combined title for E-Way Bill/FASTag integration and NETC API flow'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Labels this appendix page as covering two linked technical topics: current E-Way Bill/FASTag/RFID/Vahan integration practice, and the NETC FASTag API settlement flow.'
+    expected_content_type: 'single-line bold italic white caps headline on a full-width dark maroon banner, with a pipe (|) separating the two sub-topics named on this page'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dark maroon/red banner background (~#7A1B2E) spans the full canvas width; bold italic white sans-serif caps text; identical banner treatment recurs on every appendix page in this deck (p011-p014).'
+  - section_id: sec-eway-bill-integration-diagram
+    section_name: 'E-Way Bill/FASTag/RFID/Vahan integration framework'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: 'left-two-thirds (upper, above process band)'
+    section_purpose: 'Documents how E-Way Bill data links to FASTag, RFID check-posts, and the Vahan database, and what stakeholder benefits that integration produces.'
+    expected_content_type: 'labeled system diagram: 4 colour-coded category cards (E-Way Bill, FASTag, RFID, Vahan) with icons, feeding via 4 orange/grey/blue arrow-funnel statements into a 4-tier benefit pyramid (from ''Win-Win-Win for all stakeholders'' down to ''Detection of recycling, bill trading & other frauds''), plus a small API icon and a green ''Officer''s Portal & Mobile App'' icon'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Category cards are colour-keyed (orange/green/yellow/blue) and reused as the visual key for the whole diagram; the funnel arrows and benefit-pyramid tiers reuse the same colour system to pair each process step with its resulting benefit.'
+      - 'This diagram carries third-party branding (National Tax Market, NIC) rather than deck-native styling — treat as sourced reference material, not a house-style template.'
+  - section_id: sec-netc-api-diagram
+    section_name: 'NETC FASTag API settlement flow diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: 'right-third (upper, above process band)'
+    section_purpose: 'Explains the current clearing-and-settlement message flow between acquirer bank, NETC switch, EGCS, issuer bank, toll plaza, settlement bank, and the tag owner.'
+    expected_content_type: 'boxed network diagram: labeled entity boxes (Online Switch & Mapper / NETC, ETC Global Clearing and Settlement / EGCS) connected by bidirectional arrows to pictogram nodes (Acquirer Bank, Issuer Bank, Toll Plaza System, Settlement Bank, Tag Owner), with two inline caption boxes explaining transaction timing and fund-transfer instructions'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Entity icons use a single-colour navy line-art pictogram style, distinct from the flat multicolour icon style used in the left-hand diagram and in the bottom process band.'
+      - 'Section header (''NETC FASTag API'') sits on its own dark maroon strip matching the slide-title banner style, visually separating this sub-panel from the left diagram.'
+  - section_id: sec-fastag-process-band
+    section_name: 'Current FASTag toll-payment consumer process'
+    section_archetype: implementation-step
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-strip (full-width, roughly 40% of canvas height)'
+    section_purpose: 'Walks through the end-to-end steps a consumer follows today to purchase, activate, and use FASTag for automatic toll payment, including account notifications.'
+    expected_content_type: 'full-width strip under its own maroon header (''THE CURRENT FASTAG SYSTEM FOR TOLL PAYMENT''), divided by dashed vertical red rules into sequential groups of 2-3 green-checkmark bullet steps, illustrated with a car-at-tollbooth line drawing and two annotated phone-app screenshots'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Steps use green circular checkmarks rather than numbered badges, so the sequence signal is the dashed vertical dividers plus left-to-right reading order rather than explicit numbering — a weaker implementation-step signal than the deck''s main-body execution-plan pages, but still the closest taxonomy fit.'
+      - 'Two of the four sub-groups substitute a phone-UI screenshot for plain bullet text, echoing the product-mockup treatment used on p012; this band blends implementation-step and product-mockup, but checklist text dominates, so implementation-step is kept as primary.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width dark maroon title banner across the top. Below it, an upper zone split roughly 60/40: left block is the E-Way Bill/FASTag/RFID/Vahan integration framework (card row + funnel + benefit pyramid + two icons); right block is the NETC FASTag API network diagram under its own maroon sub-header, separated from the left block by a vertical red dashed rule. Beneath both, a full-width pale-blue process band (own maroon sub-header ''THE CURRENT FASTAG SYSTEM FOR TOLL PAYMENT'') split into four dashed-line sub-groups mixing checklist text, a car/tollbooth illustration, and two phone-UI screenshots. A thin maroon footer strip at the very bottom carries ''Team Reinvention Crew'' (left) and ''IIM LUCKNOW'' (right); this footer is deck-wide chrome, not treated as its own section.'
+  reading_flow: 'Title banner, then left-to-right across the upper zone (E-Way Bill integration diagram, then NETC API diagram), then left-to-right across the bottom process band, then footer.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - hex: '#7A1B2E'
+      name: 'dark maroon/red (title banners, section sub-headers, footer strip)'
+    - hex: '#F5821F'
+      name: 'orange (E-Way Bill category card, funnel-arrow accents)'
+    - hex: '#FFD966'
+      name: 'yellow (RFID category card)'
+    - hex: '#3B6FBB'
+      name: 'blue (Vahan category card, network-diagram arrows)'
+    - hex: '#7DC142'
+      name: 'green (FASTag category card, checkmark icons, Officer''s Portal icon)'
+    - hex: '#DCEEF9'
+      name: 'pale blue background fill behind the bottom process band'
+    - hex: '#1F3B70'
+      name: 'navy line-art (NETC/EGCS entity pictograms)'
+  font_tendencies: 'Bold italic white sans-serif caps for banner titles (deck-wide signature); bold black sans-serif labels inside diagrams; small regular-weight captions for fine print inside the NETC panel.'
+  spacing_rhythm: 'Dense, low-whitespace layout organized into hard-edged card/box grids rather than open spacing; dashed vertical rules are the primary rhythm device segmenting the bottom process band into repeating step groups.'
+  icon_style: 'Mixed icon styles by panel: flat multicolour pictograms in the left diagram and process band (truck, FASTag logo, RFID waves, checkmarks), single-colour navy line-art institutional pictograms (bank, tollgate, car) in the NETC panel.'
+  chart_treatments: 'No bar/line/pie charts on this page; both diagram panels are custom framework/network illustrations (funnel-into-pyramid on the left, box-and-arrow system architecture on the right), sourced from third-party technical material rather than deck-native chart templates.'
+candidate_block_schemas:
+  - 'Four-card colour-coded category row feeding a funnel-arrow list (E-Way Bill/FASTag/RFID/Vahan pattern).'
+  - 'Stacked benefit pyramid converting process arrows into ranked outcome statements (''Win-Win-Win'' down to fraud detection).'
+  - 'Bank/entity network diagram block: labeled process boxes plus bidirectional arrows to pictogram nodes, with inline instruction captions (compare to p012''s card-anatomy annotated-diagram block).'
+  - 'Dashed-divider checklist-with-mockup band: repeating step groups mixing green-check bullets with either line-art illustration or phone-UI screenshots.'
+family_hints:
+  - 'Dark maroon banner plus bold italic white caps title treatment is consistent across all four appendix pages (p011-p014) and distinct from the main-body slide-title styling seen earlier in the deck.'
+  - 'Green circular checkmark and green accent-icon system recurs across FASTag illustrations in both p012 and here, suggesting a shared icon family for FASTag/checklist content.'
+  - 'Phone-mockup screenshots appear again here (as in p012''s product-mockup section), reinforcing a deck-wide reliance on third-party/reference screenshots rather than an in-house UI-mockup block.'
+quality_flags:
+  - 'appendix'

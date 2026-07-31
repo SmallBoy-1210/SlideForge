@@ -1,0 +1,71 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p012'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 12
+slide_archetype: 'appendix'
+classification:
+  confidence: 0.78
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'ui-wireframe'
+  rationale: 'Verified against the render: title reads "VR Used by Pinterest (Appendix)"; the body is a left-to-right sequence of three smartphone-mockup screens walking through Pinterest''s own AR feature (search results -> product page with a "Try in your space" button -> live AR camera view with a "Tap to place" prompt and a pinned product-summary card). Pass-1''s appendix call and rationale ("supports competitive technology showcasing rather than core deck argument") hold up: the explicit "(Appendix)" label and the fact that this is reference material for a competitor''s capability (feeding the AR "Way Forward" idea on p009), not the team''s own pitch, both point to appendix as the primary communicative purpose. However the content itself -- multiple device-frame screens in sequence with feature names attached to each screen rather than to an argument -- is now a textbook match for the newly-promoted (2026-07-26) ui-wireframe archetype, which the taxonomy explicitly notes is not domain-restricted; recording it as a secondary signal here. Note the render is noticeably cleaner and more generously spaced than the "reduced design care" the appendix definition implies (compare p011''s raw pasted charts), so the appendix fit rests more on the labeling and backup-reference purpose than on a density/quality signal.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-left'
+    section_purpose: 'Identifies the slide as backup material illustrating Pinterest''s AR/VR "try before you buy" feature and flags it as appendix content.'
+    expected_content_type: 'bold purple single-line heading, "(Appendix)" suffix'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo'
+    section_name: 'Competition logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-right corner'
+    section_purpose: 'Persistent competition/brand identification carried onto backup slides.'
+    expected_content_type: 'Asian Paints "Canvas 2022" competition logo lockup'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-mockup-flow'
+    section_name: 'Pinterest AR feature screen flow'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'center, spanning full body width'
+    section_purpose: 'Walks through Pinterest''s AR "try in your space" feature screen by screen as competitive-technology evidence for the deck''s AR "Way Forward" idea.'
+    expected_content_type: 'three vertical phone-frame mockups in left-to-right sequence, each a full native app screen with real UI chrome'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Screen 1: chair search-results grid with an Explore/Shop toggle and bottom nav bar.'
+      - 'Screen 2: single product-detail page (Juno Chair, price range, brand, rating) with a "Try in your space" AR button overlaid on the product photo.'
+      - 'Screen 3: live AR camera view placing the product in a real room via a "Tap to place" prompt and confirm button, with a pinned bottom product-summary card.'
+      - 'All UI text, icons, and chrome are Pinterest''s native app styling, not the deck''s house font or icon set.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top-left: bold purple slide title "VR Used by Pinterest (Appendix)". Top-right corner: Asian Paints "Canvas 2022" competition logo. Body: one full-width pink rounded-rectangle background panel holding three vertical smartphone-mockup frames in left-to-right sequence -- (1) chair search-results screen with an Explore/Shop toggle and a grid of product cards; (2) a single product-detail screen (Juno Chair) with a "Try in your space" AR button overlaid on the product photo, plus Visit/Save buttons and expandable Product-details/Shop-similar rows; (3) a live AR camera view placing the chair on a real rug via a "Tap to place" prompt and confirm button, with a small pinned product-summary card at the bottom. Bottom-left: thin purple decorative wave.'
+  reading_flow: 'Title first, then left-to-right across the three phone screens, following the app''s own search -> product page -> AR-placement flow.'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - '#6B2FBF purple (title text)'
+    - '#F9D6E3 light pink (background panel fill)'
+    - '#000000 black (phone chrome, native UI text and icons)'
+    - '#1877F2 blue (Pinterest "Visit" button, verified badge, AR tap-to-place button)'
+    - '#FFFFFF white (phone screen backgrounds, card fills)'
+  font_tendencies: 'Slide title in bold sans-serif purple; embedded phone-screen UI text retains Pinterest''s own native app typography (sans-serif, mixed weights for prices/names) rather than the deck''s house font.'
+  spacing_rhythm: 'Three evenly-spaced, equally-sized phone frames centered within one wide pink background panel with generous side and top margins.'
+  icon_style: 'Native Pinterest app iconography (bottom nav glyphs for home/search/add/message/profile, an AR-cube badge, share/save glyphs) reproduced verbatim from the real product, not the deck''s own icon set.'
+  chart_treatments: 'None; content is a screenshotted product UI, not a chart or data visualization.'
+candidate_block_schemas:
+  - 'Three-phone-frame sequential product-mockup-flow block on a solid pastel background panel, each frame a full app screen with native UI chrome.'
+  - 'Small pinned product-summary card (thumbnail plus price, name, and brand) anchored to the bottom edge of a phone-mockup frame.'
+family_hints:
+  - 'Solid pastel-pink full-bleed background panel behind the mockups is a distinct treatment versus the plain-white background used on the sibling appendix page p011 (render-verified this batch) -- suggests per-topic accent-color choices within this deck''s appendix section rather than one fixed appendix palette.'
+  - 'Purple decorative bottom-edge wave recurs as a page-corner ornament across appendix pages in this deck (also present on p011).'
+  - 'Matches the newly-promoted ui-wireframe / product-mockup pattern (sequential annotated device screens) documented elsewhere in the corpus (e.g. finance-sud-life p004/p006); worth cross-referencing when the section library''s product-mockup family entry is built.'
+quality_flags: []

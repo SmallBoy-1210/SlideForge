@@ -1,0 +1,116 @@
+observation_id: obs.strategy-unstop-talent-park.p007
+source_id: src.strategy-unstop-talent-park
+page: 7
+slide_archetype: go-to-market
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.72
+  rationale: 'pass1-content-mismatch-corrected: pass-1 grouped this with the uniform
+    "implementation" run at 0.82, but as with p003, this render has no execution
+    phases/owners/Gantt band and no explicit "Implementation Plan" header (contrast
+    p004, which does and stayed implementation). Its primary content is three
+    partnership channels (School / Educational Boards / Corporate Sponsorships),
+    an advertising creative with social-channel promotion, and a cost table split
+    across development, partnerships/outreach, and marketing/advertisement — a
+    channel-and-campaign plan for reaching a new segment, which is go-to-market''s
+    defining signal. The "Key Strategy" 2x2 (product-feature ideas for the segment)
+    is real but secondary to the channel/advertising argument, so implementation
+    is recorded as secondary rather than primary. Cost split is close to even
+    (50L dev vs. 50L partnerships+marketing), which is why confidence stays at
+    the review-required boundary rather than higher.'
+  secondary_archetype: implementation
+sections:
+  - section_id: sec-title
+    section_name: Plan 4 topic label
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: Name which segment (school students) this plan targets.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; bare topic label ("Plan 4: Unstop for School Students"), no claim sentence, so slide-title.'
+  - section_id: sec-logo
+    section_name: Unstop Talent Park corner mark
+    section_archetype: logo-strip
+    parent_slide_archetype: go-to-market
+    relative_position: top-right
+    section_purpose: Persistent competition-brand identification.
+    expected_content_type: small logo image
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-channel-row
+    section_name: Partnership channels
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'top (below title, full-width 3-column row)'
+    section_purpose: Enumerate the three institutional channels for reaching school students.
+    expected_content_type: 3 columns, each a yellow chip heading + icon illustration + 2-3 line description
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 coarse label called this option-column, but the three channels are parallel tactics, not alternatives being compared/chosen between — supporting-rationale fits the taxonomy better.'
+  - section_id: sec-key-strategy-matrix
+    section_name: Key strategy 2x2
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'center-left (large bordered box, below the channel row)'
+    section_purpose: Organize the four product-feature initiatives for the school-student segment as a quadrant grid.
+    expected_content_type: 4 equal quadrants divided by a cross-axis (no axis-end labels), each a pastel-filled box with a bold heading + icon + 2-3 line description
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.two-by-two-matrix.001
+    section_specific_rules:
+      - 'Genuine 2x2 construction: one vertical + one horizontal axis line (rendered as a double-headed orange arrow cross) forming 4 equal quadrants, one short label+description per cell — direct corpus evidence for blk.two-by-two-matrix.001''s "conceptual quadrant" variant, which had zero corpus grounding before this. No axis-end pole labels are present (unlike a true positioning grid), so this is the categorical/conceptual form, not the plotted form.'
+  - section_id: sec-advertising-creative
+    section_name: Advertising campaign and promotion channels
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'right (upper, bordered box)'
+    section_purpose: Show sample ad creatives and the social channels they''d run on.
+    expected_content_type: 2 photographic ad-banner mockups with tagline overlays + a small "Promote in" icon row (Facebook, Snapchat, Instagram, LinkedIn)
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-cost-table
+    section_name: Plan 4 cost estimate
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: right-column (lower)
+    section_purpose: Quantify the plan''s cost across development, partnerships/outreach, and marketing/advertisement, ending in a total.
+    expected_content_type: 3-row 2-column cost table with a highlighted total row
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top yellow title band with corner logo. Below: full-width 3-column channel row. Left two-thirds: dashed-border "Key Strategy" 2x2 quadrant box. Right column: dashed-border "Advertising" creative + social-icon row above a "Cost Estimate" table with total.'
+  reading_flow: 'Title, then channel row left-to-right, then down into the Key Strategy quadrant (read as 4 parallel cells, no imposed order), with the advertising and cost table read as a parallel right-column track.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#F5C518', name: 'gold title band and channel-row chip fills (deck-consistent)' }
+    - { hex: '#1F3A66', name: 'navy sub-headers ("Advertising", "Cost Estimate") and body text' }
+    - { hex: '#F2A65A', name: 'orange quadrant-axis arrows and one pastel quadrant fill' }
+    - { hex: '#FDE9D9 / #FFF6CC / #EAF3FB', name: 'pastel quadrant fills (peach/cream/blue), one per cell'}
+  fonts:
+    heading: 'sans-serif bold on gold chip fills and navy bars'
+    body: 'sans-serif regular; no inline color-emphasis convention on this page (a change from p002-p006''s orange-bold spans)'
+  spacing_rhythm: 'dense; dashed borders delineate the Key Strategy and Advertising/Cost zones from the page margin'
+  icon_style: 'flat multicolor clipart illustrations (school building, diamond badge cluster, family figures, gear/book, stairs figure, studying child) consistent with earlier pages; photographic imagery in the ad creatives'
+  chart_treatments: 'none; cost data as a table'
+candidate_block_schemas:
+  - 'First genuine 2x2 quadrant construction seen in either deck this batch — strong corpus evidence for blk.two-by-two-matrix.001''s conceptual (label-per-quadrant) variant.'
+family_hints:
+  - 'Gold/navy palette continues; orange axis-cross arrows echo the orange accent used for emphasis text elsewhere in the deck'
+  - 'This page drops the bold-orange inline-emphasis convention used in body text on p002-p006'
+quality_flags:
+  - pass1-content-mismatch-corrected

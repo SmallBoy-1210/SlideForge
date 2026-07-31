@@ -1,0 +1,82 @@
+observation_id: obs.strategy-sunpharma.p010
+source_id: src.strategy-sunpharma
+page: 10
+slide_archetype: implementation
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: T=0-5 timeline header, 8 sub-solution workstream
+    lanes grouped under 3 solution areas with phased milestones and KPIs, plus a
+    3-item implementation risk/mitigation band. Squarely implementation; no disagreement
+    with pass-1 on slide archetype.'
+sections:
+- section_id: sec-title
+  section_name: 'Roadmap topic title'
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: 'top-band, full-width'
+  section_purpose: 'Name the slide''s subject: the implementation roadmap.'
+  expected_content_type: 'two noun-phrase clauses (no finite verb/claim)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''The Way Forward'' / ''A Roadmap for Disciplined Implementation'' are noun-phrase labels with no verb/claim — flagged pass1-content-mismatch-corrected.'
+- section_id: sec-timeline-header
+  section_name: 'T0-5 timeline axis'
+  section_archetype: timeline-band
+  parent_slide_archetype: implementation
+  relative_position: 'top of the body grid, full-width header row'
+  section_purpose: 'Establish the shared time axis (T=0 through 5) that every workstream lane below is plotted against.'
+  expected_content_type: '6 time markers (T=0,1,2,3,4,5) connected by a horizontal rule with an arrowhead at the end'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-workstream-lanes
+  section_name: 'Solution-area workstream lanes'
+  section_archetype: workstream-lane
+  parent_slide_archetype: implementation
+  relative_position: 'body, full-width, majority of slide height'
+  section_purpose: 'Plot 8 sub-solutions across 3 solution areas against the shared timeline, each with phased milestones and per-phase KPIs.'
+  expected_content_type: '8 lane rows (grouped under Bloom/Integrated Ecosystem, R&D Focus, B2B Integration), each a left-to-right sequence of milestone text blocks over growing color-intensity arrow bars, with italic grey KPI captions beneath each phase segment'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.colored-cell-gantt.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Each of the 3 solution-area groups has a distinct pastel row background (peach for Bloom, pale blue for R&D Focus, pale green for B2B Integration) and a group icon (flower, microscope+checkmark, handshake-heart) in the left label column.'
+  - 'Matches blk.colored-cell-gantt.001''s task-rows x time-columns anatomy with phase-colored fills, implemented as growing-intensity arrow bars rather than plain shaded table cells — an arrow-bar variant of the Gantt idiom.'
+- section_id: sec-risk-mitigation
+  section_name: 'Implementation risks and mitigation'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: implementation
+  relative_position: 'bottom band, full-width'
+  section_purpose: 'Name the top 3 implementation risks and their mitigation actions.'
+  expected_content_type: '3 repeated units: bold ''R#'' + risk name box, paired with a grey bullet-list mitigation box'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: topic title; body: timeline header row, then 8 workstream lanes grouped into 3 color-coded solution areas; bottom band: 3 risk/mitigation pairs'
+  reading_flow: 'title, timeline header, then top-to-bottom through the workstream lanes (grouped by solution area), then left-to-right across the bottom risk band'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#C1652C (header chip / accent orange)'
+  - '#FDEBD9 (peach row band, Bloom group)'
+  - '#E4EEF5 (pale blue row band, R&D Focus group)'
+  - '#EAF3E3 (pale green row band, B2B Integration group)'
+  font_tendencies: 'bold sans-serif headers/chips; regular sans-serif milestone text with bold inline emphasis; italic small grey KPI captions'
+  spacing_rhythm: 'consistent lane-row height across all 8 workstreams; dashed blue vertical rules demarcate the T0/1/2/3/4 phase boundaries'
+  icon_style: 'one flat icon per solution-area group (flower, microscope+checkmark, handshake-heart), reused from earlier pages'' iconography'
+  chart_treatments: 'no conventional charts; the growing color-intensity arrow bar is this page''s distinctive progress-visualization device'
+candidate_block_schemas: []
+family_hints:
+- 'terracotta/peach palette and header-chip convention continue from p001-p009'
+- 'group icons (flower = Bloom, microscope = R&D, handshake = B2B) match the iconography introduced on p006-p007'
+- 'category-coded row backgrounds (peach/blue/green) used to distinguish solution areas within one dense grid'
+quality_flags:
+- pass1-content-mismatch-corrected

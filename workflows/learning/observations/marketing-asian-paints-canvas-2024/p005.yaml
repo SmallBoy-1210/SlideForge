@@ -1,0 +1,77 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2024.p005'
+source_id: 'src.marketing-asian-paints-canvas-2024'
+page: 5
+slide_archetype: 'competitive-landscape'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Competitor mapping with 2x2 positioning matrix (mass market vs premium, common vs aspirational), competitor logos/brands, revenue comparison chart, and brand details table. Clear signals of competitive positioning analysis. Verified against render: matches exactly.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Competitive landscape banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Names the slide as a mapping of the competitive landscape in Indian home decor.'
+    expected_content_type: 'short bold italic headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-positioning-matrix'
+    section_name: 'Brand positioning 2x2 matrix'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'upper body, full width'
+    section_purpose: 'Plots the full set of relevant home-decor competitors on a mass-market-to-premium axis crossed with a common-to-aspirational axis, situating Asian Paints ''Beautiful Homes'' directly on the matrix''s center point.'
+    expected_content_type: '2x2 axis grid populated with roughly 16 brand logos placed by position rather than listed in text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - '''AP BEAUTIFUL HOMES'' logo is placed exactly on the axis crosshair, a deliberate self-positioning cue distinct from all competitor logos.'
+      - 'Logos are scattered freely within quadrants rather than aligned to a strict grid, sized by importance rather than uniformly.'
+  - section_id: 'sec-revenue-chart'
+    section_name: 'FY2023 revenue bar chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'lower-left, approx 35% width'
+    section_purpose: 'Quantifies relative scale among four omnichannel Indian home-decor brands by FY2023 revenue.'
+    expected_content_type: 'simple vertical bar chart, 4 bars with value labels above each'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-omnichannel-table'
+    section_name: 'Omnichannel presence comparison table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'lower-right, approx 65% width'
+    section_purpose: 'Compares the same four brands'' online presence, offline footprint and retail-channel association side by side.'
+    expected_content_type: '4-row x 4-column table, brand logo as row label, three criteria as columns'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Row identifier is a brand logo image rather than plain text, unlike a typical comparison table.'
+      - 'Peach/tan header row distinguishes column labels from data rows.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: full-width red title banner; upper body (approx 55% height): 2x2 brand-positioning matrix spanning full width; lower body split into a revenue bar chart (left, approx 35%) and an omnichannel comparison table (right, approx 65%)'
+  reading_flow: 'top banner, then the eye scans the quadrant matrix by brand familiarity, then drops to the bottom pair of chart and table read left-to-right.'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'red-orange banner (approx #F0391A); purple section-divider bars (approx #6B2C91) matching pages 2-4'
+  accent_colors: 'purple bar-chart fill (approx #6B2C91); peach/tan table header row (approx #F5C89B)'
+  font_tendencies: 'bold italic white banner headline; bold black sans-serif axis labels (MASS MARKET/PREMIUM/ASPIRATIONAL/COMMON); regular sans-serif table body text'
+  spacing_rhythm: 'matrix zone is loosely packed with free-floating logos; bottom chart/table pairing is tightly gridded'
+  icon_style: 'no house icon set used here - brand logos themselves (in original multi-color brand identities) are the dominant visual elements'
+  chart_treatment: 'plain vertical bar chart with direct value labels above each bar, no gridlines beyond the y-axis scale'
+candidate_block_schemas:
+  - '2x2-positioning-logo-map: axis-labeled quadrant grid populated with scattered third-party brand logos sized/placed by relevance'
+  - 'revenue-bar-chart-simple: vertical bars with a numeric value label printed directly above each bar'
+  - 'criteria-table-with-logo-row-label: comparison table using a brand logo image in place of a text row label'
+family_hints:
+  - 'red banner + purple sub-header bars continue the deck-wide header convention from pages 2-4.'
+  - 'peach/tan header fill on the table echoes the same tan tone used for timeline/deliverable boxes on page 2, suggesting a single ''neutral highlight'' tan used consistently for tabular/list headers across the deck.'
+  - 'this is the first slide in the batch to use third-party brand logos as primary visual content rather than the deck''s own icon set.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected - top banner (''COMPETITIVE LANDSCAPE'') is a plain topic label, not a claim sentence, so relabeled from key-message-banner to slide-title.'

@@ -1,0 +1,139 @@
+observation_id: obs.marketing-p-g-peakathon.p004
+source_id: src.marketing-p-g-peakathon
+page: 4
+slide_archetype: go-to-market
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Marketing campaign strategy slide ''#PeakHair Campaign'' showing campaign theme and target segments for Trendsetters/Nurturers. Numbered sections: campaign personas, influencer partnerships table, gamification mechanics, financial estimates, and challenges. Clearly structured as a go-to-market campaign rollout. Render-verified 2026-07-26 by sonnet-pass2 extraction; slide-archetype agreed, no change.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Campaign name title'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'Names the campaign being detailed on this slide.'
+    expected_content_type: 'short bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 merged this with the subtitle sentence under key-message-banner; split because ''#PeakHair Campaign'' is a bare topic label, not a claim.'
+  - section_id: sec-key-message
+    section_name: 'Campaign one-line description'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'States the campaign''s purpose as a full descriptive claim sentence.'
+    expected_content_type: 'one-sentence bold-highlighted description'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-benefits-panel
+    section_name: 'Benefits checklist banner'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: go-to-market
+    relative_position: upper-band
+    section_purpose: 'States the campaign''s key strategic benefits.'
+    expected_content_type: 'icon + 3 short check-marked outcome phrases'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-campaign-personas
+    section_name: 'Step 1: Campaign theme and target-segment personas'
+    section_archetype: persona-card
+    parent_slide_archetype: go-to-market
+    relative_position: left-third
+    section_purpose: 'Introduces three named micro-personas that anchor the campaign''s creative themes.'
+    expected_content_type: 'flat illustrated avatar + name + age range + 2 trait bullets, repeated 3x'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 3 personas: Green-Driven Naina, Trendsetter Neel, Eco-Conscious Sarla.'
+      - 'Hashtag-campaign bullets, a bilingual jingle quote box, and 3 brand-colored social-channel icons (Facebook/Instagram/YouTube) are nested beneath the persona list within this same numbered zone.'
+  - section_id: sec-influencer-table
+    section_name: 'Step 2: Influencer partnership table'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: center
+    section_purpose: 'Documents the specific influencers, follower counts, and brand collaborations backing the campaign.'
+    expected_content_type: '3-column table (name / follower count / brand-logo strip)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Adjacent dashed-border callout cites an external benchmark (Olaplex influencer-driven IPO) with a small red trend-line chart.'
+  - section_id: sec-gamification
+    section_name: 'Step 3: Gamification mechanics'
+    section_archetype: implementation-step
+    parent_slide_archetype: go-to-market
+    relative_position: center-lower
+    section_purpose: 'Details the reward/challenge mechanics that drive participation.'
+    expected_content_type: 'bullets + phone app-screenshot mockup'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Phone mockup shows an app UI screenshot, giving this zone a light product-mockup flavor within an implementation-step purpose.'
+  - section_id: sec-financial-pie
+    section_name: 'Step 4: Financial estimates'
+    section_archetype: chart-zone
+    parent_slide_archetype: go-to-market
+    relative_position: right
+    section_purpose: 'Breaks down the campaign''s monthly budget by category.'
+    expected_content_type: 'pie chart with category legend'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-challenges-solutions
+    section_name: 'Step 5: Challenges and solutions row'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-band
+    section_purpose: 'Pairs each campaign risk with its mitigation across parallel columns.'
+    expected_content_type: 'challenge label (row 1) paired with a solution sentence (row 2), per column'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 3 paired columns: User engagement drop-off, Advice fatigue, Measuring success.'
+  - section_id: sec-source-footnote
+    section_name: 'Source citation line'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-strip
+    section_purpose: 'Cites the external sources used to justify the campaign plan.'
+    expected_content_type: 'tiny hyperlinked text line'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: thin header + descriptive sentence | full-width light-gray benefits banner | upper body: numbered row (1 personas left, 2 influencer table + citation box center-right) | lower body: numbered row (3 gamification bullets+phone mockup center-left, 4 financial pie right) | bottom: numbered 3-column challenges/solutions row | footer: source line'
+  reading_flow: 'top-down through header/benefits, left-to-right across the upper numbered row (1-2), then across the lower numbered row (3-4), finishing at the bottom row (5) and footnote'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#14284f navy'
+    - '#f2a900 gold/orange (number badges)'
+    - '#e8e8e8 light gray (header bands)'
+    - '#4472c4 monochrome-blue (pie chart segments)'
+  fonts: 'sans-serif; bold navy headers throughout'
+  spacing_rhythm: 'tight 3-column modular grid matching the deck''s numbered-execution-section template'
+  icon_style: 'flat cartoon avatar illustrations for personas; inline brand-logo thumbnails in the influencer table; brand-color social-channel icon badges'
+  chart_treatments: 'single pie chart in monochrome-blue segments with inline % labels; small red-line trend sparkline inside the citation callout box'
+candidate_block_schemas:
+  - 'mini-persona-avatar-card: flat illustrated headshot + bold name + age range + 2 bullet traits, stacked vertically in a repeating column'
+  - 'influencer-stat-table: 3-column table (name / follower count / brand-logo strip) with light row banding'
+  - 'brand-color-social-icon-row: small square icon badges in each platform''s brand color (Facebook blue, Instagram gradient, YouTube red)'
+family_hints:
+  - 'reuses the same numbered-execution-section template as p003, confirming a deck-wide repeatable block'
+  - 'flat cartoon avatar illustrations for named micro-personas are visually distinct from the photographic team-photo and in-store-imagery styles used elsewhere'
+  - 'dashed-border external-benchmark callout box recurs in the same position/style as on the previous initiative slide'
+quality_flags:
+  - pass1-content-mismatch-corrected

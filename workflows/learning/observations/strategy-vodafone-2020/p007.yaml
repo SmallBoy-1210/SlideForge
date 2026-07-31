@@ -1,0 +1,64 @@
+observation_id: obs.strategy-vodafone-2020.p007
+source_id: src.strategy-vodafone-2020
+page: 7
+slide_archetype: conclusion
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.96
+  rationale: Unambiguous closing slide with Thank You message, team tagline, and team
+    name attribution. Deck closer with positive forward statement and team identification.
+sections:
+  - section_id: sec-title
+    section_name: Thank-you headline
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: center
+    section_purpose: Deliver the deck''s closing valediction.
+    expected_content_type: 'short bold display text ("Thank You!")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-takeaway
+    section_name: Acrostic closing message
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'center (below title)'
+    section_purpose: Leave a memorable final message that doubles as an acrostic of the team name.
+    expected_content_type: 5-line italic sentence with bold yellow initial letters spelling "PUG"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The bold yellow letters (P, U, G) are not random emphasis — they spell the team name across the sentence, a wordplay device distinct from this deck''s usual bold-key-phrase emphasis convention.'
+  - section_id: sec-team-attribution
+    section_name: Team sign-off
+    section_archetype: team-attribution
+    parent_slide_archetype: conclusion
+    relative_position: bottom-center
+    section_purpose: Attribute the closing message to the presenting team and institution.
+    expected_content_type: 'team name (bold) + institution, plain text ("- Team PUG, IIM Lucknow")'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed red radial-gradient background, lighter glow centered on the left-of-center text block. Title, takeaway, and attribution stacked left-aligned in that same central-left zone; the rest of the canvas is empty gradient.'
+  reading_flow: 'Title, then down through the acrostic message, ending at the team attribution line.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#CC0000', name: 'bright red radial-gradient center' }
+    - { hex: '#5A0000', name: 'darker red gradient edges' }
+    - { hex: '#FFD400', name: 'bold yellow acrostic letters (P/U/G)' }
+    - { hex: '#FFFFFF', name: 'white title and body text' }
+  fonts:
+    heading: 'sans-serif bold (title)'
+    body: 'sans-serif italic, with bold yellow single-letter emphasis at line starts'
+  spacing_rhythm: 'sparse, generous surrounding negative space; text block left-of-center rather than centered'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'This closer drops the VOIS sponsor wordmark that appears on every content slide (p002-p006) — consistent with the corpus-wide pattern of dropping persistent chrome on the final slide.'
+  - 'Red radial-gradient full-bleed background echoes p001''s team-intro maroon field, giving this deck a matching red bookend pair (open/close), distinct from the unstop deck''s navy/gold bookend.'
+quality_flags: []

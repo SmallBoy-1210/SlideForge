@@ -1,0 +1,148 @@
+observation_id: obs.marketing-p-g-peakathon.p006
+source_id: src.marketing-p-g-peakathon
+page: 6
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Detailed recommendation for ''Naturals Aisle and Vending Machine'' retail initiative. Key benefits stated (convenience, brand positioning, consumer loyalty). Numbered execution sections: market research/partnership strategy, naturals aisle design, vending machine design, and financial estimates for both. Addresses operational challenges. Render-verified 2026-07-26 by sonnet-pass2 extraction; slide-archetype agreed, no change.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Initiative name title'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Names the initiative being detailed on this slide.'
+    expected_content_type: 'short bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 merged this with the subtitle sentence under key-message-banner; split because ''Naturals Aisle and Vending Machine'' is a bare topic label, not a claim.'
+  - section_id: sec-key-message
+    section_name: 'Initiative one-line description'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'States the initiative''s value proposition as a full descriptive claim sentence.'
+    expected_content_type: 'one-sentence bold-highlighted description'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-benefits-panel
+    section_name: 'Benefits checklist banner'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: upper-band
+    section_purpose: 'States the recommended initiative''s key benefits.'
+    expected_content_type: 'icon + 3 short check-marked outcome phrases'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-retail-table
+    section_name: 'Retailer outlet/footfall table'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: left-upper
+    section_purpose: 'Sizes the retail-partnership opportunity by outlet count and footfall per chain.'
+    expected_content_type: '3-column table (retailer / # of outlets / footfall Mn per month)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-partnership-steps
+    section_name: 'Partnership rollout icon captions'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: left-lower
+    section_purpose: 'Summarizes the 3-stage partnership rollout sequence beneath the retailer table.'
+    expected_content_type: 'circular icon + short caption, repeated 3x'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 3 captions: Initial Outreach & Proposal, Co-Branding & Joint Marketing Plans, Retailer Alignment & Pilot Setup.'
+  - section_id: sec-aisle-design-flow
+    section_name: 'Step 2: Natural aisle design process flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: center-upper
+    section_purpose: 'Depicts the sequential design logic of the naturals aisle from sourcing to in-aisle interaction.'
+    expected_content_type: '3 icon nodes connected by dashed arrows, each with a short caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Sequence: leaf icon (sustainable sourcing) -> bottle icon (product placement & flow) -> QR/phone icon (interactive features & education).'
+  - section_id: sec-vending-design
+    section_name: 'Step 3: Vending machine design and location'
+    section_archetype: implementation-step
+    parent_slide_archetype: recommendation
+    relative_position: center-lower
+    section_purpose: 'Details vending-machine aesthetics, placement, and product-display logic.'
+    expected_content_type: 'photo + bullets'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-financial-donuts
+    section_name: 'Step 4: Financial estimates (aisle + vending)'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: right
+    section_purpose: 'Breaks down total cost separately for the naturals aisle and the vending machines.'
+    expected_content_type: 'two donut charts with matching category legends, each with a bold central total figure'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Two donuts: Natural Aisle (Total Cost = Rs.4.3L) and Vending Machines (Total Cost = Rs.3L), same 4-category legend structure.'
+  - section_id: sec-challenges
+    section_name: 'Step 5: Challenges'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: recommendation
+    relative_position: bottom-left
+    section_purpose: 'Names the operational risks of maintaining and gaining acceptance for the retail initiative.'
+    expected_content_type: 'bulleted challenge statements, bold-lead-phrase risk names'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No separate paired mitigation column here; each bullet states the risk with only an implicit mitigation cue, the mitigation-less variant of this archetype.'
+  - section_id: sec-source-footnote
+    section_name: 'Source citation line'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: bottom-strip
+    section_purpose: 'Cites the external sources used to justify the recommendation.'
+    expected_content_type: 'tiny hyperlinked text line'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header + descriptive sentence | full-width benefits banner | body: numbered row (1 table+icon-captions left, 2 process-flow icons center-upper, 3 photo+bullets center-lower, 4 dual donut charts right) | bottom: 5 challenges bullets left | footer: source line'
+  reading_flow: 'top-down through header/benefits, left-to-right across the numbered zones, finishing at the bottom-left challenges block and footnote'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#14284f navy'
+    - '#f2a900 gold/orange (number badges)'
+    - '#4caf50 green (naturals/eco-themed icon accents)'
+    - '#4472c4 monochrome blue (donut chart segments)'
+  fonts: 'sans-serif; bold navy section headers'
+  spacing_rhythm: 'tight modular grid matching the deck''s numbered-execution-section template'
+  icon_style: 'flat teal/green duotone icons for the sourcing-to-interaction process flow, distinct from the navy icon set used elsewhere'
+  chart_treatments: 'two donut/ring charts side by side with matching legends and bold central total figures'
+candidate_block_schemas:
+  - 'icon-arrow-process-flow: 3 icon nodes connected by dashed arrows, each with a short caption beneath, depicting a sequential process'
+  - 'dual-donut-financial-comparison: two donut charts with matching category legends placed side by side to compare cost breakdowns for two related initiatives'
+family_hints:
+  - 'icon-arrow-process-flow is a distinct variant of framework-diagram-zone from the matrix-style use on p002'
+  - 'dual-donut-financial-comparison reuses the single-donut template introduced on p005, now paired'
+  - 'green accent color is introduced specifically for naturals/eco-themed content, a deliberate deviation from the deck''s core navy/gold palette'
+quality_flags:
+  - pass1-content-mismatch-corrected

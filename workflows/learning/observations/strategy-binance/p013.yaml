@@ -1,0 +1,57 @@
+observation_id: obs.strategy-binance.p013
+source_id: src.strategy-binance
+page: 13
+slide_archetype: appendix
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: research-methodology
+  rationale: 'Appendix slide containing interview and focus group summaries with discussion excerpts. Shows research methodology (interview structure, respondent profiles, questions, conclusions) but presented as appendix backup detail. Hybrid: primary is appendix (labeled/positioned); secondary is research-methodology (describes how insights were gathered). Verified against render: confirmed, no change.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Labels the slide as appendix backup material.'
+    expected_content_type: 'single-word headline (''Appendix'')'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-summary-boxes
+    section_name: 'Interview and focus-group summary stats'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (2-column row)'
+    section_purpose: 'States the scale and composition of the qualitative research behind the excerpts below.'
+    expected_content_type: 'rounded gray box: bullet stats (respondent count, gender ratio, format, behaviour), repeated 2x (Interview Summary / Focus Group Summary)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-excerpts
+    section_name: 'Discussion excerpts'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'center-bottom (2-column, spanning)'
+    section_purpose: 'Documents the detail behind each qualitative session: who was involved, what was asked, and what was concluded.'
+    expected_content_type: 'gray text column: target audience + group composition + discussion format/date/moderator + questions asked + conclusion paragraph, repeated 2x'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A full-width yellow ''EXCERPTS FROM DISCUSSIONS'' header chip separates this section from the summary boxes above - attached as this section''s header rather than a standalone section.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: ''Appendix'' title; upper row: 2 rounded gray summary boxes (Interview Summary / Focus Group Summary); yellow full-width ''EXCERPTS FROM DISCUSSIONS'' banner; lower two-thirds: 2 gray text columns detailing each discussion (young investors / aspiring professionals); no nav strip.'
+  reading_flow: 'title -> summary boxes left-to-right -> excerpts banner -> excerpt columns left-to-right, top-to-bottom within each'
+  density: dense
+token_readings:
+  dominant_colors: ['#F0B90B (excerpts banner)', '#F2F2F2 (gray summary/excerpt box fills)', '#000000 (body text)']
+  fonts: 'sans-serif; bold labels (Group Composition, Questions Asked, Conclusion) inline with regular body text, no italics or icons on this page'
+  spacing_rhythm: 'dense but orderly two-column text layout; most text-heavy slide in the deck'
+  icon_style: 'none'
+  chart_treatments: 'none - pure text/qualitative content'
+candidate_block_schemas: []
+family_hints:
+  - 'plain gray rounded-rectangle text container (no dashed border) is a distinct third container style alongside the deck''s dashed-border boxes and colored insight-card fills - worth noting for family/token synthesis.'
+quality_flags: []

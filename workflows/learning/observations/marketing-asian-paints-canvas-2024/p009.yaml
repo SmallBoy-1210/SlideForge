@@ -1,0 +1,105 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p009
+source_id: src.marketing-asian-paints-canvas-2024
+page: 9
+slide_archetype: solution-overview
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: 'Reclassified from recommendation on render review. Title reads ''IDEA 1/4: ''At
+    Home'' AI Powered VR Tools'' — a naming/kicker label, not an imperative claim sentence, and
+    the slide is explicitly the first of four parallel concept pitches (siblings on p011, p013,
+    p014 share the same ''IDEA N/4'' framing). The layout matches solution-overview''s
+    signals precisely: product/idea name, a large photoreal hero mockup of the concept in use,
+    and a pillar structure (''main attractions'' persona quotes + ''what''s in it for customer''
+    benefit tiles) rather than a chosen-option-with-rationale argument. Kept recommendation as
+    secondary because the slide does implicitly argue for adopting the idea.'
+sections:
+  - section_id: sec-idea-title
+    section_name: 'Idea name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Names concept 1 of 4 and its one-line label so it can be tracked across the multi-idea sequence.'
+    expected_content_type: 'short bold-italic title phrase with idea counter (''IDEA 1/4: ...'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'White bold italic text on full-width red-orange banner; identical treatment recurs on every ''IDEA N/4'' slide in this deck.'
+  - section_id: sec-problem-solution-chain
+    section_name: 'Problem-to-goal reasoning chain'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'upper-band (below title)'
+    section_purpose: 'Walks the reader through the customer problem, the proposed fix, the business goal, and the desired brand perception in one connected chain before the visual pitch.'
+    expected_content_type: '4 short prose boxes (problem / solution / goal / brand-feel) linked by arrow connectors'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Peach/orange boxes joined by solid yellow chevron arrows, always 4 boxes wide, spanning the full canvas width.'
+  - section_id: sec-hero-mockup
+    section_name: 'VR-in-home hero image'
+    section_archetype: hero-visual
+    parent_slide_archetype: solution-overview
+    relative_position: left-half
+    section_purpose: 'Sets the concept''s tone and plausibility with a photoreal lifestyle image rather than a UI screenshot.'
+    expected_content_type: 'full-bleed photoreal image of a customer wearing a VR headset in a living room with a wireframe design overlay'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Black-bordered rectangular frame; image is AI-generated/composited, not a real photograph, and is the single dominant focal element of the slide.'
+  - section_id: sec-main-attractions
+    section_name: 'Customer-voice quote cluster'
+    section_archetype: persona-card
+    parent_slide_archetype: solution-overview
+    relative_position: center-right
+    section_purpose: 'Voices the customer''s own reasons for being drawn to the idea, radiating from a single illustrated persona.'
+    expected_content_type: 'illustrated persona with 4 radiating first-person quote callouts under a purple section header'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Quotes are red speech-bubble shapes pointing at the persona; count observed is 4 but is content-driven, not fixed.'
+  - section_id: sec-customer-benefits
+    section_name: 'Benefit-pill row'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'lower-right (bottom-strip of right column)'
+    section_purpose: 'Closes the pitch with concrete customer-facing benefits under a ''What''s in it for customer?'' header.'
+    expected_content_type: 'icon + short caption, 3 parallel tiles in different accent colors'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Always 3 tiles; each uses a distinct flat-color background (magenta, orange, pink) with a 2-color line icon above the caption.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: idea title; upper-band: 4-box problem-solution-goal chain; left-half: hero photo; center-right: persona quote cluster under purple header; lower-right: 3-tile benefit row under purple header'
+  reading_flow: 'top-to-bottom banner then chain, then left-to-right between hero image and the stacked right column (attractions above, benefits below)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#EE3A21 (title banner red-orange)'
+    - '#F9C89A (problem-chain peach box)'
+    - '#5B1F8C (purple section headers)'
+    - '#E8443D (quote-bubble red)'
+    - '#F14FA0 (magenta benefit tile)'
+    - '#F9B233 (orange/yellow benefit tile)'
+  fonts: 'sans-serif throughout; bold italic uppercase for the title banner, regular-weight sans for body/caption text, bold for benefit captions'
+  spacing_rhythm: 'even 4-across grid in the reasoning chain; generous white padding around the hero photo; tight 3-up grid in the benefit row'
+  icon_style: 'flat 2-color vector icons in circular badges (thumbs-up/decision/star-rating), consistent with the deck''s general icon language'
+  chart_treatments: 'not applicable — no charts on this page'
+candidate_block_schemas:
+  - '4-step problem-solution-goal-benefit chain: peach boxes linked by solid yellow chevron arrows, fixed count of 4'
+  - 'persona speech-bubble quote cluster: central illustrated figure with radiating red quote callouts'
+  - '3-up benefit tile row: icon + colored-background caption, one purple section header above'
+family_hints:
+  - 'Deck-wide bold italic white-on-red-orange full-width title banner'
+  - 'Purple horizontal bars used consistently as sub-section headers (''MAIN ATTRACTIONS...'', ''WHAT''S IN IT FOR...'')'
+  - 'AI-generated photoreal hero imagery paired with cartoon-illustrated personas on the same slide'
+  - 'Idea-pitch slides (''IDEA N/4'') share this exact 5-zone composition; the paired ''Contd'' slide instead carries the process mechanism'
+quality_flags:
+  - classification-revised-sonnet-pass2

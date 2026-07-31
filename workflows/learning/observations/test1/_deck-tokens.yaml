@@ -1,0 +1,138 @@
+source_id: src.test1
+deck_token_record_id: tokens.test1
+pages_sampled: [1, 2, 3, 4, 5, 6]
+sampling_note: >
+  Small 6-page deck; all pages read (title/market-sizing p1, two dense content pages p2/p4,
+  a phased-roadmap table p3, a chart-heavy economics+policy page p5, closing/vision page p6).
+
+color_system:
+  primary:
+    hex: "#6B2FA0"
+    name: deep purple
+    usage: nav/breadcrumb strip, section header bars, column-header bars, box borders,
+      pill headers, waterfall chart bars, circled step numbers
+    seen_on: [1, 2, 3, 4, 5, 6]
+  secondary:
+    hex: "#EDE6F7"
+    name: light lavender
+    usage: card/panel fill backgrounds, table row banding tint
+    seen_on: [1, 2, 5]
+  background_strategy: >
+    White canvas base with light lavender or light gray tinted rectangular panels used to
+    group related content; purple-bordered boxes and pill/chevron headers segment zones
+    rather than full-bleed color blocks.
+  accent_colors:
+    - { hex: "#6E8B3D", name: olive green, usage: "India-specific data accent (flag color, chart bars, big-number outline); also 'Renewables'/'Green' segments and positive-value text (~15.5% IRR)", seen_on: [1, 3, 5] }
+    - { hex: "#F2B705", name: gold/amber, usage: "China-specific data accent (flag color, chart bars, big-number outline)", seen_on: [1] }
+    - { hex: "#3F4756", name: slate navy, usage: "US-specific data accent (chart bars, big-number outline)", seen_on: [1] }
+    - { hex: "#C0392B", name: red, usage: "single-item emphasis (dashed border + pointer arrow on focal India card); negative-value text (~(5)% IRR without subsidy)", seen_on: [1, 5] }
+  accent_usage_pattern: >
+    Accent color is assigned per data-category (one color per country/entity being compared)
+    rather than as one fixed "brand accent" - meaning differs slide to slide (India=green on
+    p1, but green also = "Renewables"/positive on p3/p5). Red is reserved purely as a
+    call-out/emphasis device, never a standing brand color. This is an ad hoc data-color
+    convention, not a fixed semantic palette.
+  competition_vs_team_brand_split: >
+    No visible team or institution logo/wordmark anywhere in the deck; the presenting entity
+    is an anonymized placeholder ("XYZ Ltd"), confirming this is a case-competition
+    submission using a generic/team-chosen purple theme, not a real client or institutional
+    brand system. Real third-party brand logos appear only as reference content (competitor
+    and partner logos, native colors, unstyled) - not part of the deck's own palette.
+    Flag as family-level candidate, not shared-token material, until corroborated by other
+    decks.
+
+typography:
+  family_guess: >
+    Single generic corporate sans-serif throughout (closest guess: Arial/Calibri-class
+    geometric sans); no serif anywhere observed.
+  weight_size_hierarchy: >
+    High contrast: bold black action-title (~24-28pt, 1-2 lines) > white bold section/column
+    header-bar labels (~13-15pt) > black regular body/label text (~10-12pt) > italic
+    caption/sub-label text for units or as-of dates (e.g. "(in '000)", "(As of 2021)") >
+    extra-bold oversized numerals for big-number stat callouts.
+  action_title_style: >
+    Full-sentence "so-what" headline in near-black charcoal, sentence case, sits directly
+    under the nav strip and above a thin purple horizontal rule on every content page
+    (pp1-5); closing page 6 uses a similar bold sentence-case headline but without the nav
+    strip/rule pairing.
+  label_style: >
+    Section/column headers rendered as white bold text on solid purple bars or purple
+    rounded pills; consistent across pp2-6.
+  text_density: dense - slides favor packed labeled boxes and multi-column tables over prose;
+    minimal running text, mostly short labels, numbers, and terse bullet phrases.
+  seen_on: [1, 2, 3, 4, 5, 6]
+
+spacing_structure:
+  margin_discipline: consistent slim outer margins; content pinned to a shared left/right
+    edge across all sampled pages.
+  grid_tendency: >
+    Explicit multi-column grids per page, tailored to content: 4-col grid on p1 (3 country
+    cards + right-third rationale column), 2-col + process-flow on p2, 8-col
+    year-timeline/row-table on p3, 4-col design-element table on p4, 4-col metrics +
+    5-tile icon grid on p5, 3-col pillar layout on p6. No single fixed column count reused
+    verbatim, but each page's grid is internally rigorous.
+  alignment_rigor: high - box edges, column headers, and icon rows align to shared column
+    guides within each page; bordered containers (solid and dashed) are used deliberately
+    to group and separate zones.
+  whitespace_character: low - dense, box-and-border-heavy layouts typical of a
+    case-competition finalist deck; little breathing room, many nested bordered panels.
+  wayfinding: >
+    5-segment chevron breadcrumb nav strip at the very top of every content page (pp1-5),
+    current section highlighted in darker purple/bolder white text; page number bottom-left
+    on all 6 pages. Nav strip is dropped on the closing page (p6) - a deliberate structural
+    exception for the "vision/conclusion" page type.
+  seen_on: [1, 2, 3, 4, 5, 6]
+
+iconography:
+  style: predominantly black line/outline icons, thin uniform stroke weight, flat
+    (non-filled, non-3D) - consistent with a generic downloaded icon set (Noun
+    Project/Flaticon-style), not custom-drawn.
+  source_guess: stock line-icon library (uniform stroke, generic subjects: plug, phone,
+    car, shield, wallet, handshake, target, gear-network) rather than office-default clip art.
+  usage_pattern: >
+    Icons illustrate process steps, app features, stakeholder types, and protocol/
+    infrastructure concepts (pp2, 3, 4, 6); purple-outlined circled numerals (1,2,3,4...)
+    used for numbered lists/step sequences (pp1, 4, 6).
+  inconsistencies:
+    - "p5's policy-recommendation icon row uses flat multi-color icons (colored coins/hand, certificate, medal, pin, checkmark) that break from the black-line-icon convention used everywhere else."
+    - "pp1-2 use real third-party brand/partner logos (Tata, Tata Power, Volvo, Mahindra, Ola, Uber, E-Trio, Swiggy, Cafe Coffee Day, Subway, Statiq, Fortum) as content, in native multi-color branding, alongside the deck's own monochrome icon set - a deliberate mixed-source pattern rather than a drafting error, but it means iconography is not visually uniform across the deck."
+  seen_on: [1, 2, 3, 4, 5, 6]
+
+chart_treatment:
+  chart_types_seen:
+    - "grouped vertical bar chart (p1): 3 solid historical-year bars + 1 hashed/diagonal-pattern projected-year bar per country, one chart per entity"
+    - "segmented horizontal proportion bars (p3): reused 3x for 'Innovators/Green/Cost' persona mix and 'Fossil Fuels + Renewables' / 'Fuel Supply + EV Charging' splits"
+    - "waterfall/bridge chart (p5): solid purple bars showing contribution buildup (Fuel pump -> Inc. margin -> Charging point)"
+    - "big-number stat callouts (pp1, 5): oversized numeral in a colored-outline ellipse (p1) or plain colored text block (p5, e.g. IRR figures)"
+  labeling_style: direct data labels on/above bars and segments; no visible axis gridlines
+    or tick marks; minimal chart chrome.
+  color_usage_in_data: >
+    Color differentiates categories/entities (one accent per country, or green=renewable/
+    positive vs gray=fossil/cost), not a sequential or single-brand-color scheme; the future/
+    projected data point is distinguished by a hatch/diagonal-pattern fill rather than a
+    different color, which is a fairly distinctive labeling habit for this deck.
+  annotation_habits: sparing - a single red arrow used once (p1) to call out India's EV-sales
+    growth trend; otherwise charts are unannotated beyond direct value labels.
+  seen_on: [1, 3, 5]
+
+consistency_score: 0.85
+consistency_rationale: >
+  Strong, deliberately repeated structural system across pp1-5: identical 5-tab breadcrumb
+  nav strip, purple header-bar/rule pairing under the action-title, page numbering, and a
+  purple/lavender palette applied uniformly to structural chrome (headers, borders, step
+  numerals). Deductions for: (a) the closing page (p6) drops the nav strip - a plausible
+  intentional exception rather than a defect, but it does break strict uniformity; (b)
+  iconography mixes a consistent black-line icon set with colorful flat icons (p5) and
+  unstyled third-party brand logos (pp1-2); (c) accent-color meaning for chart/data color is
+  reassigned per slide (green = India on p1, green = "Renewables"/positive on p3/p5) rather
+  than following one fixed data-color legend. These are all evidence-weakening for
+  cross-deck token extraction but do not indicate a sloppy or unplanned deck - the core
+  navigation/title/palette system is very consistently executed.
+
+character_sketch: >
+  A purple/violet-themed, dense, box-and-grid-heavy case-competition deck with a signature
+  5-tab breadcrumb nav strip and bold "so-what" action-titles on every content page; data
+  color is assigned per entity/category rather than fixed, monochrome black-line icons carry
+  most process/feature illustration, real partner/competitor brand logos appear unstyled as
+  reference content, and the closing page relaxes the nav-strip convention for a
+  vision/pillars layout.

@@ -1,0 +1,86 @@
+observation_id: obs.marketing-amazon-2021.p014
+source_id: src.marketing-amazon-2021
+page: 14
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: '"Appendix" page titled "SURVEY QUESTIONNAIRE - III" (second line clipped by the header rule, consistent with p012/p013). Left panel: Q10 (checklist of digital channels where an air-purifier ad was seen) and Q11 (single-select list of nine purchase-motivation reasons, e.g. health concerns, allergies, COVID related). Right panel: Q12 (1-5 star relevance rating for social-media ads, rendered as plain radio options rather than star icons), Q13 (preferred social-media platform), Q14 (preferred platform for comparing electronics online), followed by an "End of Block: Default Question Block" marker confirming this is the final page of the survey instrument. Rationale confirmed accurate against the render; only the closing "End of Block" marker is added as a detail pass-1 omitted.'
+sections:
+  - section_id: sec-appendix-badge
+    section_name: 'Appendix badge tag'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-left'
+    section_purpose: 'Self-identifying kicker tag that marks this slide as appendix backup material, matching the badge used on other appendix pages in this deck.'
+    expected_content_type: 'single-word badge text (''Appendix'')'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rounded rectangle with a dashed navy border and bold navy display type, fixed to the top-left corner, identical to p010/p012/p013.'
+  - section_id: sec-page-title
+    section_name: 'Survey Questionnaire - III title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-center'
+    section_purpose: 'Main heading identifying this page as the third and final installment of the survey-questionnaire backup run.'
+    expected_content_type: 'two-line display heading (''SURVEY QUESTIONNAIRE'' / ''III'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'The title''s second line ("III") is clipped by the black horizontal rule beneath the header, the same overflow pattern seen on p012 and p013.'
+  - section_id: sec-survey-questions-panel-left
+    section_name: 'Live questionnaire screenshot (Q10-Q11)'
+    section_archetype: 'candidate:survey-instrument-panel'
+    parent_slide_archetype: appendix
+    relative_position: 'left-half'
+    section_purpose: 'Reproduces the live questionnaire screen covering ad-channel recall and top purchase motivations.'
+    expected_content_type: 'screenshot image: Q10 a 5-item digital-channel checklist, Q11 a 9-item single-select list of purchase reasons'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Retains the source document''s own footer (''Page 5 of 6'').'
+      - 'Same candidate-archetype flag as the equivalent panels on p012/p013; no existing canonical section archetype fits this cleanly.'
+  - section_id: sec-survey-questions-panel-right
+    section_name: 'Live questionnaire screenshot (Q12-Q14, end of block)'
+    section_archetype: 'candidate:survey-instrument-panel'
+    parent_slide_archetype: appendix
+    relative_position: 'right-half'
+    section_purpose: 'Reproduces the live questionnaire screen covering ad-relevance rating and platform preferences, and closes out the question block.'
+    expected_content_type: 'screenshot image: Q12 a 5-point relevance rating (labeled 1 star-5 star but rendered as plain radio options, no star glyphs), Q13 a 3-option social-platform choice, Q14 a 3-option e-commerce-platform choice, followed by a light-gray ''End of Block'' caption line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Separated from the left panel by a solid black vertical divider bar.'
+      - 'Retains the source document''s own footer (''Page 6 of 6''), matching the stated 6-page total and confirming this is the last survey page.'
+      - 'Includes a distinguishing end-of-block marker not present on the p012/p013 equivalents -- structurally signals the close of the questionnaire.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: appendix badge; top-center: two-line page title (second line clipped by the header rule); full-width black horizontal rule beneath the header band; body split into two vertical screenshot panels by a solid black divider bar -- left: Q10-Q11 screenshot, right: Q12-Q14 screenshot plus end-of-block marker'
+  reading_flow: 'badge, then title, then left panel top-to-bottom (Q10 then Q11), then right panel top-to-bottom (Q12, Q13, Q14, end-of-block marker)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'light-gray outer canvas framing the screenshots (approx #F2F3F5)'
+    - 'white document-page backgrounds inside each screenshot (approx #FFFFFF)'
+    - 'navy badge/title text (approx #1F2A5E)'
+    - 'black divider rule and vertical bar'
+    - 'light-gray end-of-block caption text and rule'
+  font_tendencies: 'Same seam as p012/p013: bold deck-native sans-serif for badge and title, plainer survey-tool sans-serif for embedded question text and answer options.'
+  spacing_rhythm: 'Dashed horizontal rules separate each question block; the end-of-block marker uses a thinner, lighter rule and smaller caption text than the questions above it, visually signaling closure.'
+  icon_style: 'none from the deck itself; the Q12 ''star'' rating is text-labeled (''1 star'', ''2 stars''...) attached to plain radio buttons, with no actual star icon glyphs despite the labeling.'
+  chart_treatments: 'none -- both panels are form-style question lists, not charts.'
+candidate_block_schemas:
+  - 'End-of-block marker: thin gray horizontal rule plus light-gray caption text (''End of Block: [Block name]'') closing out a repeated question-block group.'
+  - 'Single-select list question block: a vertical list of radio-button options under one question stem, shared by Q11, Q13, Q14.'
+family_hints:
+  - 'Completes the twin-screenshot-plus-black-divider layout established on p012 and continued on p013; the end-of-block marker is a distinguishing final-page cue worth tracking as a family signal for detecting the last page of a repeated-panel run.'
+  - 'Confirms the survey-tool native typography/widget seam persists through the whole 3-page run.'
+quality_flags:
+  - dense-layout
+  - title-text-clipped-by-divider-rule
+  - sections-uncertain

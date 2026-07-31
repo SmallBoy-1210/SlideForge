@@ -1,0 +1,79 @@
+observation_id: obs.strategy-kotak.p001
+source_id: src.strategy-kotak
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.92
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: textbook deck opener. Kicker ''Kotak Life Growth Manager hiring challenge Season 3'' top-left, large black-pill wordmark lockup (Kotak Life logo + ''GROWTH MANAGER'') centered, thin gray divider rules with circle-node accents, and a gray tower/broadcast icon as decorative motif. Sparse, no argument. Confidence held near pass-1 (0.95) but trimmed slightly for the two unresolved placeholder elements at the bottom (see quality_flags) which leave the slide visibly incomplete.'
+sections:
+  - section_id: sec-kicker-title
+    section_name: 'Hiring-challenge kicker title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-left'
+    section_purpose: 'Names the competition/case challenge that frames the whole deck.'
+    expected_content_type: 'headline text: program name + ''hiring challenge'' + season number'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Weight contrast used for emphasis: ''hiring challenge'' set in a much heavier/larger cut than the ''Kotak Life Growth Manager'' kicker line above it and ''Season 3'' below it.'
+  - section_id: sec-program-logo
+    section_name: 'Growth Manager program logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'center'
+    section_purpose: 'Displays the Kotak Life brand mark plus the ''Growth Manager'' program wordmark as the dominant graphic element.'
+    expected_content_type: 'logo image + wordmark on a solid rounded-pill background'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Black full-bleed pill/stadium shape containing a red triangular glyph, the Kotak Life logo, and navy blocky wordmark ''GROWTH MANAGER''.'
+  - section_id: sec-decor-motif
+    section_name: 'Divider rules and tower icon'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'background'
+    section_purpose: 'Purely decorative framing — establishes visual rhythm around the logo lockup without carrying argument or data.'
+    expected_content_type: 'thin horizontal rule lines with circular node accents; small gray broadcast-tower/person glyph top-left'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-bottom-placeholders
+    section_name: 'Empty circle + color-bar pair'
+    section_archetype: 'candidate:content-placeholder'
+    parent_slide_archetype: title
+    relative_position: 'bottom-left (qualifier: two side-by-side instances)'
+    section_purpose: 'Unclear — likely intended as a 2-item icon+label or team/value-prop strip that was never populated with content in the source file.'
+    expected_content_type: 'icon/photo circle + short label bar (currently empty)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Both instances render with no icon and no label text — genuinely empty in the source, not a render/conversion artifact. Do not treat as evidence for any populated archetype; flagging for orchestrator per pass1-content-mismatch-corrected spirit even though pass-1 did not mislabel this — pass-1 simply omitted it from coarse_sections.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: kicker title | center: logo lockup on black pill | full-width thin divider rules above and below the lockup | bottom-left: two empty circle+bar placeholders | remainder: white space'
+  reading_flow: 'top-left kicker -> center logo lockup -> (unresolved) bottom-left placeholders'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#0A0A0A (black pill)'
+    - '#1B2A55 (navy wordmark ''GROWTH MANAGER'')'
+    - '#C21F26 (red triangle glyph and bottom bars)'
+    - '#808080 (gray divider rules, tower icon, ''Season 3'' subtitle)'
+  fonts: 'Bold sans-serif display for ''hiring challenge'' with strong weight contrast vs. the light-gray kicker/subtitle lines; blocky heavy sans-serif for the wordmark inside the pill.'
+  spacing_rhythm: 'very generous whitespace; two thin full-width rules anchor the vertical rhythm'
+  icon_style: 'single flat gray line-icon (tower/person) — otherwise no icon system evident on this page'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Black stadium-shaped hero logo lockup (glyph + program wordmark) as a title-slide centerpiece — distinct from the corpus''s split-band-bookend pattern (blk.split-band-bookend.001), which uses full-bleed color/photo backgrounds; this deck keeps a white canvas instead.'
+family_hints:
+  - 'Minimalist white-canvas title treatment, unlike the full-bleed photographic/gradient bookend family seen in the prior 9-deck corpus — candidate new family for this deck if corroborated by its own conclusion slide (p012 is also white-canvas/sparse, consistent with this).'
+quality_flags:
+  - incomplete-placeholder-content
+  - sparse

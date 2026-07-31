@@ -1,0 +1,104 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p006
+source_id: src.finance-exchequer-iima-netmeds
+page: 6
+slide_archetype: comparison
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  reasoning: Title 'INDIAN E-PHARMACIES', two-column matrix comparing 'Retail Pharmacy
+    Stores' vs 'E-Pharmacy' against five criteria rows (Profit Margins, Quality Drugs,
+    Inventory, Documentation, Challenges). Evaluates alternatives against structured
+    criteria — clear comparison archetype.
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: 'Shows which deck section this slide belongs to via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' remains the active label.'
+- section_id: sec-key-message
+  section_name: 'Section title banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: 'Labels the slide subject: Indian e-pharmacies.'
+  expected_content_type: 'full-width banner headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-criteria-column
+  section_name: 'Comparison criteria labels'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: comparison
+  relative_position: left-third
+  section_purpose: 'Names the 5 criteria the two channel types are being compared on.'
+  expected_content_type: '5 short criterion labels'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Solid dark-teal cells, white bold text, left-most column of the matrix.'
+- section_id: sec-option-retail
+  section_name: 'Retail Pharmacy Stores column'
+  section_archetype: option-column
+  parent_slide_archetype: comparison
+  relative_position: center-third
+  section_purpose: 'States how retail pharmacy stores perform on each criterion.'
+  expected_content_type: '5 short descriptive cells under a bold column header'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Header cell on dark-navy fill; body rows alternate white/pale fill matched to the criteria column.'
+- section_id: sec-option-epharmacy
+  section_name: 'E-Pharmacy column'
+  section_archetype: option-column
+  parent_slide_archetype: comparison
+  relative_position: right-third
+  section_purpose: 'States how e-pharmacies perform on each criterion, positioned as the favorable alternative.'
+  expected_content_type: '5 short descriptive cells under a bold column header'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Same header/row styling as the retail column for direct visual parity.'
+- section_id: sec-supporting-bullets
+  section_name: 'E-pharmacy market context bullets'
+  section_archetype: evidence-block
+  parent_slide_archetype: comparison
+  relative_position: bottom-band
+  section_purpose: 'Adds market-size and growth context for e-pharmacies beneath the comparison matrix.'
+  expected_content_type: '3 free-standing bullet paragraphs'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Arrow-glyph bullets; each bullet is a full sentence with an inline stat (e.g. CAGR 44%, $4.5B by 2025).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip plus banner; center: 3-column x 5-row comparison matrix (criterion labels, retail column, e-pharmacy column); bottom: 3 free bullet paragraphs on e-pharmacy market growth'
+  reading_flow: 'banner, then row-by-row left-to-right across the matrix (label then retail then e-pharmacy), then down to the bottom bullet block'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'dark navy #223A5E (column header row)'
+  - 'dark teal #1B6F6B (criteria label column)'
+  - 'white / pale-teal alternating (body rows)'
+  - 'black body text for bullets'
+  fonts: 'sans-serif; bold white headers; regular body text in matrix cells'
+  spacing_rhythm: 'even row heights across the 5-row matrix; wider line spacing in the bottom bullet block'
+  icon_style: 'arrow/chevron bullet glyphs in the bottom bullet block; none inside the matrix'
+  chart_treatments: 'none (matrix only, no chart)'
+candidate_block_schemas:
+- '3-col-comparison-matrix: dark-teal/navy header row, solid-teal label column, alternating white/pale-teal body rows'
+family_hints:
+- 'criterion-row comparison matrix (dark header plus colored label column) — a distinct visual family from the numbered-chevron or card-based comparisons seen elsewhere in the corpus'
+- 'breadcrumb-chevron-navigation strip (shared with p004 and onward)'
+quality_flags: []

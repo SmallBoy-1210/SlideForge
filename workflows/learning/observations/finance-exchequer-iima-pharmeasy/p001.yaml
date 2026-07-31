@@ -1,0 +1,81 @@
+observation_id: obs.finance-exchequer-iima-pharmeasy.p001
+source_id: src.finance-exchequer-iima-pharmeasy
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Deck opener for case-study presentation. Sparse content with title (''DRAWDOWN - PRIVATE EQUITY''), context (''Vista 2022''), team/institution attribution, and hero building imagery. Signals case-competition or equity research presentation format rather than product/company deck.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Deck title stack'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-left'
+    section_purpose: 'States the case/deck name and its context in a stacked kicker hierarchy.'
+    expected_content_type: '3-line stacked title: bold display word, smaller kicker phrase, small gray context tag'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Title word (''DRAWDOWN'') set in largest bold red display type; kicker (''PRIVATE EQUITY'') smaller red; context tag (''Vista 2022'') smallest, gray.'
+      - 'Left-aligned block sits in the upper-left third of the canvas, clear of the hero illustration.'
+  - section_id: sec-hero-visual
+    section_name: 'Hand-and-coin / skyline illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'center-full-bleed'
+    section_purpose: 'Sets a finance/private-equity tone decoratively; carries no data or labels.'
+    expected_content_type: 'flat illustration: hand holding a dollar-coin, folded ribbon banner, building silhouettes along the bottom edge'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rendered in low-contrast tonal variants of the background cream/orange so it reads as texture rather than a competing focal element.'
+      - 'Same illustration set (hand+coin, buildings) reappears on the closing slide (p6) as a bookend.'
+  - section_id: sec-team-attribution
+    section_name: 'Team and institution line'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-center-right'
+    section_purpose: 'Identifies the presenting team and their business school.'
+    expected_content_type: 'two lines of plain text: team name, institution name'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No portraits present, so team-attribution applies rather than persona-card.'
+  - section_id: sec-logo-strip
+    section_name: 'Institution logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Brands the deck with the competing institution''s emblem.'
+    expected_content_type: 'single circular institution logo (IIM Lucknow globe crest)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title stack (DRAWDOWN / PRIVATE EQUITY / Vista 2022); full-canvas background: hero illustration (hand+coin, orange ribbon banner top-right, building silhouettes along the bottom); bottom-center-right: team attribution text; bottom-right corner: institution logo'
+  reading_flow: 'Title stack read first (top-left), eye then drawn into the large central hero illustration, finally settling bottom-right on team name and institution logo.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#F5E6D3 (cream background)'
+    - '#E8262F (red display type)'
+    - '#D4913C (orange ribbon/folded-fabric shape)'
+    - '#EAD9BE (tan building silhouettes, low-contrast)'
+  fonts: 'Sans-serif throughout; bold uppercase for the title word, regular weight and smaller size for kicker/context/team lines.'
+  spacing: 'Very generous whitespace; content confined to upper-left and lower-right thirds, center-left kept open for the hero illustration.'
+  icon_style: 'Single flat illustration set (hand, dollar-coin, buildings) rendered in tonal variants of the background palette, not a discrete icon system.'
+  chart_treatment: 'None on this slide.'
+candidate_block_schemas:
+  - 'Stacked title block: bold color title word + smaller kicker + small gray context tag, left-aligned.'
+  - 'Plain-text team-attribution block (team name line + institution line, no portrait).'
+  - 'Corner circular institution logo mark.'
+family_hints:
+  - 'Warm cream/tan palette with a single red accent - distinct from a typical blue-corporate consulting deck.'
+  - 'Flat, semi-transparent hero illustration (hand/coin/buildings) recurs verbatim on the closing slide (p6), suggesting a paired open/close visual family.'
+  - 'IIM Lucknow institutional branding fixed to the bottom-right corner.'
+quality_flags: []

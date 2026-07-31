@@ -1,0 +1,108 @@
+observation_id: obs.strategy-lodha.p016
+source_id: src.strategy-lodha
+page: 16
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.72
+  rationale: 'Render-verified: two-column land-planning slide -- left stack of four data tables (75-acre land-area split, residential-area split, plot-type and villa-type unit counts) and a right-side color-coded 75-acre site-plan schematic with a swatch legend, under the persistent deck nav strip. No explicit key-message-banner claim sentence is present, so confidence is held below the pass-1 0.85; the slide nonetheless states a specific, chosen land-allocation and unit mix, which is the substance of a recommendation rather than a diagnosis or timing slide. Pass-1 coarse_sections (a 2x3 grid of framework-diagram-zone/stat-cluster/product-mockup labels) do not match the actual two-column layout and are replaced -- flagged pass1-content-mismatch-corrected.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with P&L & PRICING STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-land-area-table
+    section_name: '75-acre land area distribution table'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third, upper'
+    section_purpose: 'State the chosen percentage and acreage split of the 75-acre parcel across residential, roads and infra, common areas, green space and utilities.'
+    expected_content_type: 'gold-header table, 6 rows x 3 columns (category, %, acres, sq ft)'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Header row and left-column category cells share the same solid gold fill as the section''s own header chip.'
+  - section_id: sec-unit-breakdown
+    section_name: 'Residential/unit-type breakdown cascade'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third, lower'
+    section_purpose: 'Cascade the residential sq-ft total down into plot-type and villa-type sq-ft and unit counts.'
+    expected_content_type: 'three stacked mini-tables linked by gray connector arrows, with inline assumption ratios (5:1, 2:3)'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Gray arrows visually trace each summary figure down to its split, with the ratio used for the split (''5:1'', ''2:3'') labeled beside the arrow -- effectively an inline assumption-note fused into the table.'
+  - section_id: sec-site-plan
+    section_name: '75-acre plot design schematic'
+    section_archetype: 'candidate:site-plan-diagram'
+    parent_slide_archetype: recommendation
+    relative_position: 'right two-thirds'
+    section_purpose: 'Visualize the physical layout of plots, villas, quarry, services, infra and common/green areas across the 75-acre site.'
+    expected_content_type: 'color-coded schematic land-parcel map with zone outlines'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No existing section archetype in docs/section-archetype-taxonomy.md covers a literal land-use/site-plan schematic (framework-diagram-zone is scoped to consulting relationship diagrams, not geographic layouts) -- flagged as candidate:site-plan-diagram for orchestrator review.'
+  - section_id: sec-legend
+    section_name: 'Site-plan color legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-right'
+    section_purpose: 'Map each fill color in the site-plan schematic to its land-use category.'
+    expected_content_type: '8 color swatches with 1-2 word labels (Green/Open Space, Quarry, Infra, Services, Plot Type 1/2, Villa Type 1/2)'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-assumptions
+    section_name: 'Location-analog assumption footer'
+    section_archetype: assumption-note
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'State the comparable-location assumption (Manor vs. Mankri) underlying the site plan and area figures.'
+    expected_content_type: 'one small sentence beginning "ASSUMPTIONS:"'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip. Below it, a vertical divider splits the slide into a left column (three stacked gold-header tables: land-area split, residential-area cascade, plot/villa unit counts) and a right column (large color-coded site-plan schematic with a bottom color-swatch legend). A one-line assumptions footer runs full-width at the very bottom.'
+  reading_flow: 'Nav strip, then left column top-to-bottom through the table cascade, then right column (site plan, then legend), then the bottom assumptions line.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#A9822E gold table/section headers'
+    - '#D8CBA3 tan header-row tint'
+    - '#F2EFE7 off-white table background'
+    - '#C7E6C7 pastel green (green/open space)'
+    - '#C7E0F4 pastel blue (quarry)'
+    - '#A6A6A6 gray (infra)'
+    - '#F8DCDF pastel pink (services)'
+    - '#EAD9A6 pastel tan (plot type 1/2)'
+    - '#E7C9DC pastel lavender (villa type 1/2)'
+  fonts: 'Bold sans-serif gold-chip headers; regular sans-serif table body text; bold sans-serif for row totals.'
+  spacing_rhythm: 'Left column stacks tables tightly with thin rule lines between rows; right column gives the site plan a large open canvas with the legend condensed into a single bottom row.'
+  icon_style: 'None -- purely color-block/geometric shapes for the site plan, no icon glyphs.'
+  chart_treatments: 'n/a (schematic site-plan map, not a chart; no axes/bars/pie present)'
+candidate_block_schemas:
+  - 'Cascading summary-to-detail table trio connected by gray arrows with an inline assumption ratio label (e.g. "5:1", "2:3") at the arrow midpoint -- a recurring numeric-derivation device worth tracking as its own micro-block.'
+family_hints:
+  - 'Same gold section-header-chip and khaki table-row styling as p015/earlier P&L pages in this deck -- consistent family chrome.'
+  - 'First site-plan/geographic schematic in the deck observed so far -- distinct from the consulting framework diagrams (2x2/pyramid/funnel) seen on other pages.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

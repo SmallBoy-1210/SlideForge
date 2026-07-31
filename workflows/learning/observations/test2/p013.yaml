@@ -1,0 +1,73 @@
+observation_id: obs.test2.p013
+source_id: src.test2
+page: 13
+slide_archetype: appendix
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: "Appendix questionnaire continuation page with 'SURVEY QUESTIONNAIRE - II' label; part of backup survey details section. Confirmed against render: continues the same two-page document-facsimile treatment as p012 with Q5-Q9 (concern matrix, location checkboxes, belief question, likelihood matrix, drag-rank question), no cover/metadata panel this time."
+
+sections:
+  - section_id: sec-appendix-tag
+    section_name: "'Appendix' section badge"
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: "Marks this slide's position within the deck's backup/appendix section."
+    expected_content_type: "small dashed-outline rounded rectangle, bold navy 'Appendix' label"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-slide-title
+    section_name: "'Survey Questionnaire - II' headline"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Labels this as part II of the multi-page survey-instrument exhibit begun on p012."
+    expected_content_type: "bold centered navy caps title, thin full-width rule beneath it"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-questionnaire-spread
+    section_name: "Survey instrument page-spread facsimile (Q5-Q9)"
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: "Continues the unedited record of the survey instrument, covering the concern-rating matrix, usage-location multi-select, belief question, purchase-likelihood matrix, and feature-ranking question."
+    expected_content_type: "2 side-by-side document pages: left = Q5 (5-row x 3-column concern matrix) + Q6 (6-option checkbox list); right = Q7 (single-select belief) + Q8 (2-row x 3-column likelihood matrix) + Q9 (5-item drag-to-rank list)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "No cover/metadata panel on this page (unlike p012) -- both visible pages are pure question content, confirming this is a mid-document continuation."
+      - "Same black vertical spine divider and native 'Page X of 6' footers as p012."
+      - "Question types diversify here to include row/column rating matrices and a drag-to-rank list, beyond the simple radio/text fields seen on p012."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top-left: Appendix badge. Top-center: title + rule. Center: 2-page document spread with dark divider bar, left-aligned."
+  reading_flow: "appendix badge -> title -> left document page (Q5-Q6) -> divider -> right document page (Q7-Q9)"
+  density: moderate
+
+token_readings:
+  dominant_colors:
+    - "#1B3A6B (navy badge/title text)"
+    - "#000000 (page-spread divider bar)"
+    - "#FFFFFF (document page background)"
+    - "#F4F4F4 (deck canvas background outside the document pages)"
+  fonts: "Identical to p012: deck navy bold caps title; document body in the survey tool's native unstyled sans-serif."
+  spacing_rhythm: "Identical layout rhythm to p012 -- left-aligned document spread, large empty right margin."
+  icon_style: "none"
+  chart_treatments: "n/a (form fields: matrix radios, checkboxes, rank list)"
+
+candidate_block_schemas:
+  - "Dashed-outline 'Appendix' badge (recurs p008-p014)"
+  - "Title + thin rule header, identical block to p012"
+  - "Two-page document facsimile with black spine divider and native page-footer numbering, third instance of this block"
+
+family_hints:
+  - "Confirms the raw-document-scan appendix sub-family (p012-p014) as a consistent 3-page repeating template with only question content changing between instances."
+
+quality_flags: []

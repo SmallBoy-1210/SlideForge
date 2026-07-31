@@ -1,0 +1,92 @@
+observation_id: obs.strategy-avalon-suntzu.p010
+source_id: src.strategy-avalon-suntzu
+page: 10
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  secondary_archetype: market-sizing
+  rationale: 'Verified against render. Under "KEY SEGMENTS ANALYSIS" nav tab. Symmetric split-screen: left half details Consumables & Implants sub-segments, right half Diagnostic Imaging sub-segments, each with a labeled category list and a bottom-up stacked bar chart (2014/2020/2026) with growth-rate and share callouts. Kept as diagnosis (as-is segment composition, matches p9''s beat) with market-sizing as secondary given the bottom-up USD buildup and CAGR figures per segment - same hybrid reasoning as p9, kept consistent rather than re-derived from scratch.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Key Segments Analysis" active; Avalon Consulting logo at the far right.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red, logo at the right end'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-segment1-list
+    section_name: 'Consumables & implants sub-segment list'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half, upper third'
+    section_purpose: 'Enumerate the sub-segments and product categories that make up the Consumables & Implants segment.'
+    expected_content_type: 'numbered red header chip ("1 Consumables & implants...") over 4 rows, each a solid-color label chip (no icon) paired with a dashed-border description box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Icon-less variant of blk.icon-label-list.001: color chip substitutes for the icon slot, paired with a longer dashed-border description rather than a short label.'
+  - section_id: sec-segment1-chart
+    section_name: 'Consumables & implants growth chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half, lower two-thirds'
+    section_purpose: 'Show the Consumables & Implants segment growing from 2014 to a 2026 projection, broken into 4 sub-segment stacks, with its 2020 share and CAGR called out.'
+    expected_content_type: '3-bar stacked chart with in-bar value labels, 2 growth-rate ovals, and 1 arrow-linked red speech-bubble callout stating 2020 share % and CAGR'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Annotation overlay (ovals + speech bubble) kept within this section per the nearest-section attachment rule, consistent with p9''s treatment of the identical chart pattern.'
+  - section_id: sec-segment2-list
+    section_name: 'Diagnostic imaging sub-segment list'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half, upper third'
+    section_purpose: 'Enumerate the sub-segments and product categories that make up the Diagnostic Imaging segment.'
+    expected_content_type: 'numbered red header chip ("2 Diagnostic imaging...") over 3 rows, each a solid-color label chip paired with a dashed-border description box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+  - section_id: sec-segment2-chart
+    section_name: 'Diagnostic imaging growth chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half, lower two-thirds'
+    section_purpose: 'Show the Diagnostic Imaging segment growing from 2014 to a 2026 projection, broken into 3 sub-segment stacks, with its 2020 share (31%, second-largest) and CAGR called out.'
+    expected_content_type: '3-bar stacked chart with in-bar value labels, 2 growth-rate ovals, and 1 arrow-linked red speech-bubble callout stating 2020 share % and CAGR'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip with logo at right end. Below, a vertical divider splits the canvas into mirrored left/right halves, each: numbered red header chip + sub-segment list (upper third), stacked bar chart with growth annotations (lower two-thirds).'
+  reading_flow: 'Nav strip, then left half top-to-bottom (list -> chart), then right half top-to-bottom (list -> chart) - a mirrored two-panel layout read left-before-right.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red numbered header chips, nav-strip active tab, speech-bubble callouts)'
+    - 'brown-to-tan gradient (segment-1 label chips and bar-chart stacks: #6B3A1E, #B5651D, #E8A87C, #F5D5B8)'
+    - '#7A3D14, #C1651B, #F0C199 (segment-2 label chips and bar-chart stacks)'
+  font_tendencies: 'Bold white sans-serif on red numbered chips; bold white sans-serif on colored label chips; regular sans-serif for dashed-box descriptions and chart data labels; bold text for percentages inside callout bubbles.'
+  spacing_rhythm: 'Strict mirrored two-column grid split by a vertical rule; dashed-border description boxes with consistent left-edge alignment to their label chip; repeated growth-oval + arrow + speech-bubble annotation motif identical to p9.'
+  icon_style: 'No icons in this slide - the sub-segment lists use color chips only, unlike the icon-bearing cards on p9 (same deck, adjacent slide), another in-deck inconsistency worth flagging for family clustering.'
+  chart_treatments: 'Two near-identical stacked bar charts (2014/2020/2026) with in-bar values, growth-rate ovals, and arrow-linked speech-bubble callouts - the same chart+annotation grammar as p9''s historical-performance chart, reused verbatim at segment-level granularity.'
+candidate_block_schemas: []
+family_hints:
+  - 'This slide is a literal split-screen duplication of the same template (numbered header + label-list + annotated stacked bar) applied twice for two segments - strong evidence of a deck-level reusable "segment deep-dive" master, likely repeating again on p11 for the other two segments.'
+  - 'Speech-bubble + growth-oval + arrow annotation combo is now confirmed 3 times in this deck (p9 twice conceptually, p10 twice) - a strong deck-specific annotation-layer convention.'
+  - 'Icon-less label-chip variant of icon-label-list here vs. icon-bearing cards on p9 suggests two different sub-conventions coexist in this deck for enumerated lists.'
+quality_flags: []

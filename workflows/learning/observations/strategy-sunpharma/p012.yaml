@@ -1,0 +1,135 @@
+observation_id: obs.strategy-sunpharma.p012
+source_id: src.strategy-sunpharma
+page: 12
+slide_archetype: appendix
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: ''Appendix 1'' label followed by 9 dense
+    financial backup tables (revenue-segment build, market/penetration assumptions,
+    TAM, per-segment build-ups, derived financial trajectory) with reduced design
+    care (plain tables, no icons/charts). Genuinely dense backup material, not a
+    bare divider card — the boundary rule (bare label = section-divider) does not
+    apply here since real content fills the canvas. No disagreement with pass-1.'
+sections:
+- section_id: sec-title
+  section_name: 'Appendix label'
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: 'top-band, full-width'
+  section_purpose: 'Mark this and following pages as backup material.'
+  expected_content_type: 'plain label: ''Appendix 1'''
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-revenue-segment-table
+  section_name: 'Revenue segment build table'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: 'left-column, top'
+  section_purpose: 'Show the 3-year revenue and EBIT build by segment with operating margin.'
+  expected_content_type: '5-row x 7-column table (Revenue Segment, Operating Margin, Y1-Y3, Total Revenue, Total EBIT)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-market-assumptions-table
+  section_name: 'Base market and penetration assumptions'
+  section_archetype: assumption-note
+  parent_slide_archetype: appendix
+  relative_position: 'left-column, middle'
+  section_purpose: 'Document the underlying installs/active-rate/ticket-size assumptions behind the revenue model, with basis/logic per line.'
+  expected_content_type: '11-row x 5-column table (Parameter, Year 1-3, Basis/Logic)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Explicit ''Basis / Logic'' column stating the reasoning behind each figure is the direct assumption-note signal, even though rendered as a full table rather than small marginal text.'
+- section_id: sec-tam-table
+  section_name: 'Segment TAM and penetration table'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: 'left-column, bottom'
+  section_purpose: 'Show total addressable market and Sun''s assumed penetration rate per segment.'
+  expected_content_type: '4-row x 5-column table (Segment, India TAM, Sun Penetration %, Revenue, Comment)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-dtx-buildup
+  section_name: 'Digital Therapeutics build-up'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, band 1'
+  section_purpose: 'Show the year-by-year user/ARPU/EBIT build for the DTx segment.'
+  expected_content_type: '3-row x 4-column table (Year, Users, ARPU, EBIT), header states 40% margin / 10% user conversion assumption'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-fmch-buildup
+  section_name: 'FMCH build-up'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, band 2'
+  section_purpose: 'Show the year-by-year buyer/ARPU/EBIT build for the FMCH segment.'
+  expected_content_type: '3-row x 4-column table (Year, Buyers, ARPU, EBIT), header states 30% margin / 10% user conversion assumption'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-hcp-buildup
+  section_name: 'HCP Partnerships build-up'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, band 3'
+  section_purpose: 'Show the year-by-year partner-count/fee/EBIT build for HCP partnerships.'
+  expected_content_type: '3-row x 4-column table (Year, Partners, Fee, EBIT), header states 25% margin / 10% user conversion assumption'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-trajectory-table
+  section_name: 'Derived financial trajectory'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, band 4'
+  section_purpose: 'Roll up revenue, EBIT, operating margin, and cumulative EBIT across 3 years with payback status.'
+  expected_content_type: '3-row x 6-column table (Year, Revenue, EBIT, Operating Margin, Cumulative EBIT, Status), payback annotated at 32 months'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-product-exp-buildup
+  section_name: 'Product Expansion Speciality build-up'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, band 5'
+  section_purpose: 'Show the year-by-year user/ARPU/EBIT build for speciality product expansion.'
+  expected_content_type: '3-row x 4-column table (Year, Users, ARPU, EBIT), header states 20% margin assumption'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-sources-footnote
+  section_name: 'Sources footnote'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: appendix
+  relative_position: 'bottom-right corner'
+  section_purpose: 'Attribute the appendix data sources.'
+  expected_content_type: 'tiny underlined-link-style text: Sun Pharma, Sun Pharma Report, Lupin, Ken Research, Pharmabiz'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: ''Appendix 1'' label; left column: revenue-segment table, market-assumptions table, TAM table (top-to-bottom); right column: 5 stacked header-chip tables (DTx, FMCH, HCP, Derived Trajectory, Product Expansion); sources footnote bottom-right'
+  reading_flow: 'title, then left column top-to-bottom, then right column top-to-bottom'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#FCE3D0 (peach header rows and header-chip bars)'
+  - '#000000 (plain black table text, reduced design care typical of appendix pages)'
+  font_tendencies: 'bold sans-serif for table headers and totals; plain regular sans-serif for data cells; no accent-color body text unlike the main-deck pages'
+  spacing_rhythm: 'dense ruled tables with peach header/total rows; minimal whitespace, no cards or icons'
+  icon_style: 'none — first page in the deck with zero icons'
+  chart_treatments: 'none — all data presented as tables, no charts on this page'
+candidate_block_schemas: []
+family_hints:
+- 'peach header-row color persists from the main deck even though the appendix register drops icons, cards, and charts entirely'
+- 'reduced design care (plain tables, no icons/photos) consistent with the appendix archetype''s typical signal'
+quality_flags: []

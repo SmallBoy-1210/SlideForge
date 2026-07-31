@@ -1,0 +1,85 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p016
+source_id: src.marketing-asian-paints-canvas-2024
+page: 16
+slide_archetype: go-to-market
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render review. Left half maps 9 adjacent home-décor product
+    categories against two business-fit axes (''current business opportunity'' and
+    ''complement of paints business'') with a cross-selling bullet list beneath; right half is
+    a Channel/Consumer Venn diagram converging on ''Integrated Product Offerings''. The explicit
+    ''CHANNEL'' label and cross-sell/bundling language keep this primarily a go-to-market/channel
+    slide rather than a diagnosis of a problem or a single-idea solution-overview pitch.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'Names the strategic topic — expanding beyond paints into home décor categories.'
+    expected_content_type: 'short bold-italic title phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same white bold italic on red-orange banner treatment used deck-wide.'
+  - section_id: sec-opportunity-matrix
+    section_name: 'Décor-category opportunity matrix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: left-upper
+    section_purpose: 'Positions candidate home-décor product categories against two axes of strategic fit to justify which ones to pursue.'
+    expected_content_type: '9 icon+label product-category tiles (decor items, wall art, mirror, indoor plants, carpets, window treatments, flooring, furniture, lighting) scattered inside a 2-axis labeled box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Axes are labeled ''Current Business Opportunity'' (x) and ''Complement of Paints Business'' (y), but no quadrant grid lines or explicit scoring are drawn — placement is illustrative, not measured.'
+  - section_id: sec-cross-selling-callout
+    section_name: 'Cross-selling scope summary'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: left-lower
+    section_purpose: 'Explains the mechanisms (bundling, thematic solutions, consultations, matching algorithm) by which the new categories would be cross-sold.'
+    expected_content_type: 'purple header plus a nested 2-level bulleted list on a magenta background'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected on render verification: the list is two top-level bullets, each with nested sub-bullets, not 4 parallel bold-lead items as previously recorded. Top level: ''Offering a complete home makeover solution'' (sub-bullet: ''Bundling Packages'') and ''Thematic Decor Solutions by providing cohesive design choices'' (sub-bullets: ''Personalized Consultations'', then further-nested ''Srle matching algorithm'' — an apparent source-deck typo for ''Style matching algorithm''). All bold spans sit within white body text on the magenta fill.'
+  - section_id: sec-channel-consumer-venn
+    section_name: 'Channel/Consumer Venn diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: right-half
+    section_purpose: 'Shows how channel-side and consumer-side benefits converge on integrated product offerings, justifying the expansion from both a distribution and demand perspective.'
+    expected_content_type: 'two large overlapping circles labeled CHANNEL and CONSUMER — CHANNEL with 6 surrounding benefit phrases (Bundling Packages, Attracting a Broader Audience, Loyalty Programs, Seamless Shopping Experience, Engagement through In-Store Displays, Enhanced Brand Loyalty) and CONSUMER with 5 (Coordinated Aesthetics, Tailored Recommendations, Time and Convenience, Interactive Design Tools, Simplified Decision-Making) — with ''Integrated Product Offerings'' in the overlap'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Benefit phrases are placed as free-floating bold text around each circle''s circumference rather than inside bullet boxes.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; left-upper: 2-axis opportunity matrix with 9 category tiles; left-lower: cross-selling bullet callout; right-half: Channel/Consumer Venn diagram'
+  reading_flow: 'left column top-to-bottom (matrix then callout), then to the right-half Venn diagram'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#EE3A21 (title banner red-orange)'
+    - '#5B1F8C (opportunity-matrix border and Venn-circle outline purple)'
+    - '#5B1F8C (cross-selling header bar, same purple)'
+    - '#F14FA0 (cross-selling callout magenta background)'
+  fonts: 'sans-serif throughout; bold uppercase axis labels and section headers, bold for Venn benefit phrases, regular/bold-mixed body text in the callout list'
+  spacing_rhythm: 'scattered/organic icon placement in the matrix vs. a strict radial arrangement of text around the Venn circles'
+  icon_style: 'small flat-color/photo-thumbnail icons per décor category (vase, painting, mirror, plant, carpet swatch, window, flooring tile, chair, spotlight)'
+  chart_treatments: 'not applicable — the opportunity matrix and Venn diagram are frameworks, not data charts'
+candidate_block_schemas:
+  - '2-axis opportunity placement diagram: labeled x/y axes with scattered icon+label category tiles, no quadrant lines'
+  - 'benefit Venn diagram: two overlapping labeled circles with radial bold-text benefit phrases and a named overlap zone'
+family_hints:
+  - 'Purple-outlined framework boxes recur across analytical slides in this deck (opportunity matrix here; stakeholder/partnership diagrams on p014)'
+  - 'Magenta-background callout boxes are a repeated accent-color convention for supporting bullet lists'
+quality_flags:
+  - pass1-content-mismatch-corrected

@@ -1,0 +1,106 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p005
+source_id: src.prod-analytics-big-basket-now-2024
+page: 5
+slide_archetype: roadmap
+classification:
+  confidence: 0.6
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: 'On render inspection this slide bundles four self-contained zones,
+    each with its own local header, and no slide-wide key-message banner ties them
+    together: a RICE-style feature-prioritization table (top-left), a success-metrics
+    reference table (top-right), a two-part unique-selling-proposition statement
+    (middle band), and a current/V1/V2 rollout timeline (bottom band, full width).
+    The bottom timeline is the widest single zone and directly consumes the
+    boxed "priority" rows from the top-left table (Gamification -> Version 1;
+    Mini-Basket + Quick Basket -> Version 2), which supports reading the whole
+    slide as roadmap (sequencing features across versions) with the two tables
+    and the USP statement functioning as its rationale. Recommendation is an
+    equally defensible primary read, since the USP band states the actual chosen
+    positioning/decision and the tables could instead be read as its supporting
+    evidence. Neither read dominates cleanly.'
+  escalation_reason: 'True hybrid per confidence rubric (score below 0.70): roadmap
+    vs. recommendation are both plausible primaries with no unifying banner to
+    arbitrate, and the four-zone "scoring + metrics + USP + rollout timeline"
+    composition does not map cleanly onto either archetype''s typical section
+    set. Recommend orchestrator decide whether (a) roadmap stays primary as
+    scored here, (b) recommendation should be primary instead, or (c) this
+    composition warrants its own candidate archetype (e.g. candidate:feature-roadmap-with-rationale)
+    given it reads as a distinct dashboard-style pattern rather than a clean
+    fit to either existing archetype.'
+sections:
+- section_id: sec-prioritization-table
+  section_name: 'Feature prioritization scoring table'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: roadmap
+  relative_position: 'top-left quadrant'
+  section_purpose: 'Scores six candidate features by Reach/Impact/Confidence/Effort to produce a prioritization score feeding the roadmap decision below.'
+  expected_content_type: 'header row + 6 feature rows x 5 numeric criterion columns + computed score column'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 called this framework-diagram-zone; on render inspection it is a scored table (RICE-style), not a diagram.'
+  - 'Three rows (Mini-baskets, Quick baskets, Gamification) are boxed in red to flag the features carried into the roadmap below; Gamification is additionally tagged "MoonShot Feature".'
+- section_id: sec-evaluation-table
+  section_name: 'Product success-metrics table'
+  section_archetype: evidence-block
+  parent_slide_archetype: roadmap
+  relative_position: 'top-right quadrant'
+  section_purpose: 'Defines the success metrics and calculation basis that will be used to judge the shipped features.'
+  expected_content_type: '3-column table (metric / calculation / purpose), 6 rows'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 called this chart-zone; on render inspection there is no chart (no axes/bars/lines) here — it is a plain reference table, so it is re-classified evidence-block.'
+  - '"% Increase in market share" row is tagged "NorthStar Metric" with a star icon.'
+- section_id: sec-usp-panel
+  section_name: 'Unique Selling Proposition statement'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: roadmap
+  relative_position: 'full-width band, mid-slide'
+  section_purpose: 'States the two-part unique selling proposition the recommended features deliver.'
+  expected_content_type: 'two-column boxed statement, each with a short label and 1-2 sentence justification'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-roadmap-timeline
+  section_name: 'Current / V1 / V2 rollout timeline'
+  section_archetype: phase-row
+  parent_slide_archetype: roadmap
+  relative_position: 'bottom band, full width'
+  section_purpose: 'Sequences the prioritized features into a current-state-to-future-state rollout: Current Version, then Version 1 (Gamification), then Version 2 (Mini-Basket + Quick Basket).'
+  expected_content_type: 'horizontal axis with 3 icon-in-speech-bubble markers, each captioned with a version label and its headline feature'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Directly consumes the boxed "priority" rows from the prioritization table above it (Gamification -> V1, Mini-Basket+Quick Basket -> V2), making the top-left table this section''s evidentiary basis.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: '2x2-plus-footer grid: top-left prioritization table, top-right evaluation table, full-width USP band across the middle, full-width roadmap timeline across the bottom.'
+  reading_flow: 'No single dominant entry point — reads as a Z: top-left table, top-right table, middle USP band, bottom timeline; the timeline is the only zone wide enough to read as a closing statement.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#8DAE52 olive-green table header fill'
+  - '#C0392B red highlight border (priority rows)'
+  - '#E5EDD9 pale-green USP panel fill'
+  - '#2F5233 dark-green headline text'
+  font_tendencies: 'Same bold rounded sans throughout; small-caps-style bold labels for "NorthStar Metric" and "MoonShot Feature" callouts.'
+  spacing_rhythm: 'Four zones packed edge-to-edge with minimal margin between them, giving the densest layout in this batch.'
+  icon_style: 'Icon-in-speech-bubble markers (target+coin, chat+bar-chart, shield+dollar) along the bottom timeline; star icon for the NorthStar metric.'
+  chart_treatments: 'None — both top tables are plain data tables; the bottom timeline uses positional markers, not a chart.'
+candidate_block_schemas:
+- 'RICE-style scoring table with red-boxed highlighted rows and a named callout ("MoonShot Feature").'
+- 'Icon-in-speech-bubble timeline marker used for version/phase milestones.'
+family_hints:
+- 'Red-box "this is the one" highlight convention reappears here (see p003 persona), reinforcing it as a deck-wide emphasis device rather than a one-off.'
+- 'Olive-green header-row table style continues from p002/p004.'
+quality_flags:
+- 'hybrid-slide'
+- 'dense-information'
+- 'pass1-content-mismatch-corrected'
+- 'escalate-to-orchestrator'

@@ -1,0 +1,75 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p002
+source_id: src.prod-analytics-big-basket-now-2024
+page: 2
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: Classic competitive positioning slide comparing bnow against Zepto, Swiggy,
+    Blinkit, Flipkart, and others using feature matrix with check/cross marks. Market
+    share row and feature comparison clearly signal competitive-landscape archetype.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Competitive Landscape'
+  section_archetype: slide-title
+  parent_slide_archetype: competitive-landscape
+  relative_position: 'top-band, centered'
+  section_purpose: 'Names the slide topic; a plain label, not a claim sentence.'
+  expected_content_type: 'short topic headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 recorded this as key-message-banner; the text is a bare topic label ("Competitive Landscape"), not a complete-sentence takeaway, so it is re-classified slide-title.'
+  - 'Small bb now logo badge sits top-left corner; decorative, attached to this title zone rather than forming its own section.'
+- section_id: sec-comparison-matrix
+  section_name: 'Feature-by-feature competitor matrix'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: competitive-landscape
+  relative_position: 'left two-thirds, full slide height below title'
+  section_purpose: 'Benchmarks bb now against five delivery-app competitors across market share and nine feature criteria.'
+  expected_content_type: 'header row of 6 competitor logos, 9 criterion rows with check/cross glyphs per column, one numeric row (market share %)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 labeled this framework-diagram-zone; on render inspection it is a criteria x competitor table with check/cross marks, not a 2x2/funnel/pyramid diagram.'
+  - 'One cell (bb now x Delivery Time on Homepage) carries a red "GAP" circular badge overlapping the cell — the deck''s convention for flagging a competitive weakness.'
+  - 'Header row uses competitor logos in place of text labels.'
+- section_id: sec-insight-cards
+  section_name: 'Recommended-fix callouts'
+  section_archetype: insight-card
+  parent_slide_archetype: competitive-landscape
+  relative_position: 'right column, full height'
+  section_purpose: 'Expands on selected gaps from the matrix with a short recommendation for each.'
+  expected_content_type: 'icon + bold heading + 2-3 line explanation, 4 boxed instances'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Fixed at 4 cards in this instance; each card is bordered in the deck''s olive-green accent with a black outline icon at left.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: '2-column layout: ~70% width left = title over the full matrix table; ~30% width right = vertical stack of 4 bordered insight cards.'
+  reading_flow: 'Title first, then left-to-right/top-to-bottom through the matrix rows, then top-to-bottom down the right-hand insight-card stack (matrix gap callouts appear cross-referenced to the matching card).'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#8DAE52 olive-green table header fill'
+  - '#E5EDD9 pale-green banded row fill'
+  - '#2F5233 dark-green headline text'
+  - '#8B1E1E dark-red cross-mark / GAP badge'
+  - '#3C7A3C green check-mark'
+  font_tendencies: 'Same bold rounded sans as p001 for the title; regular-weight sans for table body text; bold sans for insight-card headings.'
+  spacing_rhythm: 'Tight, evenly-banded table rows; insight cards have consistent internal padding and equal vertical gaps between boxes.'
+  icon_style: 'Flat black-line outline icons (clock, speech bubble, image carousel, thumbs-up) — simple single-weight stroke, no fill.'
+  chart_treatments: 'None (table only); check/cross circular glyphs function as the data-encoding device instead of a chart.'
+candidate_block_schemas:
+- 'Criteria-by-competitor matrix with logo header row and colored check/cross glyph cells.'
+- 'Bordered icon + heading + body insight card, repeated in a vertical stack.'
+- 'Circular red "GAP" badge overlapping a table cell to flag a weakness.'
+family_hints:
+- 'Olive/lime-green header-row fill on tables recurs across this deck (also seen p004, p005, p008 tables/timeline).'
+- 'Flat black-outline icon set matches the icon style used in insight/feature cards elsewhere in the deck.'
+quality_flags:
+- 'pass1-content-mismatch-corrected'

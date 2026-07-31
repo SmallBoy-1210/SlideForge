@@ -1,0 +1,104 @@
+observation_id: obs.finance-icici-submission.p003
+source_id: src.finance-icici-submission
+page: 3
+slide_archetype: process
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Process flow explaining customer lifecycle and platform strategy. Left side anchors with market data (54%, 34%, 43% of B2B companies generating leads via digital channels) and engagement metrics list. Center features three sequential boxes (Customer Acquisition -> Customer Engagement -> Customer Retention) each with sub-steps (ATTRACT/CONVERT/CLOSE, TOUCH POINT/EXPERIENCE/CAPABILITY, LOCKING IN/REDRESSAL/GIFTS). Shows step-by-step mechanism with clear input-output logic. Confirmed on visual re-check (sonnet-pass2): the 3x3 lifecycle grid is the dominant visual and reads as a framework/process structure, not a single argument.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Social-media-for-acquisition headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'States the claim that social media is the way forward for digital customer acquisition.'
+    expected_content_type: 'two-line two-tone headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same orange-claim/blue-keyword two-tone treatment as p002/p004.'
+  - section_id: sec-lifecycle-framework
+    section_name: 'Acquisition-Engagement-Retention 3x3 grid'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: right-two-thirds
+    section_purpose: 'Encodes the customer lifecycle as three stages, each broken into three sub-activities.'
+    expected_content_type: '3 row-header pills (Acquisition/Engagement/Retention) x 3 column boxes each (sub-stage caption + 1-2 line description)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Row headers alternate orange-dashed/peach-fill and blue-dashed/light-blue-fill rounded rectangles; the 9 column cells share a uniform white-fill navy-border box style.'
+  - section_id: sec-metric-stats
+    section_name: 'Digital-channel lead-gen stats'
+    section_archetype: stat-cluster
+    parent_slide_archetype: process
+    relative_position: left-third
+    section_purpose: 'Grounds the process in market evidence for why digital/social acquisition matters.'
+    expected_content_type: '3 large-percentage stats each with a 1-2 line caption'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold oversized orange numerals (54%/34%/43%) left-aligned above/beside their captions.'
+  - section_id: sec-engagement-metrics-list
+    section_name: 'Metrics to track engagement'
+    section_archetype: evidence-block
+    parent_slide_archetype: process
+    relative_position: left-third
+    section_purpose: 'Lists the KPIs the team proposes tracking for the acquisition/engagement process.'
+    expected_content_type: 'banner label + 5-item bullet list'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Peach/orange fill banner heads a plain black-bullet list; sits directly below the stat cluster.'
+  - section_id: sec-guidance-caption
+    section_name: 'Business-development guidance line'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: process
+    relative_position: bottom-strip
+    section_purpose: 'Condenses the slide into a single closing directive.'
+    expected_content_type: 'one bold centered sentence'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Sits directly above the bottom gear-watermark strip, spans near-full width, bold and centered.'
+  - section_id: sec-logo-strip
+    section_name: 'Corner logo furniture'
+    section_archetype: logo-strip
+    parent_slide_archetype: process
+    relative_position: top-corners
+    section_purpose: 'Persistent brand/competition identification.'
+    expected_content_type: 'ICICI logo (top-left) + Beat the Curve badge (top-right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: two-tone headline; left third (below headline): stacked percentage stats then a metrics banner + bullet list; a solid vertical rule divides left third from the right two-thirds; right two-thirds: 3-row x 3-column lifecycle framework grid; bottom strip: bold centered takeaway line; bottom edge: gear-watermark strip.'
+  reading_flow: 'Headline sets the frame; eye scans the left column top-to-bottom (stats, then metrics list), crosses the vertical divider, then scans the 3x3 framework grid row by row, exiting through the bottom takeaway line.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'orange approx #E8720C and blue approx #2E5A9C two-tone headline'
+    - 'row-header pills: peach-fill/orange-dashed-border and light-blue-fill/blue-dashed-border'
+    - 'column cells: white fill, navy-blue border, bold caps labels'
+    - 'stat numerals: large bold orange'
+  font_tendencies: 'Sans-serif; bold caps for framework box labels and stat numerals; regular weight for descriptive captions.'
+  spacing_rhythm: 'Consistent vertical divider rule; tight, uniform grid-cell padding across all 9 framework boxes.'
+  icon_style: 'None on this slide -- pure text-and-box grid, no icon set used.'
+  chart_treatments: 'Not applicable -- this is a labeled framework diagram, not a chart.'
+candidate_block_schemas:
+  - 'big-number stat block (bold orange percentage + black caption)'
+  - '3x3 labeled-process grid (row-header pill + 3 sub-stage boxes per row)'
+  - 'bold centered bottom-strip takeaway line'
+family_hints:
+  - 'Alternating orange/blue dashed rounded-rect row headers for stage grouping -- distinct color-coding convention.'
+  - 'Vertical solid-rule divider separating an evidence column from a framework body, echoed with dotted rules on p004/p005.'
+  - 'Two-tone (orange claim / blue keyword) headline treatment consistent with p002 and p004.'
+quality_flags: []

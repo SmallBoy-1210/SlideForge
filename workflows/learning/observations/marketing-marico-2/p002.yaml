@@ -1,0 +1,223 @@
+observation_id: obs.marketing-marico-2.p002
+source_id: src.marketing-marico-2
+page: 2
+slide_archetype: solution-overview
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.9
+  rationale: 'Sonnet-pass2 verification: confirmed against the render — no disagreement.
+    Page names and visualizes the product (''Saffola Super Oats'' heart-shaped logo,
+    center), states its pillar structure (4 nutrition-claim cards), its formula composition,
+    and its benefit-to-Marico rationale — a near-textbook solution-overview. Confidence
+    and classified_by left unchanged; several coarse_sections labels were corrected
+    during section extraction (see quality_flags). Cross-deck corroboration: obs.test8.p003
+    (see quality_flags ''duplicate-of'' note) independently reached the identical
+    primary archetype (solution-overview) at confidence 0.88, though given the likely
+    shared origin of the two source files this should be read as internal-consistency
+    confirmation rather than a second independent data point.'
+sections:
+- section_id: sec-title
+  section_name: Our Big Idea title
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: top-band (center)
+  section_purpose: Announces that this page reveals the core product concept.
+  expected_content_type: short bold all-caps phrase
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pass-1 defect corrected: originally labeled key-message-banner; content (''OUR
+    BIG IDEA'') is a plain topic label, not a claim sentence, so re-labeled slide-title.'
+- section_id: sec-hero-logo
+  section_name: Saffola Super Oats hero logo
+  section_archetype: hero-visual
+  parent_slide_archetype: solution-overview
+  relative_position: center (upper)
+  section_purpose: Anchors the page visually with the new product's brand mark as
+    the emotional/visual centerpiece.
+  expected_content_type: single heart-shaped brand-logo graphic
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pass-1 defect corrected: originally labeled product-mockup; content is a stylized
+    brand-logo graphic, not a device/app-UI mockup nor a photographed package, so
+    re-labeled hero-visual.'
+- section_id: sec-protein-claim
+  section_name: Whole source of protein claim card
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: top-left (corner)
+  section_purpose: One of four parallel nutrition-claim cards surrounding the hero
+    logo; explains the amino-acid completeness benefit.
+  expected_content_type: icon + bold headline + 1-2 line explanation
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - One of a symmetric 4-card group (with sec-fibre-claim, sec-diabetic-claim, sec-nutrition-value-claim)
+    arranged in the four corners around sec-hero-logo.
+- section_id: sec-fibre-claim
+  section_name: High Fibre claim card
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: center-left (upper)
+  section_purpose: One of four parallel nutrition-claim cards; explains the insoluble/soluble
+    fiber combination.
+  expected_content_type: icon + bold headline + 1-2 line explanation
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Part of the same 4-card group as sec-protein-claim.
+- section_id: sec-diabetic-claim
+  section_name: Good for Diabetic People claim card
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: top-right (corner)
+  section_purpose: One of four parallel nutrition-claim cards; explains the lower
+    glycemic-index benefit.
+  expected_content_type: icon + bold headline + 1-2 line explanation
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Part of the same 4-card group as sec-protein-claim.
+- section_id: sec-nutrition-value-claim
+  section_name: Overall Nutritional Value claim card
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: center-right (upper)
+  section_purpose: One of four parallel nutrition-claim cards; quantifies protein/fiber/fat/mineral
+    deltas vs. instant masala oats.
+  expected_content_type: icon + bold headline + 1-2 line explanation with 4 embedded
+    percentage deltas
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Part of the same 4-card group as sec-protein-claim.
+- section_id: sec-formula-diagram
+  section_name: Quinoa + oats composition formula
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: center (mid)
+  section_purpose: States the literal product formula (ratio of two ingredients) and
+    the resulting consumer benefits, flanked left and right.
+  expected_content_type: two labeled ratio boxes joined by a '+' glyph, flanked by
+    two 2-item checkmark benefit lists
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pass-1 defect corrected: originally labeled stat-cluster; content is a composition/formula
+    relationship, not numeric stats, so re-labeled framework-diagram-zone.'
+  - 'Left flanking checklist: High in Protein and Fibre / Complete Source of Protein.
+    Right flanking checklist: Taste Combined with health / Ease of cooking, Instant
+    Serving.'
+- section_id: sec-why-quinoa-process
+  section_name: Why Pre-cooked dehydrated Quinoa? cook-time flow
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: center-left (lower)
+  section_purpose: Justifies the pre-cooked-dehydrated processing choice by showing
+    the cook-time reduction it enables.
+  expected_content_type: sequence of cooking-pot icons with time labels, joined by
+    arrows/plus/equals glyphs, ending in a combined total time
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Sequence: Raw Quinoa (15-17 min) -> Pre-cooked dehydrated Quinoa (4-5 min) +
+    Instant Masala Oats (3-4 min) = Super Oats (~4 min).'
+- section_id: sec-quinoa-sourcing
+  section_name: Sourcing of Quinoa
+  section_archetype: evidence-block
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-left
+  section_purpose: Establishes supply-chain feasibility and a farmer-livelihood angle
+    for sourcing the key new ingredient.
+  expected_content_type: small map outline + region volume figure + 3 icon-led bullets
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Rajasthan outline map with '~2 Million Tons' figure; bullets cover farmer economics,
+    MSP procurement, and alternate sourcing states (Andhra Pradesh, Telangana, Uttarakhand).
+- section_id: sec-marico-benefits
+  section_name: What's in it for Marico?
+  section_archetype: supporting-rationale
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-right
+  section_purpose: Argues the strategic and financial benefits of this line extension
+    to Marico specifically; the page's largest single section, entirely missed by
+    pass-1 coarse_sections.
+  expected_content_type: banner heading + 6 icon-led bolded-lead bullets
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pass-1 gap corrected: this section (roughly a quarter of the canvas) had no coarse_sections
+    entry at all; added in full during extraction.'
+- section_id: sec-source-footnote
+  section_name: Sources & Details footnote
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-strip
+  section_purpose: Cites the data sources backing the nutritional and sourcing claims
+    above.
+  expected_content_type: small italic text line with underlined source names
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Symmetric top-to-mid zone: title band, then 4 nutrition-claim cards in
+    the four corners around a center hero logo, then a center formula band flanked
+    by checkmark lists. Lower zone splits into two dashed-bordered boxes: ''Why Pre-cooked
+    dehydrated Quinoa?'' + ''Sourcing of Quinoa'' stacked on the left, ''What''s in
+    it for Marico?'' as one tall box on the right. Footnote strip along the bottom
+    edge.'
+  reading_flow: Title, then inward-outward around the hero logo (4 corner claim cards
+    read as a set), then down through the central formula band, then left column top-to-bottom
+    (process -> sourcing) in parallel with the right column (Marico benefits).
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'Deep blue, approx #1B4F9C'
+  - White canvas background
+  - 'Light-blue tint fills on claim cards and bullet rows, approx #DCE9F8'
+  - Saffola red/yellow brand colors confined to the hero logo itself
+  - 'Green checkmark glyphs, approx #4CAF50'
+  fonts: Sans-serif throughout; bold for headline words within each claim card and
+    for the formula-box labels; regular for explanatory text.
+  spacing_rhythm: Strong bilateral symmetry (4 claim cards mirrored left/right around
+    a center logo) not seen on the other pages of this deck — a more deliberately
+    designed, less ad-hoc layout.
+  icon_style: Small flat single-color icons per claim card (muscle/protein-shake,
+    fiber/leaf, elderly-person, scale-and-fruit) plus repeated cooking-pot icons in
+    the process-flow diagram, all in the same blue/green outline style used elsewhere
+    in the deck.
+  chart_treatments: No charts on this page; all quantification is embedded inline
+    as bold percentage/number text within prose (e.g., '12% higher protein').
+candidate_block_schemas:
+- 'Symmetric 4-card claim grid around a central hero logo: icon + bold headline +
+  1-2 line explanation, mirrored in all four corners.'
+- 'Ingredient-ratio formula box: two labeled ratio/ingredient boxes joined by a ''+''
+  glyph, flanked by short checkmark benefit lists.'
+- 'Sequential process/time-savings flow: repeated icon + time label, connected by
+  arrow/plus/equals glyphs, ending in a combined result.'
+family_hints:
+- Shares the palette/box/icon system with p001 and p003-p005 of this source, but this
+  page is the most symmetrically composed — likely the 'hero' slide of the deck and
+  a useful reference for solution-overview family layout.
+- Hero-visual-centered symmetric layout (claim cards mirrored around a brand logo)
+  is a distinct family pattern worth comparing against other decks' solution-overview
+  pages.
+quality_flags:
+- very-dense
+- pass1-content-mismatch-corrected
+- watermark-present
+- duplicate-of:obs.test8.p003

@@ -1,0 +1,103 @@
+observation_id: obs.marketing-itc-interrobang-2024.p007
+source_id: src.marketing-itc-interrobang-2024
+page: 7
+slide_archetype: go-to-market
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Render-verified: two named ad campaigns targeted at specific personas (Working Professionals, Homemakers), each with storyboard stills, a rationale takeaway, and a YouTube link, followed by an expected-revenue calculation. Matches go-to-market cleanly (channel/campaign strategy + revenue impact). Pass-1 archetype and confidence confirmed unchanged; coarse_sections replaced below with full extraction.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show current position in the deck (Brand Campaigns active).'
+    expected_content_type: '10-tab chevron strip, "Brand Campaigns" tab in solid dark-maroon fill'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-key-message
+    section_name: 'Campaign-scope claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'State that 2 campaigns were designed for 2 target groups and that revenue progressions follow.'
+    expected_content_type: 'full sentence on yellow band naming both target groups (homemakers, working professionals) with bold emphasis'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-campaign-1
+    section_name: 'Ad Campaign 1: Working Professionals'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Present the first chosen campaign concept, its target persona, storyboard, and creative rationale.'
+    expected_content_type: 'boxed italic campaign title/tagline + "Targeted Personas" label + illustrated persona avatar + persona name + attributed quote + 2x3 grid of storyboard/ad-still images + solid dark-orange takeaway bar (bold white rationale text) + bold red-italic underlined YouTube link line'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'The dark-orange "takeaway bar" beneath the storyboard matches the same nested executive-takeaway convention first seen on p006 (boxed bold-white bottom-line text, column-scoped not slide-wide).'
+      - 'Illustrated flat-vector persona avatar (not photographic) — consistent with p006''s persona-avatar style, not p002/p003''s photographic style; confirms two persona-visual conventions coexist in this deck.'
+  - section_id: sec-campaign-2
+    section_name: 'Ad Campaign 2: Homemakers'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-half (upper)'
+    section_purpose: 'Present the second chosen campaign concept, its target persona, storyboard, and creative rationale.'
+    expected_content_type: 'boxed italic campaign title/tagline + "Targeted Personas" label + illustrated persona avatar + persona name + attributed quote + 2x3 grid of storyboard/ad-still images + solid dark-orange takeaway bar + bold red-italic underlined YouTube link line'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Structurally identical twin of sec-campaign-1 — same template, mirrored content; the pair together forms one repeated-fixed unit (count=2, matching the "2 brand campaigns" claim in the banner).'
+  - section_id: sec-revenue-projection
+    section_name: 'Expected revenue calculation flow'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Walk through the arithmetic from total followers to projected total revenue across both campaigns.'
+    expected_content_type: 'chip header "Expected Revenue generated with increased market reach" + branching/merging dashed-box calculation chain: total followers -> 3 per-channel engagement boxes (Insta/FB/YouTube) -> merged views/conversion/revenue box -> 2 customer-segment boxes (new vs. existing/repeat) -> final "Total Revenue" box with a money-hand icon, all connected by orange arrows/chevrons'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Evaluated against blk.issue-tree.001 and rejected: the left root box ("Total followers/subscribers") does decompose into 3 channel branches like a tree, but those branches then reconverge into a single downstream box ("Total views... revenue"), which then branches again into 2 customer-segment boxes before a final reconvergence at "Total Revenue" — issue trees terminate at leaf nodes and never reconverge, so this branch-then-merge arithmetic flow is a distinct "calculation bridge" pattern, not a root-cause decomposition.'
+      - 'Also evaluated against blk.funnel-diagram.001 (per the identical figures appearing in p002''s sec-financial-projections) and rejected for the same reason as there: no tapering trapezoid tiers, and the shape branches/merges rather than narrowing monotonically.'
+      - 'Figures (84,800 total views, ~3% conversion, Rs.30 avg SP/packet, Rs.76,320 / Rs.4,50,000 / Rs.5,64,480 revenue) are identical to p002''s executive-summary financial bridge — confirms this diagram is the source of truth that p002 summarized.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | banner: yellow key-message sentence | upper-half (2 cols): Campaign 1 (Working Professionals) / Campaign 2 (Homemakers), each title+personas+storyboard+takeaway+link | bottom-band: revenue calculation flow chip header + branching/merging dashed-box arithmetic chain'
+  reading_flow: 'nav -> yellow claim banner -> left campaign panel top-to-bottom, right campaign panel top-to-bottom (read in parallel/comparison) -> bottom revenue flow left-to-right'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#B5451D', name: 'burnt orange (dashed borders, arrows, chip header)' }
+    - { hex: '#7A1F12', name: 'dark maroon (takeaway bars, active nav tab)' }
+    - { hex: '#F2C230', name: 'yellow (key-message banner)' }
+    - { hex: '#F7D9B8', name: 'pale peach (campaign-title box fill)' }
+    - { hex: '#CC2A1E', name: 'red italic (campaign taglines, YouTube link text)' }
+  fonts:
+    - 'bold serif-adjacent italic for campaign taglines (quoted, red)'
+    - 'bold sans-serif for persona names and field labels; italic for verbatim persona quotes'
+    - 'bold white text on solid takeaway bars'
+  spacing_rhythm: 'two mirrored campaign panels with even internal spacing; bottom revenue flow uses even horizontal spacing between dashed boxes with arrow connectors'
+  icon_style: 'flat illustrated persona avatars (circular, flat-color); one money-hand pictogram icon at the revenue flow''s endpoint'
+  chart_treatments: 'no axis charts — the revenue section is a branching/merging box-and-arrow arithmetic diagram, not a chart'
+candidate_block_schemas:
+  - 'Campaign panel template: boxed tagline + persona avatar/quote + 2x3 storyboard grid + takeaway bar + video link — recurs exactly twice on this page (mirrored); watch for a third use elsewhere in the deck to justify a dedicated block schema.'
+  - 'Branching-then-merging arithmetic flow (followers -> channel splits -> merged total -> segment splits -> final total) — same underlying figures as p002''s financial bridge; considered and rejected for both blk.issue-tree.001 and blk.funnel-diagram.001 (see sec-revenue-projection rules).'
+family_hints:
+  - 'Dark-orange boxed "takeaway bar" convention now confirmed across p006 and p007 as a deck-wide nested executive-takeaway device.'
+  - 'Two coexisting persona-visual styles (photographic on p002/p003 vs. illustrated flat-vector on p006/p007) — likely indicates the deck was assembled from two authors/sections; relevant for family clustering.'
+quality_flags:
+  - very-dense

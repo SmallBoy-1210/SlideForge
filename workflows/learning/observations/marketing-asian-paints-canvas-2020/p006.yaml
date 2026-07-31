@@ -1,0 +1,73 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p006
+source_id: src.marketing-asian-paints-canvas-2020
+page: 6
+slide_archetype: recommendation
+classification:
+  confidence: 0.70
+  classified_by: haiku-pass1
+  secondary_archetype: roadmap
+  rationale: 'Presents medium-term and long-term strategic initiatives with a context->action->impact framework. Shows ''In-Store Demo'' and ''Design & Shop'' for medium term, ''New Education Policy'' collaboration for long term with expected impact. Uses time-horizon organization and includes stakeholder management, issues, and solution layers suggesting strategic sequencing. Render confirms two clearly bordered recommendation panels (medium-term, long-term) plus a bottom stakeholder-analysis flow; primary purpose remains stating recommended actions per horizon rather than a pure timeline visual, so ''recommendation'' with ''roadmap'' as secondary stands.'
+sections:
+  - section_id: sec-medium-term-panel
+    section_name: 'Medium Term Strategy panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: top-left
+    section_purpose: 'States the two recommended medium-term initiatives (in-store demo, AR design & shop) with supporting rationale for each.'
+    expected_content_type: 'Bordered panel titled ''MEDIUM TERM STRATEGY'' containing two labeled sub-boxes (''IN-STORE DEMO'', ''DESIGN & SHOP''), each a dark-label header over a blue-bordered paragraph'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The two initiatives are stacked vertically inside one bordered panel rather than shown as side-by-side cards.'
+  - section_id: sec-long-term-panel
+    section_name: 'Long Term Strategy panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: top-center-right
+    section_purpose: 'States the long-term recommendation (schools/NEP collaboration) via an explicit context -> action -> impact chain.'
+    expected_content_type: 'Bordered panel titled ''LONG TERM STRATEGY'' containing 3 labeled sub-boxes (CONTEXT, ACTION, IMPACT) connected by gray arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'CONTEXT and ACTION sub-boxes sit side by side connected by a horizontal arrow; ACTION then connects down to the full-width IMPACT box via a vertical arrow.'
+  - section_id: sec-market-landscape-rationale
+    section_name: 'Market landscape rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: top-right
+    section_purpose: 'Argues why Asian Paints specifically, versus unorganized competitors, should invest in DIY market-building.'
+    expected_content_type: 'Orange rounded box, 3 dash-bulleted points, no numeric data'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-stakeholder-flow
+    section_name: 'Stakeholder management flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: bottom-band
+    section_purpose: 'Analyzes contractor/painter stakeholder reactions to the DIY push and resolves them into a solution.'
+    expected_content_type: 'Icon+label lead node (''Stakeholder Management'') feeding via arrows into a 3-stage sequence of colored boxes (Insights -> Issues -> Solution)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top row split into two bordered panels: left (''Medium Term Strategy'', with two stacked sub-initiative boxes) and center-right (''Long Term Strategy'', with a Context->Action->Impact chain of 3 sub-boxes). Top-right corner, outside both panels: an orange ''Market Landscape'' rationale box. A horizontal blue rule divides the top strategy panels from a bottom band, which reads left-to-right as an icon+label node (''Stakeholder Management'') into three sequential colored boxes (Insights, Issues, Solution) connected by gray arrows.'
+  reading_flow: 'Top row read left-to-right (medium term, then long term, then the market-landscape aside); a horizontal divider; bottom band read left-to-right as a single stakeholder-analysis flow.'
+  density: dense
+token_readings:
+  dominant_colors: ['#E94B4B red-orange (medium-term panel border)', '#5B2A83 purple (long-term panel border, Insights box fill)', '#F2994A orange (sub-box labels, market-landscape box, stakeholder icon)', '#2D9CDB blue (Action-label bar, body-box borders)', '#1B9E6B green (Solution box)', '#FFFFFF background']
+  font_tendencies: 'Sans-serif; bold two-tone all-caps panel titles (purple+orange, mirroring earlier slide titles); solid-color label bars (dark-on-color) over plain-bordered body text boxes.'
+  spacing_rhythm: 'Top half is panel-bordered and tightly framed; bottom band is looser with even gaps between the 4 flow elements.'
+  icon_style: 'One flat icon (3-person family silhouette in an orange circle) labeling the stakeholder-management node; gray/blue arrow glyphs as flow connectors.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Bordered strategy panel with a two-tone all-caps title and internal sub-labeled boxes (label bar + bordered body text)'
+  - 'Context -> Action -> Impact 3-box logic chain connected by arrows'
+  - 'Icon-plus-label lead node feeding a 3-stage colored-box sequence (Insights -> Issues -> Solution)'
+family_hints:
+  - 'Two-tone (purple+orange) all-caps panel-title styling matches p004''s ''SHORT TERM STRATEGY'' title, confirming a consistent time-horizon slide sub-family across pp4/6.'
+  - 'Colored sequential-box flows (this slide''s Insights/Issues/Solution) reuse the same arrow-connector device as p002''s and p005''s logic flows.'
+quality_flags: []

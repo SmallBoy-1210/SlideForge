@@ -1,0 +1,95 @@
+observation_id: 'obs.strategy-wipro-round-2.p007'
+source_id: 'src.strategy-wipro-round-2'
+page: 7
+slide_archetype: 'financial-projection'
+classification:
+  confidence: 0.95
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render-verified textbook financial-projection slide: a single large native table spans Estimated Market Shares, Estimated Revenue, Total Costs (% Revenue), Estimated Profits, and Margins, each broken into Worst/Base/Best scenarios across 2022-2026, with a dedicated Assumptions/Sources column on the right. A yellow callout at the bottom states the headline margin outcome. Pass-1''s slide-level call and confidence are confirmed unchanged; only the coarse ''chart-zone'' section label needed correcting, since the content is entirely tabular, not an axis-based chart.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Financial Projections and ROI Analysis'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-left'
+    section_purpose: 'Names the financial modeling exercise this slide presents.'
+    expected_content_type: 'plain topic phrase with vertical accent bar'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-financial-table'
+    section_name: 'Scenario-based financial model'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'center (full-width, cols 1-5)'
+    section_purpose: 'Lays out Alpha''s 5-year (2022-2026) Worst/Base/Best scenario projections for market share, revenue, cost structure, profit, and margin.'
+    expected_content_type: 'one large native table, ~20 rows x 5 year columns, color-coded scenario bands (orange/yellow/green for Worst/Base/Best)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s coarse ''chart-zone'' label: this is a native data table (no axes, bars, or lines) — evidence-block is the correct archetype.'
+      - 'Consistent orange/yellow/green traffic-light color coding for Worst/Base/Best rows recurs across all 3 scenario blocks (market share, revenue, profit) in this one table.'
+  - section_id: 'sec-assumptions'
+    section_name: 'Assumptions and sources column'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right column (col 6)'
+    section_purpose: 'States the basis for each figure block: market-share growth-rate assumptions, the revenue formula, and cost-ratio assumptions.'
+    expected_content_type: 'italic explanatory text, one entry per table block, right of the main table'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-margin-takeaway'
+    section_name: 'Headline margin outcome'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-band'
+    section_purpose: 'Condenses the entire table into one bottom-line figure: 17% margins by 2026.'
+    expected_content_type: 'one bold sentence in a pale-yellow bordered box'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bottom placement (not top/mid-slide like this deck''s other pale-yellow claim boxes on p002/p005/p006) is the distinguishing signal for executive-takeaway over key-message-banner here.'
+  - section_id: 'sec-footnotes'
+    section_name: 'Deck footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carries the persistent B-PRO 2.0 footer brand and multicolor accent stripe.'
+    expected_content_type: 'bold competition-name footer + thin multicolor stripe'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title; center: one large multi-block scenario table (cols 1-5: years, col 6: assumptions); bottom-band: margin takeaway callout; bottom-strip: footer'
+  reading_flow: 'title, then top-to-bottom through the table''s 5 blocks (market share, revenue, costs, profits, margins) reading each row left-to-right across years, with the assumptions column read alongside each block, ending at the bottom takeaway'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #F4A261 (orange) — Worst-case rows'
+    - 'approx #F5D06E (yellow/gold) — Base-case rows'
+    - 'approx #A8D5A0 (green) — Best-case rows'
+    - 'approx #FCE9A8 (pale yellow) — bottom takeaway box'
+    - 'black table text, italic grey-black assumptions text'
+  fonts:
+    - 'sans-serif throughout for table content'
+    - 'bold black row labels (Worst/Base/Best, cost-line items)'
+    - 'italic text for the Assumptions/Sources column and the year/header row'
+  spacing_rhythm: 'a single dense table dominates almost the entire canvas — the densest, most table-committed slide in either deck so far'
+  icon_style: 'none'
+  chart_treatments: 'none — the entire quantitative content is tabular, no charts on this page'
+candidate_block_schemas: []
+family_hints:
+  - 'Traffic-light (orange/yellow/green) row shading for Worst/Base/Best scenarios is a distinct convention from this deck''s purple-highlight table style on p006 — two different table treatments within the same deck.'
+quality_flags: ['pass1-content-mismatch-corrected']

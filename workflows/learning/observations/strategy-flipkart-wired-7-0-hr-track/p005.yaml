@@ -1,0 +1,119 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p005
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 5
+slide_archetype: customer-persona
+classification:
+  archetype: customer-persona
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: 8 named employee personas (Entry Level through Chief
+    Supply Chain Officer in a career-path journey, plus Software Developer/Chartered
+    Accountant/All Other Roles from other BUs) each carry photo, personality archetype label,
+    personalization level, and pain point. Pass-1 archetype/confidence confirmed. Corrected the
+    section-level grid positions, which did not match the real journey-path + BU-cluster
+    layout, and the key-message-banner mislabel (the header is a topic label, not a claim).'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: customer-persona
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Employee Personas'' highlighted as current section.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-title-chip
+  section_name: 'Slide topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: customer-persona
+  relative_position: 'top-band'
+  section_purpose: 'Name the slide''s topic (generational workforce needs) before the persona detail.'
+  expected_content_type: 'short descriptive phrase on a green pill'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pass-1 tagged this key-message-banner; corrected to slide-title — ''Evolving needs and preferences of today''s multi-generational workforce'' is a topic label, not a claim sentence with a stated so-what.'
+- section_id: sec-persona-journey-supplychain
+  section_name: 'Supply Chain BU career-path personas'
+  section_archetype: persona-card
+  parent_slide_archetype: customer-persona
+  relative_position: 'center (upper two-thirds)'
+  section_purpose: 'Profile 6 employee personas along a single career-progression path within the Supply Chain business unit, each with personality archetype, personalization level, and pain point.'
+  expected_content_type: '6 persona nodes: circular photo + name/generation caption + teal card (personality, personalization level 1-5, pain point)'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Corrected pass-1''s 2x3 grid position claim ''top-left/top-center/top-right/bottom-left/bottom-center/bottom-right'' — the real layout is a zigzag career-path journey (Entry Level -> Team Lead/Manager -> Warehouse Manager, then reversing direction to Zonal Manager -> Operations Head -> Chief Supply Chain Officer), not a static grid.'
+  - 'The terminal ''Chief Supply Chain Officer'' node has photo + role label only, no personality/personalization/pain-point fields — a capstone destination marker rather than a fully-populated persona, unlike the other 5 nodes.'
+  - 'Red banner ''BU: Supply Chain - Employee career path'' in the top-left corner of this zone scopes the whole group; treated as an attached label rather than its own section.'
+- section_id: sec-life-stage-connectors
+  section_name: 'Life-event journey connectors'
+  section_archetype: timeline-band
+  parent_slide_archetype: customer-persona
+  relative_position: 'center (overlaid on persona journey)'
+  section_purpose: 'Mark the life-stage triggers (career move, marriage, kids, parents aging) that drive transitions between personas along the career path.'
+  expected_content_type: '5 red arrow-shaped tags (Career / Marriage / Kids / Kids growing up / Parents getting old) with dotted connector lines between persona nodes'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'The solid-fill arrow tag with bold white short label matches blk.section-header-chip.001''s ''banner-arrow'' variant, here repurposed as an inline timeline marker rather than a zone header — broadens that block''s evidence to a new functional use, flagged for orchestrator attention.'
+- section_id: sec-persona-other-bus
+  section_name: 'Other business units personas'
+  section_archetype: persona-card
+  parent_slide_archetype: customer-persona
+  relative_position: 'bottom-strip'
+  section_purpose: 'Extend the persona set to 3 more roles outside Supply Chain (Tech, Finance, HR) to show the workforce segmentation is company-wide, not one BU.'
+  expected_content_type: '3 persona nodes (Software Developer, Chartered Accountant, All Other Roles) in the same circular-photo + teal-card style'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''All Other Roles'' uses a generic silhouette avatar (purple circle) rather than a real photo and lists only pain points, no personality/personalization level — the catch-all variant of the persona-card pattern.'
+  - 'Red ''Other BUs: Tech, Fin & HR'' badge in the left margin scopes this cluster, mirroring the BU-scope badge on the journey group above.'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: customer-persona
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Carry the confidentiality marker and competition wordmark as persistent deck chrome.'
+  expected_content_type: '''Flipkart Confidential'' + small logo, no source citation this time'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'No footnote/citation text on this slide (unlike p002-p004) — footer content flexes down to just the confidentiality marker and logo when no external source applies.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; green topic pill header; large dashed box (Supply Chain BU) containing a zigzag 6-node persona journey with life-event connector tags; smaller dashed box below (Other BUs) with 3 more persona nodes; footer strip.'
+  reading_flow: 'Nav strip -> topic header -> career-path journey left-to-right then reversing (S-curve) through 6 personas, reading life-event tags between them -> Other-BUs persona row left-to-right -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#12857E', name: 'teal persona-card fill' }
+  - { hex: '#FFCB05', name: 'yellow ribbon tag behind each photo' }
+  - { hex: '#C1272D', name: 'red life-event / BU-scope banner' }
+  - { hex: '#7B2D8E', name: 'purple generic-avatar circle (All Other Roles)' }
+  font_tendencies: 'Bold condensed all-caps display face for persona role titles (''ENTRY LEVEL'', ''TEAM LEAD/MANAGER''); regular sans-serif body with bold inline emphasis for Personality/Pain Point field labels — same bold-inline-on-regular-body convention seen on p002''s evidence bullets.'
+  spacing_rhythm: 'Consistent card module (circular photo + yellow ribbon + teal card) repeated 8 times at uniform scale; connectors thread irregularly between them following the journey path rather than a grid.'
+  icon_style: 'Real photographic headshots for 7 of 8 personas; one generic flat silhouette avatar for the catch-all ''All Other Roles'' persona.'
+  chart_treatments: 'None — this slide is persona cards and connectors only, no charts.'
+candidate_block_schemas:
+- 'Persona card: circular photo + yellow ribbon/bookmark tag behind it + teal rounded-rect body with bold-labeled Personality / Personalization level / Pain Point fields, repeated 8 times with high consistency — a strong new-block candidate (no existing corpus block covers persona identity cards); flagging for orchestrator/family-synthesis attention given the count and consistency.'
+family_hints:
+- 'Third distinct use of the red arrow-tag shape in this deck (BU-scope badges here, life-event connectors here, problem-statement style elsewhere) — reinforces it as a deck-wide accent device, not a one-off.'
+- 'Persona card visual system (teal + yellow ribbon) is unique to this slide so far — no reuse of the green/gold pill system from p002-p004, suggesting persona content gets its own sub-palette within the family.'
+quality_flags:
+- pass1-content-mismatch-corrected

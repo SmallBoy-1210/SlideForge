@@ -1,0 +1,77 @@
+observation_id: obs.test5.p003
+source_id: src.test5
+page: 3
+slide_archetype: research-methodology
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Describes research and modeling methodology with modeling tools (Anylogistix, Open Solver with Gurobi) and 7-step modeling approach; includes assumptions and cross-validation approach; visually verified: key-message-banner at top (Modelling Tools/Approach), evidence-block on left (tools used), framework-diagram-zone on right (7-step process)'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: research-methodology
+    relative_position: top-band
+    section_purpose: Orients the audience within the deck flow, highlighting "Methodology" as the active section.
+    expected_content_type: 6-tab horizontal strip; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-modelling-tools
+    section_name: Modelling tools used
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: left-top
+    section_purpose: States that a mathematical model was built and names the two software tools used.
+    expected_content_type: One intro sentence + a boxed pair of numbered tool cards (name, short description, product logo)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-assumptions
+    section_name: Assumptions and considerations
+    section_archetype: assumption-note
+    parent_slide_archetype: research-methodology
+    relative_position: left-bottom
+    section_purpose: Documents the explicit assumptions and data-handling decisions underlying the model.
+    expected_content_type: 5 numbered bullets, each with a small numbered tag box
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-modelling-approach
+    section_name: 7-step modelling approach flow
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: research-methodology
+    relative_position: right column (full height)
+    section_purpose: Walks through the sequential (and parallel a/b) steps of the modeling approach, ending in a validation outcome.
+    expected_content_type: Vertically stacked chevron/box flow (7 steps, steps 4-6 split into parallel a/b tracks) connected by arrows, terminating in a highlighted outcome callout
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Alternating fill colors (green/purple) distinguish sequential vs. parallel-track steps'
+      - 'Terminal callout box (orange) states the cross-validation result (95% similarity) sourced from two converging arrows labeled "Anylogistix" and "Excel"'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip | left-top quadrant: modelling tools intro + tool cards | left-bottom quadrant: 5 numbered assumptions | right column (full height): 7-step flow diagram with parallel a/b sub-steps and validation outcome box'
+  reading_flow: 'nav strip, then left column top-to-bottom (tools, assumptions), then right column top-to-bottom through the step flow to the outcome callout'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0176B magenta pill header ("Modelling Tools")'
+    - '#12235A navy pill header ("Modelling Approach")'
+    - '#4EA72E green pill header ("Assumptions/Considerations") and green step boxes'
+    - '#B39DDB light-purple step boxes for parallel a/b tracks'
+    - '#F5A623 orange outcome callout fill'
+  font_family_body: 'plain sans-serif; bold spans for key terms in assumptions and step text'
+  font_family_display: 'bold sans-serif pill headers matching page 2'
+  weight_contrast: 'high — bold white step-box labels against saturated fills'
+  spacing_rhythm: 'quadrant grid with dashed connector lines on the left; tight vertically-stacked, evenly gapped step boxes on the right connected by short arrows'
+  icon_style: 'small product logos (Anylogistix, Open Solver) inline with tool cards; numbered circular tag icons for assumptions and tool ordering'
+  chart_treatment: 'none — this page is diagram/flow-based rather than chart-based'
+candidate_block_schemas:
+  - 'Pill-header quadrant block (same as p2)'
+  - 'Numbered tool/assumption card with circular index badge'
+  - 'Sequential step-flow with alternating-color boxes, parallel a/b lanes, and a converging outcome callout'
+family_hints:
+  - 'Same pink-border/purple-tab/pill-header template family as p2, confirming this is the shared internal-analysis chassis'
+quality_flags: []

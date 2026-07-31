@@ -1,0 +1,98 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2024.p002'
+source_id: 'src.marketing-asian-paints-canvas-2024'
+page: 2
+slide_archetype: 'research-methodology'
+classification:
+  confidence: 0.60
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'agenda'
+  rationale: 'Retained research-methodology as the closest existing primary fit (the Sources panel documents primary-research channels; the Approach flow documents the framework of approach), but this slide is genuinely a four-way hybrid combining a company-history timeline, a research-sources list, an 8-step project-approach flow, and a deliverables preview. Lowered confidence from pass-1''s 0.70 to reflect the hybrid and corrected an inaccurate pass-1 coarse-section label (see quality_flags).'
+  escalation_reason: 'True multi-purpose hybrid (research-methodology + agenda-like deliverables preview + company-history timeline) scoring below the 0.70 usable threshold. Also proposing candidate:case-approach-overview as a possible new archetype for this recurring case-competition slide pattern (company background + methodology + approach roadmap + deliverables, all on one slide). Orchestrator decision needed on both the taxonomy fit and the primary/secondary split.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Case canvas and approach banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Names the slide as the team''s case-approach overview, orienting the reader before the four supporting panels.'
+    expected_content_type: 'short bold italic headline text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-evolution-timeline'
+    section_name: 'Evolution of AP company-history timeline'
+    section_archetype: 'timeline-band'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'upper-left, approx 70% width'
+    section_purpose: 'Traces Asian Paints'' company history through five eras to establish brand context before the team''s own research is introduced.'
+    expected_content_type: '5 dated phase tags, each with a short label and a matching flat icon, connected by right-pointing arrows'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each phase pairs a blue date-range tag with a peach-filled label box and a themed icon underneath.'
+      - 'Arrows are solid red chevron shapes, matching the deck''s red accent color.'
+  - section_id: 'sec-sources-list'
+    section_name: 'Primary research sources list'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'upper-right, approx 30% width'
+    section_purpose: 'Lists the four primary-research channels the team drew on, backing the credibility of the approach that follows.'
+    expected_content_type: '4 short labeled brown bars naming research sources (store visit, consumer interview, stakeholder interview, website journey)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'No numeric data attached - purely a named list of methods, closer to a compact evidence citation than a data table.'
+      - 'Could also be read as a dedicated ''research-sources-list'' archetype if this pattern recurs elsewhere in the deck; flagged for family clustering.'
+  - section_id: 'sec-approach-flow'
+    section_name: 'Eight-step approach flow'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'lower-left, approx 70% width'
+    section_purpose: 'Lays out the team''s eight-step problem-solving approach as a connected sequence, from research through to financial feasibility.'
+    expected_content_type: '8 short-labeled coral rounded-rectangle boxes linked by yellow arrows in a serpentine two-row layout'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each box carries a small themed icon directly above it.'
+      - 'Layout snakes right-to-left on the return row rather than continuing left-to-right; reader must follow arrow direction rather than natural reading order.'
+  - section_id: 'sec-deliverables-list'
+    section_name: 'Case deliverables preview'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'lower-right, approx 30% width'
+    section_purpose: 'Previews the five concrete outputs the case response will deliver, functioning as a mini table-of-contents for the deck''s remaining content.'
+    expected_content_type: '5 icon-plus-label rows naming deliverables (personas/journey mapping, omni-channel strategy, competitive analysis, customer delight roadmap, financials)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Alternates icon position left/right of the label text from row to row.'
+      - 'Functions similarly to an agenda list - supports the secondary_archetype:agenda reading.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: full-width red title banner; upper-left: 5-stage company-evolution timeline; upper-right: sources list; lower-left: 8-step approach flow; lower-right: deliverables list'
+  reading_flow: 'left-to-right across the timeline first, then down into the serpentine approach flow, with the two right-hand list columns (sources, deliverables) read top-to-bottom independently.'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'red-orange gradient banner (approx #F0391A) at top; deep purple sub-header bars (approx #6B2C91) dividing the four panels'
+  accent_colors: 'peach/tan fill (approx #F6C89B) for timeline phase boxes and deliverable tags; brown fill (approx #8B4A2B) for source tags; coral-red fill (approx #F45B5B) for approach-flow boxes; steel-blue tags (approx #1F6FB2) for timeline dates'
+  font_tendencies: 'bold italic white sans-serif for the main banner headline; bold white sans-serif for purple sub-headers; regular black sans-serif for body labels'
+  spacing_rhythm: 'four panels tightly packed edge-to-edge with thin white gutters; minimal breathing room given slide density'
+  icon_style: 'flat, multi-color, line-and-fill icon set (paint can, palette, sofa, lightbulb-hand, gears, magnifier) - consistent icon family reused across the deck'
+  chart_treatment: 'not applicable - no charts on this slide, only connector arrows and boxes'
+candidate_block_schemas:
+  - 'connector-arrow-process-flow: rounded-rectangle step boxes linked by directional arrows in a serpentine multi-row layout, icon above each box'
+  - 'icon-list-item: small icon paired with a bold label inside a solid-fill colored bar, stacked in a vertical list'
+  - 'dated-phase-icon-strip: blue date-range tag stacked above a peach label box stacked above a themed icon, connected left-to-right by arrows'
+family_hints:
+  - 'red-orange gradient banner with bold italic white headline appears to be this deck''s standard content-slide header treatment.'
+  - 'purple sub-header bars used to divide a slide into multiple named panels - likely a recurring structural block across the deck.'
+  - 'flat multi-color icon set first seen here reappears later (e.g. the lightbulb-gears graphic on page 8).'
+quality_flags:
+  - 'pass1-content-mismatch-corrected - top banner (''CASE CANVAS & OUR APPROACH'') is a plain topic label, not a claim sentence, so relabeled from key-message-banner to slide-title.'
+  - 'pass1-content-mismatch-corrected - no stat-cluster (oversized numerals) is present on the right side of this slide; that zone is the deliverables icon-list.'
+  - 'hybrid-classification-escalated - slide combines company-history timeline, primary-research source list, project-approach flow and deliverables preview; no single taxonomy entry cleanly covers all four, escalated to orchestrator.'
+  - 'candidate-archetype-proposed - consider candidate:case-approach-overview for this recurring ''approach + deliverables'' slide pattern if it recurs elsewhere in the deck.'

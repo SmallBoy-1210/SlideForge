@@ -1,0 +1,151 @@
+observation_id: obs.strategy-vodafone-2020.p006
+source_id: src.strategy-vodafone-2020
+page: 6
+slide_archetype: implementation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Capability & Skill Planning: details how employee capability planning
+    will be executed. Shows evaluation approach (theme puzzle, gamification, social
+    profile check), implementation mechanics (database management, gamification, skill
+    mapping, rewards), and skills impact matrix. Execution-focused organizational
+    plan.'
+sections:
+  - section_id: sec-title
+    section_name: Slide topic label
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: Name the slide''s topic before the recommendation banner states the operating claim.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; "Capability & Skill Planning" is a topic label, not a claim — same correction as p003-p005. Real claim is in sec-proposed-solution-banner.'
+  - section_id: sec-logo
+    section_name: VOIS wordmark
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: top-right
+    section_purpose: Persistent sponsor-brand identification.
+    expected_content_type: small wordmark on solid-fill tab
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-impact-recap
+    section_name: Capability progression recap
+    section_archetype: milestone-row
+    parent_slide_archetype: implementation
+    relative_position: 'top-left (within Problem Statement band)'
+    section_purpose: Recap the prior slide''s capability-progression milestones as this slide''s framing problem.
+    expected_content_type: small ascending curved-arrow milestone diagram with 4 dot markers, sponsor logo at the peak
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical diagram to p005''s sec-impact-milestones, recapped in miniature — a fourth instance of this deck''s hero-visual-reuse pattern.'
+  - section_id: sec-problem-questions
+    section_name: Problem statement parameters
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'top-right (within Problem Statement band)'
+    section_purpose: Restate this slide''s specific capability/skill questions before proposing a solution.
+    expected_content_type: 4 tiled statements (capability planning, distributed database, skill mapping/upskilling, core-competency identification) under a dark-red chip header
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Same 2x2 tiling-without-axes pattern as p003-p005 — not linked to blk.two-by-two-matrix.001.'
+  - section_id: sec-proposed-solution-banner
+    section_name: Proposed solution statement
+    section_archetype: recommendation-panel
+    parent_slide_archetype: implementation
+    relative_position: 'top (full-width band, below Problem Statement)'
+    section_purpose: State the capability-planning claim as a complete sentence.
+    expected_content_type: 'chip label ("Proposed Solution") + arrow + full-sentence claim ("Integrated DB + Gamification + Current Profile evaluation for upskill & reward according to results")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Fourth consecutive slide (p003-p006) using the identical grey-blue claim-banner device.'
+  - section_id: sec-evaluation-diagram
+    section_name: Evaluation input hub
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-left (upper)'
+    section_purpose: Show the five inputs feeding the employee capability evaluation.
+    expected_content_type: central "+" icon hub connected by lines to 5 surrounding pink rounded-rect boxes
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Static hub-and-spoke concept map, not a rotating cycle — considered blk.flywheel-diagram.001 but ruled out (no curved-arrow segments, no directional rotation, just radiating connector lines to static boxes).'
+  - section_id: sec-evaluation-notes
+    section_name: Evaluation policy notes
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-left (lower)'
+    section_purpose: Spell out the concrete rules for converting evaluation inputs into career actions.
+    expected_content_type: 4-bullet list with bold key-phrase emphasis, in a red-bordered box
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-implementation-cards
+    section_name: Capability-planning workstreams
+    section_archetype: insight-card
+    parent_slide_archetype: implementation
+    relative_position: center-column
+    section_purpose: Detail the six concrete mechanisms that implement the capability-planning solution.
+    expected_content_type: 2-column x 3-row grid of icon + bold heading + 2-bullet card
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-impact-table
+    section_name: Skills impact by audience
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: implementation
+    relative_position: 'right-column (upper)'
+    section_purpose: Show how hard vs. soft skill development benefits individuals versus teams.
+    expected_content_type: 2-row (Hard Skills, Soft Skills) x 2-column (Individual, Teams) table
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-impact-staircase
+    section_name: Employee competency staircase
+    section_archetype: milestone-row
+    parent_slide_archetype: implementation
+    relative_position: 'right-column (lower)'
+    section_purpose: Show the employee''s progression from unaware to competent as a visual growth path.
+    expected_content_type: ascending staircase illustration with 4 labeled steps (Oblivious, Competency Identification, Upskilling, Competent employee), human figures climbing, trophy/house icon at the top
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Second distinct milestone-row treatment in this deck (ascending arrow with dots on p005 vs. this ascending staircase with figures) — same section archetype, different visual family.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top band: title left, VOIS wordmark tab right. Full-width Problem Statement band (recap milestone diagram left, 4 tiled question boxes right). Full-width Proposed Solution banner. Bottom area in 3 macro-columns divided by thin vertical rules: left (hub-and-spoke evaluation diagram over policy notes), center (2x3 implementation-workstream card grid), right (skills-impact table over an employee-progression staircase).'
+  reading_flow: 'Title, Problem Statement band, Proposed Solution banner (the claim), then left-to-right across the three bottom columns (evaluation inputs -> implementation mechanisms -> skills impact/progression).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#7A0C0C', name: 'deep maroon chip/banner headers (deck-consistent)' }
+    - { hex: '#8C97A8', name: 'grey-blue claim banner (deck-consistent)' }
+    - { hex: '#F7D9D9', name: 'pale pink evaluation-hub boxes (deck-consistent fill)' }
+    - { hex: '#C0392B / #F0B27A', name: 'dark-red / peach staircase illustration gradient' }
+  fonts:
+    heading: 'sans-serif bold, maroon-on-white for card headings; white-on-maroon for chip headers'
+    body: 'sans-serif regular bullets, bold key-phrase emphasis in the evaluation notes'
+  spacing_rhythm: 'very tight; thin vertical rules divide the 3 bottom macro-columns'
+  icon_style: 'circular duotone icons per implementation card (database, people, puzzle piece, staircase-arrow, target, medal); flat human silhouette figures on the staircase illustration'
+  chart_treatments: 'none; both right-column zones are a table and a diagram, no axis charts'
+candidate_block_schemas:
+  - 'Static hub-and-spoke concept map (central icon + 5 radiating boxes) — no existing block matches; distinct from blk.flywheel-diagram.001''s rotating-cycle anatomy.'
+  - 'Ascending staircase-with-climbing-figures progression diagram — a second milestone-row family member alongside p005''s arrow-with-dots; both express growth/maturity paths but with different iconography.'
+family_hints:
+  - 'Fourth consecutive slide (p003-p006) with the identical Problem Statement -> Proposed Solution -> 3-column body template — confirms this is the deck''s dominant, deliberate page master.'
+quality_flags:
+  - pass1-content-mismatch-corrected

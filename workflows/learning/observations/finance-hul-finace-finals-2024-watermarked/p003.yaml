@@ -1,0 +1,89 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p003'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 3
+slide_archetype: 'comparison'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Dense matrix comparing four product categories (Functional drinks, Beverages, Ice cream & frozen desserts, Packaged food) across multiple evaluation parameters (target segment, consumption habits, consumption occasion). Right-side pie ratings show untapped potential per row. Classic option-vs-criteria comparison structure.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Portfolio analysis title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-band'
+    section_purpose: 'Name the analysis and state its purpose (expand consumption occasions and frequency).'
+    expected_content_type: 'two-tone bold headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-criterion-labels'
+    section_name: 'Customer behaviour row labels'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'left-rail'
+    section_purpose: 'Label the three evaluation criteria applied to every product category.'
+    expected_content_type: 'vertical grouped label plus three row headers (Choice of target segment, Consumption habits, Consumption occasion)'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'A vertical navy "Customer behaviour" band spans the full row height on the far left, rotated text.'
+  - section_id: 'sec-option-columns'
+    section_name: 'Product category columns'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'center-grid, four columns'
+    section_purpose: 'Detail how each product category behaves against every criterion.'
+    expected_content_type: 'bulleted cell content per category per criterion'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Four fixed columns: Functional drinks, Beverages, Ice cream & frozen desserts, Packaged food.'
+      - 'Alternating light-blue/white row banding runs behind all four columns for readability.'
+  - section_id: 'sec-untapped-potential'
+    section_name: 'Untapped potential rating column'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'right-column'
+    section_purpose: 'Give a quick visual verdict on unexploited opportunity per criterion row.'
+    expected_content_type: 'quarter/half/full-filled pie icon per row'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'One pie-fill icon per criterion row, keyed to the bottom Low-High legend.'
+  - section_id: 'sec-footnote'
+    section_name: 'Source and legend strip'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite the underlying research and explain the pie-icon rating scale.'
+    expected_content_type: 'small citation text plus a Low-to-High pie-icon legend'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top: title with gradient underline. Left rail: vertical "Customer behaviour" navy label band spanning 3 stacked row headers. Center grid: 4-column x 3-row matrix of bulleted cells under product-category headers. Right column: pie-icon "Untapped potential" rating per row. Footer: source citation plus pie-icon Low-High legend.'
+  reading_flow: 'Top-down through the row headers on the left, then left-to-right across each row''s four category cells, ending at the untapped-potential icon on the right.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#1B4F72 navy (row-label band, column headers)'
+    - '#EAF2F8 pale blue (alternating row banding)'
+    - '#154360 dark navy (pie-icon fills)'
+  fonts: 'Bold sans-serif for column headers and criterion labels; regular sans-serif bullet body text with bold inline phrases for emphasis.'
+  spacing_rhythm: 'Even four-column grid with consistent row height; generous cell padding around bullet lists.'
+  icon_style: 'Minimal - only the quarter/half/full pie-fill rating icons, no illustrative icons in this slide.'
+  chart_treatments: 'None beyond the pie-fill rating icons; this is a pure text/table matrix.'
+candidate_block_schemas:
+  - 'Alternating light-blue/white banded table rows for readability.'
+  - 'Quarter/half/full-filled pie icon rating scale (Low to High), reused across cells.'
+family_hints:
+  - 'The pie-icon Low-High rating scale reuses the same visual language as p2''s slider ratings and p5''s "Acquisition Potential" ratings.'
+  - 'The vertical navy side-label band ("Customer behaviour") grouping row headers recurs as the same row-grouping device on p5 ("Company Profile / Operations / Financials").'
+quality_flags: []

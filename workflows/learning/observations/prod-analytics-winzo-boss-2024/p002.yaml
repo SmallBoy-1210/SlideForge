@@ -1,0 +1,203 @@
+observation_id: obs.prod-analytics-winzo-boss-2024.p002
+source_id: src.prod-analytics-winzo-boss-2024
+page: 2
+slide_archetype: problem-framing
+classification:
+  confidence: 0.74
+  classified_by: sonnet-pass2
+  secondary_archetype: competitive-landscape
+  rationale: 'Escalated hybrid resolved against the render. The slide''s own chevron
+    nav strip labels this beat "Product Teardown" (first, active tab) — situational
+    context-setting before the deck''s later "User Pain Points" tab, matching problem-framing''s
+    signal of background/situational data without diagnosis. Roughly one quadrant
+    (competitor donut chart + 4 competitor logo/focus-area rows) is a genuine competitive-mapping
+    component, hence secondary_archetype: competitive-landscape — but it is subordinate
+    to the broader product-teardown context (market sizing, "About WinZo" stats, gameplay-mechanism
+    glossary, current UX screenshots, rewards structure) that dominates the canvas.
+    This is a confident hybrid (primary >= 0.70 with secondary recorded), not a 50/50
+    tie, so no further escalation is needed.'
+sections:
+- section_id: sec-nav-strip
+  section_name: Deck section chevron strip
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: problem-framing
+  relative_position: top-band
+  section_purpose: Orient the reader within the deck's 5-part structure and mark this
+    slide as the "Product Teardown" beat.
+  expected_content_type: 5 chevron segments with short section-name labels, one highlighted
+    as active
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Active segment ("Product Teardown") rendered in a darker maroon fill vs. gold
+    for the remaining 4 inactive segments — high-contrast active state per blk.chevron-nav-strip.001.
+- section_id: sec-market-size-charts
+  section_name: Gaming market growth and revenue-mix charts
+  section_archetype: chart-zone
+  parent_slide_archetype: problem-framing
+  relative_position: top-left
+  section_purpose: Establish the scale and growth trajectory of the online gaming
+    market as case context.
+  expected_content_type: one vertical bar chart (market size FY2019-FY2028) + one
+    stacked bar chart (revenue mix by category across years)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Local heading line ("Growing market of online gaming Industry | 14% share of Winzo
+    Games | Gaming market sector wise growth") is a fact-listing sub-header for this
+    chart pair, not a slide-level claim — kept inside this section rather than promoted
+    to key-message-banner.
+  - Bar fills use a single purple hue per chart; stacked chart differentiates categories
+    (RMG/IAP/Ad revenue/Others) by a categorical palette with a bottom legend.
+- section_id: sec-competitor-landscape
+  section_name: Competitor market share and focus areas
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: problem-framing
+  relative_position: left-third (lower)
+  section_purpose: Map competitor market share and position each competitor by product
+    focus area.
+  expected_content_type: donut chart (5-way market share) + 4 rows of competitor logo
+    + focus-area label
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - The competitor list pairs a brand logo (not a generic icon) with a 2-4 word focus-area
+    label on a pale pink pill background, 2x2 grid of 4 rows — a logo-substituted
+    variant of icon-label-list.
+  section_archetype_original: competitive-landscape
+- section_id: sec-about-winzo-stats
+  section_name: About WinZo headline stats
+  section_archetype: stat-cluster
+  parent_slide_archetype: problem-framing
+  relative_position: top-right (upper)
+  section_purpose: Establish WinZo's own scale (users, revenue, valuation) as case-context
+    baseline figures.
+  expected_content_type: 3 oversized stat values (Registered users, Revenue, Post
+    Money Valuation) each on a tan badge with a small icon below
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each stat badge pairs one bold currency/count value with one small flat-line icon
+    underneath (phone-download, money-hand, bar-chart-growth) — a rectangular stat-badge
+    variant distinct from the corpus's circular stat-ring-badge form; not force-linked
+    to blk.stat-ring-badge.001.
+- section_id: sec-gameplay-mechanism
+  section_name: World War gameplay mechanism glossary
+  section_archetype: evidence-block
+  parent_slide_archetype: problem-framing
+  relative_position: center-right (lower)
+  section_purpose: Explain the current product's core gameplay mechanics as background
+    facts, not argument.
+  expected_content_type: 6 icon + bold-label + 1-2 line description items in a 3x2
+    grid
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Icons are small flat black line-art glyphs (handshake, ticket/fee, running figure,
+    org-chart, cursor-select, gauge) — denotative labels per corpus-wide icon rule.
+- section_id: sec-ux-ui-mockups
+  section_name: Current product UI screenshot set
+  section_archetype: product-mockup
+  parent_slide_archetype: problem-framing
+  relative_position: bottom-left
+  section_purpose: Show the existing app UI (game cards, leaderboard, tutorial, filters)
+    as the concrete artifact the teardown is analyzing.
+  expected_content_type: 5 real in-app screenshots in a row, each with a 1-2 line
+    caption below
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.product-mockup-flow.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - Screenshots are genuine filled UI panels (World War lobby, streak/leaderboard
+    bars, how-to-play tutorial cards, leaderboard table, filter panel) with real captions
+    below each — satisfies the "actual annotated screens" bar, not a placeholder heading
+    over blank space.
+  - No visible phone-bezel device frame around the screenshots — a bezel-less "storyboard
+    filmstrip" variant of blk.product-mockup-flow.001.
+- section_id: sec-rewards-structure
+  section_name: Rewards and incentives structure
+  section_archetype: evidence-block
+  parent_slide_archetype: problem-framing
+  relative_position: bottom-right
+  section_purpose: Describe the current reward/incentive mechanics (team earnings,
+    daily bonus) as further background facts.
+  expected_content_type: 2 short text blocks (heading + 1-2 line description) + 2
+    small reward-graphic thumbnails
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 5-segment chevron nav (active "Product Teardown") + WINZO logo
+    right | left column (upper): market-size + revenue-mix bar charts under fact-listing
+    header; (lower): competitor donut + 4 logo/focus-area rows | right column (upper):
+    About WinZo 3-stat badge row; (lower, spanning center-right to right): 3x2 gameplay-mechanism
+    icon-label grid | thin vertical divider rules separate the four quadrants | bottom-band
+    (below horizontal rule): left = 5-screenshot UX/UI filmstrip with captions; right
+    = rewards/incentives text + 2 reward thumbnails | bottom-right corner: small red
+    house-shaped page-number badge ("1")'
+  reading_flow: Nav strip scanned first for orientation, then left-to-right across
+    the top two quadrants (market data, then About WinZo stats and gameplay mechanics),
+    then left-to-right across the bottom band (UX screenshots, then rewards structure).
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - hex: '#7A1F3A'
+    name: maroon active-chevron fill
+  - hex: '#F0C419'
+    name: gold inactive-chevron fill
+  - hex: '#5C4B8C'
+    name: purple chart-bar fill
+  - hex: '#F0B27A'
+    name: tan stat-badge fill
+  - hex: '#1A1A1A'
+    name: near-black header text
+  font_tendencies: Bold sans-serif (Arial/Helvetica-style) for all headings and stat
+    values; regular-weight sans for captions and body descriptions — heavy reliance
+    on bold-vs-regular weight contrast rather than font-family switches to establish
+    hierarchy across the dense grid.
+  spacing_rhythm: 'Tight, grid-like: four quadrants divided by thin rule lines, each
+    internally packed with minimal padding — a very-dense infographic layout rather
+    than generous slide margins.'
+  icon_style: Small flat black line-art glyphs, denotative (one per stat/mechanic),
+    consistent stroke weight; competitor "icons" are actual brand logos, not generic
+    pictograms.
+  chart_treatments: Simple vertical and stacked bar charts with light grey gridlines
+    and direct data-label callouts above/inside bars; one categorical donut chart
+    with percentage labels and a color-coded legend by competitor name.
+candidate_block_schemas:
+- 'Rectangular tan/orange stat badge: bold oversized value + small flat icon directly
+  beneath, deployed in a row of 3 — distinct from the corpus''s circular stat-ring-badge.'
+- Pale-pink pill row pairing a competitor brand logo with a short focus-area label,
+  in a 2x2 grid.
+- Bezel-less in-app screenshot filmstrip with a caption line under each panel.
+- Small red house-shaped page-number badge in the bottom-right corner (deck chrome,
+  recurs across content slides).
+family_hints:
+- Maroon/gold chevron nav strip with one darkened active segment is a strong candidate
+  for this deck's persistent wayfinding chrome — check for presence/absence pattern
+  across remaining pages per blk.chevron-nav-strip.001's replication rule.
+- Tan stat-badge + icon-below treatment may recur wherever this deck needs a small
+  stat cluster (cf. p006 KPI dashboard).
+quality_flags:
+- 'pass1-content-mismatch-corrected: pass-1 coarse_sections listed a "framework-diagram-zone"
+  that does not exist on this slide (no 2x2/funnel/pyramid present) and omitted the
+  About-WinZo stat cluster, the gameplay-mechanism glossary, the UX/UI screenshot
+  filmstrip, and the rewards/incentives text entirely. Full re-extraction replaces
+  all six coarse labels.'
+- 'watermark-present-not-design-signal: diagonal grey/blue "CrackTank" distributor
+  watermark crosses the center-right of this render; excluded from palette tokens
+  and not recorded as a section.'

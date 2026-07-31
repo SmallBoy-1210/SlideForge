@@ -1,0 +1,79 @@
+observation_id: obs.test8.p010
+source_id: src.test8
+page: 10
+slide_archetype: appendix
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: Second "Market Statistics" page continuing detailed market data appendix. Left side displays a circular diagram with an India flag centerpiece showing 3 market insights (H&W market growth, expansion opportunity, market inflection point). Right side shows "THE MARKET SIZE OF CEREALS AND ITS CATEGORIES IN INDIA" table with category projections (2017-2022*). Duplicate appendix content providing dense backup market detail. Visually verified.
+sections:
+  - section_id: sec-slide-title
+    section_name: "Market Statistics title"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Label the page as a market-statistics backup reference (page 2 of the 2-page pair)."
+    expected_content_type: "short centered bold title, identical wording to p009"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-decade-framework
+    section_name: "Decade for H&W F&B in India diagram"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: left-half
+    section_purpose: "Summarize three macro market-context insights (market growth, expansion opportunity, deal-activity inflection point) around a national identity anchor."
+    expected_content_type: "3 large circles containing insight text, arranged around a central India-flag roundel, connected by a colored gradient arc"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-cereal-category-table
+    section_name: "Cereal category market-size table"
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: right-half
+    section_purpose: "Provide granular year-over-year market-size figures by cereal sub-category to substantiate the overall market-size claims."
+    expected_content_type: "data table: category rows x year columns (2017-2022, latter years marked as projections)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-source-footnote
+    section_name: "Sources citation strip"
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: appendix
+    relative_position: bottom-strip
+    section_purpose: "Disclose units and data source for the category table."
+    expected_content_type: "small italic citation + social-media icon row"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top-band: centered "Market Statistics" title (identical to p009). Left half: 3-circle
+    framework diagram around a central India-flag roundel. Right half: bold red/black
+    "THE MARKET SIZE OF CEREALS..." headline over a multi-row, multi-year data table.
+    Bottom-right: source citation with social icons.
+  reading_flow: >-
+    Title labels the backup topic; left diagram frames the macro market narrative; right
+    table grounds it in granular category-level figures.
+  density: dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#F4C2C2 pink / #A9C9E8 light-blue / #B0BEC5 gray circle fills"
+    - "orange-to-green gradient connecting arc"
+    - "#1B4F91 navy table header row, alternating white/light-gray table row banding"
+  font_tendencies: "Sans-serif; bold red/black display headline for the table title; regular table data; muted gray insight text within circles."
+  spacing_rhythm: "Two roughly equal panels side by side with moderate whitespace."
+  icon_style: "India flag roundel as a decorative national-identity anchor; no other icons."
+  chart_treatments: "None true chart on this page - left is a relationship diagram, right is a plain data table."
+candidate_block_schemas:
+  - "flag-anchored-insight-triad: 3 circles of insight text arranged around a small national-flag roundel, linked by a colored gradient arc"
+  - "banded-data-table: alternating-row-shaded table with a bold navy header row, used for multi-year category breakdowns"
+family_hints:
+  - "'Market Statistics' recurring two-page appendix pair (p009, p010) shares an identical centered-title-plus-two-column template."
+  - "quality note: the pass-1 rationale text for this page's neighbour (p009) originally described content matching this page, and vice versa - re-verified directly against the p009/p010 renders for this record."
+quality_flags:
+  - "pass1-rationale-content-mismatch"

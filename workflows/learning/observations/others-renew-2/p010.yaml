@@ -1,0 +1,69 @@
+observation_id: obs.others-renew-2.p010
+source_id: src.others-renew-2
+page: 10
+slide_archetype: financial-projection
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Verified against render p010.png. ''Financial Analysis'' / ''Value
+    Generated for ReNew'' - a 10-year projection table (clients, costs, revenue
+    streams, PV income) plus ROI and rate assumptions. Matches financial-projection
+    cleanly.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: financial-projection
+  relative_position: top-band
+  section_purpose: 'Name the slide as the value generated for ReNew.'
+  expected_content_type: 'bold header label + one italic descriptive phrase'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Value Generated for ReNew'' is a short noun phrase with no claim clause (pass1-content-mismatch-corrected).'
+- section_id: sec-tenyear-table
+  section_name: '10-year financial projection table'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'center-left (full body height)'
+  section_purpose: 'Lay out year-by-year clients, costs, income, and present-value figures underlying the ROI claim.'
+  expected_content_type: 'native table, 8 rows x 10 year-columns'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 chart-zone: this is a native data table with no axes/bars/lines, not a chart (pass1-content-mismatch-corrected).'
+- section_id: sec-recurring-costs
+  section_name: 'Recurring costs and ROI summary'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: right
+  section_purpose: 'Summarize the discount-rate assumptions and headline ROI.'
+  expected_content_type: 'compact label/value table (Hurdle Rate, Growth Rate, PV totals, ROI)'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 stat-cluster: values sit in ordinary table cells, not oversized standalone numerals, so evidence-block is the better fit; the ROI row is dark-highlighted as the section''s one callout figure (pass1-content-mismatch-corrected).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title band; wide 10-year data table filling most of the body; narrow right-hand summary table with ROI highlighted at the bottom.'
+  reading_flow: 'Title -> left-to-right across the 10-year table -> down the right-hand summary table, ending on ROI.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - title bar, table header row)'
+  - '#dbead2 (pale green alternating table rows)'
+  - '#ffffff (page background, alternating table rows)'
+  font_tendencies: 'Bold sans-serif table headers, regular sans numeric cells, bold for the ROI figure.'
+  spacing_rhythm: 'Plain grid table with alternating pale-green/white row bands; no card borders on this slide (a rare deviation from the dashed-card norm - tables replace cards entirely).'
+  icon_style: 'None on this slide.'
+  chart_treatments: 'None - no chart objects; every figure lives inside a native table cell, consistent with this deck''s all-table approach to data display.'
+candidate_block_schemas: []
+family_hints:
+- 'This is the deck''s clearest example of the table-only, no-chart data convention - zero axes/bars/pies used to show ten years of projections.'
+quality_flags:
+- pass1-content-mismatch-corrected

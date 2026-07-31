@@ -1,0 +1,65 @@
+observation_id: obs.test6.p006
+source_id: src.test6
+page: 6
+slide_archetype: appendix
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: Dense unstyled six-column reference table listing medical test components of the Basic Health Checkup with pricing; plain default typography, reduced design care — annexure backup detail
+sections:
+  - section_id: sec-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band (left)
+    section_purpose: Name the specific checkup package documented on this backup slide
+    expected_content_type: "Plain black text, no icon/kicker"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "No branded icon, arrow-rule, or annex-link — visually plain relative to the front-matter slides (p001-p004)"
+      - "'Details' red text beside the title looks like a hyperlink but is a different pattern from the annex-cross-reference-tag (not italic, different position)"
+  - section_id: sec-pricing-note
+    section_name: Package Pricing Note
+    section_archetype: assumption-note
+    parent_slide_archetype: appendix
+    relative_position: left-third (col 1)
+    section_purpose: State package pricing so the test breakdown that follows can be read against it
+    expected_content_type: "Current market price, discounted price, optional add-on note"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain text block, no border — sits as the first column of the table row rather than a separate card"
+  - section_id: sec-test-breakdown-table
+    section_name: Test Breakdown Table
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center (cols 2-6)
+    section_purpose: Document exactly which lab tests are bundled into the package
+    expected_content_type: "5-column list of test-category headers, each with a bulleted sub-test list and a count in parentheses"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Borderless grid, black default typography throughout — bold category headers are the only stylistic differentiation"
+      - "Reduced design care vs. front-matter slides: no color, no icons, no card framing"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-left: plain black title 'Basic Health Checkup' + red 'Details' label beside it | full-width body: borderless 6-column reference table (pricing column + 5 test-category columns) filling the middle of an otherwise empty canvas"
+  reading_flow: "Title first, then left-to-right across the 6 columns; no visual hierarchy within columns beyond bold sub-headers"
+  density: dense
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (text)", "red (approx #C00000) for the 'Details' link only"]
+  font_tendency: "Plain default sans-serif, black, minimal bold/regular contrast"
+  weight_contrast: "Low"
+  spacing_rhythm: "No card framing; simple left-aligned columns with generous line spacing"
+  icon_style: "None"
+  chart_treatments: "n/a"
+candidate_block_schemas:
+  - "plain-reference-table: borderless multi-column list table with bold sub-headers, used for dense backup/reference content"
+family_hints:
+  - "Confirms a second, plainer design family begins at the Annexure divider (p005): no icons, no navy/red card framing, black default text — contrasts sharply with the branded family on p001-p004"
+  - "'Details' red-text label recurs on p007 in the same position — possibly a leftover hyperlink from the source document rather than an intentional design element"
+quality_flags: []

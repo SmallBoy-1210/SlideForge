@@ -1,0 +1,111 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p010
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 10
+slide_archetype: implementation
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: go-to-market
+  rationale: 'PASS-1 CONTENT MISMATCH CORRECTED: the stored pass-1 record described a Medium/Details/TG-Approach/Monthly-Cost channel matrix (Google AdWords, Experience Rooms, Video, Social Media...) — that content actually renders on p011, not this page. This page''s actual render shows a DIY-blog case study (Description/USP/Missing/Solution), a 4-step ''Subscription Box Model / Repeat Purchase Loop'' flywheel diagram, expected offline/online sales targets, a Stakeholders x Challenges-and-Action-Plan x Monthly-Cost table (Painters, Interior Designers, Retail Shops, Print Media), and a boxed total offline-marketing-cost figure. Reclassified as implementation (owners/costs assigned to execution stakeholders, a costed action plan) with go-to-market as secondary since the underlying topic is still marketing-channel execution. Confidence held at 0.75 given the mixed implementation/go-to-market signal.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck progress chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits in the deck''s fixed narrative flow and highlights the current section.'
+    expected_content_type: '5 fixed chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape) with the current one highlighted'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Chevrons are red arrow-shapes pointing right; the current step (''Marketing Strategy'') is recolored gold/yellow, all others stay red.'
+  - section_id: sec-blog-case-study
+    section_name: 'DIY blog content case study'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'top-left'
+    section_purpose: 'Grounds the offline content strategy in a real Asian Paints DIY blog example and names a specific execution gap to close.'
+    expected_content_type: 'italic red kicker heading + blog-post screenshot + labeled Description/USP/Missing/Solution text block'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Each of the four labels (Description/USP/Missing/Solution) is bold-italic and colored, followed by plain-weight explanatory text on the same line.'
+      - 'The ''Missing'' line calls out a concrete gap (blog-to-product-page mapping) that the ''Solution'' line resolves — a paired problem/fix micro-structure inside the card.'
+  - section_id: sec-repeat-purchase-loop
+    section_name: 'Subscription-box repeat-purchase loop'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'center-left (below blog case study)'
+    section_purpose: 'Visualizes the mechanism by which the blog/influencer content drives a recurring subscription purchase cycle.'
+    expected_content_type: '4 rounded-rectangle process boxes joined by bold navy arrows in a closed loop (New Kit Introduced -> Influencer video -> Challenge passed -> Consumer buys+accepts), with a bold italic red label naming the model'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Arrows are thick, solid navy chevron-style connectors rather than thin lines, giving the loop a flywheel appearance.'
+      - 'Process boxes are plain gray-filled rounded rectangles with black body text, visually distinct from the colored table cells on the right half of the slide.'
+  - section_id: sec-sales-projection-stat
+    section_name: 'Expected monthly sales targets'
+    section_archetype: stat-cluster
+    parent_slide_archetype: implementation
+    relative_position: 'top-right'
+    section_purpose: 'States the run-rate sales targets that the offline marketing plan below is sized against.'
+    expected_content_type: 'two lines of plain text each ending in a bolded currency-range figure (offline: 5-6 Lacs; online: 13-16 Lacs)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Figures are bolded inline within a full sentence rather than displayed as oversized standalone numerals.'
+  - section_id: sec-stakeholder-cost-table
+    section_name: 'Offline stakeholder challenges and cost table'
+    section_archetype: owner-responsibility-box
+    parent_slide_archetype: implementation
+    relative_position: 'right (below sales stat, spanning most of the right column)'
+    section_purpose: 'Assigns each offline-execution stakeholder group a specific challenge/action plan and its monthly cost.'
+    expected_content_type: '3-column table (Stakeholders / Challenges & Action Plan / Monthly cost), 4 rows: Painters, Interior Designers, Retail Shops, Print Media'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Header row is solid orange with white bold text; body rows alternate between two light-green shades.'
+      - 'Stakeholder name column is center-aligned and vertically merged/centered against a taller wrapped paragraph in the middle column.'
+  - section_id: sec-offline-cost-total
+    section_name: 'Total offline marketing cost callout'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-right'
+    section_purpose: 'Condenses the stakeholder cost table into a single bottom-line total offline spend figure.'
+    expected_content_type: 'single bold sentence in a solid-orange dashed-border callout box stating a rupee total'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Box is solid orange fill (not the red dashed convention used for card containers elsewhere in the deck) with a black dashed border, making the total visually pop against the table above it.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band: chevron nav + logo. Left column: italic red ''Blogs detailing Repair Techniques'' case study (heading + screenshot + labeled text) stacked above a 4-box flywheel diagram (''Subscription Box Model / Repeat Purchase Loop''). Right column: two lines of sales-target text above a 3-column stakeholder cost table (orange header, alternating green rows), capped by a solid-orange ''Offline marketing cost'' total box at bottom-right.'
+  reading_flow: 'Nav -> top-left blog case study -> down to repeat-purchase loop diagram; in parallel, top-right sales targets -> stakeholder cost table (top to bottom) -> bottom-right total-cost callout.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'red (approx #C0202D) — nav chevrons, italic kicker headings'
+    - 'gold/yellow (approx #F2B705) — current-step chevron highlight'
+    - 'navy blue (approx #1B3A78) — flywheel diagram arrows'
+    - 'orange (approx #E8792B) — table header row, total-cost callout box fill'
+    - 'light green (two shades, approx #E4EEDD / #D3E4C6) — alternating stakeholder-table row bands'
+    - 'gray (approx #D9D9D9) — flywheel process-step boxes'
+  font_tendencies: 'Sans-serif throughout; bold italic red for the blog-case kicker and the flywheel model name; bold labels (Description/USP/Missing/Solution) inline with regular-weight explanatory text; bold white table headers; regular body text in table cells.'
+  spacing_rhythm: 'Left column stacks two distinct units (case study, diagram) with generous vertical whitespace between them; right column is table-dense with tight row spacing; a wide central gutter separates the two columns.'
+  icon_style: 'No standalone icons on this slide; the flywheel diagram uses plain arrow shapes rather than icon glyphs.'
+  chart_treatment: 'No charts; content is a process/flywheel diagram plus a structured data table.'
+candidate_block_schemas:
+  - 'blog/content case-study block: italic kicker heading + screenshot + labeled Description/USP/Missing/Solution lines'
+  - 'closed-loop flywheel diagram: 3-5 rounded-rectangle steps joined by bold arrows returning to the start, with an italic model-name label'
+  - 'stakeholder cost table: colored header row + Stakeholder/Action-Plan/Cost columns + alternating row-band shading, closed by a solid-color total callout box'
+family_hints:
+  - 'Solid-orange total-callout convention here differs from the dashed-red card convention used elsewhere (p009), suggesting the deck distinguishes ''case/content'' boxes (red dashed) from ''cost/total'' boxes (solid orange).'
+  - 'Alternating light-row-band tables recur across this deck''s Marketing Strategy pages (also on p011''s channel matrix), likely a family-level tabular block.'
+quality_flags:
+  - pass1-content-mismatch-corrected

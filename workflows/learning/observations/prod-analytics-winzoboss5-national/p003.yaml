@@ -1,0 +1,209 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p003
+source_id: src.prod-analytics-winzoboss5-national
+page: 3
+slide_archetype: research-methodology
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2, no change): explicit ''Research Methodology'' panel documents a 5-step approach (market research, secondary research, 12+ interviews/FGD, 80+ response survey, factor prioritization) and the rest of the slide presents the secondary-research outputs (Google Trends, regional search-preference map, Reddit sentiment, AppStore word cloud) as evidence of that methodology in action. Textbook research-methodology signals: survey n-sizes, interview counts, explicit framework-of-approach panel, source-footnote-strip present.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: research-methodology
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-part structure and highlight the current section (Secondary Research).'
+    expected_content_type: '8 chevron segments, 1 highlighted'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-research-methodology
+    section_name: 'Research methodology step flow'
+    section_archetype: implementation-step
+    parent_slide_archetype: research-methodology
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Document the sequential 5-step research approach from market research through factor prioritization.'
+    expected_content_type: '5 icon + text boxes connected by downward arrows'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['Each box pairs a line icon with 1-2 lines of descriptive text; icon-label-list is a partial match only -- the sequential downward-arrow connectors between boxes are not captured in that block''s current anatomy.']
+  - section_id: sec-seo-claim
+    section_name: 'SEO keyword analysis claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: research-methodology
+    relative_position: 'left-third (lower-upper)'
+    section_purpose: 'State the finding that trust/credibility dominates search intent around the WinZo brand.'
+    expected_content_type: 'header chip + 1 claim sentence'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-seo-chart
+    section_name: 'Keyword search volume bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Rank the top searched WinZo-related keyword phrases by volume.'
+    expected_content_type: 'horizontal bar chart, ~12 ranked keywords'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-trends-claim
+    section_name: 'Google Trends key takeaways banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: research-methodology
+    relative_position: 'center (upper band)'
+    section_purpose: 'Head the Google Trends comparison evidence with its key takeaway framing.'
+    expected_content_type: 'header chip + logo icons (Google Trends, Dream11, WinZo)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-trends-chart
+    section_name: 'WinZo vs Dream11 search-trend line chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: 'center (upper-mid)'
+    section_purpose: 'Compare relative search-interest volume over time for WinZo vs Dream11.'
+    expected_content_type: 'dual-line time series, ~4 years'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-region-map
+    section_name: 'Top states by Google search trends map'
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: 'center (lower half)'
+    section_purpose: 'Show which brand (WinZo vs Dream11) dominates search interest per Indian state/region.'
+    expected_content_type: 'India choropleth map, 2-color legend'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.pin-marker-map.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Matches the ''user-penetration choropleth'' variant of blk.pin-marker-map.001 (previously single-occurrence at test6 p11) -- this is corroborating second-source evidence.']
+  - section_id: sec-region-callouts
+    section_name: 'Regional stat callouts (North/East/West/South)'
+    section_archetype: annotation-layer
+    parent_slide_archetype: research-methodology
+    relative_position: 'center (lower half, four corners around map)'
+    section_purpose: 'Attach paying-user %, time-spent index, and game-preference ranking stats to each of the four regions on the map.'
+    expected_content_type: '4 dashed-border stat boxes, 3-4 lines each'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Tied to sec-region-map by proximity rather than a drawn pointer line; treat as a reusable ''regional-stat callout'' candidate block if this pattern recurs elsewhere in the corpus.']
+  - section_id: sec-reddit-claim
+    section_name: 'Reddit reviews analysis claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: research-methodology
+    relative_position: 'right-third (upper)'
+    section_purpose: 'State the finding that Reddit sentiment skews positive with friction on rigging perception and UI feel.'
+    expected_content_type: 'header chip + 1 claim sentence'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-reddit-chart
+    section_name: 'Reddit sentiment bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: 'right-third (upper-mid)'
+    section_purpose: 'Quantify Reddit comment sentiment split (Negative/Positive/Mixed).'
+    expected_content_type: '3-bar vertical chart'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-reddit-quotes
+    section_name: 'Voice-of-users delight/frustration quote bubbles'
+    section_archetype: quote-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'right-third (mid)'
+    section_purpose: 'Surface verbatim user quotes illustrating what delights (fast withdrawals, low-stakes entry, catalog breadth) and what frustrates (perceived rigging, UI quality, losses) users.'
+    expected_content_type: '2 speech-bubble groups, 3 short verbatim quotes each'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Color-codes the two bubbles (green = delights, red = frustrates) rather than naming individual attributions.']
+  - section_id: sec-appstore-claim
+    section_name: 'Apple AppStore reviews analysis claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: research-methodology
+    relative_position: 'right-third (lower-upper)'
+    section_purpose: 'State the finding that payment-related terms dominate review language and that specific negative terms flag trust gaps.'
+    expected_content_type: 'header chip + 1 claim sentence'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-appstore-wordcloud
+    section_name: 'AppStore review word cloud'
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Visualize review-term frequency to surface dominant themes (money, game, deposit, scam, etc.).'
+    expected_content_type: 'multi-color, multi-size word cloud'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-source-footnote
+    section_name: 'Source citation strip'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: research-methodology
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Cite the sources behind the slide''s research (interview recordings, survey responses).'
+    expected_content_type: 'tiny italic text line'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: research-methodology
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip full width. Below it, 3 vertical columns divided by thin rules: left (~24%, methodology flow above / SEO analysis below), center (~52%, trends claim+chart above / regional map+callouts below), right (~24%, Reddit claim+chart+quotes above / AppStore claim+wordcloud below). Bottom-strip footer spans full width.'
+  reading_flow: 'top nav -> left column top-to-bottom -> center column top-to-bottom -> right column top-to-bottom -> bottom footnote/footer'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#3D1152 (deep purple methodology box fill)', '#F0592B to #FBB040 (orange-red gradient header chips)', '#2E9DD1 (WinZo blue map/chart accent)', '#F0592B (Dream11 orange map accent)', '#6B2FA0 (dashed purple/magenta callout borders)']
+  font_tendencies: 'Bold sans-serif for header chips and claim banners; regular sans-serif for body text and stat lines; small caption text in dashed callout boxes.'
+  spacing_rhythm: 'Tight 3-column tiling with thin vertical rules; sub-sections stacked with minimal gutters; very little unused whitespace.'
+  icon_style: 'Flat line icons for methodology steps (book, laptop+people, chat bubbles, survey clipboard, ranked-list); brand logos (Google Trends, Dream11, WinZo, Reddit, Apple) used as source markers; colored speech-bubble icons for quote sentiment.'
+  chart_treatments: 'Dual-line time series (search trends), horizontal ranked bar chart (keyword volume), 3-bar vertical sentiment chart, 2-color choropleth map, word cloud -- five distinct chart forms on one slide, each kept in its own zone.'
+candidate_block_schemas:
+  - 'Methodology arrow-flow: 5 icon+text boxes connected by downward arrow connectors in a single purple-filled column -- close to icon-label-list but adds sequential connectors not in that block''s anatomy.'
+  - 'Regional-stat callout: dashed-border box titled by region name with 3-4 stat lines, positioned near a map region without a drawn pointer line -- candidate for a dedicated block if it recurs.'
+  - 'Dual speech-bubble quote pair (green ''delights'' vs red ''frustrates''), each containing 3 short verbatim quotes -- a sentiment-coded quote-block variant.'
+family_hints:
+  - 'Purple + orange-red two-tone accent system consistent with p001/p002.'
+  - 'Choropleth map with brand-colored regions plus tethered stat callouts as this deck''s standard geographic-evidence device.'
+  - 'Heavy reliance on verbatim quote bubbles and word clouds as qualitative-research evidence forms alongside standard charts.'
+quality_flags: []

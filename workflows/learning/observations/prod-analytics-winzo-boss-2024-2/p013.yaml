@@ -1,0 +1,64 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p013
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 13
+slide_archetype: reference-list
+classification:
+  confidence: 0.93
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed against the render, and confirmed to be the deck''s actual final page (there is no render p014.png). The record previously stored under this filename described a "continuation" reference-list page that does not exist in this 13-page deck - it appears to be a hallucinated tail artifact of the page-shift chain rather than real content, and has been discarded rather than carried forward. This page itself: small "Appendix" badge top-left + exactly 9 hyperlinked source URLs, no recap or CTA, no dense backup tables - a clean reference-list fit, matching the canonical divider-vs-reference-list boundary rule (this is dense list content, not a bare divider card).'
+  escalation_reason: 'Orchestrator note: the discarded "p013" content (a claimed second reference-list continuation page) should be checked against other sources in the corpus in case it was misfiled from elsewhere rather than purely invented.'
+coarse_sections: []
+sections:
+  - section_id: sec-appendix-badge
+    section_name: 'Appendix marker badge'
+    section_archetype: annex-reference-tag
+    parent_slide_archetype: reference-list
+    relative_position: 'top-left'
+    section_purpose: 'Label this page as backup/appendix material'
+    expected_content_type: 'small solid-fill rounded-rect badge, single word'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.appendix-badge.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Matches blk.appendix-badge.001''s "marker on appendix pages" variant precisely (single short label, fixed corner position, solid-fill badge)'
+  - section_id: sec-logo-header
+    section_name: 'Sponsor logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: reference-list
+    relative_position: 'top-right corner'
+    section_purpose: 'Retain sponsor branding on the appendix page'
+    expected_content_type: 'single small logo mark'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-reference-list
+    section_name: 'Source URL list'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'body, left-aligned'
+    section_purpose: 'List every external source cited across the deck''s research and market-sizing claims'
+    expected_content_type: '9 underlined hyperlinked URLs, one per line'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'thin purple accent bar at the very top; small "Appendix" badge top-left below it; sponsor logo top-right; body: 9 left-aligned hyperlinked URLs stacked vertically in the upper half; thin orange accent bar at the very bottom; lower half of the canvas is empty'
+  reading_flow: 'top-left badge establishes context, then straight down the vertical URL list'
+  density: sparse
+token_readings:
+  dominant_colors: ['#5c2d91 purple Appendix badge and top accent bar', '#e8a94a orange bottom accent bar', '#1a56db blue underlined hyperlink text', '#ffffff white canvas']
+  background_treatment: 'plain white canvas with only thin top/bottom accent bars, matching p012''s closer treatment rather than any bookend template'
+  font_tendencies: 'bold white-on-purple badge label; regular bold blue underlined sans-serif for each hyperlink'
+  spacing_rhythm: 'generous line spacing between the 9 links, large unused lower half'
+  icon_style: 'none'
+  chart_treatments: 'not applicable'
+candidate_block_schemas: []
+family_hints:
+  - 'thin top/bottom accent-bar-only chrome (no full-bleed background) matches p012''s closer treatment, suggesting these two bookend-adjacent pages share a lighter template distinct from the title slide (p001)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'page-shift-corrected'

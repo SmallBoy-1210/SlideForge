@@ -1,0 +1,64 @@
+observation_id: obs.test8.p019
+source_id: src.test8
+page: 19
+slide_archetype: appendix
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: Appendix slide "Marico Current Production & Distribution Network" showing geographic infrastructure reference map. India map with numbered circles (1-41) indicating facility locations. Legend shows Factories (black), Depots (green), Regional Offices (orange), Re-distribution Centres (blue), Consignment Sales Agents (gray), Head Office (purple). Visual shows infrastructure/logistics layout, not organizational hierarchy or RACI structure. Dense backup detail about current state supporting implementation discussion. Located after ANNEXURE marker (page 7). Visually verified.
+sections:
+  - section_id: sec-slide-title
+    section_name: "Marico Current Production & Distribution Network title"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Label the backup asset as Marico's existing (as-is) infrastructure reference, contextualizing the new product's distribution feasibility."
+    expected_content_type: "short centered bold title"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-distribution-map
+    section_name: "India facility-network map"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: "Ground Marico's existing production and distribution footprint in concrete geography, categorized by facility type."
+    expected_content_type: "color-coded India map with 41 numbered pin markers across 6 facility-type categories, plus a small inset showing international presence"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "A small circled world-map inset (overseas presence) appears in the top-right corner as a secondary detail."
+  - section_id: sec-location-legend
+    section_name: "Numbered location index and category key"
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: bottom-strip
+    section_purpose: "Translate the map's numbered pins into named city locations and facility-type categories."
+    expected_content_type: "multi-column numbered index list (1-41, city names) plus a color-swatch category legend (Factories/Depots/Regional Offices/Redistribution Centres/Consignment Sales Agent/Head Office)"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top-band: centered bold title. Center: large India map with colored numbered pins,
+    small circled world-map inset top-right. Bottom-strip: multi-column numbered location
+    index plus a color-key legend on the right.
+  reading_flow: "Title frames the subject; the map's colored/numbered pins draw the eye first, with the bottom index/legend used as a lookup reference."
+  density: dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#1A1A1A black / #2E7D32 green / #E67E22 orange / #64B5F6 light-blue / #9E9E9E gray / #7B1FA2 purple pin-marker colors by category"
+  font_tendencies: "Sans-serif; bold black centered title; small regular-weight numbered index text and legend labels."
+  spacing_rhythm: "Map dominates by area; bottom index list is dense and small-type, typical of appendix reference material."
+  icon_style: "Numbered circular pin markers color-coded by facility type; a single distinct teardrop pin for Head Office."
+  chart_treatments: "None - this is a geographic reference map, not a data chart."
+candidate_block_schemas:
+  - "pin-marker-map: India outline map with colored, numbered pin markers grouped by category, plus a color-key legend - same schema family as the p004 distribution map"
+  - "numbered-location-index: multi-column list mapping pin numbers to place names, used as a map legend"
+family_hints:
+  - "Colored pin-marker map on an India outline recurs from p004 (production & distribution network) - shared block schema across production/logistics slides, here shown at 'current state' appendix-level detail versus p004's forward-looking phased version."
+quality_flags: []

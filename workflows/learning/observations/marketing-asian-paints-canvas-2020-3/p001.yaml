@@ -1,0 +1,59 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p001
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.92
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed on render inspection as the deck opener: centered AP infinity-loop logomark + ''asianpaints'' wordmark + red/gold torn-paper ''CANVAS 2020'' competition badge, with a horizontal hero row of DIY product renders (paint tins, spray cans, a tube, a folding kit box) beneath, framed by purely decorative purple/orange ribbon-swirl graphics in the top corners. Sparse content, no argumentative body, no page number/nav strip -- textbook title signals. Pass-1''s rationale claimed a "team attribution section with names and institution" and a "logo-strip" at the bottom edge, but neither is present on this render: there is no team name, college, or secondary logo anywhere on the canvas. Corrected the rationale and coarse_sections accordingly; archetype and high confidence stand since the corrected reading is still unambiguously title.'
+sections:
+  - section_id: sec-title-lockup
+    section_name: 'Brand and competition title lockup'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center, upper-half'
+    section_purpose: 'States the presenting brand and the competition/edition name as the deck''s sole identifying claim.'
+    expected_content_type: 'stacked centered lockup: AP infinity-loop icon, ''asianpaints'' wordmark, and a red brushstroke/torn-paper badge reading ''CANVAS 2020'' in gold hand-lettered type'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The ''CANVAS 2020'' badge uses a torn-paper/brush-stroke red shape rather than a plain rectangle, with gold script-style lettering -- a distinct treatment from the clean red rectangle used for the same wordmark in the deck''s recurring top-right logo strip.'
+      - 'Purely decorative abstract ribbon-swirl graphics (purple/orange, gradient-shaded, with small solid-color dot accents) occupy the top-left and top-right canvas corners; they carry no text or data and are treated as framing for this section rather than an independent zone.'
+  - section_id: sec-hero-products
+    section_name: 'DIY product portfolio hero row'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'bottom-half, full width'
+    section_purpose: 'Grounds the brand/competition claim in the tangible DIY product range the deck will discuss, functioning as thematic hero imagery rather than data.'
+    expected_content_type: 'evenly spaced row of ~12 flat-illustration product renders (paint tins, spray cans, an adhesive tube, a folding self-painting-kit box) sitting on a common shadow ground-line'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Product illustrations use a consistent flat, brand-colored packaging style (purple, green, pink, teal, yellow) with simple line-art hand/tool icons printed on each can -- a cohesive product-family rendering rather than photographic mockups.'
+      - 'No labels, prices, or captions accompany the row; it reads purely as a portfolio establishing shot.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top-half: centered title lockup (logomark, wordmark, competition badge) flanked by decorative ribbon-swirl graphics in both top corners. Bottom-half: a single full-width horizontal row of product renders on a neutral ground shadow. No header band, footer band, or side rails.'
+  reading_flow: 'Top-center lockup (logo -> wordmark -> CANVAS 2020 badge) down to the bottom product row, read left to right.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'white (#FFFFFF) -- canvas background'
+    - 'purple/violet (approx #5B2E91) -- ribbon-swirl graphic and AP logomark segment'
+    - 'orange (approx #F2A93C) -- ribbon-swirl graphic segment'
+    - 'red (approx #C0202D) -- ''asianpaints'' wordmark and ''CANVAS 2020'' badge shape'
+    - 'gold (approx #F2B705) -- ''CANVAS 2020'' lettering'
+  font_tendencies: 'Custom brand logotype for ''asianpaints'' (rounded sans, lowercase); gold hand-lettered/brush-script treatment for ''CANVAS 2020'' distinct from the sans body typefaces seen on later slides -- this page uses no body copy at all.'
+  spacing_rhythm: 'Generous, symmetric whitespace around the centered title lockup; product row uses tight, even horizontal spacing between items with a shared baseline.'
+  icon_style: 'Flat, brand-colored vector product illustrations with simple line-art hand/tool motifs; abstract gradient ribbon shapes for decoration -- no line-art/outline icon system on this page.'
+  chart_treatment: 'None.'
+candidate_block_schemas:
+  - 'Centered title-lockup block: icon mark + wordmark + brush-stroke competition-name badge, reusable across cover/divider variants.'
+  - 'Horizontal hero-product strip: evenly spaced flat-illustration product renders sharing a common ground shadow.'
+family_hints:
+  - 'Purple/orange abstract ribbon-swirl corner motif appears specific to this title slide and is not reused on the red/gold chevron-branded body slides (p002-p008), suggesting a distinct cover-only decorative treatment.'
+  - 'The red torn-paper ''CANVAS 2020'' badge shape recurs, scaled down onto a clean rectangle, in the deck''s recurring top-right logo strip on every body slide (p002-p008) -- confirms a deck-wide brand-locked corner logo convention.'
+quality_flags:
+  - pass1-content-mismatch-corrected

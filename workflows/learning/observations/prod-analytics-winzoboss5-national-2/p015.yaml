@@ -1,0 +1,63 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p015
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 15
+slide_archetype: reference-list
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.94
+  rationale: '"Sources:" title over a mostly empty canvas listing primary research description and 10 numbered secondary-research URLs; no recap or CTA (rules out conclusion), no dense backup tables (rules out appendix). Confirmed against render.'
+sections:
+  - section_id: sec-logo-header
+    section_name: 'Institute + platform logo header'
+    section_archetype: logo-strip
+    parent_slide_archetype: reference-list
+    relative_position: top-band
+    section_purpose: 'Carry the deck''s institute + sponsor branding onto the final sources slide.'
+    expected_content_type: 'two logo/wordmark images'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-sources-title
+    section_name: '"Sources:" heading'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: upper-left
+    section_purpose: 'Label the slide as the deck''s source/reference list.'
+    expected_content_type: 'short bold gold heading word'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-reference-list
+    section_name: 'Primary and secondary research sources'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: body
+    section_purpose: 'Cite the primary research basis and enumerate 10 secondary-research URLs supporting the deck''s data claims.'
+    expected_content_type: 'one primary-research description line + 10 numbered hyperlinked/plain URL citations'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Primary Research line ("QRE with N: 766, 3 Industry expert opinions") directly corroborates the respondent count and expert interview shown on p003 — internally consistent sourcing.'
+      - 'Some URLs are styled as blue underlined hyperlinks, others as plain italic text — an inconsistent citation-styling treatment within the same list.'
+candidate_block_schemas: []
+family_hints:
+  - 'Same dark-purple/gold bookend chrome (logo header, footer band) as the title and closing slides, applied here to a content-bearing slide rather than a pure divider.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: institute+sponsor logos | upper-left: Sources heading | body: primary-research line + 10-item numbered secondary-source list'
+  reading_flow: 'top logos -> Sources heading -> primary research line -> numbered list top-to-bottom'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'deep indigo/purple background, approx #2A1145'
+    - 'gold "Sources:" heading and category labels ("Primary Research:", "Secondary Research:")'
+    - 'white body text; blue for a subset of hyperlinked URLs'
+  fonts: 'bold italic sans-serif for the heading and category labels; regular/bold italic sans for list items'
+  weight_contrast: 'moderate — bold category labels against regular list text'
+  spacing_rhythm: 'left-aligned dense numbered list filling the lower two-thirds of the canvas'
+  icon_style: 'none'
+  chart_treatments: 'none'
+quality_flags: []

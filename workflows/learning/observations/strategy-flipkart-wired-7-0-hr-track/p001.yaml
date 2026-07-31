@@ -1,0 +1,86 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p001
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 1
+slide_archetype: title
+classification:
+  archetype: title
+  confidence: 0.95
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: textbook title slide — diagonal blue/yellow full-bleed
+    split background, large stylized ''WIRED 7.0 Campus case challenge'' wordmark, Flipkart
+    brand lockup, competition tagline logo, and team credit block (Team Hells Aces + 3 names).
+    No argument or data content. Pass-1 classification confirmed unchanged.'
+coarse_sections: []
+sections:
+- section_id: sec-brand-lockup
+  section_name: 'Flipkart brand lockup'
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: 'center-left (upper)'
+  section_purpose: 'Identify the case-sponsor brand (Flipkart wordmark + bag icon) anchoring the deck.'
+  expected_content_type: 'logo image + icon'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.dual-logo-header.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Flipkart wordmark in white, bag icon in native yellow/blue brand colors — logo art itself untouched.'
+- section_id: sec-display-title
+  section_name: 'Event display title'
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: 'center-left'
+  section_purpose: 'State the competition name and round as the deck''s headline identity.'
+  expected_content_type: 'large stylized wordmark (2 lines: ''WIRED 7.0'' + ''Campus case challenge'')'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.split-band-bookend.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Wordmark rendered in a custom looping script/display font matching the competition brand, not the deck body font.'
+- section_id: sec-team-credits
+  section_name: 'Team attribution block'
+  section_archetype: team-attribution
+  parent_slide_archetype: title
+  relative_position: 'bottom-left'
+  section_purpose: 'Attribute the submission to the presenting team and its members.'
+  expected_content_type: 'team name (bold) + 3 member names (regular)'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.split-band-bookend.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'No portraits — plain-text name list, so team-attribution rather than persona-card.'
+- section_id: sec-program-wordmark
+  section_name: 'Competition tagline hand-lettered logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: 'right-third'
+  section_purpose: 'Carry the competition''s own brand identity (''Ideas that Empower Dreams'') distinct from the sponsor brand.'
+  expected_content_type: 'hand-lettered script logo with lightbulb icon'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Sits on the yellow half of the diagonal split, mirroring the Flipkart lockup on the blue half — a two-brand pairing rather than a single dual-logo corner pattern, so blk.dual-logo-header.001 is not linked here (that block''s anatomy is two marks in opposite top corners; this pairing is left-half vs right-half, full height, not corner-anchored).'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Full-bleed diagonal two-tone background (blue left ~62%, yellow right ~38%, diagonal seam); brand lockup + display title + team credits stacked left-aligned in the blue zone; competition tagline logo centered in the yellow zone.'
+  reading_flow: 'Flipkart lockup (top) -> WIRED 7.0 display title (mid) -> team credits (bottom-left) -> tagline logo (right, parallel read)'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - { hex: '#1479C9', name: 'Flipkart blue (background)' }
+  - { hex: '#FFC526', name: 'Flipkart yellow (background)' }
+  - { hex: '#FFFFFF', name: 'white text/wordmark' }
+  font_tendencies: 'Bold rounded sans-serif for team names and tagline (''Campus case''); custom looping script/display face for the ''WIRED'' wordmark; hand-lettered script for the competition tagline logo — three distinct display treatments coexisting, typical of a title-only register.'
+  spacing_rhythm: 'Left-aligned stacked block with generous vertical gaps between lockup, title, and credits; no grid columns.'
+  icon_style: 'Flat, brand-native icon (Flipkart shopping bag) and a simple line-drawn lightbulb icon inside the hand-lettered logo.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'Diagonal two-tone full-bleed split background used as the title-slide chrome (matches blk.split-band-bookend.001 anatomy: full-bleed background + display title + logo lockup + credits).'
+family_hints:
+- 'Brand-native palette (Flipkart blue/yellow) drives the whole background rather than a generic consulting palette — likely its own family variant of split-band-bookend keyed to sponsor branding.'
+- 'Two independent logo marks (sponsor brand + competition brand) on opposite background halves, not a single dual-logo header row.'
+quality_flags: []

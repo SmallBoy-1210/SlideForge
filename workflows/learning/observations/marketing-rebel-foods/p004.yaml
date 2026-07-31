@@ -1,0 +1,88 @@
+observation_id: 'obs.marketing-rebel-foods.p004'
+source_id: 'src.marketing-rebel-foods'
+page: 4
+slide_archetype: 'comparison'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook comparison matrix: EatSure, Swiggy and Zomato evaluated against 6 criterion rows (Founders, Business Model, Revenue Model, USP, Innovation, Challenge). Render-verified — genuine cell-based competitor table, not mislabeled as a chart. Confirmed unchanged from pass-1.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Comparative Analysis title bar'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide''s topic (comparative analysis of D2C food-delivery competitors)'
+    expected_content_type: 'short topic kicker, white bold text on solid purple bar'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 labeled this zone key-message-banner; corrected to slide-title (plain topic label) — flagged pass1-content-mismatch-corrected'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud header logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-right'
+    section_purpose: 'Recurring client-brand identification'
+    expected_content_type: 'small dual-line logo lockup on a white rounded tile'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-key-message'
+    section_name: 'Comparative analysis so-what line'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-band'
+    section_purpose: 'Frame the slide as a quick comparative analysis of the major players'
+    expected_content_type: 'one italic full-width sentence on white background, directly below the title bar'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-criterion-rows'
+    section_name: 'Comparison criterion label column'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'left-edge column'
+    section_purpose: 'Label the 6 criteria the three competitors are evaluated against'
+    expected_content_type: 'purple-filled cells stacked vertically: Founders, Business Model, Revenue Model, USP, Innovation, Challenge'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 rows; this is a genuine ruled table, not a chart — no axes or plotted data present'
+  - section_id: 'sec-option-columns'
+    section_name: 'Competitor comparison columns'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'center and right, 3 equal columns'
+    section_purpose: 'Present each competitor''s profile across all 6 criteria for side-by-side comparison'
+    expected_content_type: 'competitor logo header + 6 stacked text cells, one per criterion row'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 3 columns: EatSure, Swiggy, Zomato, each headed by its own brand logo'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title bar + logo; below: italic key-message line; body: full-width ruled table, 1 criterion-label column x 3 competitor columns x 6 rows'
+  reading_flow: 'top-down through the 6 criterion rows, left-to-right across the 3 competitor columns within each row'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#4B3FA8 purple header bar and criterion-label cells'
+    - '#FFFFFF white table cell background'
+    - '#87CEEB sky-blue page border'
+    - 'brand colors carried in each competitor logo (orange Swiggy, red Zomato, blue/purple EatSure)'
+  font_tendencies: 'Sans-serif; bold white caps for criterion labels, regular black body text in comparison cells, centered alignment throughout'
+  spacing_rhythm: 'Even ruled grid with consistent cell padding; thin dark rule lines separate rows and columns'
+  icon_style: 'No icons — competitor brand logos serve as the visual identifiers instead'
+  chart_treatments: 'n/a — genuine text/label table, not a chart despite the ruled grid appearance'
+candidate_block_schemas:
+  - 'Criterion-label + N-competitor-column comparison table with brand-logo column headers'
+family_hints:
+  - 'Same purple-header / sky-blue-border template as p002-p003, applied here to a ruled table rather than dashed content boxes'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

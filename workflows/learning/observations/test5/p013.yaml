@@ -1,0 +1,64 @@
+observation_id: obs.test5.p013
+source_id: src.test5
+page: 13
+slide_archetype: appendix
+classification:
+  confidence: 0.91
+  classified_by: haiku-pass1
+  rationale: 'Appendix title/index slide with references to backup tables (WH List, City-to-WH mapping, Mill-Convertor mapping, Convertor-to-Hub, Hub-to-WH relationships, Inventory & Space utilization, Overall Summary, Master Data Sheet, Excel Single Period Model) represented as Excel file icons; Drive Link provided at bottom for digital asset access; visually verified: APPENDIX title at top-band, center area contains 9 Excel file icons in grid arrangement (evidence-block listing backup resources), bottom-strip has Drive Link icon and usage note'
+sections:
+  - section_id: sec-appendix-title
+    section_name: Appendix label
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: Labels the slide as the start of the appendix/backup section.
+    expected_content_type: Single word "APPENDIX" in large centered plain type
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-backup-file-grid
+    section_name: Backup data table index
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: Lists and links out to the 9 backup data tables/models available for reference.
+    expected_content_type: 2-row grid (5 + 4) of Excel-file icon + 2-line caption per table
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each icon is individually clickable/hyperlinked per the "Click on the Icons" instruction'
+  - section_id: sec-drive-link-footnote
+    section_name: Drive link footnote
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: appendix
+    relative_position: bottom-center
+    section_purpose: Points to a shared drive link for the full backup file set and instructs the reader how to access items above.
+    expected_content_type: Cloud icon + "Drive Link" label, plus a small "Click on the Icons" usage note in the bottom-right corner
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: "APPENDIX" title | center: 3x3-ish grid (5 over 4) of Excel-icon + caption tiles | bottom-center: cloud "Drive Link" icon | bottom-right corner: usage instruction note'
+  reading_flow: 'title first, then grid scanned left-to-right, row by row, then bottom drive-link/instruction'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#FFFFFF plain white background (no border frame)'
+    - '#1E7145 to #107C41 green Excel-icon gradient'
+    - '#1B1B1B black title and caption text'
+    - '#1A73E8 blue cloud "Drive Link" icon'
+    - '#6C2C91 purple "Click on the Icons" instruction text'
+  font_family_body: 'plain sans-serif captions, consistent with the deck body font'
+  font_family_display: 'plain sans-serif, large weight for "APPENDIX" — no pill/banner treatment'
+  weight_contrast: 'moderate — bold captions, otherwise flat'
+  spacing_rhythm: 'evenly spaced icon grid with generous margins; no dashed connectors or pill headers'
+  icon_style: 'standard Microsoft Excel file-type icon, repeated identically 9 times'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - 'Excel-file-icon + 2-line caption tile, repeated in a grid (this deck''s only file-index block)'
+family_hints:
+  - 'Appendix pages drop the pink-border/nav-tab/pill-header chassis entirely, reverting to a plain white "reduced design care" template — consistent with the taxonomy''s appendix guidance'
+quality_flags: []

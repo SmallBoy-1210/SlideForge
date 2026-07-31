@@ -1,0 +1,120 @@
+observation_id: 'obs.prod-analytics-salesforce-round3.p004'
+source_id: 'src.prod-analytics-salesforce-round3'
+page: 4
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'process'
+  rationale: 'Disagree with pass-1''s primary/secondary assignment. The render shows a compact 6-box top-level journey row (process signal) but devotes far more canvas area and visual weight to a second, expanded journey band where every step is paired with a red "pain point" callout, plus a 7-item bottom IMPACT row of downstream consequences (readmissions, staff burden, isolation, etc.). The title itself foregrounds "Pain Points" alongside "Journey". That pain-point/consequence content, not the mechanism itself, carries the slide''s communicative weight, which matches diagnosis (as-is analysis of root causes/issues) better than process (mechanism explanation without an embedded critique). Re-scored with process demoted to secondary rather than dropped, since the journey-flow scaffolding is genuinely present and load-bearing.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band-left'
+    section_purpose: 'Names the slide and states its claim that fragmentation causes poor outcomes.'
+    expected_content_type: 'headline + one-line claim subtitle beneath it'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Subtitle ("How fragmented systems today lead to poor outcomes, patient frustration, and higher costs.") makes an implicit causal claim, so it reads closer to a key-message-banner in function; folded into slide-title here for consistency with the deck''s recurring title+subtitle header block, but flagged as borderline.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Salesforce logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right'
+    section_purpose: 'Carries the sponsor brand mark.'
+    expected_content_type: 'single logo mark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-current-journey'
+    section_name: 'Current (pre-discharge) patient journey row'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'upper-band-full-width'
+    section_purpose: 'Lays out the as-is clinical journey as a scaffold for the pain-point analysis that follows.'
+    expected_content_type: '6 icon-labeled boxes connected left-to-right by arrows'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each box: circular line-icon badge above a bold all-caps step label; uniform box width; single connecting arrow between each pair.'
+  - section_id: 'sec-discharge-journey'
+    section_name: 'Post-discharge journey steps'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-band-full-width'
+    section_purpose: 'Extends the journey into the post-discharge phase that the deck''s solution targets, one step per touchpoint.'
+    expected_content_type: '6 icon-labeled boxes connected left-to-right by arrows, inside a bordered dark-header container'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Whole band is boxed as one unit under a dark-navy caption header ("Post Discharge Patient Journey: Steps and Challenges Identified").'
+      - 'Directly connects down from the "Discharge & Instructions" box in sec-current-journey via a vertical elbow connector.'
+  - section_id: 'sec-pain-point-callouts'
+    section_name: 'Pain-point callouts per journey step'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-band-full-width-below-steps'
+    section_purpose: 'Attaches a concrete diagnosed problem to each post-discharge step, turning the journey diagram into an analysis of what is broken.'
+    expected_content_type: 'one pink callout box per step, warning-icon + 1-2 line problem statement'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Directly tied to sec-discharge-journey: one callout per step, positioned immediately beneath its corresponding box.'
+      - 'Pass-1 folded these into the same framework-diagram-zone as the journey steps; split out here because the callouts are the diagnostic payload, not decoration on the diagram (pass1-content-mismatch-corrected).'
+  - section_id: 'sec-impact-row'
+    section_name: 'Downstream impact tags'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-band-full-width'
+    section_purpose: 'Summarizes the consequences of the diagnosed pain points at a system level.'
+    expected_content_type: 'row of icon + short-label tags in bordered boxes, with a vertical "IMPACT" side-label'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Vertical navy "IMPACT" bar anchors the row on the left, functioning as the row''s category label.'
+      - '7 tags in this instance, unevenly wrapped across two rows (4 then 3); count should flex with number of impacts cited.'
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the audience and marks this slide as the "Journey & Pain points" step.'
+    expected_content_type: 'row of chevron labels with current step darkened, plus a circular page-number badge'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + subtitle (left), logo (right), divider. upper band: 6-step current-journey flow with arrows. center band: boxed 6-step post-discharge journey with a pink pain-point callout under each step. bottom band: vertical IMPACT label + 7 icon-tag consequences. footer: deck-navigation strip.'
+  reading_flow: 'Left-to-right across the thin current-journey row, down into the boxed post-discharge journey, down again from each step to its pain-point callout, then across the bottom impact row before the footer.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'title text bright blue, approx #1E88E5'
+    - 'journey-step icon badges, light blue circle approx #BFE3F7 on white box with blue border'
+    - 'post-discharge journey container header, navy approx #0B1F4D'
+    - 'pain-point callout fill, pink approx #FBDCDC with red warning icon'
+    - 'impact-row tag fill, cream/peach approx #FCE9D8 with red-outline icons'
+  font_tendencies: 'Sans-serif; bold all-caps for step labels; regular weight for pain-point and impact descriptions; consistent small icon-above-label composition for every step box.'
+  spacing_rhythm: 'Two parallel horizontal flows (thin row, then boxed row) with uniform box widths and arrow spacing; pain-point callouts snap directly beneath their parent step box with no gap.'
+  icon_style: 'Circular flat-line icon badges for journey steps (calendar, clipboard, cup, doctor, diagnostics rack, walking figure); colored line-icons (bed, people, house, siren, calendar-x, pill bottle, sad-face gauge) for the bottom impact row -- a slightly more illustrative/colorful icon style than the journey-step badges.'
+  chart_treatments: 'None; entirely diagrammatic/icon-driven, no charts.'
+candidate_block_schemas:
+  - 'linear-journey-flow: row of icon-badge + label boxes connected by directional arrows, uniform spacing.'
+  - 'step-with-pain-point-callout: journey step box paired with a directly-attached warning-icon callout describing its associated problem.'
+  - 'labeled-impact-tag-row: vertical category label + row of icon+short-label consequence tags, wrapping across multiple lines as needed.'
+family_hints:
+  - 'Two-tier journey diagram (thin overview row feeding into a bordered, annotated detail row) is a distinctive compositional device that may recur wherever this deck needs to zoom from a broad process into a diagnosed sub-section of it.'
+  - 'Pink/red pain-point and impact styling continues the red = "problem" convention already seen in the persona current-state boxes on p003.'

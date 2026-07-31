@@ -1,0 +1,63 @@
+observation_id: obs.strategy-ey-quest.p006
+source_id: src.strategy-ey-quest
+page: 6
+slide_archetype: process
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Continuation of the backend technical-process explainer: the same road-grid base map now overlaid with solid colored rectangles marking detected vehicle locations by category, with a simple color-swatch legend on the right. Pure mechanism explanation, matching the "process" archetype used for the rest of this sub-sequence.'
+  escalation_reason: 'REBUILT from render. Pass-1''s record for this page (i) wrongly flagged it as duplicate-of p005 — the two pages show different content (p005 = red bounding-box vehicle-ID annotations; p006 = solid color-block density-by-category overlay) — and (ii) its rationale text described a "grid of superimposed satellite images," which does not appear on this page at all; that grid belongs to the next page. This is the first of 5 consecutive pages (p006-p010) affected by a pass-1 page-index shift; content has been re-verified directly against each render rather than carried over from the shifted text.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title + deck chrome'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Carry the shared sub-sequence title.'
+    expected_content_type: 'topic-label headline (identical text to p004-p005, p007-p008)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+  - section_id: sec-density-map
+    section_name: 'Vehicle-category color-block overlay map'
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: 'left-two-thirds'
+    section_purpose: 'Show detected-vehicle locations recoded as solid category-colored blocks on the base map, one step past raw bounding-box identification.'
+    expected_content_type: 'the same road-grid map with ~10 solid colored rectangles (no vehicle icons) placed at detection points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-density-legend
+    section_name: 'Vehicle-category color legend'
+    section_archetype: candidate:legend-key
+    parent_slide_archetype: process
+    relative_position: 'right-third'
+    section_purpose: 'Map each solid-color block back to its vehicle category.'
+    expected_content_type: '4-row icon + solid-color-swatch legend (Auto=red, Bus=purple, E-Rickshaw=blue, Van=light-cyan)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos; left-two-thirds: color-block overlay map; right-third: 4-row icon+swatch legend.'
+  reading_flow: 'title, then left map, cross-referenced against the right legend.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#7FBF3F (road-grid green space)'
+    - '#ED1C24 (Auto block)'
+    - '#6A3FA0 (Bus block)'
+    - '#29ABE2 (E-Rickshaw block)'
+    - '#CDEFF5 (Van block)'
+  fonts: 'sans-serif; bold navy legend labels.'
+  spacing_rhythm: 'same base-map proportions as p005/p007/p008; legend simplified to swatch+label pairs only (no vehicle icon column repeated per row — icons appear once at left of each legend row).'
+  icon_style: 'flat vehicle icon per legend row paired with a solid color swatch; no icons on the map itself in this step (blocks only).'
+  chart_treatments: 'none.'
+candidate_block_schemas:
+  - 'Solid color-block density overlay on the shared road-grid base map — an intermediate visualization step between raw bounding-box detection (p005) and full-image superimposition (p007).'
+family_hints:
+  - 'Confirms the 4-slide technical sub-sequence (p005-p008) each reuses the identical base map with a progressively different overlay treatment.'
+quality_flags:
+  - pass1-content-mismatch-corrected

@@ -1,0 +1,70 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p002'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 2
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.76
+  classified_by: 'haiku-pass1'
+  rationale: 'Names and visualizes the proposed solution brand (''Chain Reaction'') and tagline (''Igniting Innovation'') on an otherwise empty canvas, matching solution-overview''s ''product name/brand + hero visual'' signal. The bottom-left network mesh and bottom-right ascending bar/line-over-funnel illustration are symbolic/thematic (no axis labels or data values) rather than real chart data, so they read as tone-setting hero art, not evidence. Verified against render: rationale content confirmed, only section-level positions were refined (mesh sits bottom-left, not center; chart sits bottom-right, not simply ''right'').'
+sections:
+  - section_id: 'sec-logo-lockup'
+    section_name: 'Chain Reaction solution logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-center'
+    section_purpose: 'Identifies the proposed solution brand (''Chain Reaction'') alongside the parent Asian Paints logo.'
+    expected_content_type: 'combined logo lockup graphic'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-tagline'
+    section_name: 'Igniting Innovation tagline'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-center, below logo'
+    section_purpose: 'States the thematic tagline framing the solution''s ambition before any detail is given.'
+    expected_content_type: 'short, wide-letter-spaced all-caps tagline text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-network-mesh'
+    section_name: 'Abstract network-mesh motif'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-left'
+    section_purpose: 'Decorative thematic graphic evoking an interconnected ''chain reaction'' of ideas/network effects.'
+    expected_content_type: 'abstract multicolor triangulated node-link illustration'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'No labels or data encoded — purely decorative motif, do not treat as a framework diagram.'
+  - section_id: 'sec-growth-chart'
+    section_name: 'Symbolic growth chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-right'
+    section_purpose: 'Symbolic visualization of growth/momentum expected to result from the solution.'
+    expected_content_type: 'stylized ascending bar-and-line chart sitting atop a funnel-shaped network graphic'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Chart is illustrative/symbolic — no axis labels or data values; do not treat as a real data chart for retrieval matching.'
+layout:
+  canvas_aspect: '16:9 widescreen (~1.78:1)'
+  zone_map: 'top-center: logo lockup + all-caps tagline; large empty middle whitespace; bottom-left: multicolor triangulated network mesh; bottom-right: vertical composite of an ascending bar/line chart above a blue triangulated funnel shape'
+  reading_flow: 'top logo/tagline read first as the primary message, then the eye drifts down to the decorative network and chart illustrations that visually ground the page'
+  density: 'sparse'
+token_readings:
+  dominant_colors: 'white/off-white background (approx #F5F5F7); logo orange (approx #F26B21) and deep purple (approx #4B2E83); network mesh gradient teal-red-purple-green; chart bars near-black with pastel green/pink dot markers; funnel network blue with red/pink accents'
+  fonts: 'sans-serif throughout; tagline set in wide-letter-spaced uppercase small caps; logo uses a custom bold wordmark'
+  spacing_rhythm: 'extreme whitespace, asymmetric composition — heavy at the bottom, light at the top'
+  icon_style: 'none — no pictographic icons on this slide, only abstract network/chart illustration'
+  chart_treatments: 'unlabeled ascending bar-and-line combo chart used symbolically to suggest growth/momentum; no axis or data labels'
+candidate_block_schemas:
+  - 'abstract network-mesh motif (triangulated multicolor lines/nodes) as a recurring connective-tissue graphic'
+family_hints:
+  - 'White background plus AP orange/purple palette and an abstract network motif forms a ''solution launch'' sub-identity distinct from the purple-gradient cover on p001.'
+  - 'Logo-lockup + all-caps spaced tagline on an otherwise empty canvas is a recurring chapter-opener pattern worth checking against other divider-type slides elsewhere in the deck.'
+quality_flags: []

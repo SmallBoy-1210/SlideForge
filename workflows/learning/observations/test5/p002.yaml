@@ -1,0 +1,79 @@
+observation_id: obs.test5.p002
+source_id: src.test5
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Analysis of current distribution network (as-is state) with network diagram showing Mills, Converters, Hubs, WHs, and demand cities; complemented by demand analysis charts showing distribution and seasonality patterns; visually verified: key-message-banner at top, framework-diagram-zone (network flowchart) on left-third, chart-zone (demand data) on right-third'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: Orients the audience within the 6-part deck flow, highlighting "As Is Analysis" as the active section.
+    expected_content_type: 6-tab horizontal strip of rounded-rectangle labels; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same 6 tabs and order recur on every internal analysis slide (pp2-11); only the active-tab styling changes'
+  - section_id: sec-network-diagram
+    section_name: Current distribution network diagram
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: left-top
+    section_purpose: Shows the as-is physical network structure and node counts (Mills, Converters, Hubs, WHs, Demand Cities).
+    expected_content_type: Left-to-right icon flow diagram with connecting arrows and node counts in parentheses
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-cost-considerations
+    section_name: AS-IS cost breakdown
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: left-bottom
+    section_purpose: Quantifies the current total cost and highlights transportation cost as the dominant driver.
+    expected_content_type: Multi-ring donut chart (cost legs) + 2 bullets with bolded cost figures
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-demand-analysis
+    section_name: Demand analysis column
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: right-column (full height)
+    section_purpose: Backs the as-is diagnosis with demand distribution, seasonality, and category-mix evidence.
+    expected_content_type: Choropleth heat map + multi-line seasonality chart + small donut chart, each with supporting bullets
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Three sub-topics (Demand Distribution, Demand Seasonality, Category Distribution) share one pill header and are separated by thin colored underlines rather than separate pill headers'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip + small ITC logo | left-top quadrant: network flow diagram | left-bottom quadrant: cost donut + bullets | right column (full height): demand heat map, seasonality line chart, category donut, all with bullets'
+  reading_flow: 'nav strip, then left column top-to-bottom (network then cost), then right column top-to-bottom (map, seasonality, category)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0176B magenta pill header ("Current Distribution Network")'
+    - '#12235A navy pill header ("Demand Analysis")'
+    - '#4EA72E green pill header ("Cost Considerations")'
+    - '#7B2D8B purple nav-tab fill'
+    - '#29ABE2 cyan divider lines'
+    - '#FFFFFF background inside a thick magenta outer border frame'
+  font_family_body: 'plain sans-serif; bold spans for key figures within bullet sentences'
+  font_family_display: 'bold sans-serif, near-uppercase, used in pill headers and nav-tab labels'
+  weight_contrast: 'high — bold white text on saturated pill fills against dark navy body text on white'
+  spacing_rhythm: 'quadrant grid bound by a thick pink outer frame; dashed color-matched arrows/lines trace from each pill header down/across its zone'
+  icon_style: 'flat, gradient-shaded corporate icon set (factory, warehouse, storefront) used identically at 1:1 scale in the flow diagram'
+  chart_treatment: 'multi-ring donut chart with inline % + leader-line labels; multi-line trend chart with legend below; India choropleth heat map with a 5-stop color-scale legend'
+candidate_block_schemas:
+  - 'Pill-shaped section header with arrow tail + dashed color-matched connector line demarcating a content quadrant (recurs pp2,3,6,7,9,10)'
+  - 'Icon-flow network diagram (Mills→Converters→Hubs→WHs→Demand Cities) with node counts'
+  - 'Multi-ring donut/sunburst cost-breakdown chart with total-cost center label'
+family_hints:
+  - 'Consistent pink-bordered, purple-tab, pill-header quadrant template — the core "internal analysis" visual family for this deck (pp2-11)'
+quality_flags: []

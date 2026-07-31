@@ -1,0 +1,127 @@
+observation_id: obs.finance-idfc-fame-2024.p009
+source_id: src.finance-idfc-fame-2024
+page: 9
+slide_archetype: kpi-dashboard
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: Balanced scorecard showing Financial, Customer, Internal Processes, and
+    Organizational Capacity perspectives with measures, targets, and initiatives.
+    Metrics panel with grid structure is textbook KPI dashboard.
+sections:
+- section_id: sec-slide-title
+  section_name: Page title
+  section_archetype: slide-title
+  parent_slide_archetype: kpi-dashboard
+  relative_position: top-band
+  section_purpose: Label the page as the deck's balanced scorecard
+  expected_content_type: full-width dark maroon banner, bold white caps 'THE BALANCED
+    SCORECARD'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-strategy-map
+  section_name: Business objectives and strategy map
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: kpi-dashboard
+  relative_position: left-of-center column (full height)
+  section_purpose: Show how objectives across the four perspectives causally link
+    bottom-up into higher-level financial goals
+  expected_content_type: per-perspective row, a pair of rounded-rectangle maroon-bordered
+    objective boxes (e.g. 'Strengthen Technology & Infrastructure' / 'Expand Partnerships
+    for New Services'), connected by curved maroon arrows flowing upward across the
+    four tiers
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-measures-table
+  section_name: Measures, targets, and initiatives table
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: kpi-dashboard
+  relative_position: right-of-center (3 columns, full height)
+  section_purpose: Attach concrete measures, numeric targets, and initiatives to each
+    strategy-map objective within its perspective
+  expected_content_type: 3-column x 12-row table (Measures / Targets / Initiatives),
+    each perspective's 3 sub-rows tri-color banded (pink/blue/green)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - No exact taxonomy entry covers a management-framework metrics table; comparison-criterion-row
+    is used as the closest fit (row labels -- the four perspectives -- cutting across
+    a data matrix), not because options are literally being compared.
+- section_id: sec-footer
+  section_name: Team/institution footer
+  section_archetype: team-attribution
+  parent_slide_archetype: kpi-dashboard
+  relative_position: bottom-strip
+  section_purpose: Persistent deck branding footer
+  expected_content_type: maroon bar with team name (left) and institution (right)
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: "THE BALANCED SCORECARD" maroon title banner
+
+    left column: "Perspective" row-header cells (Financial / Customer / Internal Processes
+    / Organizational Capacity), maroon-filled, bold white text
+
+    center-left column: strategy-map diagram - paired objective boxes per perspective,
+    connected by upward curved arrows
+
+    right columns (x3): Measures / Targets / Initiatives data cells, tri-color row
+    banded
+
+    footer: team name / institution bar
+
+    '
+  reading_flow: title -> top-to-bottom through the four perspective row-groups, each
+    read left-to-right (perspective label -> strategy-map boxes -> measures -> targets
+    -> initiatives) -> footer
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#8C1D2B'
+    name: deep maroon
+    usage: title banner, perspective row-header cells, strategy-map box borders/arrows/text
+  - hex: '#F9D9EC'
+    name: pastel pink
+    usage: row tint 1 of each perspective's measures/targets/initiatives group
+  - hex: '#D6EAF8'
+    name: pastel blue
+    usage: row tint 2 of each perspective's group
+  - hex: '#D9F2D9'
+    name: pastel green
+    usage: row tint 3 of each perspective's group
+  typography:
+    family: sans-serif throughout
+    weight_contrast: bold white caps column headers on maroon; bold maroon text inside
+      strategy-map boxes; plain black table body text with selectively bolded key
+      phrases and numeric targets
+    notes: no italic display type on this page, unlike the Big-Idea title pages --
+      a plainer, more literal table-report register
+  spacing_rhythm: 'rigid grid table: 4 perspective row-groups x 3 sub-rows each, consistent
+    column widths across the full canvas width'
+  icon_style: no icons -- pure text/diagram table
+  chart_treatments: a compact bottom-up strategy map (boxes + arrows) embedded as
+    its own table column, rather than a standalone bar/line/pie chart
+candidate_block_schemas:
+- perspective-labeled table row-group (row header + embedded 2-box strategy-map diagram
+  + 3-column Measures/Targets/Initiatives sub-table), repeated 4x
+- 'bottom-up strategy map: paired rounded-rect objective boxes per tier, connected
+  by upward maroon arrows across 4 tiers'
+family_hints:
+- the maroon-bordered rounded-rect boxes in the strategy map echo the maroon box/arrow
+  treatment used in the process-flow diagrams on p005 and p008
+- the pink/blue/green row-tint banding scheme matches the same tri-color tint palette
+  used in p007's worked-example table, suggesting a deck-wide "tri-color row banding"
+  convention for tabular data
+quality_flags:
+- 'coherence-reviewed-accepted: legitimate kpi-dashboard WITHOUT a stat-cluster or
+  chart-zone. A Balanced Scorecard — strategy map plus a Measures/Targets/Initiatives
+  table whose Targets column carries real quantified targets (''increase FASTag revenue
+  by 15% within one year'', ''achieve 90% satisfaction''). The taxonomy''s targets-vs-actuals
+  signal genuinely fires; it is realised as dense table prose rather than big numerals.
+  Render-verified 2026-07-29; the whole canvas is accounted for by existing sections,
+  nothing was missed in extraction.'

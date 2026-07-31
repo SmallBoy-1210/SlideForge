@@ -1,0 +1,123 @@
+observation_id: obs.marketing-airtelicreate.p004
+source_id: src.marketing-airtelicreate
+page: 4
+slide_archetype: diagnosis
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: research-methodology
+  rationale: '"Consumer Insights" navigation section. Slide presents primary consumer research (Google Forms survey n=165, demographics, income ranges) and detailed survey analysis (residence split, plan awareness, willingness to switch, pricing, feature preferences). Store/interview quotes provide qualitative evidence. Hybrid between research-methodology (survey framework and findings) and diagnosis (barriers and misconceptions limiting adoption). Primary purpose emphasizes diagnosis (barriers/misconceptions) over methodology.'
+sections:
+  - section_id: sec-brand-logo
+    section_name: 'Airtel brand logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-left'
+    section_purpose: 'Persistent brand identification'
+    expected_content_type: 'single wordmark/logo image'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-partner-logos
+    section_name: 'Campus and competition logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right'
+    section_purpose: 'Identify the host campus and case competition'
+    expected_content_type: 'two logo marks side by side'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-slide-title
+    section_name: 'Slide headline'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, left of the logos'
+    section_purpose: 'State the slide''s claim that demand is high but misconceptions and cost perceptions block adoption'
+    expected_content_type: 'one bold black headline sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-deck-nav
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'nav-band, directly under the header'
+    section_purpose: 'Show deck structure and highlight the current section ("Consumer Insights")'
+    expected_content_type: 'row of 8 chevron labels, current one filled dark maroon'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stat-cluster
+    section_name: 'Survey sample and demographic KPI strip'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-top, full width'
+    section_purpose: 'Establish the credibility and scope of the underlying primary research'
+    expected_content_type: 'row of ~6 icon+number tiles: N=165 respondents, 18-25 age range, 75k-1.5L income range, 57% Airtel users, 23% postpaid users, N=8 service users interviewed, N=5 COCO stores visited'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Each tile pairs a small flat black line icon (people, coin, phone, handset, chat, storefront) with a bold number and a caption line beneath.'
+  - section_id: sec-chart-zone-stackedbars
+    section_name: 'Survey stacked-bar findings'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-left-half, under the "Survey Analysis" banner'
+    section_purpose: 'Show distribution-style survey findings (residence, switching intent, cost objections, willingness to pay)'
+    expected_content_type: '4 horizontal stacked percentage bar charts arranged 2x2 (Residence Split, Willingness to switch to Postpaid, Reasons to NOT switch, Price willing to pay if they switch), each with a 3-segment color legend'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-evidence-block-knowledge
+    section_name: 'Plan-knowledge findings box'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-center, embedded within the stacked-bar zone'
+    section_purpose: 'Show how respondents learned about their current plan, supporting the misconceptions narrative'
+    expected_content_type: 'small boxed heading + 3 bold-percentage bullet findings'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-chart-zone-preferences
+    section_name: 'Desired-feature bar charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-right-half'
+    section_purpose: 'Show which plan features and add-ons respondents want most, motivating the eventual product recommendations'
+    expected_content_type: 'two vertical bar-chart clusters ("What do customers want from their plan?" - 8 bars; "Features users would prefer in their postpaid plan" - 5 bars), each bar labeled with a bold percentage above red columns'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-quote-block
+    section_name: 'Store and customer interview quotes'
+    section_archetype: quote-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-bottom, full width'
+    section_purpose: 'Provide qualitative, verbatim evidence of misconceptions and cost skepticism to reinforce the diagnosis'
+    expected_content_type: 'maroon section banner ("Store and Customer Interview Analysis") followed by ~6 quoted verbatim lines, two emphasized in bold red'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: logo, title, partner logos. Nav-band: chevron strip (Consumer Insights active). Body-top: full-width KPI/stat strip. Body-mid: left-half 2x2 stacked-bar grid with an embedded knowledge-findings box, right-half two vertical bar-chart clusters. Body-bottom: full-width interview-quote band.'
+  reading_flow: 'Top logos/title -> nav strip -> KPI strip -> left stacked-bar findings and embedded knowledge box -> right preference bar charts -> bottom verbatim quotes.'
+  density: very-dense
+token_readings:
+  dominant_colors: 'Maroon section banners #6B2026, red data bars/percentages #ED1C24, blush pink chart-panel background #F5DEDC, purple/orange secondary bar-segment colors, black body text'
+  font_tendencies: 'Sans-serif; bold red percentage labels on bar charts; bold black KPI numerals; italic used for one emphasized store-interview line.'
+  spacing_rhythm: 'Tight 2x2 grid for stacked bars; bar charts share a common baseline with labels stacked directly above columns; quote band uses generous line spacing between verbatims.'
+  icon_style: 'Flat black line icons (people trio, coin stack, phone handset, speech bubble, storefront) used only in the top KPI strip.'
+  chart_treatments: 'Horizontal 3-segment stacked percentage bars (proportions) paired with plain vertical bar charts (percentages per item) - two distinct chart idioms on one slide.'
+candidate_block_schemas:
+  - 'Icon + bold-number + caption KPI tile, repeated in a horizontal strip (stat-cluster).'
+  - 'Horizontal 3-segment stacked percentage bar with inline color-key legend beneath.'
+  - 'Vertical bar chart with bold percentage labels directly above each red column.'
+  - 'Verbatim quote band: colored section banner followed by multiple quotation-mark statements, key lines emphasized in bold red.'
+family_hints:
+  - 'Icon-led KPI strips recur wherever the deck cites a data source or sample size.'
+  - 'Red bar-chart coloring ties survey visuals back to the Airtel brand red.'
+  - 'Verbatim/quote treatment (quotation marks, occasional bold-red emphasis) is the deck''s device for qualitative evidence.'

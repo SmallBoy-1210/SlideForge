@@ -1,0 +1,74 @@
+observation_id: obs.test5.p004
+source_id: src.test5
+page: 4
+slide_archetype: research-methodology
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  rationale: 'Mathematical model formulation with detailed objective function and constraints; dense technical content showing optimization variables and constraint definitions (demand, flow, capacity constraints); visually verified: center full-width layout with framework-diagram-zone for mathematical formulation'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: research-methodology
+    relative_position: top-band
+    section_purpose: Orients the audience within the deck flow, highlighting "Mathematical Model" as the active section.
+    expected_content_type: 6-tab horizontal strip; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-objective-function
+    section_name: Optimization objective function
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: top (full-width, below pill header)
+    section_purpose: States the full cost-minimization objective function combining every network cost term.
+    expected_content_type: Single multi-term summation equation spanning the width, with each term labeled underneath (W-C, H-C, H-W, P-H, M-P, H-H costs, WH/Hub facility costs)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-variables
+    section_name: Model notation and variables
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: bottom-left
+    section_purpose: Defines the symbols and index sets used throughout the mathematical model.
+    expected_content_type: Vertical list of symbol-to-meaning definitions (node types and formula variables)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-constraints
+    section_name: Model constraints
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: research-methodology
+    relative_position: bottom-right
+    section_purpose: Enumerates the demand, flow, capacity, linking, and space-cost constraints of the optimization model.
+    expected_content_type: Grouped equation blocks labeled by constraint type (Demand, Flow, Linking, Fixed, Capacity, Hub/WH space-cost)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip | top (full-width): objective function equation with "Objective Function" pill header | bottom-left: variables/notation list under "Variables" pill header | bottom-right: constraint equation groups under "Constraints" pill header'
+  reading_flow: 'nav strip, then objective function left-to-right across the full width, then bottom row left (variables) to right (constraints)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#12235A navy pill header ("Mathematical model")'
+    - '#E91E63 pink/magenta pill headers ("Objective Function", "Variables", "Constraints")'
+    - '#1B1B1B near-black equation text'
+    - '#2E7D32 green term labels under the objective function'
+  font_family_body: 'serif/math-italic font for equation notation (default equation-editor typeface), distinct from the sans-serif used elsewhere in the deck'
+  font_family_display: 'bold sans-serif pill headers, consistent with other pages'
+  weight_contrast: 'moderate — bold pill headers and green term labels against dense regular-weight equation text'
+  spacing_rhythm: 'no quadrant dashed-divider motif on this page; content instead separated by pill headers and thin rule lines directly above dense equation blocks'
+  icon_style: 'none — purely typographic/notational content'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - 'Full-width labeled summation equation block with color-coded sub-term captions'
+  - 'Grouped constraint block: bold constraint-type label + stacked equation lines'
+family_hints:
+  - 'Retains the nav-tab strip and pink outer frame of the shared template, but drops the pill+dashed-arrow quadrant motif in favor of denser, unembellished equation typesetting — a "technical-appendix-within-body" visual mode of the same family'
+quality_flags:
+  - 'very-high-text-density'
+  - 'formula-dense'

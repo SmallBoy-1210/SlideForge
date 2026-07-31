@@ -1,0 +1,92 @@
+observation_id: obs.strategy-ey-quest.p012
+source_id: src.strategy-ey-quest
+page: 12
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Deck closer/thank you slide. Same visual design as title slide (page 1) with blue globe and cityscape, but text changed to THANK YOU. Signals: final position, closing phrasing, team branding intact. Textbook conclusion/closer.'
+sections:
+  - section_id: sec-title-lockup
+    section_name: 'Quest EY display title + tagline'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'top-left'
+    section_purpose: 'Carry the deck/competition name and tagline forward onto the closing slide, unchanged from the title slide.'
+    expected_content_type: 'display headline (1 line) + 2-line tagline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.split-band-bookend.001]
+    section_specific_rules:
+      - 'Identical text and styling to sec-title-lockup on p001 (verified against render) — the bookend template keeps this element static across title and closer.'
+  - section_id: sec-team-name
+    section_name: 'Team + institution name'
+    section_archetype: candidate:team-name-banner
+    parent_slide_archetype: conclusion
+    relative_position: 'center-left'
+    section_purpose: 'Keep the team name and institution visible on the closing slide, matching the title slide.'
+    expected_content_type: 'two short lines: team name (white, "TEAM LUMINARIES"), institution (yellow, "IIM LUCKNOW")'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same candidate archetype flagged on p001 sec-team-name — no dedicated taxonomy entry for a team/competition name line distinct from team-attribution or slide-title; kept consistent here rather than re-deciding taxonomy.'
+  - section_id: sec-thank-you
+    section_name: 'Thank You closing message'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-left'
+    section_purpose: 'Deliver the slide''s sole closing statement, occupying the same bottom-left position the persona-headshot row held on the title slide.'
+    expected_content_type: 'single short valediction line ("THANK YOU")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This is a valediction, not a summary/data takeaway — executive-takeaway is the closest taxonomy fit for a conclusion slide''s closing statement (no dedicated "valediction" archetype exists); flagged here rather than treated as ambiguous, since the purpose (close the deck) is unambiguous even though the wording differs from typical "key takeaway" phrasing.'
+      - 'Rendered in a pale cyan not used anywhere on p001 — the only new color introduced by this otherwise-identical template reuse.'
+  - section_id: sec-logo-strip
+    section_name: 'EY Parthenon logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top-right'
+    section_purpose: 'Brand the closing slide with the sponsoring firm, matching the title slide.'
+    expected_content_type: 'single wordmark + swoosh logo'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Only one logo present (no second/institution crest) — does not qualify as blk.dual-logo-header.001, same note as p001.'
+  - section_id: sec-hero-globe
+    section_name: 'Glass globe hero visual'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'center-right'
+    section_purpose: 'Set the same data/finance/global decorative tone as the title slide; carries no data of its own.'
+    expected_content_type: 'large 3D-rendered globe graphic with embedded stock-chart texture, mounted on a pedestal against the skyline photo'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.split-band-bookend.001]
+    section_specific_rules:
+      - 'Pixel-for-pixel identical to sec-hero-globe on p001 (verified against render) — confirms the family_hints note on p001 that this bookend template is reused verbatim for the closer with only the persona row swapped for a Thank You line.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: display title + tagline; center-left: team/institution name; bottom-left: Thank You closing line (replacing the title slide''s headshot row); center-right: hero globe graphic (dominant, ~45% of canvas width); top-right: single sponsor logo. Full-bleed photographic background throughout, identical to p001.'
+  reading_flow: 'top-left title -> center-left team name -> bottom-left Thank You line, in parallel with the center-right hero visual as a secondary focal point; sponsor logo read last, top-right.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#1B1F3B (twilight navy-purple photo background)'
+    - '#FFFFFF (headline/body text)'
+    - '#FFC72C (institution-name yellow)'
+    - '#1C75BC (globe graphic blue)'
+    - '#AEEEEE (pale cyan "THANK YOU" text — new accent not present on p001)'
+  fonts: 'sans-serif throughout; bold heavy-weight display title vs. regular-weight tagline and team-name lines — same weight contrast as p001, no serif anywhere observed.'
+  spacing_rhythm: 'generous, uneven negative space typical of a bookend/cover slide; left-aligned text block vs. right-side hero object, not a grid — identical rhythm to p001.'
+  icon_style: 'no icon glyphs or photographic headshots on this slide (persona row dropped); a single 3D-rendered decorative hero object (globe), same as p001.'
+  chart_treatments: 'none (the "chart" texture inside the globe is decorative surface art, not a real data chart, same as p001).'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms, by direct render comparison, the p001 family_hints note: this is the same EY-Parthenon full-bleed bookend template (photographic twilight cityscape + 3D globe hero object + white/yellow two-tone text) reused verbatim for the closer, with the persona row dropped and a new "THANK YOU" line added in the vacated slot.'
+quality_flags: []

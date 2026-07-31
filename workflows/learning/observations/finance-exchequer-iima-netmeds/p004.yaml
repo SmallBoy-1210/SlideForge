@@ -1,0 +1,143 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p004
+source_id: src.finance-exchequer-iima-netmeds
+page: 4
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  reasoning: Key message banner ('INDIAN HEALTHCARE WITNESSING POSITIVE TRANSFORMATION'),
+    three evidence boxes with bullet points, three supporting charts (Indian GDP,
+    Healthcare Expenditure, Age Classification), source footnote. Analyzes current
+    healthcare market situation — clear diagnosis of industry context.
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows the reader which of the deck''s 7 major sections this slide belongs to, via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' is the bold/dark (active) label; the other 6 labels render pale/greyed.'
+  - 'First appearance of this recurring strip in the deck; present on every content slide from here through at least p012.'
+- section_id: sec-key-message
+  section_name: 'Key message banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'States the slide''s single takeaway: Indian healthcare is undergoing positive transformation.'
+  expected_content_type: 'full-width claim-sentence headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'White all-caps text on a solid teal full-width band directly beneath the accent bars.'
+- section_id: sec-evidence-gdp
+  section_name: 'GDP-growth evidence box'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: left-third
+  section_purpose: 'Backs the transformation claim with macroeconomic growth facts (GDP CAGR, global ranking, 2023 projection).'
+  expected_content_type: '2-3 bullet facts in a bordered box'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Part of a fixed row of 3 parallel evidence boxes; each sits directly above its matching chart.'
+- section_id: sec-evidence-ageing
+  section_name: 'Ageing-population evidence box'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: center-third
+  section_purpose: 'Backs the claim with demographic-ageing facts that drive healthcare demand.'
+  expected_content_type: '2-3 bullet facts in a bordered box'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Part of the fixed 3-box row; middle position.'
+- section_id: sec-evidence-access
+  section_name: 'Healthcare-access evidence box'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: right-third
+  section_purpose: 'Backs the claim with a healthcare-access-gap argument.'
+  expected_content_type: '2-3 bullet facts in a bordered box'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Part of the fixed 3-box row; rightmost position.'
+- section_id: sec-chart-gdp
+  section_name: 'Indian GDP chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: left-third
+  section_purpose: 'Visualizes GDP growth 2011-2023E to support the GDP evidence box directly above it.'
+  expected_content_type: 'combo bar-plus-line chart with value axis and growth-rate line'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Dual-axis: teal bars for GDP in US$BN (left axis), grey line for growth rate percent (right axis).'
+- section_id: sec-chart-expenditure
+  section_name: 'Healthcare-expenditure chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: center-third
+  section_purpose: 'Visualizes rising per-capita healthcare expenditure to support the ageing-population box above it.'
+  expected_content_type: 'simple column chart with value labels'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '4 columns (2016, 2017, 2020E, 2022E) with bold value labels inside each bar.'
+- section_id: sec-chart-age
+  section_name: 'Age-group classification chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: right-third
+  section_purpose: 'Visualizes the shifting age-group mix of the population to support the access-gap box above it.'
+  expected_content_type: 'stacked 100%-style bar chart with segment percentage labels'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Top segment (>54 years) value is called out in a bold black chip above each stacked bar.'
+- section_id: sec-source-footnote
+  section_name: 'Source citation'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-strip
+  section_purpose: 'Cites the data sources underpinning the three charts.'
+  expected_content_type: 'small italic source citation line'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Bottom-left placed, italic, small type: "Source: MoHFW 2020, Statista, IBEF Healthcare Report".'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: breadcrumb nav strip plus accent bars and logo; below: teal key-message banner; upper-middle: row of 3 bordered evidence boxes; lower-middle: row of 3 chart panels aligned under the boxes; bottom-left: italic source line'
+  reading_flow: 'banner states the claim, then left-to-right across the evidence-box row, then left-to-right across the matching chart row beneath each box, ending at the source footnote'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'teal #2CA9A6 (borders, banner, chart bars)'
+  - 'white fills'
+  - 'black body text'
+  - 'grey chart gridlines/lines'
+  fonts: 'sans-serif; bold used for CAGR/percentage callouts within evidence-box text'
+  spacing_rhythm: '3-column grid with equal gutters; evidence row and chart row are vertically aligned to the same 3 columns'
+  icon_style: 'triangular/arrow bullet glyphs (arrow-head bullet) in evidence boxes; no other icons'
+  chart_treatments: 'flat 2D column charts with teal fill; one dual-axis chart (bars plus grey line); one stacked bar chart with bold value labels in black chips'
+candidate_block_schemas:
+- 'bordered-evidence-box: thin-border rounded rectangle with 2-3 triangular-bullet lines, used in fixed rows of 3'
+- 'labeled-column-chart: teal bars, value labels above or inside bars, light gridlines, compact legend'
+family_hints:
+- 'breadcrumb-chevron-navigation strip introduced on this page, persists through at least p012'
+- '3-up evidence-then-chart argument layout (paired box-above-chart columns)'
+quality_flags: []

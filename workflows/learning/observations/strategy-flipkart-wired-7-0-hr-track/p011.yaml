@@ -1,0 +1,125 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p011
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 11
+slide_archetype: diagnosis
+classification:
+  archetype: diagnosis
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: left column documents the current reward-communication
+    channels as-is (5 cards); right column diagnoses 3 resulting gaps, one with concrete
+    under-utilization examples — a clean as-is-to-gaps diagnosis composition, matching the
+    nav strip''s ''Communication'' stage. Pass-1 archetype confirmed; raised confidence
+    slightly (0.75 -> 0.85) given the unambiguous two-column current-state/gaps structure, and
+    corrected section-level positions and archetypes that did not match the actual card layout.'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Communication'' highlighted as current section.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-left-title-chip
+  section_name: 'Current strategy topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band (left-half)'
+  section_purpose: 'Name the left column''s topic (the current communication channels).'
+  expected_content_type: 'short noun-phrase topic label on a green pill'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-right-title-chip
+  section_name: 'Observed gaps topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band (right-half)'
+  section_purpose: 'Name the right column''s topic (the diagnosed gaps).'
+  expected_content_type: 'short noun-phrase topic label on a green pill'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-current-channels
+  section_name: 'Current communication channels'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-half'
+  section_purpose: 'Document, as-is, the 5 channels Flipkart currently uses to communicate reward information to employees.'
+  expected_content_type: '5 dashed-border cards (Micro-site, E-mails, Thank you Portal, Digital Wall, Rewards Fest), each with a leading icon, bold title, secondary icon, and 1-2 line description'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.insight-card.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected pass-1''s 3-way split (''left: evidence-block'' + 3x ''insight-card'') into one repeated-card section — all 5 cards share identical dashed-border-card structure, so they are one section archetype instance repeated 5 times, not a mix of evidence-block and insight-card zones.'
+- section_id: sec-observed-gaps
+  section_name: 'Observed communication gaps'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-half'
+  section_purpose: 'Name the 3 problems (email overload, low awareness, under-utilization) that the current channel mix produces, without proposing fixes on this slide.'
+  expected_content_type: '3 dashed-border cards (E-mail Overload, Low Employee awareness, Under-Utilization), each with icon, bold teal title, and description; the last card adds 2 small concrete under-utilization examples with mini icons'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.insight-card.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Mitigation-less variant of risk-mitigation-box (a challenges/caveats list) per the taxonomy''s broadened definition — no fixes are proposed here, only problems named.'
+  - 'Corrected pass-1''s single ''right: risk-mitigation-box'' label to note it is 3 repeated cards, matching the left column''s card count and structure exactly (a mirrored two-column card grid, not an asymmetric composition).'
+- section_id: sec-disconnect-icon
+  section_name: 'Broken-chain-link motif'
+  section_archetype: annotation-layer
+  parent_slide_archetype: diagnosis
+  relative_position: 'center (vertical gap between columns)'
+  section_purpose: 'Visually symbolize the disconnect between the current communication effort and the gaps it produces.'
+  expected_content_type: 'single broken gold chain-link icon'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Purely decorative/metaphorical, tying the two card columns together as cause and effect.'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality and source line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Disclose that the current-state description is based on primary interviews, not assumption.'
+  expected_content_type: '''Flipkart Confidential'' + methodology footnote + small logo'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; two green pill headers side by side; left column of 5 stacked dashed-border cards (current channels); right column of 3 stacked dashed-border cards (gaps, last one with nested examples); small broken-chain icon centered between columns; footer strip.'
+  reading_flow: 'Nav strip -> two topic headers -> left column top-to-bottom (channels) in parallel with right column top-to-bottom (gaps), implicitly cross-read left-to-right at each row -> footer'
+  density: dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#8DC63F', name: 'green pill topic headers' }
+  - { hex: '#FFCB05', name: 'gold left-column card titles and chain-link icon' }
+  - { hex: '#7EC6D6', name: 'teal right-column card titles' }
+  font_tendencies: 'Bold display sans-serif for card titles (gold on left, teal on right — color coded by column, not by card content); regular sans-serif body text in white.'
+  spacing_rhythm: 'Two symmetric 5-card and 3-card stacks with identical dashed-border card module and consistent vertical gaps — the most rigidly mirrored two-column layout in the deck so far.'
+  icon_style: 'Flat, colorful, denotative illustration icons — one primary icon per card (magnifying glass on ''www'', envelope, sticky note, heart-bubble, megaphone on the left; stressed person, sound waves, speed gauge on the right) plus small secondary icons; consistent with the deck''s flat-illustration icon system.'
+  chart_treatments: 'None — no charts on this slide.'
+candidate_block_schemas: []
+family_hints:
+- 'Sixth+ occurrence of blk.insight-card.001''s dashed-border-card grammar in this deck, now in a mirrored two-column (5-card vs. 3-card) arrangement — the deck''s most consistent recurring container.'
+- 'Column-specific title color (gold vs. teal) while keeping the same green pill header shape is a family trait worth capturing at synthesis (color differentiates content register, not container shape).'
+quality_flags:
+- pass1-content-mismatch-corrected

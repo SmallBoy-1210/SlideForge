@@ -1,0 +1,65 @@
+observation_id: 'obs.marketing-colgate-transcend-2025.p001'
+source_id: 'src.marketing-colgate-transcend-2025'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Unambiguous title slide: Colgate logo, tagline ''Smile Karo Aur Shuru Ho Jao'', sparse content with large display text, team name and institute header, three team member photos with names. All classic title-slide signals present.'
+sections:
+  - section_id: 'sec-brand-lockup'
+    section_name: 'Colgate brand lockup and tagline'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-center'
+    section_purpose: 'Establish the case sponsor''s brand identity and campaign tagline before any team content appears.'
+    expected_content_type: 'brand wordmark/logo plus a one-line tagline directly beneath it'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Logo and tagline are centered on a full-bleed solid-red background with generous top margin.'
+      - 'Tagline sits directly under the logo in a smaller white sans-serif line, no supporting body copy.'
+  - section_id: 'sec-team-name'
+    section_name: 'Team name and institute line'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center'
+    section_purpose: 'Identify the competing team and its institute inside the dashed content frame.'
+    expected_content_type: 'two bold caption lines: ''TEAM NAME: <name>'' and ''INSTITUTE: <name>'''
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Sits inside the same dashed-border rectangle as the persona row, directly above it.'
+  - section_id: 'sec-persona-row'
+    section_name: 'Team member photo row'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-center'
+    section_purpose: 'Introduce the three team members by face and name for the judging panel.'
+    expected_content_type: 'three headshot photos in a row, each with a bold-caps name caption underneath'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 3 photo cards, evenly spaced in a single row, no titles/roles given, only names.'
+      - 'Photos are candid personal headshots (not corporate studio style), cropped to squarish frames.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: Colgate wordmark + smile mark; upper-center: italic tagline line; center-to-bottom: dashed white-outline rectangle containing team name/institute text then a row of 3 headshot photos with name captions'
+  reading_flow: 'top-to-bottom, center-aligned: logo, then tagline, then team/institute line, then the 3-photo row'
+  density: 'sparse'
+token_readings:
+  dominant_colors: 'Full-bleed solid Colgate red background (approx #D8232A); white logo, text and dashed border; photo frames add neutral skin/brick/wall tones'
+  font_tendencies: 'Bold sans-serif caps for team/institute and names; the tagline uses a slightly softer bold sans-serif, not a script font despite its casual phrasing'
+  spacing_rhythm: 'Wide vertical whitespace between logo, tagline and the content frame; tight, even spacing across the 3-photo row'
+  icon_style: 'None beyond the Colgate smile mark under the wordmark'
+  chart_treatments: 'None'
+  artifact_note: 'A large diagonal ''Crack Tank'' watermark overlays the render; this is a viewing/export artifact, not part of the deck''s design system, and was excluded from token readings'
+candidate_block_schemas:
+  - 'title-team-intro-panel: dashed-border rectangle holding a two-line team/institute caption above a row of N square-ish headshot photo cards, each with a bold-caps name label'
+family_hints:
+  - 'Full-bleed solid-red cover slide with a centered white dashed-border content frame'
+  - 'Brand wordmark centered top with a tagline directly underneath in a smaller weight'
+quality_flags: []

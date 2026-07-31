@@ -1,0 +1,125 @@
+observation_id: obs.test4.p003
+source_id: src.test4
+page: 3
+slide_archetype: research-methodology
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: Comprehensive research methodology slide with survey n-sizes (2 focus groups, 11 interviews, 81 survey respondents), research findings (percentages 83%, 74%, 66%, 88%), secondary research data, and target persona profiles with goals/challenges
+sections:
+  - section_id: sec-primary-research-methods
+    section_name: Primary research sample-size list
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: top-left
+    section_purpose: Establishes the credibility/scale of the primary research behind the findings
+    expected_content_type: "icon + number list: method type (focus groups, interviews, survey) x respondent count"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "3 methods listed, each preceded by a numbered blue-circle badge (2 / 11 / 81)"
+      - "Sits directly beneath the yellow 'PRIMARY RESEARCH' section banner"
+
+  - section_id: sec-primary-research-stats
+    section_name: Primary research confidence stats
+    section_archetype: stat-cluster
+    parent_slide_archetype: research-methodology
+    relative_position: top-left, right of the sample-size list
+    section_purpose: Surfaces the two headline percentages that justify the research problem
+    expected_content_type: "2 ring-badge percentage stats with 1-line captions"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-research-quote
+    section_name: Respondent verbatim quote
+    section_archetype: quote-block
+    parent_slide_archetype: research-methodology
+    relative_position: top-left, beneath the stat pair
+    section_purpose: Humanizes the stat findings with a direct customer voice
+    expected_content_type: "1-sentence quotation + name/age/city attribution"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+
+  - section_id: sec-competitor-benchmark-table
+    section_name: Competition benchmarking matrix
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: top-right
+    section_purpose: Benchmarks competitor strategies across key commerce levers to frame the market gap
+    expected_content_type: "5-row x 4-column table, company logo per row, strategy text per cell"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Navy header row, zebra-striped body rows"
+      - "Each row identified by a small company/app logo icon rather than a text name"
+
+  - section_id: sec-secondary-research
+    section_name: Secondary research data panel
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: center-left, below the primary-research zone
+    section_purpose: Backs the primary findings with third-party/secondary statistics
+    expected_content_type: "small pre/post-pandemic comparison table + 2 ring-badge stats"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-persona-row
+    section_name: Target group persona trio
+    section_archetype: persona-card
+    parent_slide_archetype: research-methodology
+    relative_position: bottom-strip, full-width
+    section_purpose: Synthesizes the research into three actionable target-user personas
+    expected_content_type: "photo + name/age/role header + Goals/Challenges/Shopping-habits icon-labeled bullet groups"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 3 personas, each using the same 4-subhead icon rail (Target Group photo, Goals, Challenges, Shopping Habits)"
+      - "Third persona (Prakash) drops the checkmark bullet glyph used by the other two in favor of plain bullets — a minor template inconsistency"
+
+  - section_id: sec-footer-branding
+    section_name: Deck footer lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: research-methodology
+    relative_position: bottom-strip
+    section_purpose: Persistent deck/competition branding
+    expected_content_type: "WIRED + Power-of-1 logo lockup on an orange bar"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top half split into two columns: primary research (left) vs competition benchmarking table (right); middle band: secondary research panel; bottom band: full-width persona trio; thin orange footer strip"
+  reading_flow: "left-to-right across the top row (primary research -> benchmark table), down to the secondary-research band, then left-to-right across the three persona cards"
+  density: very-dense
+
+token_readings:
+  dominant_colors:
+    - "#FFFFFF white content background"
+    - "#FFC220 yellow section-label banners (PRIMARY RESEARCH / SECONDARY RESEARCH / COMPETITION BENCHMARKING)"
+    - "#16357A navy table header rows and heading text"
+    - "#DCE6FA light-blue zebra-striped table rows"
+    - "#F2662A orange footer strip"
+  font_tendencies: "Bold caps for yellow section banners; bold navy/black for stat numerals; regular-weight sans body text; italic for the pull-quote"
+  spacing_rhythm: "Tight uniform grid, thin blue rules separating card content, dotted underline beneath the yellow banner labels"
+  icon_style: "Ring-outline percentage badges; flat colorful line icons (target, shopping cart, social platform glyphs) for persona attributes; small company/app logos inside the benchmark table"
+  chart_treatments: "No native charts anywhere on this slide — all data communicated via tables and ring-badge stat callouts"
+
+candidate_block_schemas:
+  - "Ring-outline percentage badge + short caption (reusable stat-cluster unit)"
+  - "Persona card: circular photo + name/age/role header + 3 iconized bullet-list subsections"
+  - "Company-logo comparison table row (logo identifies the entity instead of a text label)"
+  - "Numbered blue-circle badge preceding a list item (method/count list)"
+
+family_hints:
+  - "Dense two-column research layout typical of a diagnosis/insight-heavy family — heavy reliance on numbered/percentage badges rather than native charts"
+  - "Persona-card icon-rail + bulleted-subhead treatment recurs in reduced form as small reaction icons on p4"
+  - "Yellow rounded-banner section label is a confirmed cross-slide token (also on pp4, 5, 8, 9, 11, 12)"
+
+quality_flags: []

@@ -1,0 +1,158 @@
+observation_id: obs.marketing-myntra.p008
+source_id: src.marketing-myntra
+page: 8
+slide_archetype: implementation
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: '''Execution Plan for IDEA 3: Virtual Makeup'' uses the same execution-plan
+    template as the IDEA 1 and IDEA 2 execution slides: phased roadmap band, UAT insight
+    column, AB-testing methodology steps, and MVP/update release stages. Confirmed
+    against the render; no disagreement with pass-1''s classification. Corroborated
+    by src.test9 p008, an apparently near-identical slide independently classified
+    implementation at 0.88.'
+sections:
+- section_id: sec-slide-title
+  section_name: Execution Plan for IDEA 3 title
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: top-band
+  section_purpose: Names the execution-plan slide for IDEA 3.
+  expected_content_type: short title phrase
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Plain black centered title; pink ''Category: Cosmetics'' tag attaches at left
+    (differs from IDEA 1/2''s ''Category: Fashion and accessories''); thin orange
+    rule below. Pass-1 recorded this zone as key-message-banner; corrected here to
+    slide-title because the text is a plain descriptive label, not a complete-sentence
+    claim.'
+- section_id: sec-roadmap-band
+  section_name: Feature-to-MVP roadmap timeline
+  section_archetype: timeline-band
+  parent_slide_archetype: implementation
+  relative_position: upper-band
+  section_purpose: Sequences the build phases with durations and the target market
+    window.
+  expected_content_type: horizontal arrow-chained phase labels with duration captions,
+    triangle milestone markers, dashed buffer zone, italic market-window note
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Pink circular 'Roadmap' anchor label at the left edge; phases read Feature Development
+    (3 months) -> Alpha Testing (2 months) -> User Acceptance Testing (2 months) ->
+    AB Testing (6 months) -> Buffer -> MVP/Launch; italic 'Market Window' note below
+    (early February, timed around Valentine's Day, 14 months from Dec 2021) — a distinct
+    seasonal framing from the other two ideas.
+- section_id: sec-uat-column
+  section_name: User Acceptance Testing insights column
+  section_archetype: evidence-block
+  parent_slide_archetype: implementation
+  relative_position: left-third
+  section_purpose: Backs the plan with primary-research evidence from prototype testing.
+  expected_content_type: purple header bar + labeled metric rows with circled percentage
+    figures and one horizontal progress bar
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Pink vertical side-label ('Prototype Testing - Primary Insights') anchors the
+    column; metrics include 68% clicked during prototype, 79% found it a value addition,
+    a 'medium' feature-adaptability bar, 19% willing to try new products, 8% willing
+    to buy more.
+- section_id: sec-abtesting-column
+  section_name: AB Testing methodology steps
+  section_archetype: implementation-step
+  parent_slide_archetype: implementation
+  relative_position: center
+  section_purpose: Details the statistical test plan validating the Virtual Makeup
+    feature before MVP.
+  expected_content_type: purple header bar + 4 numbered 'Step n' sub-blocks with icon-led
+    bullet detail
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Exactly 4 internal steps (Analyse Data: Tier 1/Tier 2 cities, mode/metrics; Hypothesis
+    Formation: H0/H1/confidence level; Experiment construction and execution: segmentation/timeline;
+    Interpret Results: repeat-purchase and first-time-buyer math with an inline population-share
+    assumption).'
+- section_id: sec-mvp-column
+  section_name: MVP & Update release stages
+  section_archetype: phase-row
+  parent_slide_archetype: implementation
+  relative_position: right-third
+  section_purpose: Lists what ships in the initial MVP and the first update patch.
+  expected_content_type: purple header bar + pink vertical stage tabs (MVP, UPDATE
+    1) each with icon+feature bullets
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Only 2 stages here (MVP: virtual look preview + input changes, makeup/product
+    suggestions, parity-with-competitor claim with an Amazon logo mark; Update 1:
+    influencer/celebrity product tagging routed to a purchase portal), fewer than
+    the 3-stage layouts on the other two execution slides — confirms the stage count
+    genuinely varies across this recurring block.'
+- section_id: sec-footnote
+  section_name: Research sample-size footnote
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: implementation
+  relative_position: bottom-strip
+  section_purpose: Discloses sample sizes behind the UAT statistics.
+  expected_content_type: 'tiny footnote text (''1: 54 prototype testers, 2: 16 Qualitative
+    Interviews'')'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: plain title + category tag, then a full-width roadmap timeline
+    band. Below: three columns of equal width - UAT evidence (left), AB-testing steps
+    (center), MVP/update stages (right) - each under its own purple header bar. bottom-right
+    corner: tiny footnote.'
+  reading_flow: title -> roadmap band left-to-right -> three columns read left-to-right
+    (UAT evidence, then AB-testing method, then MVP/update output) -> footnote.
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#5B2C8C'
+    name: deep purple (column header bars, roadmap line, connector arrows)
+  - hex: '#EC1279'
+    name: myntra pink (roadmap anchor circle, category tag, stat-circle figures, vertical
+      stage tabs)
+  - hex: '#FFFFFF'
+    name: white canvas
+  - hex: '#1A1A1A'
+    name: near-black body text
+  font_tendencies: Sans-serif; bold white text on purple header bars and pink circles;
+    italic used for the market-window sentence; identical typographic system to the
+    other execution slides.
+  spacing_rhythm: Three-column grid with equal gutters below a full-width timeline
+    band, identical rhythm to the other execution slides; the shorter (2-stage) MVP
+    column leaves more whitespace at its base.
+  icon_style: Small flat colorful icons pace the AB-testing steps and MVP bullets
+    (location pin, plane, monitor, chart-with-arrow, face/makeup icon, palette, Amazon
+    logo, people, trophy).
+  chart_treatments: Roadmap is the same custom horizontal arrow/triangle-milestone
+    timeline as the other execution slides; one horizontal fill-bar rates 'Feature
+    Adaptability' (medium) rather than using a chart.
+candidate_block_schemas:
+- Full-width roadmap timeline block (shared across the deck's execution slides).
+- Three-column execution-plan template (shared across the deck's execution slides).
+- Pink vertical stage-tab list, here only 2 stages (MVP, Update 1) — reinforces repeated-variable,
+  not repeated-fixed, as the correct repeat_behavior for this block.
+family_hints:
+- 'Execution-plan family confirmed a third time in this deck: fixed template, only
+  content, durations, and MVP-stage count/labels vary — a strong, reliable candidate
+  for a synthesized family + block schema.'
+- Content (title, roadmap durations, UAT stat values, methodology steps, MVP/Update
+  1 labels) appears to closely match a slide in src.test9 (p008) — likely a duplicate/near-duplicate
+  submission of the same underlying deck.
+quality_flags:
+- pass1-content-mismatch-corrected
+- near-duplicate-content-of:src.test9
+- duplicate-of:obs.test9.p008

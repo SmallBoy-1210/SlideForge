@@ -1,0 +1,90 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2023.p001'
+source_id: 'src.marketing-asian-paints-canvas-2023'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Title slide: full-bleed geometric gradient background (left/edges) behind a white card holding the Asian Paints swirl logo, the deck name "Canvas 2023", three circular team-member headshots with names, and an IIM Bangalore logo with team/institution line. Sparse layout, no body argument, no data. Verified against render: matches exactly; no correction needed.'
+sections:
+  - section_id: 'sec-hero-background'
+    section_name: 'Geometric gradient hero background'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'full-bleed-background'
+    section_purpose: 'Sets a warm, energetic tone for the deck opener without carrying any data or label.'
+    expected_content_type: 'full-bleed low-poly triangle gradient (gold/orange/purple/teal), no text'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Purely decorative; carries brand-adjacent warm palette but no labels or data.'
+      - 'Bleeds behind the entire canvas; the white content card sits centered-right on top of it.'
+  - section_id: 'sec-brand-logo'
+    section_name: 'Asian Paints logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-center (within card)'
+    section_purpose: 'Identifies the client/case brand for the competition submission.'
+    expected_content_type: 'single stacked wordmark + icon logo (swirl icon above "asianpaints" wordmark)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-deck-subtitle'
+    section_name: '"Canvas 2023" deck name'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center (below logo, within card)'
+    section_purpose: 'States the competition/deck name beneath the brand lockup.'
+    expected_content_type: 'short bold orange display text ("Canvas 2023")'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-persona-row'
+    section_name: 'Three team-member headshots'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-lower (row of 3, within card)'
+    section_purpose: 'Introduces the submitting team members by name and face.'
+    expected_content_type: 'circular photo headshot + bold name label, repeated 3x'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Minimal persona-card variant: photo + name only, no role/attribute rows (distinct from the fuller persona-card seen on customer-persona slides elsewhere in the corpus).'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Institution attribution line'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-center (within card)'
+    section_purpose: 'Credits the academic institution and team name backing the submission.'
+    expected_content_type: 'small institution logo + one line of bold black text ("Team RSM Continuum, IIM Bangalore")'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Includes a small logo mark alongside the text, unlike the portrait-free pure-text variant described in the taxonomy note; kept as team-attribution rather than logo-strip because the institution name text is the dominant element, not a row of multiple logos.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'full-bleed background: warm gradient low-poly triangles covering the left ~45% and bleeding under the whole canvas; center-right: a large white rounded card (~55% width, ~85% height) containing, top to bottom: AP logo lockup, "Canvas 2023" subtitle, a row of 3 circular headshots with names, and a bottom line with IIMB logo + institution/team text.'
+  reading_flow: 'Top-down and centered: logo -> deck name -> team photos -> institution attribution.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#F5820D (warm orange -- background gradient, "Canvas 2023" text)'
+    - '#5B2E8C (purple -- background gradient, logo swirl, name labels)'
+    - '#1B4D5C (teal -- background gradient, bottom-right corner)'
+    - '#E8352A (red -- "paints" wordmark accent)'
+    - '#FFFFFF (content card background)'
+  font_tendencies: 'Sans-serif throughout (rounded, geometric letterforms); bold weight for the deck-name display text and the purple name labels; regular/bold black for the institution line.'
+  spacing_rhythm: 'Generous whitespace inside the card; symmetric centered alignment; even gaps between the three headshots.'
+  icon_style: 'Photographic circular headshots (not illustrated icons); a single small line-art institution crest logo at the bottom.'
+  chart_treatment: 'None; no data on this slide.'
+candidate_block_schemas:
+  - 'Minimal persona chip: circular photo + bold name label directly beneath, repeated 3x in a row'
+  - 'Brand lockup block: stacked icon + wordmark logo, centered'
+  - 'Institution attribution strip: small crest logo + single-line bold text'
+family_hints:
+  - 'Warm-gradient low-poly geometric background used as a full-bleed cover treatment behind a clean white content card -- a distinct cover-page family signature'
+  - 'Consulting/case-competition title convention: client brand logo + competition/deck name + team headshots + academic institution credit, all on one sparse slide'
+quality_flags: []

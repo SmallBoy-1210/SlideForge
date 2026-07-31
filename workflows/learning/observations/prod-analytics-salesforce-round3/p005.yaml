@@ -1,0 +1,69 @@
+observation_id: 'obs.prod-analytics-salesforce-round3.p005'
+source_id: 'src.prod-analytics-salesforce-round3'
+page: 5
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.8
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: slide names the solution ("Introducing Dr. Astro") and organizes it into 3 named feature pillars (Appointment Booking & Reminder Engine, Core Agent Platform, GenAI Care Plan Guidance), each mapped to pain points and stakeholder benefits -- pillar structure matches solution-overview even though the pillars are rendered as table bands rather than a hero mockup. Pass-1 classification confirmed unchanged; original confidence of 0.82 nudged to 0.80 given the table-heavy (not mockup-heavy) presentation is a minor mixed signal.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band-left'
+    section_purpose: 'Names the solution and frames the slide as the feature-to-benefit walkthrough.'
+    expected_content_type: 'headline + one-line descriptive subtitle beneath it'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo-strip'
+    section_name: 'Salesforce logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-right'
+    section_purpose: 'Carries the sponsor brand mark.'
+    expected_content_type: 'single logo mark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-feature-benefit-table'
+    section_name: 'Feature-to-benefit mapping table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'full-canvas-body'
+    section_purpose: 'Grounds each named feature pillar in the specific pain points it resolves and the concrete benefit delivered to each stakeholder, evidencing the solution''s value rather than merely asserting it.'
+    expected_content_type: '5-column table (Journey Step, Mapped Pain Point, Consequence if Unsolved, Benefit to Patient/User, Benefit to Hospital/Clinic) grouped under 3 full-width feature-name header bands'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Pass-1 labeled this zone comparison-criterion-row; corrected to evidence-block because the rows map one feature to its pain point/consequence/benefits rather than scoring multiple competing options against shared criteria -- no options are being compared (pass1-content-mismatch-corrected).'
+      - '3 feature-group bands in this instance (2, 4, and 2 data rows respectively); row count per group should flex with journey steps addressed.'
+      - 'Each data row is led by a small line-icon matched to its journey step, reused from the p004 journey icon set (e.g. calendar for Follow-Up & Booking, bell for Lab & Vital Reminders).'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + subtitle (left), logo (right), divider. body: single large table spanning the full canvas width, column-headed (Journey Step / Mapped Pain Point / Consequence if Unsolved / Benefit to Patient-User / Benefit to Hospital-Clinic), split into 3 feature-named horizontal bands each containing 2-4 data rows.'
+  reading_flow: 'Title first, then top-down through the three feature bands in sequence (Feature 1, 2, 3), reading each band''s intro sentence before scanning its rows left to right.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'title text bright blue, approx #1E88E5'
+    - 'table header row fill, indigo approx #4A5590'
+    - 'feature-band header fill, medium blue approx #B7DCF5'
+    - 'data-row alternating fill, pale blue approx #EAF4FC and white'
+    - 'consequence-column cell fill, pale pink approx #FBE3E3'
+  font_tendencies: 'Sans-serif; bold for column headers and feature-band names; regular weight for cell text; feature-band intro sentences are bold-lead-in with regular continuation.'
+  spacing_rhythm: 'Strict tabular grid, consistent row height, consistent left-icon-column width; feature-band header rows span the full table width to visually chunk the data rows beneath them.'
+  icon_style: 'Small monochrome line icons reused from the p004 journey-step set, one per row, identifying which journey touchpoint the row addresses.'
+  chart_treatments: 'None; pure tabular presentation, no charts.'
+candidate_block_schemas:
+  - 'feature-band-header-row: full-width colored band naming a feature and giving a one-sentence description, chunking the rows beneath it.'
+  - 'journey-pain-benefit-row: icon + journey step + pain point + consequence + two stakeholder-benefit cells, repeated within a feature band.'
+family_hints:
+  - 'Consequence-column pink fill continues the deck-wide red = "problem" convention (also seen on p003 and p004).'
+  - 'Reuse of the exact journey-step icon set from p004 as row leaders here is a strong cross-slide continuity signal worth tracking for a shared icon-vocabulary block.'

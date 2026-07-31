@@ -1,0 +1,107 @@
+observation_id: obs.marketing-itc-interrobang-2024.p014
+source_id: src.marketing-itc-interrobang-2024
+page: 14
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from solution-overview, consistent with p013. Render shows two phone device frames (Matching-screen input form, Daily Horoscope zodiac grid) with orange-bordered leader-line callouts explaining specific fields/behaviors (boy/girl detail sections, Show Match action; horoscope page identity, sign-click navigation). Screen-by-screen callout walkthrough, no single concept-level claim — matches ui-wireframe, not solution-overview.'
+sections:
+  - section_id: sec-title
+    section_name: 'Screen name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band'
+    section_purpose: 'Name the two screens documented on this slide (topic label, not a claim).'
+    expected_content_type: 'short screen-name heading, e.g. ''MATCHING SCREEN AND HOROSCOPE'''
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold white text on full-width solid-orange band, identical chrome to p013.'
+  - section_id: sec-mockup-left
+    section_name: 'Matching screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column'
+    section_purpose: 'Show the compatibility-matching data-entry screen (Boy''s Details, Girl''s Details forms, Show Match CTA).'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''MATCHING SCREEN''.'
+  - section_id: sec-annotation-left
+    section_name: 'Matching screen callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column (right-side overlay)'
+    section_purpose: 'Explain four elements of the matching form: page identity, Boy''s Details section, dual-input purpose, Girl''s Details section, and the Show Match action/output.'
+    expected_content_type: '4 orange-bordered rectangular callout boxes with arrow leader lines, 1-3 sentences each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Tied to sec-mockup-left; higher callout count (4) than p013''s left column (2) — count flexes with screen complexity.'
+  - section_id: sec-mockup-right
+    section_name: 'Daily horoscope screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column'
+    section_purpose: 'Show the daily-horoscope screen: a 4x3 grid of the 12 zodiac sign icons.'
+    expected_content_type: 'single phone device frame with full UI screenshot (icon grid)'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''DAILY HOROSCOPE SCREEN''; one zodiac icon (Libra) highlighted with a red outline box to anchor the adjacent callout — a distinct emphasis treatment from the orange callout borders used elsewhere.'
+  - section_id: sec-annotation-right
+    section_name: 'Horoscope screen callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column (left-side overlay)'
+    section_purpose: 'Explain the horoscope page identity and the tap-through behavior when a zodiac sign is selected.'
+    expected_content_type: '2 orange-bordered rectangular callout boxes with arrow leader lines, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'One callout points to a red-outlined sign icon rather than a generic screen region — tighter targeting than the boxed-field callouts on the left.'
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer, identical across the wireframe run.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (orange, screen-name title) / left-column (phone mockup + 4 callouts) / center gutter (vertical dashed rule + ''WIREFRAMES'' word, decorative) / right-column (phone mockup + 2 callouts, one red-boxed icon emphasis) / bottom-strip (footer logo band)'
+  reading_flow: 'top title -> left mockup+callouts (matching form) -> center divider -> right mockup+callouts (horoscope grid)'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'chrome orange (top band, callout borders, app icon fills)' }
+    - { hex: '#000000', name: 'heading/body black text' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+    - { hex: '#C0392B', name: 'red emphasis outline on highlighted zodiac icon' }
+  font_tendencies: 'Bold sans-serif headings/captions throughout, consistent with p013; form field labels inside the screenshot use a lighter body weight (app content, not deck typography).'
+  spacing_rhythm: 'Two symmetric device-frame columns with generous center gutter, same grid as p013; callouts distributed vertically alongside relevant form sections.'
+  icon_style: 'Zodiac pictograms are screenshot/app content, not deck iconography; deck-level icon use limited to small home glyph (consistent with p013).'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Same two-column wireframe grid, orange callout convention, and orange/black/white palette as p013 — strong internal consistency across the run (p013-p018 expected).'
+quality_flags: []

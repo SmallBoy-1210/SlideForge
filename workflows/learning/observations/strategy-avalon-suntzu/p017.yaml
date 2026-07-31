@@ -1,0 +1,92 @@
+observation_id: obs.strategy-avalon-suntzu.p017
+source_id: src.strategy-avalon-suntzu
+page: 17
+slide_archetype: conclusion
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  secondary_archetype: team-intro
+  rationale: 'Verified against render. Re-classified from pass-1''s team-intro: the dominant textual signal is the giant "THANK YOU!" valediction, an explicit conclusion-archetype cue ("final position, summary phrasing... thank you" per taxonomy), delivered on the identical split-band-bookend template as the cover (p001) - a closing bookend, not an opening team-credentials slide. The three headshot+name+phone+email cards are real content but secondary to the thank-you message, so team-intro is kept as secondary rather than primary.'
+sections:
+  - section_id: sec-hero-photo
+    section_name: 'Stethoscope hero photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'left-half'
+    section_purpose: 'Reprise the cover''s medical/healthcare tone on the closing slide via the same product photograph, bookending the deck.'
+    expected_content_type: 'full-bleed lifestyle/product photograph, identical to p001'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    section_specific_rules:
+      - 'Pixel-identical reuse of p001''s hero photo and cyan background - the bookend template''s "same master, three uses" rule (per blk.split-band-bookend.001) in action for title + closer.'
+  - section_id: sec-title-wordmark
+    section_name: 'Case title wordmark (reprised)'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'center-right, upper'
+    section_purpose: 'Re-anchor the closing slide to the case/deck identity established on the cover.'
+    expected_content_type: 'stacked display wordmark ("SUN TZU"), identical styling to p001'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+  - section_id: sec-thankyou
+    section_name: 'Thank You valediction'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'center-right, mid'
+    section_purpose: 'State the slide''s single closing message: gratitude/sign-off marking the end of the presentation.'
+    expected_content_type: 'single large red display-serif line, "THANK YOU!"'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Not tagged key-message-banner: it is a valediction/sign-off rather than a claim sentence about the deck''s argument, so executive-takeaway (condensed bottom-line distinct from the title) is the closer literal fit.'
+  - section_id: sec-team-cards
+    section_name: 'Presenting-team contact cards'
+    section_archetype: persona-card
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-right, 3-column row'
+    section_purpose: 'Credit and provide contact details for the three named team members presenting the case.'
+    expected_content_type: '3 circular headshot photos, each with name, phone number, and email beneath'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Portraits present (circular headshots), so persona-card applies rather than team-attribution per the taxonomy''s explicit portrait/no-portrait split.'
+  - section_id: sec-logo-strip
+    section_name: 'Institution and sponsor logo pair'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top corners (top-left + top-right)'
+    section_purpose: 'Brand the closing slide with the same institution and sponsor identity as the cover.'
+    expected_content_type: 'two small logo marks, one per top corner, identical to p001'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+      - blk.split-band-bookend.001
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Left half: full-bleed cyan-background stethoscope photograph (identical to p001). Right half, stacked top-to-bottom: "SUN TZU" wordmark, "THANK YOU!" red display line, a 3-column row of circular headshot + name + phone + email cards. Institution crest top-left corner, sponsor wordmark top-right corner.'
+  reading_flow: 'Photograph first via color contrast, then the wordmark, then the large "Thank You!" line, then left-to-right across the three team contact cards.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#8FD3E8 (cyan-blue full-bleed background, identical to p001)'
+    - '#CC1F2C (red display wordmark and "THANK YOU!" line)'
+    - '#111111 (black name/contact text)'
+  font_tendencies: 'Bold stencil/slab display face for "SUN TZU" and a red display-serif face for "THANK YOU!"; team names and contact details in a plain serif, smaller and regular-weight, unlike p001''s single serif credit line - the multi-person contact block introduces a denser text stack not present on the cover.'
+  spacing_rhythm: 'Even 3-column spacing for the headshot cards, generous vertical gap between wordmark, thank-you line, and card row, mirroring the cover''s generous whitespace rhythm.'
+  icon_style: 'None beyond the reused institution/sponsor logo marks; headshots are photographic, not iconographic.'
+  chart_treatments: 'None on this slide.'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms blk.split-band-bookend.001''s "same master, three uses" rule directly: this slide reuses p001''s photo, background, and wordmark verbatim, changing only the message line and swapping team-attribution for persona-card contact cards.'
+  - 'Team headshot cards use plain serif type for names/contact rather than this deck''s interior sans-serif convention - closer to the cover''s serif register than to content pages, reinforcing that bookend slides form their own typographic register.'
+quality_flags: []

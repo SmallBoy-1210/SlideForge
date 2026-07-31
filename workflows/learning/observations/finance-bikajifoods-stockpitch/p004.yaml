@@ -1,0 +1,143 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p004
+source_id: src.finance-bikajifoods-stockpitch
+page: 4
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: '"Investment Rationale (1/2)" states the investment thesis with supporting rationale. Multiple sub-arguments (industry tailwinds, family-pack advantage, core-state dominance) justify the recommendation stated on the cover slide. Charts here are evidence marshalled for that recommendation, not a standalone diagnosis or projection - per the taxonomy''s guidance, a chart used to justify a recommendation is still classified as a recommendation slide.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title and editorial subhead'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide as part 1 of 2 of the investment rationale and state its editorial claim.'
+    expected_content_type: 'bold header ("Investment Rationale (1/2)") plus italic subhead sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'top-right'
+    section_purpose: 'Carry the company brand mark on every content slide for identity reinforcement.'
+    expected_content_type: 'single oval brand logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-growth-trend-charts
+    section_name: 'Category growth trend charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-panel, top-half'
+    section_purpose: 'Evidence the macro tailwind (category growth) behind the investment case.'
+    expected_content_type: '2 side-by-side bar charts (packaged foods sector, savoury snacks market) each with a CAGR arrow annotation'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Sits under the shared sub-banner "Industry Trends to Propel Growth", which also labels the per-capita chart below it.'
+  - section_id: sec-per-capita-chart
+    section_name: 'Per-capita packaged foods spend chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-panel, bottom-left'
+    section_purpose: 'Add a third growth-driver data point (rising per-capita spend) to the industry-tailwind argument.'
+    expected_content_type: 'single bar chart, 3 year points'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-tailwinds-callout
+    section_name: 'Industry tailwinds interpretation'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-panel, bottom-right'
+    section_purpose: 'Translate the three growth charts into an explicit reason to invest.'
+    expected_content_type: 'grey-filled box with 2 check-marked bullets, bold-highlighted key phrases in red'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-family-pack-chart
+    section_name: 'Family pack mix comparison chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-panel, top-half'
+    section_purpose: 'Evidence brand loyalty by comparing family-pack versus impulse-pack mix across competitors.'
+    expected_content_type: 'stacked bar chart, 3 companies, 2 series (family packs, impulse packs)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-family-pack-callout
+    section_name: 'Family pack effect interpretation'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-panel, top-right'
+    section_purpose: 'Explain why a higher family-pack mix protects margins and signals loyalty.'
+    expected_content_type: 'grey-filled box with 2 check-marked bullets, bold-highlighted key phrases in red'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-core-states-chart
+    section_name: 'Core-state presence chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-panel, bottom-left'
+    section_purpose: 'Evidence geographic concentration/dominance in core states.'
+    expected_content_type: 'single bar chart, 3 states, percentage values'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-core-states-callout
+    section_name: 'Core states advantage interpretation'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-panel, bottom-right'
+    section_purpose: 'Quantify the core-state revenue concentration and contrast it with focus-state industry share to argue for a durable regional moat.'
+    expected_content_type: 'grey-filled box with 3 check-marked bullets, bold-highlighted key phrases in red'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-chevron-connectors
+    section_name: 'Panel-to-panel flow connectors'
+    section_archetype: annotation-layer
+    parent_slide_archetype: recommendation
+    relative_position: 'center, on the vertical divider'
+    section_purpose: 'Visually cue the reader to move from the industry-trends panel into the brand/core-state panel.'
+    expected_content_type: 'red circular chevron glyphs on the panel divider'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Appears twice on this slide, at the quadrant boundaries.'
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orient the reader within the deck''s 6-part structure and show the current page number.'
+    expected_content_type: 'row of 6 section labels with the current one filled gold, plus a page number at the right edge'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: title left, logo right / two outer bordered panels side by side ("Industry Trends to Propel Growth" left, "Brand Family Pack & Core States Advantage" right), each internally split by a dashed line into a chart-only top quadrant and a chart+callout bottom quadrant, with chevron connectors on the central divider / bottom deck-navigation strip'
+  reading_flow: 'title first, then left panel top-to-bottom (2 charts, then chart+callout), then right panel top-to-bottom (chart+callout, chart+callout), ending on the nav strip'
+  density: dense
+token_readings:
+  dominant_colors: 'brand red #E31E24 (banner headers, bold callout phrases), gold/orange #D4A017 (bar-chart fills), light grey #F2F2F2 (callout box fills), white background'
+  fonts: 'bold red italic-caps banner headers; bold navy-blue chart titles; regular sans callout bullets with red bold emphasis spans; bold data labels above bars'
+  spacing_rhythm: 'two equal-width outer panels each internally quartered by a dashed horizontal rule; callout boxes match chart height for visual balance'
+  icon_style: 'red circular chevron connector, plus green check-mark glyphs prefixing each callout bullet'
+  chart_treatments: 'bar charts in solid gold/orange with a red CAGR trend arrow overlay and bold value labels; stacked bar chart with a 2-color legend (family vs impulse packs); no gridlines anywhere'
+candidate_block_schemas:
+  - 'chart-plus-callout: a bar/stacked-bar chart paired with an adjacent grey interpretation box carrying check-mark bullets - recurs across the financial-argument slides in this deck'
+  - 'cagr-arrow-overlay: a diagonal red arrow with a bold CAGR % label layered across a bar chart'
+  - 'circular-chevron-connector: red circle with white ">" glyph marking panel-to-panel flow'
+family_hints:
+  - 'chart+callout pairing established here recurs on p005, p007, p008, p009'
+  - 'green check-mark bullet style distinct from the plain square bullets used in p002/p003'
+  - 'CAGR arrow overlay is a distinctive recurring chart annotation for growth narratives'
+quality_flags: []

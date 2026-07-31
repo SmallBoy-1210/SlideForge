@@ -1,0 +1,102 @@
+observation_id: obs.strategy-renew-relead-8-0.p013
+source_id: src.strategy-renew-relead-8-0
+page: 13
+slide_archetype: recommendation
+classification:
+  confidence: 0.8
+  classified_by: sonnet-pass2
+  secondary_archetype: risk-mitigation
+  rationale: 'Verified against render. Title "Triple Bottom Line Strategy for Making
+    ReNew Completely Sustainable" is a topic label, not a claim sentence (corrected
+    to slide-title at section level; see quality_flags). Slide body pairs
+    environmental/social risks by energy source (top row) with a named Planet/People/Profit
+    sustainability strategy (middle) and a translated business-impact column (right) -
+    a proposed strategic approach plus its rationale and payoff, which keeps
+    recommendation as primary, but the risk-then-mitigation shape is a strong
+    secondary signal (risk-mitigation) that pass-1''s rationale did not name.'
+  pre_boundary_rule_archetype: null
+coarse_sections: []
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Names the strategic topic of the slide (a triple-bottom-line sustainability strategy), not a claim.'
+    expected_content_type: 'headline text (topic label, not a sentence claim)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold dark-green sans-serif, top-left, no accent-background banner - distinguishes it from key-message-banner treatment used elsewhere in this deck.'
+  - section_id: sec-risk-overview
+    section_name: 'Environmental and Social Consequences row'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (below title, full-width, 4-col row)'
+    section_purpose: 'Documents environmental and social risks per energy/infrastructure category, ungrouped from mitigation (mitigation-less variant - the response is answered later in sec-tbl-strategy rather than paired card-by-card).'
+    expected_content_type: '4 category cards, each a short header + 3-5 bullet risk statements'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Full-width dark-green section-header-chip labels the row ("Environmental and Social Consequences"); each of the 4 cards has its own small teal-outlined header chip (Solar Energy / Offshore Wind Energy / Onshore Wind Energy / Transmission Infrastructure).'
+      - 'Dashed-outline cards, no icons - matches the insight-card dashed-emphasis variant rather than the icon+label variant.'
+  - section_id: sec-tbl-strategy
+    section_name: 'Triple Bottom Line strategy columns'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'center (left two-thirds, 3-col row beneath sec-risk-overview)'
+    section_purpose: 'Presents the recommended sustainability strategy as three parallel pillars (Planet / People / Profit), each with a small icon, sub-headings, and mitigation/action bullets.'
+    expected_content_type: '3 columns, each: icon + pillar name + 2-3 highlighted sub-headings with 2-4 bullets each'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Instantiates the named Planet/People/Profit (Triple Bottom Line) consulting framework as three parallel content cards rather than a connected geometric diagram - no arrows or connectors link the three pillars, so this reads as insight-card, not framework-diagram-zone.'
+      - 'Sub-heading phrases are highlighted in yellow (#FFF200 approx.) to mark them as the actionable strategy names within each pillar''s bullet list.'
+  - section_id: sec-business-impact
+    section_name: 'Business Impact column'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: right-third
+    section_purpose: 'Translates the sustainability strategy into concrete business benefits, giving the "why this holds" rationale for the recommendation.'
+    expected_content_type: 'icon + bold benefit headline + 1-2 line explanation, 6 repeated rows'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Vertical icon+label ladder variant of icon-label-list: colorful flat icon left, bold headline + supporting sentence right, light-green rounded-rect background per row.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: slide title. Below: full-width dark-green header chip ("Environmental and Social Consequences") over a 4-column row of dashed insight cards. Below that: two adjacent full-width header chips ("Tripple Bottom Line Strategy" ~70% width / "Business Impact" ~25% width) over a 3-column pillar zone (left/center) and a 6-row icon-list column (right).'
+  reading_flow: 'top-to-bottom in three horizontal bands (title -> risk row -> strategy+impact row), left-to-right within each band'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E36', name: 'dark forest green (header chips/bars)', approx: true }
+    - { hex: '#D9E8C4', name: 'light sage green (Planet/People/Profit column fills)', approx: true }
+    - { hex: '#1F5C4E', name: 'dark teal (top-row card header outlines/text)', approx: true }
+    - { hex: '#FFF200', name: 'yellow highlight (strategy sub-headings)', approx: true }
+    - { hex: '#FFFFFF', name: 'white canvas', approx: true }
+  font_tendencies: 'sans-serif throughout (Calibri/Arial-like); bold for headers and sub-heading highlights, regular weight for bullet body text at small size to fit density'
+  spacing_rhythm: 'tight, grid-aligned columns with minimal padding inside cards; dashed borders substitute for whitespace as the separator device'
+  icon_style: 'small flat multi-color pictograms (globe, people silhouettes, coin stack, map pin, handshake/partnership, ribbon badge, star rating, bar-chart-with-arrow) - denotative, one per section/card'
+  chart_treatments: 'none - this slide is entirely text/icon-card based, no charts'
+candidate_block_schemas:
+  - 'full-width dark-green section header chip spanning two adjacent widths (70/30 split) - variant of section-header-chip not yet in the block anatomy (side-by-side unequal chips sharing one row)'
+family_hints:
+  - 'ReNew corporate green/olive palette with yellow highlight accents, distinct from other decks'' chrome hues'
+  - 'dashed-border cards used consistently for risk/consequence framing (echoes insight-card dashed-emphasis convention seen elsewhere in corpus)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged the top zone key-message-banner; the text is a topic label with no claim sentence, corrected to slide-title'

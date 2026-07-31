@@ -1,0 +1,80 @@
+observation_id: 'obs.finance-sud-life.p001'
+source_id: 'src.finance-sud-life'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Confirmed on render (no disagreement) — textbook title slide with sparse layout, large italic display kicker ("You Matter"), a corner-bracket team panel with three circular headshots and names, and two logo lockups (SUD LIFE + joint-venture partners top-right; IIM Lucknow bottom-right). No body argument present. Classification and confidence retained from pass-1.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Running product kicker'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left'
+    section_purpose: 'Display the campaign/product name as a persistent running header rather than a per-slide title'
+    expected_content_type: 'short italic bold wordmark text ("You Matter")'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same position, weight and italic treatment reused on the closing slide (p010), functioning as a deck-wide running header rather than unique per-slide content'
+  - section_id: 'sec-brand-lockup'
+    section_name: 'SUD Life joint-venture logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Establish institutional credibility and joint-venture backing before any content begins'
+    expected_content_type: '4-logo horizontal lockup: SUD Life mark + wordmark, over 3 smaller joint-venture partner logos (Bank of India, Union Bank of India, Dai-ichi Life)'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-panel'
+    section_name: 'Team introduction panel'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'center'
+    section_purpose: 'Introduce the presenting team by name and face ahead of the pitch'
+    expected_content_type: '3 circular headshot photos over a brick-wall backdrop, each with a bold name caption beneath, inside a corner-bracket-framed panel headed "Team: Zero Balance Squad"'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 3 portrait cards in this deck; no role/title text beneath names, only the person''s name'
+      - 'Frame uses two L-shaped corner-bracket rules (top-left and bottom-right corners only), not a full rectangle border'
+  - section_id: 'sec-institution-logo'
+    section_name: 'Host institution logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-right'
+    section_purpose: 'Credit the academic host institution of the competition'
+    expected_content_type: 'single institution seal/logo (IIM Lucknow) with wordmark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: italic "You Matter" kicker | top-right: SUD Life + 3 JV-partner logo lockup | center: corner-bracket team panel ("Team: Zero Balance Squad" heading + 3 circular headshots with name captions) | bottom-right: IIM Lucknow logo | bottom edge: full-bleed navy footer bar'
+  reading_flow: 'top-left kicker -> top-right brand lockup -> center team panel (heading, then left-to-right across the 3 portraits) -> bottom-right institution logo'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#13294B', name: 'deep navy', usage: 'kicker text, team names, footer bar' }
+    - { hex: '#EE4A23', name: 'brand orange-red', usage: 'SUD Life logo mark accent' }
+    - { hex: '#1C3F94', name: 'brand blue', usage: 'SUD Life wordmark' }
+    - { hex: '#B5533B', name: 'brick-photo tone', usage: 'headshot backdrop (actual photography, not a design fill)' }
+    - { hex: '#5B7DA6', name: 'muted blue-grey', usage: 'thin corner-bracket rule around the team panel' }
+  typography:
+    family: 'sans-serif (single corporate sans throughout; kicker rendered in bold italic)'
+    weight_contrast: 'moderate — bold italic kicker and bold panel heading vs. regular-weight name captions'
+  spacing_rhythm: 'single centered focal composition with generous surrounding whitespace; no competing content blocks'
+  icon_style: 'none beyond the brand/institution logos'
+  chart_treatments: 'n/a'
+candidate_block_schemas:
+  - 'corner-bracket team panel: two L-shaped corner rules framing a heading + a row of circular portrait persona cards, no full border'
+  - 'circular portrait persona card: circular photo crop over a candid backdrop + bold name caption beneath, no role/title text'
+family_hints:
+  - 'navy-and-brand-orange/blue corporate palette tied directly to the SUD Life logo colors, reused as the headline/footer color system deck-wide'
+  - 'full-bleed navy footer bar functions as a running deck-wide footer signature (also seen on p010)'
+  - 'italic bold wordmark kicker ("You Matter") used as a persistent top-left running header rather than a unique per-slide title'
+quality_flags: []

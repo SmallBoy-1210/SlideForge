@@ -1,0 +1,94 @@
+observation_id: obs.finance-icici-submission.p001
+source_id: src.finance-icici-submission
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title slide with institution name (IIM Lucknow), team name (Lucknow Nawabs), competition badge (BEAT CURVE 2022), and four team member names listed as plain attribution text. Right side features hero innovation illustration (lightbulb in silhouette). Sparse deck-opener with logos and identity elements. Confirmed on visual re-check (sonnet-pass2): full-bleed orange background, no body argument, matches taxonomy signals exactly.'
+sections:
+  - section_id: sec-icici-logo
+    section_name: 'ICICI Bank corporate logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: top-right
+    section_purpose: 'Establishes sponsoring institution/client brand identity in the deck''s recurring corner slot.'
+    expected_content_type: 'single corporate logo mark + wordmark'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'White/reversed logo lockup sits on the orange background; same corner position recurs on interior slides (smaller scale).'
+  - section_id: sec-competition-badge
+    section_name: 'Beat the Curve 2022 competition badge'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: left-third
+    section_purpose: 'Identifies the case-competition this submission belongs to.'
+    expected_content_type: 'stylized wordmark badge with year tab'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Gold-glitter-on-maroon lockup with a tan "2022" tab; visually the second-strongest focal element after the hero illustration.'
+  - section_id: sec-slide-title
+    section_name: 'Team and institution title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: left-third
+    section_purpose: 'States the presenting team name and business school.'
+    expected_content_type: 'two-line bold headline: team name + institution'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Large bold white sans-serif, left-aligned, sits directly below the competition badge.'
+  - section_id: sec-team-attribution
+    section_name: 'Team member name list'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: left-third
+    section_purpose: 'Names the four individual contributors, plain text with no portraits.'
+    expected_content_type: 'stacked plain-text name list (4 rows)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'No photos or role tags -- pure name list, regular weight, generously spaced vertically.'
+  - section_id: sec-hero-visual
+    section_name: 'Innovation silhouette-and-lightbulb illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: right-half
+    section_purpose: 'Sets an innovation/ideation tone for the deck; purely decorative, carries no data.'
+    expected_content_type: 'large custom illustration (two head silhouettes + gear-filled lightbulb)'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dominant color-contrast element of the slide (blue lightbulb fill against red-orange silhouettes); anchors the right half full-height.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right corner: ICICI logo; left third upper: competition badge; left third mid: team/institution title + stacked name list; right half full-height: hero silhouette-and-lightbulb illustration; full-bleed orange background with a faint world-map watermark.'
+  reading_flow: 'Eye enters top-right (small ICICI logo), sweeps left to the high-contrast competition badge, drops to the title and team list, then rests on the large hero illustration on the right as a closing color anchor.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'background orange approx #E8720C'
+    - 'badge maroon/gold approx #7A1F1F + #D4AF37 glitter'
+    - 'hero silhouette red-orange approx #C0392B'
+    - 'hero lightbulb fill navy-blue approx #1F4E79'
+    - 'title/body text white #FFFFFF'
+  font_tendencies: 'Bold sans-serif (Calibri/Arial-class) for title; regular-weight sans for name list; no serif use.'
+  spacing_rhythm: 'Generous vertical gaps between name-list rows; consistent left margin shared by badge, title, and names.'
+  icon_style: 'None -- single custom hero illustration rather than an icon set.'
+  chart_treatments: 'Not applicable (no chart on this slide).'
+candidate_block_schemas:
+  - 'stacked plain-text team-name list (no bullets, no portraits)'
+  - 'glitter-wordmark competition badge with year tab'
+  - 'dual-silhouette hero illustration with gear/lightbulb overlay'
+family_hints:
+  - 'Full-bleed accent-color (orange) background used only on this title slide; interior slides revert to white.'
+  - 'Corporate logo pinned to the top-right corner recurs across the deck at smaller scale.'
+  - 'Competition badge recurs (smaller) in the top-right corner of interior slides.'
+quality_flags: []

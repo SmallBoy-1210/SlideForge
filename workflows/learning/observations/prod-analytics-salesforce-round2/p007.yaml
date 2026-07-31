@@ -1,0 +1,88 @@
+observation_id: 'obs.prod-analytics-salesforce-round2.p007'
+source_id: 'src.prod-analytics-salesforce-round2'
+page: 7
+slide_archetype: 'process'
+classification:
+  confidence: 0.78
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'solution-overview'
+  rationale: 'PAGE-SHIFT CORRECTION: the pass-1 record previously stored under page 7 described a phone-mockup chat walkthrough (''care plan understanding, medication reminders''); that content actually belongs to the render at p008.png. Verified directly against the p007.png render: this page is titled ''Demo Implementation: n8n Agent Workflow for Salesforce Dr. Astro'' and shows a multi-node automation-tool flowchart (trigger, agent orchestration, tool calls, integration, guardrails, response) plus plain-language explainer text and a 4-column product-capability strip. Arrows and step sequence explaining a mechanism/input-output logic are the discriminating signal for process, not ui-wireframe (no device/screen frames are shown here) or solution-overview (no product pitch/pillar framing -- this is a technical mechanism walkthrough). Secondary archetype solution-overview noted because the page sits under the deck''s ''Demo Implementation'' banner and still attributes capabilities back to the pitched product.'
+  escalation_reason: 'Reclassification confidence (0.78) is above the 0.70 threshold so no escalation is required, but this page-shift affected 5 consecutive records (p007-p011); flagging the whole run for orchestrator awareness given the scale of the defect.'
+sections:
+  - section_id: 'sec-header'
+    section_name: 'Title + one-line takeaway subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band'
+    section_purpose: 'Name the demo mechanism being walked through.'
+    expected_content_type: 'bold azure headline + one-line black subtitle sentence + thin gradient accent rule beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-workflow-diagram'
+    section_name: 'n8n agent workflow flowchart'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'process'
+    relative_position: 'center-left (spans roughly the left two-thirds, below a full-width dark-navy label bar)'
+    section_purpose: 'Visualize the technical agent workflow (trigger, agent orchestration, integration calls, guardrails, response) implemented for the demo.'
+    expected_content_type: 'multi-node flowchart with color-coded node categories connected by thin gray lines'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Mimics an actual automation-tool (n8n) canvas screenshot/mockup rather than an idealized consulting diagram.'
+      - 'Node color denotes functional category (trigger=green, memory/LLM=purple, agent=yellow, tool calls=light purple, integration=orange, guardrails=green, output=purple), not sequence order.'
+      - 'A full-width dark-navy label bar (''N8N workflow and how are existing capabilities being leveraged'') introduces this zone; treated as part of it rather than a separate section.'
+  - section_id: 'sec-workflow-explainer'
+    section_name: 'Plain-language workflow explainer'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'process'
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Explain in plain language what the workflow accomplishes end-to-end and what the team built.'
+    expected_content_type: 'small heading + 3-bullet list + accompanying line-icon illustration, stacked as 2 boxes'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-tool-capability-row'
+    section_name: 'Underlying product capability attribution strip'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-band (full-width, 4 columns)'
+    section_purpose: 'Attribute specific technical capabilities of the demo to each underlying Salesforce/partner product.'
+    expected_content_type: 'navy header (icon+product name) + 3-bullet bold-lead-in capability list, repeated 4x'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-nav'
+    section_name: 'Deck progress breadcrumb'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Show where this slide sits within the deck''s 9-part structure.'
+    expected_content_type: '9 chevron labels with the current stage highlighted + a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header. below: full-width dark-navy label bar. center-left (~65% width): multi-node flowchart canvas mockup. right (~35%, upper): two stacked plain-language explainer boxes. bottom: full-width 4-column product-capability strip. footer: nav strip.'
+  reading_flow: 'header, then label bar, then the flowchart (left-to-right node traversal), then the explainer boxes on the right, then the bottom capability strip, then footer nav.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'node fills: mint green approx #D7F5E3, lavender approx #E8E3F7, pale yellow approx #FFF6D6, tan approx #FDE8D2'
+    - 'connectors: thin gray lines with small circle joints'
+    - 'capability strip header: navy approx #16325C, body fill light blue approx #DCEEFC'
+  font_tendencies: 'Small monospace-ish labels inside flowchart nodes (mimicking the source automation tool''s own UI font, lighter weight than the deck''s normal sans-serif); regular sans-serif elsewhere.'
+  spacing_rhythm: 'Loosely scattered node layout typical of an actual tool canvas screenshot, contrasting with the deck''s otherwise rigid grids.'
+  icon_style: 'Small line-drawing icons (gear-loop, lightbulb-check) beside explainer boxes; simple flat brand icons (Salesforce cloud, MuleSoft, Einstein atom, Patient360 badge) in the bottom strip.'
+  chart_treatments: 'none (diagram, not a chart)'
+candidate_block_schemas:
+  - 'workflow-node-box: small rounded rectangle with icon+label+function-name text, color-coded by category, connected via a thin gray line to the next node'
+  - 'explainer-callout: heading + 3-bullet list + accompanying line-icon, stacked pair'
+  - 'product-capability-column: navy header (icon+brand name) + 3 bold-lead-in bullets, repeated 4x'
+family_hints:
+  - 'Node-based automation-tool mockup styling (pastel node fills + thin gray connectors) is visually distinct from the deck''s bolder consulting-style diagrams elsewhere -- a likely signal for a ''technical/demo'' sub-family within this deck.'
+  - 'The bottom 4-column product-attribution strip pattern likely recurs wherever this deck credits specific Salesforce products for a capability.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

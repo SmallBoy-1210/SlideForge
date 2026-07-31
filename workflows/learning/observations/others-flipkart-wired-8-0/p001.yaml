@@ -1,0 +1,80 @@
+observation_id: 'obs.others-flipkart-wired-8-0.p001'
+source_id: 'src.others-flipkart-wired-8-0'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.92
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: textbook title slide -- competition branding (Flipkart WIRED 8.0, Campus case challenge), team name (OpsWizards, IIM Lucknow), 3 team-member headshot photos with names, and a decorative brand tagline (''Ideas that Empower Dreams''). Sparse content, large display wordmark, no argument. Classification confirmed unchanged.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: hero-visual'
+  - 'center-right: team-attribution'
+  - 'bottom: persona-card'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Competition and case wordmark'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-column (upper, cols 1-3)'
+    section_purpose: 'Identifies the competition (Flipkart WIRED 8.0) and case type (Campus case challenge).'
+    expected_content_type: 'Logo lockup: Flipkart wordmark + bag icon, ''WIRED'' script wordmark, ''8.0'', ''Campus case challenge'' sub-label'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-name'
+    section_name: 'Team name and institution'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-column (middle, cols 1-3)'
+    section_purpose: 'Names the presenting team and their institution.'
+    expected_content_type: 'One bold line: ''Team OpsWizards - IIM Lucknow'''
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Plain text line, no portraits -- distinguishes it from the persona-card row beneath.'
+  - section_id: 'sec-team-photos'
+    section_name: 'Team member headshot row'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-column (lower, cols 1-3)'
+    section_purpose: 'Introduces the 3 individual team members by face and name.'
+    expected_content_type: '3 circular headshot photos, each with a bold name caption beneath, in yellow-outlined frames'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-hero-tagline'
+    section_name: 'Brand tagline hero panel'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'right-column (full-height, diagonal panel)'
+    section_purpose: 'Sets a thematic/inspirational tone via brand tagline; purely decorative, no data or argument.'
+    expected_content_type: 'Hand-lettered script text (''Ideas that Empower Dreams'') with a light-bulb line icon above it, on a diagonal yellow panel'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Diagonal split: left ~55% width on solid blue background holds the wordmark lockup (upper), team-name line (middle), and 3 headshot circles (lower); right ~45% width is a yellow diagonal panel holding the script tagline and light-bulb icon, vertically centred.'
+  reading_flow: 'Wordmark lockup -> team name -> headshot row (top-to-bottom on the blue left side), then across to the yellow tagline panel on the right.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#1E88E5 (Flipkart brand blue background, approx.)'
+    - '#FFD100 (Flipkart brand yellow diagonal panel and text, approx.)'
+    - '#FFFFFF (wordmark/logo white)'
+  fonts:
+    - 'Bold sans-serif for wordmark and team name'
+    - 'Hand-lettered script font for the ''Ideas that Empower Dreams'' tagline'
+    - 'Bold small caps/regular for headshot name captions'
+  spacing_rhythm: 'Loose, generous spacing on the blue side; tagline centred within its own diagonal panel with breathing room around the light-bulb icon.'
+  icon_style: 'Flat brand icon (Flipkart bag/mascot) plus a single line-art light-bulb icon on the tagline panel.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Diagonal two-tone (blue/yellow) title-slide split block with a script-font tagline panel.'
+  - 'Circular yellow-outlined headshot-plus-name-caption block, repeated 3x.'
+family_hints:
+  - 'Flipkart blue/yellow brand palette used full-bleed, in contrast to the white-canvas PwC deck -- distinct design family.'
+  - 'Diagonal panel split is this deck''s structural signature, echoed by the diagonal blue/yellow accent bar seen at the top of later content slides.'
+quality_flags: []

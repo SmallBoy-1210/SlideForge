@@ -1,0 +1,187 @@
+source_id: src.test9
+sampled_pages: [p001, p002, p003, p004, p005, p006, p007, p008, p009]
+sampling_note: >
+  All 9 pages were reviewed (not just the suggested 5) because the deck mixes two
+  visibly different header treatments plus a stripped-down appendix page, so a
+  smaller sample risked missing the "plain-title" mode entirely.
+mode_map:
+  pill-banner: [p001, p002, p005, p007]
+  plain-title: [p003, p004, p006, p008]
+  low-care-appendix: [p009]
+
+color_system:
+  primary:
+    hex_approx: "#5B2C8C"
+    name: dark violet-purple
+    usage: >
+      Rounded pill title banners (p001, p002, p005, p007), section-header bars
+      inside flow diagrams (p001 "Strategy" bar, p003 vertical stage labels,
+      p004/p006/p008 "User Acceptance testing / AB Testing / MVP & Update Patch"
+      column headers), roadmap connector line and stage markers (p004, p006, p008),
+      one of the two categorical dot colors in customer-journey diagrams (p001).
+    pages_seen: [p001, p002, p003, p004, p005, p006, p007, p008]
+  secondary_accent:
+    hex_approx: "#EC0C7C"
+    name: hot pink / magenta (matches Myntra's brand pink)
+    usage: >
+      "Category:" pill tags (top-left, every content page p002-p008), "IDEA n"
+      pill labels (p002, p005, p007), "Cost" circle badge and stat-callout
+      circles (p004, p006, p008: "52%", "36%", "6%" etc.), CTA buttons inside
+      mocked-up app screens (p003: "Shop shoes", "ADD TO BAG"), one of the two
+      categorical dot colors in journey diagrams (p001), sidebar vertical labels
+      (p002 "SUNK-COST FALLACY"), Myntra "M" logo bottom-right on every page.
+    pages_seen: [p001, p002, p003, p004, p005, p006, p007, p008, p009]
+  tertiary_line_accent:
+    hex_approx: "#E8A33D"
+    name: muted amber/gold
+    usage: >
+      Thin horizontal divider rule directly beneath the title zone; present on
+      every plain-title page (p003, p004, p006, p008, p009) and also under the
+      banner row on at least one pill-banner page (p007). Purely structural
+      (page-section separator), never used for emphasis or data.
+    pages_seen: [p003, p004, p006, p007, p008, p009]
+  background:
+    strategy: flat white throughout, no gradients, no dark/section-break backgrounds observed in the sample
+    pages_seen: [p001, p002, p003, p004, p005, p006, p007, p008, p009]
+  non-palette_annotation_color:
+    hex_approx: "#E8231E"
+    name: red
+    usage: >
+      Ad hoc callout rectangles used exactly once to ring specific nodes in a
+      journey diagram ("Product Trials", "Personalized interaction with
+      salesperson", p001). Not part of the recurring palette; looks like a
+      one-off emphasis choice rather than a system rule.
+    pages_seen: [p001]
+  competition_vs_team_brand: >
+    No separate "team" brand identity is visible; the purple/pink palette and
+    the Myntra "M" wordmark/logo (bottom-right, every page) both read as the
+    target company's (Myntra's) own brand colors adopted wholesale for the
+    deck. This looks like client/institution-brand skinning rather than a
+    generic case-comp team template — flag as family-level override material,
+    not a shared token candidate.
+    pages_seen: [p001, p002, p003, p004, p005, p006, p007, p008, p009]
+
+typography:
+  font_family_guess: clean geometric/humanist sans-serif, consistent with Calibri or Segoe UI; no serif use observed
+  title_style:
+    pill_banner_mode:
+      description: >
+        Title text is white, bold, centered, set inside a filled purple
+        rounded-rectangle "pill" spanning most of the page width.
+      pages_seen: [p001, p002, p005, p007]
+    plain_title_mode:
+      description: >
+        Title text is black, semibold/regular weight, left- or center-set
+        directly on white background, no fill, sitting above the thin amber
+        divider rule. Visually quieter and less "action-title" than the pill mode.
+      pages_seen: [p003, p004, p006, p008]
+    appendix_mode:
+      description: >
+        Same plain black-on-white treatment as plain-title mode but centered
+        and with no other slide furniture (no category tag, no footer
+        components) — reads as a placeholder/low-effort page.
+      pages_seen: [p009]
+  label_style: >
+    Small bold-white-on-color pill/rounded-rect tags used for recurring
+    metadata: "Category: <name>" (magenta), "IDEA n" (magenta on purple),
+    "PROBLEM n" (purple), section-stage labels inside flow diagrams (purple
+    fill, vertical or horizontal orientation).
+  hierarchy_pattern: >
+    Title > pill/section labels > bold inline emphasis within body paragraphs
+    (bold for key nouns, italics for sub-clarifications/asides) > plain body
+    text > small caption/footnote text (appendix links, source citations in
+    parentheses, "1: Appendix" style footnotes).
+  text_density: >
+    High. Content pages (p001, p002, p003, p007) pack dense bordered text
+    boxes with mixed bold/italic emphasis; execution-plan pages (p004, p006,
+    p008) nest bulleted sub-lists three levels deep. Little short-form/large-
+    type "headline" text outside the title zone.
+  pages_seen: [p001, p002, p003, p004, p005, p006, p007, p008, p009]
+
+spacing_and_structure:
+  margin_discipline: >
+    Moderate outer margins (~20-40px equivalent) held consistently across
+    pages; flow-diagram content (p001, p003) runs close to page edges,
+    reducing perceived margin there.
+  grid_tendency: >
+    Recurring 3-zone horizontal grid on "idea" pages (p002, p005, p007): left
+    icon/benefit list, center comparison table or process pipeline, right/
+    bottom cost-benefit footer band. A parallel 3-column grid on execution-
+    plan pages (p004, p006, p008): "User Acceptance testing" / "AB Testing" /
+    "MVP & Update Patch" columns of equal width. Journey-map pages (p001,
+    p003) use a horizontal swimlane grid instead.
+  reusable_footer_component: >
+    A distinct "Cost" (pink circle) + "Benefit" (purple circle) badge pair
+    with dashed leader lines to bullet stats recurs verbatim on p002, p004,
+    p005, p006, p007, p008 — the single most consistent structural element
+    in the deck.
+  alignment_rigor: >
+    Left-aligned text blocks and column-locked components within a given
+    mode; rigor drops across modes (title alignment/treatment differs
+    pill-banner vs plain-title, as noted above).
+  whitespace_character: >
+    Dense and utilitarian; the deck favors information packing over
+    breathing room, typical of an analytical case-competition submission
+    rather than a presentation-optimized pitch deck.
+  pages_seen: [p001, p002, p003, p004, p005, p006, p007, p008]
+
+iconography:
+  style: >
+    Mixed — flat multicolor illustrated icons (gift box, tape measure,
+    thumbs up/down/warning, person figure, phone, location pin) alongside
+    thin-line icons (plane, monitor, chat bubble) on the same page (p004,
+    p006, p008 "Step 1: Analyse Data" rows). No single unified icon style.
+  source_guess: >
+    Free stock icon packs (Flaticon/Noun-Project-style), not a custom-built
+    icon system — inconsistent stroke weight and fill logic between icons is
+    the main tell.
+  usage_pattern: >
+    Small inline annotators placed beside bullet text as labels (never used
+    as large icon-led layout anchors). Real company logos (Amazon, L'Oreal,
+    Nykaa, Instagram, Facebook, Telegram) are inserted as small competitive-
+    reference badges (p002, p005, p007) — a distinct usage from the
+    generic decorative icons.
+  pages_seen: [p001, p002, p004, p005, p006, p007, p008]
+
+chart_treatment:
+  chart_types_seen: >
+    No traditional axis-based bar/line/pie charts appear in the sampled
+    pages. Data is instead conveyed via (a) horizontal swimlane customer-
+    journey diagrams with connected dot markers (p001, p003), (b) a two-
+    column comparison table (p002), and (c) large circular "stat-bubble"
+    badges carrying a bold percentage/figure plus a caption (p004, p006, p008).
+  labeling_style: >
+    Inline text labels sit directly beside diagram nodes/dots rather than
+    using legends or axes; stat-bubbles pair a large bold number with a short
+    plain-language caption underneath or beside it.
+  color_usage_in_data: >
+    Pink and purple are used as a consistent categorical pair to distinguish
+    two parallel data series (e.g., offline vs. online path markers in the
+    journey diagrams, p001, p003).
+  annotation_habits: >
+    Sparse and ad hoc — one red-outline callout box treatment used once
+    (p001) to flag specific journey nodes; no recurring annotation system
+    (no callout arrows, trend lines, or delta badges observed elsewhere).
+  pages_seen: [p001, p002, p003, p004, p006, p008]
+
+consistency_score: 0.55
+consistency_rationale: >
+  Palette (purple/pink/white/amber-rule) and the Cost/Benefit footer
+  component are applied with real discipline across most content pages.
+  However, the deck runs two structurally different title systems
+  (pill-banner vs. plain-title) with no evident logic for which page gets
+  which, and the appendix page (p009) drops nearly all deck furniture
+  (no category tag, no footer badges, no divider styling beyond the title
+  rule). Treat this deck as split-signal evidence: strong for color/footer-
+  component tokens, weak for title/header-treatment tokens.
+
+pages_sampled_detail:
+  p001: "pill-banner mode; customer-journey swimlane diagram; red-outline annotation callouts; pink/purple dot pairing"
+  p002: "pill-banner mode; idea-comparison page; Cost/Benefit footer badges; competitor logo badges (Amazon, Nykaa)"
+  p003: "plain-title mode; horizontal swimlane app-flow diagram with purple vertical stage labels; mocked phone-screen UI"
+  p004: "plain-title mode; execution-plan 3-column grid; roadmap purple line/markers; pink stat-bubble badges"
+  p005: "pill-banner mode; idea page (MYRA); Cost/Benefit footer badges"
+  p006: "plain-title mode; execution-plan 3-column grid; pink stat-bubble badges"
+  p007: "pill-banner mode; idea page (AR/Virtual Makeup); mocked phone-screen UI; competitor logo badges (Amazon, L'Oreal)"
+  p008: "plain-title mode; execution-plan 3-column grid; pink stat-bubble badges"
+  p009: "low-care appendix mode; plain centered black title, thin amber rule, bare hyperlink list, no other deck furniture"

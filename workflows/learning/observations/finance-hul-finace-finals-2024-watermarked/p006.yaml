@@ -1,0 +1,112 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p006'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 6
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  rationale: 'Detailed profile analysis of the chosen acquisition target, Barry''s India. Combines a KPI stat-cluster (revenue, market share, ROA, ROE), a brand value proposition quadrant diagram, a distribution network stat row, and strategic rationale bullets. Diagnostic profiling of target-company characteristics.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Target profile title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'Name the acquisition target and state its brand positioning.'
+    expected_content_type: 'two-tone bold headline with target-company logo inline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-kpi-row'
+    section_name: 'Target company KPI row'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'full-width band beneath title'
+    section_purpose: 'Establish the target''s financial and operating scale at a glance.'
+    expected_content_type: 'icon + label + value, six times (Revenue, Market Share, ROA, NP Margin, ROE, Employee Count)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Horizontal row of six icon+metric items, unlike the vertical stat rows used on p2.'
+  - section_id: 'sec-product-categories'
+    section_name: 'Product categories panel'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-column'
+    section_purpose: 'Show the breadth of the target''s product portfolio.'
+    expected_content_type: 'icon + label + bullet list, four times (Muesli, Oats, Flakes, Others), arranged 2x2'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Simple line icon above each sub-category heading, no card border.'
+  - section_id: 'sec-brand-value-prop'
+    section_name: 'Brand value proposition diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-column, upper'
+    section_purpose: 'Communicate the brand''s four-part value proposition as a structured framework.'
+    expected_content_type: 'four-segment quadrant donut chart with a center brand mark'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Two-tone navy/light-blue quadrant fill, one label per quadrant, brand logo centered in the donut hole.'
+  - section_id: 'sec-distribution-network'
+    section_name: 'Distribution network stats'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-column, lower'
+    section_purpose: 'Quantify the target''s physical and digital distribution reach.'
+    expected_content_type: 'icon + value + caption, three times (cities, outlets, digital-first note)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+  - section_id: 'sec-strategic-rationale'
+    section_name: 'Strategic rationale panel'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-column'
+    section_purpose: 'Tie the target''s attributes to four strategic themes supporting the acquisition case.'
+    expected_content_type: 'vertical rounded pill-tag label (Health / Convenience / E-commerce / Premium) + bold heading + bullet list, four times'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each pill tag is a tall rounded-rectangle label running vertically alongside its content block.'
+  - section_id: 'sec-footnote'
+    section_name: 'Source citation strip'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite data-year assumptions and sources.'
+    expected_content_type: 'small gray citation text'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top: title bar with target-company logo inline. Full-width band beneath: 6 icon+stat KPI items in a row. Three-column body below, separated by thin vertical divider rules: left column "Product categories" with 4 icon-labeled bullet-list sub-groups arranged 2x2; center column "Brand Value Proposition" quadrant donut chart with center brand mark, plus a "Distribution Network" icon-stat row beneath; right column "Strategic Rationale" - 4 vertically stacked rounded pill-tag labels each paired with a bold heading and bullet list. Footer: source citation.'
+  reading_flow: 'Title, then left-to-right across the top KPI row, then down through the three body columns left to right.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#1B4F72 navy/teal (deck accent)'
+    - '#F39C12 orange (Barry''s brand logo accent)'
+    - '#AED6F1 light blue (quadrant donut secondary segments)'
+  fonts: 'Bold sans-serif headings; regular sans-serif bullet body; bold keyword emphasis in the strategic-rationale bullets.'
+  spacing_rhythm: 'Thin vertical divider rules split the body into three even columns; consistent icon-to-label spacing across all stat rows.'
+  icon_style: 'Consistent flat line icons (money bag, chart, handshake, building, cart, people) across KPI row, product categories, and distribution stats.'
+  chart_treatments: 'Four-segment quadrant donut chart with a center logo mark; no bar/line charts on this slide.'
+candidate_block_schemas:
+  - 'Icon+bold-label+value KPI row item, arranged horizontally here versus vertically on p2.'
+  - 'Four-segment quadrant donut chart with a center logo mark.'
+  - 'Vertical rounded pill-tag label ("Health"/"Convenience"...) paired with adjacent heading and bullet content.'
+family_hints:
+  - 'The quadrant/donut framework diagram echoes the circular-diagram family used for the valuation-method diagram on p10.'
+  - 'Thin vertical divider rules separating 3-column body layouts recur across p2, p4, p6, and p10.'
+quality_flags: []

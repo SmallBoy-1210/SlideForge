@@ -1,0 +1,73 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p037
+source_id: src.finance-exchequer-iima-netmeds
+page: 37
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'SWOT-like analysis with Strengths (Network, Customer Value, Others) and Weaknesses (User Related, Financials, Processes, Customer Value) with detailed bullet points. Comprehensive business assessment. Sonnet pass-2 review agrees: two-column strengths/weaknesses layout is a textbook as-is business assessment, no reclassification needed.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck navigation tab strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Shows the deck''s seven-section flow and highlights the active section (Company overview) via bold text and a segmented three-colour progress bar beneath the labels.'
+    expected_content_type: '7 section labels with chevron separators + 3-segment colour progress bar'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Netmeds logo pinned top-right, outside the tab strip'
+      - 'Active section rendered in bold dark-teal text; inactive sections in pale mint'
+      - 'Progress bar directly beneath the tabs uses three colour blocks (dark teal / light cyan / green) whose meaning is not explained on-slide'
+  - section_id: sec-strengths
+    section_name: 'Strengths column'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half'
+    section_purpose: 'Present the company''s internal strengths as grouped, sourced facts (network scale, partnerships, customer reach) supporting the SWOT-style assessment.'
+    expected_content_type: '4 bold-caps subheadings each followed by 2-4 bullet facts with embedded stats'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Column header "STRENGTHS" sits on a solid teal band spanning the full column width'
+      - 'Subheadings (NETWORK, CUSTOMER VALUE, OTHERS) act as mini-section dividers inside the block'
+      - 'Numbers/stats (200+, 4.5k+, 26+, 35,000, 19K+) are inline-bolded within bullet prose rather than pulled out as standalone stat-cluster elements'
+  - section_id: sec-weaknesses
+    section_name: 'Weaknesses column'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half'
+    section_purpose: 'Present internal weaknesses/caveats grouped by theme (user, financial, process, customer-value) as an unmitigated challenges list.'
+    expected_content_type: '4 bold-caps subheadings each with 2-3 bullet weaknesses'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Column header "WEAKNESSES" on a matching teal band mirrors the strengths column exactly for visual parity'
+      - 'No mitigation column present on this slide - pure challenges list, consistent with the mitigation-less variant of risk-mitigation-box'
+      - 'Same subheading label (CUSTOMER VALUE) recurs in both columns, implying a shared internal taxonomy of assessment themes'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: full-width deck-navigation-tab strip with tri-colour progress bar; body: two equal-width columns (STRENGTHS left / WEAKNESSES right), each with a solid teal header band and a pale-mint content area running to the slide''s bottom edge'
+  reading_flow: 'Left-to-right across the nav strip, then top-to-bottom within the left column, then top-to-bottom within the right column - a Z-then-column pattern typical of two-column comparison slides'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1AA3A3 (column header teal)'
+    - '#D8F1F0 (pale-mint column fill)'
+    - '#0D0D0D (body text, near-black)'
+    - '#2CA8A6 (nav active-section accent)'
+  fonts: 'Sans-serif throughout (Calibri-like); bold caps for column headers and subheadings, regular weight for bullet body text - a two-tier weight contrast, no serif use'
+  spacing_rhythm: 'Bullets single-spaced with generous paragraph gaps between subheading groups; consistent left indent for bullet markers'
+  icon_style: 'No icons on this slide - organization relies on bold-caps subheadings instead of icon markers'
+  chart_treatments: 'None (pure text/bullets)'
+candidate_block_schemas:
+  - 'Two-column labelled-bullet-group block: solid-colour header band + stacked "bold subheading + bullet list" groups, reused for Strengths/Weaknesses pairs'
+  - 'deck-navigation-tab strip: 7-label chevron breadcrumb + 3-segment colour progress bar, appears on every content slide in this deck'
+family_hints:
+  - 'Consulting teal/mint palette consistent with the risk-mitigation slides later in this section (p039-046)'
+  - 'Bold-caps subheading pattern also recurs inside risk-mitigation-box cells on p039-046'
+quality_flags: []

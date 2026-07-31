@@ -1,0 +1,77 @@
+observation_id: obs.strategy-ab-inbev.p001
+source_id: src.strategy-ab-inbev
+page: 1
+slide_archetype: title
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Verified against render: full-bleed yellow bookend canvas, case/challenge title, team name and institution, three named team-member photo tiles, and a hero lightbulb illustration. No body argument. Matches `title` cleanly; pass-1 confidence and archetype confirmed unchanged.'
+sections:
+  - section_id: sec-logo-lockup
+    section_name: 'Sponsor wordmark + program badge'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-right (plus a circular program badge center-left, upper)'
+    section_purpose: 'Brand the submission with the sponsor company wordmark and the competition program mark.'
+    expected_content_type: 'sponsor wordmark image + circular program-badge image'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Only one brand (ABInBev) appears in two forms (wordmark + program badge) — no separate institution crest graphic is present, so this is a weaker match to blk.dual-logo-header.001 (which expects institution+sponsor as two distinct entities) than a forced link would suggest; not linked.'
+  - section_id: sec-title
+    section_name: 'Case/challenge display title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'left-half (upper-middle)'
+    section_purpose: 'State the competition, case theme (non-alcoholic Budweiser Beats), and hashtag kicker.'
+    expected_content_type: 'hashtag kicker line + 2-line serif display title'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Anchors blk.split-band-bookend.001: full-bleed background + 1-2 line display title, reused verbatim (only text changes) as the closing bookend on p012.'
+  - section_id: sec-team-credits
+    section_name: 'Team member credit tiles'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-left'
+    section_purpose: 'Introduce the three submitting team members with photo, name, and current internship/company.'
+    expected_content_type: '3x (headshot photo + name + role/company caption)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed at 3 tiles, one per team member; each tile is photo-topped, matching the persona-card signal (portrait + descriptors) rather than the portrait-less team-attribution variant.'
+  - section_id: sec-hero-visual
+    section_name: 'Lightbulb hero illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'right-half'
+    section_purpose: 'Set an innovation/sustainability tone decoratively; carries no data or labels.'
+    expected_content_type: 'large decorative photographic/illustrative image'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: sponsor wordmark; center-left (upper): circular program badge + hashtag kicker; center-left (mid): 2-line serif case title; center-left (lower): bold team name + institution line; bottom-left: 3 team-member photo tiles; right-half: full-bleed hero lightbulb illustration on solid yellow background'
+  reading_flow: 'top-right badge glance, then top-to-bottom down the left column (badge -> title -> team name -> photo tiles), with the hero illustration read last as a right-side visual anchor'
+  density: sparse
+token_readings:
+  dominant_colors:
+    background: '#F5D122 (bright full-bleed yellow)'
+    text_primary: '#161616 (near-black)'
+    badge_fill: '#161616 with gold ring'
+  typography: 'Register shift within one slide: the case-title line uses a serif display face, while the team name/hashtag/role captions use bold sans-serif — bookend-only mixed typography.'
+  spacing_rhythm: 'Generous negative space and left-weighted composition typical of a title/bookend slide.'
+  icon_style: 'One photographic hero image (lightbulb with hand-drawn ray marks) + a flat circular logo badge; no line/flat icon set used here.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Circular competition program badge (logo + ''100+ CHALLENGE'' wordmark inside a ring) — a distinct ''program-badge'' variant worth tracking apart from the plain sponsor wordmark.'
+family_hints:
+  - 'Full-bleed yellow bookend template shared verbatim with the closing slide (p012) — one master reused per blk.split-band-bookend.001''s convention, only the display text changes.'
+  - 'Serif+sans mixed typography appears only on bookend slides in this deck; all body slides (p002-p011, p013-p016) use sans-serif exclusively.'
+quality_flags: []

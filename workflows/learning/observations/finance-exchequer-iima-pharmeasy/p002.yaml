@@ -1,0 +1,73 @@
+observation_id: obs.finance-exchequer-iima-pharmeasy.p002
+source_id: src.finance-exchequer-iima-pharmeasy
+page: 2
+slide_archetype: comparison
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'SWOT Analysis comparing 5 companies (boAt, Aadhar Housing, Wellness Forever, PharmEasy, FIVE STAR). Framework shows Strengths, Weaknesses, Opportunities, Threats on left margin; each company occupies a column with its SWOT bullets. Clear side-by-side option-column comparison structure with shared criteria (SWOT matrix). Navigation breadcrumb indicates this is part of multi-section evaluation.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-stage analysis nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: comparison
+    relative_position: 'top-band'
+    section_purpose: 'Orients the viewer within the deck''s five-stage evaluation flow and marks the current stage.'
+    expected_content_type: 'five chevron labels: SWOT Analysis (5 Cos), Selection Rationale, Industry Attractiveness, Growth & Attractiveness, Competition & Substitutes'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Active tab (here ''SWOT Analysis (5 Cos)'') is filled solid red with bold white text; inactive tabs are pale pink chevrons with red text.'
+      - 'Identical five-item chevron strip recurs across pp2-5 with a different tab active each time.'
+  - section_id: sec-swot-criterion-labels
+    section_name: 'SWOT criterion label column'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: 'left-column'
+    section_purpose: 'Names the four SWOT dimensions being scored for every company, one row per dimension.'
+    expected_content_type: 'icon + word label per row, rotated in a dashed red tag: Strengths, Weakness, Opportunity, Threat'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Four fixed rows in fixed order (Strengths, Weakness, Opportunity, Threat), each paired with a distinct black line icon (fist, broken chain, lightbulb-with-arrows, warning figure).'
+      - 'A ''SWOT ANALYSIS'' label cell anchors the top-left corner of this column, aligned with the company header row.'
+  - section_id: sec-option-columns
+    section_name: 'Per-company SWOT column'
+    section_archetype: option-column
+    parent_slide_archetype: comparison
+    relative_position: 'center-to-right, spanning 5 columns'
+    section_purpose: 'Presents one company''s full SWOT profile as a self-contained column for side-by-side comparison.'
+    expected_content_type: 'company logo badge + name tag, then 4 stacked cells of 2-3 short bullets each (Strengths/Weakness/Opportunity/Threat)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed count of 5 columns: boAt, Aadhar Housing, Wellness Forever, PharmEasy, FIVE STAR.'
+      - 'Each column header logo sits in a dashed red-bordered tag matching the criterion-label tag styling.'
+      - 'Dashed horizontal rules separate the four SWOT cells within each column.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 5-tab chevron nav (tab 1 active); header row: 5 company logo/name badges; left column: SWOT criterion labels with icons; body grid: 5 columns x 4 rows of bulleted SWOT text, separated by dashed rules'
+  reading_flow: 'Top nav first, then left-to-right across the five company columns, reading top-to-bottom within each column (Strengths, Weakness, Opportunity, Threat).'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#ED1C33 (red nav fill, dashed borders, bold accents)'
+    - '#000000 (body text, icons)'
+  fonts: 'Sans-serif throughout (Calibri/Arial-like); bold for nav labels, criterion labels and company names; regular weight for bullet text.'
+  spacing: 'Tight, evenly ruled grid cells with consistent internal padding; thin dashed red lines used as both cell borders and section dividers.'
+  icon_style: 'Monochrome black line icons, one per SWOT dimension (fist = strength, broken chain = weakness, lightbulb+arrows = opportunity, warning figure = threat) - flat, no fill, consistent stroke weight.'
+  chart_treatment: 'None; pure matrix/table, no charts on this slide.'
+candidate_block_schemas:
+  - 'Five-stage chevron nav-tab strip with solid-fill active-tab highlight (recurs pp2-5).'
+  - 'SWOT icon+label row header in a dashed red tag.'
+  - 'Company logo badge in a dashed red tag used as a column header.'
+  - 'Bulleted criterion cell (2-3 short bullets) inside a matrix.'
+family_hints:
+  - 'Red/white/black corporate palette with a dashed red border used consistently for labels, tags and cell dividers.'
+  - 'Flat black line-icon set for abstract concepts (fist, chain, bulb, warning) likely reused elsewhere for framework diagrams.'
+  - 'Chevron progress nav is a recurring structural device across this deck''s analytical slides.'
+quality_flags: []

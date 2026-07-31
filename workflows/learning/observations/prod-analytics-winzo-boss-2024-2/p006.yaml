@@ -1,0 +1,121 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p006
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 6
+slide_archetype: comparison
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  rationale: 'This page was never correctly captured at pass-1: the stored record under this filename described a "Which Feature Satisfies Which Persona?" persona-mapping slide that actually belongs to render p007.png (confirmed via the deck-navigation chevron, which here highlights "Prioritization" - one stage before "Solution Brief" where that content lives). Rebuilt from the actual render: a RICE-score table scoring 12 features against Reach/Impact/Confidence/Effort criteria with MoSCoW labels, plus a satisfaction-vs-cost scatter, a Kano-model 3-category classification, a Now-Next-Later roadmap chart, and a plotted Eisenhower (Importance x Urgency) matrix. All five devices evaluate/score options against criteria, matching comparison''s signals (matrices, scoring) more closely than any other archetype; no single option is yet being recommended.'
+  escalation_reason: 'Flagging as a corrected page-shift casualty: this page''s content was entirely missing from the observation set prior to this pass (a full slide''s content had been lost in the shift chain), not merely misclassified. Orchestrator should confirm no other source in this batch is missing a page the same way.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: comparison
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding; "Prioritization" tab now highlighted'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-rice-table
+    section_name: 'RICE prioritisation scoring table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: 'left, ~55% width'
+    section_purpose: 'Score all 12 proposed features against Reach/Impact/Confidence/Effort to derive a RICE score and MoSCoW label'
+    expected_content_type: '12-row x 7-column scoring table, with a 4-group vertical row-category rail (Engagement/Retention/Monetisation/User Education) on its left edge'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Top 5 RICE scores are highlighted in green-circle badges with dashed-outline row emphasis, marking the features carried forward'
+      - 'Left row-category rail (gold/black alternating vertical labels) groups the 12 rows into the same 4 pillars introduced on p005'
+  - section_id: sec-prioritized-callout
+    section_name: 'Prioritised-features conclusion'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: comparison
+    relative_position: 'bottom-left'
+    section_purpose: 'State the condensed output of the RICE table: which 5 features were selected, and the scoring formula used'
+    expected_content_type: 'one bold sentence naming the 5 chosen features + a formula footnote + small icon'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-satisfaction-scatter
+    section_name: 'Satisfaction vs. investment scatter'
+    section_archetype: chart-zone
+    parent_slide_archetype: comparison
+    relative_position: 'top-right'
+    section_purpose: 'Plot each feature''s user-satisfaction score against its investment cost to argue where to focus'
+    expected_content_type: 'XY scatter, 12 numbered color-coded bubbles + 2 short supporting text call-outs'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - '"Focus is on Sticky Growth Engine Concept" plus the User Retention/User Acquisition bullet lists beside the chart are annotation-layer text tied to this chart, not a separate section'
+  - section_id: sec-kano-model
+    section_name: 'Kano model feature classification'
+    section_archetype: insight-card
+    parent_slide_archetype: comparison
+    relative_position: 'mid-right'
+    section_purpose: 'Classify the prioritised features into Basic/Performance/Excitement categories per the Kano model'
+    expected_content_type: '3 parallel panels, each icon + heading + short feature list'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A rotated "Kano Model for Analyzing User Satisfaction" rail label runs along this panel''s right edge, the same zone-kicker convention seen on p002'
+  - section_id: sec-nownextlater-chart
+    section_name: 'Now-Next-Later roadmap chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: comparison
+    relative_position: 'bottom-right, left half'
+    section_purpose: 'Sequence the 12 features into Now/Next/Later delivery bands by urgency'
+    expected_content_type: 'quarter-arc radial chart with color-coded (red/yellow/green) numbered bubbles across 3 arc bands'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Novel chart form not matching any existing block - a quarter-arc/radial banding device, not a funnel, pyramid, or matrix; recorded as a candidate block rather than forced onto an existing one'
+  - section_id: sec-eisenhower-matrix
+    section_name: 'Eisenhower Importance x Urgency matrix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: comparison
+    relative_position: 'bottom-right, right half'
+    section_purpose: 'Plot the 12 features by importance and urgency to argue sequencing priority'
+    expected_content_type: 'plotted 2x2 scatter: Urgency (x) vs Importance (y), 12 numbered dots, faint quadrant cross-lines'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.two-by-two-matrix.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine corpus evidence for blk.two-by-two-matrix.001''s plotted variant: two labeled axes (Urgency, Importance), quadrant cross-lines, and 12 labeled points spatially positioned - not a conceptual label-per-quadrant substitute'
+      - 'A rotated "Eisenhower Matrix Analysis" rail label runs along this panel''s right edge'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; left ~55%: RICE scoring table with left row-category rail, plus a prioritised-features callout beneath it; right ~45% split into 4 stacked panels: satisfaction/cost scatter (top), Kano model 3-panel classification (upper-mid), Now-Next-Later arc chart and Eisenhower matrix side-by-side (bottom)'
+  reading_flow: 'top nav, then left RICE table top-to-bottom ending in the prioritised-features callout, in parallel with the right column read top-to-bottom through the four prioritisation-framework panels'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#5c2d91 purple panel banners (consistent deck-wide structural hue)', '#c9a227 gold and #1a1a1a black alternating row-category rail', '#efe6f7 lavender table row fill', '#8bc34a green RICE-score highlight circles', 'red/yellow/green coded bubbles in the roadmap and Eisenhower charts']
+  background_treatment: 'white canvas, vertical hairline divider splitting left table half from right framework half'
+  font_tendencies: 'bold sans-serif purple banner titles; bold black table headers and numerals; regular sans body text for callouts and bullet lists'
+  spacing_rhythm: 'very tight dashboard grid, dashed-outline emphasis boxes reused from earlier pages (p005 insight-card convention) to mark selected RICE rows'
+  icon_style: 'flat black line icon (checklist + pointing hand) beside the RICE formula footnote - same flat black register as p003''s factual/analytical content, reinforcing the working hypothesis that analytical pages use black line icons vs. colorful duotone on pitch pages'
+  chart_treatments: 'XY scatter (satisfaction vs. cost) with color-grouped bubbles; quarter-arc radial chart with color-coded urgency bubbles; plotted 2x2 scatter with quadrant cross-lines - three distinct chart forms on one page'
+candidate_block_schemas:
+  - 'quarter-arc/radial "Now-Next-Later" roadmap chart with color-coded numbered bubbles across 3 curved bands - not matched to any existing block'
+  - 'RICE-score table row-emphasis convention: green circle score badge + dashed-outline row border marking selected/carried-forward items'
+family_hints:
+  - 'confirms genuine occurrence of a plotted 2x2 matrix (Eisenhower) - first real corpus evidence for blk.two-by-two-matrix.001, previously engineered with zero occurrences'
+  - 'purple panel-banner hue (#5c2d91) and gold/black row-rail convention both recur from p002/p003/p005, reinforcing deck-wide structural chrome consistency'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'page-shift-corrected'

@@ -1,0 +1,117 @@
+observation_id: obs.marketing-samsung-submission.p002
+source_id: src.marketing-samsung-submission
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  rationale: 'Analyzes current consumer context for the Samsung Galaxy Fold Z launch through three parallel evidence panels (primary research methodology and findings; product/target-group facts; social-media time-spent data) resolving into a full consumer buying-journey diagram. Diagnostic purpose examining market situation and consumer behavior before any recommendation is made. Confirmed against render by sonnet-pass2: signals (evidence, framework-diagram-zone, no imperative recommendation yet) match diagnosis; confidence nudged from 0.75 to 0.78 given the clear parallel evidence-block structure typical of this archetype.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Buying-Journey Key Message'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the single takeaway that communication strategy must align to the consumer buying journey and its key touchpoints.'
+    expected_content_type: 'two-line bold sentence-claim in white text on a solid accent-color band.'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Solid purple/violet fill spans the full slide width; bold white serif-leaning text, left-aligned within the band.'
+      - 'Competition logo is inset at the right edge of this same band rather than occupying a separate strip.'
+  - section_id: sec-logo-strip
+    section_name: 'Competition Logo Mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right (inset within banner)'
+    section_purpose: 'Carry the competition/brand identity mark on every content slide.'
+    expected_content_type: 'small logo lockup (wordmark + tagline) on a white tile.'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'White rounded tile inset into the top-right corner of the key-message banner; identical placement expected on other content slides in this deck.'
+  - section_id: sec-research-evidence
+    section_name: 'Primary Research Panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-third, left column'
+    section_purpose: 'Establish research methodology and headline findings that justify the need for a differentiated communication channel.'
+    expected_content_type: 'stat row (4 sample-size numbers with labels) + 3 percentage findings with captions + boxed takeaway line.'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dashed navy rounded-rectangle container; solid orange takeaway strip anchors the bottom.'
+      - 'A gold star icon flags the single most emphasized stat (92%) - decorative annotation attached to this section, not a separate zone.'
+  - section_id: sec-product-target-profile
+    section_name: 'Product & Target Group Panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-third, center column'
+    section_purpose: 'Introduce the launch product and the target-group facts that support the segment definition used later in the deck.'
+    expected_content_type: 'product name + 3 product photos + icon-led demographic bullet list + boxed takeaway line.'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same dashed-container-plus-orange-takeaway pattern as the sibling panels either side of it.'
+      - 'Product photography (device renders) breaks the icon-only pattern used in the other two top panels.'
+  - section_id: sec-social-media-chart
+    section_name: 'Social Media Time-Spent Chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-third, right column'
+    section_purpose: 'Quantify where target consumers spend their time to justify later channel choices.'
+    expected_content_type: 'vertical bar chart (6 categories, hours-spent y-axis) + boxed takeaway line.'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Simple single-series purple bars; only y-axis gridline ticks, no bar data labels.'
+      - 'One bar (LinkedIn) is flagged with a gold star - decorative annotation, not a separate section.'
+  - section_id: sec-buying-journey-diagram
+    section_name: 'Consumer Buying Journey Flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-half (full-width)'
+    section_purpose: 'Map the end-to-end consumer buying journey and its touchpoints/influencers to justify where communication should intervene.'
+    expected_content_type: 'left-to-right icon-node flow (need > peer suggestions > explore > influencer channels > retailer > purchase > loyalty) with a stage-name strip and closing takeaway line.'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Gold stars mark the specific touchpoints called out as ''Aha moments'' - attached annotations, not their own section.'
+      - 'Arrows connect every node left to right; a labeled stage strip (''Explore > Discovery > Consideration > Convert > Loyalty'') sits above the final orange takeaway strip.'
+      - 'This single dashed container replaces pass-1''s separate ''framework-diagram-zone'' and ''insight-card'' labels for the same zone (see quality_flags).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width purple key-message banner at top (with inset logo tile, top-right). Below it, three equal-width dashed panels (research evidence / product & target profile / social-media chart). Bottom half is one full-width dashed panel containing the buying-journey flow diagram, ending in an orange takeaway strip.'
+  reading_flow: 'Top banner (key message) first, then left-to-right across the three evidence/chart panels, then down into the full-width journey diagram, ending at the final orange takeaway line.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'purple/violet banner fill (approx #5B2D8E)'
+    - 'solid orange takeaway strips (approx #EF7D1F)'
+    - 'navy body text and dashed borders (approx #1B2A55)'
+    - 'white background'
+    - 'gold star accents (approx #F5C518)'
+  font_tendencies: 'Serif headings (navy or orange) label each panel (''Primary Research'', ''Product Launch & Target Group''); bold sans-serif white text in the top banner; sans-serif for body labels and stat captions throughout.'
+  spacing_rhythm: 'Three equal-width dashed containers sit in a row directly under the banner; a denser full-width container spans the bottom half; every container ends in a solid orange takeaway strip, giving a consistent internal rhythm.'
+  icon_style: 'Mix of flat clip-art-style icons (person avatars, money bag, buildings, family) and native social-media brand icons (Instagram, Facebook, YouTube) used literally within the journey diagram; gold stars used informally as emphasis marks rather than as a chart legend.'
+  chart_treatments: 'Single-series vertical bar chart with flat purple fill, y-axis ticks only (0-2.5), no gridlines or data labels; values must be read off bar height.'
+candidate_block_schemas:
+  - 'dashed-container-with-orange-takeaway block: rounded dashed-border panel, colored serif heading, stat/content body, terminating in a solid orange highlight strip - recurs 4 times on this slide.'
+  - 'stat-row-mini block: 3-4 bold oversized numbers with small captions arranged horizontally.'
+  - 'journey-flow-diagram block: icon nodes connected by arrows in a left-to-right sequence with stage labels beneath.'
+  - 'bar-chart-simple block: single-series vertical bars, axis ticks only, no data labels.'
+family_hints:
+  - 'Purple-banner-plus-orange-takeaway accent pairing established on page 1''s title band and continued here as the deck''s signature color combination.'
+  - 'Dashed navy rounded-rectangle framing is used as a general-purpose section-boundary device across this slide (4 instances).'
+  - 'Gold star used consistently as an informal ''highlight this'' annotation motif rather than a legend or footnote marker.'
+  - 'Competition logo fixed to the top-right corner of the key-message banner - expect the same placement on other content slides.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1 coarse_sections used ''top-left: research-methodology'', which is a slide archetype, not a section archetype - re-labeled sec-research-evidence as evidence-block.'
+  - 'pass1-content-mismatch-corrected: pass-1 split the bottom journey panel into separate ''framework-diagram-zone'' and ''insight-card'' entries; the render shows one continuous dashed container - merged into a single sec-buying-journey-diagram (framework-diagram-zone).'
+  - 'sections-uncertain: sec-product-target-profile is a borderline evidence-block/product-mockup hybrid (product photography plus demographic facts); flagged for orchestrator awareness, not escalated (confidence in the archetype choice remains >= 0.70).'

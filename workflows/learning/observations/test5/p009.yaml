@@ -1,0 +1,83 @@
+observation_id: obs.test5.p009
+source_id: src.test5
+page: 9
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from pass-1''s "comparison": render shows only Scenario 2 (17+8) network structure, a converter/WH location map, and its own cost-breakdown donut in isolation - no side-by-side criteria/option evaluation appears on this page (no comparison-criterion-row or option-column signal). Structurally and functionally parallel to p006 (the AS-IS baseline, independently classified diagnosis) and p007 (same reclassification, same reasoning): nav-tab chassis, framework-diagram-zone + chart-zone + stat-cluster + evidence-block composition, analytical presentation of one configuration''s results. The deck''s actual cross-scenario comparison happens on p011 (comparison-criterion-row table). Original pass-1 rationale retained below for provenance: "Scenario 2 (17+8) network configuration alternative with cost breakdown (78.3 Cr total) shown via sunburst/pie chart; evaluates second option showing different hub-WH balance and cost implications; visually verified: key-message-banner at top, left-third shows network diagram with converter/WH locations, right-third shows results cost chart and cost callouts"'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: Orients the audience within the deck flow, highlighting "Scenario Analysis" as the active section.
+    expected_content_type: 6-tab horizontal strip; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-scenario2-network
+    section_name: Scenario 2 network configuration
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: left-top
+    section_purpose: Introduces Scenario 2 (17 WH + 8 Hub) network structure and facility counts.
+    expected_content_type: Icon-flow diagram with facility counts
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-converter-wh-locations-map
+    section_name: Converter and WH location map
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: left-bottom
+    section_purpose: Maps converter and WH locations for this scenario and flags changes vs. the AS-IS baseline.
+    expected_content_type: India bubble map + a purple callout box with 3 bullets (opened/unutilized sites)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-results-cost-donut
+    section_name: Scenario 2 total cost breakdown
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: center-right
+    section_purpose: Breaks down Scenario 2's total cost by network-leg category.
+    expected_content_type: Double-ring donut chart with a center total-cost label (78.3 crores) and leader-line % labels
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-leg-cost-callouts
+    section_name: Cost-category explanations
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: surrounding right (ring of callouts around the donut)
+    section_purpose: Explains each cost category driving the total (mills-converters, hubs-hubs, hubs-WH, converter-hubs, WH/hub-to-customers).
+    expected_content_type: 6 labeled text callouts, each tied to a donut segment via a leader line
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip | left-top: network flow diagram | left-bottom: India bubble map + purple callout box | center-right: double-ring donut with total cost | surrounding right: 6 leader-lined cost-category callouts'
+  reading_flow: 'nav strip, then left column top-to-bottom, then radially around the central donut chart through each callout'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0176B magenta pill header ("Scenario 2 (17+8)")'
+    - '#12235A navy pill header ("Results")'
+    - '#8E44AD purple callout box fill ("Converter & WH Locations")'
+    - multi-color donut segments (navy, orange, green, blue, gold, grey) each keyed to a callout label color
+  font_family_body: 'plain sans-serif; bold spans for cost figures and place names'
+  font_family_display: 'bold sans-serif pill headers, consistent with other pages'
+  weight_contrast: 'high — bold colored donut % labels against regular callout body text'
+  spacing_rhythm: 'left column retains the pill/dashed-line quadrant motif; right side uses a radial callout layout fanning out from the donut rather than a grid'
+  icon_style: 'flat corporate icon set for the flow diagram; colored bubble-map pins (converters/WHs)'
+  chart_treatment: 'double-ring donut chart with leader-line labels radiating to matching-colored text callouts'
+candidate_block_schemas:
+  - 'Radial donut-with-leader-line-callouts layout (recurs pp9,10 in variant form)'
+  - 'Purple "vs. AS-IS" delta callout box listing opened/unutilized sites (recurs pp9,10)'
+family_hints:
+  - 'Introduces a radial callout layout around the donut chart, a variant on the stat-cluster block used more simply on pp2/6/8'
+quality_flags:
+  - 'coherence-review: slide_archetype changed from "comparison" (haiku-pass1, confidence 0.82) to "diagnosis" (sonnet-pass2, confidence 0.80). Reason: extracted sections contain no comparison-criterion-row or option-column - this page analyzes only Scenario 2 in isolation, structurally and functionally matching sibling page p006 (AS-IS baseline, classified diagnosis) and p007 (same correction). The deck''s actual cross-scenario comparison lives on p011.'

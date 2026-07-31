@@ -1,0 +1,93 @@
+observation_id: 'obs.strategy-bcg-redeisign.p001'
+source_id: 'src.strategy-bcg-redeisign'
+page: 1
+slide_archetype: 'problem-framing'
+classification:
+  confidence: 0.89
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render p001.png. Establishes case context and problem
+    statement: round 1/2 competition-format reminder, photo of LGBTQ+ community members,
+    explicit problem statement (ensuring no discrimination/violence/coercion for LGBTQ+
+    community), and key ask questions. Restates problem and situational context without
+    diagnosis; pure context-setting.'
+sections:
+- section_id: sec-context-photo
+  section_name: 'Photo column with competition-format reminder'
+  section_archetype: hero-visual
+  parent_slide_archetype: 'problem-framing'
+  relative_position: 'left-third (full height)'
+  section_purpose: 'Set an emotional/human tone for the case by grounding the policy
+    problem in a real photograph, paired with a competition-logistics reminder.'
+  expected_content_type: 'full-bleed color-block photo background + inset framed photograph
+    + overlaid quote text'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Overlaid text (''In round 1, participants will submit...'') is competition-format
+    instruction copy, not case content - kept as hero-visual rather than promoted to
+    its own text section since it functions as a caption over the image rather than
+    an independent argument.'
+- section_id: sec-problem-statement
+  section_name: 'Problem Statement list'
+  section_archetype: evidence-block
+  parent_slide_archetype: 'problem-framing'
+  relative_position: 'center-third'
+  section_purpose: 'Restate the case-brief problem statement verbatim as given by the
+    competition host.'
+  expected_content_type: 'green section heading + 4-item numbered list of requirements'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 slide-title: ''Problem Statement'' is a short header atop
+    a full 4-item requirements list, not a title with no body - the zone as a whole
+    is evidence-block content (pass1-content-mismatch-corrected).'
+- section_id: sec-key-ask
+  section_name: 'Key ask list'
+  section_archetype: evidence-block
+  parent_slide_archetype: 'problem-framing'
+  relative_position: 'right-third'
+  section_purpose: 'Restate the case-brief''s three-part deliverable ask verbatim as
+    given by the competition host.'
+  expected_content_type: 'green section heading + 3-item numbered list of deliverable
+    questions'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Key ask'' is a two-word topic label,
+    not a claim sentence, and the zone body is a numbered question list rather than
+    a single takeaway statement (pass1-content-mismatch-corrected).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Three equal-width vertical columns: left = full-bleed multicolor photo/color-block
+    background with white overlaid quote text and an inset framed photograph; center
+    = pale mint panel with a green ''Problem Statement'' heading and 4-item numbered
+    list; right = pale cream panel with a green ''Key ask'' heading and 3-item numbered
+    list.'
+  reading_flow: 'Left photo sets the human context -> center Problem Statement list
+    -> right Key ask list.'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#1f6f4f (teal-green photo overlay tone)'
+  - '#8a2432 (maroon/red photo overlay tone)'
+  - '#e8f5ee (pale mint center-panel background)'
+  - '#faf1d9 (pale cream right-panel background)'
+  - '#2bb673 (green section headings)'
+  font_tendencies: 'Bold white sans-serif overlay text on the photo column; bold green
+    sans-serif section headings; regular dark-gray/black sans-serif numbered-list body.'
+  spacing_rhythm: 'Even three-column split; generous list-item line spacing within
+    each panel.'
+  icon_style: 'None on this page besides the inset photograph.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Framed inset photograph over a full-bleed multicolor background with overlaid quote
+  text - a hero-visual treatment not yet in the block library; distinct from blk.split-band-bookend.001
+  since this is a body content page, not a title/divider/closer.'
+family_hints:
+- 'Three-column pastel-panel body layout (mint / cream) is this deck''s alternative
+  to the corpus-standard bordered-card grid seen in other decks.'
+quality_flags:
+- pass1-content-mismatch-corrected

@@ -1,0 +1,79 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2024.p003'
+source_id: 'src.marketing-asian-paints-canvas-2024'
+page: 3
+slide_archetype: 'research-methodology'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Documents primary research methodology - store visits with photos, interviews with insights, and designer perspectives. Shows how insights were gathered through field research. Clear signal of research approach documentation. Verified against render: matches - 3 store-visit photos, 6 icon-labeled key-insight boxes, and 2 interior-designer quote cards.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Primary research banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Names the slide as documentation of the team''s primary field research (store visits and interviews).'
+    expected_content_type: 'short bold italic headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-field-photos'
+    section_name: 'Store-visit photo evidence'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'left column, approx 35% width'
+    section_purpose: 'Provides photographic proof that the team physically visited Asian Paints stores and engaged staff/customers, grounding the research claims that follow.'
+    expected_content_type: '3 candid photographs of team members in-store'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Photos are candid/unstaged snapshots rather than styled product photography, reinforcing an authentic ''we were there'' feel.'
+      - 'Arranged as one large photo top-left and two smaller photos side-by-side beneath it.'
+  - section_id: 'sec-key-insights'
+    section_name: 'Store-visit key insights list'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'center column, approx 35% width'
+    section_purpose: 'Summarizes the six concrete findings the team took away from the store-visit observations.'
+    expected_content_type: '6 icon+bold-label+one-line-description boxes on a yellow fill'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each box pairs a themed flat icon with a bold sub-heading and a short explanatory sentence.'
+      - 'All six boxes share the same yellow background fill and left-icon/right-text layout.'
+  - section_id: 'sec-designer-quotes'
+    section_name: 'Interior designer quote cards'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'right column, approx 30% width'
+    section_purpose: 'Adds qualitative interview voice from two independent interior designers to corroborate the store-visit findings.'
+    expected_content_type: '2 profile cards: circular photo, name + city, small role icon, and a verbatim quote in a light-blue box'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each card pairs a persona identity block with an attributed verbatim quote, blending persona-card and quote-block signals.'
+      - 'Quote box uses a distinct pale-blue fill, separate from the persona photo/name block above it.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: full-width red title banner; left third: three store-visit photographs; center third: six-item yellow insight list under a purple ''Key Insights from Store Visit'' header; right third: two designer quote cards under a purple ''Interior Designer Insights'' header'
+  reading_flow: 'left-to-right across the three columns, top-to-bottom within each.'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'red-orange gradient banner (approx #F0391A) matching the deck-wide header; purple panel sub-headers (approx #6B2C91)'
+  accent_colors: 'bright yellow fill (approx #FFD966) for insight boxes; pale blue fill (approx #D9E8F5) for quote boxes'
+  font_tendencies: 'bold italic white sans-serif banner headline; bold black sans-serif for insight sub-headings; italic sans-serif for quotes'
+  spacing_rhythm: 'three columns of roughly equal width with tight internal stacking; insight boxes stacked with thin gaps'
+  icon_style: 'flat multi-color icon set consistent with page 2 (funnel, handshake, cart, upward-arrow-hand, document)'
+  chart_treatment: 'not applicable - no charts on this slide'
+candidate_block_schemas:
+  - 'icon-insight-box: left-aligned themed icon beside a bold sub-heading and one-line description, yellow fill, stacked in a vertical list'
+  - 'quote-persona-card: circular headshot + name/location + small role icon, paired with a separate pale-blue attributed-quote box beneath'
+family_hints:
+  - 'red banner + purple sub-header structure repeats identically from page 2, confirming a deck-wide header/sub-header block.'
+  - 'yellow insight-box fill is a distinct accent not seen on page 2, may indicate a family variant specifically for ''findings'' panels.'
+  - 'reused flat icon set from page 2 confirms a single icon asset library spans multiple slides.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected - top banner (''PRIMARY RESEARCH: Store Visits + Interviews'') is a plain topic label, not a claim sentence, so relabeled from key-message-banner to slide-title.'

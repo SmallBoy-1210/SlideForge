@@ -1,0 +1,143 @@
+observation_id: obs.strategy-kotak.p017
+source_id: src.strategy-kotak
+page: 17
+slide_archetype: solution-overview
+classification:
+  confidence: 0.76
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Single bordered dashboard-window frame (''Agent facing portal'') showing a greeting, policy-renewals table, KPI stat callouts (Policies Issued, Commission Generated), a PQS-Trend line chart, a score table (CSAT/NPS/etc.), and three supporting info boxes (recommended readings, flagged clients, upcoming birthdays). This is the agent-side counterpart to the customer-facing screens on p014/p015, continuing the same concept-level product demonstration. Unlike p016, this screen has no pointer-line annotation and no multi-frame sequence within itself, so it stays solution-overview rather than ui-wireframe. Corrected pass-1''s top section from key-message-banner to slide-title — ''Agent facing portal'' is a plain topic label, not a claim sentence (pass1-content-mismatch-corrected). Confidence raised slightly from pass-1''s 0.75 after confirming a clean, unambiguous render match.'
+sections:
+  - section_id: sec-title
+    section_name: 'Agent facing portal label'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-left'
+    section_purpose: 'Names which side of the DigiLife ecosystem this screen represents (agent-facing vs. customer-facing).'
+    expected_content_type: 'two-line topic label'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner label: a plain topic/section label, not a complete claim sentence with a so-what.'
+  - section_id: sec-dashboard-frame
+    section_name: 'Agent dashboard window frame'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'full-bleed (qualifier: bordered window frame, below title)'
+    section_purpose: 'Frames the entire agent-portal screen as a single mocked device/browser window containing all the dashboard widgets.'
+    expected_content_type: 'black-bordered rectangular frame containing a greeting header, tables, stats, and a chart'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Zoomed/expanded version of p009''s r2c2 agent-dashboard quadrant.'
+  - section_id: sec-renewals-table
+    section_name: 'Policy renewals due table'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (upper, inside frame)'
+    section_purpose: 'Lists upcoming policy renewals the agent needs to action.'
+    expected_content_type: '2-column table (Policy, Renewals due), placeholder rows (Xx/Yy/Zz)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Row entries are literal placeholder labels (''1. Xx 2. Yy 3. Zz''), not real policy data.'
+  - section_id: sec-kpi-stats
+    section_name: 'Agent performance KPI callouts'
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (upper, inside frame)'
+    section_purpose: 'Surfaces the agent''s headline performance numbers at a glance.'
+    expected_content_type: '2 stat callouts: Policies Issued This Month, Commission Generated'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Both values render as literal ''xx'' placeholder text rather than real figures — a template mockup, not populated data (see quality_flags).'
+  - section_id: sec-pqs-chart
+    section_name: 'PQS Trend line chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (lower, inside frame)'
+    section_purpose: 'Visualizes the agent''s policy-quality-score trend over a 12-month period.'
+    expected_content_type: 'single purple line chart, Month1-Month12 x-axis'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-score-table
+    section_name: 'CSAT/NPS/service-score table'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (lower, inside frame)'
+    section_purpose: 'Tabulates the agent''s customer-experience scores across multiple named metrics.'
+    expected_content_type: '2-column table: metric name (CSAT, Score NPS, Score PE, score FCS, score TTS) + value, with a ''More details'' link'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'All values render as literal ''x'' placeholder text — unpopulated mockup data.'
+  - section_id: sec-recommended-readings
+    section_name: 'Recommended readings & learning box'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (upper, inside frame)'
+    section_purpose: 'Surfaces personalized training/learning content suggestions based on customer feedback.'
+    expected_content_type: 'purple-bordered rounded box, single sentence, no icon'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Lacks a separate header chip and multi-line body that blk.insight-card.001 anatomy expects (single sentence only, plain border) — not linked; flagged as a possible simpler ''dashboard-widget-card'' block if corroborated elsewhere.'
+  - section_id: sec-flagged-clients
+    section_name: 'Flagged clients table'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (center, inside frame)'
+    section_purpose: 'Surfaces clients requiring agent attention along with the reason they were flagged.'
+    expected_content_type: 'pale-blue boxed 2-column table (Particulars, Reasons), currently empty'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Table rows are empty in the source — unpopulated mockup, not evidence of a populated table design.'
+  - section_id: sec-birthdays
+    section_name: 'Today & upcoming client events box'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (lower, inside frame)'
+    section_purpose: 'Reminds the agent of relationship-building opportunities (birthdays, events) for their client book.'
+    expected_content_type: 'pink-bordered rounded box, single sentence, no icon'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same simpler card anatomy as sec-recommended-readings — not linked to blk.insight-card.001 for the same reason.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: title | full-bleed bordered frame: greeting + renewals table (left) | KPI stats + PQS trend chart (center) | score table (center-right) | recommended-readings/flagged-clients/birthdays boxes (right column)'
+  reading_flow: 'title -> dashboard frame: greeting/renewals -> KPI stats + trend chart -> score table -> right-column info boxes'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#6B2C91 (purple avatar circle)'
+    - '#8E44AD (purple PQS-trend line-chart stroke)'
+    - '#1B3A6B (navy body text, ''Hi'' greeting)'
+    - '#F6D9EA (pale pink ''Today & Upcoming B''days'' box)'
+    - '#D8E8F5 (pale blue ''Flagged Clients'' box)'
+    - '#000000 (dashboard frame border)'
+  fonts: 'consistent in-app sans-serif; bold black ''Hi'' greeting and table headers; regular-weight table body text.'
+  spacing_rhythm: 'dashboard-native grid spacing inside a single bordered device/window frame; the ''Agent facing portal'' title sits outside the frame at native poster-page scale, unlike the frame''s internal type.'
+  icon_style: 'hamburger menu glyph; otherwise no decorative icons — mostly text/table/chart widgets.'
+  chart_treatments: 'single purple line chart (''PQS Trend'') across a 12-month axis; all numeric KPI values render as literal ''xx''/''x'' placeholders rather than real figures (see quality_flags).'
+candidate_block_schemas:
+  - 'Bordered dashboard-widget card (single sentence in a solid-border rounded rectangle, no icon, no separate header chip) used for ''Recommended Readings'' and ''Today & Upcoming B''days'' — a simpler cousin of blk.insight-card.001 but missing the header-chip/multi-line-body anatomy that block requires; flagged as a possible new lightweight block if corroborated.'
+family_hints:
+  - 'Same product-UI register as p014-016; zoomed expansion of p009''s r2c2 agent-dashboard quadrant. A single bordered frame with no annotation/multi-screen sequence keeps this instance in solution-overview rather than ui-wireframe, unlike p016.'
+quality_flags:
+  - dense
+  - source-text-overlap
+  - incomplete-placeholder-content
+  - pass1-content-mismatch-corrected

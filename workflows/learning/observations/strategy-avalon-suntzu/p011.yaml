@@ -1,0 +1,88 @@
+observation_id: obs.strategy-avalon-suntzu.p011
+source_id: src.strategy-avalon-suntzu
+page: 11
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  secondary_archetype: market-sizing
+  rationale: 'Verified against render. Under "KEY SEGMENTS ANALYSIS" nav tab. Direct continuation of p10''s template: left half details Surgical Instruments & Appliances sub-segments, right half Patient Aids & Others sub-segments, each with a labeled category list and a bottom-up stacked bar chart (2014/2020/2026) with growth-rate and share callouts. Kept as diagnosis with market-sizing secondary, consistent with p9/p10 for the same recurring hybrid reasoning (bottom-up USD buildup + CAGR figures per segment).'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Key Segments Analysis" active; Avalon Consulting logo at the far right.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red, logo at the right end'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-segment3-list
+    section_name: 'Surgical instruments & appliances sub-segment list'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half, upper third'
+    section_purpose: 'Enumerate the sub-segments and product categories that make up the Surgical Instruments & Appliances segment.'
+    expected_content_type: 'numbered red header chip ("3 Surgical Instruments & appliances...") over 5 rows, each a solid-color label chip paired with a dashed-border description box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+  - section_id: sec-segment3-chart
+    section_name: 'Surgical instruments & appliances growth chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half, lower two-thirds'
+    section_purpose: 'Show the Surgical Instruments segment (the industry''s largest, 34% share in 2020) growing from 2014 to a 2026 projection, broken into 5 sub-segment stacks, with its share and CAGR called out.'
+    expected_content_type: '3-bar stacked chart with in-bar value labels, 2 growth-rate ovals, and 1 arrow-linked red speech-bubble callout stating 2020 share % and CAGR'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    quality_flags: []
+  - section_id: sec-segment4-list
+    section_name: 'Patient aids & others sub-segment list'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half, upper third'
+    section_purpose: 'Enumerate the sub-segments and product categories that make up the Patient Aids & Others segment.'
+    expected_content_type: 'numbered red header chip ("4 Patient Aids & Others...") over 3 rows, each a solid-color label chip paired with a dashed-border description box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+  - section_id: sec-segment4-chart
+    section_name: 'Patient aids & others growth chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half, lower two-thirds'
+    section_purpose: 'Show the Patient Aids & Others segment (the industry''s fastest-growing, 16% share in 2020) growing from 2014 to a 2026 projection, broken into 3 sub-segment stacks, with its share and CAGR called out.'
+    expected_content_type: '3-bar stacked chart with in-bar value labels, 2 growth-rate ovals, and 1 arrow-linked red speech-bubble callout stating 2020 share % and CAGR'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip with logo at right end. Below, a vertical divider splits the canvas into mirrored left/right halves, each: numbered red header chip + sub-segment list (upper third), stacked bar chart with growth annotations (lower two-thirds).'
+  reading_flow: 'Nav strip, then left half top-to-bottom (list -> chart), then right half top-to-bottom (list -> chart) - identical mirrored two-panel reading order to p10.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red numbered header chips, nav-strip active tab, speech-bubble callouts)'
+    - 'brown-to-tan gradient (segment-3 label chips and bar-chart stacks: #6B3A1E, #B5651D, #E8A87C, #F5D5B8, #FBE7D6)'
+    - '#7A3D14, #C1651B, #F0C199 (segment-4 label chips and bar-chart stacks)'
+  font_tendencies: 'Bold white sans-serif on red numbered chips; bold white/dark sans-serif on colored label chips; regular sans-serif for dashed-box descriptions and chart data labels; bold text for percentages inside callout bubbles.'
+  spacing_rhythm: 'Strict mirrored two-column grid split by a vertical dashed rule; dashed-border description boxes aligned to their label chip; repeated growth-oval + arrow + speech-bubble annotation motif identical to p9/p10. Left-chart legend runs to a 5th item that clips/overlaps the bottom red footer bar - a minor layout overflow.'
+  icon_style: 'No icons - identical icon-less color-chip label convention as p10.'
+  chart_treatments: 'Two stacked bar charts (2014/2020/2026) with in-bar values, growth-rate ovals, and arrow-linked speech-bubble callouts - the same chart+annotation grammar reused a third time in this deck (p9, p10, p11).'
+candidate_block_schemas: []
+family_hints:
+  - 'Third consecutive slide (p9-p11) reusing the identical "numbered header + label-list + annotated stacked bar" master for segment deep-dives - strong, confident evidence of a deck-level reusable template rather than a one-off.'
+  - 'Left-side chart legend text overlapping/clipping the bottom red footer bar is a minor production defect (content overflow), not a design pattern - noted for completeness, not as a family cue.'
+quality_flags: []

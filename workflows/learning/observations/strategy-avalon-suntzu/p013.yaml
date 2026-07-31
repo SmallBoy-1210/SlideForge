@@ -1,0 +1,77 @@
+observation_id: obs.strategy-avalon-suntzu.p013
+source_id: src.strategy-avalon-suntzu
+page: 13
+slide_archetype: process
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Detailed methodology slide showing step-by-step process for evaluating segments. Signals: explains a mechanism/flow with numbered sequential steps and chevron connectors (evaluation metrics → assigning weights → forming subsegment → developing heatmaps → calculating scores → decision). A process explaining how analysis was conducted.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Key Segments Analysis" active; Avalon Consulting logo at the far right.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red, logo at the right end'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-methodology-chevron
+    section_name: 'Segment-evaluation methodology steps'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: 'top-band, below nav'
+    section_purpose: 'Lay out the 7-step methodology used to score and decide on sub-segments, from defining evaluation metrics through to the final segment decision.'
+    expected_content_type: '7-segment red chevron strip, all segments equal weight/color (no single active tab), one short stage label each'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Visually similar to the deck-navigation-tab chevron strip above it but functionally distinct: no segment is "active"/highlighted, and it labels methodology stages rather than deck sections - kept as its own phase-row section rather than merged with sec-nav-strip.'
+  - section_id: sec-metrics-tree
+    section_name: 'Six evaluation metrics decomposition'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'center, upper two-thirds'
+    section_purpose: 'Decompose the "6 Evaluation Metrics" root into the six weighted criteria used to score sub-segments, each with its rationale and assigned weight.'
+    expected_content_type: '1 root box ("6 Evaluation Metrics") branching via straight connector lines into 6 purple-bordered criterion boxes, each with a dashed-border rationale sentence below and a red weight-percentage badge beneath that'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.issue-tree.001
+    section_specific_rules:
+      - 'Third corpus occurrence for this block within this single deck (after the textbook 3-branch tree on p8 and the nested-ellipse 3-branch variant on p12), here extended to 6 first-level branches with zero further sub-branch nesting (elaboration text substitutes for a sub-branch level) - worth widening the block''s branch_count parameter range on synthesis.'
+  - section_id: sec-scoring-steps
+    section_name: 'Scoring-to-decision step sequence'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'bottom third'
+    section_purpose: 'Explain how weighted criterion scores become heatmap ratings, then a final weighted score, then a Yes/No/Maybe segment decision.'
+    expected_content_type: '3 stacked rows, each a red label box + arrow connector + dashed-border explanation (heatmap color-scale legend, YES/No/Maybe scoring thresholds, probability-conversion formula)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: deck nav strip, then a second full-width 7-stage methodology chevron strip. Center: root-and-branches metrics tree spanning most of the width, each branch column carrying a rationale line and weight badge. Bottom: 3 stacked label+arrow+explanation rows walking through heatmap scoring to final decision.'
+  reading_flow: 'Nav strip, methodology chevron (left to right), then metrics tree (root down to 6 branches, left to right), then the 3 bottom rows top to bottom.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red chevron strips, weight badges, section labels)'
+    - '#5B2C82 (purple borders on the 6 metric boxes and root box)'
+    - 'green-to-red gradient (heatmap favorability scale, 10 down to 1)'
+    - '#000000 with green/red/orange inline emphasis (YES/No/Maybe decision text)'
+  font_tendencies: 'Bold red sans-serif for chevron labels and criterion headings; bold purple-outlined boxes for the root/branch nodes; regular sans-serif for rationale and explanation text; bold colored inline text (green YES, red No, orange maybe) within the bottom explanation rows.'
+  spacing_rhythm: 'Even 6-column grid under the metrics tree with consistent box/description/badge stacking per column; 3 evenly stacked label-arrow-explanation rows at the bottom, each full width.'
+  icon_style: 'No icons - purely text, chevron, and connector-line based.'
+  chart_treatments: 'One inline color-gradient scale bar (heatmap legend, 10-to-1) substituting for a chart; no bar/line/pie charts on this slide.'
+candidate_block_schemas: []
+family_hints:
+  - 'Purple-bordered box style for the metrics tree differs from the red/blue/grey box coloring used in the issue tree on p8 - a distinct sub-palette applied to the same tree-decomposition device, worth noting for family variant clustering.'
+  - 'Label+arrow+dashed-explanation row (bottom third) reuses the same red-label-box-plus-arrow motif seen in the scenario/impact panels on p7, suggesting a deck-wide convention for "label leads into explanation" rows.'
+quality_flags: []

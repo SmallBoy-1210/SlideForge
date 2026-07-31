@@ -1,0 +1,143 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p005
+source_id: src.marketing-asian-paints-canvas-2020
+page: 5
+slide_archetype: implementation
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Labeled ''SHORT TERM IMPLEMENTATION (POINT 1 CONT.)'' showing granular execution details. Presents app feature breakdown: Forum for Collaboration with reward mechanics, product page flow, monthly contests, influencer content, support infrastructure, and KPIs (DAU/MAU, ARPU). Detailed tactical implementation of the DIY-in-app strategy, confirmed by render.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Short Term Implementation title'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-left
+    section_purpose: 'Names the slide''s topic and its continuation status.'
+    expected_content_type: 'Two-tone all-caps title ''SHORT TERM IMPLEMENTATION (POINT 1 CONT.)'''
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The second title line is partially obscured by the overlapping red numbered step-badge circle -- the same z-order layering glitch seen on p003.'
+  - section_id: sec-step2-forum
+    section_name: 'Forum for Collaboration step'
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: top-left
+    section_purpose: 'Details the second app-feature pillar: a social forum for DIY collaboration.'
+    expected_content_type: 'Green numbered ''2'' tag + ''Forum for collaboration (DIY Corner)'' label + adjoining 4-bullet description box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Continues the numbered step sequence begun on p004 (step 1 = Product Purchases).'
+  - section_id: sec-app-mockup-flow
+    section_name: 'DIY Corner app screen mockups'
+    section_archetype: product-mockup
+    parent_slide_archetype: implementation
+    relative_position: left-center
+    section_purpose: 'Shows the actual in-app screens implementing the Forum for Collaboration feature.'
+    expected_content_type: 'Phone-frame screenshot of a ''DIY Corner'' social feed screen, plus a second ''PRODUCTS'' shopping/tutorial screen, connected by a curved arrow'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-mockup-annotation
+    section_name: 'Screen-flow annotation'
+    section_archetype: annotation-layer
+    parent_slide_archetype: implementation
+    relative_position: left-center
+    section_purpose: 'Explains the interaction that moves the user from the DIY Corner feed to the products screen.'
+    expected_content_type: '''On Clicking the DIY Icon...'' caption plus a connecting arrow between the two mockup screens'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-reward-mechanics-note
+    section_name: 'Reward points explanation'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: bottom-left
+    section_purpose: 'Explains how the reward-points mechanic works within the forum feature.'
+    expected_content_type: 'Red rounded box, prose paragraph'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-app-kpis
+    section_name: 'App performance KPIs'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: bottom-left
+    section_purpose: 'Defines the metrics that will be used to evaluate the app feature''s success.'
+    expected_content_type: 'Purple box, numbered list of 3 metric names (DAU/MAU, ARPU, Avg. Screen time), no filled-in values'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-contest-mockup
+    section_name: 'Monthly Contest app mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: implementation
+    relative_position: center
+    section_purpose: 'Shows the in-app UI for the monthly DIY contest feature.'
+    expected_content_type: 'Phone-frame screenshot with trophy icon, ''THEME OF THE MONTH'' label, and ranked 1st/2nd/3rd entries with thumbnails'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-contest-rationale
+    section_name: 'Monthly Contests rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: center-right
+    section_purpose: 'Explains the monthly-contest and regional-influencer-video mechanics driving the contest feature.'
+    expected_content_type: 'Black-bordered box, ''Monthly Contests'' + ''Regional Influencer DIY Videos'' bold sub-headers with bullets'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-engagement-flow
+    section_name: 'Engagement logic flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: center-right
+    section_purpose: 'Shows how inspiration and active engagement combine to produce new and returning DIY users.'
+    expected_content_type: 'Two orange ovals (''Content for Inspiration'' + ''Active user engagement'') joined by a plus glyph and an equals glyph into two blue outcome boxes'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-step3-support
+    section_name: 'Support step'
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: right
+    section_purpose: 'Details the third app-feature pillar: customer support infrastructure.'
+    expected_content_type: 'Green numbered ''3'' tag + ''Support'' label + description paragraph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-support-features
+    section_name: 'Support feature cards'
+    section_archetype: insight-card
+    parent_slide_archetype: implementation
+    relative_position: right
+    section_purpose: 'Lists the concrete support mechanisms offered to DIY users.'
+    expected_content_type: 'Icon + heading + short caption, repeated for 3 features (Video Tutorials, Live Customer Support in Vernacular Language, AR Design Support)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: partially-obscured title behind a red numbered badge. Left side: a phone-mockup pair (DIY Corner feed screen + Products/tutorial screen) linked by a curved annotation arrow, with a red reward-mechanics box and a purple KPI box stacked beneath. Center: a second phone mockup (Monthly Contest UI) with a bordered rationale box above it and a two-oval engagement-logic flow to its right. Right side: a green numbered ''3 Support'' tag with description box, above a row of three icon-illustrated feature cards.'
+  reading_flow: 'Left-to-right, top-to-bottom across three loose columns: app-mockup/reward/KPI column, then contest-mockup/engagement-flow column, then support-step/feature-cards column.'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#1B9E6B green (numbered step tags)', '#E94B4B red (reward box, contest UI splash)', '#4A2E6E purple (KPI box)', '#F2994A orange (feature-tree boxes, engagement ovals)', '#2D9CDB blue (engagement outcome boxes)']
+  font_tendencies: 'Sans-serif; bold white headers on solid tag/box fills; plain black body bullets and captions; the phone-mockup screens use the app''s own in-product typography (rounded sans, brand-red accents).'
+  spacing_rhythm: 'Very tightly packed with little consistent gutter; multiple unrelated content blocks abut directly without a shared grid.'
+  icon_style: 'Flat colored-circle numbered step badges (2, 3); simple line/flat icons inside the three feature cards (play button, two-person chat, AR device); a trophy icon on the contest-mockup splash background.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Phone-frame product mockup showing an in-app screen, paired with a second mockup and a connecting annotation arrow to depict a screen-flow'
+  - 'Numbered circular step-tag (matches p004''s green ''1 Product Purchases'' tag) prefixing an implementation-step box'
+  - 'Icon + heading + caption card repeated in a horizontal row (3x) for supporting feature call-outs'
+family_hints:
+  - 'Green numbered circular tags continue the step-numbering system introduced on p004 (steps 1-3 of the same App-feature sequence).'
+  - 'Phone-frame mockups with in-app UI chrome recur as this slide''s dominant evidence device, distinct from the illustration/photo evidence used elsewhere in the deck.'
+  - 'Same title-obscured-by-overlapping-element rendering quirk as p003.'
+quality_flags: []

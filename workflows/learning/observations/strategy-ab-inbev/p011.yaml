@@ -1,0 +1,95 @@
+observation_id: obs.strategy-ab-inbev.p011
+source_id: src.strategy-ab-inbev
+page: 11
+slide_archetype: financial-projection
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.92
+  rationale: 'Verified against render: cost-structure pie charts (marketing, COGS, R&D), a per-product profitability table, a 5-year profit-projection bar chart annotated with 20% CAGR, a revenue-mix pie chart, and a 5-year YoY profitability table (revenue through operating margin %). Multi-year projection + margin math confirms `financial-projection` unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: top-band
+    section_purpose: 'Name the slide as the financials summary.'
+    expected_content_type: 'short bold title text + company logo'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain topic label ("FINANCIALS"), no claim sentence — slide-title, not key-message-banner.'
+  - section_id: sec-cost-breakdown-pies
+    section_name: 'Marketing / COGS / R&D cost-breakdown pies'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-left (two-thirds width)'
+    section_purpose: 'Break down the composition of three cost categories (marketing, COGS, R&D) into their driver percentages.'
+    expected_content_type: '3 pie charts, each with 3-4 slices and callout labels on leader lines'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Callout boxes with leader lines label each slice — retain as chart annotation, not a separate section.'
+  - section_id: sec-product-profitability-table
+    section_name: 'Product profitability estimate table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: top-right
+    section_purpose: 'Show current-year revenue, cost lines, and operating profit per product variant (Green Beats, Beats Zero, Beats Lite) plus totals.'
+    expected_content_type: 'table: 7 row labels x 4 columns (3 products + total), INR-million values'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 tagged this stat-cluster; corrected to evidence-block — it is a labeled data table, not oversized standalone numerals.'
+      - 'Alternating lavender/white row shading with a bold red header row; recurs in sec-yoy-profitability-table below and warrants a shared table-treatment note in shared-tokens.'
+  - section_id: sec-profit-projection-chart
+    section_name: 'Profit projection and revenue mix'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-left (two-thirds width)'
+    section_purpose: 'Show 5-year profit growth at 20% CAGR and the current revenue split across the three product variants.'
+    expected_content_type: 'bar chart (Year 1-5) with an ascending CAGR arrow annotation + adjacent pie chart (3-way revenue split)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Dashed red border distinguishes this box from the solid-border cost-breakdown box above — a family-level box-style distinction worth tracking.'
+      - 'CAGR 20% callout with a diagonal arrow overlay is a chart annotation tied to this section, not a standalone annotation-layer section.'
+  - section_id: sec-yoy-profitability-table
+    section_name: 'YoY profitability projection table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: bottom-right
+    section_purpose: 'Project revenue, cost lines, operating profit, and operating margin % across Years 1-5.'
+    expected_content_type: 'table: 7 row labels x 5 year columns, INR-million values + a percentage row'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 tagged this stat-cluster; corrected to evidence-block — same alternating-row financial-table idiom as sec-product-profitability-table.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: red title bar with ABInBev logo; body in 2x2 quadrants: top-left solid-border box (3 cost-breakdown pies), top-right (profitability table), bottom-left dashed-border box (profit bar chart + revenue pie), bottom-right (YoY table)'
+  reading_flow: 'top band, then left-to-right top row (cost pies then profitability table), then left-to-right bottom row (profit/revenue charts then YoY table)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    title_red: '#C0272D'
+    table_header_red: '#C0272D'
+    table_stripe_lavender: '#D6D3F0'
+    pie_yellow: '#F5C518'
+    pie_orange: '#E08A3C'
+    pie_brick_red: '#C0392B'
+    pie_dark_green: '#3D5C2E'
+  typography: 'Sans-serif throughout; bold dark-grey chart titles; bold red table headers with white text; regular black table body text.'
+  spacing_rhythm: '2x2 quadrant layout; top box solid-border, bottom box dashed-border — a deliberate visual distinction between the two box groups.'
+  icon_style: 'None — page is chart/table-led with no icons or illustrations.'
+  chart_treatments: '3 pie charts with slice-label callout boxes on leader lines; 1 vertical bar chart (Year 1-5) with a diagonal CAGR-arrow annotation; 1 pie chart (revenue mix); 2 dense financial tables with alternating lavender/white row shading and bold red header rows.'
+candidate_block_schemas:
+  - 'Recurring striped financial-summary table (bold red header row, alternating lavender/white body rows, right-aligned INR-million figures) appears twice on this page and is likely to recur in the appendix financial pages later in this deck — no existing block schema matches; worth a name once corroborated further.'
+family_hints:
+  - 'Solid-border box (cost pies) vs. dashed-border box (profit/revenue charts) on the same slide is a deliberate grouping convention, distinct from the dashed=emphasis rule noted for blk.insight-card.001 in other decks — here dashed appears to mark the projection/forward-looking group vs. the descriptive/breakdown group.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: top-right and bottom-right sections were tagged stat-cluster but are dense multi-column tables — corrected to evidence-block'

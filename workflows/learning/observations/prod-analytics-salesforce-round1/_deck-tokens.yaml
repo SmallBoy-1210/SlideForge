@@ -1,0 +1,216 @@
+source_id: src.prod-analytics-salesforce-round1
+deck_token_record_id: tokens.prod-analytics-salesforce-round1
+deck_label: "Futureforce Case Challenge — Team Prodwizz (IIM Lucknow), Salesforce Health Cloud
+  post-discharge case, Round 1 submission"
+pages_total: 5
+pages_sampled: [1, 2, 3, 4, 5]
+sampling_note: >
+  Full-deck coverage (all 5 pages read, not a subsample): title/team-intro (p1), and all four
+  dense infographic content pages (Problem Statement & Healthcare Market Landscape p2, Patient
+  Journeys p3, Our Solution p4, KPIs & References p5). This is the shortest of the three
+  Salesforce rounds and was read in its entirety.
+
+lineage_group: prod-analytics-salesforce (round1, round2, round3)
+lineage_note: >
+  See lineage_assessment block at the end of this file for full evidence and verdict. Short
+  version: this round is CONFIRMED same-team origin as round2/round3 (identical team name
+  "Team Prodwizz", identical three named members, identical institute "IIM LUCKNOW", identical
+  mascot/logo lockup, and verbatim-identical topline market stats and primary-research
+  percentages reused in round2 p2). Round1's visual system is a materially earlier iteration,
+  however: round2 replaces its breadcrumb device, its flagship solution concept/name, and its
+  page count wholesale (see round2's file for the delta).
+
+watermark_note: >
+  No "Crack Tank" distributor mark observed on any of the 5 sampled pages, including full-bleed
+  areas and page corners. Manifest quality_flags already list [watermark-stripped] (text-layer
+  operator removed by dewatermark.py); unlike some other Compendium decks, no raster-baked
+  residual mark survived here. Nothing in this file is watermark-derived.
+
+color_system:
+  primary:
+    hex_approx: "#1B90FF"
+    name: "Salesforce blue"
+    usage: >
+      Bold slide-title text on every page ("Futureforce Case Challenge" p1, "Problem Statement
+      & Healthcare Market Landscape" p2, "Patient Journeys" p3, "Our Solution" p4, "Key
+      Performance Indicators & References" p5); the deck adopts the analysed company's own
+      brand blue as its primary color rather than an independent team color (see
+      competition_vs_team_brand_split below).
+    seen_on: [1, 2, 3, 4, 5]
+  secondary:
+    hex_approx: "#0B2E58"
+    name: "dark navy"
+    usage: >
+      Section-banner fill bars ("Overview of the Problem Statement" p2, "Pain Point Themes" p2,
+      "Primary Research" / "Secondary Research" p2, table header rows p4-p5), bold navy body
+      headings ("Team Prodwizz" p1, persona names), and the solid-filled "current stage" pill in
+      the bottom breadcrumb row.
+    seen_on: [1, 2, 3, 4, 5]
+  accent_colors:
+    - { hex_approx: "#4FC3F7", name: "light/sky blue", usage: "large bold numerals for every stat callout ($3.6T+, 20%, 3.6 mil, 8%, 41%, 50% on p2; RICE-score figures on p4; metric headline numbers on p5) — the deck's single most repeated accent, used exclusively for data/emphasis, never for body copy", seen_on: [2, 3, 4, 5] }
+    - { hex_approx: "#E74C3C on #FADBD8", name: "red-on-pink alert", usage: "the 6-chip 'Pain Point Themes' grid (p2) and the two red-bordered 'Pain points' callout boxes per persona (p3) — the deck's only non-blue structural color, reserved for problem/pain framing", seen_on: [2, 3] }
+    - { hex_approx: "purple #7B4FA0 radial + mixed flat-icon colors", name: "mascot backdrop + bot-flow icon colors", usage: "the purple circular backdrop behind the Astro-doctor mascot on the title page, and a row of mismatched flat-icon colors (grey/orange/green/purple) labeling the 'Bot Reminder / Mood Tracking / AI Agent Flow' icon row on p4 — decorative/illustrative, not part of the structural palette", seen_on: [1, 4] }
+  background_strategy: >
+    Uniform plain-white canvas on every page; structure is carried entirely by dashed-outline
+    black-border rectangles that group content into panels (a container motif, not color
+    blocking), plus solid navy/blue banner bars for section labels. No full-bleed color slides
+    anywhere in this round (contrast with round3's business-model/GTM pages, which stay on the
+    same white canvas throughout too — this is a stable trait across all 3 rounds).
+  accent_usage_pattern: >
+    Sky-blue is used exclusively for numeric/data emphasis (stat callouts, RICE scores), never
+    for headings or body text; navy is reserved for structural chrome (banners, table headers,
+    the "current" breadcrumb pill); red/pink is reserved exclusively for problem/pain-point
+    framing, never for solution or positive content. This three-way separation (blue=data,
+    navy=structure, red=problem) is applied consistently across all 5 pages.
+  competition_vs_team_brand_split: >
+    This is a company-brand-adoption deck: "Futureforce Case Challenge" is Salesforce's own
+    case-competition program, and the solution pitched is explicitly built on Salesforce
+    products (Einstein, Agentforce, MuleSoft, FHIR, Service Cloud, Customer 360 — all shown as
+    branded logo chips on p4). The team's own identity is minimal: a team name ("Team
+    Prodwizz"), three member names, and an "IIM LUCKNOW" wordmark/crest — everything else
+    (blue/navy palette, the Astro mascot dressed as a doctor, the "salesforce" cloud wordmark
+    present top-right on every page) is Salesforce's own brand system, not an independently
+    designed team template. This should be modeled as family-override material keyed to
+    "Salesforce / Futureforce Case Challenge," not folded into generic shared tokens.
+
+typography:
+  family_guess: >
+    Generic corporate sans throughout (Salesforce-Sans/Arial/Calibri-class); no serif observed.
+    Bold blue for titles, bold navy for banner labels and stat captions, regular black for body
+    bullets.
+  weight_size_hierarchy: >
+    Large bold blue slide title > bold black regular-weight subtitle sentence directly beneath
+    it > bold white caps on navy section-banner bars > large bold sky-blue numerals for stats >
+    bold navy sub-heading labels > regular black body/bullet text > small caption text under
+    icons.
+  action_title_style: >
+    Titles are topic labels, not so-what sentences ("Problem Statement & Healthcare Market
+    Landscape", "Patient Journeys", "Our Solution", "Key Performance Indicators & References");
+    each is immediately followed by a one-line descriptive subtitle in regular black weight that
+    carries the "what this page is for" framing (e.g. "Deep diving into the US Healthcare
+    Market, exploring spends, contribution, challenges, etc.").
+  label_style: >
+    Bold white caps on solid navy or navy-gradient banner bars for every section/sub-section
+    header; bold sky-blue numerals paired with small black caption sentences for every stat
+    callout.
+  text_density: >
+    Extremely dense — every content page (p2-p5) tiles 3-6 dashed-bordered sub-panels onto a
+    single slide (research stats, pain-point themes, journey icons, persona cards, RICE tables,
+    tool-integration logos, references list) with minimal prose; bullets and captions are short
+    and fragment-like throughout.
+  seen_on: [1, 2, 3, 4, 5]
+
+spacing_structure:
+  margin_discipline: >
+    Slim, consistent outer margins on every content page; a horizontal navy-to-blue gradient
+    rule sits directly under the title/subtitle block on every page (p2-p5), and the
+    salesforce/IIM-Lucknow logo lockup occupies the same top-right corner on every page
+    including the title.
+  grid_tendency: >
+    No single repeating column grid; panels are individually wrapped in dashed black-line
+    rectangles and tiled 2-6 across depending on content (6-across stat row on p2, 3-column
+    persona row on p3, 3-column solution/integration/prioritisation split on p4, 4-column KPI
+    grid on p5).
+  alignment_rigor: >
+    High for the recurring chrome (title/subtitle/gradient-rule position, breadcrumb row,
+    page-number badge) but individual dashed-box panel sizing is ad hoc per page, fitted to
+    content rather than snapped to a shared grid — a "hand-assembled infographic" character.
+  whitespace_character: >
+    Low on every content page (p2-p5) — dense infographic tiling leaves little breathing room.
+    The title page (p1) is the only spacious page, with a large blank left/upper-left field
+    balanced against the mascot illustration on the right.
+  wayfinding: >
+    A 4-stage rounded-pill breadcrumb ("Market Overview / Pain Points & Patient Journey /
+    Solutions & Roadmap / KPIs & References") runs along the bottom of every content page, with
+    the current stage shown as a solid navy-filled pill against pale-blue-outline pills for the
+    others; a small solid-navy circular page-number badge ("01".."04") sits in the bottom-right
+    corner of every content page. This pill-row device is unique to round1 — both round2 and
+    round3 replace it with a longer arrow-chevron ribbon (see those files).
+  seen_on: [1, 2, 3, 4, 5]
+
+iconography:
+  style: >
+    Mixed: (a) simple line icons inside solid sky-blue circles for the patient-journey flow
+    (calendar, clipboard, cup, stethoscope, diagnostics table, walking figure — p3); (b) a
+    dumbbell/bowtie diagram pairing two blue circles with a connecting bar and percentage labels
+    for the "Causes of Readmission" chart (p2); (c) colorful flat multicolor icons (grey/orange/
+    green/purple) for the bot-flow interaction row (p4); (d) official brand-product logos
+    (Einstein, Agentforce, MuleSoft, FHIR, Salesforce Service Cloud, Customer 360, GoodRx,
+    EDAMAM, FDA) reused verbatim from Salesforce's own marketing materials, not deck-authored.
+  source_guess: >
+    Line icons in circles read as a generic Noun-Project-class library; the colorful bot-flow
+    icons read as a downloaded flat-icon pack (Flaticon/Icons8-class); the brand-product logos
+    are Salesforce's own official assets, not corpus/deck-original.
+  usage_pattern: >
+    Icons are functional 1:1 labels for a specific journey step, tool, or process stage — never
+    purely decorative. The dashed-rectangle container is the deck's dominant structural device,
+    used more heavily throughout than any individual icon style.
+  seen_on: [1, 3, 4]
+
+chart_treatment:
+  chart_types_seen:
+    - "dumbbell/bowtie percentage-pair diagram (p2, 'Causes of Readmission After Treatment'): five rows each pairing two blue circles (cause % and outcome %) with a connecting bar and an arrow to a plain-text outcome label — no axis, no legend"
+    - "RICE-framework prioritisation data table (p4, 'Solution Prioritisation'): 7 features scored on Reach/Impact/Confidence/Effort with a computed RICE Score column"
+    - "horizontal double-headed arrow roadmap banner (p4, 'Roadmap'): 4 icon-labeled milestones spanning 'Immediate P0' to 'Long-term P3' with month-range captions — a static banner, not a plotted/scaled timeline chart"
+    - "no traditional bar/line/pie/donut chart, and no plotted Gantt timeline, appears anywhere in this round (contrast with round2/round3, which introduce a genuine plotted Gantt-style roadmap chart)"
+  labeling_style: >
+    Direct large-numeral callouts (percentages, dollar figures, counts) dominate over any
+    plotted-chart labeling; the p2 bowtie diagram labels each circle in-place with its
+    percentage, no legend or axis anywhere in the round.
+  color_usage_in_data: >
+    Sky-blue is used for every stat numeral and every bowtie-diagram circle regardless of
+    valence (no red/green semantic coding for good/bad performance in this round — that
+    convention is introduced later, in round2's Key Metrics page).
+  annotation_habits: >
+    Minimal annotation beyond the bowtie diagram's built-in cause-to-outcome arrow; the RICE
+    table and roadmap banner are self-labeling with no added callout text.
+  seen_on: [2, 4]
+
+consistency_score: 0.85
+consistency_rationale: >
+  Strong repeating chrome across all 4 interior content pages: identical gradient title-rule,
+  identical dashed-box "container" construction kit, identical 4-stage pill breadcrumb +
+  circular page-number badge, and a stable blue/navy/red-accent palette applied with a
+  consistent semantic split (blue=data, navy=structure, red=problem) throughout. Deductions
+  for: (a) icon style is not unified — custom line-icons-in-circles, a downloaded flat-icon
+  pack, and official third-party brand logos all appear side by side on p3-p4 with no attempt
+  to harmonize them; (b) panel sizing inside the dashed-box system is ad hoc per page rather
+  than snapping to one shared grid, so panel count and density vary page to page; (c) the round
+  ends abruptly on a references page with no dedicated closing slide, unlike round3.
+
+character_sketch: >
+  A dense, Salesforce-brand-wrapped infographic deck for a case-competition submission, built
+  almost entirely from dashed-outline container panels tiled onto a plain white canvas. Every
+  content page opens with a bold blue title, a black subtitle sentence, and a navy-to-blue
+  gradient rule, then closes with a 4-stage pill breadcrumb and a circular page-number badge —
+  strong positional anchoring despite very high content density (4-6 sub-panels per page).
+  Sky-blue numerals carry all data emphasis, navy carries all structural chrome, and red/pink is
+  reserved exclusively for problem-framing content; there is no plotted chart type in this
+  round, only a dumbbell-style percentage-pair diagram, a RICE-framework table, and a static
+  roadmap banner. Institution-specific/family-override material: the entire blue/navy palette,
+  the Astro-doctor mascot, and the constellation of official Salesforce product logos (Einstein,
+  Agentforce, MuleSoft, FHIR, Service Cloud, Customer 360) are Salesforce's own case-competition
+  brand system adopted wholesale by the team, not an independently designed template — this
+  should be modeled as a family override keyed to "Salesforce / Futureforce Case Challenge,"
+  not folded into generic shared tokens.
+
+lineage_assessment:
+  verdict: "SAME TEAM, EARLIER DESIGN ITERATION — confirmed, not refuted"
+  confidence: high
+  content_identity_evidence:
+    - "Identical team name 'Team Prodwizz', identical three named members (Aditya Bhatnagar, Bhoomika Yadav, Kshitij Bhardwaj, in the same listed order) and identical institute 'IIM LUCKNOW' on the title slide of all three rounds (round1 p1, round2 p1, round3 p1)."
+    - "Verbatim-identical topline market-landscape stat block reused in round2 p2 word-for-word and number-for-number: '$3.6T+ / 20% / 3.6 mil / 8% / 41% / 50%' with matching captions ('Avg. annual spend in healthcare industry', 'spent out of the total US GDP', etc.) — round2 did not re-derive these figures, it copied them from round1."
+    - "Verbatim-identical primary-research figures ('36% Never receive personalised follow-ups', '94% Rely on manual means to track meds', '65% Feel meds stockout alerts are helpful') reused in round2 p2; two of the three (94%, 65%) persist even into round3 p2, anchoring all three rounds to the same underlying primary-research source."
+    - "The same 12-step patient-journey icon-flow diagram (Appointment > Pre-Visit Intake > ... > Ongoing Care Management) and the same six pain-point captions verbatim (e.g. 'Copay/PA surprises; providers lack abandonment data') reappear as round2/round3's 'Current Patient Journey and Pain Points' page, essentially unchanged from this round's p3 top section."
+    - "The primary persona 'Andrew' (68-year-old, heart-related discharge, struggles with paper instructions and medication timing) is carried forward by name and biography into round2/round3's persona pages, even though this round's Andrew card uses a different stock photo and a different bio-sentence set than the later rounds'."
+  design_relationship_to_round2: >
+    Not a simple polish — round2 replaces this round's wayfinding device (4-stage pill
+    breadcrumb -> 9-stage arrow-chevron ribbon), replaces the flagship solution's name and
+    central visual metaphor entirely ("Discharge Coach" hexagon-tile feature grid -> "Dr. Astro"
+    humanoid-robot mascot with satellite integration bubbles), adds individual team-member
+    headshot photos to the title slide (absent here), and more than doubles page count (5 -> 11)
+    by introducing whole content types this round never has (a technical n8n workflow
+    flowchart, phone-mockup wireframes, a compliance/audit-trail diagram). Given the scale of
+    that visual and structural change, round1-to-round2 reads as the same team performing a
+    substantial deck rebuild for the next round, not an incremental touch-up — see round2's
+    _deck-tokens.yaml for the full delta and its own verdict.

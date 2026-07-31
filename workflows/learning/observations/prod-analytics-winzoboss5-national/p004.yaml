@@ -1,0 +1,173 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p004
+source_id: src.prod-analytics-winzoboss5-national
+page: 4
+slide_archetype: customer-persona
+classification:
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  secondary_archetype: research-methodology
+  rationale: 'Verified against render. Pass-1''s customer-persona call (0.92) is correct as primary -- the 4-column persona matrix (Aspirational Hustler, Seasonal Fan, Mid-core Challenger, Cautious Wagerer, each with quote + photo + gaming behaviour + brand awareness + motivations/frictions) is the largest and most detailed element on the slide, a textbook segment-card treatment. Sonnet-pass2 adds research-methodology as secondary: the top-left cohort-definition table (4 cohorts x cities, ''4/cohort'' interview sample) and the bottom-left FGD sample description are substantial methodology documentation in their own right, comparable in weight to p003. Confidence trimmed slightly from 0.92 to 0.88 to reflect the added secondary rather than a pure single-purpose read.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-part structure and highlight the current section (Primary Research).'
+    expected_content_type: '8 chevron segments, 1 highlighted'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-interview-claim
+    section_name: 'Face-to-face interview sample claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: customer-persona
+    relative_position: 'left-third (upper)'
+    section_purpose: 'State the interview sampling rule (4 per cohort) heading the cohort-definition table below.'
+    expected_content_type: 'header chip, short claim phrase'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-interview-table
+    section_name: 'Cohort definitions and city coverage'
+    section_archetype: evidence-block
+    parent_slide_archetype: customer-persona
+    relative_position: 'left-third (mid)'
+    section_purpose: 'Define the 4 research cohorts (Power Users, Light Users, Lapsers, Aware-Non Trialists) with recruitment criteria and interview city counts.'
+    expected_content_type: '4-row x 3-column data table'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Native ruled table -- correctly kept off chart-zone.']
+  - section_id: sec-persona-matrix
+    section_name: 'Four user-persona attribute matrix'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'center (upper two-thirds)'
+    section_purpose: 'Profile 4 named personas (Aspirational Hustler, Seasonal Fan, Mid-core Challenger, Cautious Wagerer) each with a verbatim quote, photo, gaming behaviour, brand awareness, and key motivations/frictions.'
+    expected_content_type: '4 persona columns x (quote+photo header, 3 labeled attribute rows)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Row-label icons (person, controller, coin/clock) are decorative category markers, not separate sections.', 'No existing block schema captures this quote+photo-header, multi-attribute-row persona table -- flagged as a candidate block.']
+  - section_id: sec-fgd-claim
+    section_name: 'FGD sample claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-left (upper)'
+    section_purpose: 'Introduce the focus-group discussion sample (5 Tier-1 people, mixed).'
+    expected_content_type: 'header chip, short claim phrase'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-fgd-evidence
+    section_name: 'FGD video-call screenshot evidence'
+    section_archetype: evidence-block
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-left (lower)'
+    section_purpose: 'Provide photographic proof of the FGD session and describe participant diversity.'
+    expected_content_type: '1 screenshot image + 1 caption line'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-frictions-claim
+    section_name: 'Key user frictions claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-center (upper)'
+    section_purpose: 'Head the 6-item friction/perception-gap grid below.'
+    expected_content_type: 'header chip, short claim phrase'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-frictions-cards
+    section_name: 'Six friction/perception-gap insight items'
+    section_archetype: insight-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-center (lower)'
+    section_purpose: 'Detail 6 specific frictions (Cluttered UI, Addiction, Non-personal, Credibility, Social Exp., Self-Expr) each with an icon, heading, and short explanatory paragraph.'
+    expected_content_type: '2x3 grid of icon + heading + 2-3 line text'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Cards use a dashed circular icon accent instead of a full card border -- a lighter-weight insight-card variant.']
+  - section_id: sec-holytrinity-claim
+    section_name: 'Holy Trinity framework claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-right (upper)'
+    section_purpose: 'Name the Trust-Experience-Social Connect framework heading the flywheel diagram below.'
+    expected_content_type: 'header chip, short claim phrase'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-holytrinity-flywheel
+    section_name: 'Trust-Experience-Social reinforcing cycle diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-right (lower)'
+    section_purpose: 'Show that Trust, Experience, and Social Connect reinforce each other in a cycle sustaining positive rNPS.'
+    expected_content_type: '3-segment curved-arrow cycle with center hub label'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.flywheel-diagram.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['3-segment variant, corroborating blk.flywheel-diagram.001''s previously single-source (4-segment, src.test7 p2) evidence.']
+  - section_id: sec-source-footnote
+    section_name: 'Source citation strip'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Cite the sources behind the slide''s research.'
+    expected_content_type: 'tiny italic text line'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip. Upper region: left third (interview claim + cohort table) and center-right four-fifths (4-column persona matrix). Lower region: three roughly equal columns (FGD claim+evidence; frictions claim+6-card grid; Holy Trinity claim+flywheel). Bottom-strip footer full width.'
+  reading_flow: 'top nav -> left cohort table -> persona matrix (left to right across 4 columns) -> lower row left to right (FGD -> frictions -> Holy Trinity) -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#3D1152 (deep purple chrome)', '#F0592B to #FBB040 (orange-red gradient header chips)', '#EDE7F6 (lavender attribute-cell fill)', '#E23B3B (red speech-bubble/quote outline)', '#5B2E90 (flywheel arrow purple)', '#8BC34A (green ''positive rNPS'' tag)']
+  font_tendencies: 'Bold sans-serif for header chips and persona names; italic/bold for verbatim quotes inside speech bubbles; regular sans-serif for table and card body text.'
+  spacing_rhythm: 'Dense grid tiling with thin dashed and solid rules separating cells; minimal whitespace given the sheer number of small multiples.'
+  icon_style: 'Duotone purple line icons for matrix row categories (person, controller, coin/clock) and friction cards (cluttered-desk figure, handshake+shield, cash+hand, phone, badge, standing figure); consistent stroke weight across the deck.'
+  chart_treatments: 'No traditional bar/line charts on this slide; the one diagram is the 3-segment cyclical flywheel with curved arrows and a highlighted center metric.'
+candidate_block_schemas:
+  - '4-column persona attribute table: quote+photo header row per persona, then stacked labeled attribute rows (gaming behaviour, brand awareness, motivations/frictions) shared across all 4 columns -- no existing block schema captures this combined quote-plus-table persona form.'
+  - 'Dashed-circle icon + heading + paragraph insight card deployed in a 2x3 grid without a full card border -- lighter-weight insight-card variant.'
+family_hints:
+  - 'Purple + orange-red two-tone chrome consistent with p001-p003.'
+  - 'Dashed borders/circles used pervasively as a chrome motif (personas, callouts, matrix cells), not just for emphasis/exception as seen in the corpus rubric -- may be a family-specific convention rather than the corpus-wide dashed-= -exception rule.'
+  - 'Mixes photographic evidence (interview stills, FGD video-call screenshot) directly alongside structured data tables and diagrams.'
+quality_flags: ['secondary-archetype-added-sonnet-pass2']

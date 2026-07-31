@@ -1,0 +1,99 @@
+observation_id: obs.test6.p011
+source_id: src.test6
+page: 11
+slide_archetype: market-sizing
+classification:
+  confidence: 0.74
+  classified_by: sonnet-pass2
+  rationale: >
+    Render confirms three data panels quantifying fitness-app demand: a world-map choropleth
+    of user penetration (India callout at 3.68), a bar chart of mobile health/fitness app
+    usage rates (71-76%), and a line chart of digital fitness-app users worldwide,
+    2017-2025 (growing from ~13M to ~171M combined free+paid). The taxonomy's market-sizing
+    definition is "TAM/SAM/SOM or demand quantification" — demand quantification is
+    explicitly in scope and is not restricted to the presenter's own product's TAM; showing
+    the size and growth trajectory of the fitness-app category (an adjacent/enabling market
+    for the insurance partner-ecosystem argument) is still a demand-sizing exercise, just for
+    a partner category rather than the core product. No other archetype's signals fit better
+    (not own-company kpi-dashboard actuals, not a financial-projection revenue/cost model, no
+    root-cause "why" framing for diagnosis). Re-classifying above threshold: pass-1's
+    hesitation ("not own TAM") was an over-narrow reading of the market-sizing definition
+    rather than evidence of a genuinely different purpose.
+  escalation_reason: >
+    Pass-1 escalated at 0.66 solely on the "adjacent market, not own TAM" distinction. On
+    review this does not disqualify market-sizing per the taxonomy's broader "demand
+    quantification" language, so confidence now clears 0.70 and this slide does not need
+    further orchestrator review. Flagging only as a minor observation: the slide lacks a
+    source-footnote-strip, which market-sizing's typical composition marks (R) — worth
+    checking at synthesis time whether required/optional priors need adjustment for
+    demand-quantification variants that size adjacent/enabling markets rather than the
+    core product.
+sections:
+  - section_id: sec-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: market-sizing
+    relative_position: top-band
+    section_purpose: Name the adjacent/enabling market being sized (fitness apps, feeding the insurance partner-ecosystem argument)
+    expected_content_type: "Plain black centered text"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain appendix-family title styling"
+  - section_id: sec-penetration-map
+    section_name: User Penetration Choropleth Map
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: upper-half
+    section_purpose: Show global relative penetration of fitness-app usage with India called out specifically
+    expected_content_type: "Choropleth world map + boxed callout stat for India"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Native charting-tool choropleth (purple gradient legend 0-7.5), not restyled to deck brand colors"
+      - "Callout box uses a thin-rule table style distinct from the deck's dashed-card pattern"
+  - section_id: sec-usage-rate-chart
+    section_name: Fitness-App Usage Rate Chart
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: lower-left
+    section_purpose: Benchmark specific fitness-app engagement/usage rates
+    expected_content_type: "Horizontal bar chart, 3 categories, percentage labels inside bars"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Native blue bar styling, category labels overlaid in white text inside each bar"
+  - section_id: sec-growth-trend-chart
+    section_name: Digital Fitness-App User Growth Chart
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: lower-right
+    section_purpose: Show the multi-year growth trajectory of the category (free vs. paid users) to support demand-quantification
+    expected_content_type: "Dual-line chart, 2017-2025, annually labeled data points, free vs. paid series"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Native blue/orange line-chart styling with data-point labels at every year — dense label density"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: plain black centered title 'Fitness Apps' | upper-half: world-map choropleth with a small 'User Penetration Comparison' callout box (India figure) | lower-left: horizontal bar chart, 'Usage of mobile apps for health and fitness' | lower-right: multi-year dual-line chart, 'Users of Digital Fitness Apps (in Millions)', 2017-2025"
+  reading_flow: "Title, then top (global map context) down to the two bottom charts read left-to-right (adoption rate, then growth trajectory)"
+  density: dense
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (title)", "purple choropleth gradient (native map-chart palette)", "#4472C4-ish (blue bars/lines)", "#ED7D31-ish (orange line, paid-users series)"]
+  font_tendency: "Plain default sans-serif throughout, native chart-tool label fonts"
+  weight_contrast: "Low"
+  spacing_rhythm: "3 stacked/side-by-side chart zones with no card framing, tight vertical spacing between map and bottom charts"
+  icon_style: "None"
+  chart_treatments: "All three charts are native/unedited exports (choropleth, bar, line) in their source tool's default palette, not restyled to the deck's navy/red brand"
+candidate_block_schemas:
+  - "multi-chart-evidence-panel: 3 native charts of different types stacked/arranged on one slide to build a single demand-quantification argument"
+family_hints:
+  - "Extends the native/unedited-chart sub-family seen in p009/p010 (Google Forms) to third-party market-research chart exports — this deck consistently drops external charts in unedited form rather than re-skinning them to brand"
+  - "Lacks a source-footnote-strip despite being externally sourced market data — echoes the pass-2 escalation note already on this record; worth flagging at synthesis time"
+quality_flags:
+  - "low-resolution"

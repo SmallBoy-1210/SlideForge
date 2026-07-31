@@ -1,0 +1,83 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p017
+source_id: src.finance-exchequer-iima-netmeds
+page: 17
+slide_archetype: problem-framing
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.7
+  rationale: 'Title ''NETWORKED MARKET'', introductory bullet points positioning Netmeds
+    as an eHealth platform within a networked market, followed by a market-segmentation
+    diagram (eHealth Landscape, 5 categories with ePharmacy highlighted). Establishes
+    market definition/scope rather than diagnosing or recommending — confirmed as
+    problem-framing on review, retained at pass-1''s borderline confidence since
+    the slide sits right at the diagnosis/problem-framing boundary.'
+coarse_sections:
+- 'header: key-message-banner'
+- 'intro-text: supporting-rationale'
+- 'diagram: framework-diagram-zone'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: problem-framing
+  relative_position: top-band
+  section_purpose: 'Shows current position in the deck flow.'
+  expected_content_type: '7 chevron labels + tri-colour underline + logo badge'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-title-banner
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: problem-framing
+  relative_position: top-band
+  section_purpose: 'Names the slide topic (''Networked Market'').'
+  expected_content_type: 'title phrase, white on teal band'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-intro-bullets
+  section_name: 'Framing bullets'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: problem-framing
+  relative_position: upper-body, left-aligned full width
+  section_purpose: 'Introduces Netmeds'' position within the eHealth networked market and scopes the rest of the presentation to the ePharmacy segment specifically.'
+  expected_content_type: '3 bullet sentences, one rendered bold + underlined for emphasis'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-ehealth-diagram
+  section_name: 'eHealth landscape segmentation'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: problem-framing
+  relative_position: lower two-thirds, center, boxed panel
+  section_purpose: 'Segments the eHealth landscape into 5 parallel categories and highlights ePharmacy — Netmeds'' segment — as the focal one for the analysis that follows.'
+  expected_content_type: '5 equal-width parallel rounded-rectangle category boxes inside a light-grey panel, titled ''eHealth Landscape in India'''
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Exactly 5 parallel category boxes of equal width in this instance.'
+  - 'Focal category (ePharmacy) is marked by a green star icon above it and the Netmeds logo placed beneath it — emphasis by icon/logo, not by fill colour (all 5 boxes share the same white fill/blue outline).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; below: title banner; upper-body: 3 intro bullets; lower two-thirds: light-grey panel containing a titled row of 5 category boxes with a star + logo marking the focal one.'
+  reading_flow: 'top-to-bottom (nav, title, bullets, diagram), then left-to-right across the 5 category boxes'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - 'title banner teal: approx #2C9C93'
+  - 'diagram panel background: light grey approx #F2F2F2'
+  - 'category box outline: sky blue approx #29A9E0, white fill'
+  - 'star icon: solid green approx #3C7A4E'
+  - 'netmeds logo swatch: teal approx #2CAFA6'
+  font_tendencies: 'sans-serif, plain body bullets, one phrase bold+underlined for emphasis rather than colour change'
+  spacing_rhythm: 'even column spacing across the 5 category boxes; generous vertical gap between bullets and diagram'
+  icon_style: 'single flat solid-colour star icon used as a callout/emphasis marker'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'N-way category segmentation row: light-grey panel, titled, N equal-width outline boxes, one marked focal via star + logo'
+family_hints:
+- 'green star used as an emphasis/callout icon — distinct from the checkmark icon language seen on p14'
+- 'sky-blue outline box style differs from the teal-filled pill style used on p13-15, suggesting this diagram may belong to a different visual sub-family within the deck'
+quality_flags: []

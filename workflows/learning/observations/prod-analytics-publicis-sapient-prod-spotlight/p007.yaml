@@ -1,0 +1,114 @@
+observation_id: 'obs.prod-analytics-publicis-sapient-prod-spotlight.p007'
+source_id: 'src.prod-analytics-publicis-sapient-prod-spotlight'
+page: 7
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.82
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render inspection shows the right-hand ''Wire-Frames'' zone is a bare teal header bar over an entirely BLANK white area -- no device frames, screens, or UI callouts are actually present. None of ui-wireframe''s discriminating signals (multiple screen frames, callout labels on UI elements) are visually there; the zone is a reserved-but-unpopulated placeholder. The slide''s real, fully-realized content is the MVP feature pitch (Feature offerings, User Impact boxes, success metrics), which is squarely solution-overview. Removing the ui-wireframe secondary archetype pass-1 carried over from the normalized candidate:product-mockup-specification slug -- it described an intended zone, not observed content. Confidence raised slightly (0.80 -> 0.82) now that the hybrid ambiguity is resolved.'
+  original_candidate_slug: 'candidate:product-mockup-specification'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band'
+    section_purpose: 'Names the MVP feature area covered by this slide.'
+    expected_content_type: 'single-line descriptive headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''key-message-banner'' -- ''MVP -- Providing travel option to the customer...'' is a gerund-phrase description, not a claim sentence, and uses the plain serif title treatment with no banner background; flagged pass1-content-mismatch-corrected.'
+  - section_id: 'sec-scope-note'
+    section_name: 'Scope assumption note'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-left, vertical side tab'
+    section_purpose: 'Clarifies which existing banking features are out of scope for this feature list.'
+    expected_content_type: 'vertical ''Note'' tab + short paragraph'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-feature-offerings'
+    section_name: 'Travel feature offerings'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-third'
+    section_purpose: 'Specifies the concrete MVP feature set being proposed for the travel business line.'
+    expected_content_type: '3 sub-headed bullet groups (Book and Browse; Corporates travel; Travel Insurance) with bolded orange key terms'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-user-impact'
+    section_name: 'User impact statements'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-third'
+    section_purpose: 'States the expected user/business benefit of the proposed features.'
+    expected_content_type: '3 stacked tinted boxes, each one short benefit statement'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Tint colors: pale green, pale blue, pale yellow -- one per box, no icons, text-only.'
+  - section_id: 'sec-wireframe-placeholder'
+    section_name: 'Wire-Frames zone (unpopulated)'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-third'
+    section_purpose: 'Reserved zone intended to hold annotated app wireframes; not populated in this render.'
+    expected_content_type: 'phone/app screen mockups (none actually present)'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Zone is a bare teal header bar (''Wire-Frames'') over blank white space -- no mockup content is rendered on this page; do not treat as evidence of a ui-wireframe pattern for this slide.'
+  - section_id: 'sec-metrics-strip'
+    section_name: 'Success metrics to track'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-band'
+    section_purpose: 'Names the KPIs that will measure this feature launch''s success.'
+    expected_content_type: 'row of icon + short-label metric tiles (New users, Stickiness ratio, Increase in bookings, Session length, CSAT Score, Notification clickthrough rate, Conversion rate, NPS Score)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules: []
+  - section_id: 'sec-logo'
+    section_name: 'Publicis Sapient logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-left'
+    section_purpose: 'Brand identification corner mark.'
+    expected_content_type: 'small wordmark logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: 'widescreen 16:9'
+  zone_map: 'top: slide-title with side note tab; body: 3 columns (feature offerings | user impact | blank wire-frames zone); bottom: full-width metrics strip; bottom-left: logo'
+  reading_flow: 'title -> note tab -> feature offerings (left) -> user impact (center) -> (right column intentionally blank) -> metrics strip along the bottom'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#79B4BE (teal panel-header bars)'
+    - '#D9711F (orange bolded key terms)'
+    - '#DDEBD8 (pale green impact box)'
+    - '#DCE6F2 (pale blue impact box)'
+    - '#FAF3D9 (pale yellow impact box)'
+  font_tendencies: 'serif title; sans-serif body; bold orange key-term emphasis within bullet text'
+  spacing_rhythm: '3-column layout with an intentionally empty right column; bottom metrics strip evenly spaced icon+label tiles'
+  icon_style: 'flat colored icons in the metrics strip (people, star-ribbon, bar-chart, hourglass, chat, tap, funnel, gauge)'
+  chart_treatments: 'none -- metrics are labeled icon tiles, not charts'
+candidate_block_schemas:
+  - 'Feature-offering panel: sub-headed bullet groups with bolded orange key terms, used to specify an MVP''s scope.'
+  - 'Tinted user-impact stack: 3 pastel-tinted text-only boxes stating benefit statements, no icons.'
+  - 'Bottom metrics strip: icon + short-label KPI tiles in a single row -- recurs on p008 with a different metric set.'
+family_hints:
+  - 'Directly mirrors p008''s layout (title / features+impact / blank wireframe zone / metrics strip / logo) -- these two slides are a matched pair template for MVP feature pitches.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

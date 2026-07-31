@@ -1,0 +1,89 @@
+observation_id: 'obs.prod-analytics-publicis-sapient-prod-spotlight.p010'
+source_id: 'src.prod-analytics-publicis-sapient-prod-spotlight'
+page: 10
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Confirmed against render: Gantt-style chart with 3 swimlane groups (Operations Department, Front-End Developer, Back-End Developer) plotted across 5 quarter columns (Oct-Dec through Oct-Dec ''23), colored task bars linked by curved dependency connectors, and a bottom color-key legend (Travel/Food/Old features/Car sell POD). Textbook implementation slide; pass-1 call and confidence upheld. Title corrected from key-message-banner to slide-title.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'Names the topic (agile delivery approach) covered by this slide.'
+    expected_content_type: 'single-line descriptive headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''key-message-banner'' -- past-tense descriptive phrasing (''Defined an agile delivery approach...''), no claim sentence, plain serif treatment; flagged pass1-content-mismatch-corrected.'
+  - section_id: 'sec-timeline-header'
+    section_name: 'Quarter column headers'
+    section_archetype: 'timeline-band'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-of-chart band'
+    section_purpose: 'Establishes the time axis the Gantt bars are plotted against.'
+    expected_content_type: '5 quarter-label column headers (Oct-Dec, Jan-Mar ''23, Apr-Jun ''23, Jul-Sep ''23, Oct-Dec ''23)'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+  - section_id: 'sec-owner-column'
+    section_name: 'Owner/team lane labels'
+    section_archetype: 'owner-responsibility-box'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'left column'
+    section_purpose: 'Identifies which team owns each row-group of tasks.'
+    expected_content_type: '3 stacked teal-shaded department/role labels (Operations Department, Front-End Developer, Back-End Developer)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+  - section_id: 'sec-gantt-bars'
+    section_name: 'Task bars with dependency connectors'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'center, spanning the full time axis'
+    section_purpose: 'Shows when each task runs and how tasks sequentially depend on one another.'
+    expected_content_type: 'colored rounded task bars (one per named ticket, e.g. ''PS-3 Travel: Onboard flight companies...'') positioned across quarter columns, linked by curved connector lines where one task feeds the next'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Curved dependency connector lines (thin gray, with link-icon glyphs) draw from the end of one bar to the start of a related later bar -- functions as an embedded dependency-note layer rather than a separate section.'
+      - 'Bar color encodes workstream/POD (cyan=Travel, red=Food, coral=Old features, purple=Car sell), not the owning team.'
+  - section_id: 'sec-legend'
+    section_name: 'POD color-key legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-band'
+    section_purpose: 'Decodes the bar-color-to-workstream mapping used throughout the Gantt chart.'
+    expected_content_type: '4 color-swatch + label pairs (Travel POD, Food POD, Old features POD, Car sell POD)'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+layout:
+  canvas_aspect: 'widescreen 16:9'
+  zone_map: 'top: slide-title; upper chart band: quarter column headers; left column: 3 owner/team lane labels; center: task bars across 5 quarter columns with dependency curves; bottom: 4-item color legend'
+  reading_flow: 'title -> quarter headers -> down the left owner column -> across each lane''s task bars left-to-right, following dependency curves -> legend at the very bottom'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#3FC1D6 (Travel POD cyan bars)'
+    - '#B5241F (Food POD red bars)'
+    - '#F08A5D (Old features POD coral bars)'
+    - '#7C5CBF (Car sell POD purple bars)'
+    - '#79B4BE (owner-column teal shading)'
+  font_tendencies: 'serif title; sans-serif for all chart labels, ticket codes and lane names; small caps used for quarter headers'
+  spacing_rhythm: 'regular grid: fixed row height per task, fixed column width per quarter, dotted horizontal separators between the 3 owner lane-groups'
+  icon_style: 'small ticket/flash icon per task-bar row label, link/chain icon on dependency connector endpoints'
+  chart_treatments: 'custom Gantt/roadmap chart with rounded colored task bars and curved dependency connector lines -- a distinctive, tool-like (Jira/Monday.com-style) rendering rather than a native PowerPoint Gantt.'
+candidate_block_schemas:
+  - 'Agile delivery Gantt block: owner-lane rows x quarter-column time axis, rounded colored task bars, curved dependency connectors between related bars, bottom color-key legend.'
+family_hints:
+  - 'Only slide in the deck using this Gantt/roadmap visual system; teal owner-column shading is the sole callback to the deck-wide teal-header component.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

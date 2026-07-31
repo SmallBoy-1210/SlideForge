@@ -1,0 +1,89 @@
+observation_id: obs.strategy-avalon-suntzu.p005
+source_id: src.strategy-avalon-suntzu
+page: 5
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Under the "PRESENT SCENARIO" nav tab. Growth drivers (market factors, government initiatives), named competitor investments, a need-gap matrix scoring 5 capability factors current-vs-desired, and a challenges-ahead icon grid. Textbook driver/gap analysis supporting a diagnosis of the present market structure.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Present Scenario" active.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-growth-drivers
+    section_name: 'Growth drivers panel'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, upper half'
+    section_purpose: 'Explain the market and policy reasons underlying industry growth.'
+    expected_content_type: 'two side-by-side bulleted panels (Market Factors, Govt. Initiatives) with selective highlight shading on key lines'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'No existing block matches the selective paragraph-highlight shading device precisely; see candidate_block_schemas.'
+  - section_id: sec-challenges-ahead
+    section_name: 'Challenges ahead grid'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, lower half'
+    section_purpose: 'Flag operating headwinds facing the industry and Life Guard.'
+    expected_content_type: '6 icon+caption tiles in a 2x3 grid'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    section_specific_rules:
+      - 'Mitigation-less variant of risk-mitigation-box per the 2026-07-15 broadened taxonomy definition.'
+  - section_id: sec-major-investments
+    section_name: 'Major investments evidence panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, upper third'
+    section_purpose: 'Cite named competitor investment and innovation activity as market evidence.'
+    expected_content_type: '3 stacked paragraphs naming Siemens Healthineers, Medtronic, and TransAsia'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-need-gap-matrix
+    section_name: 'Need gap matrix table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, lower two-thirds'
+    section_purpose: 'Score the gap between current and desired state across five capability factors.'
+    expected_content_type: '5-row x 4-column table (factor / current state / desired state / gap rating)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Corrected from pass-1''s framework-diagram-zone: this is a criterion-by-criterion comparison table (current vs. desired state), not a relationship diagram.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: 5-segment chevron nav strip. Left column: Growth Drivers (2 side-by-side bulleted panels) above a 2x3 Challenges-Ahead icon grid. Right column: Major Investments paragraph panel above the Need Gap Matrix table.'
+  reading_flow: 'Nav strip, then left column top-to-bottom, then right column top-to-bottom.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red section-header bars)'
+    - '#FCE4D6 and #FFF2CC (peach/yellow paragraph-highlight shading)'
+    - '#111111 (black body text, red bold emphasis on key terms)'
+  font_tendencies: 'Bold sans-serif red section headers; regular sans-serif body copy with bold-red inline emphasis on key phrases.'
+  spacing_rhythm: 'Dashed vertical rule dividing the two halves of the slide; dashed horizontal rule between Major Investments and the Need Gap Matrix.'
+  icon_style: 'Flat multicolor cartoon icons for the Challenges Ahead tiles (magnifier/lightbulb, coin-hand, gear-hands, China map silhouette, factory, tug-of-war figures).'
+  chart_treatments: 'No charts on this slide; data is presented via the Need Gap Matrix table and color-coded Gap badges (peach = High, yellow = Mod).'
+candidate_block_schemas:
+  - 'Two-column bullet-list panel with selective paragraph-highlight shading (peach/yellow) marking emphasis lines - no existing block matches this precisely.'
+family_hints:
+  - 'Peach/yellow highlight-shading convention for emphasis recurs from p2''s deliverables cards.'
+  - 'Icon-label-list grid style (Challenges Ahead) matches the Challenges row on p2, suggesting a deck-wide "challenges tile" convention.'
+quality_flags: []

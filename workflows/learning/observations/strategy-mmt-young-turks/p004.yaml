@@ -1,0 +1,98 @@
+observation_id: 'obs.strategy-mmt-young-turks.p004'
+source_id: 'src.strategy-mmt-young-turks'
+page: 4
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.87
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: "PROPERTY OWNERS'' PERSONA" panel profiles 5 supplier-side personas (Luxury Villa Owner Priya, Off-beat Staycations Praveen, City Apartments Asha, Private Hotels Ramesh, Homestays Suman & Raj), each with Goals/Behaviour/Preference bullets — the same persona-profiling structure as p003, applied to property-owner/partner personas rather than end customers. Journey lanes, pain points, research quotes and a focus-area takeaway all elaborate these personas. Pass-1 classification and confidence confirmed; kept as customer-persona (not a distinct slide archetype) since the taxonomy''s customer-persona entry covers "target-user or segment profiles" generically and this deck treats supplier personas with an identical template.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section tab strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Orient the audience within the deck, highlighting "Partners'' Journey" as the current section'
+    expected_content_type: '5 rectangular tab segments, active tab filled solid red'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  - section_id: 'sec-owner-personas'
+    section_name: 'Property owner persona profiles'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'left column (~35% width), 5 stacked rows'
+    section_purpose: 'Profile five distinct property-owner/partner segments MMT needs to onboard and retain'
+    expected_content_type: '5 cards (Luxury Villa Owner/Priya, Off-beat Staycations/Praveen, City Apartments/Asha, Private Hotels/Ramesh, Homestays/Suman & Raj), each with a black-line building illustration and Goals/Behaviour/Preference labeled bullet lines'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-owner-journey-flows'
+    section_name: 'Property owner journey lanes'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'right column (~65% width), upper band, 4 stacked lanes'
+    section_purpose: 'Show the sequential listing-to-review journey each owner type follows on the platform'
+    expected_content_type: '4 lanes (Owner type I: Luxury Villa/Resort, II: City Apartment, III: Private Hotel/Lodge, IV: Homestay), each a 5-step chevron sequence (e.g. Realizes need to list -> Lists on MMT with details -> Customer search/enquiry -> Booking/stay/payment -> Rating & recommendation)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - '5 personas map to only 4 journey lanes — Off-beat Staycations appears to be folded into an adjacent owner type rather than given its own lane; worth flagging if downstream synthesis needs persona-to-lane parity.'
+  - section_id: 'sec-owner-pain-points'
+    section_name: 'Per-owner-type pain points'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'lower-left band (~50% width), 4 stacked lists'
+    section_purpose: 'List the frictions each owner type encounters as a supplier on the platform'
+    expected_content_type: '4 bulleted lists (2-3 bullets each), one per owner type, aligned beside their respective journey lane'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Mitigation-less variant of risk-mitigation-box; mitigations are deferred to the "Strategic Solution" deck section.'
+  - section_id: 'sec-owner-research-quotes'
+    section_name: 'Property-owner voice-of-customer quotes'
+    section_archetype: 'quote-block'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'lower-right band, upper portion'
+    section_purpose: 'Ground the owner personas'' pain points in verbatim supplier-side research'
+    expected_content_type: '2 quote bubbles on red backgrounds (Rakesh, 45, Private lodge owner; Mohan, 32, Villa Owner) beside a photo of two people in a research/interview setting'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-focus-area'
+    section_name: 'Focus area takeaway'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'lower-right band, lower portion'
+    section_purpose: 'Distill the owner-persona research into MMT''s supplier-side focus priorities for the coming solution section'
+    expected_content_type: 'boxed 3-item bullet list: assist property owners in listing, increase their engagement on MMT, enable better interaction with customers'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: 5-tab nav strip | left column: 5-row property-owner persona-card list | right column upper: 4-lane owner journey chevron flows | lower-left: 4-list owner pain points | lower-right: research quotes + focus-area takeaway'
+  reading_flow: 'top nav -> owner persona list top-to-bottom -> journey lanes top-to-bottom, each left-to-right -> pain-point lists -> research quotes -> focus area takeaway'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C41E24', name: 'deep red', usage: 'section header bars, active nav tab, quote bubbles, chevron outlines' }
+    - { hex: '#F0A986', name: 'salmon/peach', usage: 'alternating journey-lane row backgrounds, inactive nav tabs' }
+    - { hex: '#000000', name: 'black', usage: 'persona illustrations (line art), body text' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'panel backgrounds, chevron interiors' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'high — bold red persona names and all-caps section headers vs. regular-weight bullet/step text'
+  spacing_rhythm: 'very tight; 5-row persona list and 4-lane journey chevrons both use compact, evenly gridded rows'
+  icon_style: 'black-and-white line-art building illustrations for owner personas, consistent with the human-figure line art used for customer personas on p003'
+  chart_treatments: 'none — persona text blocks, chevron step sequences, bullet lists, and quote callouts'
+candidate_block_schemas:
+  - 'owner persona card: line-art building illustration + bold name/descriptor + Goals/Behaviour/Preference labeled bullet lines (variant of the p003 persona-card with buildings instead of people)'
+family_hints:
+  - 'this slide reuses the exact persona-card, chevron journey-lane, pain-point-list, and quote-bubble treatments from p003 applied to a different persona population (owners vs. customers) — strong evidence these are stable, reusable blocks within this deck rather than one-off layouts'
+  - 'red/salmon/black-white palette and bold all-caps headers continue unchanged, reconfirming deck-wide chrome consistency'
+quality_flags:
+  - 'very-dense'

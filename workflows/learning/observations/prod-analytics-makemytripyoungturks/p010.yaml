@@ -1,0 +1,68 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p010
+source_id: src.prod-analytics-makemytripyoungturks
+page: 10
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: deck closer with a single ''Thanks'' message reusing the title slide''s photograph and icon/logo footer. Clear closing with thank-you phrasing and minimal additional content. Archetype confirmed, no change; footer section corrected (see quality_flags).'
+sections:
+  - section_id: sec-hero-photo
+    section_name: 'Reprised collaborative-study photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'left ~55%, full-bleed, behind diagonal navy panel'
+    section_purpose: 'Bookends the deck visually by reusing the title slide''s imagery'
+    expected_content_type: 'full-bleed stock photograph, same image as p001'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-thanks
+    section_name: 'Closing message'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'center, over the navy diagonal panel'
+    section_purpose: 'Signals the deck''s close with a one-word closing message'
+    expected_content_type: 'single large word (''Thanks'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-value-pillars
+    section_name: 'Brand-values icon row'
+    section_archetype: 'candidate:value-pillar-strip'
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-right, small icon row over the navy panel'
+    section_purpose: 'Repeats the brand-values icon strip from the title slide for closing consistency'
+    expected_content_type: '6 icon + one-or-two-word caption items, identical to p001'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-mmt-logo
+    section_name: 'Sponsor wordmark'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-left corner, over the photo'
+    section_purpose: 'Closes with the sponsor brand mark'
+    expected_content_type: 'single wordmark logo (MakeMyTrip)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'left ~55%: full-bleed blue-tinted duplicate of the title-slide photograph; right ~45% dark navy diagonal panel: large ''Thanks'' headline centered; bottom-right small value-icon row; bottom-left MakeMyTrip logo over the photo'
+  reading_flow: 'same diagonal composition as the title slide, read left-to-right ending at ''Thanks'''
+  density: sparse
+token_readings:
+  dominant_colors: 'navy overlay tint matching p001; white ''Thanks'' text; same gold/red badge-adjacent tones as p001'
+  fonts: 'large light-weight sans-serif for ''Thanks'', visibly thinner than the bold title-slide headline'
+  spacing: 'generous whitespace, single word centered in the panel'
+  icon_style: 'same thin-line white icon row as p001'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'closing bookend: reused title-slide photo plus a single centered closing word'
+  - 'repeated value-pillar icon strip and sponsor logo footer, matching p001''s placement'
+family_hints:
+  - 'p001 and p010 are a matched open/close pair sharing the identical photo, diagonal seam, palette, and icon-strip/logo placement — confirms a consistent title/closer family treatment for this source'
+  - '''Thanks'' uses a visibly lighter font weight than the p001 title, suggesting two weights of the same sans-serif family are used deliberately for hierarchy (bold = title claim, light = closing word)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: ''bottom-right: logo-strip'' was actually the 6-icon value-pillar strip (candidate:value-pillar-strip) reused from p001, not a logo grid; the true MakeMyTrip logo-strip sits bottom-left, not bottom-right — both position and archetype corrected'

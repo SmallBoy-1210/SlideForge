@@ -1,0 +1,118 @@
+observation_id: obs.marketing-colgate-transcend-2025.p004
+source_id: src.marketing-colgate-transcend-2025
+page: 4
+slide_archetype: customer-persona
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: 'Corrected against the render: this page (the Product Analysis chapter)
+    segments Colgate''s range into three revenue/sales tiers, Hedonic/Premium, Enhanced
+    Utility and Basic Utility, each shown with representative SKUs and value-proposition
+    attributes, paired one-to-one with a ''How to premiumize the entire segment?''
+    column of prescriptive actions. That is the exact hybrid content pass-1 had attached
+    to p003 (customer-persona plus recommendation secondary, confidence 0.70); this
+    page''s render, not p003''s, is the true match. Kept as a hybrid at the same confidence
+    because the segment-card framing and the prescriptive right column are genuinely
+    co-equal purposes on this slide.'
+sections:
+- section_id: sec-nav
+  section_name: Deck chapter navigation strip
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: customer-persona
+  relative_position: top-band
+  section_purpose: Show the deck's 8-chapter chevron strip with 'Product Analysis'
+    highlighted.
+  expected_content_type: row of 8 arrow-shaped tab labels, one highlighted
+  visual_priority: 4
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Same fixed 8-tab set as every other content slide in this deck; only the active
+    tab changes.
+- section_id: sec-segment-tiers
+  section_name: Revenue-tier segment blocks
+  section_archetype: persona-card
+  parent_slide_archetype: customer-persona
+  relative_position: left-column, full-height
+  section_purpose: Define the three consumer segments, by revenue and sales contribution,
+    that the rest of the slide targets for premiumization.
+  expected_content_type: 3 stacked solid-color blocks, each naming a tier, giving
+    a one-line definition, and a revenue-pct/sales-pct pair
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Exactly 3 tiers (Hedonic/Premium, Enhanced Utility, Basic Utility); block height
+    is roughly proportional to each tier's share of the range.
+  - Uses solid color fills rather than the deck's usual dashed-outline treatment,
+    marking this as a hierarchy/segmentation cue.
+  section_archetype_original: customer-persona
+- section_id: sec-value-proposition
+  section_name: Per-tier value proposition
+  section_archetype: evidence-block
+  parent_slide_archetype: customer-persona
+  relative_position: center-column
+  section_purpose: Back up each segment definition with the actual product SKUs that
+    serve it and the attributes consumers value in each.
+  expected_content_type: grouped product package photos per tier plus a short checklist
+    of value attributes, e.g. Aesthetics, Experience, Trendy
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Product groupings and checklist length vary by tier: 2 products/3 attributes
+    for Hedonic/Premium, versus 1 product/3 attributes for Basic Utility.'
+- section_id: sec-premiumize-recos
+  section_name: How-to-premiumize recommendation column
+  section_archetype: recommendation-panel
+  parent_slide_archetype: customer-persona
+  relative_position: right-column
+  section_purpose: Prescribe the specific action to take for each tier to grow its
+    share toward premium.
+  expected_content_type: stacked bordered boxes, one bold imperative recommendation
+    sentence each, grouped by tier
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 3 recommendation boxes for Hedonic/Premium, 2 for Enhanced Utility, 1 for Basic
+    Utility; the count decreases as the tier gets more commoditized.
+  - A large upward red arrow/chevron runs along the far right edge, visually reinforcing
+    the 'premiumize upward' narrative.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; left-column: 3 stacked segment-tier blocks (Hedonic/Premium,
+    Enhanced Utility, Basic Utility) with revenue/sales percentages; center-column:
+    ''Value Proposition'' header plus per-tier product images and attribute bullets;
+    right-column: ''How to premiumize the entire segment?'' recommendation boxes per
+    tier plus an upward arrow graphic'
+  reading_flow: 'left-to-right across 3 columns per tier row: segment tier definition,
+    then supporting product value propositions, then premiumization recommendation,
+    repeated top-to-bottom for Hedonic, then Enhanced Utility, then Basic Utility'
+  density: dense
+token_readings:
+  dominant_colors: Solid deep-red/maroon tier blocks on the left, darker and more
+    saturated than the header red used elsewhere in the deck, against a white canvas;
+    thin red dashed vertical rules separate the three columns
+  font_tendencies: Bold sans-serif caps/underline for tier names; regular sans-serif
+    for bullets and checklists
+  spacing_rhythm: Three-column layout with consistent vertical rhythm per tier row
+    across all three columns
+  icon_style: None; real product package photography stands in for icons
+  chart_treatments: None; a directional arrow graphic substitutes for a chart to convey
+    progression
+candidate_block_schemas:
+- 'segment-tier-block: solid-color block with underlined bold tier name, one-line
+  definition, and a revenue-pct/sales-pct figure pair, stacked with height proportional
+  to share'
+- 'premiumize-action-box: thin red-bordered box holding one bold-keyword recommendation
+  sentence, stacked per tier group'
+family_hints:
+- Solid-fill hierarchy blocks, not dashed outlines, used specifically for segment/tier
+  framing, a distinct treatment from the callout-box style used everywhere else in
+  the deck
+- Vertical dashed rule lines used to partition a slide into parallel columns
+- Upward arrow/chevron motif as a progression cue
+quality_flags:
+- pass1-content-mismatch-corrected

@@ -1,0 +1,67 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p002
+source_id: src.finance-exchequer-iima-netmeds
+page: 2
+slide_archetype: agenda
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  reasoning: Explicit 'TABLE OF CONTENTS' header with eight sectioned entries (Industry
+    Overview, Network Structure, Company Overview, etc.). Matches agenda archetype
+    with minimal data density and clear section structure.
+sections:
+- section_id: sec-header
+  section_name: 'Table of contents banner'
+  section_archetype: slide-title
+  parent_slide_archetype: agenda
+  relative_position: top-band
+  section_purpose: 'Labels the slide as the deck''s table of contents.'
+  expected_content_type: 'short label text, no argumentative claim'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Uses the same full-width teal banner styling as the key-message-banner on later content slides, but here the text is a plain label rather than a claim sentence — corrected from pass-1''s key-message-banner label since the taxonomy''s key-message-banner signal requires a claim sentence.'
+- section_id: sec-toc-rows
+  section_name: 'Deck section list'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: agenda
+  relative_position: center
+  section_purpose: 'Lists every major deck section as a hyperlinked index the reader can jump from.'
+  expected_content_type: '8 hyperlinked section-name rows'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Rows alternate light/lighter teal-grey fill for scanability; text is centered and underlined (hyperlink styling).'
+  - 'Fixed at 8 entries matching the deck''s 8 major sections; no page numbers or current-item highlight shown, unlike the breadcrumb nav used on later content slides.'
+- section_id: sec-logo
+  section_name: 'Netmeds logo mark'
+  section_archetype: logo-strip
+  parent_slide_archetype: agenda
+  relative_position: top-right
+  section_purpose: 'Brand identification.'
+  expected_content_type: 'single small logo image'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: three accent bars (decorative) plus a small logo top-right; below: full-width teal title banner; center: an 8-row bordered list/table'
+  reading_flow: 'top banner first, then top-to-bottom down the list'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - 'teal #2CA9A6 (banner, table border)'
+  - 'pale teal-grey #DCE9E9 / #C9DEDD (alternating row fills)'
+  - 'dark teal #1B6F6B (link text)'
+  fonts: 'sans-serif; banner text white on teal; list text underlined and colored dark-teal (hyperlink convention)'
+  spacing_rhythm: 'even row height, wide margins left and right of the centered list'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'toc-row-list: full-width bordered table, one row per section, alternating fill, centered underlined hyperlink label'
+family_hints:
+- 'netmeds-teal corporate brand system carried over from the title slide'
+- 'hyperlinked-list agenda pattern (vs. numbered or icon-based agendas seen in other decks)'
+quality_flags: []

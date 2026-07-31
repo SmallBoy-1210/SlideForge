@@ -1,0 +1,56 @@
+observation_id: obs.strategy-kotak.p012
+source_id: src.strategy-kotak
+page: 12
+slide_archetype: conclusion
+classification:
+  confidence: 0.90
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: sparse deck closer, large ''Thank you'' text on a navy rounded-pill shape, matching the title slide''s stadium-shape motif for visual bookending. Textbook conclusion; confidence trimmed a touch from pass-1''s 0.95 because of the unresolved empty content box in the bottom-right (see quality_flags), which is minor but leaves the slide visibly incomplete.'
+sections:
+  - section_id: sec-thankyou
+    section_name: '''Thank you'' closing statement'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'center-left'
+    section_purpose: 'Signals the end of the presentation.'
+    expected_content_type: 'large display text on a solid rounded-pill shape'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Uses the same black/navy stadium-pill shape language as the title slide''s (p001) logo lockup — a deliberate bookend device.'
+  - section_id: sec-empty-box
+    section_name: 'Unresolved bottom-right content box'
+    section_archetype: 'candidate:content-placeholder'
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-right'
+    section_purpose: 'Unclear — an empty gray-bordered box with one highlighted (pale peach) row and a thin white divider line, no legible text or image.'
+    expected_content_type: 'unknown — possibly an unrendered QR code, contact card, or table stub'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuinely empty in the source, consistent with p001''s empty placeholder pair — this deck appears to carry incomplete template elements on its bookend slides; not evidence for any populated archetype.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'center-left: Thank you pill | bottom-right: empty content box | remainder: white space'
+  reading_flow: 'center Thank you -> (unresolved) bottom-right box'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#1B3A6B (navy pill)'
+    - '#C21F26 (red — ''Thank'' word)'
+    - '#FFFFFF (''you'' word, background)'
+    - '#E6E6E6 (empty box border/fill)'
+    - '#FBE1DC (pale peach highlighted row inside empty box)'
+  fonts: 'large bold display sans-serif for ''Thank you'', with the first word in red and second in white — same red/white split-emphasis convention seen inline elsewhere in the deck.'
+  spacing_rhythm: 'very sparse — matches the title slide''s generous whitespace'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Stadium/pill display-text shape reused from the title slide''s logo lockup — a genuine bookend template element (title pill = logo, closing pill = ''Thank you'').'
+family_hints:
+  - 'Confirms the white-canvas minimalist bookend family proposed at p001 — both ends of the deck use the same sparse, pill-shaped centerpiece convention rather than the corpus''s prior full-bleed split-band-bookend pattern.'
+quality_flags:
+  - incomplete-placeholder-content
+  - sparse

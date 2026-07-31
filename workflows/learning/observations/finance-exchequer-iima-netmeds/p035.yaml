@@ -1,0 +1,79 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p035
+source_id: src.finance-exchequer-iima-netmeds
+page: 35
+slide_archetype: comparison
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Continuation of user group analysis with additional criteria (Technology, Adoption Barriers). Three-column comparison matrix evaluating user segments on capability and adoption factors.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: comparison-criterion-row'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: comparison
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: comparison
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (User Group Analysis), second of a two-slide continuation from p034.'
+    expected_content_type: 'title-case headline text, identical wording to p034'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-criteria-column
+    section_name: 'Parameter row-label column'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: left-column
+    section_purpose: 'Label each additional evaluation parameter (Technology, Adoption Barriers) cutting across both marketplace sides.'
+    expected_content_type: '2 bold row-label cells'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-demand-column
+    section_name: 'Demand-side option column'
+    section_archetype: option-column
+    parent_slide_archetype: comparison
+    relative_position: center-column
+    section_purpose: 'Detail demand-side technology enablers and adoption barriers.'
+    expected_content_type: 'square-bullet text list per row, 2 bullets each'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Continues the same 3-column matrix structure as p034 (same table, split across two slides); this slide covers only the Technology and Adoption Barriers parameter rows.'
+  - section_id: sec-supply-column
+    section_name: 'Supply-side option column'
+    section_archetype: option-column
+    parent_slide_archetype: comparison
+    relative_position: right-column
+    section_purpose: 'Detail supply-side technology enablers and adoption barriers.'
+    expected_content_type: 'square-bullet text list per row, 2 bullets each'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | center: 3-column x 2-row zebra-striped matrix (Parameters | Demand Side | Supply Side) | bottom: empty'
+  reading_flow: 'Title, then top-to-bottom down the two parameter labels, reading each row left-to-right across Demand then Supply.'
+  density: moderate
+token_readings:
+  dominant_colors: 'Dark teal (~#1B7F7A) header row with white bold text, alternating light-grey/white zebra row fill, black body text.'
+  font_tendencies: 'Sans-serif; header bold white centered; row labels bold black; bullet text regular weight black with square bullet markers; larger line spacing than p034 since fewer rows fill the same vertical space.'
+  spacing_rhythm: 'Only 2 rows fill the table, each taller than the equivalent rows on p034, leaving a cleaner, less dense read for this half of the split table.'
+  icon_style: 'None — text-only table.'
+  chart_treatments: 'Not applicable — text table, no chart.'
+candidate_block_schemas:
+  - 'Three-column parameter-comparison matrix: bold left label column + two "option" columns (Demand/Supply) with independent square-bullet lists per row, alternating row shading (continuation instance of the p034 block).'
+family_hints:
+  - 'Identical table family to p034; confirms this comparison-matrix block schema is designed to paginate across multiple slides when parameter rows exceed one slide''s capacity.'

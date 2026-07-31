@@ -1,0 +1,111 @@
+observation_id: obs.others-renew.p004
+source_id: src.others-renew
+page: 4
+slide_archetype: recommendation
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: comparison
+  rationale: 'Verified against render p004.png (nav: Internationalization active, printed page "3"). This is the content pass-1 originally filed as p003.yaml -- confirmed as a one-page-late shift affecting this whole batch (see p003.yaml note). Content: "Benefits of Internationalization" rationale list, a "Strategic Options" AAA-framework triangle (Adaptation/Aggregation/Arbitrage) arguing for a combined Adaptation+Aggregation approach, and a "Choosing a Global Expansion Strategy" 2x2 matrix whose quadrants explicitly recommend a strategy per country (Transnational for Vietnam & South Africa, International for Brazil, Localization for Kenya), followed by a 4-country "Mode of Entry" recommendation row. The slide states a specific chosen approach per market with supporting rationale (recommendation), built on a comparative positioning device (secondary comparison). No key-message-banner sentence is present -- the recommendation lives inside the 2x2 quadrant labels themselves.'
+coarse_sections:
+  - 'top: deck-navigation-tab'
+  - 'top-left: key-message-banner'
+  - 'center-left: framework-diagram-zone'
+  - 'center-right: framework-diagram-zone'
+  - 'bottom: option-column'
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "Internationalization" as the active stage.'
+    expected_content_type: '7-segment chevron strip (fixed root + 6 phases) + brand wordmark'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+  - section_id: sec-benefits-internationalization
+    section_name: 'Benefits of internationalization'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third'
+    section_purpose: 'Establishes why international expansion is worth pursuing before naming the specific strategy.'
+    expected_content_type: '4 stacked pale-fill cards, each a bold heading + 2-3 sentence justification'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.insight-card.001]
+  - section_id: sec-strategic-options-aaa
+    section_name: 'AAA framework (Adaptation / Aggregation / Arbitrage)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'center-third (upper)'
+    section_purpose: 'Frames the three classic globalization-strategy poles and argues ReNew should combine Adaptation and Aggregation, ruling out Arbitrage.'
+    expected_content_type: 'triangular 3-node relationship diagram + explanatory paragraph with a bolded conclusion'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Triangle diagram: two ellipse end-nodes (Adaptation: Local Responsiveness; Aggregation: Economies of Scale) connected by a horizontal "Globalization of Markets" arrow, both converging via dashed diagonals to a bottom node (Arbitrage: Absolute Economies) reached via a "Globalization of Production" arrow -- this is the Ghemawat AAA framework, a 3-node triangular relationship shape not matched by any of the 5 parametric diagram blocks (2x2, pyramid, issue-tree, funnel, flywheel); no block link forced'
+  - section_id: sec-global-expansion-matrix
+    section_name: 'Choosing a global expansion strategy'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third'
+    section_purpose: 'States the recommended expansion strategy (Global Standardisation / Transnational / International / Localization) for each target country by positioning them on a cost-reduction x local-responsiveness grid.'
+    expected_content_type: '2x2 conceptual quadrant grid with a strategy name + "Recommended for: [country]" per quadrant, plus 2 gradient axis-label bars'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.two-by-two-matrix.001]
+    section_specific_rules:
+      - 'Conceptual (label-per-quadrant) variant, matching p002''s Ansoff matrix construction in the same deck -- second occurrence of blk.two-by-two-matrix.001 in this source, meaningfully strengthening what was a zero-corpus-evidence block'
+      - 'Axis bars use the same dark-to-light gradient arrow motif seen throughout the deck (p001 accent bar, p002 Ansoff axes, p003 phase-row fills)'
+  - section_id: sec-mode-of-entry
+    section_name: 'Mode of entry by country'
+    section_archetype: option-column
+    parent_slide_archetype: recommendation
+    relative_position: bottom-band
+    section_purpose: 'Specifies the concrete entry mode, rationale, and named potential partner for each of the 4 target countries, operationalizing the strategy chosen above.'
+    expected_content_type: '4 parallel country columns, each: pale-green heading chip + Mode (bold) + Reason (paragraph) + Potential Partner (bold)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    section_specific_rules:
+      - 'Rotated vertical rail label "Mode of Entry" on the far left groups all 4 columns, matching the vertical-rail label variant used for market-name labels on p003'
+  - section_id: sec-source-footnote
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: bottom-strip
+    section_purpose: 'Cites external sources for the internationalization data.'
+    expected_content_type: 'tiny URL text, 2 citations'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); upper band split into 3 vertical thirds (Benefits of Internationalization left, AAA framework center, Global Expansion 2x2 right); bottom band (rotated "Mode of Entry" rail + 4 country columns); footer source strip'
+  reading_flow: 'top nav, then left-to-right across the 3 upper thirds, then left-to-right across the 4 bottom country columns'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'pale sage card/quadrant fill, approx #DCEBD3 / #C7DFC0'
+    - 'white background'
+    - 'brown/maroon ellipse outlines in the AAA triangle diagram, approx #8B4513 (a one-off accent not seen elsewhere in the deck)'
+    - 'black / dark-green text'
+  typography: 'bold sans headers on dark-green chips; regular sans body; bold black used for the recommended-strategy names inside 2x2 quadrants and for Mode/Potential Partner labels'
+  spacing_rhythm: 'dashed-border rectangles group all 3 upper panels and the bottom country row, consistent with the rest of the deck'
+  icon_style: 'none on this page'
+  chart_treatment: 'none (all content is diagrammatic/textual, no charts)'
+candidate_block_schemas:
+  - 'triangular 3-node relationship diagram (AAA framework) with two convergent dashed diagonals to an apex node'
+  - '4-column labeled-field country card (Mode / Reason / Partner) under a rotated category rail label'
+family_hints:
+  - 'dashed-border zone grouping, consistent deck-wide'
+  - 'second in-deck occurrence of the 2x2 conceptual matrix construction (see p002), reinforcing it as a real family pattern rather than a one-off'
+  - 'gradient dark-to-light green axis/arrow motif reused a third time'
+quality_flags: [pass1-content-mismatch-corrected]

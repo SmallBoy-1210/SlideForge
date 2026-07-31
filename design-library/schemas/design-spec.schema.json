@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "slideforge/design-spec.schema.json",
+  "title": "Design Spec",
+  "description": "A synthesized, reusable slide design spec (PRD §15). Stored as YAML frontmatter of a spec markdown file; validated against this schema.",
+  "type": "object",
+  "required": [
+    "spec_id", "spec_name", "slide_archetype", "design_family", "source_references",
+    "confidence", "visual_summary", "use_cases", "canvas", "layout_zones", "reading_flow",
+    "section_archetypes", "block_schemas", "content_fit_rules", "replication_rules",
+    "flexible_rules", "anti_patterns"
+  ],
+  "properties": {
+    "spec_id": {
+      "type": "string",
+      "pattern": "^spec\\.[a-z0-9-]+\\.[a-z0-9-]+\\.[0-9]{3}$",
+      "description": "spec.<slide-archetype>.<family>.<nnn>, e.g. spec.recommendation.clean-consulting.001"
+    },
+    "spec_name": { "type": "string", "minLength": 3 },
+    "slide_archetype": { "type": "string", "pattern": "^(candidate:)?[a-z0-9-]+$" },
+    "design_family": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "source_references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "pages"],
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^src\\.[a-z0-9-]+$" },
+          "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "status": { "type": "string", "enum": ["usable", "review-required", "deprecated"] },
+    "visual_summary": { "type": "string" },
+    "use_cases": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "canvas": {
+      "type": "object",
+      "required": ["aspect_ratio"],
+      "properties": {
+        "aspect_ratio": { "type": "string", "examples": ["16:9", "4:3", "A4-portrait"] },
+        "grid": { "type": "string", "description": "e.g. 12-col / 4px baseline description" },
+        "margins": { "type": "string" }
+      }
+    },
+    "layout_zones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["zone_id", "position"],
+        "properties": {
+          "zone_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "position": { "type": "string", "description": "Grid-zone notation, e.g. 'top-band', 'left-third', 'r2c1-r3c2'" },
+          "approx_size": { "type": "string", "description": "e.g. '100% x 12%'" },
+          "section_id": { "type": "string", "description": "Section (from section_archetypes) occupying this zone" }
+        }
+      }
+    },
+    "reading_flow": { "type": "string", "description": "e.g. 'Z-pattern: banner → left rationale → right evidence → footer CTA'" },
+    "color_palette": { "type": "object", "additionalProperties": { "type": "string" } },
+    "typography": { "type": "object", "additionalProperties": true },
+    "iconography": { "type": "string" },
+    "chart_patterns": { "type": "array", "items": { "type": "string" } },
+    "section_archetypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "slideforge/section-entry.schema.json" }
+    },
+    "block_schemas": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^blk\\.[a-z0-9-]+\\.[0-9]{3}$" },
+      "description": "IDs of block schemas used by this spec"
+    },
+    "content_fit_rules": { "type": "array", "items": { "type": "string" }, "description": "What content volumes/shapes fit this design" },
+    "replication_rules": { "type": "array", "items": { "type": "string" }, "description": "What must stay fixed when reproducing this design" },
+    "flexible_rules": { "type": "array", "items": { "type": "string" }, "description": "What may flex without breaking the design" },
+    "anti_patterns": { "type": "array", "items": { "type": "string" } },
+    "downstream_generation_notes": { "type": "string" },
+    "token_overrides": {
+      "type": "object",
+      "description": "Family-level brand overrides, referencing shared-token IDs where possible",
+      "additionalProperties": true
+    }
+  }
+}

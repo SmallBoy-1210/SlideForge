@@ -1,0 +1,107 @@
+observation_id: obs.marketing-asian-paints-canvas-2018.p006
+source_id: src.marketing-asian-paints-canvas-2018
+page: 6
+slide_archetype: go-to-market
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render: comprehensive channel-mix plan titled ''One-stop Solution for home décor: Shaping Dreams'', listing Channel / Objective / Tactics / Audience across a Short Term table (Website, Print Ads, Social Media Marketing, Trade Shows, Endorsements, Publicity) and a Long Term table (Consumer and Trade Promotions, Loyalty Program), tagged with brand logos on the left. This is a launch/channel strategy split into campaign phases, matching go-to-market. Pass-1''s coarse label called both tables ''chart-zone''; corrected here since these are structured data tables with no axes/bars, not charts -- flagged as a pass-1 content mismatch.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck Section Navigation Strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'Show where this slide sits within the deck''s 5-part flow'
+    expected_content_type: '5 chevron-shaped labels in sequence, current section highlighted'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '''Promotion'' (final section) now shown highlighted in bold black text on a plain white chevron, confirming this is the deck''s last major content section'
+  - section_id: sec-key-message
+    section_name: 'Key Message Banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top, below nav strip'
+    section_purpose: 'Name the overall promotional campaign concept before detailing the channel plan'
+    expected_content_type: 'One bold black title line ("One-stop Solution for home décor: Shaping Dreams"), left-aligned, no container fill'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-phase-tag-short-term
+    section_name: 'Short Term Phase Tag'
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-sidebar, upper'
+    section_purpose: 'Label the short-term horizon and the brand(s) it applies to'
+    expected_content_type: 'Dark navy label block (''Short Term'') above two stacked rounded-rectangle-outlined brand logo badges (BeautifulHomes.com, asianpaints)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Logo badges are simple outlined boxes, not filled, distinguishing this from the solid-fill header bars used elsewhere'
+  - section_id: sec-phase-tag-long-term
+    section_name: 'Long Term Phase Tag'
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-sidebar, lower'
+    section_purpose: 'Label the long-term horizon and its consolidated single-entity branding'
+    expected_content_type: 'Dark navy label block (''Long Term'') above one combined BeautifulHomes.com logo badge with an ''An Asian Paints enterprise'' subtext line'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Single combined badge (versus two separate badges in the short-term tag) visually reinforces the brand-consolidation narrative introduced on p003'
+  - section_id: sec-channel-table-short-term
+    section_name: 'Short-Term Channel Plan Table'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'right/center, upper'
+    section_purpose: 'Detail the short-term channel mix: which channels, for what objective, with what tactics, targeting which audience'
+    expected_content_type: '6-row table with columns S.No. | Channel | Objective | Tactics | Audience (Website, Print Ads, Social Media Marketing, Trade Shows, Endorsements, Publicity)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dark-navy header row with white bold column titles; alternating light-blue/white row banding for readability'
+      - 'Channel names bolded in the first data column; tactics rendered as bullet sub-lists within a cell'
+      - 'Audience column ties each row to a named segment (e.g. ''Professional Pros'', ''Social Bees'') introduced on p002'
+  - section_id: sec-channel-table-long-term
+    section_name: 'Long-Term Channel Plan Table'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'right/center, lower'
+    section_purpose: 'Detail the long-term channel mix once the brands have consolidated'
+    expected_content_type: '2-row table with the same column structure as the short-term table (Consumer and Trade Promotions, Loyalty Program)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Separated from the short-term table above by a horizontal dashed rule spanning the slide width'
+      - 'Same header/row-banding treatment as the short-term table, reinforcing that both are one shared block type'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | below-nav: key-message title | left-sidebar: stacked Short Term (upper) and Long Term (lower) phase tags with brand-logo badges | right/center: Short Term channel table (upper, 6 rows) separated by a dashed rule from the Long Term channel table (lower, 2 rows)'
+  reading_flow: 'Nav strip -> key message -> left-sidebar phase tag establishes horizon -> corresponding channel table read row-by-row left to right (Channel, Objective, Tactics, Audience) -> repeat for the long-term tag/table below the dashed divider'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#0C1E2E (near-black navy table header row)'
+    - '#1B4B66 (dark navy phase-tag label blocks)'
+    - '#BFDCEE (light-blue alternating row banding)'
+    - '#FFFFFF (background/base and unshaded rows)'
+  font_tendency: 'Sans-serif throughout; bold white text in table headers and channel-name cells, regular weight for objective/tactics/audience text'
+  weight_contrast: 'Moderate — bold header row and channel names against regular-weight supporting cell text'
+  spacing_rhythm: 'Two structurally identical tables stacked vertically, separated by a dashed rule; consistent cell padding across both'
+  icon_style: 'Brand logos used as sidebar identifiers rather than illustrative icons; no other iconography on this slide'
+  chart_treatments: 'No charts on this slide; pass-1''s ''chart-zone'' label was a mismatch corrected to evidence-block (structured tables, no axes/bars)'
+candidate_block_schemas:
+  - 'phase-tag-with-logo-badge: dark label block stating a time horizon, stacked above one or more outlined brand-logo badges'
+  - 'channel-plan table: S.No./Channel/Objective/Tactics/Audience columns with dark header row and alternating light-blue row banding, reused twice at different row counts (6 and 2)'
+family_hints:
+  - 'Consulting-blue palette (dark navy header + light-blue banding) consistent with the tables and evidence-blocks seen on p002 and elsewhere in the deck'
+  - 'Left-sidebar phase-tag pattern is new relative to p001-p005 and worth checking for reuse on any later roadmap/timeline-style slides in this deck'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

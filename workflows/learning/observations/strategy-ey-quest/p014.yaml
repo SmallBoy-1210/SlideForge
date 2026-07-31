@@ -1,0 +1,99 @@
+observation_id: obs.strategy-ey-quest.p014
+source_id: src.strategy-ey-quest
+page: 14
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Dense financial backup detail slide. Contains a Y1 cost-breakdown table with a "Cost Logic" explanation column (ending in a Total Estimate row), a Y1 revenue-source table with a "Revenue Logic" column (ending in a Total Primary Revenue row), a 6-year waterfall chart (Increase/Decrease/Total, default Excel palette), and a 6-year dual-line trend chart with error bars comparing Total Estimate vs Total Primary Revenue. Signals: high density, itemized supporting detail, reduced design care (native unstyled charts), specialized financial audience. Backup material for the main financial model.'
+  escalation_reason: 'CORRECTED pass-1 content mismatch (verified against render, 2026-07-27): pass-1''s rationale said this appendix supports "the financial-projection slide (page 9)" — page 9 is actually the Scalability Roadmap slide (see p009.yaml), not the financial model. The real financial-projection main slide is p010 ("THE REVENUE MODEL"), whose own family_hints already flag its blue-table + total-row convention as "reused verbatim on the p014/p015 appendix backup pages" — confirmed true by this render. Pass-1''s coarse_sections also mislabeled both tables as "stat-cluster" (defect: dense multi-row tables are not oversized-numeral stat clusters); replaced with evidence-block below.'
+sections:
+  - section_id: sec-deck-header-band
+    section_name: 'Deck wordmark + sponsor logo header band'
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Persistent deck chrome; no page-specific title text is present on this slide.'
+    expected_content_type: '"Quest EY" wordmark (top-left) + "EY Parthenon" logo (top-right), separated by a thin full-width rule line'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'Identical chrome to p013''s header band — no unique headline text distinguishes this from a bare-chrome page, so logo-strip (not slide-title) is the correct archetype here.'
+  - section_id: sec-cost-table
+    section_name: 'Y1 cost-breakdown table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'left-column (upper)'
+    section_purpose: 'Itemize each Year-1 cost category with its rupee value and the underlying calculation logic, backing the cost side of the financial model on p010.'
+    expected_content_type: 'bordered table: 8 cost-category rows (label, ₹ value, logic sentence) + a highlighted "Total Estimate" row'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    section_specific_rules:
+      - 'CORRECTED from pass-1 coarse label "stat-cluster": this is a dense multi-row data table with a logic column, not oversized-numeral stat badges — reclassified evidence-block.'
+      - 'Header row and total row share the same solid blue fill + bold white text grammar as blk.section-header-chip.001, matching the identical convention already linked on p010''s tables.'
+  - section_id: sec-revenue-table
+    section_name: 'Y1 revenue-source table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'left-column (lower)'
+    section_purpose: 'Itemize each Year-1 revenue source with its rupee value and the underlying calculation logic, backing the revenue side of the financial model on p010.'
+    expected_content_type: 'bordered table: 6 revenue-source rows (label, ₹ value, logic sentence) + a highlighted "Total Primary Revenue" row'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    section_specific_rules:
+      - 'CORRECTED from pass-1 coarse label "stat-cluster": table, not a stat cluster — reclassified evidence-block, same reasoning as sec-cost-table.'
+  - section_id: sec-waterfall-chart
+    section_name: '6-year cost waterfall chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'right-column (upper)'
+    section_purpose: 'Visualize year-over-year Increase/Decrease movements in the cost estimate across Y1-Y6, cumulating to a final total.'
+    expected_content_type: 'native waterfall chart, 6 categories, with Increase/Decrease/Total legend and value labels on each bar'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Chart type is waterfall (financial-projection''s canonical chart signal); recorded here in chart_patterns/token_readings rather than as a separate section archetype, per section-archetype-taxonomy''s chart-zone rule.'
+      - 'Uses the default, unstyled Excel/PowerPoint waterfall color theme (blue/orange/grey) rather than the deck''s brand palette — no matching parametric or corpus block exists for this native-chart-object idiom, so left unlinked.'
+  - section_id: sec-trend-chart
+    section_name: 'Cost-vs-revenue trend chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'right-column (lower)'
+    section_purpose: 'Show the converging trajectories of Total Estimate (cost) and Total Primary Revenue across Y1-Y6, illustrating the approach to breakeven detailed further on p015.'
+    expected_content_type: 'dual-line chart with vertical error-bar whiskers per data point, Y1-Y6 on the x-axis'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same native-chart-object convention as sec-waterfall-chart; no block match, left unlinked.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: persistent deck header (wordmark + logo + rule); left-column (upper): Y1 cost-breakdown table; left-column (lower): Y1 revenue-source table; right-column (upper): 6-year waterfall chart (Increase/Decrease/Total); right-column (lower): dual-line trend chart with error bars (Total Estimate vs Total Primary Revenue).'
+  reading_flow: 'top header band read first as chrome; then left column top-to-bottom (cost table -> revenue table), cross-referenced against the right column top-to-bottom (waterfall -> trend chart) — a two-panel table+chart layout inviting left-right comparison at each row.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#1C75BC (table header rows + highlighted total rows)'
+    - '#000000 (data-row text)'
+    - '#4472C4 (waterfall Increase bars, default Excel theme)'
+    - '#ED7D31 (waterfall Decrease bars + trend-chart "Total Estimate" line, default Excel theme)'
+    - '#70AD47 (trend-chart "Total Primary Revenue" line, default Excel theme)'
+  fonts: 'sans-serif throughout; bold white-on-blue table headers and total rows; bold black row labels; regular-weight data values and logic-column text.'
+  spacing_rhythm: 'tight bordered-table row spacing on the left column typical of dense appendix detail; the right column''s two stacked charts have more native chart-default whitespace by comparison.'
+  icon_style: 'none observed on this page — pure tabular and chart data.'
+  chart_treatments: 'native, unstyled Excel/PowerPoint chart objects (waterfall + dual-line-with-error-bars) left in default Office theme colors rather than reskinned to the deck''s blue/yellow brand palette — same "no custom chart styling" convention already noted on p010.'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms p010''s family_hints note in the reverse direction: the blue-header/blue-total-row table convention from the main financial-projection slide (p010) is reused verbatim here for the appendix backup detail.'
+quality_flags:
+  - 'dense'
+  - 'scan-heavy'
+  - 'pass1-content-mismatch-corrected'

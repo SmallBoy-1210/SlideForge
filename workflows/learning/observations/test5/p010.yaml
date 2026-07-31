@@ -1,0 +1,85 @@
+observation_id: obs.test5.p010
+source_id: src.test5
+page: 10
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from pass-1''s "comparison": render shows only Scenario 3 (19+8) network structure, a WH/converter location map, and its own treemap cost breakup in isolation - no side-by-side criteria/option evaluation appears on this page (no comparison-criterion-row or option-column signal). Structurally and functionally parallel to p006 (the AS-IS baseline, independently classified diagnosis) and p007/p009 (same reclassification, same reasoning): nav-tab chassis, framework-diagram-zone + chart-zone + stat-cluster + annotation-layer composition, analytical presentation of one configuration''s results. The deck''s actual cross-scenario comparison happens on p011 (comparison-criterion-row table). Original pass-1 rationale retained below for provenance: "Scenario 3 (19+8) network configuration alternative with total cost breakup (79.32 Cr) shown via stacked bar chart; evaluates third option showing highest WH count and resulting cost implications; visually verified: key-message-banner at top, left-third shows network diagram (WH and converter locations), right-third shows detailed cost breakdown with stacked bars and annotations"'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: Orients the audience within the deck flow, highlighting "Scenario Analysis" as the active section.
+    expected_content_type: 6-tab horizontal strip; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-scenario3-network
+    section_name: Scenario 3 network configuration
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: left-top
+    section_purpose: Introduces Scenario 3 (19 WH + 8 Hub) network structure and facility counts.
+    expected_content_type: Icon-flow diagram with facility counts
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-wh-converter-locations-map
+    section_name: WH and converter location map
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: left-bottom
+    section_purpose: Maps WH and converter locations for this scenario and flags changes vs. the AS-IS baseline.
+    expected_content_type: India bubble map + a purple callout box with 3 bullets (opened/unutilized sites)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-cost-breakup-treemap
+    section_name: Total cost breakup by leg
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: right (upper 2/3)
+    section_purpose: Shows the proportional cost breakup across network legs and capacity costs for Scenario 3.
+    expected_content_type: Treemap/mosaic chart with segment % labels (28%, 24%, 18%, 7.6%, 5%, 13%) and a total-cost banner (79.32 crores)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-cost-explanations
+    section_name: Cost-driver explanations
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-right
+    section_purpose: Explains what drove each cost segment's change relative to the AS-IS baseline.
+    expected_content_type: 5 annotation call-out boxes connected by arrows pointing up into the treemap segments
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip | left-top: network flow diagram | left-bottom: India bubble map + purple callout box | right (upper 2/3): treemap cost-breakup chart | bottom-right: 5 arrow-annotated explanation callouts'
+  reading_flow: 'nav strip, then left column top-to-bottom, then right treemap left-to-right by segment, then bottom annotation row'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0176B magenta pill header ("Scenario 3 (19+8)")'
+    - '#12235A navy pill header ("Results")'
+    - '#8E44AD purple callout box fill'
+    - '#6A1B9A purple treemap segments (transportation cost)'
+    - '#8BC34A green treemap segment (capacity rental costs)'
+  font_family_body: 'plain sans-serif; bold spans for cost figures and place names'
+  font_family_display: 'bold sans-serif pill headers, consistent with other pages'
+  weight_contrast: 'high — large bold % figures inside treemap blocks against regular annotation text'
+  spacing_rhythm: 'left column retains pill/dashed-line quadrant motif; right side uses a proportional block (treemap) layout with an annotation row anchored below via vertical arrows'
+  icon_style: 'flat corporate icon set for the flow diagram; colored bubble-map pins'
+  chart_treatment: 'treemap/mosaic proportional-area chart with embedded % labels; arrow-annotated explanation callouts beneath'
+candidate_block_schemas:
+  - 'Treemap/mosaic cost-breakup chart with embedded segment labels (unique to this page in the deck)'
+  - 'Vertical-arrow annotation row explaining chart segments above it (recurs conceptually with p11''s cost-curve annotation)'
+  - 'Purple "vs. AS-IS" delta callout box (recurs pp9,10)'
+family_hints:
+  - 'Third scenario page varies the cost-visualization chart type (treemap vs. donut on pp2/6/8/9) while keeping the same left-column network/map pattern — shows the family tolerates chart-type substitution within a stable structural template'
+quality_flags:
+  - 'coherence-review: slide_archetype changed from "comparison" (haiku-pass1, confidence 0.83) to "diagnosis" (sonnet-pass2, confidence 0.80). Reason: extracted sections contain no comparison-criterion-row or option-column - this page analyzes only Scenario 3 in isolation, structurally and functionally matching sibling page p006 (AS-IS baseline, classified diagnosis) and p007/p009 (same correction). The deck''s actual cross-scenario comparison lives on p011.'

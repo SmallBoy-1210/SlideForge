@@ -1,0 +1,149 @@
+observation_id: obs.strategy-lodha.p004
+source_id: src.strategy-lodha
+page: 4
+slide_archetype: solution-overview
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  rationale: 'Comprehensive strategy overview slide titled THE MASTER PLAN with central
+    hub radiating five strategy pillars (Product Strategy, Customer Strategy, Marketing
+    Strategy, Distribution Strategy, Sustainability Strategy). Presents the big idea/solution
+    before detailed execution. Includes customer personas, psychographics, media strategy,
+    and distribution channels. Render-verified by Sonnet pass-2: no disagreement --
+    the central hub-and-cycle diagram plus surrounding pillar detail is a textbook
+    solution-overview pitch structure.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with SUMMARY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-master-plan-hub
+    section_name: 'THE MASTER PLAN hub-and-cycle diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'center'
+    section_purpose: 'Name the five strategy pillars that together constitute the solution, arranged as a closed cycle around a central hub label.'
+    expected_content_type: '5 labeled arc segments around a center hub label, one direction of rotation'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.flywheel-diagram.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Five segments (Product/Customer/Distribution/Marketing/Sustainability Strategy) connected by curved arrows in one rotational direction around the "THE MASTER PLAN" hub label -- genuine cyclical framework, not a one-way sequence.'
+  - section_id: sec-offerings-table
+    section_name: 'Offerings table'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-left third'
+    section_purpose: 'Quantify the four product SKUs by unit count, plot area, BUA, and carpet area.'
+    expected_content_type: '4-row x 4-column data table'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-common-features
+    section_name: 'Common Features Included in our Villas'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-center third'
+    section_purpose: 'List the standard amenity features bundled into every villa.'
+    expected_content_type: '8 short feature labels in a 4x2 grid'
+    visual_priority: 3
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-land-plan
+    section_name: '75-Acre Land Distribution'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-center-right third'
+    section_purpose: 'Preview the zoned site plan and point the reader to detailed plans on later slides.'
+    expected_content_type: 'small color-blocked site plan thumbnail + caption'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-magnets
+    section_name: 'Magnets (anchor amenities)'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-right third'
+    section_purpose: 'Name the flagship community amenities intended to differentiate the development.'
+    expected_content_type: '6 short amenity names in a 2-column list'
+    visual_priority: 3
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-sustainability-tree
+    section_name: 'Sustainability living & targets decomposition'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-left third'
+    section_purpose: 'Decompose the Sustainability pillar into Environment/Social/Governance branches and their component initiatives, plus 3 stated targets.'
+    expected_content_type: 'root node + 3 branch nodes + 5-6 sub-branch leaf boxes per branch'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.issue-tree.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Root ("Sustainability") -> 3 first-level branches (Environment/Social/Governance) -> multiple leaf sub-branches per branch, connected by elbow connectors -- a genuine root-and-branch decomposition tree, not a challenge/solution matrix.'
+  - section_id: sec-customer-personas-flow
+    section_name: 'Targeting 4 Customer Personas + Customer Presence flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-right'
+    section_purpose: 'Map named buyer-location segments to the product types they favor, plus list the growth drivers behind demand.'
+    expected_content_type: '4 persona column headers + many-to-many dashed-arrow flow diagram (5 sources -> 4 product types) + 4-item growth-driver bullet list'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dashed-line many-to-many flow diagram is the same visual grammar reused on p6''s Customer Segmentation (by location) panel -- likely a recurring deck-specific pattern.'
+  - section_id: sec-marketing-details
+    section_name: 'Psychographics / Media / Brand Strategy / Value Proposition'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-center-left'
+    section_purpose: 'Summarize the marketing-strategy pillar: audience psychographics, media mix, brand mission, and value proposition.'
+    expected_content_type: '4 short labeled sub-blocks of bullets/taglines'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-channels
+    section_name: 'Channels + Channel Focus'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-right'
+    section_purpose: 'Summarize the distribution-strategy pillar: channel per customer segment and the corresponding channel-focus guidance.'
+    expected_content_type: '4-row channel table with logos + 4-row focus-guidance list'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip. Center: circular 5-segment hub-and-cycle "THE MASTER PLAN" diagram. Surrounding it: top-left offerings table, top-center common features + land-distribution thumbnail, top-right magnets list; center-right customer personas + presence flow + growth drivers; bottom-left sustainability decomposition tree + 3 target boxes; bottom-center-left marketing pillar details (psychographics/media/brand/value prop); bottom-right distribution channels + channel focus.'
+  reading_flow: 'Center hub diagram anchors the eye first, then the reader radiates outward clockwise through each of the 5 pillar detail zones.'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#A9822E gold hub-diagram segments', '#F4F1EA cream backdrop', '#1A1A1A charcoal text', '#7B6FCE purple accent (customer-presence flow lines vary by color)']
+  fonts: 'Bold sans-serif for hub labels and section headers; regular sans-serif for dense body detail; underlined gold subheadings.'
+  spacing_rhythm: 'Extremely tight -- 10+ distinct content zones packed around a central diagram with minimal margin.'
+  icon_style: 'Small flat glyph icons for feature/amenity lists; no photographic imagery.'
+  chart_treatments: 'Cyclical hub diagram, root-branch decomposition tree, and a dashed many-to-many flow diagram -- three distinct framework devices on one slide, none of them a bar/line/pie chart.'
+candidate_block_schemas:
+  - 'Many-to-many dashed-arrow flow diagram (segment sources -> product-type destinations) -- recurs on p4 and p6 with the same grammar; worth flagging as a candidate new block if a third occurrence appears in later decks.'
+family_hints:
+  - 'This is the single densest slide in the deck (very-dense) and the only one combining a flywheel-style hub diagram with an issue-tree decomposition -- strong candidate as the deck''s "signature" slide for family analysis.'
+quality_flags: [sections-uncertain]

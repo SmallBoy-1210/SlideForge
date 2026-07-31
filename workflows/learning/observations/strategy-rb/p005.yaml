@@ -1,0 +1,134 @@
+observation_id: 'obs.strategy-rb.p005'
+source_id: 'src.strategy-rb'
+page: 5
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.78
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified. Slide''s core content is a specific rural-reach channel and engagement mechanism (a keypad-phone voice-based calling program, ''Dettol Doctorni''), matching go-to-market''s channel/campaign focus; it also names and visualizes a concept (solution-overview signal), which keeps solution-overview as a valid secondary. Confidence nudged up slightly from 0.75 — the channel-selection rationale (''Our choice is a keypad phone...'') makes the go-to-market framing explicit rather than inferred.'
+  secondary_archetype: 'solution-overview'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Rural social-campaign claim banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States the takeaway: rural penetration requires focused social campaigns for brand connect and social impact.'
+    expected_content_type: 'full claim sentence, bold, on solid accent-color band'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-logo-strip-header'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent sponsor branding (Reckitt).'
+    expected_content_type: 'single sponsor wordmark/logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-campaign-name-banner'
+    section_name: 'Named campaign concept banner'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band (below key message, full-width)'
+    section_purpose: 'Names the chosen campaign concept as the specific, boxed recommendation for this slide.'
+    expected_content_type: 'solid orange full-width banner, bold white/italic text naming the campaign (''A unique mobile based social campaign- Dettol Doctorni'')'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Structurally identical in role and style to p004''s ''Strategy-Market development...'' banner — same recommendation-panel-as-solid-chip convention repeating across the deck.'
+  - section_id: 'sec-campaign-rationale'
+    section_name: 'Service description and channel-choice rationale'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-column'
+    section_purpose: 'Explains what the service is and why a keypad phone/calling program was chosen as the channel.'
+    expected_content_type: 'two dashed-bordered paragraphs (red-bordered service description with inline bold-green key terms; orange-bordered channel-choice justification), each prefixed by an icon (target, lightbulb)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rejected blk.icon-label-list.001: each item is a full multi-line paragraph with inline emphasis, not a short parallel label — the icon+long-sentence pairing here is a distinct rationale-callout idiom, not the enumerable list block.'
+  - section_id: 'sec-phone-mockup'
+    section_name: 'Dettol Doctorni phone mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'center'
+    section_purpose: 'Visualizes the calling-program concept as a realistic device screenshot to make the mechanism concrete.'
+    expected_content_type: 'single keypad-phone device frame with an in-progress call screen (contact name, number, timestamp)'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Single hero mockup with side callouts matches blk.product-mockup-flow.001''s ''single hero mockup with side callouts (test7)'' variant exactly.'
+      - 'Not classified as the ui-wireframe slide archetype: only one device frame is shown (not a multi-screen sequence/flow), and the callouts describe rural-impact benefits rather than app features or a prototype walkthrough.'
+  - section_id: 'sec-benefit-callouts'
+    section_name: 'Numbered impact callouts'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'right-column'
+    section_purpose: 'Explains, via 3 numbered arrow-linked callouts from the phone mockup, what the service delivers and why it matters.'
+    expected_content_type: '3 numbered-badge + icon + sentence callouts, each connected to the phone mockup by an orange arrow'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fulfils the ''callouts'' content slot of blk.product-mockup-flow.001 (pointer-line/arrow style, as in the block''s test9 variant) — recorded as a companion zone to sec-phone-mockup rather than merged into it, since it is visually and spatially distinct.'
+  - section_id: 'sec-impact-summary'
+    section_name: 'Health + Social + Economic impact synthesis'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'bottom-band (full-width, 3-col row)'
+    section_purpose: 'Closes the slide with a condensed bottom-line synthesis of the campaign''s combined impact across three dimensions.'
+    expected_content_type: '3 dashed-outline boxes (Health Impact / Social Impact / Economic Impact), each a short italic sentence, chained by green plus-sign icons'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Dashed-outline headers (navy border, orange text) match the deck''s recurring dashed sub-header convention (p002/p003), not the solid-fill chip.'
+      - 'Green circular plus-sign connectors between the three boxes are a new device not seen on p001-p004 — an additive/summation visual grammar; recorded as a candidate_block_schema, not linked to any existing block.'
+  - section_id: 'sec-deck-footer-band'
+    section_name: 'Team/institution/competition footer strip'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Persistent deck chrome identifying the team, institution, and competition.'
+    expected_content_type: '''TEAM LUCKNOW NAWABS'' text + ''IIM Lucknow'' navy box (left) + ''GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose'' lockup (right)'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: key-message banner + Reckitt logo top-right | sub-band: campaign-name banner (full-width) | left-column: service description + channel-choice rationale | center: phone mockup | right-column: 3 numbered arrow-linked impact callouts | bottom-band: Health/Social/Economic impact synthesis (3 boxes + plus-icons) | bottom-strip: team/institution/competition footer'
+  reading_flow: 'Top banner claim, then campaign-name banner, then left rationale flows via a large green arrow into the center phone mockup, then orange arrows fan out right to the 3 numbered callouts, and finally down to the 3-part impact synthesis and footer.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#2CA050', name: 'bright green (banner fill, plus-icon connectors, large directional arrow)' }
+    - { hex: '#FFF200', name: 'bright yellow (headline text)' }
+    - { hex: '#F07F1B', name: 'orange (solid campaign banner, dashed borders, numbered badges, arrows)' }
+    - { hex: '#CC0000', name: 'red-dashed border (service-description box, distinct emphasis color not seen on prior pages)' }
+    - { hex: '#1F4E9C', name: 'blue italic text (impact-synthesis sentences)' }
+  font_tendencies: 'Serif deck-wide; bold-green inline emphasis on key terms within the rationale paragraph is a new inline-highlight convention (distinct from p003''s bold-italic lead-ins).'
+  spacing_rhythm: 'Three-way horizontal composition (rationale / mockup / callouts) bridged by directional arrows, then a distinct 3-column bottom band — denser structural choreography than p002-p004''s simpler top/bottom split.'
+  icon_style: 'Continues the deck''s mixed-register pattern: flat colorful icons (doctor bag, mother-and-child, handwashing, handshake-partnership) alongside simple line icons (target/bullseye, lightbulb) — no single icon system dominates.'
+  chart_treatments: 'None — no charts; a realistic device screenshot substitutes for a chart/diagram as the slide''s evidentiary centerpiece.'
+candidate_block_schemas:
+  - 'Additive impact-chain: 3 dashed-outline short-sentence boxes connected by green circular plus-sign icons, implying a summed/combined outcome — distinct from a plain parallel insight-card grid because the connectors carry semantic (additive) meaning.'
+  - 'Red-dashed-border variant of the paragraph-rationale box (vs. orange elsewhere in the deck) — check whether red consistently marks a different semantic category (e.g., ''core service definition'') across later pages.'
+family_hints:
+  - 'Green/yellow/orange palette continues for a 5th consecutive slide, with red introduced here for the first time as a bordered-box variant — still within the same overall accent family.'
+  - 'Rotated vertical-tab labels (seen p003-p004) are absent here; this slide instead uses full-width solid banners for its two header levels — a layout variation worth noting for family sub-clustering.'
+  - 'Directional green arrows guiding rationale-to-mockup-to-callout reading order recur in a similar rhetorical role to p003''s diagnosis-to-proposition arrows.'
+quality_flags: []

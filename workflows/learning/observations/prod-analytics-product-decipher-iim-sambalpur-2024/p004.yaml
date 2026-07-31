@@ -1,0 +1,69 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p004
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 4
+slide_archetype: customer-persona
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2): textbook persona slide, ''USER PERSONAS'' title over 7 full-width persona rows (Fashionista Riya, Corporate Arjun, Affluent Ayesha, Parental Priya, Eco-Friendly Ankit, Retired Ramesh, Gym Enthusiast Geeta), each with a square icon-collage avatar, bold name/archetype label, and a 3-bullet attribute list (age/occupation, interests, shopping behavior). Minor correction to pass-1 rationale: it states 8 persona rows but the render shows 7 (the same 7 names it lists) — count corrected, classification unaffected.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'User Personas title'
+    section_archetype: slide-title
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band (centered)'
+    section_purpose: 'Name the slide''s topic; a plain topic label.'
+    expected_content_type: 'short title, all caps, 2 words'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-persona-rows
+    section_name: 'Seven user-persona profile rows'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'center (full-width, 7-row stack)'
+    section_purpose: 'Profile 7 distinct target-user segments with demographic, interest, and shopping-behavior detail to ground later product decisions.'
+    expected_content_type: 'square icon-collage avatar + bold name/archetype label + 3-bullet attributes, x7'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Avatar is a colorful square icon-collage illustration (small icons arranged around a silhouette), not a photograph — one distinct color scheme per persona (yellow, grey, grey, cream, mint-green, white, white).'
+      - 'Row label stacks 3 lines: descriptor (e.g. ''YOUTH''), trait tag (e.g. ''TRENDY, BUDGET-CONSCIOUS''), quoted persona name (e.g. ''"FASHIONISTA RIYA"'').'
+      - 'Bullets fixed to exactly 3 per persona: Age & Occupation, Interests, Shopping Behavior — consistent structure across all 7 rows.'
+  - section_id: sec-highlight-emphasis
+    section_name: 'Primary-persona emphasis border'
+    section_archetype: annotation-layer
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band (row 1 overlay)'
+    section_purpose: 'Flag the first persona row (Fashionista Riya) as the primary/most important target segment.'
+    expected_content_type: 'dashed red rectangle border wrapping the first row only'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dashed border = emphasis convention (consistent with the corpus-wide dashed-border-means-emphasis rule seen in blk.insight-card.001).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-teal background; centered title band; 7 full-width rows stacked below, each split into avatar thumbnail (left ~8%), name/descriptor block (~20%), and 3-bullet attribute list (~65%); thin white rules separate rows; first row wrapped in a dashed red highlight border.'
+  reading_flow: 'Title, then top-to-bottom through 7 persona rows, each read left-to-right (avatar to name to bullets).'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#0B3A40', name: 'dark teal (deck brand background, consistent with p001-p003)' }
+    - { hex: '#FFFFFF', name: 'white (text, row rules)' }
+    - { hex: '#D6262A', name: 'red (dashed emphasis border)' }
+  fonts:
+    heading: 'bold white sans-serif, all caps, centered title'
+    body: 'bold sans for persona name block, regular sans for bullet lines'
+    weight_contrast: 'moderate (bold labels vs. regular bullet text)'
+  spacing_rhythm: 'even row height across all 7 personas; consistent 3-column split per row'
+  icon_style: 'square icon-collage avatar illustrations, one distinct flat-color palette per persona segment (not a uniform icon set — each avatar is its own composed image)'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Persona row: square icon-collage avatar + stacked name/descriptor label + fixed 3-bullet attribute list (age/occupation, interests, shopping behavior), repeated full-width — no existing block schema models this row-based persona layout (distinct from a card-grid persona treatment).'
+family_hints:
+  - 'Same dark-teal brand background for a fourth consecutive page — reinforces a deck-wide shared background token.'
+  - 'Dashed-border-for-emphasis convention appears again here (on a persona row rather than a card), consistent with the corpus-wide dashed=emphasis rule.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1 rationale claimed 8 persona rows; render shows 7 (matching the 7 names it separately listed). Corrected count, archetype/confidence unaffected.'

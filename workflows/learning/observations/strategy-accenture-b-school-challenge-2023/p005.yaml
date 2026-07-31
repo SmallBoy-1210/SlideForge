@@ -1,0 +1,221 @@
+observation_id: obs.strategy-accenture-b-school-challenge-2023.p005
+source_id: src.strategy-accenture-b-school-challenge-2023
+page: 5
+slide_archetype: solution-overview
+classification:
+  confidence: 0.8
+  classified_by: haiku-pass1
+  rationale: 'Render-verified: slide pitches GenAI as the transformative idea across
+    three named pillars (Quality Control, Customer Centric Solutions Using Gen AI,
+    AI for Sustainability), each broken into concrete Challenge -> Gen AI Application
+    -> Outcome mappings. This is a "big idea" pillar pitch rather than a diagnosis
+    or recommendation-with-rationale, matching solution-overview''s signals (product/idea
+    name, pillar structure). Extremely dense with nested diagrams (a QC lifecycle
+    cycle diagram and a sustainable-polymer funnel), but pillar framing dominates.
+    Pass-1 classification confirmed; confidence nudged from 0.79 to 0.80 given the
+    clean 3-pillar structure once fully read.'
+sections:
+- section_id: sec-nav-strip
+  section_name: Deck section chevron nav
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: solution-overview
+  relative_position: top-band (full-width)
+  section_purpose: Orient the audience within the deck, highlighting "Gen AI Implementation"
+    as the current section
+  expected_content_type: 5 chevron segments, active segment lighter-tinted
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+- section_id: sec-quality-control-column
+  section_name: Quality control pillar text
+  section_archetype: evidence-block
+  parent_slide_archetype: solution-overview
+  relative_position: top-left column (~1/3 width)
+  section_purpose: Explain the computer-vision defect-detection premise and its business
+    outcomes
+  expected_content_type: warning-triangle icon + "Microscopic Imperfections" heading
+    + explanatory paragraph on Gen AI-powered computer vision; bottom icon+label outcome
+    row (Conformance to Quality, Reduce Wastage, Cost Savings)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+- section_id: sec-qc-lifecycle-diagram
+  section_name: QC life-cycle diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: top-left column, mid-band
+  section_purpose: Show defect detection and correction as a continuous, self-reinforcing
+    quality cycle rather than a one-way check
+  expected_content_type: central "QC Life Cycle" hub circle surrounded by 5 connected
+    stages (Track Raw Material/Track Finished Product feeding Detect Defects, then
+    Send Alerts -> Log Defects -> Perform RCA -> Predictive QC) joined by curved directional
+    arrows
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.flywheel-diagram.001
+  section_specific_rules:
+  - Third occurrence of a cyclical/reinforcing diagram in this deck (after p004's
+    gear cycle) — corroborates blk.flywheel-diagram.001 beyond its original single-source
+    (src.test7) grounding.
+- section_id: sec-genai-customer-tables
+  section_name: Customer-centric Challenge/Application/Outcome tables
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: solution-overview
+  relative_position: top-center and top-right columns
+  section_purpose: Map specific business challenges to their Gen AI application and
+    resulting outcome, for both product-innovation and market-insight themes
+  expected_content_type: 'two twin 3-column tables (Challenge | Gen AI Application
+    | Outcome), each with 2 labeled rows: Customized Polymer Solution / Product Lifecycle
+    Management (left table) and Market Trend Prediction / Customer Centric Product
+    Development (right table)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-customer-engagement-bullets
+  section_name: Customer engagement and support bullets
+  section_archetype: supporting-rationale
+  parent_slide_archetype: solution-overview
+  relative_position: mid-right band, beneath the comparison tables
+  section_purpose: Describe two additional Gen AI-enabled customer engagement mechanisms
+  expected_content_type: 'two icon+heading+bullet blocks: "Gen-AI Chatbots & Assistants"
+    (2 bullets) and "Personalized Marketing & Recommendations" (1 bullet)'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-sustainability-row-label
+  section_name: AI for Sustainability row label
+  section_archetype: candidate:zone-label-band
+  parent_slide_archetype: solution-overview
+  relative_position: bottom band, left edge (vertical rail)
+  section_purpose: Label the entire bottom band as the sustainability pillar
+  expected_content_type: rotated white-on-purple vertical text "AI for Sustainability"
+    running the full height of the bottom band
+  visual_priority: 4
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_archetype_original: section-header-chip
+- section_id: sec-sustainable-polymer-funnel
+  section_name: Sustainable polymer development funnel
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: bottom band, first sub-panel
+  section_purpose: Show polymer development narrowing from broad approaches to a single
+    commercial outcome
+  expected_content_type: downward-tapering funnel/cone shape with 3 rim labels (Conceptualise,
+    Optimise, Simulate) converging to a point, captioned below with "Commercially
+    Recyclable, Biodegradable Polymers"
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.funnel-diagram.001
+  section_specific_rules:
+  - 'Second corpus occurrence for blk.funnel-diagram.001 (previously single-source
+    from src.test2): here the tiers are unlabeled-by-figure conceptual stages converging
+    to a single named output rather than a quantified drop-off funnel — a conceptual-funnel
+    family variant worth noting.'
+- section_id: sec-compliance-emission-panels
+  section_name: Compliance, maintenance and emission sub-panels
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: bottom band, remaining 3 sub-panels
+  section_purpose: 'Show three further Gen AI sustainability applications: automated
+    compliance monitoring, predictive maintenance, and emission monitoring/control'
+  expected_content_type: '3 parallel sub-panels: "Compliance Automation & Monitoring"
+    (Monitor Production Processes -> Detect Deviations -> Alert Compliance Team boxes
+    plus an Updated Regulatory Database feedback link), "Predictive Maintenance for
+    Compliance" (Predictive Emission Control / Maintenance Scheduling panels with
+    icons), "Emission Monitoring & Control" (Real-Time Data Analytics / Dynamic Control
+    Systems panels with descriptive text)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-sustainability-outcomes
+  section_name: Sustainability outcomes icon row
+  section_archetype: supporting-rationale
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-strip, beneath the 4 sustainability sub-panels
+  section_purpose: State the business benefit tags for the sustainability pillar as
+    a whole
+  expected_content_type: 7 icon+short-label outcome tags (Enhanced Recyclability,
+    Meet Regulatory Req., Reduce Manual Labour Cost, Keeping pace with regulations,
+    Reduce Maintenance Cost, Avoid Penalties, Overall Emission Reduction)
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+- section_id: sec-footer-chrome
+  section_name: Brand mark and page-number footer
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-strip
+  section_purpose: 'Carry persistent deck chrome: sponsor brand mark, copyright disclaimer,
+    page number'
+  expected_content_type: small Accenture ">" arrow glyph bottom-left, "Copyright (c)
+    2024 Accenture. All rights reserved." plus page number "5" bottom-right
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: chevron nav | upper-left column: Quality Control pillar (intro
+    text + QC lifecycle diagram + outcomes) | upper-center/right: Customer Centric
+    Solutions pillar (twin Challenge/Application/Outcome tables + engagement bullets)
+    | bottom band (vertical "AI for Sustainability" rail label): sustainable-polymer
+    funnel + compliance/maintenance/emission sub-panels + shared outcomes row | footer:
+    brand mark + copyright + page number'
+  reading_flow: top nav -> upper-left QC column top-to-bottom -> upper-center/right
+    customer tables left-to-right then engagement bullets -> bottom sustainability
+    band left-to-right across 4 sub-panels -> shared outcomes row -> footer
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - hex: '#3B0764'
+    name: deep purple
+    usage: section header bars, sustainability rail label, table sub-headers
+  - hex: '#B39DDB'
+    name: light lavender
+    usage: table header rows, secondary panel fills, funnel fill
+  - hex: '#7C3AED'
+    name: bright violet
+    usage: dashed divider lines between table columns, cycle-diagram arrows
+  - hex: '#FFFFFF'
+    name: white
+    usage: panel backgrounds
+  typography:
+    family: sans-serif throughout
+    weight_contrast: moderate — bold purple pillar/section headings and table sub-headers
+      vs. regular-weight body and cell text
+  spacing_rhythm: extremely tight; three pillar zones and their nested diagrams/tables
+    leave almost no margin, consistent with the deck's very-dense register
+  icon_style: flat colorful pictograms tied to each concept (warning triangle, chatbot
+    headset, magnifier+chart, factory smokestacks, gear+wrench, recycle symbol) each
+    paired 1:1 with a heading or outcome tag
+  chart_treatments: no standalone data charts on this slide; all visuals are labeled
+    diagram constructions (cycle diagram, funnel, box-and-arrow flow) or tables
+candidate_block_schemas:
+- Challenge/Application/Outcome 3-column mini-table, 2 rows per theme, dashed vertical
+  column dividers
+- 'hub-and-spoke QC cycle: central named hub circle with 5 surrounding stage boxes
+  joined by curved arrows'
+- vertical rotated rail label spanning the full height of a multi-panel band
+family_hints:
+- this is the second slide in the deck (after p004) to use a cyclical hub-diagram
+  for a quality/reliability process, reinforcing flywheel-diagram as a recurring device
+  in this deck specifically
+- the sustainable-polymer funnel is the second funnel-shaped diagram found in this
+  batch, both from the same deck — worth checking whether this deck uses funnels as
+  a default "many things converge to one outcome" device
+- deep-purple/lavender chrome, dashed-line dividers, and flat icon-per-concept pairing
+  are now confirmed as this deck's consistent visual system across 5 slides
+quality_flags:
+- very-dense

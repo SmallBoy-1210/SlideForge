@@ -1,0 +1,86 @@
+observation_id: obs.marketing-itc-interrobang-2024.p019
+source_id: src.marketing-itc-interrobang-2024
+page: 19
+slide_archetype: comparison
+classification:
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed comparison archetype (5x3 conjoint-analysis matrix: criterion chips FRAGRANCE/BRAND TRUST/PRICE/EASY AVAILABILITY/PACKAGING on the left against three competing brands - Mangaldeep, Zed Black, Cycle - as columns, one dashed-bordered value cell per intersection). Correction to the top banner''s section label only (see quality_flags): ''CONJOINT ANALYSIS'' is a bare topic label with no claim sentence, so it is slide-title, not key-message-banner as pass-1''s coarse_sections recorded.'
+sections:
+  - section_id: sec-title
+    section_name: 'Conjoint Analysis banner'
+    section_archetype: slide-title
+    parent_slide_archetype: comparison
+    relative_position: 'top-band'
+    section_purpose: 'Name the analytical method/framework shown on the slide (topic label, not a claim).'
+    expected_content_type: 'short heading, e.g. ''CONJOINT ANALYSIS'''
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold white text on full-width solid-orange band, identical chrome to the deck-wide top banner treatment; no complete-sentence claim present, so this is slide-title rather than key-message-banner.'
+  - section_id: sec-criteria
+    section_name: 'Comparison criteria column'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: 'left-column'
+    section_purpose: 'List the five attributes being compared across brands (fragrance, brand trust, price, availability, packaging), anchoring each row of the matrix.'
+    expected_content_type: '5 short criterion labels, one per row'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Each criterion is a solid dark-orange rounded-rect chip with bold white centered text — the same header-chip grammar as blk.section-header-chip.001, deployed here as row labels rather than a single zone header.'
+      - 'Chip heights are uneven (PACKAGING''s chip is noticeably shorter than the others) suggesting late addition/resize rather than a templated fixed-height row.'
+  - section_id: sec-options
+    section_name: 'Brand option columns'
+    section_archetype: option-column
+    parent_slide_archetype: comparison
+    relative_position: 'center (cols 2-4)'
+    section_purpose: 'Present each competing brand''s positioning on every criterion as a parallel column, supporting the conjoint-analysis argument.'
+    expected_content_type: '3 columns, each: brand logo header + 5 short dashed-bordered value cells (one per criterion row)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Column count is fixed at 3 (Mangaldeep, Zed Black, Cycle) matching the three real competing incense-stick brands; not flexible per this slide''s content.'
+      - 'Value cells are plain dashed-outline rectangles with centered black text — no header chip or icon, so these do not qualify as blk.insight-card.001 (which requires a heading + icon/chip); rejected as a near-miss because the cells carry no heading element, only a single short value.'
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: comparison
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (orange, title) / left-column (5 criterion chips) / center (3x5 grid of dashed value cells under 3 brand-logo headers) / top-right corner (small home icon glyph) / bottom-strip (footer logo band)'
+  reading_flow: 'top title -> down left criterion chips while scanning right across each row''s three brand cells'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'chrome orange (top band)' }
+    - { hex: '#C0522A', name: 'criterion chip solid fill (darker burnt orange)' }
+    - { hex: '#D96A2E', name: 'dashed cell border orange' }
+    - { hex: '#000000', name: 'value-cell text black' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+  font_tendencies: 'Bold sans-serif for chip labels and heading; regular-weight sans-serif for cell values — clear weight contrast between row labels and data.'
+  spacing_rhythm: 'Generous vertical spacing between the five criterion rows leaves the lower-right of the canvas largely empty; the grid is not edge-to-edge, unlike a dense data table.'
+  icon_style: 'None beyond the recurring top-right home glyph; brand logos are the compared entities'' own marks, not deck iconography.'
+  chart_treatments: 'None — matrix is text-in-cells, not a chart.'
+candidate_block_schemas: []
+family_hints:
+  - 'Solid-fill rounded-rect chip in the deck''s burnt-orange accent, reused here as repeated row labels rather than a single zone header — same grammar as blk.section-header-chip.001, worth noting as a repeated-row variant of that block.'
+  - 'Dashed-outline plain-text cell (no heading/icon) is a distinct, simpler component from blk.insight-card.001 — candidate for a new lightweight ''dashed data cell'' block if this pattern recurs elsewhere in the corpus.'
+quality_flags:
+  - pass1-content-mismatch-corrected

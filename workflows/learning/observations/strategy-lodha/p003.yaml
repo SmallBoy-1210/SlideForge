@@ -1,0 +1,129 @@
+observation_id: obs.strategy-lodha.p003
+source_id: src.strategy-lodha
+page: 3
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Market analysis slide with TAM/SAM/SOM funnels (Analysing Home Luxury
+    Market), customer segmentation (Primary Target Group: HNWIs & UHNWIs, Secondary:
+    NRIs/Expats/Retirees), competitive threats analysis (Villament market Porter''s-forces
+    radar), SWOT analysis (S: Market Leadership; W: New to Plotted Villa Segment;
+    O: Growing Demand; T: Competitive Market). Diagnoses current market situation
+    and opportunities. Render-verified by Sonnet pass-2: no disagreement, strong
+    signal fit (funnel, SWOT 2x2, Porter''s radar are all diagnosis-defining devices).'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with OPP. ASSESSMENT active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-tam-sam-som
+    section_name: 'Analysing Home Luxury Market'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third'
+    section_purpose: 'Quantify the addressable market top-down from TAM to SAM to SOM.'
+    expected_content_type: '3-tier funnel, one currency value + explanation per tier'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.funnel-diagram.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vertical gold header rail with rotated caps label runs the full height of the panel -- matches the "vertical color rail with rotated caps label" variant of blk.section-header-chip.001.'
+  - section_id: sec-customer-segmentation
+    section_name: 'Customer Segmentation Approach'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-center third'
+    section_purpose: 'Explain who the primary and secondary target groups are and why.'
+    expected_content_type: '2 numbered items, each icon + heading + 1-2 line rationale'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Numbering uses ribbon/badge icons (1, 2) rather than plain circled numerals.'
+  - section_id: sec-villament-market
+    section_name: 'Analysing Villament Market'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right third'
+    section_purpose: 'Assess the new Villament category against a Porter''s Five Forces style set of competitive pressures.'
+    expected_content_type: '5 labeled force ratings + 5-axis radar/spider chart'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Radar chart plots the same 5 forces named in the text list (bargaining power of buyers/suppliers, threat of new entrants/substitutes, industry rivalry) -- chart type is radar, recorded here rather than as a separate archetype per taxonomy guidance.'
+  - section_id: sec-swot
+    section_name: 'Analysing MDL (SWOT)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-left third'
+    section_purpose: 'Summarize the developer''s internal strengths/weaknesses and external opportunities/threats.'
+    expected_content_type: '2x2 grid, 4 quadrants (S/W/O/T) each with a short bullet list'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.two-by-two-matrix.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Conceptual quadrant variant, cross-line divider labeled with single bold letters (S/W/O/T) rather than axis-pole text -- a SWOT-specific instance of the 2x2 matrix block.'
+  - section_id: sec-opportunities
+    section_name: 'Identified Opportunities'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-center third'
+    section_purpose: 'Back the "growing demand" claim with a CAGR growth chart and three quantified market-trend stats.'
+    expected_content_type: '3 diamond-bulleted opportunity statements + 1 mini line chart + 3-stat trio'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Combines an icon-bulleted list (diamond glyph) with an embedded mini line chart and a 3-item stat trio in one bordered zone.'
+  - section_id: sec-findings
+    section_name: 'Findings'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right third'
+    section_purpose: 'State the bottom-line competitive-pressure conclusion drawn from the Porter''s-forces analysis above it.'
+    expected_content_type: '2-3 sentence paragraph'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-footnote
+    section_name: 'Sources and glossary footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Cite the data source and expand the force-analysis abbreviations.'
+    expected_content_type: 'tiny italic source line + abbreviation key'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip. Below: left vertical panel (TAM/SAM/SOM funnel with rotated rail label); top-center panel (Customer Segmentation Approach); top-right panel (Analysing Villament Market: force ratings + radar chart); bottom-left panel (Analysing MDL SWOT 2x2); bottom-center panel (Identified Opportunities: bullets + chart + stat trio); bottom-right continuation of Villament Market panel with a Findings paragraph. Footnote strip at the very bottom.'
+  reading_flow: 'Left funnel first (market sizing), then clockwise through segmentation, competitive forces, SWOT, and opportunities, ending at the findings paragraph.'
+  density: dense
+token_readings:
+  dominant_colors: ['#A9822E gold panel headers/funnel fill', '#F2E4C7 pale-tan funnel tier fill', '#1A1A1A charcoal text', '#7B6FCE purple radar-chart fill']
+  fonts: 'Bold sans-serif headers; regular sans-serif body; bold colored inline labels (TONE/BPOS/BPOB/TOS/CR) for quick scanning.'
+  spacing_rhythm: 'Six roughly equal panels in a 2-row layout, consistent internal margins.'
+  icon_style: 'Small ribbon/badge numeral icons (1, 2) and diamond bullet glyphs; no photographic imagery on this page.'
+  chart_treatments: 'Funnel (3 tapering trapezoid tiers), 5-axis radar/spider chart, 2x2 conceptual SWOT grid, and a small 3-point line chart -- four distinct framework/chart devices on one slide.'
+candidate_block_schemas:
+  - 'Numbered ribbon-icon target-group callout (1/2 badges) -- a variant of icon-label-list worth confirming as its own numbering convention if it recurs elsewhere.'
+family_hints:
+  - 'Vertical rotated-label rail (funnel panel) is the same header-chip family member seen in test2''s corpus example -- corroborating evidence for that section-header-chip variant.'
+quality_flags: []

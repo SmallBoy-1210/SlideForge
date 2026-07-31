@@ -1,0 +1,84 @@
+observation_id: 'obs.strategy-asian-paints-chain-reaction-submission-1.p004'
+source_id: 'src.strategy-asian-paints-chain-reaction-submission-1'
+page: 4
+slide_archetype: 'appendix'
+classification:
+  confidence: 0.88
+  classified_by: 'haiku-pass1'
+  rationale: 'Slide clearly labeled "Appendix" at top. Contains bibliography and reference
+    links (URLs to business-standard.com, Annual Report 2021, Wharton articles, Loop
+    start-up, contractor listing, etc.). Lists Primary Research Source section (survey
+    methodology, field research in Indore with dealer, painters, households). Includes
+    supporting photo of research participants. Serves as backup reference material
+    documenting sources and research foundation.'
+sections:
+  - section_id: 'sec-title'
+    section_name: '"Appendix" label'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-left'
+    section_purpose: 'Marks this page as backup/reference material.'
+    expected_content_type: 'bold black single-word heading, "Appendix"'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is the page''s own primary slide-title, occupying the standard title zone at full heading weight — not a small fixed-corner marker, so it does not match blk.appendix-badge.001''s anatomy (a small badge overlaid elsewhere while other content carries the real title). Not force-linked.'
+  - section_id: 'sec-logo'
+    section_name: 'Competition logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-right corner'
+    section_purpose: 'Persistent deck-chrome branding carried onto the appendix page.'
+    expected_content_type: 'small combined "asianpaints Chain Reaction" wordmark'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-reference-list'
+    section_name: 'Sources and primary-research bibliography'
+    section_archetype: 'reference-list'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'left two-thirds of body, inside the full-body bordered container'
+    section_purpose: 'Documents every external source and the primary-research fieldwork basis for the deck''s claims.'
+    expected_content_type: 'bulleted list: 5 external citations/hyperlinks, then a "Primary Research Source:" sub-list (dealer name, household survey count, painter interview count)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The final bullet cluster ("Primary Research Source:") is methodology detail (survey/interview counts), not an external citation — included in this section because it is visually one continuous list inside a single bordered container, not a separately headed zone.'
+      - 'One citation ("Loop") is bold red instead of the default underlined-blue hyperlink style — an emphasis outlier within the list, not a legend/key (no candidate:legend-key present on this slide).'
+  - section_id: 'sec-fieldwork-photo'
+    section_name: 'Field-research photograph'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'right-third, lower body'
+    section_purpose: 'Provides photographic evidence that the primary dealer research described in the list actually took place.'
+    expected_content_type: 'single documentary photograph of a dealer and a researcher inside a paint shop'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 labeled this zone persona-card, but the photo carries no name/attribute overlay or profile framing (no captions identifying either person) — it is documentary evidence, not a profile unit. Corrected to evidence-block (pass1-content-mismatch-corrected).'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: title "Appendix" | top-right corner: logo | full-width body (large orange-bordered container): left two-thirds reference/bibliography list (incl. primary-research sub-bullets) + right third, lower half: fieldwork photograph'
+  reading_flow: 'title -> bulleted list top-to-bottom -> photo read last as supporting, non-sequential evidence'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - '#E8720C (orange border stroke)'
+    - '#C00000 (bold red "Loop" citation)'
+    - '#0563C1 (standard hyperlink blue, underlined)'
+    - '#231F20 (black body text)'
+    - '#FFFFFF (background)'
+  fonts: 'Bold black sans-serif title; regular sans-serif body bullets; several underlined (hyperlink) entries; one bold-red entry as a visual outlier.'
+  spacing_rhythm: 'Sparse — most of the canvas below the list is empty white space, a clear contrast to p002/p003''s density, consistent with this deck''s reduced design care for backup pages.'
+  icon_style: 'None.'
+  chart_treatments: 'None; one embedded photograph, not a chart.'
+candidate_block_schemas: []
+family_hints:
+  - 'Same corner logo lockup and orange accent stroke continue the deck-wide chrome onto the appendix register.'
+  - 'Single large orange-bordered container encloses the entire body, unlike p002/p003''s multi-box grid — a simpler, lower-design-care layout typical of appendix pages per the taxonomy.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

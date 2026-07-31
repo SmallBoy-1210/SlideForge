@@ -1,0 +1,71 @@
+observation_id: 'obs.finance-idfc.p001'
+source_id: 'src.finance-idfc'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook title slide with case challenge name, team credentials, and sparse content layout signaling deck opener. Sonnet pass-2 review confirms: agrees with pass-1, no reclassification.'
+sections:
+  - section_id: 'sec-logo-strip'
+    section_name: 'IDFC FIRST Bank logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Establishes host-bank sponsor branding for the case challenge.'
+    expected_content_type: 'single corporate logo lockup (icon mark plus wordmark)'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Logo sits on a solid red plate matching the deck accent color, confined to the top-right corner only.'
+  - section_id: 'sec-slide-title'
+    section_name: 'Case title and theme'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center (upper-mid, right of accent bar)'
+    section_purpose: 'States the competition name, the named offering (A2B), and the thematic tagline for the submission.'
+    expected_content_type: 'three-line title stack: competition/case name, bold product-name headline, italic tagline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Title text overflows the right canvas edge in this render (the word "Offering" is truncated), suggesting a source-deck textbox autofit issue rather than a conversion artifact.'
+      - 'Serif display typeface throughout; a bold cut marks the product-name line and an italic cut marks the tagline.'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Team and member names'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Credits the presenting team and institution for the submission.'
+    expected_content_type: 'bold team-name plus institution line, followed by a regular-weight list of member names'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Separated from the title block by a thin full-width horizontal rule.'
+      - 'No portraits are present, text-only, which is why team-attribution applies rather than persona-card.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'A full-height solid red vertical bar occupies the left roughly 13 percent of the canvas as a decorative band with no text. The top-right corner holds the bank logo on a red plate. The center-right area, right of the accent bar, holds the three-line title stack. A thin horizontal rule near the bottom divides the title area from the team-attribution block at the very bottom of the canvas.'
+  reading_flow: 'top-right logo as brand anchor, then center title stack as the primary read, then the horizontal rule, then the bottom team-attribution block.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#C00000 (deep red, brand accent used for the bar, logo plate, and title text)'
+    - '#FFFFFF (background)'
+    - '#808080 (gray italic tagline text)'
+  font_tendencies: 'Serif display face, Times-like, for the title stack, including a bold cut for the product-name line and an italic cut for the tagline. Sans-serif bold and regular weights are used for the team-attribution block below the rule, producing a serif-versus-sans split between the message layer and the identity layer.'
+  spacing_rhythm: 'Large open whitespace below the title block before the attribution strip; generous line spacing within the three-line title stack.'
+  icon_style: 'None on this page beyond the corporate logo mark.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Full-height decorative color bar, left edge, roughly 13 percent canvas width, solid brand red, no content.'
+  - 'Top-right corporate logo lockup on a solid-color plate.'
+  - 'Team-attribution block: horizontal rule, then a bold "Team Name | Institution" line, then a regular-weight member-name line below.'
+family_hints:
+  - 'Case-competition title slide built on a red-and-white two-color brand system, IDFC FIRST Bank corporate red.'
+  - 'Left vertical accent bar as a recurring title-slide signature device, distinct from banner-style title slides seen in other decks.'
+  - 'Mixed serif (message layer) plus sans-serif (attribution layer) type pairing.'
+quality_flags:
+  - 'title-textbox-overflow-at-right-edge'

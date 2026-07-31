@@ -1,0 +1,85 @@
+observation_id: obs.test2.p009
+source_id: src.test2
+page: 9
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: "Continuation of competitor analysis snapshot showing Q4 spending patterns with celebrity endorsement strategy by key brands; maintains competitive positioning narrative. Confirmed against render: same header treatment as p008 (Appendix badge + title + teal statement banner) followed by an unlabeled mosaic of competitor ad/social screenshots -- direct sequel exhibit to p008, without that page's 3-column claim grouping or closing logo strip."
+
+sections:
+  - section_id: sec-appendix-tag
+    section_name: "'Appendix' section badge"
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: top-left
+    section_purpose: "Marks this slide's position within the deck's backup/appendix section."
+    expected_content_type: "small dashed-outline rounded rectangle, bold navy 'Appendix' label"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Identical to the badge on p008 and all other appendix pages -- stable deck-navigation marker."
+
+  - section_id: sec-slide-title
+    section_name: "'Competition Snapshot - II' headline"
+    section_archetype: slide-title
+    parent_slide_archetype: competitive-landscape
+    relative_position: top-band
+    section_purpose: "Signals this is part II of the two-part competitive exhibit begun on p008."
+    expected_content_type: "bold centered navy caps title"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-key-message-banner
+    section_name: "Q4 celebrity-spend statement banner"
+    section_archetype: key-message-banner
+    parent_slide_archetype: competitive-landscape
+    relative_position: top-band
+    section_purpose: "States the so-what of this exhibit: heavy Q4 spend and celebrity-endorsement tactics among key brands."
+    expected_content_type: "full-width teal banner, single bold white caps sentence"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-ad-mosaic
+    section_name: "Competitor ad/social screenshot mosaic"
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: center
+    section_purpose: "Provides raw evidence of competitor celebrity-endorsement and emotional-appeal advertising without further categorization."
+    expected_content_type: "unlabeled grid/mosaic of 10+ competitor print ad, social post, and testimonial screenshot clippings of varying size"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Unlike p008, screenshots are not grouped under claim-type column headers -- a looser mosaic rather than a 3-column structure."
+      - "No closing logo strip on this page, unlike p008."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top-left: Appendix badge. Top-center: title. Full-width teal statement banner. Center/full remainder: irregular mosaic of ad screenshots, no further zoning."
+  reading_flow: "appendix badge -> title -> banner statement -> loosely left-to-right, top-to-bottom scan of the screenshot mosaic"
+  density: moderate
+
+token_readings:
+  dominant_colors:
+    - "#1B3A6B (navy title/badge text)"
+    - "#4A8B96 (teal statement banner)"
+    - "#FFFFFF (background)"
+    - "brand-native colors within each ad screenshot (not deck-controlled)"
+  fonts: "Same navy bold caps title and white bold caps banner sentence as p008."
+  spacing_rhythm: "Tighter than p008 -- more screenshots packed into the same vertical space with thin white gutters, no column dividers."
+  icon_style: "none -- photographic ad-screenshot evidence only."
+  chart_treatments: "n/a"
+
+candidate_block_schemas:
+  - "Dashed-outline 'Appendix' badge (recurs p008-p014)"
+  - "Full-width teal statement banner beneath a centered title, identical block to p008"
+  - "Unlabeled mosaic grid of raw ad-screenshot evidence tiles"
+
+family_hints:
+  - "Same evidence-gallery appendix sub-family as p008; the header block (badge + title + teal banner) is now confirmed to repeat exactly across at least 2 consecutive pages, strengthening it as a reusable competitive-landscape header pattern."
+
+quality_flags: []

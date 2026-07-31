@@ -1,0 +1,140 @@
+observation_id: obs.test3.p002
+source_id: src.test3
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.70
+  classified_by: haiku-pass1
+  secondary_archetype: problem-framing
+  rationale: Restates case objective and deliverables (problem-framing) then pitches the K-means clustering approach with K1-K4 cluster mapping and characteristics as the big idea; visual confirms solution pitch dominates the lower two-thirds
+sections:
+  - section_id: sec-key-message
+    section_name: Case objective banner
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: State the case's core objective as the slide's framing claim
+    expected_content_type: small kicker tag ("Case Objective") overlapping a full-width sentence statement
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - Kicker tag in accent red overlaps the top edge of the purple statement box
+  - section_id: sec-deliverables
+    section_name: Case deliverables row
+    section_archetype: implementation-step
+    parent_slide_archetype: solution-overview
+    relative_position: r2c1
+    section_purpose: Enumerate the three deliverables the case requires, in sequence
+    expected_content_type: numbered shield icon (1/2/3) + adjacent 1-2 line description, three across
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - Fixed at 3 items on this slide, mirroring the 3-stage chevron nav below it
+  - section_id: sec-nav-chevron
+    section_name: Case-phase chevron nav
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: r3c1
+    section_purpose: Orient the reader to which of the deck's 3 solution phases this slide covers
+    expected_content_type: 3 chevron-shaped labels in sequence, current stage filled gold, others white/outlined
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - Same 3 labels and styling reused verbatim on p003 — deck-wide recurring device
+  - section_id: sec-evidence-list
+    section_name: Logistic synergy factor list
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: left-third
+    section_purpose: List the quantitative/qualitative factors considered when building the product clusters
+    expected_content_type: bulleted list of ~9 short factor labels (forecast error, WASP, obsolescence risk, ...)
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-method-insight
+    section_name: Clustering method callout
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: left-third
+    section_purpose: State the concluding method choice (K-means clustering) drawn from the evidence list above
+    expected_content_type: 2-3 line statement on a solid-red highlight box
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - Directly below and visually paired with sec-evidence-list; reads as its "so-what"
+  - section_id: sec-cluster-diagram
+    section_name: Product cluster tree
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: center
+    section_purpose: Visualize the K-means output as 4 labeled clusters (K1-K4) fanning out to their member product lines
+    expected_content_type: "vertical tree diagram: 4 circular cluster nodes connected by lines to color-banded product-line rows"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-cluster-characteristics
+    section_name: Cluster characteristics grid
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: right-third
+    section_purpose: Summarize each cluster's 2 defining traits as paired up/down-arrow callouts
+    expected_content_type: 2x2 grid, one box per cluster (K1-K4), each with 2 arrow-icon + short-text lines
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - Fixed at 4 cells, one per cluster, matching the diagram's K1-K4
+  - section_id: sec-cluster-chart
+    section_name: Cluster metric comparison chart
+    section_archetype: chart-zone
+    parent_slide_archetype: solution-overview
+    relative_position: right-third
+    section_purpose: Quantify the 5 clustering metrics per cluster for at-a-glance comparison
+    expected_content_type: grouped/clustered vertical bar chart, 4 cluster groups x 5 metric series, with legend
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-logo-strip
+    section_name: Header logo lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: r1c3
+    section_purpose: Recurring brand/case identification
+    expected_content_type: small dual-logo lockup
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: kicker+claim banner (full width) | r2c1: 3-item numbered deliverables strip | r3c1: 3-stage chevron nav | body left-third: evidence bullet list over red insight box | body center: cluster tree diagram | body right-third: 2x2 characteristics grid over grouped bar chart | r1c3: small logo lockup"
+  reading_flow: "Top-down through banner -> deliverables -> chevron nav, then left-to-right across the 3-column body (evidence/method, cluster tree, characteristics/chart)"
+  density: dense
+token_readings:
+  dominant_colors:
+    - "#4B2E83 purple (banner, cluster-tree accents)"
+    - "#D0202B red (kicker tag, insight box, dashed motif)"
+    - "#F0B90B gold (active chevron)"
+    - "#1E7A8C teal (numbered shield icons)"
+    - "light blue-gray row fills for K1/K2 cluster rows"
+  font_tendencies: Sans-serif; bold white-on-color headers, regular black body text; dense small-point sizes throughout
+  spacing_rhythm: Tight, dense grid with minimal margins between the 3 body columns and their sub-boxes
+  icon_style: Flat teal numbered-shield icons for steps; small product-can icons in the cluster tree; colored arrow icons (up/down) in the characteristics grid
+  chart_treatments: Grouped/clustered vertical bar chart, one color per metric series, simple legend, no gridlines or data labels
+candidate_block_schemas:
+  - "Kicker-tag + statement banner: small accent-color rounded rectangle overlapping a larger claim-color rounded rectangle"
+  - "Numbered shield-icon step paired with a dashed-border description box"
+  - "3-stage chevron progress bar, one stage gold-filled (active)"
+  - "Cluster tree diagram: circular ID nodes on a vertical axis connected to a color-banded row list"
+  - "Paired icon-arrow insight cell (colored arrow + short claim line), repeated in a 2x2 grid"
+family_hints:
+  - "Same purple/red/gold token system as p001's hero icon collage"
+  - "Chevron nav band reused verbatim (identical 3 labels) on p003 — confirmed deck-wide navigation device"
+quality_flags: []

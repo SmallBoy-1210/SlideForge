@@ -1,0 +1,149 @@
+observation_id: obs.strategy-sunpharma.p004
+source_id: src.strategy-sunpharma
+page: 4
+slide_archetype: research-methodology
+classification:
+  confidence: 0.8
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: respondent profile (n=206), a full patient-journey
+    table across preventive/reactive stages, regression coefficient tables (R2=0.78),
+    secondary-research citations, and three market-sizing bar charts. Squarely a
+    research-methodology slide; no disagreement with pass-1 on slide archetype.'
+sections:
+- section_id: sec-title
+  section_name: 'Research methodology topic title'
+  section_archetype: slide-title
+  parent_slide_archetype: research-methodology
+  relative_position: 'top-band, full-width'
+  section_purpose: 'Name the slide''s subject: research as the foundation of the Bloom strategy.'
+  expected_content_type: 'kicker + noun-phrase title (no verb/claim)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from an earlier key-message-banner reading: ''The Foundation of Bloom Strategy'' is a noun-phrase label with no verb/claim, not a so-what sentence — a plain topic label is slide-title, matching the corpus''s true ~3:1 slide-title:key-message-banner ratio. Flagged pass1-content-mismatch-corrected.'
+- section_id: sec-respondent-profile
+  section_name: 'Respondent demographic breakdown'
+  section_archetype: chart-zone
+  parent_slide_archetype: research-methodology
+  relative_position: 'far-left, upper sub-column of the Primary Research zone'
+  section_purpose: 'Show the composition of the 206-respondent sample by gender, age, and city tier.'
+  expected_content_type: 'proportionally-sized colored segments with counts, 3 rows (gender mix, age group, city tier)'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Segmented-bar treatment (proportional colored blocks with inline counts) rather than a plain stat list — functions as an implicit bar chart.'
+- section_id: sec-results-callout
+  section_name: 'Regression results callout'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: research-methodology
+  relative_position: 'far-left, lower sub-column of the Primary Research zone'
+  section_purpose: 'State the bottom-line research finding (trust and DTx-driven engagement as adherence levers) distinct from the slide title.'
+  expected_content_type: 'boxed speech-bubble callout: bold ''RESULTS'' label + R2=0.78 statistic + 2-sentence conclusion'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Solid dark rounded-rect/speech-bubble border with a target icon badge — visually the most emphasized single element after the title.'
+- section_id: sec-primary-journey-table
+  section_name: 'Patient journey research table'
+  section_archetype: evidence-block
+  parent_slide_archetype: research-methodology
+  relative_position: 'center, middle sub-column of the Primary Research zone'
+  section_purpose: 'Document typical behavior, pain points, and opportunity at each patient-journey step across preventive and reactive stages.'
+  expected_content_type: '4-column x 8-row table (Steps / Typical Behaviour / Pain Points / Opportunity) with 2 stage-header rows'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Reclassified from pass-1 ''framework-diagram-zone'' to evidence-block: this is a ruled data table of research findings, not a labeled geometric diagram encoding relationships — corrected as pass1-content-mismatch-corrected.'
+- section_id: sec-insights-list
+  section_name: 'Key insights list'
+  section_archetype: insight-card
+  parent_slide_archetype: research-methodology
+  relative_position: 'far-right, sub-column of the Primary Research zone'
+  section_purpose: 'Distill 5 headline insights from the primary research.'
+  expected_content_type: '5 rounded-rect bordered boxes, each a bold lead-in phrase + short elaboration'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-regression-table
+  section_name: 'Regression coefficient table'
+  section_archetype: evidence-block
+  parent_slide_archetype: research-methodology
+  relative_position: 'top-center-right band'
+  section_purpose: 'Report preventive vs. reactive beta coefficients per adherence parameter.'
+  expected_content_type: '5-row x 3-column table (Parameter, Preventive Beta, Reactive Beta), 2 cells dash-outlined for emphasis'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-secondary-research
+  section_name: 'Secondary research findings'
+  section_archetype: evidence-block
+  parent_slide_archetype: research-methodology
+  relative_position: 'top-right band'
+  section_purpose: 'Corroborate primary findings with cited external market/adherence data.'
+  expected_content_type: '5 bullet points citing sources (Frontiers in Pharmacology 2023, Grand View Research, DCGI guidelines)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Reclassified from pass-1 ''supporting-rationale'' to evidence-block: every bullet carries an explicit external citation, matching evidence-block''s ''as per'' citation signal rather than a reasoned argument list — corrected as pass1-content-mismatch-corrected.'
+- section_id: sec-regression-summary-table
+  section_name: 'Full regression summary table'
+  section_archetype: evidence-block
+  parent_slide_archetype: research-methodology
+  relative_position: 'bottom-left band'
+  section_purpose: 'Give the full statistical detail (coefficient, p-value, significance, interpretation) behind the adherence model.'
+  expected_content_type: '5-row x 5-column table with green checkmark significance markers and an interpretation column'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-market-sizing-charts
+  section_name: 'Market sizing bar charts'
+  section_archetype: chart-zone
+  parent_slide_archetype: research-methodology
+  relative_position: 'bottom-right band'
+  section_purpose: 'Quantify market growth opportunity in Digital Therapeutics, FMCH, and Dermatology.'
+  expected_content_type: '3 paired-year 3D bar charts with green growth-arrow annotation and a caption paragraph each'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Green upward arrow between the two bars in each chart is an annotation-layer element attached to this chart-zone rather than a separate section.'
+- section_id: sec-glossary-footnote
+  section_name: 'Abbreviation glossary footnote'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: research-methodology
+  relative_position: 'bottom-left corner'
+  section_purpose: 'Define the DTx/FMCH abbreviations used throughout the slide.'
+  expected_content_type: 'tiny single-line text'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: claim title; row 2 (tallest): Primary Research zone (respondent profile + RESULTS callout on far left, journey table center, 5-item insights list on far right), Regression Coefficient table (center-right), Secondary Research bullets (far right); row 3: Regression Summary table (left, wide), Market Sizing bar-chart trio (right)'
+  reading_flow: 'title, then left-to-right across row 2 (profile/results, journey table, insights, regression coefficients, secondary research), then left-to-right across row 3'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#C1652C (header chip / accent orange, 3D bar fill)'
+  - '#F7DDC8 / #FCE8D8 (light peach panel and table-row fills)'
+  - '#1A1A1A (dark ''RESULTS'' callout border)'
+  font_tendencies: 'bold sans-serif headers/chips; regular sans-serif table body; bold inline emphasis for key stats and coefficients'
+  spacing_rhythm: 'dense ruled tables with alternating peach/white row bands; rounded-rect bordered boxes for the insights list'
+  icon_style: 'single small circular icon badges (target icon for RESULTS, gear/brain icon for INSIGHTS header) — sparse, used only as zone markers, not per-row'
+  chart_treatments: '3D-styled paired-year bar charts with green growth arrows; proportional segmented-bar demographic breakdown'
+candidate_block_schemas:
+- 'Segmented proportional-bar demographic breakdown (gender/age/city-tier counts as colored width-proportional blocks) — no existing block matches; distinct from stat-ring-badge (no ring) and from any chart block in the library.'
+family_hints:
+- 'terracotta/peach palette and header-chip convention continue from p001-p003'
+- 'boxed executive-takeaway callout (RESULTS) as a distinct device from the title, first seen on this page'
+- '3D bar-chart styling for market-sizing figures, paired with a green growth arrow annotation'
+quality_flags:
+- pass1-content-mismatch-corrected

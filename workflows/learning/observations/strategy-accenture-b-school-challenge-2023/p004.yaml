@@ -1,0 +1,115 @@
+observation_id: 'obs.strategy-accenture-b-school-challenge-2023.p004'
+source_id: 'src.strategy-accenture-b-school-challenge-2023'
+page: 4
+slide_archetype: 'process'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified textbook process slide. "CP Process Flow Diagram" shows chemical manufacturing input->output logic (Paste Preparation -> Esterification -> PP Reactors -> Disc Ring Reactor -> Cutters -> Amorphous Chips) via labeled boxes and directional arrows. Below it, an R&D numbered 3-step sequence and a "Production Optimization" gear/cycle diagram (Demand Forecasting -> Predictive Maintenance -> Regrind Management around a central Parametric Optimization hub) reinforce the mechanism/flow framing over any plan or recommendation purpose. Pass-1 classification and confidence confirmed.'
+sections:
+  - section_id: 'sec-nav-strip'
+    section_name: 'Deck section chevron nav'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Orient the audience within the deck, highlighting "Gen AI Implementation" as the current section'
+    expected_content_type: '5 chevron segments, active segment lighter-tinted'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  - section_id: 'sec-process-flow-diagram'
+    section_name: 'CP process flow diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'process'
+    relative_position: 'top band, left ~70% of width'
+    section_purpose: 'Show the sequential chemical-manufacturing steps and material flow from raw input to finished product'
+    expected_content_type: 'labeled process boxes (Paste Preparation, Esterification-I/II, PP Reactors, Disc Ring Reactor, Cutter 1/2/3) connected by directional purple arrows, with material inputs (MEG/DEG, Catalyst Sb2O3) and byproducts (Chilled Water, Waste water to ETP) branching off'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-pareto-chart'
+    section_name: 'Process-step Pareto chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-right corner'
+    section_purpose: 'Identify which process steps contribute most to overall impact, supporting a prioritization argument'
+    expected_content_type: 'combo bar+line Pareto chart (individual impact % bars per process step, cumulative impact % line) with an "80% Cumulative Impact" dashed threshold line'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-rd-steps'
+    section_name: 'R&D numbered initiative list'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'process'
+    relative_position: 'lower-left band'
+    section_purpose: 'Lay out three sequential R&D capability-building initiatives feeding the process improvements above'
+    expected_content_type: '3 numbered items (1 Material Discovery & Design, 2 Existing Material Optimisation, 3 Data Driven Decision Making), each with an icon, a method sub-label, and a 2-item "Outcomes" row'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    section_specific_rules:
+      - 'Numbered variant uses filled square numeral badges (1/2/3) per blk.icon-label-list.001''s "numbered variants use circled/shield numeral badges for step sequences" rule.'
+  - section_id: 'sec-production-optimization-flywheel'
+    section_name: 'Production optimization cycle diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'process'
+    relative_position: 'lower-middle band'
+    section_purpose: 'Show four production-optimization capabilities as a self-reinforcing cycle rather than a one-way sequence'
+    expected_content_type: '4 gear-shaped nodes (Demand Forecasting, Predictive Maintenance, Regrind Management, and a large central Parametric Optimization hub) connected by curved directional arrows implying continuous feedback'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.flywheel-diagram.001']
+    section_specific_rules:
+      - 'Second corpus occurrence for blk.flywheel-diagram.001 (previously single-source from src.test7): here rendered as interlocking gear icons rather than arc segments, with one node enlarged as a central hub rather than all nodes equal-sized — a family variant worth noting against the block''s "N curved-arrow segments...around a shared center" anatomy.'
+  - section_id: 'sec-production-optimization-details'
+    section_name: 'Production optimization capability cards'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'process'
+    relative_position: 'lower-right band'
+    section_purpose: 'Detail the specific optimization action and business outcomes for each of the four cycle capabilities'
+    expected_content_type: '4 stacked two-tier header bars (e.g. "Demand Forecasting" / "Inventory Optimization" / "Closer to Just in Time (JIT)") each paired with a small icon and a 2-3 item bullet outcome list'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.insight-card.001']
+  - section_id: 'sec-footer-chrome'
+    section_name: 'Brand mark and copyright footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carry persistent deck chrome: sponsor brand mark and copyright disclaimer'
+    expected_content_type: 'small Accenture ">" arrow glyph bottom-left, "Copyright (c) 2024 Accenture. All rights reserved." tiny text bottom-right'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: chevron nav | upper band: CP process flow diagram (left ~70%) + Pareto chart (right ~30%) | lower-left: R&D numbered 3-step list | lower-middle: production-optimization gear/cycle diagram | lower-right: 4 optimization-capability detail cards | footer: brand mark + copyright'
+  reading_flow: 'top nav -> process flow diagram left-to-right -> Pareto chart -> R&D steps top-to-bottom -> cycle diagram -> paired detail cards top-to-bottom -> footer'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#3B0764', name: 'deep purple', usage: 'section header bars, process-flow arrows, dark gear shapes, numbered badges' }
+    - { hex: '#B39DDB', name: 'light lavender', usage: 'secondary R&D sub-bands, large central gear, inactive nav segments' }
+    - { hex: '#2EC4C6', name: 'teal/cyan', usage: 'flask and reactor icon accents in the process-flow diagram' }
+    - { hex: '#D64545', name: 'red', usage: '80% cumulative-impact dashed threshold line in the Pareto chart' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'panel backgrounds and header text' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate — bold purple headings and numeral badges vs. regular-weight bullet and outcome text'
+  spacing_rhythm: 'very tight; process-flow boxes and arrows crowd the top band, bottom bands are gridded into dense text+icon rows with minimal margin'
+  icon_style: 'flat colorful pictograms tied to chemical/industrial concepts (flasks, reactors, gears, lightbulb, molecule, magnifier+document) each paired 1:1 with a label; gear motifs specifically used for the cyclical optimization diagram'
+  chart_treatments: 'combo bar+line Pareto chart with a dashed threshold line is the sole standalone chart; the process-flow and gear-cycle diagrams are box/icon+arrow constructions rather than data charts'
+candidate_block_schemas:
+  - 'chemical process-flow chain: labeled process boxes connected by directional arrows, with input materials and byproducts branching off the main chain'
+  - 'Pareto combo chart: individual-impact bars plus a cumulative-impact line against a dashed 80% threshold, x-axis ordered by descending contribution'
+  - 'gear-shaped cycle diagram: interlocking gear icons for each cycle stage, one enlarged as a central hub, connected by curved feedback arrows'
+family_hints:
+  - 'nav strip is identical furniture to p002/p003 with "Gen AI Implementation" now active, reconfirming blk.chevron-nav-strip.001 as persistent deck chrome'
+  - 'numbered square badges (1/2/3) for the R&D steps are a different numeral-badge shape from the circular/shield badges implied elsewhere in blk.icon-label-list.001 — a family-specific variant'
+  - 'the gear-diagram treatment for a reinforcing cycle is a second, structurally distinct implementation of the flywheel/cycle concept relative to test7''s arc-segment version'
+quality_flags:
+  - 'very-dense'

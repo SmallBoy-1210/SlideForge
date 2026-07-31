@@ -1,0 +1,111 @@
+observation_id: obs.others-renew.p003
+source_id: src.others-renew
+page: 3
+slide_archetype: implementation
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render p003.png (nav: Diversification active, printed page number "2"). This page was never actually seen by pass-1: the stored p003.yaml record described a 2x2 "Choosing a Global Expansion Strategy" slide that is, on render evidence, the content of p004.png (printed page "3") instead. A full re-read of every render in this batch shows pass-1''s records are shifted one page late starting here -- this real page (two parallel 7-step "Implementation Strategy" phase rows for the EV Batteries Market and the Charging Infrastructure Market, plus SDG Alignment and Tech Trends panels) has no corresponding pass-1 record at all. Classified fresh: no key-message-banner or recommendation claim is present, just sequential execution phases per market (entry mode, partnerships, infrastructure, regulatory, R&D, marketing, sustainability integration) -- this is an implementation/execution-phase slide, not market-sizing (no big currency/CAGR numerals) or a framework/diagnosis page. Confidence held at 0.75 (solid but the double-market repetition and absence of owners/dates makes it a slightly atypical implementation instance).'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "Diversification" as the active stage among 6, plus the fixed "Growth Plan" root label.'
+    expected_content_type: '7-segment chevron strip (1 fixed root + 6 phase segments) + brand wordmark'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'Two segments are dark-filled simultaneously: the fixed "Growth Plan" root label (always dark, every content page) plus whichever of the 6 phase chevrons is currently active -- a dual-highlight variant not yet captured in blk.chevron-nav-strip.001''s anatomy (which describes single-segment highlighting)'
+      - 'ReNew wordmark anchored at the far right, consistent with every other content page in this deck'
+  - section_id: sec-impl-strategy-batteries
+    section_name: 'Implementation strategy -- EV batteries market'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'left-two-thirds (upper)'
+    section_purpose: 'Lays out the 7 sequential execution phases for entering the EV battery market, from market analysis through sustainability integration.'
+    expected_content_type: '7 numbered arrow/chevron stages, each with a heading and a 2-4 line descriptor box beneath'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vertical rotated rail label "Electric Vehicle Batteries Market" groups the whole row on the left edge'
+      - 'Each of the 7 arrow shapes uses a light-to-mid sage gradient fill, alternating slightly, echoing the deck-wide gradient-arrow motif'
+      - 'No existing block schema captures this exact "numbered chevron-arrow phase row with descriptor box beneath each stage" construction -- closest corpus pattern is icon-label-list''s numbered-badge variant but that block has no arrow/chevron anatomy'
+  - section_id: sec-impl-strategy-charging
+    section_name: 'Implementation strategy -- charging infrastructure market'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'left-two-thirds (lower)'
+    section_purpose: 'Lays out the parallel 7-phase execution strategy for the EV charging infrastructure market, mirroring the batteries-market row above with market-specific phase content.'
+    expected_content_type: '7 numbered arrow/chevron stages, each with a heading and a 2-4 line descriptor box beneath'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical 7-phase category skeleton to the batteries row above (Market Research, Partnerships, Infrastructure, Regulatory, R&D, Expansion/Marketing, Sustainability) with market-specific bullet content -- confirms the deck reuses one phase-row template across both diversification tracks'
+  - section_id: sec-sdg-alignment
+    section_name: 'SDG alignment badges'
+    section_archetype: 'candidate:sdg-alignment-badges'
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Signals which UN Sustainable Development Goals the EV strategy advances, as external credibility evidence.'
+    expected_content_type: '2x2 grid of 4 official UN SDG icon badges (numbers 7, 9, 11, 13) with goal names'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Badges use the official fixed UN SDG color-per-goal palette (orange/yellow #7, orange #9, orange #11, green #13) -- this is an external brand/standards palette, not part of the deck''s own token system, and must not be folded into deck-level color tokens'
+      - 'No existing section archetype cleanly fits an SDG-badge credibility panel (closest is insight-card, but these badges carry no body-line text, just icon+number+heading) -- proposing as a new candidate for orchestrator review; single occurrence so far in this batch'
+  - section_id: sec-tech-trends
+    section_name: 'Tech trends and innovations'
+    section_archetype: insight-card
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Supports the implementation plan with forward-looking technology trend context (renewable integration, smart charging, fast charging).'
+    expected_content_type: '3 stacked pale-fill cards, each a bold heading + 2-3 sentence paragraph, no icons'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.insight-card.001]
+    section_specific_rules:
+      - 'Vertical stack of 3 rather than the block''s typical parallel grid of 2-4 equal-size cards -- still matches the core header+body-lines grammar'
+  - section_id: sec-source-footnote
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: 'Cites the external sources for EV market data referenced across the page.'
+    expected_content_type: 'tiny URL text, 2 citations'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); left two-thirds split top/bottom into two dashed-bordered "Implementation Strategy" panels (EV Batteries market upper, Charging Infrastructure market lower), each a vertical market-name rail + 7-column phase row + descriptor boxes; right third split top (SDG Alignment 2x2 icon grid) / bottom (Tech Trends 3-card vertical stack); bottom-strip source footnote'
+  reading_flow: 'top nav first, then left column top-to-bottom (batteries market above, charging market below), left-to-right across each 7-phase row; then right column top-to-bottom'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'sage-to-light gradient arrow fills, approx #8FBB7A to #D7E8CC'
+    - 'pale mint descriptor-box fill, approx #DCEBD3'
+    - 'white background'
+    - 'black / dark-green text'
+    - 'official UN SDG badge colors (external, not deck palette): orange, yellow-orange, orange, green'
+  typography: 'bold sans headers on dark-green chip bars; regular sans body text in descriptor boxes; numerals (phase step badges) bold, mid-size, in circles'
+  spacing_rhythm: 'dashed-border rectangles group all four major zones, consistent with p002''s chunking convention'
+  icon_style: 'none in the phase rows (pure text); official branded UN SDG pictogram squares in the SDG panel; no icons in the Tech Trends cards'
+  chart_treatment: 'none on this page'
+candidate_block_schemas:
+  - '7-step numbered chevron/arrow phase row with a short descriptor box beneath each stage, doubled for two parallel market tracks sharing one phase-category template'
+  - '2x2 grid of official external SDG goal badges as a credibility panel'
+family_hints:
+  - 'dashed-border rectangles used deck-wide to group each major content zone (consistent with p002)'
+  - 'dark-green solid header chip for every zone title (blk.section-header-chip.001 grammar)'
+  - 'gradient (dark-to-light green) fills reused inside the phase-row arrows, echoing the axis-arrow gradient in p002''s Ansoff matrix'
+quality_flags: [pass1-content-mismatch-corrected]

@@ -1,0 +1,116 @@
+observation_id: obs.test7.p001
+source_id: src.test7
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  secondary_archetype: executive-summary
+  rationale: >-
+    Visually verified cover slide - sparse content, large display text, logos, team/institution
+    attribution, no body argument; the "Executive Summary" label names the summary-format deck
+    (secondary intent) but the slide's communicative purpose is deck opener.
+sections:
+  - section_id: sec-loreal-logo
+    section_name: "L'Oreal corporate logo"
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: r1c3
+    section_purpose: "Brand the deck with the sponsor's corporate logo/wordmark."
+    expected_content_type: "single logo lockup image"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Top-right corner placement, small scale relative to canvas."
+      - "Repeats in the identical position on p002 as a deck-wide brand anchor."
+  - section_id: sec-challenge-badge
+    section_name: "L'Oreal Sustainability Challenge program badge"
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: center-left
+    section_purpose: "Identify the specific competition/program the deck is submitted to, distinct from the corporate logo."
+    expected_content_type: "single program badge logo with leaf mark and 'FOR B-SCHOOLS & ENGINEERING COLLEGES' tag line"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Repeats in the identical position on p002, functioning as the recurring program identifier."
+  - section_id: sec-hero-illustration
+    section_name: "Leaf/tree icon-collage illustration"
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: left-third
+    section_purpose: "Set a sustainability tone through decorative thematic imagery; carries no data or labels."
+    expected_content_type: "large composited line-icon illustration (no text)"
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Full-height, ~one-third canvas width; dominant graphic element by area despite carrying no message content."
+  - section_id: sec-title-block
+    section_name: "Slide title and project name"
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: center-right
+    section_purpose: "State the deck's function ('Executive Summary') and the team's named project ('LAKSHYA')."
+    expected_content_type: "two-line kicker text ('Executive Summary') over a shorter project code-name ('LAKSHYA')"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Project name is set smaller than the 'Executive Summary' kicker, functioning as a subtitle rather than the primary headline."
+  - section_id: sec-team-attribution
+    section_name: "Team member and institution credit line"
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: bottom-strip
+    section_purpose: "Credit the presenting team and their institution, plain-text (no portraits)."
+    expected_content_type: "comma-separated team member names (left) + institution name (right)"
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "No photos/avatars present - text only, which is what distinguishes this from persona-card."
+      - "Two-column split along the bottom edge: names left, institution right."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Left third: full-height watercolor-tinted leaf/tree icon illustration (hero-visual).
+    Top-right corner (r1c3): L'Oreal corporate logo. Center-left, mid-height: L'Oreal
+    Sustainability Challenge program badge logo. Center-right, mid-height: two-line title
+    ("Executive Summary" over project name "LAKSHYA"). Bottom strip, full width: team member
+    names (left) and institution (right).
+  reading_flow: >-
+    Top-right brand logo registers sponsor identity first; the eye is then pulled to the large
+    left-third illustration; center badge + title carry the slide's message ("Executive
+    Summary" / "LAKSHYA"); bottom strip closes with team/institution credentials.
+  density: sparse
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#DCEEDD light green watercolor wash (top-left and bottom-right corners)"
+    - "#3CAF50 leaf-logo green (Sustainability Challenge mark)"
+    - "#1E6B6E teal wordmark ('FOR THE FUTURE')"
+    - "#1A1A1A near-black body/title text"
+    - "#2F4F4F dark teal-grey icon linework in hero illustration"
+  font_tendencies: >-
+    Sans-serif throughout, no serif use detected. Low weight-contrast: title text is large but
+    regular-weight rather than bold; small caption text (names/institution) uses the same sans
+    family at a much smaller size.
+  spacing_rhythm: >-
+    Generous, asymmetric whitespace; no visible grid ruling - elements float in a loose
+    three-zone visual balance (illustration / badge+title / negative space).
+  icon_style: >-
+    Thin single-color line icons (recycling arrows, droplets, CO2 clouds, factory, lightbulb)
+    composited into a leaf/tree silhouette - decorative, not data-bearing.
+  chart_treatments: "None on this slide."
+candidate_block_schemas:
+  - "icon-collage-silhouette: many small thin-line icons composited into a themed silhouette shape (leaf/tree), used as a decorative brand motif"
+  - "dual-logo-header: corporate logo top-right + program badge logo mid-canvas, reused across deck pages"
+  - "two-column-name-institute strip: names list (left) + institution (right) along the bottom edge"
+family_hints:
+  - "Light-green watercolor wash background texture as a distinct brand device (vs. flat-color decks elsewhere in the corpus)."
+  - "Thin-line monochrome icon illustration style, silhouette-composited - a recurring L'Oreal Sustainability Challenge brand signature (see also p002 header badge)."
+  - "This is page 1 of an owner-confirmed intentional 2-page 'summary-format' deck: a sparse title page paired with an extremely dense single-slide body (p002) standing in for a full deck. Treat this pair as a distinct density exemplar, not representative of typical per-slide density elsewhere in the corpus."
+quality_flags: []

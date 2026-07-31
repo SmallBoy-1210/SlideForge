@@ -1,0 +1,94 @@
+observation_id: obs.test4.p010
+source_id: src.test4
+page: 10
+slide_archetype: solution-overview
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: process
+  rationale: Campaign creative concepts presented as narrative storyboards (TVC "Darr" story, Hammer Arcade Game, Then VS Now social media, AR Supercoin Filter); demonstrates step-by-step customer journey and how campaign ideas address customer fears and engagement
+sections:
+  - section_id: sec-tvc-storyboard-panels
+    section_name: TVC storyboard sequence
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: top-band, full-width
+    section_purpose: Narrates the ad concept as a connected sequence of story beats
+    expected_content_type: "10 photo/illustration + caption panels across 2 rows, linked by directional arrows"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Arrows alternate direction between the two rows (left-to-right top row, right-to-left bottom row), forming a boustrophedon reading path"
+      - "Mixes real photography with a flat illustrated superhero character for the brand mascot"
+
+  - section_id: sec-hammer-game-card
+    section_name: Hammer arcade game idea card
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-left
+    section_purpose: Details one offline activation concept
+    expected_content_type: "bordered box, numbered 1-4 idea/mechanic list"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-then-vs-now-card
+    section_name: Then vs Now social concept card
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-center
+    section_purpose: Details a social-media engagement concept
+    expected_content_type: "bordered box, before/after photo pair + paragraph description"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-ar-filter-strip
+    section_name: AR Super Coin filter concept strip
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-band, full-width
+    section_purpose: Introduces a third, lighter-weight campaign concept
+    expected_content_type: "full-width bordered strip, short label tag + 2-sentence description"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+
+  - section_id: sec-footer-branding
+    section_name: Deck footer lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: Persistent deck branding
+    expected_content_type: "WIRED + Power-of-1 logo lockup on an orange bar"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top half: full-width storyboard sequence in a bordered frame; bottom half: two side-by-side idea cards (hammer game / then-vs-now); bottom strip: full-width AR filter callout above the footer"
+  reading_flow: "storyboard left-to-right/row-to-row first, then the bottom cards left-to-right, then the AR filter strip"
+  density: dense
+
+token_readings:
+  dominant_colors:
+    - "#FFFFFF white background"
+    - "#FFC220 yellow banner labels"
+    - "navy box borders"
+    - "#F2662A orange footer strip"
+  font_tendencies: "Bold yellow-banner section labels; regular caption text under storyboard panels; bold numbered list items in the hammer-game card"
+  spacing_rhythm: "Consistent bordered-box grouping (thin navy rounded-rect borders), matching the box-grouping pattern used elsewhere in the deck"
+  icon_style: "Numbered blue-circle badges (1-4) reused from p3's sample-size list; blue chevron/arrow connectors reused from p4's flow diagram"
+  chart_treatments: "None — purely narrative/photographic content"
+
+candidate_block_schemas:
+  - "Photo+caption storyboard panel connected by directional arrows, chained across rows"
+  - "Numbered blue-circle idea list (same token as p3's sample-size list)"
+
+family_hints:
+  - "This slide reads visually lighter/more narrative than pp3-5/8 — supports a distinct 'creative-storyboard' sub-family alongside the deck's 'data-dense evidence' sub-family"
+  - "Numbered blue-circle badge is a confirmed cross-slide recurring block (p3, p10)"
+
+quality_flags: []

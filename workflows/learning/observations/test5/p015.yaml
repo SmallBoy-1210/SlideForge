@@ -1,0 +1,45 @@
+observation_id: obs.test5.p015
+source_id: src.test5
+page: 15
+slide_archetype: appendix
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Appendix with supporting network diagram showing hub relationships and interconnections; labeled key hubs (Vijayawada Hub, Ghaziabad Hub, Hyderabad Hub) with connecting nodes representing distribution network structure; backup reference information for supply chain modeling; visually verified: center contains network topology diagram (framework-diagram-zone) and nothing else — the page carries no template chrome, and the tiled educational-use stamp across the background is the export tool''s licence mark, not a section'
+sections:
+  - section_id: sec-hub-network-diagram
+    section_name: Hub interconnection network diagram
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: Provides the backup network-topology detail behind the "Hub-Hub movement" and critical-hub claims made on earlier scenario pages.
+    expected_content_type: Node-link diagram (colored circular facility icons connected by blue lines) with 3 key hubs highlighted and labeled via leader lines
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vijayawada, Hyderabad, and Ghaziabad hub nodes are circled in yellow and annotated with maroon leader-line labels to call out their central-hub role'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'center: node-link hub network diagram with 3 labeled/circled key hubs | no template chrome, no footer, no title band'
+  reading_flow: 'eye drawn first to the circled/labeled key hubs, then follows connector lines outward to peripheral nodes'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#FFFFFF plain white background (no border frame)'
+    - '#3B4CCA blue node-link connector lines'
+    - '#D32F2F red / #F5A623 orange / #4CAF50 green facility-type node icons (matching the deck''s standard Hub/Converter/WH color coding)'
+    - '#8E1B48 maroon annotation labels and leader lines'
+  font_family_body: 'plain sans-serif for hub labels, consistent with the deck body font'
+  font_family_display: 'none — no slide-level heading present'
+  weight_contrast: 'moderate — bold maroon hub labels against a mostly white/blue diagram'
+  spacing_rhythm: 'no template chrome; diagram centered with open whitespace around it'
+  icon_style: 'same flat color-coded circular facility-node icons used throughout the deck''s scenario maps'
+  chart_treatment: 'node-link network topology diagram, no traditional chart axes'
+candidate_block_schemas:
+  - 'Node-link topology diagram with circled/leader-labeled key nodes (echoes p7''s "complete network structure" diagram)'
+family_hints:
+  - 'Reuses the deck''s standard facility-node color coding (red/orange/green) despite dropping all template chrome, showing the icon-color system persists even in stripped-down appendix pages'
+  - 'The diagram is a third-party tool export, carried onto the page complete with that tool''s licence stamp — evidence of a sourcing habit (appendix diagrams built in external tools), not of a design convention'
+quality_flags:
+  - 'watermark-removed-from-record: a tiled diagonal "Educational use only" stamp was originally recorded here as a source-footnote-strip section, with its #BDBDBD grey admitted to dominant_colors. It is the licence mark of the third-party tool the diagram was exported from — not authored or placed by the team, and not a citation zone. Recording it taught generation that a source strip may be tiled diagonal grey text across the whole canvas. Section dropped, colour dropped; per CLAUDE.md a watermark is never a section.'

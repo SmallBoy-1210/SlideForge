@@ -1,0 +1,127 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p006
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 6
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Hypothesis testing slide using one-way ANOVA to investigate correlation between property type and number of housing units. Approach section shows 4-step data preparation and analysis workflow. Analysis section displays bar chart of average number of units across property types; Alteryx pipeline diagram showing data transformation; ANOVA results table with F-Statistic (28378.2159), P-value (0.0), and interpretation. Findings show significant correlation for PUD/single-family but not for condo/co-op/manufactured housing. Signals: structured hypothesis testing, statistical evidence presentation, nuanced conclusion about differential significance.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem 3b title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the sub-problem under investigation (topic label, not a claim).'
+    expected_content_type: 'single-line bold headline, centered'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'title-banner-blindness corrected: pass-1 coarse_sections omitted the title, starting at "top: framework-diagram-zone" — restored as sec-slide-title, matching the p005 fix.'
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered method (filter defaults, plot average units, create per-type datasets, run one-way ANOVA) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: corrected from "framework-diagram-zone" to phase-row, consistent with p002-p005.'
+  - section_id: sec-analysis-chart
+    section_name: 'Average units-by-property-type bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third'
+    section_purpose: 'Visualize the average number of units for each property type.'
+    expected_content_type: 'bar chart, 5 categories, y-axis 0.80-1.10, data labels above bars'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-analysis-finding
+    section_name: 'Chart-read interim finding'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (lower)'
+    section_purpose: 'State the visual read (single-family higher, others similar) before ANOVA confirms significance.'
+    expected_content_type: '3-4 sentence paragraph on a pale-green box'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-alteryx-pipeline
+    section_name: 'Alteryx pipeline for per-type population creation'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center'
+    section_purpose: 'Show the data-processing workflow used to build per-property-type populations for ANOVA, as methodological proof.'
+    expected_content_type: 'branching node-and-connector ETL canvas screenshot with bold caption heading'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this "framework-diagram-zone"; it is a literal software-tool screenshot, not a consulting framework — corrected to evidence-block, consistent with p002/p003 treatment of the same recurring element.'
+  - section_id: sec-anova-table
+    section_name: 'One-way ANOVA results table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center-right (lower)'
+    section_purpose: 'Provide the quantified statistical proof (F-statistic, p-value) for the property-type-vs-units hypothesis, including a secondary narrower test.'
+    expected_content_type: '4-column x 2-row table: Factor / F-Statistic / P-value / Result'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-anova-conclusion
+    section_name: 'Nuanced ANOVA conclusion text'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third'
+    section_purpose: "Explain the nuanced conclusion that significance holds overall but not among condo/co-op/manufactured housing specifically."
+    expected_content_type: '4-5 sentence paragraph with inline bolded claim'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-jupyter-code-row
+    section_name: 'Jupyter f_oneway code and output'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Show the exact statistical function calls and raw output values underlying both ANOVA results.'
+    expected_content_type: '2 side-by-side code+output cells, monospace font'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+quality_flags:
+  - 'pass1-content-mismatch-corrected: title-banner-blindness — pass-1 coarse_sections had no slide-title entry for this page; restored.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title; below: 4-chevron approach row; left-third: bar chart over finding text; center: Alteryx pipeline; center-right: ANOVA table; right-third: conclusion text; bottom-strip: Jupyter code cells + footer logos'
+  reading_flow: 'title -> approach chevrons -> bar chart + finding (left) -> pipeline (center) -> ANOVA table + conclusion (right) -> code row'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons, chart bars, table header)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, finding box, table rows)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+  fonts:
+    - 'Bold green sans-serif for headings, consistent with p002-p005'
+    - 'Regular dark-grey/black sans-serif for body text; monospace for Jupyter code cells'
+  spacing_rhythm: 'Vertical rule divides the analysis column from the pipeline/ANOVA column; identical stacked-band rhythm at top'
+  icon_style: 'None present on this page'
+  chart_treatments: 'Single bar chart, single-hue green with data labels; tight y-axis range (0.80-1.10) to visually exaggerate small differences'
+candidate_block_schemas: []
+family_hints:
+  - 'Third consecutive page (p002, p003, p006) pairing an Alteryx pipeline screenshot with an ANOVA/correlation results table — this "proof pair" is a strong recurring evidence-block pattern specific to this deck.'

@@ -1,0 +1,92 @@
+observation_id: obs.strategy-renew-relead-8-0.p001
+source_id: src.strategy-renew-relead-8-0
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.92
+  classified_by: sonnet-pass2
+  secondary_archetype: team-intro
+  rationale: 'Verified against render: sparse white canvas, large ReNew client logo top-left, display team name mid-left, three team-member headshots with names, institution line bottom-right, decorative wind/solar photo collage filling the right ~37% of the canvas. No argument or data — pure deck opener. Secondary team-intro justified by the named, photographed team trio (a light form of the team-intro pattern, short of a full persona-card grid with roles/achievements). Confidence trimmed slightly from pass-1''s 0.95 because the photo collage and brick-headshot styling read closer to a client-branded bookend template than a bare title card, worth flagging for family clustering rather than treating as boilerplate.'
+sections:
+  - section_id: sec-client-logo
+    section_name: ReNew client logo
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-left'
+    section_purpose: 'Establish the case-sponsor brand (ReNew) as the deck''s subject/client.'
+    expected_content_type: 'single logo image'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Logo rendered in native two-tone green wordmark; not restyled.'
+  - section_id: sec-team-display-title
+    section_name: Team name display title
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'left-column (lower-middle)'
+    section_purpose: 'Name the presenting team as the slide''s largest text element.'
+    expected_content_type: 'short display text, 1 line ("Team P3 Pathfinders")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Serif display font in brand green, notably larger than any other text on the slide.'
+  - section_id: sec-team-persona-row
+    section_name: Team member photo trio
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-left'
+    section_purpose: 'Identify the three individual team members by face and name.'
+    expected_content_type: '3 headshot photos + 1 name caption each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Photos have a shared brick-wall background, giving a uniform passport-photo treatment across all three.'
+      - 'No roles/titles under names beyond one member marked "Dr." — plain-text attribute, not a full profile card.'
+  - section_id: sec-institution-tag
+    section_name: Institution attribution
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-center'
+    section_purpose: 'Attribute the team to its academic institution.'
+    expected_content_type: 'single short text line ("IIM Lucknow")'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-hero-photo-collage
+    section_name: Wind/solar photo collage
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'right-third (full-height, 2x3 photo grid)'
+    section_purpose: 'Set renewable-energy tone and fill the canvas decoratively; carries no data or labels.'
+    expected_content_type: '6 photographs (wind turbines, solar panel fields) in a tight grid'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Grid is 2 columns x 3 rows, edge-to-edge with the canvas right edge and top edge (full-bleed on right side only).'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Left ~63% of canvas is a white content column (logo top-left, display title mid-height, persona trio + institution tag lower); right ~37% is a full-bleed 2x3 photo-collage panel spanning full slide height.'
+  reading_flow: 'Top-left logo -> mid-left display title -> lower-left persona trio -> institution tag, with the right-side photo collage read as a parallel decorative block rather than in the text sequence.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#2E7D32', name: 'ReNew dark green (logo, title text)' }
+    - { hex: '#8BC34A', name: 'ReNew light green (logo accent)' }
+    - { hex: '#FFFFFF', name: 'canvas background' }
+    - { hex: '#1F6FB2', name: 'sky blue (photo collage)' }
+    - { hex: '#8C3B2E', name: 'brick-red (headshot backgrounds)' }
+  font_tendencies: 'Display title in a serif face (brand green); names and institution line in a plain grey sans-serif — a serif/sans-serif split between display and body text.'
+  spacing_rhythm: 'Generous whitespace on the left content column; photo collage on the right is tightly packed with near-zero gutter between cells.'
+  icon_style: 'none present'
+  chart_treatments: 'none present'
+candidate_block_schemas:
+  - 'Team-member headshot trio: 3 photos with a shared brick-wall background and plain name captions beneath, evenly spaced in a row — no library block matches this exact passport-photo convention.'
+  - '2x3 full-bleed photographic collage panel occupying a fixed fraction of the canvas — decorative hero-visual filler, distinct from blk.split-band-bookend.001 (which is a single full-bleed treatment, not a multi-cell photo grid).'
+family_hints:
+  - 'Asymmetric title layout: white content column (left) + full-bleed photo collage (right), rather than a single full-bleed background — a variant worth distinguishing from the corpus''s split-band-bookend family.'
+  - 'Brand color pairing (dark/light green) drawn directly from the client logo, reused as the title-text color.'
+quality_flags: []

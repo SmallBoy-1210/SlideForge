@@ -1,0 +1,104 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p003
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 3
+slide_archetype: research-methodology
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2): three stacked research-finding panels (Purchase Habits, Demographics, Metrics) each a white stat-cluster tile-row on the dark-teal canvas, two persona-voice quote bubbles corroborating the behavioral stats, and a bottom source-footnote-strip citing similarweb.com and a Medium article. Matches research-methodology''s typical sections (stat-cluster O, source-footnote-strip R) well. Confidence held at 0.80 rather than raised — the slide reads findings rather than describing survey methodology explicitly (no n-size/interview-count framing), a minor softness in the fit.'
+sections:
+  - section_id: sec-purchase-habits-stats
+    section_name: 'Purchase Habits stat trio'
+    section_archetype: stat-cluster
+    parent_slide_archetype: research-methodology
+    relative_position: 'upper-third (left, ~65% width)'
+    section_purpose: 'Quantify user buying behavior (spending threshold, price sensitivity, browsing habit) as three headline stats.'
+    expected_content_type: 'icon + bold percentage + 1-line caption, x3, in a white panel'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Zone introduced by a bold white all-caps ''PURCHASE HABITS'' label directly above the panel (plain text, no chip/pill fill — decorative header attaches to this section per taxonomy rule, not a standalone slide-title).'
+      - 'Colorful flat icon centered above each bold percentage value, caption below in regular weight.'
+  - section_id: sec-purchase-habits-quote
+    section_name: 'Browsing-behavior persona quote'
+    section_archetype: quote-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'upper-third (right, ~30% width)'
+    section_purpose: 'Corroborate the purchase-habit stats with a verbatim persona voice.'
+    expected_content_type: 'speech-bubble shape with 2-3 sentence verbatim quote, no attribution name'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'White rounded speech-bubble with a pointer tail toward the stat panel; anonymous persona voice, no named attribution.'
+  - section_id: sec-demographics-stats
+    section_name: 'Demographics stat trio'
+    section_archetype: stat-cluster
+    parent_slide_archetype: research-methodology
+    relative_position: 'middle-third (left, ~65% width)'
+    section_purpose: 'Quantify the user base''s gender, age, and geographic composition.'
+    expected_content_type: 'icon + bold percentage + 1-2 line caption, x3, in a white panel'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Zone introduced by a plain bold white ''DEMOGRAPHICS'' label above the panel, same treatment as the Purchase Habits header.'
+  - section_id: sec-demographics-quote
+    section_name: 'Reviews-driven persona quote'
+    section_archetype: quote-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'middle-third (right, ~30% width)'
+    section_purpose: 'Corroborate demographic/behavioral findings with a second verbatim persona voice about review-reading behavior.'
+    expected_content_type: 'speech-bubble shape with 2-sentence verbatim quote, no attribution name'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-metrics-panel
+    section_name: 'Web-analytics metrics row'
+    section_archetype: stat-cluster
+    parent_slide_archetype: research-methodology
+    relative_position: 'lower-third (full-width)'
+    section_purpose: 'Present six quantitative web-traffic/market metrics as a KPI-style row backing the research.'
+    expected_content_type: 'icon + bold value + 1-2 line caption, x6, in a full-width white panel'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Zone introduced by a plain bold white ''METRICS'' label above the panel; six columns (Total Visits, Bounce Rate, Pages per Visit, Avg. Visit Duration, Market Share, Lifestyle-Fashion & Apparel Rank) vs. three in the panels above — same tile grammar scales to more columns.'
+      - 'Market Share metric uses a small colorful pie-glyph icon rather than a line icon — the only chart-like glyph on the slide, still functioning as a stat icon, not a chart-zone.'
+  - section_id: sec-source-footnote
+    section_name: 'Reference citations'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: research-methodology
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Cite the external secondary-research sources (SimilarWeb, Medium article) backing all stats above.'
+    expected_content_type: 'small italic text with 2 hyperlinked source URLs'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-teal background; three horizontal bands stacked vertically (Purchase Habits, Demographics, Metrics), each with a plain bold white zone-label heading; first two bands pair a left white stat panel (~65% width) with a right speech-bubble quote (~30% width); the Metrics band is a single full-width white panel with 6 columns; a thin italic source-footnote strip runs along the bottom edge.'
+  reading_flow: 'Top-to-bottom through three zone-labeled bands; within the first two bands, left stat panel then right quote bubble; footnote strip last.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#0B3A40', name: 'dark teal (deck brand background, consistent with p001-p002)' }
+    - { hex: '#FFFFFF', name: 'white (panel fills, quote bubbles)' }
+    - { hex: '#000000', name: 'black (panel/quote body text)' }
+  fonts:
+    heading: 'bold white sans-serif, all caps, centered zone labels'
+    body: 'bold sans for stat values, regular sans for captions and quote text'
+    weight_contrast: 'high (bold percentages vs. regular captions)'
+  spacing_rhythm: 'even 3-column (or 6-column) grid within each white panel; consistent vertical rhythm across the three stacked bands'
+  icon_style: 'multi-color flat/duotone stock icon set (cash, price tag, phone-scroll, gender/age/city glyphs, analytics glyphs, pie-chart glyph, ribbon-rank badge) — visually busier/more colorful than the line-icon set used in p002''s insight cards'
+  chart_treatments: 'none — the small pie glyph under Market Share is a stat icon, not a data-plotted chart'
+candidate_block_schemas:
+  - 'Icon-topped stat tile (colorful icon above bold value above caption, no ring/circle framing), repeated 3-6 per white panel row — a stat-cluster variant not covered by blk.stat-ring-badge.001 (that block requires a ring/circle outline around the numeral; this deck''s tiles have none).'
+  - 'Speech-bubble quote block (rounded rect with pointer tail) for anonymous persona-voice callouts — no existing block schema models this shape; corpus quote treatments were not yet linked to a block.'
+family_hints:
+  - 'Same dark-teal brand background recurs for a third consecutive page — strong candidate for this source''s shared background token.'
+  - 'Colorful flat/duotone icon set here contrasts with p002''s black line-icon set on the same deck — two icon registers may coexist by content type (data-stat icons vs. argument icons).'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1 coarse_sections listed a single "top: slide-title" for the whole slide; the render shows no unified slide title, only three internal zone-label headers (Purchase Habits / Demographics / Metrics), each attached to its own stat-cluster section per the decorative-header rule. Corrected in sections above.'

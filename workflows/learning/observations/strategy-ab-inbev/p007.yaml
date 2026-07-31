@@ -1,0 +1,89 @@
+observation_id: obs.strategy-ab-inbev.p007
+source_id: src.strategy-ab-inbev
+page: 7
+slide_archetype: go-to-market
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.82
+  rationale: 'Verified against render: consumer persona/response table, a communication plan with a directive callout, and a media-reach + advertising-calendar chart. `go-to-market` confirmed unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (positioning and GTM strategy) as a plain label.'
+    expected_content_type: 'short bold title text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: the text is a topic label, not a claim sentence; fits slide-title. This exact title repeats verbatim on p008 (a 2-page continuation).'
+  - section_id: sec-persona-response-table
+    section_name: 'Consumer response and channel presence table'
+    section_archetype: persona-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Profile three archetype consumers (Rahul, Meera, MC Sher) and how each responds to Beats messaging and channels.'
+    expected_content_type: '3 rows x 4 columns: photo + background + behavior + Beats connection'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same tabular persona pattern as p004/p016 — a recurring family device for this deck, distinct from portrait-grid persona cards elsewhere in the corpus.'
+  - section_id: sec-how-to-win
+    section_name: 'How to win / communication plan'
+    section_archetype: next-step-callout
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-half (lower)'
+    section_purpose: 'Prescribe the SEO fix and influencer-collaboration action, then lay out concrete distribution/visibility tactics.'
+    expected_content_type: 'directive callout text + 2 insight boxes + 4-icon tactic row + directive banner with arrow'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The red arrow banner (''GO THE ''RED BULL'' WAY...'') is a genuine claim/directive — a second example, after p004, of this deck placing its real message in a secondary banner rather than the top band.'
+  - section_id: sec-media-reach
+    section_name: 'Channel reach figures'
+    section_archetype: stat-cluster
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-half (upper)'
+    section_purpose: 'State monthly reach per channel (YouTube, Facebook, Google, Radio, print) and a combined total.'
+    expected_content_type: 'channel icon + reach number x5, plus 1 combined total callout'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-advertising-calendar
+    section_name: 'Marketing and advertising strategy calendar'
+    section_archetype: timeline-band
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-half (lower)'
+    section_purpose: 'Show which channels run in which months, highlighting three advertising bursts.'
+    expected_content_type: 'channel-rows x month-columns colored-cell schedule with 3 highlighted burst windows'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.colored-cell-gantt.001
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; left half upper: persona table; left half lower: how-to-win callouts; right half upper: media reach icons; right half lower: 12-month colored-cell advertising calendar'
+  reading_flow: 'top band, then left column top-to-bottom (audience then tactics), then right column top-to-bottom (reach then schedule)'
+  density: dense
+token_readings:
+  dominant_colors:
+    header_red: '#C0272D'
+    calendar_yellow: '#F2A900'
+    calendar_pale: '#FBE8D3'
+  typography: 'Sans-serif; bold red for prescriptive phrases (''Implement pay-per-click campaigns'').'
+  spacing_rhythm: 'Left/right halves each subdivided top/bottom; calendar grid uses consistent narrow month columns.'
+  icon_style: 'Flat brand-channel icons (YouTube, Facebook, Google, radio); photographic celebrity-style headshots for the 3 consumer archetypes; sports/festival icon row for tactics.'
+  chart_treatments: 'Colored-cell schedule grid (gradient yellow-to-pale fill by intensity) rather than a native Gantt chart or bar chart — matches the corpus-wide table-Gantt convention.'
+candidate_block_schemas: []
+family_hints:
+  - 'Second deck-internal example (after p004) of the real claim/directive sentence living in a secondary banner rather than the top topic band.'
+  - 'Colored-cell schedule grid reused here for an advertising calendar, structurally identical to the implementation Gantt on p010.'
+quality_flags:
+  - 'section-label-corrected: key-message-banner -> slide-title (topic label, no claim sentence)'

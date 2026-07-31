@@ -1,0 +1,167 @@
+observation_id: obs.finance-idfc-submission.p002
+source_id: src.finance-idfc-submission
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: problem-framing
+  rationale: 'Primary purpose is analyzing situation through research findings (survey count 46, interviews 5, focus groups 2) and market evidence. Dense with research blocks, pie chart, personas, and problem statement. Hybrid with problem-framing secondary.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Diagnosis headline banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'State the core diagnostic claim that the dairy segment is unorganized, fast-growing, and lacks a financial intermediary'
+    expected_content_type: 'two-line bold serif claim sentence spanning the full width on a maroon background'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'White serif text reversed out of a full-bleed maroon banner'
+      - 'Bank logo is nested at the banner''s right edge rather than treated as a separate strip'
+  - section_id: sec-logo-strip
+    section_name: 'IDFC FIRST Bank logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right, nested in banner'
+    section_purpose: 'Reinforce sponsoring-brand presence on a content slide'
+    expected_content_type: 'small logo lockup'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'White reversed-out logo box sits inside the red banner rather than beside it'
+  - section_id: sec-primary-research-methodology
+    section_name: 'Primary research sample-size counts'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, upper'
+    section_purpose: 'Establish research credibility by quantifying the primary-research effort behind the diagnosis'
+    expected_content_type: 'three icon + large-number + label rows (survey respondents, key-informant interviews, focus-group discussions)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Each row pairs a black line icon with a large red numeral and a black label, left-aligned in a vertical stack'
+      - 'Shares a dashed navy-blue border with the quote block directly beneath it'
+  - section_id: sec-bcg-quote
+    section_name: 'BCG attributed quote'
+    section_archetype: quote-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, upper-mid, below the research counts'
+    section_purpose: 'Lend external authority to the financial-inclusion thesis via a cited consulting quote'
+    expected_content_type: 'short bold quotation with oversized quote-mark glyphs and an italic attribution line'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Large decorative quotation glyphs bracket the quote text'
+      - 'Attribution ("BCG") is set in italic beneath the quote'
+  - section_id: sec-primary-insights
+    section_name: 'Primary research insights stat-cluster'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: 'center-column, upper'
+    section_purpose: 'Surface the top three findings from primary research as headline percentages, each with an implication label'
+    expected_content_type: '3 oversized bold percentage figures, each with a descriptive caption and a bolded red takeaway line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 3 stats in a horizontal row beneath a maroon section-header bar'
+      - 'Each stat''s bolded takeaway line is colored to distinguish it from the plain descriptive caption above it'
+  - section_id: sec-secondary-insights
+    section_name: 'Secondary research insights stat-cluster'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, upper'
+    section_purpose: 'Surface secondary/desk-research statistics quantifying the market gap'
+    expected_content_type: '4 oversized bold percentage figures, each with a caption and a bolded takeaway label'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '4-stat variant of the same stat-cluster pattern used at center, with narrower columns to fit 4 instead of 3'
+      - 'Mirrors the primary-insights block''s red-number + gray-caption + bold-takeaway structure for visual consistency'
+  - section_id: sec-dairy-farmer-segment
+    section_name: 'Dairy farmer segment problem/focus/challenge diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, lower'
+    section_purpose: 'Frame the target segment''s problem statement, focus areas, and key challenges as one integrated diagram'
+    expected_content_type: 'central "Problem Statement" node with three surrounding petal/circle callouts (digitizing farmers, cash-cycle/credit history, accessibility) connected by curved petal shapes'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Flower/petal diagram: dark maroon circles for petal labels, light-blue petal outlines connecting to a white center node'
+      - 'Two legend labels ("Focus Areas", "Key Challenges") sit below the diagram to explain the petal groupings'
+  - section_id: sec-market-charts
+    section_name: 'Market structure and category-growth charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center-column, lower'
+    section_purpose: 'Provide quantitative evidence of market structure (organized vs unorganized share) and category growth'
+    expected_content_type: 'pie chart (3 segments: Unorganized/Society/Private) plus a combo bar+line chart (Volume and Value of Organized Dairy) with a bold red insight sentence between them'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Two distinct chart types share one dashed-border zone, separated by a bold red insight sentence and a black section heading'
+      - 'Pie chart uses flat blue/red/green fills with white in-slice percentage labels; combo chart uses blue bars for volume and a red line for value, with a standard legend below'
+  - section_id: sec-user-personas
+    section_name: 'User personas'
+    section_archetype: persona-card
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, mid'
+    section_purpose: 'Humanize the target dairy-farmer segment with two representative personas and their voice'
+    expected_content_type: 'black silhouette icon per persona plus 2 speech-bubble callouts giving name/age/location and a behavior statement'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Vertical rotated maroon side-label ("User Personas") spans both persona columns'
+      - 'Personas are flat black silhouette icons (no photos), each with two attached speech-bubble callouts rather than a name/photo card'
+  - section_id: sec-user-inputs
+    section_name: 'User pain-point inputs'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, lower'
+    section_purpose: 'List each persona''s unprompted pain points/needs as qualitative research evidence'
+    expected_content_type: '3 short first-person bullet statements per persona column'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Shares the vertical rotated maroon side-label pattern ("User Inputs") with the persona block above it'
+      - 'Bullets are direct first-person quotes rather than analyst-authored prose, distinguishing this from a standard evidence-block'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: full-width maroon key-message banner with a nested logo box | body organized as a 3-column x 2-row dashed-border grid: (r1c1) primary-research counts stacked over the BCG quote, (r1c2) primary-research-insights stat-cluster, (r1c3) secondary-research-insights stat-cluster, (r2c1) dairy-farmer-segment flower diagram, (r2c2) pie chart plus combo chart, (r2c3) user-personas stacked over user-inputs'
+  reading_flow: 'top banner first for the claim, then left-to-right across the upper row of evidence/stats, then left-to-right across the lower row of diagram/charts/personas'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#9E1B32 (maroon/brand red for headers, numerals, headline)'
+    - '#FFFFFF (background/card fills)'
+    - '#1F3864 (navy dashed zone borders, approx)'
+    - '#4472C4 (chart blue, approx)'
+    - '#000000 (body text, icons)'
+  font_tendencies: 'Serif for the banner headline and the boxed maroon section-header labels (bold, reversed white-on-maroon); mixed serif/sans body captions; oversized bold serif numerals for all stat figures'
+  spacing_rhythm: 'Tight, grid-locked layout: six roughly equal dashed-border cells fill the canvas with minimal margin; each cell internally stacks a maroon header bar over its content'
+  icon_style: 'Simple black line/glyph icons (clipboard, speech bubble, people, fingerprint) for the research-counts row; flat black silhouette figures for the personas; no shadows or gradients on any icon'
+  chart_treatments: 'Flat-fill pie chart with white in-slice percentage labels and a bottom legend swatch row; combo bar+line chart in default presentation-software styling (blue bars, red line, axis gridlines, bottom legend)'
+candidate_block_schemas:
+  - 'icon + numeral + label evidence row, repeated 3x in a vertical stack'
+  - 'boxed maroon-header stat-cluster card with N large percentages + captions + bolded takeaway (reused at both 3-stat and 4-stat counts)'
+  - 'flower/petal diagram: center label + 3 petal-circle callouts + 2 legend labels below'
+  - 'persona silhouette + 2 attached speech-bubble callouts, paired with a first-person bullet-list column beneath'
+family_hints:
+  - 'dashed navy-blue borders subdividing a dense analytical slide into a strict grid of bordered cells'
+  - 'maroon mini-header bars used as a repeating label pattern above nearly every cell''s content'
+  - 'consistent red-numeral-on-white stat styling reused across two different stat-cluster instances'
+  - 'vertical rotated maroon side-labels ("User Personas", "User Inputs") used as a column-grouping device'
+quality_flags:
+  - dense

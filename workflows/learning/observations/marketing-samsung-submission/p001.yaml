@@ -1,0 +1,74 @@
+observation_id: obs.marketing-samsung-submission.p001
+source_id: src.marketing-samsung-submission
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title slide: team name (''Lucknow Nawabs IIM Lucknow''), team member names, competition name (''SAMSUNG E.D.G.E Season 7''), case tagline (''Modern Ways of Direct Communication with consumers''), and hero illustration (rocket with growth/tech icons). Sparse layout with display text and logo elements. Confirmed against render by sonnet-pass2: archetype fit is unambiguous; only section-level detail and one pass-1 defect were corrected.'
+sections:
+  - section_id: sec-team-attribution
+    section_name: 'Team & Institution Identification'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'left-third (vertical-center)'
+    section_purpose: 'Identify the presenting team, business school, and individual member names.'
+    expected_content_type: '2-line team/institution name + stacked list of 3 member names.'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Team/school name set in large bold serif type, accent orange-red color; member names in a smaller weight of the same serif and color family.'
+      - 'Left-aligned on a plain white field with generous top/bottom whitespace; text-only (no portraits), which distinguishes it from persona-card.'
+  - section_id: sec-hero-visual
+    section_name: 'Rocket Launch Illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'right-two-thirds (full-bleed, upper portion)'
+    section_purpose: 'Set an energetic, growth/tech tone for the deck opener; carries no data or labels of its own.'
+    expected_content_type: '3D-style illustration: a rocket launching amid clouds, coins, a gear, a clock, a calendar, and app-style icons on a full-bleed blue field.'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full-bleed blue field with a soft rounded left edge overlapping the white background column.'
+      - 'Icon cluster is purely decorative/thematic - no captions attach to individual icons.'
+  - section_id: sec-slide-title
+    section_name: 'Competition Name & Case Tagline'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'State the competition/case name and the specific case tagline for this submission.'
+    expected_content_type: 'bold headline (competition name) + regular-weight subtitle line (case tagline), both centered.'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Sits on a lavender-to-white gradient band spanning the full slide width beneath the hero illustration.'
+      - 'Headline in bold black sans-serif; subtitle in a lighter-weight sans-serif; both centered on the band.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top ~78% of height split into left third (white background, team/member text) and right two-thirds (full-bleed blue rocket illustration). Bottom ~22% of height is a full-width lavender-gradient band holding the competition name and tagline, centered.'
+  reading_flow: 'The colorful hero illustration on the right draws the eye first, then the bold centered banner at the bottom (competition name + tagline), then the smaller left-aligned team/member text.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'white background (#FFFFFF)'
+    - 'accent orange-red team text (approx #E8632A)'
+    - 'illustration blue field (approx #1E6FD9 to #2E8FE0 gradient)'
+    - 'lavender-to-white gradient bottom band (approx #C9AEDD to #FFFFFF)'
+    - 'bold black headline text (approx #111111)'
+  font_tendencies: 'Serif font (Cambria/Georgia-like) used for the team name and member list; bold sans-serif for the competition-name headline; regular-weight sans-serif for the tagline subtitle - two distinct type families separate personal/team text from banner/system text.'
+  spacing_rhythm: 'Generous whitespace around the left column text; the icon cluster on the right is deliberately dense/scattered; a clear horizontal band separates the hero area from the bottom title banner.'
+  icon_style: '3D-rendered, isometric-leaning icons (rocket, coins, gear, clock, calendar, app tiles) in saturated flat-with-shadow color blocks - decorative/thematic rather than informational.'
+  chart_treatments: 'none on this slide.'
+candidate_block_schemas:
+  - 'team-name-and-members block: bold serif team/school name (2 lines) + stacked list of member names, left-aligned, single accent color.'
+  - 'full-bleed hero-illustration block: rounded color field bleeding off one edge with a cluster of decorative 3D icons.'
+  - 'gradient-banner-title block: centered bold headline + lighter subtitle on a full-width gradient band, used as the bottom-anchored title zone.'
+family_hints:
+  - 'Playful 3D-illustration hero art (rather than photography or flat corporate icons) signals a marketing-oriented visual family distinct from plainer consulting decks.'
+  - 'Orange-red accent text paired with a lavender-gradient banner is a distinctive two-accent color pairing worth tracking for family clustering.'
+  - 'Serif font reserved for personal/team text while banner/system text is sans-serif - a possible family-level typographic rule.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1 coarse_sections listed a ''bottom-right: logo-strip'' that is not present in the render (the bottom band contains only centered title text, no logo) - removed from the section list.'

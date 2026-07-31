@@ -1,0 +1,113 @@
+observation_id: 'obs.strategy-asian-paints-chain-reaction-round-2-2021-submission-1.p008'
+source_id: 'src.strategy-asian-paints-chain-reaction-round-2-2021-submission-1'
+page: 8
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.78
+  classified_by: 'sonnet-pass2'
+  rationale: 'Reclassified from process to diagnosis. This page is content-identical to p007 of the canonical sibling deck (src.others-asian-paints-chain-reaction), already resolved to diagnosis on that deck''s sonnet-pass2 extraction. The slide analyzes two forecasting problems (new vs. existing distributors) and prescribes a proportionate methodological response per segment; the framing leads with the ''why forecasting is hard'' problem statements, and the prescriptive boxes remain secondary evidence rather than a step-by-step mechanism. This differs from p006 of this same deck (correctly process), where a numbered 4-step chevron sequence dominates. No arrows/chevrons encode a procedural sequence here — the arrows connect problem to approach as a diagnostic pairing, not ordered steps.'
+  escalation_reason: 'Pass-1 vs. sonnet-pass2 disagreement on primary archetype (process vs. diagnosis), resolved by direct comparison against an identical sibling-deck page; flagging so the orchestrator can confirm the process/diagnosis boundary rule this implies (procedural chevron sequence vs. problem-then-approach pairing).'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Scope Subheading'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band (left-aligned, small)'
+    section_purpose: 'Scopes this page to demand forecasting for the Distributor Model, continuing the topic introduced on the prior page.'
+    expected_content_type: 'short bold subheading'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rendered smaller than the deck''s usual full title treatment — no separate large title bar; reads as a direct visual continuation of the prior page''s topic.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right corner'
+    section_purpose: 'Recurring deck-chrome branding (sponsor + competition identity).'
+    expected_content_type: 'two-mark logo lockup: asianpaints swirl mark plus wordmark beside the Chain Reaction wordmark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-new-distributor-problems'
+    section_name: 'New-Distributor Forecasting Problems'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'States the two forecasting problems specific to newly onboarded distributors: variable/growing distributor count and no sales history to forecast from.'
+    expected_content_type: '2 gray rounded-rectangle statements'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Pass-1 tagged this zone key-message-banner at the slide level and evidence-block at section level with only one generic label; corrected to reflect the two discrete problem statements.'
+  - section_id: 'sec-new-distributor-approach'
+    section_name: 'New-Distributor Forecasting Approach'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-right (upper)'
+    section_purpose: 'Describes the qualitative approach for forecasting new-distributor demand: categorize by market/penetration/competition/investment factors, then forecast conservatively from similar-class distributors.'
+    expected_content_type: '2 green boxes of prose'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-new-distributor-factor-tags'
+    section_name: 'Categorization Factor Tags'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center (diamond/hexagon tags between problems and approach boxes)'
+    section_purpose: 'Labels the four qualitative factors (market size, penetration rate, competition, investment capacity) that feed the categorization approach.'
+    expected_content_type: '4 small hexagon-shaped tilted tags'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Considered candidate:legend-key for these tags but rejected: a legend maps a set of symbols/colors to meanings in one consolidated block, whereas these four tags are scattered, individually overlapping the corners of the two green approach boxes they annotate, with no shared key/index format — annotation-layer fits the callout-tied-to-another-section signal better.'
+  - section_id: 'sec-existing-distributor-problems'
+    section_name: 'Existing-Distributor Forecasting Problems'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (lower)'
+    section_purpose: 'States two problems specific to existing distributors: minimal stocking creating crunch lead times, and no visibility into retailer sales data.'
+    expected_content_type: '2 bullet points in a gray rounded box'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-existing-distributor-approach'
+    section_name: 'Existing-Distributor Forecasting Method'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-right (lower)'
+    section_purpose: 'Presents the quantitative forecasting method for existing distributors: an exponential smoothing formula plus an inter-distributor product-transfer tactic to reduce lost sales.'
+    expected_content_type: 'a 3-line formula block plus 2 lines of supporting text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Formula block (Holt''s exponential smoothing notation) is the only explicit mathematical evidence on this page.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: small subheading (left) plus logo (right) | upper half: new-distributor problems (left) leading to factor tags (center) leading to green approach box (right) | lower half, below a dashed divider: existing-distributor problems (left) leading to an approach box with formula (right)'
+  reading_flow: 'subheading, then upper row left-to-right (problems, factor tags, approach), then lower row left-to-right (problems, approach)'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 light gray-to-white background gradient'
+    - '#D9D9D9 gray rounded problem-statement boxes'
+    - '#E2EFDA light-green approach boxes'
+    - '#F4B183 orange hexagon factor tags'
+    - '#B5651D rust/brown arrow connectors'
+  fonts: 'consistent deck sans-serif; red bold sub-labels (''For new distributors'', ''For existing distributors''); italicized formula notation in the lower approach box'
+  spacing: 'symmetric 2-row layout split by a dashed horizontal divider; equal box heights within each row'
+  icon_style: 'circular avatar/line icons (people silhouette, bar-chart, package-cycle) mark the problem-to-approach transitions — a circular-badge treatment distinct from the flat clip-art collage on p006'
+  chart_treatments: 'one explicit statistical formula (Holt''s exponential smoothing) rendered as typeset math, not a chart'
+candidate_block_schemas:
+  - 'gray problem-statement box, circular icon connector, green approach box, repeated as a row pattern (used twice on this page) — matches none of the five parametric diagram blocks; the connectors are one-way problem-to-approach pairings, not a cyclical/reinforcing loop, so blk.flywheel-diagram.001 is rejected despite the circular icon badges and arrows superficially suggesting a cycle'
+  - 'hexagon-shaped small factor/criterion tag, tilted, overlapping the corner of its associated approach box'
+family_hints:
+  - 'circular badge-style connector icons distinct from the flat clip-art collage style used on p006 of this same deck — evidence of mixed icon sourcing within one deck'
+  - 'gray-box-to-green-box problem/approach pairing pattern (challenge left, method right, connected by icon + arrow)'
+  - 'top-right logo lockup position on content slides, consistent with p006'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

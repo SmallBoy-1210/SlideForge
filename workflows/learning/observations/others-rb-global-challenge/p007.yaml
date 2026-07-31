@@ -1,0 +1,95 @@
+observation_id: 'obs.others-rb-global-challenge.p007'
+source_id: 'src.others-rb-global-challenge'
+page: 7
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.93
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: names and visualizes the proposed product (''Dettol ProtecDoor'') with 3D renders, an in-context before/after demo, and a brand lockup with value-proposition copy — textbook solution-overview. Confidence trimmed slightly from pass-1''s 0.95 only because there is no explicit pillar/feature-card structure (this deck put that on p006 instead).'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: Our Solution - Dettol ProtecDoor'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic (the named product solution) without a full claim sentence.'
+    expected_content_type: 'topic label + product name, bold white on gradient bar'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same gradient title-bar treatment as p002-p006; a naming label (''Our Solution - [Product]''), not a claim sentence, so recorded as slide-title consistent with this deck''s header convention.'
+  - section_id: 'sec-product-renders'
+    section_name: 'Product 3D-render grid'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-third (2x2 grid, green background)'
+    section_purpose: 'Shows the physical product design from four angles to establish its form factor.'
+    expected_content_type: '4 static 3D-rendered images of the Dettol ProtecDoor packaging, separated by thin dashed dividers'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Rejected blk.product-mockup-flow.001: this is a static multi-angle physical-product render grid, not device/screen UI frames, and carries no connector arrows or feature callouts — the block''s anatomy (device frames, sequential arrows, callouts) does not apply.'
+      - 'product-mockup is used here in its physical-product sense rather than the UI-screen sense the archetype was originally promoted for (test7/test9 app mockups) — same purpose (demonstrate the product visually), different medium.'
+  - section_id: 'sec-before-after-demo'
+    section_name: 'Before/with-ProtecDoor door illustration'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-third (green background)'
+    section_purpose: 'Demonstrates the product in real-world context by contrasting a bare door handle with one fitted with ProtecDoor.'
+    expected_content_type: 'two door illustrations labeled ''Before'' and ''With ProtecDoor'', connected by a bold arrow'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Matches blk.product-mockup-flow.001''s anatomy closely: 2 sequential frames + a connector arrow + stage labels (''Before'' / ''With ProtecDoor'') above/beside each frame — linked despite the frames being door illustrations rather than device screens, since the flow/stage-label grammar is identical.'
+  - section_id: 'sec-brand-value-prop'
+    section_name: 'Brand lockup and value-proposition statement'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-third (green background)'
+    section_purpose: 'States the chosen solution''s brand identity and core value proposition as the slide''s emphasized conclusion.'
+    expected_content_type: 'Dettol ProtecDoor logo lockup + tagline (''Good health is in your hands'') + one bold descriptive paragraph'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Recorded as recommendation-panel rather than supporting-rationale: this is the emphasized, boxed statement of the chosen solution itself (product name, tagline, and what it does), not a justification of why it was chosen.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, identical position and content to p002-p006.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | full-width lower area: one large rounded-outline green panel split into 3 vertical thirds — product-render grid (left) | before/after door demo (center) | brand lockup + value prop (right) | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title names the solution; eye scans the green panel left-to-right: product form (renders) → real-world application (before/after door) → brand promise and description (right) — a coherent show-then-tell sequence.'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start)' }
+    - { hex: '#4B2D72', name: 'deep purple (title-bar gradient end)' }
+    - { hex: '#A9D18E', name: 'light green (product-showcase panel background — brand-adjacent to Dettol green)' }
+    - { hex: '#2E5C8A', name: 'steel-blue (panel outline, divider lines)' }
+    - { hex: '#8B4513', name: 'brown (illustrated door wood texture)' }
+  font_tendencies: 'Bold sans all-caps for the title bar; bold white sans for the value-proposition paragraph (high contrast against the green panel); brand-native lettering for ''Dettol''/''ProtecDoor'' wordmarks — consistent sans system with the rest of the deck.'
+  spacing_rhythm: 'One large bordered panel dominates the lower ~85% of the canvas, internally divided into three equal thirds by thin rule lines — the most contained, single-container layout seen in the deck so far.'
+  icon_style: 'No standalone icon glyphs; content is photorealistic/3D product renders and a brand logo lockup instead.'
+  chart_treatments: 'None — no data visualization on this slide.'
+candidate_block_schemas:
+  - 'Green-background bordered showcase panel divided into three thirds (form / application-demo / brand+copy) as a repeatable solution-reveal template — not yet a named block; watch for recurrence on later solution slides in this deck.'
+family_hints:
+  - 'Green background here is Dettol''s own brand color, distinct from the deck''s magenta/purple/steel-blue chrome used on every other slide — a content-driven (not template-driven) color shift worth tracking as a family exception rather than a family trait.'
+  - 'Stage-label + connector-arrow grammar (Before / With ProtecDoor) reuses the same device as blk.product-mockup-flow.001''s corpus examples, extending that block''s applicability beyond UI screens to physical-product demonstrations.'
+quality_flags: []

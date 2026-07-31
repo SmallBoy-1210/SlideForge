@@ -1,0 +1,74 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p007'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 7
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Titled ''Step Wise Action Plan'' and confirmed against the render: 5 sequential chevron phases (Acquire Technologies -> Build The App -> Align Retailers -> Phase 1 Exp Centre -> Full Scale Launch) each with a description box; a middle band lists metrics to track across three maturity stages (Initial, Growth, Maturity); a bottom red-bordered zone (''Our Phygital Model'') shows the execution flow as icons and arrows. Owner reference (''Startup-Foyr'') appears in the first phase box. All elements verified present and accurately described by pass-1.'
+sections:
+  - section_id: 'sec-title-banner'
+    section_name: 'Step Wise Action Plan title banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band, full-width chevron banner'
+    section_purpose: 'Labels the slide as the sequential rollout action plan for the recommendation.'
+    expected_content_type: 'chevron banner headline text'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-phase-row'
+    section_name: 'Five-phase rollout sequence'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-band, full-width, 5 columns'
+    section_purpose: 'Lays out the 5 sequential execution phases from technology acquisition to full-scale launch.'
+    expected_content_type: '5 tessellated chevron phase labels, each with a description box beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'First phase box names an execution partner (''Startup-Foyr'') — owner-responsibility signal embedded in phase text rather than a separate owner-responsibility-box.'
+  - section_id: 'sec-maturity-metrics'
+    section_name: 'Metrics-to-track by maturity stage'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'mid-band, full-width, 3 columns'
+    section_purpose: 'Defines the KPIs to monitor at each stage of the rollout''s maturity (Initial, Growth, Maturity).'
+    expected_content_type: '3 dashed-border stage labels, each with 4 bulleted metric names'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Structurally a second phase-row on the same slide (staged blocks) but content is KPI names rather than action descriptions — distinguish by expected_content_type when matching.'
+  - section_id: 'sec-phygital-flow'
+    section_name: 'Our Phygital Model flow diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-band, full-width, red-bordered container'
+    section_purpose: 'Illustrates the end-to-end phygital customer flow underpinning the execution plan, blending offline and online touchpoints.'
+    expected_content_type: 'icon flow diagram with two labeled, convergent paths (''Offline in Online'' / ''Online in Offline'')'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rotated vertical label strip (''Our Phygital Model'') on the left edge — same deck-wide convention as p005 and p006.'
+layout:
+  canvas_aspect: '16:9 widescreen (~1.78:1)'
+  zone_map: 'top-band: orange chevron banner; row1+row2: 5 tessellated orange chevron phase labels with light-blue description boxes beneath each; mid-band: orange rectangular ''Metrics to Track'' banner; row3: 3 dashed-border parallelogram zones (Initial/Growth/Maturity stage) each with 4 bullet metrics, separated by diagonal dashed dividers; bottom: red-bordered box with a rotated left-edge label and an icon-and-arrow flow diagram with two labeled paths converging on a ''Happy Customer'' icon'
+  reading_flow: 'title banner, left-to-right across the 5 phase chevrons and description boxes, metrics banner, left-to-right across the 3 metric-stage zones, then down into the phygital-model diagram tracing dual arrow paths from ''Need Recognition'' to ''Happy Customer'''
+  density: 'very-dense'
+token_readings:
+  dominant_colors: 'orange banners/chevrons (approx #F5A623/#FDB44B); light-blue description boxes; red-bordered container (approx #D32F2F); orange vertical label strip; navy-blue stage sub-headers; black body text'
+  fonts: 'sans-serif throughout; bold white text on orange chevrons; bold navy labels for metric stages; regular body text'
+  spacing_rhythm: 'chevron row tightly tessellated edge-to-edge with no gaps; metric zones use diagonal dashed separators; phygital diagram uses generous icon spacing with directional arrows'
+  icon_style: 'mixed flat icons including literal brand logos (Google, Pinterest) alongside generic pictograms (storefront, tag/magnifier, person-with-heart, shopping cart, package box, smiley ''happy customer'' icon) — visibly varied icon sourcing'
+  chart_treatments: 'none — only flow/process diagrams, no charts'
+candidate_block_schemas:
+  - 'orange chevron phase-label tessellated row with a description box below, repeated 5x (phase-row block)'
+  - 'dashed-border metric-stage parallelogram with a bulleted list, repeated 3x — distinct treatment from the phase-row chevrons'
+  - 'red-bordered full-width container with a vertical side-label and an internal icon flow diagram'
+family_hints:
+  - 'Rotated vertical left-edge label strip confirmed recurring across p005, p006, and p007 — a strong deck-wide structural convention for grouping wide content zones.'
+  - 'Orange chevron banner shape recurs from p006, reinforcing a chevron-vs-rectangle banner sub-family split within the deck (p003/p005 use rectangular banners, p006/p007 use chevrons).'
+quality_flags: []

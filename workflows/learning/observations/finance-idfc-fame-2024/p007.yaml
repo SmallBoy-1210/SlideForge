@@ -1,0 +1,105 @@
+observation_id: obs.finance-idfc-fame-2024.p007
+source_id: src.finance-idfc-fame-2024
+page: 7
+slide_archetype: solution-overview
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Introduces Big Idea 3 on vehicle insurance integration with FAStag data. Shows system operation mechanics and insurance premium calculation logic. Primary purpose is presenting solution feature.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Page header logo row'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Identify this as the Big Idea 3 page: insurance integration'
+    expected_content_type: 'FASTag logo (left) + italic bold maroon title ''BIG IDEA 3: Integrating Vehicle Insurance Policies with FASTag'' (center) + FAME logo (right), underscored by a thin gold rule'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-intro-statement
+    section_name: 'Premise statement'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column (top)'
+    section_purpose: 'Justify why FASTag''s RFID technology is a plausible basis for vehicle tracking and insurance integration'
+    expected_content_type: 'single bold black sentence stating the technical premise'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stages-flow
+    section_name: 'Stages - how the system will operate'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column (mid)'
+    section_purpose: 'Explain, in three sequential stages, how toll-plaza RFID reads become route/mileage/risk data usable for insurance'
+    expected_content_type: '''STAGES - How The System will Operate'' banner + 3 stacked colored paragraph boxes (RFID scan/record -> route & frequency tracking -> mileage estimation/usage-based insurance), connected by red down-arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-advantages
+    section_name: 'Advantages row'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column (bottom)'
+    section_purpose: 'Summarize the business/customer benefits of FASTag-based insurance integration'
+    expected_content_type: '''ADVANTAGES'' banner + 4 icon-over-bold-caption items: Seamless Data Collection, Usage-Based Insurance (UBI), Enhanced Risk Profiling, Improved Compliance norms'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-premium-calc-table
+    section_name: 'Insurance premium calculation illustration'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-column (full height)'
+    section_purpose: 'Provide a concrete, numeric worked example of how five FASTag-derived data points adjust an insurance premium'
+    expected_content_type: '4-column x 5-row table (Data Tracked / Impact on Premium / Adjustment Logic / Example Calculation), each row color-banded with a bolded ''Final Premium'' cell in a darker shade'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-footer
+    section_name: 'Team/institution footer'
+    section_archetype: team-attribution
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck branding footer'
+    expected_content_type: 'maroon bar with team name (left) and institution (right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: FASTag logo + italic title + FAME logo
+    left-column (top): bold premise sentence
+    left-column (mid): "STAGES - How The System will Operate" banner + 3 stacked colored stage boxes with connecting arrows
+    left-column (bottom): "ADVANTAGES" banner + 4 icon-caption items
+    right-column (full height): "ILLUSTRATION ON INSURANCE PREMIUM CALCULATION USING FASTAG DATA" banner + 4x5 color-banded worked-example table
+    footer: team name / institution bar
+  reading_flow: 'title -> left column top-to-bottom (premise -> stages -> advantages) while right column table is read row-by-row in parallel -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#8C1D2B', name: 'deep maroon', usage: 'banner backgrounds, table header row' }
+    - { hex: '#5B2C83', name: 'purple', usage: 'stage box 1 (RFID scan/record)' }
+    - { hex: '#1E5631', name: 'dark green', usage: 'stage box 2 (route/frequency tracking)' }
+    - { hex: '#1B4F72', name: 'dark teal-blue', usage: 'stage box 3 (mileage/UBI)' }
+    - { hex: '#F6D9EF', name: 'pastel pink', usage: 'table row 1 tint (mileage)' }
+    - { hex: '#D9F2D9', name: 'pastel green', usage: 'table row 2 tint (route risk)' }
+    - { hex: '#D6EAF8', name: 'pastel blue', usage: 'table row 4 tint (time of travel)' }
+  typography:
+    family: 'sans-serif throughout, italic maroon for the display title'
+    weight_contrast: 'bold white caps banners; white bold text inside colored stage boxes; table header white-bold-on-maroon, body text black with bold key figures ("Final Premium", percentages)'
+    notes: 'the worked-example table bolds only the labels and result values within each cell, keeping the explanatory prose in regular weight'
+  spacing_rhythm: 'left column divided into three roughly equal vertically-stacked blocks; right column is a single dominant table spanning the full column height'
+  icon_style: 'flat outline/two-tone icons for the 4 advantages (data funnel, insurance shield+car, risk-profiling figures, compliance gavel+shield) -- a different icon treatment from the colorful flat icons on p006'
+  chart_treatments: 'no bar/line/pie chart; the right zone is a structured, color-banded worked-example table rather than a plotted chart'
+candidate_block_schemas:
+  - 'vertical 3-stage colored-paragraph flow connected by red down-arrows'
+  - 'icon-over-bold-caption item repeated 4x under an "ADVANTAGES" banner header'
+  - 'row-tinted worked-example table: driver / impact / adjustment logic / example calculation, each row color-banded with a darker "final result" cell'
+family_hints:
+  - 'the colored stage-box flow (purple/green/teal) is a distinct 3-part vertical sequence style, different from the maroon-line timelines on p005/p006'
+  - 'the row-tinted worked-example table (base -> adjustment -> final, color banded) is a strong reusable block candidate for financial-projection-style content elsewhere in the corpus'
+  - 'the ADVANTAGES icon row uses flat outline icons distinct from the flat full-color icon set on p006, suggesting at least two icon sub-families coexist in this deck'
+quality_flags: []

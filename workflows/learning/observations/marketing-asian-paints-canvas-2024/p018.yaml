@@ -1,0 +1,90 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p018
+source_id: src.marketing-asian-paints-canvas-2024
+page: 18
+slide_archetype: go-to-market
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Shows promotional/marketing tactics for all four ideas - VR Tools (social media, influencers), Self-Help Kiosks (teaser campaign), Hotel to Home (catalog distribution), Bringing Art (QR code campaign). Campaign phases and launch strategy.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'States the slide topic and its position in a two-part series (Promotional Plans 1/2).'
+    expected_content_type: 'short title phrase with pagination marker'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold italic white text on full-width red-orange banner, matching the deck-wide title-banner treatment.'
+  - section_id: sec-vr-tools
+    section_name: 'At Home VR Tools card'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: top-left
+    section_purpose: 'Illustrates the social-media and influencer teaser tactic for the VR idea using phone-mockup screenshots.'
+    expected_content_type: 'purple header bar, phone-screenshot mockup images, small illustrated icon, red callout text'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Purple header bar labels the channel; body mixes AI-generated mockup imagery with bold red callout text and a small illustrated character.'
+      - 'Icon of a person with heart/like reaction bubbles used as a decorative social-proof motif.'
+  - section_id: sec-self-help-kiosks
+    section_name: 'Self-Help Kiosks card'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: top-right
+    section_purpose: 'Shows a 3-step teaser-campaign mini timeline for revealing the self-help kiosk initiative.'
+    expected_content_type: 'purple header bar, 3 photos on a horizontal dot-timeline, short captions'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Internally nests a mini dot-and-arrow timeline (Tease the Mystery, Curiosity, The Grand Reveal); noted here rather than broken out as a separate timeline-band section since it is scoped entirely within this one card.'
+  - section_id: sec-hotel-to-home
+    section_name: 'Hotel to Home Transition card'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-left
+    section_purpose: 'Shows the phone-call plus catalogue/QR-key tactic connecting hotel guests to home decor sales.'
+    expected_content_type: 'purple header bar, cartoon avatars with speech bubble, catalogue and QR-tagged key prop imagery'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-bringing-art
+    section_name: 'Bringing Art to Homes card'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-right
+    section_purpose: 'Shows the roadside-mural and QR-scan tactic for the artist-collaboration idea.'
+    expected_content_type: 'purple header bar, street-mural photo, annotation arrows, QR-code callout'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Two red arrows annotate the mural photo, pointing to the painted wall and the QR code - an annotation-layer nested inside this card rather than broken out separately.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: '2x2 grid of bordered cards beneath a top title banner, each card with its own purple sub-header'
+  reading_flow: 'left-to-right, top-to-bottom across the 2x2 grid (Z-pattern)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#F03C1E (banner)'
+    - '#9B30FF (card header purple)'
+    - '#FF4D4D (red callout boxes/text)'
+    - '#FFFFFF (card background)'
+  fonts: 'sans-serif; bold italic white on purple headers, bold red for emphasis lines, black regular for supporting text'
+  spacing_rhythm: 'four roughly equal quadrant cards with thin purple card borders and consistent internal padding'
+  icon_style: 'flat cartoon/illustrated character icons (phone-in-hand, influencer figure) mixed with photographic/AI-mockup imagery'
+  chart_treatments: 'none; one card uses a simple dot-and-arrow mini timeline instead of a chart'
+candidate_block_schemas:
+  - 'insight-card-2x2-grid: purple title bar plus white body mixing photo/mockup imagery with red callout text boxes, 4 cards per slide, paired across pp018-019 as (1/2)/(2/2)'
+family_hints:
+  - 'Purple header bars for card titles, consistent with the lavender framework headers on p017 - same secondary-accent family'
+  - 'Bold red text used for the single most important callout line inside each card'
+  - 'Cartoon/illustrated avatars used for narrative tactics (phone call, self-help reveal)'
+quality_flags: []

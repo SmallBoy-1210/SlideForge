@@ -1,0 +1,104 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p008'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 8
+slide_archetype: 'financial-projection'
+classification:
+  confidence: 0.92
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render confirms: cost-model methodology (CPT -> CPKm transformation + formula), current cost-structure tables, a multi-year investment waterfall chart, and a full CAPEX/OPEX investment breakdown table with a Y0 total. Textbook financial-projection payload. Pass-1 label and confidence retained.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Cost benefit topic banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide''s financial content.'
+    expected_content_type: 'headline text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-cost-methodology'
+    section_name: 'CPT to CPKm cost-model basis'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'State the assumptions and formula behind the new cost-per-KM costing model, contrasted with the old cost-per-tonnage model.'
+    expected_content_type: 'red "From" box + green "To" box + dashed arrow + italic assumption text + a boxed cost formula'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Small From/To transformation diagram (red box -> dashed arrow -> green box) nests inside this assumption-note rather than forming its own framework-diagram-zone — its role is to state the calculation basis, not to argue a relationship structure.'
+      - 'Total-cost formula is rendered as a typeset equation, not a table or chart — a rare register in this deck.'
+  - section_id: 'sec-current-cost-table'
+    section_name: 'Current cost structure of depot'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'center (upper)'
+    section_purpose: 'Document the current per-depot volume, cost-per-KG, and annual freight cost, then quantify the CPKm saving it enables.'
+    expected_content_type: 'vertical tab label + 3 stacked parameter/rate tables + 2 red-dashed-highlighted saving figures'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Orange/yellow vertical side-tab label ("Current Cost Structure of DP") is this deck''s convention for tagging a data table''s subject, distinct from the horizontal header-chip convention used elsewhere.'
+      - 'Red dashed box isolates the two headline saving figures (₹21,03,300 at 10% rate; ₹42,06,600 for Y1 2 depots) as the section''s key takeaway numbers.'
+  - section_id: 'sec-waterfall-chart'
+    section_name: 'Multi-year investment waterfall'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-third'
+    section_purpose: 'Show how the Y0 investment (6.5cr CAPEX + 1.5cr OPEX) evolves through incremental additions across Y1-Y4 to a total around 16cr.'
+    expected_content_type: 'waterfall bar chart, Y0-Y4 on x-axis, cr on y-axis, floating increment bars colored by direction'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Genuine waterfall construction: solid navy total bar at Y0, light-blue floating "cost" segments, green floating "gain" segments, yellow final increment — matches the financial-waterfall archetype''s canonical chart type.'
+  - section_id: 'sec-investment-legend'
+    section_name: 'Development approach legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-left (narrow strip)'
+    section_purpose: 'Key the "A"/"B" letters used to distinguish in-house development vs. third-party integration cost components.'
+    expected_content_type: 'two vertical gradient color blocks labeled "In House Development" (B) and "3rd Party Integration" (A)'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Small color-coded key rather than a data-bearing element — flagged as candidate:legend-key per orchestrator guidance rather than forced into evidence-block.'
+  - section_id: 'sec-investment-table'
+    section_name: 'CAPEX/OPEX investment breakdown table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Itemize every cost component (CAPEX one-time, OPEX annual recurring) with a cost estimate and note, totaling the Y0 investment.'
+    expected_content_type: '5-column native table: Category, Components, Description, Cost Estimate (Rs Cr), Notes; ends in a bolded Total Investment row'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Fully native, editable table — consistent with the corpus-wide preference for tables over chart objects for structured financial data.'
+      - 'Purple vertical "Development Investments for ARLO" side-label plus the In House/3rd Party gradient strip together form a compound row-header on the table''s left edge.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title banner (top-band) -> upper zone split into 3: left (CPT->CPKm methodology + formula), center (current cost structure tables + saving callout), right (investment waterfall chart) -> bottom-strip: vertical legend/label column beside the full-width CAPEX/OPEX investment table.'
+  reading_flow: 'Title -> cost-model methodology (left) -> current cost tables (center) -> waterfall chart (right) confirms multi-year investment trajectory -> bottom investment table itemizes the same CAPEX/OPEX total in detail.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E63329', name: 'red (From-CPT box, saving-figure highlight box)' }
+    - { hex: '#3FA65A', name: 'green (To-CPKm box, waterfall gain bars)' }
+    - { hex: '#4B2683', name: 'purple (header bars, table header row, side-label)' }
+    - { hex: '#1B2A6B', name: 'navy (waterfall Y0 total bar)' }
+    - { hex: '#8FB8E8', name: 'light blue (waterfall floating cost bars)' }
+    - { hex: '#F5E050', name: 'yellow (waterfall final increment)' }
+  font_tendencies: 'Bold sans for header bars/labels and table headers; regular sans for table body; italic for assumption/basis text; monospace-like typeset formula for the total-cost equation.'
+  spacing_rhythm: 'Three-way horizontal split in the upper zone with roughly equal column widths; dense uniform-row table dominates the lower half.'
+  icon_style: 'None — this slide is entirely text, table, and chart, no pictograms.'
+  chart_treatments: 'One genuine waterfall bar chart with axis gridlines and cr-denominated y-axis — the deck''s only true chart-object (as opposed to native tables) observed so far.'
+candidate_block_schemas: []
+family_hints:
+  - 'Vertical side-tab labeling (orange/yellow "Current Cost Structure of DP"; purple "Development Investments for ARLO") is a recurring table-labeling convention distinct from the horizontal header-chip used for section banners.'
+  - 'Red-dashed highlight boxes for headline figures recur across the deck (also p005''s vendor shortlist) as a "look here" emphasis device.'
+quality_flags: []

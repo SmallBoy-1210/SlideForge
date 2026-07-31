@@ -1,0 +1,155 @@
+observation_id: obs.prod-analytics-publicis-sapient-prod-spotlight.p003
+source_id: src.prod-analytics-publicis-sapient-prod-spotlight
+page: 3
+slide_archetype: comparison
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed against render: left dashed panel is a 2x2 channel-vs-product
+    matrix evaluating alternative go-to-market structures (Living Bank, orchestrators,
+    open banking, traditional banking) with defining bullets below; right dashed panel
+    carries the case''s recommendation (integration/investment scatter + ecosystem
+    diagram + rationale prose). Primary purpose is the comparison of structural alternatives
+    on the left, feeding the recommendation on the right, matching pass-1''s call.
+    Title corrected from key-message-banner to slide-title (topic label, no claim
+    sentence, no banner treatment).'
+  secondary_archetype: recommendation
+sections:
+- section_id: sec-slide-title
+  section_name: Slide title
+  section_archetype: slide-title
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: Names the topic of the slide.
+  expected_content_type: single-line descriptive headline
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Corrected from pass-1's 'key-message-banner' -- 'Evaluation of alternative strategies
+    to tackle challenges faced by Nova Group' is a topic label, not a claim; flagged
+    pass1-content-mismatch-corrected.
+- section_id: sec-channel-product-matrix
+  section_name: Channel x product alternatives matrix
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: comparison
+  relative_position: left-half, upper
+  section_purpose: Lays out the structural alternatives being compared.
+  expected_content_type: 2x2 grid (Bank/Digital channel x Bank/Digital product) with
+    named cells, one cell emphasized ('Living Bank')
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+  linked_block_schema_ids:
+  - blk.two-by-two-matrix.001
+- section_id: sec-alternative-definitions
+  section_name: Definitions of each alternative
+  section_archetype: supporting-rationale
+  parent_slide_archetype: comparison
+  relative_position: left-half, lower
+  section_purpose: Explains what each matrix cell/orchestrator model means.
+  expected_content_type: 4 bolded-term bullet definitions
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Bulleted list of 4 items: Life moments orchestrator, Marketplace orchestrator,
+    Third-party ecosystem participant, Open banking platform.'
+- section_id: sec-integration-investment-matrix
+  section_name: Integration vs investment scatter
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: comparison
+  relative_position: right-half, upper-left
+  section_purpose: Positions specific strategic moves by integration level and investment
+    required, to answer 'what should Nova do?'
+  expected_content_type: 2-axis scatter plot with a 4-category color legend (Arm's-length/Partnership/Build
+    or buy/Long-tail)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-integration-rationale
+  section_name: Investment rationale text
+  section_archetype: supporting-rationale
+  parent_slide_archetype: comparison
+  relative_position: right-third, adjacent to scatter
+  section_purpose: Explains why Nova should invest given its financial position.
+  expected_content_type: short paragraph with bolded key terms
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-ecosystem-diagram
+  section_name: Ecosystem orchestration diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: comparison
+  relative_position: right-half, lower
+  section_purpose: Visualizes the target-state ecosystem Nova should orchestrate around
+    the customer.
+  expected_content_type: concentric-ring diagram with center persona icon and radiating
+    labeled service nodes
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-ecosystem-rationale
+  section_name: Ecosystem rationale text
+  section_archetype: supporting-rationale
+  parent_slide_archetype: comparison
+  relative_position: right-half, lower-left, adjacent to diagram
+  section_purpose: Explains the cross-sell/trust logic behind ecosystem orchestration.
+  expected_content_type: short paragraph with bolded key terms
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-logo-footnote
+  section_name: Logo and source citation
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: comparison
+  relative_position: bottom-left
+  section_purpose: Brand identification plus citation of source material.
+  expected_content_type: small logo + hyperlinked source names (Accenture, HBR)
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Publicis Sapient wordmark appears directly above the source links -- treat as
+    a combined logo-strip + source-footnote-strip corner unit.
+layout:
+  canvas_aspect: widescreen 16:9
+  zone_map: 'top: slide-title; body: 2 side-by-side dashed panels (left: channel/product
+    matrix + definitions; right: integration scatter + rationale + ecosystem diagram
+    + rationale); bottom-left corner: logo + source links'
+  reading_flow: title -> left panel (matrix then definitions) -> right panel top (scatter+rationale)
+    -> right panel bottom (ecosystem diagram+rationale)
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#79B4BE (teal panel-header bars)'
+  - '#C97B4A (burnt-orange matrix cell fills)'
+  - '#7C3FA0 (purple ecosystem-diagram rings)'
+  - '#1A1A1A (serif title text)'
+  font_tendencies: serif title, sans-serif body; bold orange/black key-term emphasis
+    within prose paragraphs
+  spacing_rhythm: 2-column dashed-panel grid, teal header bars atop each panel, consistent
+    internal padding
+  icon_style: flat colored dot markers for scatter categories; simple line-icon avatar
+    at ecosystem-diagram center
+  chart_treatments: 2x2 categorical matrix (fills, no axes math), 2-axis scatter plot
+    with legend, concentric-ring relationship diagram
+candidate_block_schemas:
+- Teal-header dashed-border panel (recurs across p002-p009).
+- 'Concentric-ring ecosystem/orchestration diagram: center actor icon + radiating
+  labeled nodes on two ring tiers.'
+- Corner logo + source-footnote combo unit (bottom-left, recurs on p006/p007/p008).
+family_hints:
+- Same teal/orange/serif-title case-analysis family as p002; purple used here as a
+  one-off accent for the ecosystem diagram, not seen elsewhere yet.
+quality_flags:
+- pass1-content-mismatch-corrected
+- 'coherence-reviewed-accepted: legitimate comparison WITHOUT a criterion-row/option-column.
+  A SPATIAL comparison — options positioned on two axes rather than scored criterion-by-criterion.
+  Render-verified 2026-07-29; the published family comparison--quadrant-scenario-chassis
+  covers this variant.'

@@ -1,0 +1,123 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p003
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 3
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Statistical hypothesis testing using one-way ANOVA to analyze correlation between categorical variables (First Time Homebuyer Flag, Occupancy Status, Property Type) and credit scores. Approach section shows 4-step workflow. Analysis section displays bar charts comparing credit scores across categories, findings text about differences observed, and ANOVA results table (F-Statistic, P-value) showing all three factors have significant differences. Conclusion: credit scores are affected by categorical factors. Signals: structured statistical investigation, visual evidence through charts and statistical results.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem 1 (categorical) title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the statistical problem under investigation (topic label, not a claim).'
+    expected_content_type: 'single-line bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Topic label only ("Problem 1 - Correlation between continuous and categorical variables") — slide-title, not key-message-banner, consistent with p002.'
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered analytical method (filter, calculate averages, create per-category datasets, run one-way ANOVA) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same treatment as p002 sec-approach-steps: corrected from pass-1 "framework-diagram-zone" to phase-row per the taxonomy chevron signal.'
+  - section_id: sec-analysis-charts
+    section_name: 'Bar charts: avg. credit score by First-Time Homebuyer / Occupancy Status / Property Type'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center-left (3-panel row)'
+    section_purpose: 'Visually compare average credit score across categories within each factor.'
+    expected_content_type: '3 bar charts, each with labeled category axis and value labels above bars'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Genuine chart-zone: plotted bars with numeric axis and data labels — confirmed against the render, not a table.'
+  - section_id: sec-pipeline-and-code
+    section_name: 'Alteryx pipeline + Jupyter ANOVA code'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center-right'
+    section_purpose: 'Show the data-processing and statistical-test code used to produce the ANOVA result, as methodological proof.'
+    expected_content_type: 'two branching ETL-pipeline screenshots + a Jupyter code/output cell (scipy stats.f_oneway call)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same recurring "how we computed this" proof pattern as p002 sec-alteryx-pipeline, extended here with an actual code screenshot; kept as evidence-block, not framework-diagram-zone or chart-zone.'
+  - section_id: sec-transition-text
+    section_name: 'Category-difference interim conclusion'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'lower-left'
+    section_purpose: 'State the provisional visual finding before the ANOVA table confirms it statistically.'
+    expected_content_type: '1-2 sentence bolded-claim paragraph on a pale-green box'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-anova-table
+    section_name: 'One-way ANOVA results table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'lower-right'
+    section_purpose: 'Provide the quantified statistical proof (F-statistic, p-value) behind the bar-chart observation.'
+    expected_content_type: '4-column x 3-row table: Factor / F-Statistic / P-value / Result'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Solid-green header row, alternating pale-green body rows, identical styling to p002 sec-correlation-table — a stable recurring result-table treatment.'
+  - section_id: sec-bottom-takeaway
+    section_name: 'Final confirmation line'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: "State the slide's bottom-line conclusion in one boxed sentence."
+    expected_content_type: '2-sentence bolded-claim paragraph, full-width pale-green strip'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this zone "annotation-layer"; there is no callout/pointer here, it is a boxed bottom-line conclusion — corrected to executive-takeaway, matching p002.'
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title; below: 4-chevron approach row; center-left: 3-panel bar chart row; center-right: pipeline+code screenshots; lower-left: transition text; lower-right: ANOVA table; bottom strip: takeaway text + footer logos; far-left edge: thin full-height green accent rail'
+  reading_flow: 'title -> Approach chevrons -> bar charts (left) alongside pipeline/code (right) -> transition text -> ANOVA table -> bottom takeaway'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons, bars, table header)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, callout strips, alternating table rows)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+  fonts:
+    - 'Bold green sans-serif for section labels and slide title (identical family to p002)'
+    - 'Regular dark-grey/black sans-serif for body/chart text, monospace for the Jupyter code cell'
+  spacing_rhythm: 'Same full-width stacked-band rhythm as p002; 3-up chart panels compressed left of a wider methodology-proof zone on the right'
+  icon_style: 'None beyond the tiny circular CHI mark in the footer'
+  chart_treatments: 'Tableau-style bar charts with value labels above each bar, single-hue (green) fill, consistent axis scale (0-800) across all three panels'
+candidate_block_schemas:
+  - 'Alteryx/ETL pipeline screenshot (sometimes paired with a Jupyter code/output cell) under a bold caption heading — recurs in the same form as p002; strengthens the case for tracking it as a deck-specific recurring block.'
+family_hints:
+  - 'Confirms the p002 rhythm (title -> Approach chevrons -> Analysis -> proof-table) is a stable per-problem template repeated slide-to-slide, not a one-off.'

@@ -1,0 +1,130 @@
+observation_id: obs.marketing-airtelicreate.p012
+source_id: src.marketing-airtelicreate
+page: 12
+slide_archetype: reference-list
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render at pass-2: agree with pass-1 call, no change. ''APPENDIX-II
+    (Sources & References)'' slide with the entire body dedicated to a bibliography:
+    2 field-research observations, 5 numbered hyperlinked citations, and a labeled
+    ''TAM SAM SOM'' block of 6 further sourced references (UNFPA, DataReportal, TRAI,
+    PIB, Bharti Airtel IR). No recap or CTA and no dense analytical table -- matches
+    the canonical reference-list archetype (promoted 2026-07-15) precisely.'
+  original_candidate_slug: candidate:campaign-tagline-strip
+sections:
+- section_id: sec-logo-airtel
+  section_name: Airtel corner logo
+  section_archetype: logo-strip
+  parent_slide_archetype: reference-list
+  relative_position: top-band, far-left corner
+  section_purpose: Persistent brand identification chrome
+  expected_content_type: single company logo mark + wordmark
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-logo-competition
+  section_name: iCreate 2025 corner logo
+  section_archetype: logo-strip
+  parent_slide_archetype: reference-list
+  relative_position: top-band, far-right corner
+  section_purpose: Persistent competition-branding chrome
+  expected_content_type: single event logo mark + wordmark + year
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Unlike the argument slides (p006-010), the IIM Lucknow crest is absent here --
+    only the iCreate 2025 mark appears, while the Airtel logo (absent on p011) is
+    present. Appendix-page corner-logo chrome is inconsistent across p011-013.
+- section_id: sec-slide-title
+  section_name: Appendix label title
+  section_archetype: slide-title
+  parent_slide_archetype: reference-list
+  relative_position: top-band, center-left
+  section_purpose: Label this slide as the sources-and-references backup within the
+    appendix series
+  expected_content_type: 'short bold headline: ''APPENDIX-II (Sources & References)'''
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Numbered appendix series marker ('-II') ties this slide to a sequence with p011
+    (Appendix-I) and p013 (Appendix-III).
+- section_id: sec-reference-body
+  section_name: Sources and references list
+  section_archetype: reference-list
+  parent_slide_archetype: reference-list
+  relative_position: body, full-width frame filling most of the canvas
+  section_purpose: Provide a complete, auditable trail of research observations, hyperlinked
+    news/regulatory sources, and TAM/SAM/SOM data sources
+  expected_content_type: numbered list of 7 items (2 plain-text field observations
+    plus 5 hyperlinked citations) followed by a bold 'TAM SAM SOM' sub-heading and
+    a further 6-item numbered list of sourced references with inline hyperlinks
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - All URLs rendered as blue underlined hyperlink text, consistent with standard
+    hyperlink styling rather than a custom deck token.
+- section_id: sec-footer-tagline
+  section_name: Campaign hashtag footer band
+  section_archetype: candidate:tagline-strip
+  parent_slide_archetype: reference-list
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent campaign-branding chrome closing every slide
+  expected_content_type: full-width red/maroon marbled-gradient band with a right-aligned
+    white hashtag (#BeLimitless)
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  _orig: {}
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: Airtel logo far-left, title left-center, iCreate 2025 logo
+    far-right (no IIM Lucknow crest, no deck-nav strip). body: one thin black-ruled
+    full-width frame containing a single numbered reference list (7 items) followed
+    by a labeled TAM SAM SOM numbered sub-list (6 items). bottom-strip: red marbled
+    #BeLimitless band.'
+  reading_flow: title across the top, then straight down the single numbered list
+    inside the frame, pausing at the bold 'TAM SAM SOM' sub-heading before continuing
+    through the second numbered list, closing on the footer band.
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#ED1C24'
+    name: Airtel red
+    usage: logo mark only
+  - hex: '#231F20'
+    name: near-black charcoal
+    usage: body text, headline, outer frame rule
+  - hex: '#1155CC'
+    name: hyperlink blue
+    usage: underlined citation URLs
+  - hex: '#FFFFFF'
+    name: white
+    usage: canvas and frame background
+  typography:
+    family: sans-serif (consistent corporate sans used deck-wide)
+    weight_contrast: bold black slide title and 'TAM SAM SOM' sub-heading; plain-weight
+      numbered list body text; underlined blue hyperlinks; bold 'Link:' lead-ins on
+      a couple of entries
+    notes: no color accents beyond hyperlink blue -- the flattest, most text-only
+      treatment of any slide observed in this batch
+  spacing_rhythm: single unbroken vertical list with generous line spacing; ample
+    white margin inside the frame; no columns or boxes
+  icon_style: none
+  chart_treatments: none -- pure text/bibliography content
+candidate_block_schemas:
+- Single full-width black-ruled frame enclosing all body content, shared with the
+  other appendix pages (p011).
+- Numbered hyperlinked citation list with an embedded labeled sub-list (TAM SAM SOM)
+  for grouping sources by analysis topic.
+family_hints:
+- Confirms the appendix-slide black-ruled full-width frame convention seen on p011
+  and the reduced/inconsistent corner-logo chrome flagged there.
+- This is the flattest, least design-styled slide in the batch (no color blocking
+  beyond hyperlink blue), reinforcing the appendix 'reduced design care' signal in
+  the taxonomy definition.
+quality_flags:
+- appendix-corner-logo-inconsistency

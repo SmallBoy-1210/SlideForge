@@ -1,0 +1,115 @@
+observation_id: 'obs.prod-analytics-salesforce-round3.p007'
+source_id: 'src.prod-analytics-salesforce-round3'
+page: 7
+slide_archetype: 'process'
+classification:
+  confidence: 0.82
+  classified_by: 'sonnet-pass2'
+  rationale: 'Disagree with pass-1''s implementation label. The render is a technical workflow/architecture diagram (n8n nodes: Chat Message Received, Agent Force, LLM, Chat Memory, Appointment Booking, Data Orchestration via MuleSoft, AI Response Generation, Apply Safety Guardrails, Deliver Secure Response) connected by directional arrows showing input-to-output logic. There are no phases, owners, workstream lanes, or a timeline/Gantt band -- the signals implementation requires. This is a mechanism explanation, textbook process per the taxonomy ("explains a mechanism or flow, not a plan"). Reclassified from implementation to process; original 0.84 confidence carried over with a small downward adjustment for the bottom capability-card row, which leans slightly toward a solution/architecture-overview reading.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band-left'
+    section_purpose: 'Names the slide and frames it as a technical demo of the agent workflow.'
+    expected_content_type: 'headline + one-line descriptive subtitle beneath it'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo-strip'
+    section_name: 'Salesforce logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-right'
+    section_purpose: 'Carries the sponsor brand mark.'
+    expected_content_type: 'single logo mark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-section-banner'
+    section_name: 'Workflow framing banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band-full-width'
+    section_purpose: 'Introduces the diagram below as an explanation of the n8n workflow and how it leverages existing platform capabilities.'
+    expected_content_type: 'single centered line of white text on a full-width navy band'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Sits between the title/subtitle block and the diagram; not a claim/argument sentence so much as a section label -- retained as key-message-banner for its accent-background, full-width, framing-statement visual signature, but flagged as a borderline case for reviewers checking the key-message-banner-vs-slide-title distinction.'
+  - section_id: 'sec-workflow-diagram'
+    section_name: 'n8n agent workflow diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'process'
+    relative_position: 'center-left-large'
+    section_purpose: 'Shows concretely how a patient query flows through the agent architecture from intake to secure response.'
+    expected_content_type: 'multiple labeled, color-coded node groups connected by directional arrows'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Nodes are grouped and color-coded by function (green = trigger/start, purple = LLM/memory, yellow = agent-force actions, blue-dashed = appointment booking, orange-dashed = data orchestration, green = guardrails, purple = delivery).'
+      - 'Housed inside a light-gray bordered container distinguishing it as one diagram unit.'
+  - section_id: 'sec-workflow-explainers'
+    section_name: 'What the workflow does / What we did here'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'process'
+    relative_position: 'right-column-upper'
+    section_purpose: 'Translates the technical diagram into plain-language explanation of its behavior and of the team''s own mapping work.'
+    expected_content_type: '2 stacked gray cards, each with an icon, bold heading, and 2-3 bullet points'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 2 cards stacked vertically, each led by a small blue vertical accent bar plus a bold heading and a corner icon.'
+  - section_id: 'sec-capability-cards'
+    section_name: 'Platform capability breakdown'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-band-full-width'
+    section_purpose: 'Details what each named platform component (Appointment Booker, MuleSoft, Einstein AI, Patient 360) concretely contributes to the workflow.'
+    expected_content_type: '4 columns, each a navy header (logo + product name) over a light-blue body with 3 bolded-lead-in bullets'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 4 capability columns, each visually paired to specific nodes in sec-workflow-diagram directly above it.'
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the audience and marks this slide as the "Demo implementation" step.'
+    expected_content_type: 'row of chevron labels with current step darkened, plus a circular page-number badge'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + subtitle (left), logo (right), divider, then a full-width navy framing banner. body: large multi-node workflow diagram (left/center) beside two stacked explainer cards (right). bottom: 4-column platform-capability card row. footer: deck-navigation strip.'
+  reading_flow: 'Title and framing banner first, then left-to-right and top-to-bottom tracing of the workflow diagram nodes, cross-reference to the explainer cards on the right, then down to the capability-card row beneath the diagram, then the footer.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'title text bright blue, approx #1E88E5'
+    - 'framing banner navy, approx #0B1F4D with white text'
+    - 'diagram node fills: green approx #DCF3DC, purple approx #EFE3F7, yellow approx #FCF3CE, blue-dashed approx #E3F1FB, orange-dashed approx #FDECE0'
+    - 'capability-card headers navy approx #14285F, body fill light blue approx #DCEEFB'
+  font_tendencies: 'Sans-serif; bold product names and node labels; monospace-leaning function-name styling inside diagram nodes (e.g. "getLabResults()", "summarizeReport()") to signal code/API calls; regular weight for explainer bullets.'
+  spacing_rhythm: 'Diagram nodes arranged in loosely aligned vertical clusters connected by orthogonal arrows; capability-card row uses strict equal-width columns; explainer cards stacked with consistent vertical gap.'
+  icon_style: 'Small functional icons inside each diagram node (chat bubble, gear, envelope, shield, database) matched to node purpose; product-brand icons (Salesforce, MuleSoft, Einstein, Patient360 badge) head each capability card.'
+  chart_treatments: 'None; this is a node-and-arrow architecture diagram, not a data chart.'
+candidate_block_schemas:
+  - 'color-coded-workflow-node-diagram: clusters of function-labeled nodes, color-coded by role, connected by directional arrows inside a bordered container.'
+  - 'stacked-explainer-card-pair: two vertically stacked gray cards with accent bar, icon, heading, and bullets, explaining a preceding diagram in plain language.'
+  - 'four-column-capability-breakdown: navy-headed product-name columns each listing 3 bolded-lead-in capability bullets, positioned beneath the diagram elements they explain.'
+family_hints:
+  - 'This is the most technically dense slide observed so far in the deck; node-diagram color-coding (green/purple/yellow/blue-dashed/orange-dashed) is unique to this slide and may indicate a distinct "technical architecture" sub-family within the deck rather than the consulting-infographic family used elsewhere.'
+  - 'Dashed node borders here mark data/integration steps rather than "secondary/deferred" content as elsewhere in the deck -- the dashed-border convention is context-dependent, not a fixed meaning, and should be modeled per-family rather than as one universal rule.'

@@ -1,0 +1,65 @@
+observation_id: 'obs.marketing-rebel-foods.p013'
+source_id: 'src.marketing-rebel-foods'
+page: 13
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook conclusion slide: deck closer with large "THANK YOU!!!" message (call to action / closing phrasing) and team attribution ("TEAM ZODIAC, IIM LUCKNOW"). Sparse content with closing sentiment. Signals match conclusion archetype perfectly. Verified against the p013.png render and unchanged: solid full-bleed indigo background, IIM Lucknow crest top-left, oversized centered "THANK YOU!!" headline, smaller team-attribution line beneath it.'
+sections:
+  - section_id: 'sec-logo-strip'
+    section_name: 'IIM Lucknow crest'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'top-left'
+    section_purpose: 'Persistent institutional identification, carried through to the deck''s final slide.'
+    expected_content_type: 'circular IIM Lucknow crest logo'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Only logo present on this slide -- the EatSure Cloud lockup used on the content slides is absent here.'
+  - section_id: 'sec-slide-title'
+    section_name: 'Thank You headline'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center'
+    section_purpose: 'Delivers the deck''s closing sentiment as the slide''s single dominant text element, functioning as this closing slide''s title in place of a topic label.'
+    expected_content_type: 'oversized bold display text, "THANK YOU!!"'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Centered rather than top-positioned, unlike the top-band slide-titles on the content slides -- title-slide-like display treatment appropriate to a deck bookend.'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Team and institution line'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'lower-center'
+    section_purpose: 'Identifies the presenting team and institution as the final on-screen credit.'
+    expected_content_type: 'single bold line, "TEAM ZODIAC, IIM LUCKNOW"'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Plain text only, no portraits -- correctly team-attribution rather than persona-card.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'solid full-bleed indigo/purple background; small circular IIM Lucknow crest top-left corner; oversized bold "THANK YOU!!" headline centered slightly above vertical middle; smaller bold "TEAM ZODIAC, IIM LUCKNOW" line centered below the headline, in the lower third.'
+  reading_flow: 'Center-out: the eye lands on the oversized headline first, then drops to the smaller attribution line beneath it; the corner crest is peripheral.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - 'background solid indigo/purple approx #453E90'
+    - 'headline and attribution text light periwinkle-blue approx #A9C4EA'
+    - 'crest logo in its own native teal/gold/cream palette'
+  font_tendencies: 'Bold sans-serif, all-caps, for both the headline and the attribution line; no serif or italic anywhere on this slide.'
+  spacing_rhythm: 'Very generous negative space -- text is the only content, with wide margins on all sides.'
+  icon_style: 'None besides the institutional crest logo.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'full-bleed solid-color closing slide: corner institution logo + oversized centered closing headline + team/institution attribution line beneath it'
+family_hints:
+  - 'Indigo/purple full-bleed field matches the purple accent used in title bands and icons elsewhere in the deck, but applied here as the entire background rather than a banner strip.'
+  - 'Light periwinkle-blue text-on-indigo contrast is a distinct treatment from the white-on-purple banner text used on the content slides -- likely a "bookend" palette variant reserved for title/closing slides.'
+quality_flags: []

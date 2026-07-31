@@ -1,0 +1,80 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p006
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 6
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2): a genuine 2-column table (''STEP IN CUSTOMER JOURNEY'' vs. ''PAIN POINTS'') with rotated left-edge phase labels (''Pre - Before the order is placed'', ''During - Finalizing and placing the order'') grouping 7 journey-step rows, each mapped to one of 7 icon-illustrated pain-point cells. These are exactly the 7 steps flagged with a red dashed border on p005 — confirms the deliberate cross-slide callback. Diagnoses root issues in the current process; diagnosis confirmed.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Pain Points title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (centered)'
+    section_purpose: 'Name the slide''s topic; a plain topic label.'
+    expected_content_type: 'short title, all caps, 2 words'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-phase-lane-labels
+    section_name: 'Pre/During-order rotated phase labels'
+    section_archetype: workstream-lane
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-edge (rotated vertical text, 2 row-groups)'
+    section_purpose: 'Group the 7 journey steps into the 2 broader order-phases they belong to, carried over from p005''s Pre-Order/During-Order lanes.'
+    expected_content_type: 'rotated (90°) bold white phase label spanning multiple table rows, x2'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-journey-steps
+    section_name: 'Journey step descriptions'
+    section_archetype: implementation-step
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (table column, 7 rows)'
+    section_purpose: 'Describe in full sentences what the user does at each of the 7 journey steps carried over from p005, as the row anchor for its paired pain point(s).'
+    expected_content_type: 'bold step name + 1-2 sentence description, x7 table rows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Row heights vary to match how many pain-point cells share that step-pair (e.g. Browsing + Search & Filter together are as tall as one pain-point pair cell).'
+  - section_id: sec-pain-point-cards
+    section_name: 'Pain-point diagnosis cells'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-two-thirds (table columns, 7 cells of uneven height)'
+    section_purpose: 'Name and explain 7 specific UX pain points diagnosed at their corresponding journey steps — the slide''s core diagnostic payload.'
+    expected_content_type: 'bold heading + colorful icon + 1-2 sentence explanation, x7 cells'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Mitigation-less variant of risk-mitigation-box: pain points are stated without a paired fix (consistent with the broadened 2026-07-15 definition covering challenge/caveat lists).'
+      - 'Cell grammar (bold heading, icon below heading, body below) matches blk.insight-card.001''s icon-below-heading variant seen in p002, but rendered as table cells with thin grid-line borders rather than freestanding bordered cards — a table-embedded implementation of the same content grammar.'
+      - 'Last pain point (''Product Availability Issues'') breaks the 2-column grid, spanning the full pain-point width as a single wide cell for the 2-step Cart Review/Modification group.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-teal background with scatter-dot texture in top corners; centered title band; below it a full-width bordered table: far-left rotated phase labels, left-third journey-step description column, right-two-thirds a 2-column grid of pain-point cells (icon+heading+description) with the final pain point spanning both right columns.'
+  reading_flow: 'Title, then top-to-bottom through phase groups, left-to-right per row from step description to its paired pain-point cell(s).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#0B3A40', name: 'dark teal (deck brand background, consistent with p001-p005)' }
+    - { hex: '#FFFFFF', name: 'white (table text, gridlines)' }
+  fonts:
+    heading: 'bold white sans-serif, all caps (title, column headers); bold sentence-case for pain-point headings'
+    body: 'regular sans-serif for step descriptions and pain-point explanations'
+    weight_contrast: 'moderate (bold headings/step names vs. regular descriptive text)'
+  spacing_rhythm: 'strict table grid with thin white rules; uneven row heights driven by content-pairing rather than a fixed grid'
+  icon_style: 'colorful flat/duotone icon set (route-pin, frustrated-person+exclamation, package-network, monitor-with-X, megaphone+doc, shirt-tag, $-tags, warning-stamp, sold-out tag) — same register as p003''s data-icon set, distinct from p002''s black line-icon set'
+  chart_treatments: 'none — this is a table, not a chart'
+candidate_block_schemas:
+  - 'Two-column diagnosis table pairing a journey-step description column with icon-illustrated pain-point cells of variable row-span, plus rotated phase-group labels on the far-left edge — no existing block schema models this full table structure, though individual pain-point cells match blk.insight-card.001''s content grammar.'
+family_hints:
+  - 'Dark-teal brand background recurs for a sixth consecutive page — this source''s dominant chrome color is now well-established across the whole deck.'
+  - 'Colorful flat icon set reappears from p003, reinforcing a two-register icon system for this source (colorful stat/diagnosis icons vs. black line argument icons from p002).'
+  - 'Direct structural callback to p005: the same 7 steps singled out there by red dashed emphasis are exactly this slide''s 7 table rows — strong evidence of deliberate cross-slide sequencing worth preserving in any generated pair.'
+quality_flags: []

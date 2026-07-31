@@ -1,0 +1,88 @@
+observation_id: obs.others-renew.p001
+source_id: src.others-renew
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.92
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render p001.png: full-bleed dark-green top band with a radial sustainability icon collage (left) and the ReNew / Re-lead 7.0 wordmarks plus tagline "Decarbonising the future" (right); white bottom band with "Team Case Wizards" + IIM Lucknow crest (left) and three circular team-member portraits with names (right). Sparse, no argument or data — textbook deck-opener title slide. Pass-1''s classification confirmed; no correction needed.'
+coarse_sections:
+  - 'top-left: hero-visual'
+  - 'top-right: slide-title'
+  - 'bottom: persona-card'
+sections:
+  - section_id: sec-hero-visual
+    section_name: 'Sustainability icon collage'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'top-band (left half)'
+    section_purpose: 'Sets a decarbonization/sustainability tone before any argument begins.'
+    expected_content_type: 'decorative radial icon collage, no text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'White flat silhouette icons (factory, wind turbine, solar panel, house, clouds) arranged radially around a circular green leaf/"e" logo motif echoing the EcoManage brand mark used later in the deck'
+  - section_id: sec-title-lockup
+    section_name: 'ReNew / Re-lead 7.0 wordmark lockup'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-band (right half)'
+    section_purpose: 'Names the case company (ReNew), the competition program (Re-lead 7.0), and its theme.'
+    expected_content_type: 'logo wordmarks + one tagline sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.split-band-bookend.001]
+    section_specific_rules:
+      - 'Largest, boldest text on the slide short of the team name box; sits on the same full-bleed green band as the hero visual'
+  - section_id: sec-team-name-box
+    section_name: 'Team name + institution'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-left'
+    section_purpose: 'Identifies the presenting team and its academic institution.'
+    expected_content_type: 'team name + institution crest logo'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'Institution logo (IIM Lucknow) sits bottom-left, diagonally opposite the ReNew/Re-lead marks top-right — a corner-pair variant split across the two color bands rather than sharing one row'
+  - section_id: sec-persona-row
+    section_name: 'Team member portraits'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-right'
+    section_purpose: 'Introduces the individual team members by face and name.'
+    expected_content_type: '3 circular headshot photos + name captions'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Circular crop with thin dark-green ring border; name set on two lines beneath each portrait'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (full-width dark green, hero-visual left / title-lockup right); bottom-band (white, team-name box left / persona-row right); thin gradient accent bars at the extreme top and bottom edges'
+  reading_flow: 'left-to-right across the green top band, then down and left-to-right across the white bottom band'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'dark forest green header/band, approx #1D6E3F'
+    - 'leaf/accent green, approx #7CB342'
+    - 'pale sage box fill, approx #C7DFC0'
+    - 'white background'
+    - 'black body text'
+  typography: 'bold sans-serif display wordmark for ReNew/Re-lead; regular sans for team names and captions; high weight contrast between wordmark and captions'
+  spacing_rhythm: 'generous whitespace across the bottom half; tight icon cluster in the top-left hero zone'
+  icon_style: 'flat white monochrome silhouette icons arranged radially, forming a globe/planet motif'
+  chart_treatment: 'none on this page'
+  photo_treatment: 'circular-cropped headshots with thin green ring border'
+candidate_block_schemas:
+  - 'circular-cropped portrait row with green ring border and name caption beneath, 3-up (team photos)'
+  - 'radial icon collage forming a globe/planet silhouette as a hero motif'
+family_hints:
+  - 'green corporate sustainability palette (dark forest green + leaf green + pale sage)'
+  - 'full-bleed color-band bookend template matching blk.split-band-bookend.001'
+  - 'thin gradient (dark-to-light green) accent bar as a top/bottom edge motif, reused in-content as axis/arrow gradients later in the deck (p004, p007)'
+quality_flags: []

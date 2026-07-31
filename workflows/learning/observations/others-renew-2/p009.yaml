@@ -1,0 +1,119 @@
+observation_id: obs.others-renew-2.p009
+source_id: src.others-renew-2
+page: 9
+slide_archetype: recommendation
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Verified against render p009.png. ''Aligning with values of ReNew''
+    continues the same strategic-fit logic as p008 (operational efficiency, cost
+    benefits, why-choose comparison, mission/driver alignment) - same hybrid
+    reasoning applies: primary recommendation (justifying adoption), secondary
+    solution-overview (still pitch-building). Confidence kept at 0.72, matching
+    p008, with secondary_archetype recorded rather than escalating.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: recommendation
+  relative_position: top-band
+  section_purpose: 'Name the slide as covering CEMS''s alignment with ReNew''s values/initiatives.'
+  expected_content_type: 'bold header label + one italic descriptive phrase'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Alignment of the solution with key initiatives taken by Renew to ensure holistic value creation for stakeholders'' is a noun phrase with no claim clause (pass1-content-mismatch-corrected).'
+- section_id: sec-predictive-analytics
+  section_name: 'Predictive analytics for operational efficiency'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: recommendation
+  relative_position: top-left
+  section_purpose: 'Explain current monitoring methods and the benefits AI/ML integration adds.'
+  expected_content_type: 'two side-by-side bullet-list cards'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-ops-maintenance
+  section_name: 'Operations and maintenance for cost benefits'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: recommendation
+  relative_position: middle-left
+  section_purpose: 'Explain how predictive maintenance reduces cost and emissions.'
+  expected_content_type: 'one wide bullet-list box'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-why-choose-solution
+  section_name: 'Why companies will choose this solution'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: recommendation
+  relative_position: bottom-left
+  section_purpose: 'Contrast the need gap, current process, and CEMS''s value addition side by side.'
+  expected_content_type: '3-column mini comparison (Need Gap / Current Process / Value Addition) with a synthesizing arrow callout'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Three parallel columns compared against each other (not options against criteria rows in the classic sense) - closest taxonomy fit is comparison-criterion-row; flagged as a soft fit for orchestrator awareness.'
+- section_id: sec-net-zero-drivers
+  section_name: 'Drivers of Net Zero emissions network'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: recommendation
+  relative_position: top-right
+  section_purpose: 'Show five connected sustainability initiative nodes and the share of Net Zero targets CEMS covers.'
+  expected_content_type: '5-node connected network diagram (pentagon layout) + one caption sentence'
+  visual_priority: 1
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Nodes are linked by straight lines in a static mesh, not curved cyclical arrows, so this is not linked to blk.flywheel-diagram.001; described as a candidate network-diagram pattern instead.'
+- section_id: sec-alignment-grid
+  section_name: 'Mission/growth alignment grid'
+  section_archetype: insight-card
+  parent_slide_archetype: recommendation
+  relative_position: bottom-right
+  section_purpose: 'Give four short proof points of mission and policy alignment.'
+  expected_content_type: '2x2 grid of header-chip + one-sentence cards'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title band; left column (top-to-bottom: Predictive Analytics, Ops & Maintenance, Why-choose comparison); right column (top: Net-Zero-drivers network + caption, bottom: 2x2 alignment grid).'
+  reading_flow: 'Title -> left column top-to-bottom -> right column top-to-bottom.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - header chips, title bar)'
+  - '#dbead2 (pale green network nodes, fill boxes)'
+  - '#cfe2f5 (pale blue node, Value Addition column)'
+  - '#e6e6e6 (grey Need-Gap column)'
+  - '#ffffff (page background)'
+  font_tendencies: 'Bold sans-serif chip/column headers, regular sans body.'
+  spacing_rhythm: 'Left column keeps the dashed-card rhythm; right column network diagram uses solid circular nodes connected by plain lines, a distinct sub-style.'
+  icon_style: 'Small black/outline icons inside each network node (solar panel, plant, leaf/recycle, card, truck).'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Connected-node pentagon network diagram: five icon-labeled circles joined by straight connector lines with no directionality - a relationship-mesh pattern distinct from all five existing parametric diagram blocks (not a 2x2, funnel, pyramid, issue tree, or cycle).'
+family_hints:
+- 'Removed pass-1''s spurious next-step-callout at the bottom - no CTA/next-steps content is present on this render (pass1-content-mismatch-corrected).'
+quality_flags:
+- pass1-content-mismatch-corrected

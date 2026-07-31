@@ -1,0 +1,64 @@
+observation_id: obs.test6.p009
+source_id: src.test6
+page: 9
+slide_archetype: research-methodology
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: Four Google Forms pie charts (age, gender, insurance ownership, plan preference) with explicit n=156 respondents; primary survey evidence showing how insights were gathered
+sections:
+  - section_id: sec-title
+    section_name: Survey Header
+    section_archetype: slide-title
+    parent_slide_archetype: research-methodology
+    relative_position: top-band
+    section_purpose: State the survey source and sample size for all charts on this and the following slide
+    expected_content_type: "Plain black centered text stating survey name + respondent count"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Functions as a shared header for a 2-slide chart set (continues on p010)"
+  - section_id: sec-demographic-charts
+    section_name: Age / Gender Pie Charts
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: "r1 (c1+c2)"
+    section_purpose: Profile the survey respondent base by age and gender
+    expected_content_type: "2 native Google-Forms pie charts side by side, each with a question label, response count, and color-coded legend"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Charts are unedited Google Forms screenshots — default categorical palette (blue/red/orange), not the deck's brand colors"
+      - "Question text + 'N responses' caption sits above each chart in the source tool's native typography"
+  - section_id: sec-preference-charts
+    section_name: Ownership / Plan Preference Pie Charts
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: "r2 (c1+c2)"
+    section_purpose: Capture ownership status and stated purchase preference among respondents
+    expected_content_type: "2 native Google-Forms pie charts (ownership yes/no, plan-type preference)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Same native-tool styling as sec-demographic-charts; together the 4 charts form one uniform grid with no additional framing or callouts"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: plain black centered title 'Google Form Responses(156 Respondents)' | 2x2 grid of native Google-Forms pie charts: r1c1 Age, r1c2 Gender, r2c1 'Do you have Life Insurance', r2c2 'Which life insurance would you like to buy'"
+  reading_flow: "Title, then left-to-right/top-to-bottom through the 2x2 chart grid (demographic questions first, preference question last)"
+  density: moderate
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (title/labels)", "Google default palette: blue #4285F4-ish, red #EA4335-ish, orange #FBBC04-ish, green #34A853-ish (chart segments only)"]
+  font_tendency: "Google Forms default sans-serif for chart labels/legends; plain black for the slide title"
+  weight_contrast: "Low"
+  spacing_rhythm: "Even 2x2 grid, generous whitespace between charts, no card borders"
+  icon_style: "None"
+  chart_treatments: "Unedited pie charts in the survey tool's native export style, not restyled to match deck branding"
+candidate_block_schemas:
+  - "native-survey-chart-grid: 2x2 (or fewer) grid of unedited pie-chart screenshots from an external survey tool"
+family_hints:
+  - "Third distinct visual sub-family in the deck: native/unedited analytics-tool exports (Google Forms), contrasting with both the branded front-matter cards and the plain appendix tables"
+  - "Identical page-level composition to p010 — same title style, same source; the two pages are a matched pair (4 charts here vs 3 on p010)"
+quality_flags: []

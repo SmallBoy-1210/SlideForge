@@ -1,0 +1,75 @@
+observation_id: obs.strategy-sunpharma.p013
+source_id: src.strategy-sunpharma
+page: 13
+slide_archetype: appendix
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: ''Appendix 2'' label, showcasing the DTx
+    ecosystem via 3 product visuals (physical patch photo, platform promo screen,
+    health dashboard screen) with captions. Structurally and positionally an appendix
+    page (explicit label, part of the appendix sequence begun at p012) even though
+    its content resembles a product showcase; appendix describes the slide''s backup
+    role, not a content-only judgment. No disagreement with pass-1 on slide archetype.'
+sections:
+- section_id: sec-title
+  section_name: 'Appendix label and ecosystem topic subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: 'top-band, full-width'
+  section_purpose: 'Mark this as backup material and name the DTx ecosystem showcase.'
+  expected_content_type: '''Appendix 2'' kicker + gerund-phrase subtitle (no finite verb/claim)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Building India''''s First Integrated Digital Therapeutics Ecosystem...'' is a gerund-phrase label, not a complete claim sentence — flagged pass1-content-mismatch-corrected.'
+- section_id: sec-dtx-patch-photo
+  section_name: 'Sun DTx Patch product photo'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: 'left-third'
+  section_purpose: 'Show the physical DTx wearable hardware as a concrete product artifact.'
+  expected_content_type: 'photograph of multiple adhesive DTx patch units on a black background + header-chip caption ''P1: Sun DTx Patch'' + italic descriptive line'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'This is a physical-hardware product photograph, not a screen/UI mockup — classified evidence-block rather than product-mockup, distinguishing it from the two screen-graphic panels beside it.'
+- section_id: sec-app-dashboard-mockups
+  section_name: 'Bloom Platform and Health Dashboard screen graphics'
+  section_archetype: product-mockup
+  parent_slide_archetype: appendix
+  relative_position: 'center-third and right-third'
+  section_purpose: 'Show the software side of the DTx ecosystem: the consumer-facing platform promo screen and the clinical health-tracking dashboard.'
+  expected_content_type: '2 flat screen-graphic images (app landing-page promo with stat trio; dashboard with vitals/mood/adherence/activity widgets), each with a header-chip caption (''P2: Bloom Platform'', ''P3: Health Dashboard'') and italic descriptive line'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'blk.product-mockup-flow.001 considered and rejected: neither screen graphic shows a device bezel/hardware frame — both are flat screenshot crops, not the framed-device pattern that block requires, despite genuinely being app/dashboard UI content.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: appendix label + topic subtitle; body: 3 equal-width columns, each an image over a peach header-chip caption over an italic description (DTx patch photo | Bloom Platform screen | Health Dashboard screen)'
+  reading_flow: 'title, then left-to-right across the 3 product-visual columns'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#FCE3D0 (peach caption header-chip bars)'
+  - '#000000 (DTx patch photo background)'
+  - '#2E6BB8 / #2FA37A (blue and teal accents inside the dashboard screenshot)'
+  font_tendencies: 'bold sans-serif for the appendix label and captions; italic sans-serif for descriptive lines beneath each image'
+  spacing_rhythm: 'even 3-column split, consistent caption-chip + italic-caption pattern beneath each image'
+  icon_style: 'icons visible only inside the embedded screenshots themselves (heart, activity, sleep, medication, mood-emoji icons) — not the deck''s own icon system'
+  chart_treatments: 'a small heart-rate bar chart and a step-count progress bar appear only inside the embedded dashboard screenshot, not as slide-level chart-zone elements'
+candidate_block_schemas: []
+family_hints:
+- 'peach header-chip caption convention continues even in the reduced-design-care appendix register'
+- 'second consecutive appendix page whose content is a product/data showcase rather than a plain financial table (contrast with p012)'
+quality_flags:
+- pass1-content-mismatch-corrected

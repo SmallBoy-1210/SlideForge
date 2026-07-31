@@ -1,0 +1,105 @@
+observation_id: obs.others-redefine.p005
+source_id: src.others-redefine
+page: 5
+slide_archetype: recommendation
+classification:
+  confidence: 0.83
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (2026-07-26, sonnet-pass2 re-check, no disagreement). Key-message banner is an explicit imperative claim (robust ESG reporting framework integrating automation, blockchain, governance dashboards); three-panel body elaborates each pillar of the recommendation plus a bottom audit-trail flow. Confidence nudged slightly from 0.85 to 0.83: the right-hand ''Governance Dashboard'' panel is closer to a dashboard mockup than a clean stat-cluster, adding minor section-typing ambiguity.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Section progress strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck position'
+    expected_content_type: 'row of 9 chevron tabs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Identical strip to p002-p004.']
+  - section_id: sec-key-message
+    section_name: 'Full-slide takeaway banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'State the recommended ESG reporting framework'
+    expected_content_type: 'two-line claim sentence with a colored key-phrase highlight'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Red-highlighted phrase (''ESG reporting framework'') within a black sentence, consistent with the deck-wide title pattern.']
+  - section_id: sec-brsr-integration
+    section_name: 'BRSR framework integration'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third'
+    section_purpose: 'Explain how automated reporting standardizes data into the BRSR-aligned framework'
+    expected_content_type: 'small icon-labelled arrow flow (data sources -> central engine -> report) plus a funnel diagram with 2 nested labelled circles'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Two stacked sub-diagrams under one column: ''Automated Reporting'' mini-flow (3 data-source dots -> chevron -> central reporting engine circle -> report), then ''Standardization & Transparency'' funnel graphic with 2 nested circles (Automated Extraction, Real-Time Data Collection) and 2 small icon callouts (Efficiency, No Manual Reporting).']
+  - section_id: sec-blockchain-auditability
+    section_name: 'Blockchain auditability network'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'center-third'
+    section_purpose: 'Explain how blockchain makes ESG data immutable and auditable'
+    expected_content_type: 'labelled node-and-connector network diagram (5 cube nodes) with 4 surrounding data-type labels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Central ''Immutable Data'' network of 5 connected cube icons, surrounded by 4 labels (KPI''s trackers, Emissions, Sustainability Targets, Energy usage); below it, a bold callout paragraph plus 2 icon-labelled benefit tags (Traceability, Accountability).']
+  - section_id: sec-governance-dashboard
+    section_name: 'Governance dashboard mockup'
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third'
+    section_purpose: 'Preview the kind of metrics the governance dashboard would surface, across environmental/social/governance categories'
+    expected_content_type: 'small-multiples grid of mini donut/bar charts and numeric callouts, grouped under 3 category labels'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['Roughly 9 small numeric/chart tiles (e.g., 6.2t Carbon Footprint donut, 520kWh bar chart, 2.4t donut, 12% Pay gap, ''42k'' Salary, 9h training, 82% training-completion bar) grouped under 3 bold category headers (Environmental, Social, Governance); this is a dense dashboard-mockup treatment mixing tiny charts with bare numbers rather than a clean stat-cluster -- classified as the closest existing archetype, but a candidate:dashboard-mockup section type may fit future decks with this pattern better.']
+  - section_id: sec-audit-trail
+    section_name: 'Audit trail flow'
+    section_archetype: implementation-step
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-band (full-width, 6-column row)'
+    section_purpose: 'Show the end-to-end sequence from data collection to external audit review'
+    expected_content_type: '6 icon-labelled steps connected by arrows'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 6 steps: Data Collection -> Data Validation & Storage -> Data Processing and Analysis -> Automated Reporting -> Real-time Governance Dashboards -> External Audit & Compliance Review; each a small icon over a bold label with a short caption below.']
+  - section_id: sec-footer
+    section_name: 'Source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-strip (thin)'
+    section_purpose: 'Cite the external source for the reporting-framework content'
+    expected_content_type: 'single hyperlinked ''Source:'' line'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Uses a blue hyperlink-styled ''Source :'' label, unlike the plain-text URLs on p002/p003 -- inconsistency in footnote treatment across this deck worth noting for token synthesis.']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'nav strip; key-message banner; 3-column body (BRSR integration / blockchain network / governance dashboard mockup); full-width 6-step audit-trail row at the bottom; thin footnote strip'
+  reading_flow: 'nav -> banner -> left-to-right across the 3 body columns -> bottom audit-trail sequence -> footnote'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1B4B66 (nav strip)', '#E2231A (red key-phrase highlight)', '#000000 (black header bars, cube-node outlines)', '#A8D4F0 (light-blue cube node fill)', '#F5C177 (orange/gold cube node fill)']
+  fonts: 'sans-serif; black header bars label each of the 3 columns; bold sub-headings (''Automated Reporting'', ''Immutable Data'') inside each column; regular body text for descriptions'
+  spacing_rhythm: 'dense, thin vertical rule-lines separate the 3 body columns and again separate the bottom audit-trail from the body; audit-trail icons evenly spaced left-to-right'
+  icon_style: 'mix of flat 2-color icons (funnel, checklist, clock, cube nodes) and small chart glyphs (donut, bar) within the governance-dashboard tiles'
+  chart_treatment: 'governance-dashboard tiles use small donut and bar mini-charts with no axis labels, functioning as decorative-but-quantified callouts rather than analytical charts'
+candidate_block_schemas:
+  - 'node-and-connector network diagram for ''immutable/blockchain'' concepts, 5 cube nodes with 4 surrounding labels'
+  - 'dashboard-mockup tile grid mixing mini-charts and bare numbers under category headers -- candidate for a dedicated dashboard-mockup block schema'
+  - '6-step arrow-connected audit-trail row, icon + label + caption per step'
+family_hints:
+  - 'black-header-bar column labelling convention continues from p002-p004'
+  - 'inconsistent footnote styling (hyperlink here vs. plain text on p002/p003) suggests footnote treatment is not yet a fixed deck-level token'
+quality_flags: ['sections-uncertain']

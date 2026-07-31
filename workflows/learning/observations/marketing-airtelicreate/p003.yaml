@@ -1,0 +1,109 @@
+observation_id: obs.marketing-airtelicreate.p003
+source_id: src.marketing-airtelicreate
+page: 3
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: '"Industry Trends" section highlighted in navigation. Left column shows market growth data (250M->770M, ARPU jump). Center features detailed competitor analysis table comparing Orbi-Tel, Rio, and Fi across prepaid/postpaid positioning, pricing, network coverage, brand perception, and USPs. Radar charts visualize market positioning across 5 dimensions. Textbook competitive mapping with scoring/positioning signals.'
+sections:
+  - section_id: sec-brand-logo
+    section_name: 'Airtel brand logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-left'
+    section_purpose: 'Persistent brand identification'
+    expected_content_type: 'single wordmark/logo image'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-partner-logos
+    section_name: 'Campus and competition logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-right'
+    section_purpose: 'Identify the host campus and case competition'
+    expected_content_type: 'two logo marks side by side'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-slide-title
+    section_name: 'Slide headline'
+    section_archetype: slide-title
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band, left of the logos'
+    section_purpose: 'State the slide''s claim that industry trends plus OrbiTel''s competitive edge justify leading youth postpaid adoption'
+    expected_content_type: 'one bold black headline sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-deck-nav
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'nav-band, directly under the header'
+    section_purpose: 'Show deck structure and highlight the current section ("Industry Trends")'
+    expected_content_type: 'row of 8 chevron labels, current one filled dark maroon'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stat-cluster
+    section_name: 'Industry trend figures'
+    section_archetype: stat-cluster
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'body-left-quarter'
+    section_purpose: 'Ground the competitive argument in headline industry growth statistics'
+    expected_content_type: '6 bold colored numerals (e.g. "250M -> 770M", "19% YoY (Rs. 183/m)", "26.9 GB") each with a short caption, inside a pink-bordered panel, plus two closing regulatory notes'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-message-banner
+    section_name: 'Aspirational-leader claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'body-top, right of the stat-cluster panel, full remaining width'
+    section_purpose: 'State the slide''s core claim that OrbiTel is the most aspirational provider for postpaid switching'
+    expected_content_type: 'full-width dark maroon banner with one bold white claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-chart-zone
+    section_name: 'Competitor radar comparison'
+    section_archetype: chart-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'body-center-right, below the key-message banner'
+    section_purpose: 'Visually compare OrbiTel, Rio, and Fi across five competitive dimensions'
+    expected_content_type: '5 small-multiple triangular radar charts (Wireless Subscriber Market Share, Postpaid Subscriber Market Share, ARPU, Most Purchased Prepaid Plan, Most Purchased Postpaid Plan), each a differently colored line plot with numeric vertex labels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-comparison-criterion-row
+    section_name: 'Competitor analysis table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'body-bottom, spanning from after the left stat-cluster to the right edge'
+    section_purpose: 'Lay out a structured head-to-head comparison of Rio, Orbitel, and Fi on pricing, coverage, perception, and USPs'
+    expected_content_type: 'table: 5 criterion rows (Prepaid Plan Pricing, Postpaid Plans, Network Coverage/5G, Brand & Public Perception, Key USPs) x 3 competitor columns'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: logo, title, partner logos. Nav-band: 8-chevron strip (Industry Trends active). Body-left-quarter: pink-bordered Industry Trends stat panel, full height. Body-top-right: dark maroon key-message banner. Body-center-right: 5-panel radar chart row beneath the banner. Body-bottom (right of stat panel): full-width competitor analysis table.'
+  reading_flow: 'Top logos/title -> nav strip -> left stat column read top-down -> maroon claim banner -> radar chart row left-to-right -> bottom comparison table row-by-row.'
+  density: dense
+token_readings:
+  dominant_colors: 'Dark maroon banner #6B2026, blush pink stat-panel background #F5DEDC, alternating pink/white/grey table rows, radar-chart line colors: blue, red, olive-green, purple, red (one per dimension)'
+  font_tendencies: 'Sans-serif; bold red numerals for headline stats; bold white caps on the maroon banner; bold table header row on rose fill.'
+  spacing_rhythm: 'Dense grid alignment; radar charts evenly spaced in a single row with generous internal padding; table rows separated by thin grey rules.'
+  icon_style: 'None distinct - purely chart- and table-driven.'
+  chart_treatments: 'Small-multiple triangular radar/spider charts, one line per competitor axis-set, each in a distinct color; no bar or pie charts on this page.'
+candidate_block_schemas:
+  - 'Pink-bordered vertical stat-cluster panel (bold colored numeral + caption, repeated).'
+  - 'Small-multiple radar-chart row for competitor benchmarking across named dimensions.'
+  - 'Rose-header comparison table with alternating row shading (comparison-criterion-row).'
+family_hints:
+  - 'Dark maroon full-width banners used consistently for the slide''s core claim (matches p2 banner treatment, but maroon here vs. charcoal on p2).'
+  - 'Radar charts are the deck''s signature device for multi-competitor benchmarking.'
+  - 'Rose/pink table header convention repeats across data-table slides.'

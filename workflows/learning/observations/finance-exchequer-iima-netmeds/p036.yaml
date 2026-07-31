@@ -1,0 +1,61 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p036
+source_id: src.finance-exchequer-iima-netmeds
+page: 36
+slide_archetype: diagnosis
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  rationale: 'Agrees with pass-1''s diagnosis classification. Four-quadrant network-effects diagram is an as-is analysis of the platform''s demand-side/supply-side feedback loops (a business-mechanics diagnosis), delivered via a framework-diagram-zone, consistent with the sibling diagnosis slides in this batch (p025, p032).'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: framework-diagram-zone'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Network Effects).'
+    expected_content_type: 'short title-case headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-network-effects-quadrant
+    section_name: 'Network-effects 2x2 quadrant diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: center
+    section_purpose: 'Diagnose and illustrate the four types of network effects (demand-demand, supply-demand, demand-supply, supply-supply) driving the platform''s growth mechanics.'
+    expected_content_type: '2x2 grid of icon-pair callouts, each with a bold heading ("... -> Network effect: HIGH") plus an explanatory paragraph'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'All 4 quadrants sit inside one large rounded-rectangle outer border, divided into a 2x2 grid by thin teal cross-lines.'
+      - 'Each quadrant shows a pair of flat-line icons (customers, pharmacies, doctors, microscopes/labs, factories) joined by a double-headed arrow to represent the cross-side or same-side relationship.'
+      - 'Top-right quadrant nests a secondary rounded-box grouping 3 supply-side icons before the arrow to a demand-side icon; this nested box is decorative and attaches to the same quadrant rather than forming its own section.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | center: single large rounded rectangle divided into a 2x2 grid, each cell holding icon pair + heading + paragraph | bottom: empty'
+  reading_flow: 'Title, then reading order top-left (Demand-Demand) -> top-right (Supply-Demand) -> bottom-left (Demand-Supply) -> bottom-right (Supply-Supply), each cell read icon-pair first then heading then paragraph.'
+  density: dense
+token_readings:
+  dominant_colors: 'White background, teal (~#2AA9A0) thin border/cross-lines and double-arrow connectors, black body text, flat multicolor icons (skin tones, blue clothing, light-blue pharmacy signage) for the pictorial figures.'
+  font_tendencies: 'Sans-serif; quadrant headings bold black centered, "HIGH" verdict word bold; explanatory paragraphs regular weight black, centered, parenthetical style.'
+  spacing_rhythm: 'Even 2x2 division with generous internal padding per quadrant; icon pairs centered above their heading and paragraph.'
+  icon_style: 'Flat, moderately detailed color icons (person figures, pharmacy storefront, doctor bust, microscope, factory) in a consistent illustrative style distinct from the thin-line check/cross icons on p033.'
+  chart_treatments: 'Not applicable — icon-based framework diagram, no data chart.'
+candidate_block_schemas:
+  - '2x2 quadrant framework enclosed in a single rounded outer border, each quadrant containing a paired flat-icon illustration + double-arrow connector + bold verdict heading + rationale paragraph.'
+family_hints:
+  - 'Flat color pictorial icon set (people, storefronts, lab equipment) used here is a distinct icon family from the thin-line check/cross icons (p033) and the vendor/brand logos (p029) elsewhere in this batch — likely 2-3 separate icon-treatment families within the same deck.'

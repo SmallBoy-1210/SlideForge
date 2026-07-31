@@ -1,0 +1,92 @@
+observation_id: 'obs.marketing-rebel-foods.p003'
+source_id: 'src.marketing-rebel-foods'
+page: 3
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Analyzes the current D2C food-delivery market situation via a 6-item trend grid (Home Delivery Systems, Quick Commerce, Rise of Cloud Kitchens, Delivery Partners, Personalization via AI, Payment Options) plus a 6-up secondary-research stat strip. Render-verified — as-is market/context analysis with no recommendation of its own, matching diagnosis. The stat strip alone would also support market-sizing as a secondary read, but trend analysis dominates the slide''s area and title framing (''Industry Context''), so diagnosis remains primary.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Industry Context title bar'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide''s topic (D2C food-delivery industry context)'
+    expected_content_type: 'short topic kicker, white bold text on solid purple bar'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 labeled this zone key-message-banner; corrected to slide-title (plain topic label, not a claim sentence) — flagged pass1-content-mismatch-corrected'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud header logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right'
+    section_purpose: 'Recurring client-brand identification'
+    expected_content_type: 'small dual-line logo lockup on a white rounded tile'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-key-message'
+    section_name: 'Industry context so-what line'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'State the slide''s takeaway: several players have emerged in D2C food delivery due to favourable quick-commerce trends'
+    expected_content_type: 'one italic full-width sentence on white background, directly below the title bar'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-trend-grid'
+    section_name: 'Trends affecting D2C food delivery'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center, upper two-thirds'
+    section_purpose: 'Enumerate the 6 market/industry trends forming the diagnostic backdrop'
+    expected_content_type: '2-row x 3-col grid of dashed-border cards, each with a bold header + 2-3 bullets'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 cards: Home Delivery Systems, Quick Commerce, Rise of Cloud Kitchens, Delivery Partners, Personalization via AI, Integration of Payment Options'
+  - section_id: 'sec-secondary-research'
+    section_name: 'Secondary research stat strip'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-band'
+    section_purpose: 'Quantify market size and target-segment figures backing the trend analysis'
+    expected_content_type: '6-up strip of icon + oversized figure + label (revenue, CAGR, users, volume, penetration, target age)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 cells, each dashed-bordered, each with a distinct flat-color icon (money bag, bar chart, people, pie, gauge, person)'
+      - 'These figures (US$43.78bn projected revenue, 18.3% penetration, 18-30yr target age) also support a market-sizing reading of this zone specifically, even though the slide overall is diagnosis'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title bar + logo; below: italic key-message line; body: 2-row x 3-col trend-card grid; bottom band: 6-up icon+stat strip'
+  reading_flow: 'top-down through title and key-message, then left-to-right across the two trend-card rows, then left-to-right across the bottom stat strip'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#4B3FA8 purple header bars'
+    - '#DCEBFB pale blue dashed-box fill for trend cards'
+    - '#39B54A green logo accent'
+    - '#87CEEB sky-blue page border'
+    - '#FFFFFF white stat-strip background'
+  font_tendencies: 'Sans-serif; bold caps headers on trend cards, regular body bullets, bold large numerals in the stat strip'
+  spacing_rhythm: 'Even 3-column grid rhythm for trend cards; tighter 6-up equal-width columns for the stat strip'
+  icon_style: 'Flat multi-color line icons, one per stat (money bag, bar chart, people cluster, pie/donut, gauge dial, person portrait)'
+  chart_treatments: 'Icon-based stat markers only — no true axis charts on this slide'
+candidate_block_schemas:
+  - 'Trend-card grid: 3x2 dashed-border cards, bold header + bullet list'
+  - '6-up icon + big-number + label stat strip'
+family_hints:
+  - 'Same purple-header / dashed-box / sky-blue-border template as p002'
+  - 'Icon set (money bag, bar chart, people, pie, gauge, portrait) reused with similar flat style elsewhere in this deck''s stat clusters'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

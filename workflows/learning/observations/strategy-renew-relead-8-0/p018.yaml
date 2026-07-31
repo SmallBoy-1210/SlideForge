@@ -1,0 +1,116 @@
+observation_id: obs.strategy-renew-relead-8-0.p018
+source_id: src.strategy-renew-relead-8-0
+page: 18
+slide_archetype: appendix
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: diagnosis
+  rationale: 'Disagrees with pass-1 (diagnosis, 0.82). Render confirms the third
+    consecutive page (after p016, p017) with zero deck chrome - plain black
+    headings, no chip/banner, and this time entirely pasted-in screenshots (Google
+    Earth zone map, solar/wind heatmap thumbnails, two greyscale industry-cluster
+    maps). This is backup site-selection evidence for reviewers, matching the
+    appendix register established since p015''s divider, more than a designed
+    diagnosis beat. Content purpose (arguing site suitability) still squarely
+    matches diagnosis, kept as secondary.'
+  escalation_reason: 'Same register-vs-content pattern as p016/p017 - flagging as
+    part of the same batch policy question rather than a new one-off judgment.'
+coarse_sections: []
+sections:
+  - section_id: sec-title
+    section_name: 'Why Gulf of Khambat heading'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: 'Poses the site-selection question this backup page answers.'
+    expected_content_type: 'bold headline, 1 line'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-zone-map
+    section_name: 'Offshore wind zone map (Google Earth)'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: 'Shows the identified offshore wind zones (A/B/D/E/F) at Gulf of Khambhat as siting evidence.'
+    expected_content_type: 'satellite screenshot with colored zone polygons + native legend box'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'blk.pin-marker-map.001 considered and rejected here: markers are colored zone polygons on a raw Google Earth screenshot, not point pins on a stylized region outline, and the legend is native to the imported screenshot rather than deck-authored.'
+  - section_id: sec-resource-stats
+    section_name: 'Solar and wind resource thumbnails'
+    section_archetype: stat-cluster
+    parent_slide_archetype: appendix
+    relative_position: top-center
+    section_purpose: 'Quantifies the site''s solar and wind resource quality as headline figures.'
+    expected_content_type: '2 stacked stat blocks, each a heatmap thumbnail + 2 bold figures (irradiation/CUF, wind speed/CUF)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Heatmap thumbnails are pasted-in screenshots (own color scale/legend), not redrawn in deck style.'
+  - section_id: sec-strategic-advantages
+    section_name: 'Strategic advantages list'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: appendix
+    relative_position: right-third
+    section_purpose: 'Explains additional non-resource reasons the site is attractive (scale efficiencies, grid evacuation, cable/EHV planning, robotics deployment).'
+    expected_content_type: '4 bullet points, 1-2 sentences each'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+  - section_id: sec-gujarat-map
+    section_name: 'Gujarat downstream industries map'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: bottom-left
+    section_purpose: 'Evidences downstream industrial demand clusters in Gujarat that the site could serve.'
+    expected_content_type: 'shaded region map with colored dot markers, callout labels + arrows, and a 2-item color legend'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine match for pin-marker-map: colored dot markers (green = SEZs, blue = GIDC estates) plus an explicit swatch legend and annotation arrows to named industry clusters.'
+  - section_id: sec-maharashtra-map
+    section_name: 'Maharashtra downstream industries map'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: bottom-right
+    section_purpose: 'Evidences downstream industrial demand clusters in Maharashtra that the site could serve.'
+    expected_content_type: 'greyscale region map with 3 labeled cities and yellow arrow callouts naming local industries'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'blk.pin-marker-map.001 rejected here (unlike its Gujarat twin): no colored category dot markers and no legend, just greyscale choropleth shading with arrow-and-label callouts - closer to a plain annotation-layer over a map image than the pin+legend convention.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top row: title (left), zone-map screenshot (left), stacked solar/wind stat thumbnails (center), strategic-advantages bullets (right). bottom row: two side-by-side labeled industry maps (Gujarat left, Maharashtra right), each with its own heading.'
+  reading_flow: 'top row left-to-right, then bottom row left-to-right - two independent evidence rows'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#000000', name: 'plain black headings/text', approx: true }
+    - { hex: '#FFFFFF', name: 'white canvas', approx: true }
+    - { hex: '#F4A300', name: 'zone-map orange/magenta polygon fills (native to screenshot)', approx: true }
+  font_tendencies: 'plain bold black sans-serif headings, regular black body/bullets - no deck accent color anywhere on the page'
+  spacing_rhythm: 'four independent bordered image blocks plus one bullet column, loosely aligned in a 2x2-ish grid with uneven gutters'
+  icon_style: 'none deck-authored; native map/legend glyphs only within imported screenshots'
+  chart_treatments: 'none (screenshots and choropleth maps, not native charts)'
+candidate_block_schemas: []
+family_hints:
+  - 'third consecutive zero-chrome appendix page built from pasted screenshots rather than redrawn deck-style graphics - the appendix register in this deck is consistently "raw evidence dump," not a lighter version of the house style'
+quality_flags:
+  - sections-uncertain

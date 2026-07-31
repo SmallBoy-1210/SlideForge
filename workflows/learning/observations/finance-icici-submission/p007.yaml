@@ -1,0 +1,105 @@
+observation_id: obs.finance-icici-submission.p007
+source_id: src.finance-icici-submission
+page: 7
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  secondary_archetype: 'market-sizing'
+  rationale: 'Genuine disagreement with pass-1: the pass-1 p007 record described a single centered "Appendix" heading on a blank canvas, but the actual p007.png render is a dense, explicitly-labeled backup slide ("Appendix I: Demand that ICICI Neobank can cater") containing a multi-row debt-demand data table with a sources column and a normal-distribution credit-demand chart with threshold annotations. That sparse-divider content is what actually appears on p006.png -- this looks like a page-index swap between the two pass-1 records. Re-classifying against the real render: primary is appendix (explicit "Appendix" label, high density, reduced visual polish vs the main-body slides) with market-sizing recorded as secondary_archetype since the content itself is a bottom-up demand-quantification exercise with big currency figures, matching that archetype''s signals closely.'
+sections:
+  - section_id: sec-appendix-title
+    section_name: 'Appendix I title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Labels this as backup material and states its specific topic (neobank demand sizing).'
+    expected_content_type: 'left-aligned single-line title, "Appendix I: ..." prefix'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Blue text, left-aligned -- unlike the bold two-tone orange/blue headlines on the main-body recommendation slides.'
+  - section_id: sec-demand-table
+    section_name: 'Debt-demand data table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: upper-mid
+    section_purpose: 'Provides the underlying bottom-up demand figures and their sources for the neobank market-sizing claim.'
+    expected_content_type: 'multi-row financial table with a 2017/2020 comparison and a right-hand sources/assumptions column'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Two summary rows ("Total Debt Demand for customers with/without documents") are green-highlighted to mark the key output figures; citations in the right column are italicized.'
+  - section_id: sec-distribution-chart
+    section_name: 'Credit-demand normal distribution curve'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: lower-half
+    section_purpose: 'Models how credit demand is distributed across small enterprises to justify the 2% coverage assumption.'
+    expected_content_type: 'bell-curve line chart with labeled peak value and formula annotation'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No axis ticks -- curve is annotated directly with value labels (peak amount, mu=3sigma relationship).'
+  - section_id: sec-distribution-annotation
+    section_name: 'Threshold call-out on distribution curve'
+    section_archetype: annotation-layer
+    parent_slide_archetype: appendix
+    relative_position: lower-half
+    section_purpose: 'Highlights the specific 2%-of-population threshold used in the coverage calculation.'
+    expected_content_type: 'red dashed vertical reference lines + arrow-and-label callout'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Red dashed lines mark the 0 and Rs.10L boundary of the shaded region; a blue arrow labels it "2% of Total Small Enterprise Population".'
+  - section_id: sec-chart-caption
+    section_name: 'Distribution curve assumption caption'
+    section_archetype: assumption-note
+    parent_slide_archetype: appendix
+    relative_position: bottom-strip
+    section_purpose: 'States the modeling assumption (normal distribution) underlying the chart.'
+    expected_content_type: 'italic 1-2 line caption beneath the chart'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-logo-strip
+    section_name: 'Corner logo furniture'
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: top-corners
+    section_purpose: 'Persistent brand/competition identification, retained even in the appendix.'
+    expected_content_type: 'ICICI logo (top-left) + Beat the Curve badge (top-right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: ICICI logo; top-right: competition badge; top band: left-aligned appendix title; upper-mid: full-width data table (3-column: 2017/2020 figures + right-hand sources column, 2 green-highlighted summary rows); lower half: centered normal-distribution curve chart with red-dashed threshold annotation and value labels; italic caption beneath the chart; thin green rule + gear-watermark strip along the bottom edge.'
+  reading_flow: 'Title states the backup topic; eye scans the table top-to-bottom and left-to-right (including the right-hand source citations), then drops to the distribution chart and its red-highlighted 2% annotation, finishing on the italic caption.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'title text navy-blue approx #1F3C88'
+    - 'table body text black; header row light-gray rule'
+    - 'green highlight fill approx #C6E0B4 for the two summary rows'
+    - 'chart line navy-blue approx #4472C4'
+    - 'threshold annotation red approx #C00000 (dashed lines + arrow)'
+  font_tendencies: 'Sans-serif throughout; italicized text reserved for citations and the chart caption, consistent with a "backup material" register distinct from the bold main-body slides.'
+  spacing_rhythm: 'Tight table row spacing (reflecting density); a generous gap separates the table from the chart below it.'
+  icon_style: 'None.'
+  chart_treatments: 'Bell-curve line chart with dashed vertical reference lines and inline text/formula annotations rather than a conventional axis-and-legend chart.'
+candidate_block_schemas:
+  - 'financial data table with a right-hand sources/assumptions column and green-highlighted summary rows'
+  - 'bell-curve chart with dashed-line threshold annotation and direct value labeling'
+family_hints:
+  - 'Green row-highlighting convention for "total"/summary rows in tables -- worth comparing against the navy-header table style on p005.'
+  - 'Italicized citation text in a dedicated right-hand source column.'
+  - 'Red dashed annotation lines used for threshold call-outs on charts -- a distinct color code from the orange/blue argument palette used elsewhere.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

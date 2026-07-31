@@ -1,0 +1,138 @@
+observation_id: obs.test1.p005
+source_id: src.test1
+page: 5
+slide_archetype: financial-projection
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: >
+    Confirmed on render as a genuine hybrid. Upper half is unit economics (a daily
+    contribution-analysis waterfall chart, space-allocation stats, breakeven-estimate
+    stats, and project-IRR with/without-subsidies comparison); lower half is a "Policy
+    Recommendations to Steer the Indian EV Charging Industry" banner with 5 boxed
+    recommendations. The headline frames the slide around financial viability
+    ("Healthy unit economics... subsidies critical for overall project viability"), so
+    financial-projection stays primary per the "title/key-message purpose" tie-break rule,
+    with recommendation as a strong secondary rather than escalating - confidence held at
+    the pass-1 level since the two halves are close to equal in visual weight.
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section navigation strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: top-band
+    section_purpose: Show where this slide sits in the deck's 5-part narrative arc
+    expected_content_type: 5 short section-name labels in chevron segments, current one highlighted
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "'Feasibility & Policy Recommendations' tab is highlighted"
+  - section_id: sec-key-message
+    section_name: Key message headline
+    section_archetype: key-message-banner
+    parent_slide_archetype: financial-projection
+    relative_position: top-band
+    section_purpose: State the slide's single takeaway - healthy unit economics but subsidy-dependent viability
+    expected_content_type: two-line bold claim sentence
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-contribution-waterfall
+    section_name: Daily contribution waterfall chart
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: "left-third (upper half)"
+    section_purpose: Show the build-up from fuel-pump to charging-point daily contribution
+    expected_content_type: 3-step waterfall/bridge bar chart with value labels
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-space-allocation-stats
+    section_name: Space allocation figures
+    section_archetype: stat-cluster
+    parent_slide_archetype: financial-projection
+    relative_position: "center (upper half, second of 4 columns)"
+    section_purpose: Quantify how much existing fuel-pump space converts to charging capacity
+    expected_content_type: 2 labeled figure rows (Avg. fuel pumps, Convert to charger)
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-space-allocation-note
+    section_name: Space allocation rationale note
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: "center (upper half, beneath sec-space-allocation-stats)"
+    section_purpose: State the basis for the limited space-allocation figures
+    expected_content_type: short dashed-box explanatory sentence
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-breakeven-stats
+    section_name: Breakeven estimate figures
+    section_archetype: stat-cluster
+    parent_slide_archetype: financial-projection
+    relative_position: "center-right (upper half, third of 4 columns)"
+    section_purpose: Quantify investment, revenue and time to breakeven per charger
+    expected_content_type: 4 labeled figure rows (investment per charger, total investment, incremental annual revenue, breakeven days)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-project-irr
+    section_name: Project IRR with/without subsidies
+    section_archetype: stat-cluster
+    parent_slide_archetype: financial-projection
+    relative_position: "right-third (upper half, fourth column)"
+    section_purpose: Show that project returns depend on capital subsidies
+    expected_content_type: 2 boxed percentage figures (with subsidies ~15.5% green, without ~(5%) red)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Uses semantic color coding - green for the viable (with-subsidy) figure, red for the negative (without-subsidy) figure"
+  - section_id: sec-policy-recommendations
+    section_name: Policy recommendation tiles
+    section_archetype: recommendation-panel
+    parent_slide_archetype: financial-projection
+    relative_position: "bottom-strip (full-width, offset 3-over-2 grid)"
+    section_purpose: Recommend the policy interventions needed to make the industry viable
+    expected_content_type: 5 tiles, each a circular two-tone icon + 2-3 line recommendation text
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Introduced by a full-width purple banner headline ('Policy Recommendations to Steer the Indian EV Charging Industry')"
+      - "Icons here are the deck's colorful two-tone badge style, not the thin black line-icon style used elsewhere"
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: |
+    top-band: nav strip + key-message headline
+    upper half, 4-col row: waterfall chart | space-allocation stats + assumption note | breakeven-estimate stats | project-IRR comparison
+    bottom half, full-width: Policy Recommendations banner + 5 circular-icon recommendation tiles in an offset 3-over-2 grid
+  reading_flow: "nav -> headline -> left-to-right across the 4 upper stat/chart panels -> policy recommendations banner -> tiles left-to-right, top row then bottom row"
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: "#6B2FA0", name: "deep purple", usage: "nav strip, section header bars, waterfall bars, recommendation banner" }
+    - { hex: "#3E9142", name: "green", usage: "positive IRR figure (~15.5%)" }
+    - { hex: "#C0392B", name: "red", usage: "negative IRR figure (-(5%))" }
+    - { hex: "#EDE6F7", name: "light lavender", usage: "policy-recommendation tile background fill" }
+    - { hex: "#231F20", name: "near-black charcoal", usage: "headline and body text" }
+  typography:
+    family: sans-serif (same corporate sans as prior pages)
+    weight_contrast: "high - bold white section-header labels on purple bars, oversized numeral figures (e.g. '~358 days', '2400') vs. regular small body labels"
+  spacing_rhythm: "4 equal-width upper columns bounded by purple header bars; lower policy band uses a looser offset grid (3 tiles then 2 tiles centered) rather than a strict grid"
+  icon_style: "colorful two-tone circular badge icons (coin/hand, certificate, medal, pin, checkmark) for the 5 policy tiles - a more decorative style reserved for this closing-argument moment, distinct from the thin black line-icons used on p2/p4"
+  chart_treatments: "waterfall/bridge bar chart, solid purple bars with thin connector lines between steps, value labels inside/above bars, no axis gridlines"
+candidate_block_schemas:
+  - "labeled-figure row: purple label chip + white value box, stacked to form a stat-cluster panel (Space allocation, Breakeven Estimate)"
+  - "paired-scenario stat box: two boxed percentage/value figures with semantic (green/red) coloring for a with/without comparison"
+  - "policy-recommendation tile: circular two-tone badge icon + adjacent short recommendation text, arranged in an offset grid"
+  - "waterfall/bridge chart: sequential bars connected by thin step lines"
+family_hints:
+  - "corporate purple/violet palette consistent with p1-p4"
+  - "purple label-chip + white value-box pattern reused from p3's lane structure, applied here to financial stat panels"
+  - "colorful two-tone badge icon system appears here for the first time in the deck, reserved for the recommendation moment (echoed again on p6)"
+  - "5-tab chevron deck-navigation strip present, consistent with prior pages"
+quality_flags: []

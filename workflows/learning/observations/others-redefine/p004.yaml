@@ -1,0 +1,59 @@
+observation_id: obs.others-redefine.p004
+source_id: src.others-redefine
+page: 4
+slide_archetype: process
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (2026-07-26, sonnet-pass2 re-check, no disagreement). Clean 4-stage input-to-output mechanism (Data Collection -> Data Storage -> Data Processing & Analytics -> Visualisation & Reporting) with arrows between stages -- a textbook process slide. Confidence nudged from 0.90 to 0.88 only because the title reads as a full descriptive sentence (key-message-banner styling) rather than a plain process label, a minor stylistic overlap with this deck''s recommendation slides.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Section progress strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck position'
+    expected_content_type: 'row of 9 chevron tabs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Identical strip to p002/p003.']
+  - section_id: sec-key-message
+    section_name: 'Full-slide takeaway banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: process
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'Summarize the data-architecture flow the diagram below explains'
+    expected_content_type: 'one-line descriptive sentence with a colored key-phrase highlight'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Red-highlighted phrase (''data Architecture flow'') within an otherwise black sentence, same pattern as p003/p005/p006.']
+  - section_id: sec-flow-steps
+    section_name: 'ESG data architecture flow'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'center (full-width, 4-column row)'
+    section_purpose: 'Explain the mechanism by which ESG data moves from collection to reporting'
+    expected_content_type: '4 sequential columns, each icon + heading + italic summary + 2 labelled sub-detail boxes, connected by arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 4 stages (Data Collection, Data Storage, Data Processing & Analytics, Visualisation & Reporting), each column: icon, bold heading, italic 1-sentence summary, then 2 stacked black-header sub-boxes with example tools/detail (e.g., ERP Integration / IoT Sensors under Data Collection) -- dotted vertical rules separate the 4 columns; solid black arrows connect column headings left-to-right.', 'A rotated black sidebar label (''ESG Data Architecture Flow'') runs down the far-left edge as a decorative restatement of the title -- attach to this section rather than treating as its own zone.']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'nav strip; key-message banner; full-width 4-column process row filling the remainder of the canvas, with a rotated title label down the left edge'
+  reading_flow: 'nav -> banner -> left-to-right through the 4 process columns, each read top-down (icon/heading/summary, then two detail boxes)'
+  density: dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1B4B66 (nav strip)', '#E2231A (red key-phrase highlight)', '#000000 (black sub-detail header boxes, left sidebar)']
+  fonts: 'sans-serif; bold black column headings, italic regular-weight summary lines, white-on-black bold labels for sub-detail boxes, regular body text below each'
+  spacing_rhythm: 'even 4-column grid with dotted vertical divider rules; consistent internal rhythm (icon -> heading -> italic summary -> 2 detail boxes) repeated per column'
+  icon_style: 'simple 2-color line-and-fill icons (flowchart/hub icon, database-cylinder, monitor with magnifier/bars, monitor with pie/line chart) -- one icon per stage, consistent weight'
+  chart_treatment: 'none -- icons depict concepts, not data'
+candidate_block_schemas:
+  - '4-stage arrow-connected process column: icon + heading + italic summary + 2 stacked black-header detail boxes'
+  - 'rotated sidebar title label running the full height of the slide'
+family_hints:
+  - 'black-header-bar sub-boxes and dotted column dividers, extending the panel-labelling convention seen on p002/p003'
+quality_flags: []

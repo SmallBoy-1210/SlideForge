@@ -1,0 +1,129 @@
+observation_id: obs.strategy-tvs.p003
+source_id: src.strategy-tvs
+page: 3
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Re-verified against render. Single consistent purpose throughout: pitch a set of technology-enabled differentiators (Open Banking API, RegTech, Smart Contracts, Credit Analytics) TVS should adopt, backed by synergy rationale, a feature-prioritization framework, and macro digital-transformation drivers. This is solution-overview at full strength — a pillar-structured "big idea" pitch (four white-space pillars) — not a hybrid; the Kano-style prioritization chart and driver chevrons are supporting evidence for the same recommendation, not a second communicative purpose. Confidence raised from 0.78 to 0.85 after removing the unwarranted hybrid discount (see correction_note below).'
+quality_flags:
+  - pass1-content-mismatch-corrected
+correction_note: >-
+  Pass-1''s secondary_archetype `candidate:digital-transformation-strategy` assessed and
+  removed as an artefact, not a genuine hybrid: it restates this slide''s own topic domain
+  ("digital transformation") rather than naming a distinct communicative purpose separate from
+  solution-overview. Nothing on the slide argues execution phasing, ownership, or timing (which
+  would justify a roadmap/implementation secondary) — every zone (white spaces, synergies,
+  feature-prioritization, drivers) serves the single "adopt these technologies" pitch. Not
+  escalated as a new candidate archetype since it does not survive as a real pattern; flagged
+  here for orchestrator visibility only, no taxonomy action requested.
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'left-upper: insight-card'
+  - 'right-upper: supporting-rationale'
+  - 'left-lower: framework-diagram-zone'
+  - 'right-lower: framework-diagram-zone'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Technology differentiation claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'State the recommendation to adopt specific technologies for differentiation, as the slide''s so-what.'
+    expected_content_type: 'single-line bold serif claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo-strip
+    section_name: 'TVS Credit corporate logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: top-right
+    section_purpose: 'Brand the content slide with the client wordmark.'
+    expected_content_type: 'single wordmark logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-white-spaces
+    section_name: 'Identified White Spaces'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: left-upper
+    section_purpose: 'Introduce the four proposed technology pillars (the solution''s content) grouped under two differentiation categories.'
+    expected_content_type: '4-card grid: line icon + bold keyword + 1-2 line description each, under a 2-column sub-header (Customer facing / Process differentiation)'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001', 'blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed 4-card count, divided by thin vertical rules rather than card borders/gaps — a tighter insight-card variant.'
+  - section_id: sec-synergies
+    section_name: 'Synergies with Current Strength'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: right-upper
+    section_purpose: 'Argue why TVS Credit is positioned to execute the pitch, via three existing-strength synergy points.'
+    expected_content_type: '3 stacked rows: line icon + italic teal heading + supporting bullet sentence, each in a light-gray rounded box'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Row-list variant of insight-card (stacked horizontal rows, not a grid) — content purpose reads closer to supporting-rationale but the visual container (icon + heading + bulleted body in a bordered/filled box) matches the insight-card grammar.'
+  - section_id: sec-kano-chart
+    section_name: 'Features to focus upon (Kano-style prioritization)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: left-lower
+    section_purpose: 'Prioritize candidate features along Satisfaction x Functional axes to argue which should be built first.'
+    expected_content_type: 'two continuous crossed axes (Satisfaction/Dissatisfaction, Functional/Dysfunctional) with curved Kano reference lines, 3 labeled zones (Delighters, More the Better, Must Be) each holding a short bullet list'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Kano-model construction: continuous axes + curved reference lines + only 3 of 4 zones populated — structurally distinct from a straight-line 2x2 quadrant grid; blk.two-by-two-matrix.001 NOT linked despite surface similarity (near-miss, declined deliberately).'
+  - section_id: sec-digital-drivers
+    section_name: 'Drivers for Digital Transformation'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: right-lower-upper
+    section_purpose: 'Explain the macro forces enabling the pitched technologies, as a causal chevron sequence.'
+    expected_content_type: '4-segment chevron/arrow flow, each segment a short phrase (no dates — causal sequence, not a schedule)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-enterprise-impact
+    section_name: 'Enterprise-level impact outcomes'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: right-lower-lower
+    section_purpose: 'State the 3 concrete operational benefits that result from the digital-transformation drivers.'
+    expected_content_type: 'icon + bold caption list, 3 items, in a light-gray box'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: full-width claim headline + logo top-right; left column: Identified White Spaces (upper) above Kano feature-prioritization chart (lower); right column: Synergies with Current Strength (upper) above Digital Transformation Drivers chevron + 3-icon impact strip (lower).'
+  reading_flow: 'Top claim, then left-upper (what gaps exist) -> right-upper (why TVS can act) -> left-lower (which features to prioritize) -> right-lower (macro drivers -> resulting benefits).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'navy blue header bars, approx #1B4F72'
+    - 'green sub-header bar (white-spaces two-column header), approx #2E8B3D'
+    - 'light gray rounded-box fills for synergies/impact rows, approx #E8E8E8'
+    - 'bright green highlight labels inside Kano chart ("DELIGHTERS", "MORE THE BETTER", "MUST BE"), approx #7CFC00'
+    - 'pastel ellipse fills in Kano chart: mint green, lavender-blue'
+  font_tendencies: 'Bold serif for the top claim headline (consistent with p001/p002''s serif-for-emphasis convention); sans-serif for all panel headers and body text; italic teal sub-headings inside the synergies boxes.'
+  spacing_rhythm: 'Two-column x two-row grid of roughly equal panels, each under a solid header bar; generous internal padding inside gray synergy/impact boxes.'
+  icon_style: 'Monochrome black line-art icons (cloud+API, shield/document, chain-link contract, brain+phone, network-of-people, globe-network, dollar-document, database, gear-circuit, person-with-growth) — a different icon treatment from p002''s flat colored icon set within the same deck, worth noting as a possible content-type-driven style split rather than a family inconsistency.'
+  chart_treatments: 'No bar/pie charts on this page; the one data-visual is the Kano-style continuous-axis prioritization chart with curved reference-line arrows.'
+candidate_block_schemas:
+  - 'Kano-style two-continuous-axis feature-prioritization chart (Satisfaction vs Functional, curved reference lines, 3 named zones with bullet lists) — related to but structurally distinct from a straight-quadrant 2x2; not linked to blk.two-by-two-matrix.001.'
+  - '4-segment causal chevron flow with no dates/owners (driver logic, not a schedule) — distinct from phase-row/timeline-band which imply execution sequencing.'
+family_hints:
+  - 'Same serif-headline/sans-body pairing seen on p001 and p002 — recurring deck-level typography convention.'
+  - 'Icon style diverges from p002 (line-art here vs flat-color there) within the same deck — flag for family clustering rather than assume a single icon system for this source.'
+  - 'Insight-card block reused twice in two different physical layouts (bordered column-grid vs stacked gray rows) within a single slide — supports treating card-grid and stacked-row as variants of one block, not separate blocks.'

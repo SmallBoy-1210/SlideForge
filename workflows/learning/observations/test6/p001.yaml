@@ -1,0 +1,71 @@
+observation_id: obs.test6.p001
+source_id: src.test6
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  secondary_archetype: team-intro
+  rationale: Textbook title slide (sponsor/institute logo strip, competition name, team name) with two team-member photo cards with names in the lower half
+sections:
+  - section_id: sec-logo-strip
+    section_name: Sponsor/Institute Logo Strip
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: top-band
+    section_purpose: Establish institutional credibility (b-school, competition organizer, sponsor brand) before any content
+    expected_content_type: "3 horizontally aligned partner/sponsor logos (institute crest, competition mascot icon, sponsor wordmark)"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Logos vertically centered within the white band, left-aligned as a group with even spacing"
+      - "Thin red rule frames the entire slide, doubling as this band's lower border"
+  - section_id: sec-slide-title
+    section_name: Competition Title / Team Designation
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: top-band to center
+    section_purpose: State the competition/deck name and the presenting team's designated identifier
+    expected_content_type: "Two-line bold headline: competition name (navy on white) directly above team designation (white on navy)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Color inverts across the white/navy split (navy-on-white above, white-on-navy below) rather than a uniform title treatment"
+      - "Team line is centered under the competition-name line, slightly smaller weight"
+  - section_id: sec-team-photos
+    section_name: Team Member Photo Cards
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: bottom-strip
+    section_purpose: Introduce the two presenting team members by face and name
+    expected_content_type: "Circular-cropped headshot photo + bold name caption beneath, no titles/descriptors"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 2 cards for this team-of-2"
+      - "Photos circular-cropped with a thin white ring, evenly spaced left/right on the navy field"
+      - "Name centered below each photo in bold white sans-serif"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band (white, thin red frame): 3-logo strip centered | lower two-thirds (solid navy fill): two-line title block (competition name transitions to team name) + two circular photo persona-cards with name captions, left-mid and right-mid"
+  reading_flow: "top-to-bottom: logos -> competition title -> team name -> team member photos (left-to-right)"
+  density: sparse
+token_readings:
+  dominant_colors: ["#16305C (navy fill/title text, approx)", "#E8262E (red frame/logo accent, approx)", "#FFFFFF (background/text)"]
+  font_tendency: "Sans-serif, bold display weight for all title text; no body copy on this slide"
+  weight_contrast: "High overall boldness but flat internally — contrast comes from color inversion (navy-on-white vs white-on-navy), not weight variation"
+  spacing_rhythm: "Generous whitespace, centered composition, three roughly equal horizontal bands"
+  icon_style: "None beyond the partner logos"
+  chart_treatments: "n/a"
+  border_treatment: "Thin solid red rule framing the full slide edge"
+candidate_block_schemas:
+  - "circular-photo-name-card: circular headshot + bold name caption, used in fixed pairs/groups for team intro"
+  - "logo-strip-row: 3 horizontally aligned partner logos on a white band"
+  - "split-band-cover: white-band-over-navy-band full-bleed layout, title text color inverts per band"
+family_hints:
+  - "Red-framed white-over-navy split-canvas cover template, reused (with a left-aligned single-word variant) on the divider p005 and closing slide p015"
+  - "Circular-cropped headshot treatment not seen elsewhere in the deck"
+quality_flags: []

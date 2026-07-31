@@ -1,0 +1,95 @@
+observation_id: obs.others-renew-2.p008
+source_id: src.others-renew-2
+page: 8
+slide_archetype: recommendation
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Verified against render p008.png. ''Business Relevance for ReNew''
+    pairs ReNew''s existing strategy against CEMS''s alignment across 6 dimensions,
+    then justifies adoption and cites acquisitions - functionally arguing FOR adoption
+    (recommendation logic) but with no explicit imperative headline and strong
+    continuity with the preceding solution-overview arc (p004-p007). Recording
+    both: primary recommendation (rationale + expected fit argued), secondary
+    solution-overview (still building the pitch, no new option chosen). Confidence
+    kept at 0.72 (revised down slightly from pass-1''s 0.75 to reflect the genuine
+    hybrid) rather than escalated, since a secondary_archetype is recorded per
+    the confidence rubric''s hybrid-handling rule.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: recommendation
+  relative_position: top-band
+  section_purpose: 'Name the slide as covering CEMS''s strategic alignment with ReNew.'
+  expected_content_type: 'bold header label + one italic descriptive phrase'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Alignment of CEMS tool with Renew''s existing growth strategy'' is a noun phrase with no claim clause (pass1-content-mismatch-corrected).'
+- section_id: sec-strategy-alignment-grid
+  section_name: 'Strategy vs. CEMS alignment grid'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: recommendation
+  relative_position: 'left 3/4 of body (2x3 grid)'
+  section_purpose: 'Show, dimension by dimension, why CEMS fits ReNew''s current strategy.'
+  expected_content_type: '6 paired cards, each a green ''ReNew''s strategy'' box stacked on a blue ''Alignment of CEMS'' box'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected from pass-1 recommendation-panel (applied per-cell): each cell is a comparative justification, not the boxed recommended-action statement itself; reclassified as supporting-rationale (pass1-content-mismatch-corrected).'
+- section_id: sec-why-adopt
+  section_name: 'Why go for CEMS icon grid'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: recommendation
+  relative_position: 'right 1/4, upper band'
+  section_purpose: 'Give four short reasons companies would choose CEMS.'
+  expected_content_type: '2x2 icon + one-line caption grid'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-acquisitions
+  section_name: 'Acquisitions for capabilities'
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: 'right 1/4, lower band'
+  section_purpose: 'Cite specific named acquisitions/partnerships as proof of capability build-out.'
+  expected_content_type: 'two named-company paragraphs with bolded sub-labels'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title band; left 3/4 = 2x3 grid of paired strategy/alignment cards; right 1/4 = Why-adopt icon grid (top) + Acquisitions text block (bottom).'
+  reading_flow: 'Title -> left-to-right, top-to-bottom across the 6-cell grid -> right column top-to-bottom.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - header chips, title bar)'
+  - '#dbead2 (pale green ''ReNew''s strategy'' sub-boxes)'
+  - '#cfe2f5 (pale blue ''Alignment of CEMS'' sub-boxes)'
+  - '#ffffff (page background)'
+  font_tendencies: 'Bold sans-serif chip headers, regular sans body; ''ReNew''s strategy:'' and ''Alignment of CEMS:'' sub-headers bolded+underlined inline.'
+  spacing_rhythm: 'Each of the 6 cells is itself a 2-row stack (strategy/alignment) inside a dashed border - a nested repeat pattern.'
+  icon_style: 'Black outline icons for the Why-adopt grid (globe, laptop, lightbulb, footprints); no icons in the strategy-alignment grid.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Paired-box comparison cell: green ''current strategy'' statement stacked directly above a blue ''proposed alignment'' statement inside one card - a strategy-fit justification pattern distinct from a plain insight-card, worth tracking if repeated in other decks.'
+family_hints:
+- 'Continues the dashed-card + section-header-chip visual system used throughout the deck.'
+quality_flags:
+- pass1-content-mismatch-corrected

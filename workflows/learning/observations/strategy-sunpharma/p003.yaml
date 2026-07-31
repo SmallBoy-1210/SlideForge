@@ -1,0 +1,165 @@
+observation_id: obs.strategy-sunpharma.p003
+source_id: src.strategy-sunpharma
+page: 3
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: claim title ''The Trust Gap | What India''''s
+    Pharma Consumers Are Really Telling Us'', industry analysis stats, three market-scenario
+    insight cards, a 4-row consumer-persona table, and a 5-stage journey/fallout-mitigation
+    matrix. Root-cause/current-state analysis throughout; no disagreement with pass-1.'
+sections:
+- section_id: sec-title
+  section_name: 'Trust gap claim title'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band, full-width'
+  section_purpose: 'State the slide''s core diagnosis: consumers are signalling a trust gap.'
+  expected_content_type: 'kicker + one-sentence claim headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-industry-stats
+  section_name: 'Industry standing stats'
+  section_archetype: stat-cluster
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, top'
+  section_purpose: 'Frame India''s pharma market scale and growth rate as context.'
+  expected_content_type: '4 small stat callouts (#3 vs #14 ranking, $50Bn market size, 7-10% CAGR) with one-line captions'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Carries its own tiny citation (''Source: IQVIA, PIB'') attached beneath the stats rather than a separate footnote section.'
+- section_id: sec-patent-text
+  section_name: 'Patent expiry evidence'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, top-right of industry stats'
+  section_purpose: 'Support the market-opening argument with patent-cliff figures.'
+  expected_content_type: '2 bullet points with bolded figures ($90 billion, GLP-1 antidiabetics, 2026)'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-market-scenario-cards
+  section_name: 'Indian pharma market scenario cards'
+  section_archetype: insight-card
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, upper-middle'
+  section_purpose: 'Name the three structural gaps (trust deficit, innovation gap, uneven access) underlying the diagnosis.'
+  expected_content_type: '3 bordered cards, each with a circular icon badge, bold heading, and 2 arrow-bulleted lines'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Solid (not dashed) rounded-rect border; icon sits inside a colored circular badge above/beside the heading — a corpus-consistent insight-card variant.'
+- section_id: sec-key-figures
+  section_name: 'Sun Pharma key figures'
+  section_archetype: stat-cluster
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, bottom-left'
+  section_purpose: 'Establish Sun Pharma''s scale as the incumbent context for the diagnosis.'
+  expected_content_type: '5 bold stat lines (29% EBITDA margin, 100+ countries, 40 sites, 6.2% R&D spend, 6 global R&D centres), 2 starred for cross-reference'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-revenue-chart
+  section_name: 'Revenue split donut'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, bottom-middle'
+  section_purpose: 'Show geographic/segment split of FY25 sales.'
+  expected_content_type: 'donut chart, 5 segments, center label ''FY25 Sales Rs 520 Bn'''
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.stat-ring-badge.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Second occurrence in this deck of the donut-with-center-total-label treatment (blk.stat-ring-badge.001 variant), after p002''s EBIT donut — a recurring family device.'
+- section_id: sec-management-focus
+  section_name: 'Management focus bullets'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, bottom-right'
+  section_purpose: 'List Sun Pharma''s stated strategic priorities as further incumbent context.'
+  expected_content_type: '5 short bullet lines, 2 starred, sourced to company concalls'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-persona-table
+  section_name: 'Consumer persona table'
+  section_archetype: persona-card
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, top'
+  section_purpose: 'Profile four consumer segments and their pain points, brand affinity, urgency, and the strategic pulls each implies.'
+  expected_content_type: 'table of 4 rows: photo + name/age, life-stage, pain points, color-coded affinity/urgency ratings, strategic pull bullets'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Brand Affinity and Urgency columns use green/yellow/red heat-map cell coloring, borrowing a risk-matrix visual convention for a persona-attribute rating rather than a risk itself.'
+  - 'Unusual structural form for persona-card (table row, not a freestanding card), but content (photo+name+age+attributes per person) matches the archetype''s definition exactly.'
+- section_id: sec-journey-header
+  section_name: 'Customer journey stage sequence'
+  section_archetype: phase-row
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, bottom, header row'
+  section_purpose: 'Sequence the customer trust journey into 5 named stages.'
+  expected_content_type: '5 stage labels (Awareness, Consideration, Trial and Use, Adoption, Advocacy) linked by arrow connectors'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-journey-matrix
+  section_name: 'Fallout points and mitigation matrix'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, bottom, body rows'
+  section_purpose: 'Pair a possible fallout risk with a strategic mitigation response at each journey stage, with supporting mindset/emotional-state context.'
+  expected_content_type: '4-row x 5-column matrix: Mindset quote, Emotional State (icon + label), Possible Fallout Point, Strategic Response'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Fallout Point / Strategic Response row pair is a risk-to-mitigation matrix cut across 5 stages — the multi-cell matrix variant of risk-mitigation-box, not a pair of boxes.'
+  - 'Emotional State row uses small illustrated face icons (curious, hopeful, cautiously optimistic, satisfied, confident) as a denotative pictogram sequence.'
+- section_id: sec-source-footnote
+  section_name: 'Slide source footnote'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-left corner'
+  section_purpose: 'Attribute the slide''s data sources.'
+  expected_content_type: 'tiny text: ''Source: Company Filings, Team Research'''
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: claim title; left column (top-to-bottom): industry stats + patent text, 3 market-scenario insight cards, About Sun Pharma footer (key figures / revenue donut / management focus); right column: consumer-persona table (top), 5-stage journey mindset/fallout/mitigation matrix (bottom)'
+  reading_flow: 'title, then left column top-to-bottom, then right column top-to-bottom (persona table, then journey matrix)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#C1652C (header chip / accent orange)'
+  - '#F7DDC8 (light peach panel fills)'
+  - '#4CAF50 / #FFD966 / #F4A7A0 (green/yellow/red heat-map cells, new on this page)'
+  font_tendencies: 'bold sans-serif headers and chip labels; regular sans-serif body with inline-bold key figures; italicized small source citations'
+  spacing_rhythm: 'solid-border rounded cards for insight group; ruled table grids for persona and journey matrices; consistent header-chip bars per zone'
+  icon_style: 'circular flat-color icon badges for the 3 market-scenario cards; small illustrated face pictograms for emotional-state row; photographic headshots for personas'
+  chart_treatments: 'one donut chart (revenue split) with center total label, same convention as p002''s EBIT donut'
+candidate_block_schemas:
+- 'Persona-attribute table with green/yellow/red heat-map rating cells (Brand Affinity, Urgency) — reuses risk-matrix coloring for non-risk attribute rating; not yet a named block.'
+family_hints:
+- 'terracotta/peach palette and section-header-chip convention continue from p001-p002'
+- 'donut-with-center-label chart device reused a second time (p002 EBIT, p003 revenue split)'
+- 'insight-card variant with circular icon badge (vs. dashed-border variant elsewhere in corpus)'
+- 'risk-matrix color coding (green/yellow/red) repurposed for persona attribute ratings, not only for actual risk severity'
+quality_flags: []

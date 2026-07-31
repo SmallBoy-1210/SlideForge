@@ -1,0 +1,132 @@
+observation_id: obs.strategy-ab-inbev.p014
+source_id: src.strategy-ab-inbev
+page: 14
+slide_archetype: appendix
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Verified against render: consumption-frequency pie chart, purchase-factor bar chart, a preference-share funnel visual, a BCG-style growth/share 2x2 matrix, an industry-dynamics/market-characteristics research panel, and a Beats-vs-Red-Bull marketplace search comparison. Dense multi-panel research backup confirms `appendix` unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Identify this as backup page 2 of 4 and name its subject (market insights).'
+    expected_content_type: 'short bold title text with page-of-set indicator'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-subtitle-band
+    section_name: 'Secondary scope banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (below main title)'
+    section_purpose: 'Restate the page''s scope as three pipe-separated sub-topics.'
+    expected_content_type: 'italic bold banner text, black background, yellow text'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Reads "APPENDIX (3/3): ..." — inconsistent with the outer "(2/4)" counter in sec-title, most likely a leftover banner from a differently-paginated draft; recorded as-is since it is genuinely visible on the render, not a pass-1 misread.'
+  - section_id: sec-consumption-frequency
+    section_name: 'Frequency of energy-drink consumption'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: 'Show survey results on how often respondents consume energy drinks.'
+    expected_content_type: '5-slice pie chart with external leader-line labels'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-purchase-factors
+    section_name: 'Factor deciding purchase'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'top-center (left)'
+    section_purpose: 'Rank the factors respondents weigh most when purchasing an energy drink.'
+    expected_content_type: '7-category vertical bar chart with value labels'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-preference-funnel
+    section_name: 'Product-type preference shares'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: 'center (mid-band)'
+    section_purpose: 'Show respondents'' preference share across four product-type categories as a tapering stack.'
+    expected_content_type: '4 horizontal tapering bars, each labeled with a category name and percentage'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.funnel-diagram.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bar-chart implementation of the funnel idiom (rectangular bars of varying width rather than trapezoid tiers) but matches blk.funnel-diagram.001''s purpose and anatomy: 4 labeled, tapering, value-annotated tiers.'
+      - 'A small "Questionnaire Link" icon+caption (clipboard/pencil glyph) sits beside this section, pointing to the source survey instrument — treated as an attached source note, not a separate section.'
+  - section_id: sec-industry-dynamics
+    section_name: 'Energy drinks industry dynamics panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: right-third
+    section_purpose: 'Characterize the competitive structure of the energy-drinks market: concentration, growth stage/pace, and Porter-style characteristics (innovation, M&A, regulation, substitutes, end-user concentration).'
+    expected_content_type: 'gradient concentration scale + 2 stage/pace label boxes + 5 segmented low-to-high rating bars'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Segmented Low-High rating bars (filled-block scale) are a distinct micro-component from this deck''s other chart types — no existing block schema matches; flagged in candidate_block_schemas.'
+  - section_id: sec-growth-matrix
+    section_name: 'BCG-style growth-share matrix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: bottom-left
+    section_purpose: 'Position Beats within a classic growth/share matrix (star / question mark / cash cow / dog) to argue investment priority.'
+    expected_content_type: '2x2 quadrant grid, axis labels (Market Growth vertical, Market Share horizontal), one icon per quadrant + short label'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.two-by-two-matrix.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine plotted-conceptual 2x2 positioning grid with axis-end labels (High/Low on both axes) and per-quadrant icons (star, question mark, cow, dog) — strong corpus-grounding evidence for blk.two-by-two-matrix.001, previously engineered with zero occurrences.'
+  - section_id: sec-search-comparison
+    section_name: 'Beats vs. Red Bull marketplace search comparison'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-center (right of growth matrix)'
+    section_purpose: 'Evidence competitive product visibility by comparing marketplace search-result screenshots for Beats vs. Red Bull.'
+    expected_content_type: '2 side-by-side dark-mode app screenshot panels, each showing a scrollable product list'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Screenshots carry a minimal title-bar chrome (app name + close icon) but no phone/device bezel — evidentiary research screenshots, not a product-mockup pitch; kept as evidence-block rather than product-mockup or ui-wireframe.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: red title + black subtitle banner; upper row: pie chart (left), bar chart (center-left), preference funnel (center) + questionnaire-link icon, industry-dynamics panel (right, full-height); lower row: BCG growth-matrix (bottom-left, dashed border), Beats-vs-Red-Bull search comparison (bottom-center)'
+  reading_flow: 'top band, then left-to-right across the upper research-chart row, then left-to-right across the lower matrix/comparison row, with the right-hand industry panel read as a parallel column throughout'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    title_red: '#C0272D'
+    subtitle_black: '#1A1A1A'
+    funnel_purple: '#6B3FA0'
+    bar_chart_orange: '#E08A3C'
+    industry_panel_bg: '#EAF3FB'
+    industry_heading_purple: '#5B2A86'
+    matrix_star_green: '#B5E61D'
+    matrix_grey: '#BEBEBE'
+    matrix_mint: '#2ECC71'
+  typography: 'Sans-serif throughout; bold black chart titles; orange/purple solid-fill chart bars; small caption text for pie-chart leader labels; bold purple headings on the industry panel.'
+  spacing_rhythm: 'Loose 2-row grid with no bordered boxes except the dashed-red-outlined growth matrix; right industry panel is a distinct full-height column with its own light-blue background.'
+  icon_style: 'Flat bold silhouette icons (star, question mark, cow, dog) inside the growth-matrix quadrants; a clipboard+pencil icon beside the questionnaire link; no icons elsewhere.'
+  chart_treatments: 'Pie chart with external leader-line labels; vertical bar chart with value labels; horizontal tapering "funnel" bars with inline percentage labels; segmented low-to-high rating bars (filled-block scale) on the industry panel; a 2x2 conceptual matrix with per-quadrant icons; two flat app-screenshot comparison panels (no chart, raw UI capture).'
+candidate_block_schemas:
+  - 'Segmented Low-High rating bar (row label + horizontal track of filled/unfilled blocks) used 5x on the industry-dynamics panel — no existing block schema matches; candidate for a new "rating-scale-bar" block if it recurs elsewhere in the corpus.'
+family_hints:
+  - 'Confirms the genuine BCG-style 2x2 matrix referenced from p009''s family_hints note — real corpus evidence for blk.two-by-two-matrix.001, previously zero-occurrence/engineered.'
+  - 'Second occurrence of a funnel-shaped visual in this deck''s corpus context, but the first implemented as bars-of-varying-width rather than trapezoid tiers — worth noting as an implementation variant on blk.funnel-diagram.001.'
+quality_flags:
+  - 'block-evidence-linked: blk.two-by-two-matrix.001 (first real corpus occurrence — was engineered/zero-evidence), blk.funnel-diagram.001 (bar-chart variant)'
+  - 'source-content-anomaly: sec-subtitle-band''s "(3/3)" counter is inconsistent with the outer "(2/4)" title counter — likely a leftover banner from a differently-paginated draft; recorded as-is, not corrected.'

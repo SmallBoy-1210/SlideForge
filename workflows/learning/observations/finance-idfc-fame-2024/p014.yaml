@@ -1,0 +1,59 @@
+observation_id: obs.finance-idfc-fame-2024.p014
+source_id: src.finance-idfc-fame-2024
+page: 14
+slide_archetype: reference-list
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: '"APPENDIX (4/4): REFERENCES" with numbered citations and hyperlinks. Entire body is bibliography/source list with no recap or CTA. Matches promoted reference-list archetype.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Appendix 4/4 references title'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: top-band
+    section_purpose: 'Labels this closing appendix page as the deck''s bibliography/source list.'
+    expected_content_type: 'single-line bold italic white caps headline on a full-width dark maroon banner reading ''APPENDIX (4/4): REFERENCES'''
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical dark maroon banner and bold italic white caps treatment as the rest of the appendix run (p011-p013).'
+  - section_id: sec-reference-list
+    section_name: 'Numbered source and citation list'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'center (full-width body, top-aligned)'
+    section_purpose: 'Lists the sources backing the FASTag/E-Way Bill appendix content: web articles/blogs and formal academic citations.'
+    expected_content_type: 'vertically stacked numbered list (1-8): items 1-5 are full-length blue underlined hyperlink URLs; items 6-8 are black plain-text APA/IEEE-style citations (authors, year, title, publication)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'List mixes two citation styles within one numbered sequence (bare hyperlinks for web sources, formal citations for academic sources) rather than separating them into sub-lists.'
+      - 'Generous line spacing between items leaves the lower third of the canvas empty, in sharp contrast to the very-dense diagrams on the preceding appendix pages (p011-p013).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width dark maroon title banner across the top reading ''APPENDIX (4/4): REFERENCES''. Below it, a plain white body zone occupies roughly the top two-thirds of the remaining canvas, holding a single vertically stacked numbered list (1-8) of references, left-aligned with generous line spacing; items 1-5 are blue underlined hyperlink text, items 6-8 are black citation-style text. The lower third of the canvas is empty white space. A thin maroon footer strip at the very bottom carries ''Team Reinvention Crew'' (left) and ''IIM LUCKNOW'' (right); this footer is deck-wide chrome, not treated as its own section.'
+  reading_flow: 'Title banner, then top-to-bottom through the numbered list, then footer.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - hex: '#7A1B2E'
+      name: 'dark maroon (title banner, footer strip) — same as the rest of the appendix run'
+    - hex: '#1F5FBF'
+      name: 'link blue (hyperlinked reference text, items 1-5)'
+    - hex: '#1A1A1A'
+      name: 'near-black body text (citation entries, items 6-8)'
+    - hex: '#FFFFFF'
+      name: 'white canvas'
+  font_tendencies: 'Bold italic white sans-serif caps banner title identical to the rest of the appendix run; body list in a plain regular-weight sans-serif, underlined for hyperlink entries, un-underlined for citation entries.'
+  spacing_rhythm: 'Generous single-column vertical list with wide line spacing between numbered items; markedly sparser than every other page in this appendix run.'
+  icon_style: 'No icons on this page.'
+  chart_treatments: 'No charts; plain numbered text list.'
+candidate_block_schemas:
+  - 'Numbered reference/bibliography list block mixing hyperlink-style entries and formal citation entries within one ordered list.'
+family_hints:
+  - 'Shares the exact maroon-banner-plus-italic-caps title treatment and footer strip with the rest of the appendix run (p011-p014), confirming a stable deck-wide chrome family independent of body content density.'
+  - 'Density contrast with p013 (very-dense diagrams) versus p014 (sparse list) shows this deck''s appendix section deliberately alternates page density rather than keeping a uniform template — a useful signal for family/quality-tier clustering.'
+quality_flags: []

@@ -1,0 +1,64 @@
+observation_id: obs.marketing-amazon-2021.p010
+source_id: src.marketing-amazon-2021
+page: 10
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: '"Appendix" labeled slide showing detailed implementation table with columns (Phase, Channel, Format, Budget in Lakhs) breaking down Awareness, Consideration, and Retargeting phases across Social, Video, Display, Amazon, SEO channels. Dense backup table with technical specifications.'
+sections:
+  - section_id: sec-appendix-badge
+    section_name: 'Appendix badge tag'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-left'
+    section_purpose: 'Self-identifying kicker tag that marks this slide (and the run of slides following it) as appendix backup material, set apart from the deck''s normal title style.'
+    expected_content_type: 'single-word badge text (''Appendix'')'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rounded rectangle with a dashed navy border and bold navy display type, fixed to the top-left corner.'
+      - 'No page-specific text -- identical across every appendix page in this deck.'
+  - section_id: sec-media-plan-table
+    section_name: 'Phase-by-channel budget table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'center'
+    section_purpose: 'Backs up the deck''s headline media-plan budget split with a full itemized table of channel and format spend by funnel phase.'
+    expected_content_type: 'multi-row table: merged left column carrying phase name, date range, and budget percentage/subtotal, plus Channel / Format / Budget (Lakhs) columns repeated per row'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Row bands are color-coded per phase: Awareness = pale lavender-blue, Consideration = pale yellow, Retargeting = pale green.'
+      - 'Header row uses a peach/salmon fill distinct from the phase bands below it.'
+      - 'Budget column is right-aligned and purely numeric; the unit (Lakhs) is stated once in the column header, not repeated per cell.'
+      - 'This is a plain gridded table with no chart element, despite the pass-1 coarse label calling it a chart-zone.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: appendix badge (roughly 10% width x 8% height); remaining canvas, full width top to bottom: one continuous table divided into three color-banded phase groups stacked vertically'
+  reading_flow: 'top-left badge first, then top-to-bottom through the phase bands (Awareness, then Consideration, then Retargeting), left-to-right within each row (Phase, then Channel, then Format, then Budget)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'near-white canvas background (approx #FFFFFF)'
+    - 'header-row peach/salmon fill (approx #F8D5C2)'
+    - 'Awareness band pale lavender-blue (approx #DCDCF2)'
+    - 'Consideration band pale yellow (approx #FCF2C6)'
+    - 'Retargeting band pale green (approx #DBEEDC)'
+    - 'dark navy text and badge border (approx #1F2A5E)'
+  font_tendencies: 'Sans-serif throughout; bold condensed display type for the ''Appendix'' badge and the phase-name labels (Awareness/Consideration/Retargeting); regular weight for ordinary table body cells; no serif use observed.'
+  spacing_rhythm: 'Tight, document-style row heights with thin hairline gridlines and minimal cell padding; the badge sits in generous whitespace that contrasts with the dense table beneath it.'
+  icon_style: 'none present'
+  chart_treatments: 'none -- the content is a gridded table, not a chart, correcting the pass-1 coarse label that called it a chart-zone'
+candidate_block_schemas:
+  - 'Phase-banded budget table: merged-cell left column (phase name + date range + budget % + subtotal) paired with repeating Channel/Format/Budget rows, one pastel color band per phase group.'
+  - 'Dashed-border rounded-rect kicker badge used as a fixed backup-section identifier.'
+family_hints:
+  - 'Dashed navy rounded-rect badge as a reduced-design-care backup-section marker, likely reused verbatim across every appendix page in this deck.'
+  - 'Pastel color-coding by row group to distinguish funnel phases within one continuous table.'
+  - 'Appendix pages trade the deck''s normal visual polish for a plain black-gridline table -- a reduced-design-care signal consistent with the appendix archetype.'
+quality_flags:
+  - dense-layout
+  - pass1-content-mismatch-corrected

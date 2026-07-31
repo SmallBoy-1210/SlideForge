@@ -1,0 +1,68 @@
+observation_id: obs.strategy-avalon-suntzu.p020
+source_id: src.strategy-avalon-suntzu
+page: 20
+slide_archetype: appendix
+classification:
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. "APPENDIX C: Medical Devices Manufacturing Roadmap" - a 5-phase (Phase 0-4) product-development process with detailed sub-task bullets and a mirrored "Deliverables" row per phase, plus regulatory-framework bracket labels (Pre-Design Controls / Design Controls / Design History Transfer). Confirms pass-1: this is dense technical backup detail (very high bullet density, plain card styling) rather than a body-deck phase-row slide, consistent with the appendix register on p018/p019.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix C title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Label the slide as backup process detail for the manufacturing roadmap.'
+    expected_content_type: 'bold white title on full-width red banner, "APPENDIX C: Medical Devices Manufacturing Roadmap", Avalon Consulting logo top-right'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-phase-columns
+    section_name: 'Phase 0-4 activity columns'
+    section_archetype: phase-row
+    parent_slide_archetype: appendix
+    relative_position: 'upper-body, 5 columns'
+    section_purpose: 'Detail the sub-activities within each of the 5 development phases (Strategy/Definition through DHF Transfer), grouped under regulatory-framework brackets.'
+    expected_content_type: '5 columns, each headed by a solid-color chip ("Phase 0"..."Phase 4") gradient teal-to-orange-to-yellow, containing 1-2 sub-headings and 3-8 bullet points; rotated bracket labels ("Pre-Design Controls", "Design Controls", "Design History Transfer") along the left edge of relevant columns'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Phase 2 column splits into two sub-columns (Alpha, Beta) sharing one Phase 2 header chip - a variable-width variant of the fixed 5-column grid.'
+      - 'Rotated bracket labels function as an annotation-layer grouping cue spanning the phase-column and deliverables-row sections beneath it; kept attached here rather than made a separate section per the taxonomy''s decorative-element rule.'
+  - section_id: sec-deliverables-row
+    section_name: 'Per-phase deliverables row'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'lower-body, 5 columns, mirrored beneath phase columns'
+    section_purpose: 'List the concrete output artifacts (reports, documents, code, DHF records) produced at each phase, as evidence the roadmap is deliverable-anchored.'
+    expected_content_type: '5 columns mirroring the phase columns, each headed by a colored "Deliverables" chip (same hue as its phase above) with a 3-6 item bullet list'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Vertical dotted 3-dot connectors between each phase column and its deliverables column signal a direct "phase produces these deliverables" link - a minor connector convention, not a standalone block.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: full-width red title banner with logo at right. Body: 5-column grid, upper row of phase-content cards (Phase 0-4, Phase 2 split into Alpha/Beta), dotted connector row, lower row of matching Deliverables cards.'
+  reading_flow: 'Title, then left-to-right across phases, each column read top-to-bottom (phase card then deliverables card) before moving to the next column.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red title banner)'
+    - '#1A8A94 (teal, Phase 0 and its Deliverables chip)'
+    - '#F08A1E to #F5A623 (orange gradient, Phase 1-3 and their Deliverables chips)'
+    - '#F4C430 (yellow, Phase 4 and its Deliverables chip)'
+  font_tendencies: 'Bold white sans-serif on all colored header chips (Phase N, Deliverables); bold black sans-serif sub-headings (e.g. "Requirements & Architecture"); regular black sans-serif bullet text throughout - a plain, document-like register.'
+  spacing_rhythm: 'Even 5-column grid with a consistent left color-rail per column tying its phase card to its deliverables card; dotted 3-dot connectors mark the vertical link between the two.'
+  icon_style: 'None - text-and-color-coding only, consistent with the appendix register.'
+  chart_treatments: 'No charts on this slide.'
+candidate_block_schemas: []
+family_hints:
+  - 'Teal-to-orange-to-yellow gradient across Phase 0-4 header chips is a maturity/progression color convention distinct from the categorical (no-repeat) palette used for initiatives on p016 - worth flagging as a second, sequential-gradient palette convention in this deck alongside the categorical one.'
+  - 'Third consecutive appendix page (A/B/C) sharing the identical red-banner-plus-Avalon-logo title register and plain, icon-free body treatment.'
+quality_flags: []

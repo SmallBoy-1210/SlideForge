@@ -1,0 +1,164 @@
+observation_id: obs.marketing-airtelicreate.p013
+source_id: src.marketing-airtelicreate
+page: 13
+slide_archetype: appendix
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: '"APPENDIX-III (Photos)" explicitly labeled. Slide contains 6 color photographs
+    documenting team activities at Airtel store, customer interactions, field visits,
+    and team credentials. No structured data or narrative argument -- purely visual
+    documentation/evidence material. Textbook appendix slide (dense backup detail
+    with reduced design care, supporting material). Confirmed on render at pass-2:
+    agree with pass-1 call, no change.'
+  original_candidate_slug: candidate:campaign-tagline-strip
+sections:
+- section_id: sec-logo-brand
+  section_name: Airtel corner logo
+  section_archetype: logo-strip
+  parent_slide_archetype: appendix
+  relative_position: top-band, far-left corner
+  section_purpose: Persistent brand identification chrome, unrelated to slide-specific
+    content
+  expected_content_type: single company logo mark + wordmark
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Fixed position/size deck-wide; same red swirl mark + lowercase "airtel" wordmark
+    seen on p001 and p010
+- section_id: sec-slide-title
+  section_name: Appendix label title
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: top-band, left-center (right of the Airtel logo)
+  section_purpose: Label this slide as backup photo evidence within the appendix series
+  expected_content_type: 'short bold headline: "APPENDIX-III (Photos)"'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Numbered appendix series marker ("-III") ties this slide to a sequence with p011
+    (Appendix-I) and p012 (Appendix-II)
+- section_id: sec-logo-competition
+  section_name: iCreate 2025 corner logo
+  section_archetype: logo-strip
+  parent_slide_archetype: appendix
+  relative_position: top-band, far-right corner
+  section_purpose: Persistent competition-branding chrome, unrelated to slide-specific
+    content
+  expected_content_type: single event logo mark + wordmark + year
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Same lightbulb "i/CREATE 2025" mark seen top-right on p001; p010 additionally
+    carries an IIM Lucknow crest here that is absent on this slide
+- section_id: sec-photo-gallery
+  section_name: Field-activity photo collage
+  section_archetype: hero-visual
+  parent_slide_archetype: appendix
+  relative_position: center, full-width body band beneath the title (majority of the
+    canvas)
+  section_purpose: Provide documentary photographic evidence of the team's field research
+    and store engagement as backup material
+  expected_content_type: 6 color photographs of varying sizes (team-in-store group
+    shot, laptop/screen work session, handwritten-form close-up, 3-person group photo,
+    Airtel Wi-Fi storefront exterior, storefront signing moment), each with a thin
+    white border, arranged in an irregular staggered collage rather than a uniform
+    grid, all inside one thin black rule frame
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - No captions or labels on individual photos -- purpose is raw visual proof, not
+    annotated analysis
+  - Photo sizes and positions are irregular/staggered (largest top-left store photo
+    roughly 2x the area of the smallest bottom-left photo), unlike the even grids
+    used for insight-card or persona-card repeats elsewhere in the deck
+  - Photo subjects show recurring beige "DRAG" team t-shirts and red/white Airtel
+    polo uniforms, visually tying this evidence back to the fieldwork narrative
+- section_id: sec-footer-tagline
+  section_name: Campaign hashtag footer band
+  section_archetype: candidate:tagline-strip
+  parent_slide_archetype: appendix
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent campaign-branding chrome closing every slide; carries
+    no slide-specific argument or citation
+  expected_content_type: full-width red/maroon marbled-gradient band with a single
+    right-aligned white hashtag ("#BeLimitless")
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Identical band and hashtag observed at the same position on p010, confirming this
+    is deck-wide persistent footer chrome rather than slide-specific content
+  - 'No existing taxonomy entry fits precisely: not source-footnote-strip (no citation/source
+    text, not tiny disclaimer text) and not logo-strip (text tagline, not a logo mark)
+    -- flagged as a new candidate section archetype for orchestrator review'
+  _orig: {}
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: Airtel logo (far-left) -- "APPENDIX-III (Photos)" title (left-center)
+    -- iCreate 2025 logo (far-right)
+
+    center body (majority of canvas): thin black-ruled frame containing an irregular
+    staggered collage of 6 field-activity photographs
+
+    bottom-strip: full-width red marbled band with right-aligned "#BeLimitless" hashtag
+
+    '
+  reading_flow: title read left-to-right across the top band, then attention drops
+    into the photo collage, scanning roughly left-to-right and top-to-bottom across
+    the staggered photos (large store-team photo top-left, laptop/fraud-alert-screen
+    photo top-center-right, storefront exterior photo top-right, signing/writing photo
+    bottom-left, group photo bottom-center, storefront-signing moment bottom-right),
+    then closes on the bottom hashtag band
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#ED1C24'
+    name: Airtel red
+    usage: logo mark, footer band gradient, uniform shirts/lanyards in photos
+  - hex: '#FFFFFF'
+    name: white
+    usage: canvas background, photo border gutters, footer hashtag text
+  - hex: '#231F20'
+    name: near-black charcoal
+    usage: title text, thin frame rule around the photo collage
+  - hex: '#C9A876'
+    name: tan/khaki
+    usage: recurring team t-shirt color across multiple photos (incidental photo content,
+      not a design token)
+  typography:
+    family: sans-serif (same corporate sans used deck-wide for titles)
+    weight_contrast: bold all-caps title against a plain white canvas; no secondary
+      body text on this slide besides the logos and hashtag
+    notes: lowercase "airtel" wordmark uses the brand's own rounded sans logotype,
+      distinct from the slide title font
+  spacing_rhythm: generous white margin around the framed photo panel; inside the
+    frame, photos abut with thin white gutters in a staggered, non-uniform collage
+    rather than an even grid
+  icon_style: no functional/line-icon system on this slide -- only the two corner
+    brand/event logo marks appear
+  chart_treatments: none -- slide is purely photographic, no charts or data visuals
+candidate_block_schemas:
+- 'framed photo collage: thin black rule frame containing several white-bordered photographs
+  of irregular size and staggered position, uncaptioned'
+- 'brand corner-logo pair: company logo fixed top-left + competition/event logo fixed
+  top-right, consistent placement across the deck'
+- 'bottom hashtag banner: full-width colored gradient/marbled band with a single right-aligned
+  campaign hashtag'
+family_hints:
+- Airtel red + white + near-black core palette carried through logo, footer band,
+  and even the incidental photo subject matter (uniforms)
+- consistent corner-logo chrome (brand logo top-left, competition logo top-right)
+  recurring across the deck regardless of slide archetype -- also seen on p001 and
+  p010
+- recurring bottom red/marbled banner with "#BeLimitless" campaign hashtag present
+  deck-wide as persistent footer chrome
+- appendix/evidence slides in this deck substitute a plain bordered photo collage
+  for the boxed analytical layouts used on argument slides -- minimal design treatment
+  consistent with the "reduced design care" appendix signal
+quality_flags:
+- candidate-section-archetype-proposed

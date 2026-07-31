@@ -1,0 +1,54 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2021.p008'
+source_id: 'src.marketing-asian-paints-canvas-2021'
+page: 8
+slide_archetype: 'section-divider'
+classification:
+  confidence: 0.95
+  classified_by: 'sonnet-pass2'
+  rationale: 'Reclassified from pass-1''s "appendix". Pass-1''s render-facing description was accurate (single large "Appendix" text on a blank background with the company logo, signaling the start of backup material) but the archetype label needs updating: since 2026-07-26, `section-divider` is the canonical archetype for a sparse boundary-marking slide, and the taxonomy explicitly distinguishes it from `appendix`, which should be reserved for the dense backup-content slides that follow a divider, not the divider itself. This page has only the divider text and logo -- no backup data, tables, or reduced-density detail of its own -- so it matches section-divider''s signals exactly (one large section name on a mostly empty canvas, no argument/evidence/recommendation).'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Appendix divider text'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'section-divider'
+    relative_position: 'center'
+    section_purpose: 'Marks the boundary between the main deck body and the backup/appendix material that follows, carrying no argument of its own.'
+    expected_content_type: 'single large bold word ("Appendix")'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'A thin tri-color accent bar runs along the bottom edge of the canvas; treated as decorative and attached to this section rather than given its own entry, per the "decorative elements attach to nearest section" rule.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Asian Paints Canvas 2021 logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'section-divider'
+    relative_position: 'top-right'
+    section_purpose: 'Maintains consistent brand/competition identification across the deck, including on divider slides.'
+    expected_content_type: 'small stacked logo image + competition-name banner'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'center: "Appendix" text, vertically centered but positioned left-of-center horizontally; top-right: small logo lockup; bottom edge: thin tri-color accent bar (decorative, full-width)'
+  reading_flow: 'The large centered word is the sole reading anchor; the small top-right logo is a secondary brand-confirmation glance.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#595959 (dark grey -- "Appendix" text, notably not the brand red/gold/navy)'
+    - '#E8354A (crimson red -- bottom accent-bar segment)'
+    - '#F2A900 (mustard gold -- bottom accent-bar segment)'
+    - '#2B1B4E (deep purple/navy -- bottom accent-bar segment)'
+    - '#FFFFFF (background)'
+  font_tendencies: 'Sans-serif, bold, large display size for the single word -- notably heavier and larger than any title text elsewhere in this batch; no other text on the page.'
+  spacing_rhythm: 'Maximal whitespace; the sparsest page in this batch by a wide margin.'
+  icon_style: 'None.'
+  chart_treatment: 'None.'
+candidate_block_schemas:
+  - 'Minimal section-divider: single bold centered/left-of-center word + corner logo + bottom tri-color accent bar'
+family_hints:
+  - 'Divider text uses a neutral dark grey rather than the deck''s red/gold/navy brand colors, unlike every other page in this batch -- worth checking whether other divider slides in the same source also break from the brand palette for the divider word itself'
+  - 'Bottom tri-color accent bar echoes the same red/gold/navy sequence seen in banners elsewhere in the deck, reinforcing brand consistency even on a minimal slide'
+quality_flags:
+  - 'reclassified-taxonomy-update'

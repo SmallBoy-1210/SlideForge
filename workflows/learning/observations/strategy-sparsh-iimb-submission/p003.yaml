@@ -1,0 +1,102 @@
+observation_id: 'obs.strategy-sparsh-iimb-submission.p003'
+source_id: 'src.strategy-sparsh-iimb-submission'
+page: 3
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.60
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'solution-overview'
+  escalation_reason: 'Pass-1 flagged this hybrid at 0.75; render review finds the split genuinely closer to 50/50 rather than a clear-primary hybrid. The top half (Some Figures stat-cluster + a 5-tier root-cause pyramid) is diagnosis; the bottom half (Immediate Solutions, Long Term Solutions, and a 5-stage Virtuous Cycle diagram) is solution presentation of comparable visual weight (3 zones vs. 2, roughly equal canvas share). Per the confidence rubric a 50/50 hybrid should score below 0.70 and escalate rather than force a primary; flagging for orchestrator rather than deciding the taxonomy call myself.'
+  rationale: 'Top: ''Some Figures'' stat-cluster (46%, 0.1, 30%, 42% literacy/education figures) plus a labeled pyramid diagram (''What contributes to the current state of Disabled Girl Child'') decomposing root causes bottom-to-top (Disability Concerns -> Availability of Schools -> Employability -> Govt Policies -> Dropouts), each tier annotated left/right with contributing factors. Bottom: ''Solutions'' banner over Immediate Solutions and Long Term Solutions checklist cards plus a 5-stage circular Virtuous Cycle diagram (Educated Female -> Working Women -> Takes informed Decisions -> Educates own girl child -> Empowered Female -> loop). Both halves are substantive and well-developed, not a clear analysis-with-a-solution-aside.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section chevron strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'Shows the six deck sections as chevron tabs for orientation.'
+    expected_content_type: '6 chevron tab labels, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The ''Transportation'' tab remains highlighted here even though this page''s content is about the girl-child/gender-gap topic — appears to be a carried-over master-slide state rather than an update per topic; recorded as observed, not corrected, since this is the deck''s own inconsistency, not a mis-transcription.'
+  - section_id: 'sec-stat-cluster'
+    section_name: 'Some Figures'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-left'
+    section_purpose: 'Establishes the scale of the girl-child education/literacy problem with four headline figures.'
+    expected_content_type: '4 rows of oversized bold numeral + 1-line caption'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'No ring/badge shape around the numerals (plain bold numerals) — does not match blk.stat-ring-badge.001''s ring anatomy, so left unlinked.'
+  - section_id: 'sec-pyramid'
+    section_name: 'Root-cause pyramid'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right'
+    section_purpose: 'Decomposes what contributes to the disabled girl child''s current state as a 5-tier hierarchy widening toward the base, with a contributing-factor annotation on each side of every tier.'
+    expected_content_type: '5-tier pyramid, one short label per tier, 2 supporting phrases per tier (left+right)'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.pyramid-diagram.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Genuine tiered pyramid evidence for blk.pyramid-diagram.001 (previously zero-corpus-evidence): 5 tiers, widest at base (Disability Concerns) narrowing to apex (Drop outs), each tier double-captioned rather than single-labeled — a variant worth recording against that block.'
+  - section_id: 'sec-solution-cards'
+    section_name: 'Immediate and Long Term Solutions'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-left (two side-by-side columns beneath a shared ''Solutions'' banner)'
+    section_purpose: 'Lists near-term and structural fixes (village education committees, accessibility, bridge courses / employability reform, awareness, teacher pipeline, policy, decentralization, women as change agents) as two parallel checklist cards.'
+    expected_content_type: '2 dashed-border cards, each with a vertical navy label rail and 3-6 checkmarked bullet lines with inline bold keyword emphasis'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001', 'blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Vertical navy label rail (''Immediate Solutions'' / ''Long Term Solutions'', rotated caption) matches the ''vertical color rails with rotated caps labels'' variant of blk.section-header-chip.001.'
+      - 'The Immediate Solutions card nests one further dashed sub-box around its first bullet (Village Education Committees) — a card-within-a-card emphasis treatment.'
+  - section_id: 'sec-virtuous-cycle'
+    section_name: 'Virtuous Cycle diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-right'
+    section_purpose: 'Shows the self-reinforcing cycle the solutions aim to create: an educated female becomes a working woman, takes informed decisions, educates her own girl child, becomes empowered, and the cycle repeats.'
+    expected_content_type: '5 labeled circles arranged in a closed loop with directional arrows between them'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.flywheel-diagram.001', 'blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Genuine second-source evidence for blk.flywheel-diagram.001 (previously single-source): 5 segments (within the 3-5 range), clockwise rotation, alternating navy/light-blue circle fills rather than one categorical hue per segment — a shading variant worth noting against the block.'
+      - 'Carries its own vertical ''Virtuous Cycle'' navy label rail, same chip variant as the two solution cards.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav strip; upper-left: Some Figures stat list in dashed rounded box; upper-right: root-cause pyramid in dashed rounded box; full-width mid: Solutions banner; lower-left: Immediate/Long Term Solutions checklist cards; lower-right: Virtuous Cycle loop diagram'
+  reading_flow: 'top chevron strip, then left-to-right across the two diagnosis panels (figures, then pyramid), then down to the Solutions banner, then left-to-right across the two solution cards ending at the virtuous-cycle loop'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #1F3864 / #2E5395 (dark-to-mid navy) — banners, pyramid apex tier, vertical label rails, cycle circles'
+    - 'approx #B4C4E0 (pale blue-grey) — pyramid base tiers and lighter cycle circles'
+    - 'approx #FFFFFF — card backgrounds'
+    - 'black body text; bold blue for emphasized keywords within bullets'
+  fonts:
+    - 'sans-serif throughout'
+    - 'oversized bold numerals for stat-cluster (largest text on the page)'
+    - 'bold white on navy for all banners/rails'
+    - 'bold blue inline spans within bullet sentences for keyword emphasis'
+  spacing_rhythm: 'dense but organized into clearly bordered dashed zones; each of the 4 lower/upper zones is self-contained'
+  icon_style: 'none — this page uses checkmarks, not pictogram icons'
+  chart_treatments: 'none (schematic diagrams only: pyramid, cycle) — no axis-based charts'
+candidate_block_schemas: []
+family_hints:
+  - 'Dashed rounded-rectangle container is the deck''s standard grouping device for a themed zone (seen again here for figures, pyramid, and each solutions card) — consistent with p002''s dashed-card convention.'
+  - 'Vertical rotated-label navy rail recurs 3x on this page alone as the zone-header idiom for lower-half content, distinct from the horizontal full-width banner used for ''Solutions'' and on p002.'
+quality_flags: []

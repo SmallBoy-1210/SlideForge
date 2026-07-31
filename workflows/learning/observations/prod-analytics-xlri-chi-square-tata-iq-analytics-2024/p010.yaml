@@ -1,0 +1,95 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p010
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 10
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Risk stratification analysis examining maximum delinquency rates across customer segments (first-time homebuyers, occupancy status, property types). Approach section shows 4-step grouping and combining workflow. Alteryx Pipelines section displays complex data transformation workflows with multiple parallel processing streams. Analysis Results for three variables section shows three Alteryx profile views with record counts and value distributions for each stratification variable. Findings establish riskiness patterns: first-time homebuyers have higher risk, second-home occupancy status correlates with higher risk, single-family property types show higher risk. Signals: risk segmentation analysis, profile-based comparison, multi-dimensional stratification.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem 7 title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the risk-stratification problem under investigation (bare topic label, no sub-clause).'
+    expected_content_type: 'single short headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered method (group by loan sequence for max delinquency, join origination files, convert datatype, group by variables and average) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: corrected from "framework-diagram-zone" to phase-row, consistent with p002-p009.'
+  - section_id: sec-alteryx-pipelines
+    section_name: 'Alteryx pipelines (two stacked workflows)'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half'
+    section_purpose: 'Show the two data-processing workflows used to derive max-delinquency-by-loan and the combined origination dataset, as methodological proof.'
+    expected_content_type: 'two stacked branching node-and-connector ETL canvas screenshots under one bold caption heading'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this "framework-diagram-zone"; corrected to evidence-block, consistent with the recurring Alteryx-screenshot treatment on p002/p003/p006/p008/p009 — the densest instance of this recurring element so far (2 pipelines, one with 4 parallel summarize branches).'
+  - section_id: sec-profile-panels
+    section_name: 'Three-variable Alteryx profile panels'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half'
+    section_purpose: 'Show the raw field profiles (value distributions, counts) for the first-time-homebuyer, occupancy-status, and property-type variables underlying the risk findings.'
+    expected_content_type: '3 side-by-side Alteryx "Profile" tool screenshots, each with a field list and value-count bars'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-risk-findings
+    section_name: 'Riskiness findings bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'State the three risk conclusions (first-time homebuyer, second-home occupancy, single-family property all correlate with higher riskiness).'
+    expected_content_type: '3-bullet list, one sentence each, parallel phrasing'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: short title; below: 4-chevron approach row; left-half: 2 stacked Alteryx pipeline screenshots; right-half: 3 Alteryx profile-panel screenshots; bottom-strip: 3-bullet risk findings + footer logos'
+  reading_flow: 'title -> approach chevrons -> pipelines (left) -> profile panels (right) -> bottom risk-finding bullets'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, findings box)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+  fonts:
+    - 'Bold green sans-serif for headings, consistent with earlier pages'
+    - 'Regular dark-grey/black sans-serif for bullets; native Alteryx UI font inside screenshots'
+  spacing_rhythm: 'Left/right half split for the two screenshot types, both with equal top alignment; unusually chart-free page (no native chart-zone) compared to most of the deck'
+  icon_style: 'Alteryx tool icons (browse/join/sum/search/DNA glyphs) appear only inside the screenshots'
+  chart_treatments: 'None on this page — the entire evidentiary load is carried by tool screenshots rather than native charts, unlike every other diagnosis page in this deck'
+candidate_block_schemas: []
+family_hints:
+  - 'Sixth and densest instance of the recurring Alteryx pipeline screenshot (after p002/p003/p006/p008/p009); this page also introduces the repeated 3-up Alteryx profile-panel layout seen singly on p008.'
+  - 'Only diagnosis page so far with zero native chart-zone content — worth flagging for synthesis as a valid diagnosis variant (screenshot-evidence-only) rather than an anomaly.'

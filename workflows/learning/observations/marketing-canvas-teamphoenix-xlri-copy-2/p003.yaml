@@ -1,0 +1,125 @@
+observation_id: obs.marketing-canvas-teamphoenix-xlri-copy-2.p003
+source_id: src.marketing-canvas-teamphoenix-xlri-copy-2
+page: 3
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.8
+  classified_by: haiku-pass1
+  rationale: 'Verified against the render. Titled ''AP Homes and beautifulhomes.com:
+    Existing Capabilities''. Top zone is a 2x5 matrix evaluating two entities (AP
+    Homes vs. beautifulhomes.com) across five customer-journey stages, with a capability-description
+    paragraph in each cell. Bottom zone reframes the finding as a lifecycle narrative
+    (''Asian Paints: Tapping the consumer and servicing over his lifetime'') illustrated
+    with four photo+caption stages linked by a horizontal arrow. Maps competitive
+    positioning across the journey; pass-1 classification and confidence stand.'
+sections:
+- section_id: sec-title
+  section_name: Slide title band
+  section_archetype: slide-title
+  parent_slide_archetype: competitive-landscape
+  relative_position: top-band
+  section_purpose: Names the two entities being compared and the lens (existing capabilities).
+  expected_content_type: single-line title text on a full-width red band
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-comparison-matrix
+  section_name: AP Homes vs. beautifulhomes.com capability matrix
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: competitive-landscape
+  relative_position: center, upper two-thirds
+  section_purpose: Evaluates the two entities' existing capabilities across every
+    stage of the customer journey.
+  expected_content_type: 5 column headers (Need Recognition, Information Search, Evaluation
+    of Alternatives, Purchase, Post-purchase Evaluation) x 2 row headers (AP Homes,
+    beautifulhomes.com), each of the 10 cells holding a capability-description paragraph
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Orientation is flipped from the taxonomy default: here the journey stages are
+    column headers (criteria) and the two entities are row headers (options), not
+    the reverse.'
+  - Column headers use the same navy/olive/green/red/black categorical color set seen
+    elsewhere in the deck.
+- section_id: sec-lifecycle-banner
+  section_name: Lifecycle reframe banner
+  section_archetype: key-message-banner
+  parent_slide_archetype: competitive-landscape
+  relative_position: mid-band
+  section_purpose: 'States the so-what that follows from the capability matrix: AP''s
+    opportunity to serve the customer across their whole lifetime.'
+  expected_content_type: single-line claim text on a full-width red band
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-lifecycle-timeline
+  section_name: Customer lifecycle progression
+  section_archetype: timeline-band
+  parent_slide_archetype: competitive-landscape
+  relative_position: bottom-band
+  section_purpose: Illustrates how AP can capture the same customer at successive
+    life stages, from student to multi-generational household.
+  expected_content_type: 4 photo+caption pairs (student pair, young married couple,
+    young family, extended family) connected by a single horizontal arrow indicating
+    progression over time
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Markers are stock photographs plus a caption paragraph rather than dated points;
+    the axis represents life-stage progression, not a calendar.
+- section_id: sec-logo-footer
+  section_name: Brand and institution logo lockups
+  section_archetype: logo-strip
+  parent_slide_archetype: competitive-landscape
+  relative_position: bottom-corners
+  section_purpose: Provides consistent AP and XLRI attribution.
+  expected_content_type: two small logo marks
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: Full-width red title band at top, over a 5-column x 2-row comparison matrix
+    (row labels 'AP Homes' and 'beautifulhomes.com' run vertically on the far left).
+    A second full-width red band beneath the matrix carries the lifecycle reframe
+    message. A bottom band holds 4 photo+caption pairs joined by a horizontal green
+    arrow. AP and XLRI logos sit in the bottom corners.
+  reading_flow: 'Top-to-bottom: title, then left-to-right across the journey-stage
+    columns for each entity row in turn, then the lifecycle banner, then left-to-right
+    along the bottom photo sequence following the green arrow.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'red title/message bands, approx #C00000'
+  - navy, olive/mustard, forest-green, red, and black column headers on the matrix
+    (same categorical set used for persona columns on p002)
+  - 'green progression arrow, approx #2E8B57'
+  - black text and borders on white cell fill
+  font_tendencies: Sans-serif throughout; bold white text on red/colored bands; regular
+    black body text in white cells.
+  spacing_rhythm: Thin black-bordered rectangular cells identical in treatment to
+    p002; consistent row/column sizing within the matrix.
+  icon_style: No pictographic icons in the matrix; the bottom band uses realistic
+    stock photography rather than icons.
+  chart_treatment: None — the comparison is expressed as a text matrix, not a chart.
+  background_motif: Same multicolor paint-splash border strip on the left/right edges
+    as p002.
+candidate_block_schemas:
+- 'entity-vs-criteria-matrix: row headers are entities, column headers are journey-stage
+  criteria, each cell a capability-description paragraph'
+- 'photo-caption-lifecycle-stage: stock photo + caption box, chained left-to-right
+  by a single block arrow'
+family_hints:
+- Reuses the exact navy/olive/green/red/black header color set seen on p002's persona
+  columns, now applied to journey-stage criteria — confirms this is a deck-wide categorical
+  color code rather than a persona- or matrix-specific choice
+- Two-banner structure (title band + secondary reframe band) within a single slide
+  is a recurring device for pivoting from analysis to so-what mid-slide
+- Same paint-splash border motif and thin black-bordered white cells as p002
+quality_flags:
+- duplicate-of:obs.marketing-asian-paints-canvas.p003

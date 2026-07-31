@@ -1,0 +1,106 @@
+observation_id: obs.marketing-itc-interrobang-2024.p016
+source_id: src.marketing-itc-interrobang-2024
+page: 16
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from solution-overview, consistent with p013-p015. Two phone frames (temple-selection list, slot-booking/payment form) with orange callout boxes explaining search behavior, listing logic, and the booking/payment flow. Continues the same screen-by-screen wireframe walkthrough.'
+sections:
+  - section_id: sec-title
+    section_name: 'Screen name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band'
+    section_purpose: 'Name the screens documented on this slide (topic label, not a claim).'
+    expected_content_type: 'short screen-name heading, e.g. ''TEMPLE SLOT BOOKING SCREEN'''
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold white text on full-width solid-orange band, identical chrome to the rest of the run; identical wording to p015''s title even though the screens shown differ — the banner labels the feature, not the individual screen.'
+  - section_id: sec-mockup-left
+    section_name: 'Temple selection screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column'
+    section_purpose: 'Show the temple-search-and-list screen for the previously chosen city (Pune), including a nearby-temples shortcut.'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''SELECTING THE TEMPLE SCREEN''; ''Temples Near Pune'' shortcut is red-outlined for emphasis.'
+  - section_id: sec-annotation-left
+    section_name: 'Temple selection callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column (right-side overlay)'
+    section_purpose: 'Explain the temple search field, the (currently 2-item) result list, and the nearby-temples shortcut.'
+    expected_content_type: '3 orange-bordered rectangular callout boxes with arrow leader lines, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'One callout explicitly notes a current content limitation (''Currently only two temples is listed'') — wireframe annotations double as build-status notes, not purely UI description.'
+  - section_id: sec-mockup-right
+    section_name: 'Slot booking / payment screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column'
+    section_purpose: 'Show the booking form (name, ticket count, date, time slot, price) and the Proceed to Pay action.'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''TEMPLE SLOT BOOKING SCREEN''; ''Proceed to Pay'' CTA rendered as a lock-icon + label button, not a plain solid button as on p014''s ''Show Match''.'
+  - section_id: sec-annotation-right
+    section_name: 'Slot booking callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column (left-side overlay)'
+    section_purpose: 'Explain that this form covers registering for Premium Darshan or booking Darshan slots before payment.'
+    expected_content_type: '1 orange-bordered callout box with arrow leader line, 2-3 sentences'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer, identical across the wireframe run.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (orange, screen-name title) / left-column (phone mockup + 3 callouts, red-boxed shortcut) / center gutter (vertical dashed rule + ''WIREFRAMES'' word, decorative) / right-column (phone mockup + 1 callout, lock-icon CTA) / bottom-strip (footer logo band)'
+  reading_flow: 'top title -> left mockup (temple selection) -> center divider -> right mockup (booking/payment)'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'chrome orange (top band, callout borders, CTA button)' }
+    - { hex: '#F5B921', name: 'yellow highlight fill on the ''Temples Near Pune'' shortcut row' }
+    - { hex: '#000000', name: 'heading/body black text' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+  font_tendencies: 'Bold sans-serif headings/captions consistent with the run; form labels inside screenshots are lighter-weight app content.'
+  spacing_rhythm: 'Same two-column device-frame grid with center gutter; right screen has notably more open/unused vertical space than left (fewer form fields than callouts would suggest), a content-density asymmetry worth flagging.'
+  icon_style: 'Small calendar/clock/lock glyphs are in-app iconography (screenshot content); deck-level icon vocabulary still limited to the top-right home glyph.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Yellow solid-fill highlight row (''Temples Near Pune'') is a new emphasis treatment distinct from both the orange callout border and the red single-element outline seen on p014/p015 — three different emphasis conventions now observed across the wireframe run.'
+quality_flags: []

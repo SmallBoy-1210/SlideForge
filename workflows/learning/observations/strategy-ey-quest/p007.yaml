@@ -1,0 +1,72 @@
+observation_id: obs.strategy-ey-quest.p007
+source_id: src.strategy-ey-quest
+page: 7
+slide_archetype: process
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Continuation of the backend technical-process explainer: colored route-segments now cover the entire base map (representing many superimposed single-frame detections), captioned "Superimposing 100/1K+ Images at a location" with a callout arrow pointing to a 24-tile thumbnail grid that visualizes the aggregation concept, plus a "Density of Vehicle Indicator" legend. Pure mechanism explanation.'
+  escalation_reason: 'REBUILT from render. Pass-1''s record previously stored at this page position actually described p008''s content ("colored route lines... High Density Zone... FINAL ROUTES legend") — part of the same page-index shift affecting p006-p010. Content below is verified directly against this page''s own render.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title + deck chrome'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Carry the shared sub-sequence title.'
+    expected_content_type: 'topic-label headline (identical text to p004-p006, p008)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+  - section_id: sec-superimposed-basemap
+    section_name: 'Fully-superimposed route-segment map'
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: 'left-two-thirds'
+    section_purpose: 'Show the base map once hundreds/thousands of single-frame detections have been superimposed into continuous colored route segments.'
+    expected_content_type: 'the shared road-grid map fully covered edge-to-edge with colored rectangular route segments'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-image-grid
+    section_name: '"Superimposing 1K+ images" thumbnail grid'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'top-right'
+    section_purpose: 'Illustrate the concept of aggregating a large number of individual satellite frames into the density map.'
+    expected_content_type: '4x6 grid of 24 identical-style map thumbnails, connected to the caption by a red curly-brace + arrow'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-density-legend
+    section_name: 'Density of Vehicle Indicator legend'
+    section_archetype: candidate:legend-key
+    parent_slide_archetype: process
+    relative_position: 'bottom-right'
+    section_purpose: 'Map each vehicle icon to its overlay color, as used in the density map.'
+    expected_content_type: '4-row icon + color-swatch legend under a "Density of Vehicle Indicator" heading'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos; left-two-thirds: fully color-covered base map; top-right: 24-tile thumbnail grid illustrating image aggregation; bottom-right: 4-row density legend.'
+  reading_flow: 'title, then left map (dominant), then right side top-to-bottom: thumbnail-grid concept illustration followed by the legend.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#ED1C24 (Auto)'
+    - '#6A3FA0 (Bus)'
+    - '#29ABE2 (E-Rickshaw)'
+    - '#CDEFF5 (Van)'
+  fonts: 'sans-serif; bold red caption text for the "superimposing" callout.'
+  spacing_rhythm: 'left map fills roughly two-thirds width; right side splits into an upper thumbnail-grid block and a lower legend block.'
+  icon_style: 'flat vehicle icon per legend row paired with a color swatch; thumbnail grid uses miniature copies of the same illustrated base map.'
+  chart_treatments: 'none.'
+candidate_block_schemas:
+  - 'Thumbnail-grid "many images superimposed" concept diagram: N identical-style map thumbnails arranged in a grid, connected by a curly-brace + arrow to a single caption, to visualize data-aggregation scale.'
+family_hints:
+  - 'Third step of the 4-slide technical sub-sequence (p005-p008); overlay density increases from bounding boxes (p005) to color blocks (p006) to full coverage (this page) to final routes (p008).'
+quality_flags:
+  - pass1-content-mismatch-corrected

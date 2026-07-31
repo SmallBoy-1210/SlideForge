@@ -1,0 +1,77 @@
+observation_id: obs.marketing-drl-ac-dc.p011
+source_id: src.marketing-drl-ac-dc
+page: 11
+slide_archetype: 'conclusion'
+classification:
+  classified_by: 'haiku-pass1'
+  confidence: 0.96
+  rationale: 'Full-bleed closing slide: campaign wordmark, bold "THANK YOU!" line, decorative hero illustration, and campaign hashtag, with no argument/data content -- a clean deck-closer match.'
+
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Campaign wordmark'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'left-third'
+    section_purpose: 'Restates the campaign/deck name ("Destination Dr. Reddy''s") as the closing identity anchor.'
+    expected_content_type: 'large two-line stylized wordmark text'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'House logo mark above it is decorative brand furniture, attached to this zone rather than an independent section.'
+  - section_id: 'sec-thankyou'
+    section_name: 'Thank-you closing line'
+    section_archetype: 'next-step-callout'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'left-third'
+    section_purpose: 'Signals the end of the presentation and cues the audience toward questions/discussion.'
+    expected_content_type: 'short bold uppercase closing line ("THANK YOU!")'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'No explicit call-to-action verb is present; classified as the closing-prompt variant of next-step-callout rather than executive-takeaway since it carries no recap/summary content.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Telescope illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'right-two-thirds'
+    section_purpose: 'Provides thematic/tonal closing imagery (a figure looking ahead through a telescope) reinforcing a forward-looking, aspirational note; carries no data or labels.'
+    expected_content_type: 'large flat-vector illustration with decorative supporting graphics (paper scrolls, ID-card motifs)'
+    visual_priority: 1
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Campaign hashtag ("#GoodHealthCantWait") in the top-right corner is a small decorative brand tag attached to this zone, not a separate section.'
+      - 'Illustration style (thick black outline, flat color fills, neon accent circle) matches the cover/title-slide hero treatment noted in family_hints -- likely the same block reused open/close.'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'full-bleed deep-purple background with radial swirl texture; top-left: house logo; left third: campaign wordmark stacked above bold "THANK YOU!" line; top-right: campaign hashtag; right two-thirds: large hero illustration of a tuxedoed figure looking through a telescope against a neon-green circular backdrop, with decorative paper-scroll/ID-card graphics bleeding off the bottom edge.'
+  reading_flow: 'top-left logo, then down to wordmark and "THANK YOU!" on the left, with the eye drawn right to the large hero illustration; hashtag read last, top-right.'
+  density: 'sparse'
+
+token_readings:
+  dominant_colors:
+    - 'deep violet-purple full-bleed background with darker radial swirl texture, approx #5B2A99'
+    - 'neon lime-green accent circle behind the figure, approx #D4F03B'
+    - 'pink/magenta figure suit, approx #F0568C'
+    - 'cyan phone-screen accent, approx #00AEEF'
+    - 'white text and linework throughout'
+  fonts:
+    - 'bold rounded sans-serif for the wordmark with a subtle light-blue outline/drop-shadow'
+    - 'bold condensed sans-serif uppercase for "THANK YOU!"'
+    - 'smaller bold sans-serif for the campaign hashtag'
+  spacing_rhythm: 'asymmetric full-bleed composition, not grid-based -- left third reserved for text, illustration dominates and bleeds off the right and bottom edges'
+  icon_style: 'not icon-based; single large flat-vector character illustration with thick black outlines, matching a modern editorial-illustration style'
+  chart_treatments: 'none'
+
+candidate_block_schemas:
+  - 'full-bleed-hero-closer: dark brand-color background, wordmark + short closing line on one side, large decorative character illustration on the other -- likely mirrors the deck''s title/cover slide'
+
+family_hints:
+  - 'Purple full-bleed background with neon-accent hero illustration is a visually distinct family from the white-background, purple-bordered-card style used on pp8-10/12-13 -- suggests this deck uses one "bookend" family for cover/close and a separate "content" family for body slides.'
+  - 'Flat-vector illustration style (thick outlines, limited flat palette) is unique to this page among pp8-13; worth checking against p1 (title slide) for a matching hero-visual block.'
+
+quality_flags: []

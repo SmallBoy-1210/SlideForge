@@ -1,0 +1,67 @@
+observation_id: obs.strategy-ey-quest.p013
+source_id: src.strategy-ey-quest
+page: 13
+slide_archetype: section-divider
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: Appendix divider/section opener. Large yellow APPENDIX label with blue
+    chevron separator. Sparse content, minimal design care. Signals transition to
+    dense backup materials section. Clear appendix archetype indicator.
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26
+    boundary rule: a bare APPENDIX/ANNEXURE card carries no backup material and is
+    structurally a divider. See docs/slide-archetype-taxonomy.md.'
+  sonnet_pass2_verification: 'Confirmed against render (2026-07-27): the entire canvas is blank white except a small persistent header band (deck wordmark + sponsor logo + rule line) and a single centered yellow "APPENDIX" chip with a downward chevron beneath it. No table, figure, or backup data of any kind is present — the boundary-rule reclassification to section-divider is correct as stored; no further disagreement.'
+sections:
+  - section_id: sec-deck-header-band
+    section_name: 'Deck wordmark + sponsor logo header band'
+    section_archetype: logo-strip
+    parent_slide_archetype: section-divider
+    relative_position: 'top-band'
+    section_purpose: 'Persistent deck chrome branding the slide with the deck name and sponsoring firm, independent of the divider''s own message.'
+    expected_content_type: '"Quest EY" wordmark (top-left) + "EY Parthenon" logo (top-right), separated by a thin full-width rule line'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'Two marks in opposite top corners plus a connecting rule line matches blk.dual-logo-header.001 anatomy exactly; the same header band is already linked to this block on p009''s slide-title section, corroborating it as persistent deck chrome rather than a one-off.'
+      - 'A matching thin rule line also runs along the bottom edge of the slide, bookending the otherwise-blank canvas.'
+  - section_id: sec-divider-title
+    section_name: 'APPENDIX chip + chevron'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: 'center'
+    section_purpose: 'State the single word "APPENDIX" as the entire content of the slide, marking the deck''s transition into backup material.'
+    expected_content_type: 'single-word bold label inside a solid yellow chip, ≤ 2 words'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    section_specific_rules:
+      - 'Solid yellow fill + bold black centered short label matches blk.section-header-chip.001''s anatomy (chip idiom), here scaled up to be the divider''s sole focal content rather than a zone label.'
+      - 'A small downward-pointing blue chevron sits directly beneath the chip as a decorative pointer reinforcing "what follows" — attached to this section per the taxonomy''s decorative-element rule rather than made its own section; distinct from blk.chevron-nav-strip.001 (a single directional glyph, not a multi-segment wayfinding row).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: deck wordmark (top-left) + sponsor logo (top-right) + full-width rule line; center: yellow APPENDIX chip with downward chevron beneath; bottom edge: matching rule line. Remainder of canvas fully blank white.'
+  reading_flow: 'top header band read first as persistent chrome, then the eye is drawn to the centered APPENDIX chip; the chevron beneath reinforces a downward/forward reading direction into the next section.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#FFC72C (yellow chip fill)'
+    - '#000000 (black chip text)'
+    - '#1C75BC (blue rule lines + chevron)'
+    - '#231F20 (dark grey "Quest EY" wordmark text)'
+  fonts: 'sans-serif throughout; bold heavy-weight chip label and wordmark, no serif or script anywhere observed.'
+  spacing_rhythm: 'extremely sparse — a single centered chip with generous whitespace above and below; the header/footer rule lines are the only fixed structural elements.'
+  icon_style: 'single chevron glyph as the only iconographic element; no other icons or imagery.'
+  chart_treatments: 'none.'
+candidate_block_schemas: []
+family_hints:
+  - 'The yellow solid-fill chip (#FFC72C fill, black bold text) matches the chevron-header chip style already flagged in p009''s family_hints as reused from the p004-p008 process-step sub-sequence — same chip idiom, here scaled up to fill an entire divider slide.'
+  - 'Persistent header band (wordmark + sponsor logo + rule line) appears identical to the one linked on p009, suggesting it is fixed deck chrome present on every content/divider slide in this deck (not present on the bookend title/closer slides, which use the full-bleed photographic template instead).'
+quality_flags:
+  - 'sparse'
+  - 'appendix-divider-boundary'

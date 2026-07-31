@@ -1,0 +1,95 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p014
+source_id: src.finance-exchequer-iima-netmeds
+page: 14
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  rationale: 'Title ''CRITICAL SUCCESS FACTORS – PRELIMINARY CHECKS'', two-column layout:
+    left lists four numbered preliminary-check questions, right supplies matched
+    observations/findings with pass/partial checkmarks. Validates Netmeds against
+    the preliminary-checks pillar from p13 — diagnosis archetype confirmed on review.'
+coarse_sections:
+- 'header: key-message-banner'
+- 'checks-left: supporting-rationale'
+- 'observations-right: evidence-block'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows current position in the 7-part deck flow, brand mark top-right.'
+  expected_content_type: '7 chevron labels + tri-colour underline + logo badge'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-title-banner
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Names the slide as the preliminary-checks sub-analysis of the Critical Success Factors framework.'
+  expected_content_type: 'title phrase, white on teal band'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-checks-column
+  section_name: 'Preliminary checks list'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: left-half
+  section_purpose: 'Enumerates the four preliminary diagnostic questions (from p13''s framework) used to vet whether Netmeds qualifies as a platform play.'
+  expected_content_type: '4 numbered question statements, each in a light-grey rounded pill, with a dark circular number badge to its left'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Fixed 4 rows carried over verbatim from the p13 ''Preliminary Checks'' column.'
+- section_id: sec-check-icons
+  section_name: 'Pass/partial indicators'
+  section_archetype: annotation-layer
+  parent_slide_archetype: diagnosis
+  relative_position: thin center column, between the two main columns
+  section_purpose: 'Visually marks whether each preliminary check is fully or partially satisfied by Netmeds.'
+  expected_content_type: 'small square outline icon with a checkmark, colour-coded (green = satisfied, amber/orange = partial)'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Rows 1-3 use a green checkmark; row 4 uses an amber checkmark — colour appears to encode confidence/degree of fit, not a binary pass/fail.'
+- section_id: sec-observations-column
+  section_name: 'Observations / evidence'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: right-half
+  section_purpose: 'Supplies the evidentiary finding that answers each preliminary check for Netmeds specifically.'
+  expected_content_type: '4 rounded-rectangle text findings, one-to-one with the checks column'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Row 3''s text (demand-side/supply-side value proposition) renders with a visible strikethrough in this deck — likely a leftover edit mark rather than an intentional design treatment; flagged for downstream review.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; below: title banner; body: two-column table (Preliminary Checks | Observations) each with its own teal sub-header, 4 aligned rows, small checkmark icon column between them.'
+  reading_flow: 'top-to-bottom through the title, then row-by-row left (question) → center (check icon) → right (observation)'
+  density: moderate-dense
+token_readings:
+  dominant_colors:
+  - 'title banner / column sub-headers teal: approx #2C9C93'
+  - 'question pill fill: light grey approx #EDEDED'
+  - 'observation box outline: teal approx #2FAFA6, white fill'
+  - 'number badge: dark teal approx #1D6E68'
+  - 'check icon: green approx #3FA65C, amber approx #F2B705'
+  font_tendencies: 'sans-serif throughout, consistent with p13; number badges in white bold digits'
+  spacing_rhythm: 'evenly spaced 4-row grid with a thin divider line under each column header'
+  icon_style: 'flat outline square checkmark icons, two-colour coded'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'numbered-question + paired-evidence-card row: circular number badge, grey question pill, colour-coded check icon, bordered observation card — repeated 4x'
+family_hints:
+- 'same teal/cyan two-tone palette and title-banner treatment as p13'
+- 'numbered-badge list pattern reused from p13''s framework sub-items'
+quality_flags:
+- 'strikethrough-text-artifact-row-3'

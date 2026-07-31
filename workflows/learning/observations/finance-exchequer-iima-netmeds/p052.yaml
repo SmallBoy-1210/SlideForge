@@ -1,0 +1,104 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p052
+source_id: src.finance-exchequer-iima-netmeds
+page: 52
+slide_archetype: process
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  note: 'Choice Consequence Model; flowchart showing causal relationships between
+    business choices and outcomes'
+  rationale: 'Confirmed via render: a free-form node-link diagram chaining green
+    ''Choice'' boxes to grey ''Consequence'' ellipses via blue arrows, funnelling
+    toward a small set of hub outcomes (More customers, Faster delivery, Bigger
+    choice pool). This is a mechanism/causal-flow explanation, not a plan with owners/dates,
+    so process is the right fit; agree with pass-1.'
+sections:
+- section_id: sec-deck-nav
+  section_name: 'Deck navigation breadcrumb + progress bar'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: process
+  relative_position: top-band
+  section_purpose: 'Shows deck-wide progress via chevron breadcrumb and tri-color
+    progress bar.'
+  expected_content_type: 'chevron strip of 7 section names + tri-color progress
+    bar + small corner logo'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-slide-title
+  section_name: 'Business Model - Choice Consequence Model banner'
+  section_archetype: slide-title
+  parent_slide_archetype: process
+  relative_position: top-band
+  section_purpose: 'Names the framework/mechanism being illustrated.'
+  expected_content_type: 'single-line heading text'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-causal-network
+  section_name: 'Choice-to-consequence node-link diagram'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: process
+  relative_position: body-full
+  section_purpose: 'Traces how each business choice (offering/capability) causally
+    produces one or more consequences, chaining through intermediate consequences
+    until it funnels into top-level outcomes.'
+  expected_content_type: 'network of ~8 choice boxes and ~9 consequence ellipses
+    connected by directional arrows'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Node shape encodes node type: rounded rectangle = Choice (a lever the business
+    controls), ellipse = Consequence (a resulting outcome); arrows always point
+    from Choice or lower-order Consequence toward a higher-order Consequence.'
+- section_id: sec-legend
+  section_name: 'Choice/Consequence legend key'
+  section_archetype: annotation-layer
+  parent_slide_archetype: process
+  relative_position: top-right
+  section_purpose: 'Defines the two node-shape/color conventions used in the diagram
+    so the reader can decode it without a caption.'
+  expected_content_type: 'small bordered box with 2 miniature shape samples + labels
+    (Consequence, Choice)'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'row 1: deck-nav chevron strip + progress bar + logo, with a small legend
+    box tucked directly below the logo; row 2: teal slide-title banner; body: free-form
+    network diagram spanning the full remaining canvas, choice boxes on the outer
+    edges connected inward via curved blue arrows to consequence ellipses that funnel
+    toward 2-3 hub nodes in the upper-middle.'
+  reading_flow: 'non-linear; eye is drawn outward-in, following arrows from peripheral
+    green Choice boxes through intermediate grey Consequence ellipses toward the
+    central/upper hub nodes.'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#1E9C98 (teal banner fill)'
+  - '#D9D9D9 (grey Consequence ellipses)'
+  - '#CFEEE7 (pale mint-green Choice rectangles)'
+  - '#3AA9DC (blue connector arrows)'
+  - '#1B1B1B (dark node label text)'
+  font_tendencies: 'sans-serif, medium weight, centered text inside every node;
+    no bold/italic contrast used to differentiate node types (shape/color carries
+    that distinction instead).'
+  spacing_rhythm: 'irregular but evenly distributed node placement with generous
+    whitespace between shapes; connector arrows are curved/elbowed rather than straight
+    lines.'
+  icon_style: 'none; plain geometric shapes only'
+  chart_treatments: 'not applicable - causal node-link diagram, not a chart'
+candidate_block_schemas:
+- 'choice-consequence-node-pair: a rounded rectangle (Choice/lever) connected by
+  a directional arrow to a grey ellipse (Consequence/outcome), chained repeatedly
+  to build a multi-hop causal network'
+- 'diagram-legend-key: small bordered box pairing a miniature shape sample with
+  its label, placed in a page corner'
+family_hints:
+- 'grey/mint/blue causal-network palette is distinct from the teal/gold BMC canvas
+  pages immediately preceding it'
+- 'free-form diagram (no table borders) contrasts with the bordered-table treatment
+  used on p049-051 and p055-058'
+quality_flags: []

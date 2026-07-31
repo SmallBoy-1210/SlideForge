@@ -1,0 +1,126 @@
+observation_id: obs.marketing-drl-ac-dc.p007
+source_id: src.marketing-drl-ac-dc
+page: 7
+slide_archetype: risk-mitigation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.6
+  secondary_archetype: financial-projection
+  rationale: 'Pass-1 labeled this "diagnosis/recommendation" hybrid (0.75) with sections top:key-message-banner / center-left:chart-zone / center-right:stat-cluster / right:risk-mitigation-box. None of those match: there is no chart, no independent title/banner text at all on this page (only the logos and the still-active "Market Entry Strategy" nav tab), and the "stat cluster" is actually a worked-calculation financial table. This is a genuine hybrid: a "Risk Factors" list plus a numbered "Trade Offs and Considerations" list (2 risk-mitigation-box instances, the taxonomy''s explicit repeated signal for risk-mitigation) sit alongside a dominant, detailed WCC/revenue/profit table with an assumption footnote (financial-projection''s typical evidence+assumption-note signals). Visual weight and thematic weight are split close to evenly between the two readings and neither typical-section profile is fully satisfied on its own.'
+  escalation_reason: 'True hybrid between risk-mitigation and financial-projection with confidence below the 0.70 usable threshold - escalating per the confidence rubric rather than picking a primary unilaterally. Orchestrator should also confirm whether "Market Entry Strategy" (the deck''s own tab name, spanning this page and p006) warrants a candidate slide-archetype of its own, since neither p006 nor p007 maps cleanly onto a single existing archetype.'
+sections:
+- section_id: sec-brand-header
+  section_name: 'Sponsor + campaign logo strip'
+  section_archetype: logo-strip
+  parent_slide_archetype: risk-mitigation
+  relative_position: 'top-band'
+  section_purpose: 'Brand the page with the sponsor logo and the deck''s own wordmark.'
+  expected_content_type: 'two logo/wordmark marks'
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'No independent slide-title text renders on this page - only the logos and the nav-tab strip appear in the header zone.'
+- section_id: sec-nav-tabs
+  section_name: 'Deck section tab strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: risk-mitigation
+  relative_position: 'top-band, below header'
+  section_purpose: 'Show where this slide sits among the deck''s seven named sections; on this page it is the only topic marker present, since there is no separate title text.'
+  expected_content_type: '7 short section labels, one highlighted'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Still shows "Market Entry Strategy" active, identical to p006 - this page is a second, title-less continuation slide of that same section.'
+- section_id: sec-wcc-financial-table
+  section_name: 'Working-capital-cycle worked-calculation table'
+  section_archetype: evidence-block
+  parent_slide_archetype: risk-mitigation
+  relative_position: 'left column, full height'
+  section_purpose: 'Walk through the arithmetic that converts the expansion revenue figure into a working-capital-cycle saving.'
+  expected_content_type: '8-row x 3-column data table with one highlighted row and inline formula notes'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Notes column shows the literal formula (e.g. "=Revenue*66.67%", "=COGS/365") rather than prose - a worked-calculation convention not seen on p003/p004/p006''s tables.'
+  - 'The highlighted "current" row (WCC for 89 days) anchors the three WCC-day scenarios below it (75/60/40 days) as deltas against it.'
+- section_id: sec-risk-factors
+  section_name: 'Risk factors list'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: risk-mitigation
+  relative_position: 'center column, upper-half'
+  section_purpose: 'Name the operational risks attached to the recommended (Outsourced/Alliance) entry model.'
+  expected_content_type: 'icon + 5-item bullet list, no headline claim, mitigation-less variant'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-model-benefit-callouts
+  section_name: 'Working-capital benefit mechanisms'
+  section_archetype: insight-card
+  parent_slide_archetype: risk-mitigation
+  relative_position: 'right column, full height'
+  section_purpose: 'Explain the mechanisms by which the recommended entry model frees up working capital.'
+  expected_content_type: 'icon + 1-2 sentence paragraph, x4'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-tradeoffs-numbered-list
+  section_name: 'Trade-offs and considerations list'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: risk-mitigation
+  relative_position: 'bottom band, full width'
+  section_purpose: 'Weigh the recommended model''s trade-offs and prescribe a follow-on diversification action once the entry model is established.'
+  expected_content_type: 'numbered list, 3 items, 1-3 sentences each'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Item 3 pairs a risk with an explicit mitigation ("recommended to diversify into a partner or hybrid model...soon after a foothold is established") - the fullest risk-to-mitigation pairing seen in this batch, and the strongest single signal for the risk-mitigation archetype.'
+- section_id: sec-calc-source-footnote
+  section_name: 'Revenue-figure source footnote'
+  section_archetype: assumption-note
+  parent_slide_archetype: risk-mitigation
+  relative_position: 'bottom-left corner'
+  section_purpose: 'Trace the $153.72M revenue figure back to its source calculation on an earlier slide.'
+  expected_content_type: 'one italic footnote line'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen (3000x1688px render)'
+  zone_map: 'Top: logo (L) / wordmark (R), no independent title text; nav-tab strip still shows "Market Entry Strategy" active. Body: left column (~35% width) = WCC/revenue/profit table with one highlighted row; center column (~15%) = gauge icon + "Risk Factors" list, capped by a "Trade-offs and Considerations" header chip; right column (~35%) = 4 stacked icon+paragraph callouts. Bottom band = numbered 1-3 trade-offs list. Tiny footnote at the very bottom-left.'
+  reading_flow: 'Left table read top-to-bottom first (revenue -> profit -> WCC-day scenarios); risk factors and benefit callouts read in parallel center/right; resolves in the bottom numbered trade-offs list.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '~#5B3A9E purple table header row'
+  - '~#7B4FC0 solid-purple highlighted "current" row'
+  - '~#FFFFFF white table body / canvas'
+  - '~#E8A33D orange/gold icon accents (gauge dial, risk bullets, all 4 benefit-callout icons)'
+  font_tendencies: 'Bold sans table headers and the highlighted-row label; regular sans body text throughout the risk list, callouts, and trade-offs list.'
+  spacing_rhythm: 'Three-column macro-grid (table / narrow risk column / callout column) with a full-width band closing the bottom - similar overall rhythm to p006''s tri-band composition.'
+  icon_style: 'Flat orange/gold line icons used uniformly across both the risk list and the benefit callouts on this page - unlike p003''s pink/green/orange category-coding, here one accent color spans multiple section types, suggesting the color may track the active nav-tab section rather than content category.'
+  chart_treatments: 'None - all quantitative content is a plain data table.'
+candidate_block_schemas:
+- 'Worked-calculation table with inline formula notes and one highlighted "current" row'
+- 'Icon + bullet risk-factor list (no headline)'
+- 'Icon + paragraph benefit-callout, repeated 4x'
+- 'Numbered risk/mitigation trade-offs list (1-3), with the final item pairing risk and mitigation explicitly'
+family_hints:
+- 'This page and p006 share the same active nav tab ("Market Entry Strategy") and the same orange icon accent - together they read as a two-slide sub-section, distinct in accent color from the pink/green-coded p002/p003 pages.'
+- 'Absence of a title text on this page (only logos + nav tab) is a layout deviation from every other content page in this batch and should be checked against other "Market Entry Strategy"-tab pages elsewhere in the deck to see if it is a consistent continuation-slide convention or a one-off omission.'
+quality_flags:
+- pass1-content-mismatch-corrected
+- hybrid-slide
+- no-independent-slide-title
+- escalate-to-orchestrator

@@ -1,0 +1,105 @@
+observation_id: obs.marketing-p-g-peakathon.p008
+source_id: src.marketing-p-g-peakathon
+page: 8
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Research findings slide ''Consumer Insights'' presenting primary research data on demographics, purchase behavior, awareness/switching behavior, and purchase decision triggers. Multiple bar/pie/donut charts stratified by customer segment (Trendsetters vs Nurturers). Presents an as-is consumer landscape with evidence-based insights supporting strategic positioning. Render-verified 2026-07-26 by sonnet-pass2 extraction; slide-archetype agreed, no change.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Names the slide''s topic (''Consumer Insights'') with no claim sentence attached.'
+    expected_content_type: 'short bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 recorded this zone as key-message-banner; corrected to slide-title because the text is a bare topic label with no claim.'
+  - section_id: sec-demographics-chart
+    section_name: 'Demographics and purchase-behavior charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: upper-left
+    section_purpose: 'Shows respondent gender/urban-rural mix and preferred purchase channels.'
+    expected_content_type: 'gender-ratio pictogram + stacked bar (urban/rural) + pie chart (online/offline/kirana)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Boxed with a bold italic ''Q: Demographics & Purchase behavior'' header, thin navy rule border.'
+  - section_id: sec-awareness-chart
+    section_name: 'Awareness and switching-behavior charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: upper-right
+    section_purpose: 'Shows how often respondents switch shampoo brands and how Herbal Essences'' awareness compares to competitors.'
+    expected_content_type: 'donut chart (frequency of switching) + brand-awareness bar chart, 8 brands'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Herbal Essences'' own bar is rendered gold while all competitor bars are navy, singling it out.'
+  - section_id: sec-purchase-triggers-comparison
+    section_name: 'Purchase-trigger ranking by segment'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: middle-band
+    section_purpose: 'Ranks the top purchase triggers separately for Trendsetters and Nurturers to justify differentiated messaging.'
+    expected_content_type: 'two same-scale horizontal bar charts, one per segment, 6 trigger categories each'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Boxed with a bold italic ''Q: What triggers your shampoo purchase decision?'' header spanning both charts.'
+      - 'Top-ranked bars per segment are highlighted gold; remaining bars navy.'
+  - section_id: sec-perception-effectiveness
+    section_name: 'Natural-product perception and channel-effectiveness charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-band
+    section_purpose: 'Captures perception of natural hair-care products and rates marketing-channel effectiveness by segment.'
+    expected_content_type: 'small bar chart (perception adjectives) + grouped bar chart (12 channels x 2 segments)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Boxed with a bold italic ''Q: What is your perception...'' header spanning both charts.'
+      - 'One gold-highlighted bar per segment marks its top-rated channel (E-Comm Platforms / Personalized Suggestions for Trendsetters, In-Store Demonstrations / Salon Trials for Nurturers).'
+  - section_id: sec-source-footnote
+    section_name: 'Source citation line'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-strip
+    section_purpose: 'Cites the survey sample size backing all charts on the slide.'
+    expected_content_type: 'tiny text line'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: plain title | 4 stacked thin-rule-bordered ''Q:'' blocks: (1) demographics+awareness side by side, (2) purchase-trigger segment-pair bar charts, (3) perception + channel-effectiveness charts | footer: source line; faint diagonal hatching decoration along the very bottom edge'
+  reading_flow: 'top-down through 4 stacked question blocks, left-to-right within each two-column block'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#14284f navy (chart series, borders)'
+    - '#f2b90c gold (single highlighted bar/segment per chart)'
+    - '#ffffff white background'
+  fonts: 'sans-serif; bold italic ''Q:'' prompts, small chart axis labels'
+  spacing_rhythm: 'dense grid of thin-rule-bordered boxes, minimal padding between charts'
+  icon_style: 'simple line pictograms (male/female figures) for the demographic ratio'
+  chart_treatments: 'mix of stacked bar, pie, donut, and grouped horizontal/vertical bar charts sharing a navy-primary/gold-highlight two-tone convention; one bar or segment per chart is gold-highlighted to flag the standout data point'
+candidate_block_schemas:
+  - 'boxed-question-header: thin-rule bordered box with an italic bold ''Q: ...'' prompt sitting above its answering chart(s)'
+  - 'segment-comparison-bar-pair: two same-scale horizontal bar charts placed side by side, one per customer segment, for direct comparison'
+  - 'single-highlight-color-convention: one bar/segment rendered in gold against an otherwise all-navy chart to flag the standout data point'
+family_hints:
+  - 'gold-highlight-one-data-point convention also appears in the p002 stat/icon row (75% ring) and the pie/donut charts on p004-p006, suggesting a deck-wide emphasis convention'
+  - 'Trendsetters/Nurturers segment split structures this slide the same way it structures p002, indicating segment-pair comparison is a recurring compositional pattern for this deck'
+quality_flags:
+  - pass1-content-mismatch-corrected

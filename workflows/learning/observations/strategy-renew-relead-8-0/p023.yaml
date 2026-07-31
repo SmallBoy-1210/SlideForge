@@ -1,0 +1,108 @@
+observation_id: obs.strategy-renew-relead-8-0.p023
+source_id: src.strategy-renew-relead-8-0
+page: 23
+slide_archetype: appendix
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: kpi-dashboard
+  rationale: 'Disagrees with pass-1 (kpi-dashboard, 0.85). Both maps and the KPI
+    panel use a navy-blue corporate palette that matches neither the case team''s
+    own green/teal chrome (p012-p014, p020, p021-left) nor any prior appendix
+    page''s foreign brand - most consistent with a page lifted directly from
+    ReNew''s own real investor-relations collateral (a company fact sheet), reused
+    as closing backup evidence of the client''s existing scale. That register
+    match, plus its position as the deck''s final appendix page, keeps appendix as
+    primary; the content itself (big operating-capacity and financial figures) is
+    still a clean kpi-dashboard match, kept as secondary.'
+coarse_sections: []
+sections:
+  - section_id: sec-left-map
+    section_name: 'ReNew state-wise portfolio map'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: left-half
+    section_purpose: 'Evidences ReNew''s existing renewable portfolio scale, state by state, as company-context backup material.'
+    expected_content_type: 'India map with green-shaded states, dotted leader-lines to state names + commissioned/committed MW figures, a resource-type icon legend, and rolled-up capacity totals'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Heading in the bottom-left ("Our Global Pr...") is cropped by the slide edge in the render - likely "Our Global Presence"; recorded as observed, not inferred from text extraction.'
+      - 'Strong pin-marker-map match: base region outline, category icon legend (Solar/Wind/Hydro/Solar Module/Solar Cell), commissioned-vs-committed color legend, and a totals index below the map.'
+  - section_id: sec-right-header
+    section_name: 'India''s largest and fastest growing RE Portfolio banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: appendix
+    relative_position: top-right
+    section_purpose: 'Asserts a superlative claim about ReNew''s market position as the frame for the KPI panel beneath it.'
+    expected_content_type: 'full-width navy banner, bold white claim sentence'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Navy-blue fill, not this deck''s established dark-green chip hue - a distinct (likely borrowed) chrome system from the rest of the deck.'
+  - section_id: sec-right-map
+    section_name: 'Asset-location map with capacity pins'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center-right
+    section_purpose: 'Locates ReNew''s solar, wind, and hybrid assets and head office across India as supporting evidence for the portfolio claim.'
+    expected_content_type: 'India map, green-shaded operational states, colored pin markers (Solar/Wind/Hybrid) + a star for Head Office & ENOC, with a swatch legend'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Second pin-marker-map instance on the same slide (paired with sec-left-map) - both maps together form a state-portfolio / asset-location pairing convention worth tracking as a family pattern.'
+  - section_id: sec-kpi-stats
+    section_name: 'Headline KPI callouts'
+    section_archetype: stat-cluster
+    parent_slide_archetype: appendix
+    relative_position: right-third
+    section_purpose: 'States ReNew''s headline scale and financial metrics as the slide''s core evidence.'
+    expected_content_type: '5 stacked rectangular callout boxes, each a bold oversized figure + caption (14.2 GW / 28.0 Bn units / Rs8,818 Cr / 37% CAGR / 5.1x)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'blk.stat-ring-badge.001 considered and rejected: figures sit in plain bordered rectangles, not ring/circle badges - no round outline anywhere in this cluster, so the ring anatomy does not apply.'
+  - section_id: sec-gujarat-rajasthan-callout
+    section_name: 'Gujarat and Rajasthan development callout'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: bottom-center
+    section_purpose: 'Highlights the two resource-rich states carrying the largest operational capacity, drilling into the map above it.'
+    expected_content_type: 'bordered callout box with a bold claim line + a 2-column mini-table (Gujarat 5.4 GW, Rajasthan 5.0 GW operational)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Connected to the map above by a right-angle leader line pointing at the Gujarat/Rajasthan region - an annotation-layer connector attached to this section rather than broken out separately.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left half: state-portfolio map with legend and totals (title cropped at bottom edge). right half: navy claim banner over an asset-location map with pin legend, a KPI stat column on the far right, and a drill-down callout with leader line at bottom-center.'
+  reading_flow: 'left map read independently; right half reads top (claim) to map to KPI column, with the bottom callout as a final drill-down'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B3A6B', name: 'navy blue (right-panel banner, pin markers)', approx: true }
+    - { hex: '#8FCB6B', name: 'green (operational/commissioned state shading, both maps)', approx: true }
+    - { hex: '#0C6B3A', name: 'dark green (committed-capacity legend dot, left map)', approx: true }
+    - { hex: '#F2C230', name: 'gold star (Head Office & ENOC marker)', approx: true }
+  font_tendencies: 'bold sans-serif for all headline figures and the claim banner; regular weight for state labels and captions - a clean, dense corporate-IR-deck typographic system distinct from the team''s own deck fonts'
+  spacing_rhythm: 'left map dense with leader-line labels radiating outward; right half stacked in a tight 3-column arrangement (map / KPI column) with little breathing room'
+  icon_style: 'small flat monochrome resource-type pictograms (solar panel, wind turbine, hydro drop, module, cell) on the left map; simple colored pin/dot + star markers on the right map'
+  chart_treatments: 'none - all quantification is map annotation or stat-callout text, no charts'
+candidate_block_schemas: []
+family_hints:
+  - 'paired India maps (state-portfolio + asset-location) echo the Gujarat/Maharashtra paired-map convention on p018 - a recurring "two maps side by side" habit across this deck''s backup section'
+  - 'navy-blue corporate palette appears only on this final page, distinct from every other hue system seen in the deck - most likely reused verbatim from ReNew''s own investor collateral rather than styled by the case team'
+quality_flags: []

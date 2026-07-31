@@ -1,0 +1,106 @@
+observation_id: obs.marketing-itc-interrobang-2024.p018
+source_id: src.marketing-itc-interrobang-2024
+page: 18
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from solution-overview, consistent with p013-p017. Two device/screen frames (Mandir product picklist inside a phone bezel; AR result photo with pointer-line callouts) explaining specific features. Continues the same screen-by-screen wireframe walkthrough, closing out the app-feature run that started at p013.'
+sections:
+  - section_id: sec-title
+    section_name: 'Screen name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band'
+    section_purpose: 'Name the feature documented on this slide (topic label, not a claim).'
+    expected_content_type: 'short screen-name heading, e.g. ''TEMPLE SCREEN'''
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical banner text to p017 (''TEMPLE SCREEN'') — banner labels the broader feature area, not the individual screen, confirmed again here.'
+  - section_id: sec-mockup-left
+    section_name: 'Mandir product picklist screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column'
+    section_purpose: 'Show the 2x3 grid of decoration/offering items (Bell, Prashad-Ladoo, Kalash, Incense stick, Kumkum, Flowers) a user can add to their virtual Mandir.'
+    expected_content_type: 'single phone device frame with full UI screenshot (icon grid + labels)'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''ADDING PRODUCTS WHICH SHOULD BE THERE IN MANDIR''; ''Add these'' CTA is red-outlined for emphasis.'
+  - section_id: sec-annotation-left
+    section_name: 'Product picklist callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column (right-side overlay)'
+    section_purpose: 'Explain the picklist''s purpose and the Add These confirmation action.'
+    expected_content_type: '2 orange-bordered rectangular callout boxes with arrow leader lines, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+  - section_id: sec-mockup-right
+    section_name: 'AR result photo'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column'
+    section_purpose: 'Show the resulting AR-augmented mandir photo with a ''MANDIR USING AR'' in-app title chip and the selected decoration items composited onto the shrine photo.'
+    expected_content_type: 'single full-bleed photo frame (no phone bezel) with an in-app title chip overlay'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''POST ADDING PRODUCTS USING AR SCREEN''; unlike every other mockup in this run (p013-p017, all phone-bezel frames), this is a bare rectangular photo with no device chrome — the AR-camera result view rather than an app screen, so device frame need not be a phone (consistent with blk.product-mockup-flow.001''s AR-frame variant).'
+  - section_id: sec-annotation-right
+    section_name: 'AR result callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column (left-side overlay)'
+    section_purpose: 'Point out two specific AR-composited elements: the hanging decoration items and the placed Agarbatti (incense).'
+    expected_content_type: '2 red-bordered rectangular callout boxes with arrow leader lines, each also red-boxing its target region in the photo, 1-2 sentences'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Callout borders are red here, not the run''s usual orange — both the callout box AND its target-region box are red, a tighter double-emphasis pairing used because the targets sit inside a busy photo rather than a clean UI screenshot.'
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer, identical across the wireframe run.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (orange, screen-name title) / left-column (phone mockup + 2 callouts, red-boxed CTA) / center gutter (vertical dashed rule + ''WIREFRAMES'' word, decorative) / right-column (bezel-less AR photo + in-app title chip + 2 red-boxed callouts) / bottom-strip (footer logo band)'
+  reading_flow: 'top title -> left mockup (product picklist) -> center divider -> right AR result photo (with targeted callouts)'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'chrome orange (top band, left callout borders, CTA)' }
+    - { hex: '#C0392B', name: 'red emphasis (right-column callouts and target boxes)' }
+    - { hex: '#000000', name: 'heading/body black text' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+  font_tendencies: 'Bold sans-serif headings/captions consistent with the run; the in-app ''MANDIR USING AR'' chip uses the same bold sans in an outlined pill, echoing blk.section-header-chip.001''s grammar even though it is screenshot content.'
+  spacing_rhythm: 'Left column matches the grid icon-list rhythm of earlier screens; right column is photo-dominant with callouts compressed into the left margin.'
+  icon_style: 'Left-screen items are flat/2-tone devotional pictograms (screenshot content); no deck-level icon beyond the recurring top-right home glyph, which is absent on this slide (photo occupies that corner instead).'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'This is the one wireframe slide in the run using a bezel-less photo frame instead of a phone mockup, and the one slide where callout color shifts fully to red rather than orange — worth tracking as a deliberate ''real-world result'' visual distinction from ''in-app screen'' visuals within the same family.'
+quality_flags: []

@@ -1,0 +1,128 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p008
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 8
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.85
+  secondary_archetype: ui-wireframe
+  rationale: 'Explicit "Solution 2:" claim recommends a private-lobby feature; the feature is walked through as 4 sequential annotated app screens with red-circle callouts on specific UI elements (Home -> Game Select -> Create/Join Lobby -> Results) — textbook ui-wireframe screen-flow signals. Pass-1''s secondary "implementation" is a weaker fit: there are no owners, phases, or timelines, only a UX mechanism walkthrough plus impact/risk framing. Corrected secondary to ui-wireframe.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Deck wayfinding, "Solution Stack" highlighted.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-message
+    section_name: 'Solution 2 claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: upper-band
+    section_purpose: 'State the recommendation: unlock growth via trusted, social, shareable private lobbies.'
+    expected_content_type: 'one full-width italic claim sentence, "Solution 2:" prefix bolded'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-journey-header
+    section_name: 'Social gaming journey label'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: middle-band-left
+    section_purpose: 'Label the 4-step walkthrough as the "Play, Compete, Share" social gaming journey.'
+    expected_content_type: 'one-line topic label'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-journey-steps
+    section_name: 'Private-lobby UX flow screens'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: middle-left
+    section_purpose: 'Demonstrate the end-to-end private-lobby user flow concretely across 4 sequential app screens.'
+    expected_content_type: '4 numbered ("Step 1"-"Step 4") device-screen mockups with red-circle UI-element callouts and a one-line caption each'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Sequential screen-flow variant matching product-mockup-flow''s "screen-flow chain" pattern, though stage progression is implied by "Step N" labels rather than drawn connector arrows.'
+  - section_id: sec-impact-header
+    section_name: 'Impact-drivers label'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: middle-band-right
+    section_purpose: 'Label the right column as the business-impact rationale for the private-lobby feature.'
+    expected_content_type: 'one-line topic label'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-impact-drivers
+    section_name: 'Private-lobby impact drivers'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: middle-right
+    section_purpose: 'Argue the business case for private lobbies across trust, engagement, acquisition and monetization dimensions.'
+    expected_content_type: '4 circular-icon + bold-heading + italic-description cards, stacked vertically'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-risks-header
+    section_name: 'Execution challenges label'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: bottom-band
+    section_purpose: 'Label the bottom row as execution challenges and strategic risks for this solution.'
+    expected_content_type: 'one-line topic label'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-risks
+    section_name: 'Execution challenges and risks'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: recommendation
+    relative_position: bottom-band
+    section_purpose: 'Flag the key implementation risks (tech complexity, UX adoption, trust/compliance, viral-loop dependency) without paired mitigations.'
+    expected_content_type: '4 light-lavender boxes, underlined heading + one-line risk description each'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Mitigation-less caveat-list variant of risk-mitigation-box, consistent with the definition''s broadened scope.'
+candidate_block_schemas: []
+family_hints:
+  - 'This is the second consecutive "Solution N" slide (after p006/p007) pairing an explicit claim banner with an annotated multi-screen UI walkthrough and a supporting rationale/impact column — likely a stable family template for this deck''s Solution Stack section.'
+  - 'Red hand-drawn-style circle annotations directly on screenshots (distinct from the purple pointer-line callout boxes on p007) are a second, simpler UI-annotation convention in this deck.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: chevron nav | band: Solution 2 claim | middle, 2 columns: 4-step UX flow screens (left, ~65% width) / 4 impact-driver cards (right, ~35% width) | bottom band: 4 execution-risk cards'
+  reading_flow: 'nav -> claim banner -> left-to-right across the 4 step screens -> top-to-bottom down the impact-driver column -> left-to-right across the 4 risk cards'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'deep navy/purple claim banner and app-screen backgrounds, approx #241A3D'
+    - 'gold/mustard CTA buttons inside the mockups ("Create Lobby", "START GAME", "Play Again"), approx #E0A83B'
+    - 'dark maroon circular icon badges for impact drivers, approx #6B1F2E'
+    - 'light lavender fill for risk cards, approx #E4DEF2'
+  fonts: 'bold sans-serif headers and step numbers; italic sans for captions and impact-card descriptions; native app fonts inside screenshots'
+  weight_contrast: 'high — bold card headings against italic supporting text'
+  spacing_rhythm: '4-panel equal-width step row on the left, single-column stacked card list on the right, 4-panel equal-width risk row at bottom'
+  icon_style: 'flat white line-icons inside solid maroon circle badges (shield, phone-network, megaphone/people, coin-wings) for the impact drivers'
+  chart_treatments: 'none — evidence is entirely UI screenshots and text callouts'
+quality_flags:
+  - pass1-content-mismatch-corrected

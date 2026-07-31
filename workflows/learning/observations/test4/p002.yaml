@@ -1,0 +1,75 @@
+observation_id: obs.test4.p002
+source_id: src.test4
+page: 2
+slide_archetype: team-intro
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: Clear team credentials slide with member photos, names (Akriti Jain, Utkarsh Singh, Supratim Chatterjee), and institution (SIBM Pune) in circular portrait cards
+sections:
+  - section_id: sec-brand-lockup
+    section_name: Flipkart/WIRED brand lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: team-intro
+    relative_position: top-band
+    section_purpose: Persistent competition/host-brand identity above the team content
+    expected_content_type: "wordmark + icon logo, smaller scale than the title slide"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Same Flipkart + WIRED 6.0 lockup as p1, reduced in scale and pushed to the top of the frame"
+
+  - section_id: sec-team-title
+    section_name: Team name & institution headline
+    section_archetype: slide-title
+    parent_slide_archetype: team-intro
+    relative_position: center
+    section_purpose: States the team's name and academic institution as the slide's primary claim
+    expected_content_type: "single bold headline line"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Bold yellow headline ('Team Battlestars, SIBM Pune') sits directly beneath a thin horizontal divider rule with diamond endpoints"
+
+  - section_id: sec-member-cards
+    section_name: Team member portrait row
+    section_archetype: persona-card
+    parent_slide_archetype: team-intro
+    relative_position: center-bottom, full-width row
+    section_purpose: Identifies each team member by face and name
+    expected_content_type: "circular cropped photo + bold name caption, one per member"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 3 cards, evenly spaced in a single row"
+      - "Circular photo crop with a thin white ring border; bold yellow name label centered beneath each photo"
+      - "No role/title text beyond the name — minimal persona-card variant"
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top-center: brand lockup | upper-center: divider rule + team name headline | lower half: 3 circular photo cards in an evenly spaced row with names below"
+  reading_flow: "top-to-bottom (lockup -> headline), then left-to-right across the three member cards"
+  density: sparse
+
+token_readings:
+  dominant_colors:
+    - "#0F3B96 deep blue background (same gradient as p1)"
+    - "#FFC220 yellow headline and name-caption text"
+    - "#FFFFFF photo ring borders and divider rule"
+  font_tendencies: "Bold sans-serif headline in yellow; smaller bold sans-serif captions under each portrait; no italic used here (contrast with p1's italic wordmark)"
+  spacing_rhythm: "Even 3-column grid with equal gutters; wide vertical gap between headline and portrait row"
+  icon_style: "Circular cropped portrait photos with a white ring border — no other iconography"
+  chart_treatments: "none"
+
+candidate_block_schemas:
+  - "Circular cropped portrait photo (white ring) + bold name caption below, repeated in a row — reusable persona-card unit"
+  - "Thin horizontal divider rule with diamond endpoints, used to separate brand block from content"
+
+family_hints:
+  - "Same cover-family blue background reused for team-intro, confirming a shared divider/bookend background across title-like slides"
+  - "Divider-rule-with-diamond-endpoints motif recurs on p6 (Thank You), suggesting a shared decorative token across the deck's non-content slides"
+
+quality_flags: []

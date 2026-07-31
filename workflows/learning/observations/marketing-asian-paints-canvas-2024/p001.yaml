@@ -1,0 +1,63 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2024.p001'
+source_id: 'src.marketing-asian-paints-canvas-2024'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Clear deck opener with competition/event title (Canvas 2024), team name, institution, sparse content, large display text, team member photos and logos. Verified against render: matches exactly - IIM Lucknow logo top-left, Asian Paints/Canvas 2024 brand lockup, tagline, team name, institution, and 3 team headshots at bottom.'
+sections:
+  - section_id: 'sec-institution-logo'
+    section_name: 'IIM Lucknow institution logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left'
+    section_purpose: 'Identifies the host institution (IIM Lucknow) of the presenting team.'
+    expected_content_type: 'single circular institution emblem/logo'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-title-lockup'
+    section_name: 'Competition brand lockup, tagline and team identity'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center'
+    section_purpose: 'States the competition/event name, deck tagline, team name and host institution as the central title block.'
+    expected_content_type: 'stacked title text: brand logo image, event name banner, tagline sentence, team name, institution name'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Combines an image-based brand lockup (Asian Paints logo + ''Canvas 2024'' tag) with three lines of increasingly smaller display text.'
+      - 'Team name rendered in high-contrast yellow to separate it visually from the tagline and institution lines above/below it.'
+  - section_id: 'sec-team-photos'
+    section_name: 'Team member headshot row'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-center'
+    section_purpose: 'Introduces the three presenting team members by face, name and current professional role.'
+    expected_content_type: '3 headshot photos with name and one-line role caption each'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each photo framed in a bright yellow square border, evenly spaced in a single horizontal row.'
+      - 'Caption format is name on one line, then ''Role - Company'' on the line below.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: institution logo; center-upper: brand/event lockup; center-mid: tagline; center: team name + institution; bottom-center: 3-across photo row'
+  reading_flow: 'top-left logo noticed first, then the eye is drawn down the central vertical title stack, ending on the photo row at the bottom.'
+  density: 'sparse'
+token_readings:
+  dominant_colors: 'deep maroon-to-purple diagonal gradient background (approx #7A1F2B to #5B2C82) overlaid with a faint burnt-orange topographic line texture'
+  accent_colors: 'bright yellow (approx #FFD400) for ''TEAM LUMINARIES'' and the photo-frame borders; white for tagline and institution text'
+  font_tendencies: 'bold condensed sans-serif for all display text; no serif use observed; heavy weight contrast between the small photo captions and the large team-name line'
+  spacing_rhythm: 'generous vertical whitespace between logo, tagline, team name and photo row; photos evenly gapped in a single row'
+  icon_style: 'none observed - photographic headshots and vector logos only, no icon set on this slide'
+  chart_treatment: 'not applicable - no charts on this slide'
+candidate_block_schemas:
+  - 'photo-card-with-caption: square yellow-bordered headshot photo with a two-line name/role caption beneath it, repeated 3x in a horizontal row'
+family_hints:
+  - 'full-bleed gradient background with topographic texture is a title-slide-only treatment, not reused on the content slides observed in this batch'
+  - 'yellow used as a single high-contrast accent color against maroon/purple, consistent with the red-orange-purple palette seen on later slides'
+quality_flags: []

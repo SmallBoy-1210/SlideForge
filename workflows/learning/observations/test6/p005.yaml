@@ -1,0 +1,66 @@
+observation_id: obs.test6.p005
+source_id: src.test6
+page: 5
+slide_archetype: section-divider
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: Explicit "Annexure" divider slide — logo strip on white top band, large
+    white title on solid navy field, no body content
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26
+    boundary rule: a bare APPENDIX/ANNEXURE card carries no backup material and is
+    structurally a divider. See docs/slide-archetype-taxonomy.md.'
+sections:
+- section_id: sec-logo-strip
+  section_name: Sponsor/Institute Logo Strip
+  section_archetype: logo-strip
+  parent_slide_archetype: appendix
+  relative_position: top-band
+  section_purpose: Repeat the sponsor/brand strip as a running header on this section-divider
+    slide
+  expected_content_type: 3 horizontally aligned logos
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Identical composition/position to p001's logo strip
+- section_id: sec-divider-title
+  section_name: Section Divider Label
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: center
+  section_purpose: Label the start of the backup/appendix section of the deck
+  expected_content_type: Single bold word, left-aligned, white on navy
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Left-aligned rather than centered, unlike p001/p015's centered title treatment
+  - No body content — pure section-divider function
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (white, red frame): logo-strip centered | lower two-thirds (solid
+    navy): single bold white word ''Annexure'', left-aligned mid-field'
+  reading_flow: 'Top-to-bottom: logos then divider label'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#16305C (navy)'
+  - '#E8262E (red frame, approx)'
+  - '#FFFFFF (white)'
+  font_tendency: Bold sans-serif, matches p001
+  weight_contrast: High — single bold display weight
+  spacing_rhythm: Wide flat navy field with title anchored left rather than centered
+  icon_style: Logos only
+  chart_treatments: n/a
+candidate_block_schemas:
+- 'split-band-divider: white-band-over-navy-band layout reused from the cover template
+  but with a single left-aligned label instead of a centered multi-line title + photos'
+family_hints:
+- Shares the split white/navy cover template with p001/p015 but strips out photo/subtitle
+  content — confirms this as a reusable 'section-divider' variant of the cover block
+- Logo-strip block identical across p001, p005, p015 — strong candidate for a single
+  shared blk.logo-strip schema
+quality_flags:
+- appendix-divider-boundary

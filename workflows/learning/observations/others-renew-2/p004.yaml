@@ -1,0 +1,91 @@
+observation_id: obs.others-renew-2.p004
+source_id: src.others-renew-2
+page: 4
+slide_archetype: solution-overview
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Verified against render p004.png. ''Digital Renewable Solutions Tool
+    (1/3)'' - introduces the CEMS product name, a claim-bearing so-what subtitle
+    (''We propose a Carbon and Energy Management (CEMS) Tool...''), a 6-tile feature
+    grid, a boxed main-idea pitch, and headline value stats - textbook solution-overview
+    opening part of a 3-part sequence.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + so-what claim line'
+  section_archetype: key-message-banner
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: 'State the proposed solution as a claim.'
+  expected_content_type: 'bold header label + one full-sentence claim'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Confirmed key-message-banner: ''We propose a Carbon and Energy Management (CEMS) Tool to offer to companies to be Net Zero and sustainable'' is a full claim sentence with subject ''We'' and verb ''propose''.'
+- section_id: sec-features-grid
+  section_name: 'CEMS feature tile grid'
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: 'upper-middle band (full width)'
+  section_purpose: 'Detail the six CEMS modules with a short description each.'
+  expected_content_type: '3x2 grid of header-chip cards, each with a 2-3 sentence description'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Same six modules previewed compactly on p002''s executive summary - same repeated set expanded here to full detail.'
+- section_id: sec-main-idea
+  section_name: 'The main idea box'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-left
+  section_purpose: 'State the unifying goal: one platform serving multiple modules.'
+  expected_content_type: 'icon + one paragraph describing the unified-platform goal'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Solid pale-green fill, no dashed border and no bullet list (a continuous paragraph) - distinct enough from the deck''s usual dashed insight-card that blk.insight-card.001 is not linked here.'
+  - 'Circular-arrow icon around a stick-figure/network glyph is purely decorative (no per-segment labels), so it is NOT linked as blk.flywheel-diagram.001 evidence.'
+- section_id: sec-benefits-stats
+  section_name: 'Benefits of digitalization for client'
+  section_archetype: stat-cluster
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-right
+  section_purpose: 'Give the headline value-created and cost-savings figures.'
+  expected_content_type: 'two labeled rect tags (Total Value / Cost Savings) each paired with a supporting figure box'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Conceptually echoes a cost-vs-benefit framing similar to blk.cost-benefit-badge-pair.001, but implemented as adjacent labeled rectangles with no dashed leader lines and no circular badges - visual form does not match closely enough to link that block; flagged for family review instead.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title band; full-width 3x2 feature tile grid; bottom row split into Main-idea box (left) and Benefits-stats box (right).'
+  reading_flow: 'Title -> feature grid left-to-right/top-to-bottom -> bottom row left-to-right.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - header chips, title bar)'
+  - '#cfe2f5 (pale blue card fill for feature bodies)'
+  - '#dbead2 (pale green fill for main-idea box)'
+  - '#ffffff (page background)'
+  font_tendencies: 'Bold sans-serif chip headers, regular sans body; inline bold for currency figures (''INR 262 Million'', ''INR 64 Million'').'
+  spacing_rhythm: 'Dense 3x2 grid with dashed borders on feature cards; bottom row uses solid-fill boxes without dashed borders, a minor deviation from the dashed-card norm.'
+  icon_style: 'Single black circular-arrow-cycle icon (decorative, unlabeled) plus small tag-style rect labels; no icons in the feature grid itself.'
+  chart_treatments: 'None - no chart objects; figures shown as bold inline text inside boxes.'
+candidate_block_schemas:
+- 'Rectangular "Total Value / Cost Savings" tag-plus-figure pairing - a value/cost callout distinct from the circular cost-benefit-badge-pair convention; worth tracking as a possible new variant if seen again.'
+family_hints:
+- 'Feature-tile grid (3x2, header chip + description) recurs across p002 (compact preview) and p004 (full detail) within the same deck.'
+quality_flags: []

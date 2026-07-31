@@ -1,0 +1,53 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p038
+source_id: src.finance-exchequer-iima-netmeds
+page: 38
+slide_archetype: section-divider
+classification:
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from agenda (haiku-pass1, 0.60). This slide is a single large section-name headline ("NETWORK MOBILIZATION") on an otherwise empty canvas with the matching nav tab bolded above it - no numbered/whole-deck list is present (rules out agenda), no argument/evidence/recommendation content of its own. Matches the promoted section-divider archetype template exactly, and is visually identical in structure to p047 (also in this batch, already classified section-divider) and to the deck''s other divider instances (p003/p016/p053/p058) cited in the archetype''s promotion note.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck navigation tab strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: section-divider
+    relative_position: 'top-band'
+    section_purpose: 'Confirms the deck''s current position by bolding "Network Mobilization" in the seven-label breadcrumb, using the same tri-colour progress bar as the rest of the deck.'
+    expected_content_type: '7 section labels with chevron separators + 3-segment colour progress bar, one label bolded'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical component to the nav strip on every other slide in this batch; only the bolded/active label changes'
+  - section_id: sec-title
+    section_name: 'Section-name headline'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: 'center-left'
+    section_purpose: 'Announce the name of the deck''s next major section ("Network Mobilization") as a full-bleed divider, distinct from a full key-message claim.'
+    expected_content_type: 'Single short section-name headline in large teal caps display type'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Large decorative solid-teal bar directly beneath the headline carries no text - a pure accent/whitespace device, treated as part of this section rather than its own zone'
+      - 'Headline is vertically centred in the lower-middle of the canvas rather than pinned to a conventional top title band, consistent with the deck''s section-divider template'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: deck-navigation-tab strip; large empty white field; lower-middle: single-line section-name headline; bottom: full-width solid-teal accent bar (empty)'
+  reading_flow: 'Nav strip first (to confirm deck position), then the eye drops to the centred headline - minimal content, single fixation point'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#2CA8A6 (headline + accent-bar teal)'
+    - '#FFFFFF (background)'
+  fonts: 'Same sans-serif family as the deck''s body slides, but scaled up dramatically for the headline (roughly 4-5x body size) with no bold weight applied - scale substitutes for weight as the emphasis device'
+  spacing_rhythm: 'Large vertical whitespace gaps above and below the headline; no internal rhythm since there is only one text element'
+  icon_style: 'None'
+  chart_treatments: 'None'
+candidate_block_schemas:
+  - 'Section-divider template: nav strip + centred single-line headline + empty solid-colour accent bar - identical structure recurs at p047 in this batch'
+family_hints:
+  - 'Section-divider pages substitute scale for colour/weight contrast, unlike the dense data slides in the same deck'
+  - 'Empty accent bar likely a placeholder/footer motif reused from the title-slide family'
+quality_flags: []

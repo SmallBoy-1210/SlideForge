@@ -1,0 +1,161 @@
+observation_id: obs.strategy-natwest-2022.p007
+source_id: src.strategy-natwest-2022
+page: 7
+slide_archetype: implementation
+classification:
+  primary: implementation
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Explicit ''OVERALL SOLUTION ROAD MAP -- IMPLEMENTATION
+    PLAN'' title over a 4-phase technical pipeline (Data Sources -> ETL & Data Harmonization
+    Module -> Data Science Model Development -> Consumption Layer), each phase
+    elaborated with a second-tier sub-process (Exploratory Analysis, Futuristic
+    Prediction Modelling, Futuristic Digital Innovation). Clear implementation-archetype
+    fit: sequential phases with concrete technical sub-steps, no ambiguity. Pass-1
+    rationale was accurate; only correction is a taxonomy-precision one -- the
+    4 columns read as phase-row (sequential technical stages) rather than pass-1''s
+    implied workstream-lane (which the taxonomy reserves for team/track swimlanes);
+    recorded as phase-row below.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Slide title: OVERALL SOLUTION ROAD MAP -- IMPLEMENTATION PLAN'
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: top-band, full-width
+  section_purpose: Name this as the execution plan for the solution described
+    in prior slides.
+  expected_content_type: short bold headline
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same blush band + top-right dashed-diagonal decoration as p002-p006 -- deck-wide
+    title chrome confirmed on all 7 opening pages.'
+- section_id: sec-phase-row
+  section_name: Four-phase technical implementation pipeline
+  section_archetype: phase-row
+  parent_slide_archetype: implementation
+  relative_position: center, full-width, occupies nearly the whole canvas below
+    the title
+  section_purpose: Sequence the technical build from raw data sources through
+    to the customer-facing consumption layer.
+  expected_content_type: 4 columns, each headed by a dark chevron/bar label, containing
+    nested sub-process boxes, icons, and connector arrows
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Column 1 (Data Sources) is a vertical icon+label list of 7 data types (Market
+    Data, Research Data, Existing Consumer Data, Data of Partners-Legal Advisors,
+    Competitor Data, Internal Data), each a purple database-cylinder icon over
+    a label -- matches blk.icon-label-list.001''s vertical icon+label ladder variant
+    directly.'
+  - 'Column 2 (ETL & Data Harmonization Module) nests a second labeled sub-phase
+    (Exploratory Analysis) beneath it, with grey arrow-shaped connectors feeding
+    process boxes into database-cylinder icons labeled ''Initial AD'' / ''Final
+    AD''.'
+  - 'Column 3 (Data Science Model Development) nests ''Futuristic Prediction Modelling''
+    beneath it, pairing each technique box (Segmentation Framework, Forecasting
+    Models, Recommendation Frameworks) with a small icon and a named-method caption
+    (Decision tree/K-means, Linear/Multivariate Regression, RMSE/MAE).'
+  - 'Column 4 (Consumption Layer) lists 3 rounded-rect deliverables (dashboards,
+    partner platform, customer app) then nests ''Futuristic Digital Innovation''
+    beneath -- see sec-futuristic-innovation-diagram for that nested content, recorded
+    as its own section given its structural complexity.'
+  - 'Straight black connector arrows and grey chevron/arrow shapes link boxes within
+    and across columns, encoding a left-to-right data-flow sequence -- distinct
+    connector vocabulary from both p002''s circular-badge journey and p005''s wave-path
+    diagram.'
+- section_id: sec-futuristic-innovation-diagram
+  section_name: Futuristic Digital Innovation sub-diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: implementation
+  relative_position: bottom-right quadrant, nested within the 4th phase column
+  section_purpose: Detail the AI/AR-VR technical architecture behind the ''futuristic''
+    end-state of the consumption layer.
+  expected_content_type: bordered mini network diagram -- Physical space and Virtual/Digital
+    space boxes flanking a central AI/ML technique cluster, feeding down through
+    AR/VR to a model-retraining loop
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Central cluster contains 5 sub-technique ovals (Deep learning, Machine learning,
+    Evolutionary approaches, Probabilistic approaches, Statistical approaches)
+    inside an outer ''Artificial intelligence / Machine learning / Big data analytics''
+    label box -- an irregular cluster, not a tiered/quadrant/tree shape.'
+  - 'Not a match for any of the 5 parametric diagram blocks: no taper (rules out
+    funnel/pyramid), no closed rotational arcs (rules out flywheel), no 4-quadrant
+    axes (rules out two-by-two-matrix), no root-to-branch orthogonal hierarchy
+    (rules out issue-tree). Recorded as new candidate_block_schema instead of a
+    forced link.'
+  - 'Bidirectional ''Inputs'' arrows on both the Physical-space and Virtual-space
+    boxes converge toward the center, then a single downward path leads to ''AR/VR''
+    and finally a ''Training Model again to improve accuracy'' box -- implies a
+    feedback loop, though drawn as a straight linear path, not a curved cycle.'
+- section_id: sec-footer
+  section_name: Footer logo and page number
+  section_archetype: logo-strip
+  parent_slide_archetype: implementation
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent deck branding and pagination.
+  expected_content_type: small logo + page number badge
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Identical footer chrome to p002-p006, confirming deck-wide chrome across all
+    7 pages observed in this batch.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band (pink): slide title; full-width center: 4-column phased technical
+    pipeline (Data Sources | ETL & Harmonization + Exploratory Analysis | Data
+    Science Model Dev + Futuristic Prediction Modelling | Consumption Layer +
+    Futuristic Digital Innovation); bottom strip: purple footer bar.'
+  reading_flow: 'title -> left-to-right across the 4 phase columns, and within
+    each column top-to-bottom through its nested sub-phase -> footer.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'deep purple #4B2E5B (chevron/bar column headers, database-cylinder icons,
+    footer)'
+  - 'light lavender #E3DCEF (process/technique content boxes)'
+  - 'blush pink #FCE9E9 (title band, page-number chip)'
+  - 'grey #A6A6A6 (connector arrow shapes, dashed column borders)'
+  - 'pale pink #F7D9D9 (AI-cluster sub-ovals in the futuristic-innovation diagram)'
+  font_tendencies: 'Bold sans-serif column headers (white on dark purple bars);
+    bold sans-serif for process-box titles; regular sans-serif for method/technique
+    captions; italic parenthetical asides (e.g. ''Outliers, Missing values etc.'').'
+  spacing_rhythm: 'Four equal-width dashed-border column containers; consistent
+    internal top-to-bottom stacking of header -> content -> sub-phase within each.'
+  icon_style: 'Purple database-cylinder icons (data stores) distinct from the deck''s
+    prior circular-badge/hub icon vocabulary; small black-line technique icons
+    (gear cluster, bar-chart+magnifier, star+hand) pair one-per-box, consistent
+    with the deck-wide ''icon labels content, never decorates alone'' rule.'
+  chart_treatments: 'None; entirely a technical process/architecture diagram, no
+    charts.'
+candidate_block_schemas:
+- 'Vertical icon+label data-source list: matches blk.icon-label-list.001 directly;
+  linked above.'
+- 'Process-box-into-cylinder data-store flow: a labeled process box connected via
+  a grey chevron/arrow shape into a database-cylinder icon labeled with a data-asset
+  name (''Initial AD'', ''Final AD''). Recurs twice on this slide (ETL and Exploratory
+  Analysis sub-flows) -- a plausible reusable ''data pipeline stage'' block if corroborated
+  elsewhere.'
+- 'Irregular AI-technique cluster (5 ovals inside an outer label box, flanked by
+  Physical/Virtual space boxes with bidirectional Input arrows): a new, fairly
+  specific technical-architecture diagram; not force-matched to any parametric
+  block (see sec-futuristic-innovation-diagram rules).'
+family_hints:
+- 'Fourth distinct icon register introduced (purple database cylinders) -- the
+  deck now shows at least 4 different icon treatments across 7 pages (filled circular
+  badges, hub-spoke circles, outline roundels, database cylinders), all sharing
+  only the general ''icon paired with a label, never decorative alone'' rule.'
+- 'Dashed-border rectangle grouping convention (seen since p002) continues here
+  as the 4 column containers.'
+- 'Deck-wide title/footer chrome remains identical through all 7 observed pages
+  -- strong, reliable family signal for the bookend/chrome layer even where diagram
+  grammars vary page to page.'
+quality_flags: []

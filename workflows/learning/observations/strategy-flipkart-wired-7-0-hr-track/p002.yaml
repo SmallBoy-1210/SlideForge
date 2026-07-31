@@ -1,0 +1,157 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p002
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 2
+slide_archetype: problem-framing
+classification:
+  archetype: problem-framing
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: dashed-border yellow ''Problem Statement:'' banner
+    states the case problem directly, backed by industry sizing, employee-preference data,
+    and competitor HR benchmarking — situational framing without a diagnosis conclusion or
+    recommendation. Pass-1 archetype confirmed; section-level corrections applied (see
+    quality_flags).'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: problem-framing
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Industry Analysis'' highlighted as current section.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Pass-1 coarse_sections omitted this zone entirely; added on re-extraction — the strip spans the full slide width above the problem-statement banner.'
+- section_id: sec-problem-statement
+  section_name: 'Problem statement banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: problem-framing
+  relative_position: 'top-band'
+  section_purpose: 'State the case brief as a complete claim sentence framing the rest of the slide''s evidence.'
+  expected_content_type: 'full sentence, italic serif emphasis on ''Problem Statement:'''
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Dashed gold border on navy fill distinguishes it from the nav strip above; text is a genuine claim/brief, not a topic label.'
+- section_id: sec-market-share-pie
+  section_name: 'E-commerce market share pie chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: problem-framing
+  relative_position: 'left-third (upper)'
+  section_purpose: 'Establish the scale and competitive fragmentation of the global e-commerce market as framing context.'
+  expected_content_type: 'labeled pie chart, ~10 competitor slices with leader-lines'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pass-1 mislabeled this zone framework-diagram-zone; corrected to chart-zone — a pie chart is not a 2x2/funnel/pyramid/Venn/flywheel/issue-tree structure.'
+  - 'Green rounded-pill header chip (''ECOMMERCE INDUSTRY ANALYSIS'') spans this zone and the two zones to its right (sec-market-size-bar, sec-why-focus-evidence) as one shared dashed-border box; the chip is linked here as the box''s primary header.'
+- section_id: sec-market-size-bar
+  section_name: 'India online retail market-size bar chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: problem-framing
+  relative_position: 'center (upper)'
+  section_purpose: 'Quantify market growth (FY19-23) to justify the scale of the HR/reward problem being addressed.'
+  expected_content_type: 'vertical bar chart, 5 years, currency values'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Shares the dashed-border box and header chip with sec-market-share-pie.'
+- section_id: sec-cagr-annotation
+  section_name: 'CAGR callout badge'
+  section_archetype: annotation-layer
+  parent_slide_archetype: problem-framing
+  relative_position: 'center (upper, overlapping bar chart)'
+  section_purpose: 'Draw the eye to the compounded growth rate as the single most important number in the chart.'
+  expected_content_type: 'red circular badge (''CAGR 14%'') + curved arrow pointing to the growth trend'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.stat-ring-badge.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Layered on top of sec-market-size-bar; matches stat-ring-badge anatomy (oversized bold numeral inside a colored ring/circle with short caption) applied as a chart annotation rather than a standalone stat-cluster.'
+- section_id: sec-why-focus-evidence
+  section_name: 'Why focus on employee HR policies'
+  section_archetype: evidence-block
+  parent_slide_archetype: problem-framing
+  relative_position: 'right-third (upper)'
+  section_purpose: 'Justify why HR/reward policy is the right lever, using attrition-rate and market-complexity facts.'
+  expected_content_type: '3 bulleted sentences, key figures bolded'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Prose bullets on yellow fill, not an icon+label list — no icon glyphs present, so blk.icon-label-list.001 is not linked.'
+- section_id: sec-employee-preferences-chart
+  section_name: 'What employees are looking for'
+  section_archetype: chart-zone
+  parent_slide_archetype: problem-framing
+  relative_position: 'bottom-left'
+  section_purpose: 'Show ranked employee benefit preferences as demand-side evidence for the reward redesign.'
+  expected_content_type: 'horizontal bar chart, 10 benefit categories with % labels'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Accompanying flat-illustration person-at-desk icon is decorative framing for the chart, not a separate section.'
+- section_id: sec-competitor-table
+  section_name: 'Competitor HR-policy rating table'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: problem-framing
+  relative_position: 'bottom-right'
+  section_purpose: 'Benchmark Flipkart against 4 competitors across 9 HR-policy criteria with color-coded strengths/weaknesses.'
+  expected_content_type: 'native table, 5 companies x 9 criteria, numeric ratings 1-5'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'This is a native editable table, not a chart — kept as comparison-criterion-row rather than chart-zone.'
+  - 'Green/red cell fills flag Flipkart''s best/worst-rated criteria (Medical & Insurance vs. 360-degree feedback) — a heat-cell convention, distinct from blk.cost-benefit-badge-pair.001 (which pairs two labeled badges with leader lines, not table-cell shading); rejected that link as a near-miss.'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality and source line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: problem-framing
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Carry the confidentiality marker, data source citation, and competition wordmark as persistent deck chrome.'
+  expected_content_type: '''Flipkart Confidential'' + source citation + small ''WIRED 7.0'' logo'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Single competition wordmark only (no paired institution/sponsor logos in opposite corners) — blk.dual-logo-header.001 anatomy requires two logo slots, so not linked; this is a lone footer wordmark.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip (full-width) -> yellow dashed problem-statement banner -> upper dashed box split 3-ways (pie | bar+CAGR badge | bullet evidence) -> lower row split 2-ways (preference bar chart | competitor rating table) -> footer strip.'
+  reading_flow: 'Nav strip -> problem statement -> industry analysis box (left-to-right: pie, bar, bullets) -> employee-preference chart / competitor table (left-to-right) -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#FFCB05', name: 'accent yellow (banner fill, header chip, bars)' }
+  - { hex: '#8DC63F', name: 'section-header green pill' }
+  - { hex: '#F5A623', name: 'orange preference bar fill' }
+  - { hex: '#C1272D', name: 'red CAGR badge / negative rating cell' }
+  font_tendencies: 'Bold sans-serif for headers and data labels; italic serif/script emphasis reserved for the problem-statement banner text — the one register on the slide using a non-sans typeface.'
+  spacing_rhythm: 'Dense modular grid of dashed-border boxes with consistent ~16px internal padding; very little whitespace given the number of embedded charts/tables.'
+  icon_style: 'Flat colorful illustration icon (person at desk) used once as chart-adjacent decoration, not a repeated icon system.'
+  chart_treatments: '3D-tilted pie chart with leader-line labels; flat vertical bar chart with rounded tops; flat horizontal bar chart with inline % labels; native table with conditional green/red cell-fill heat coding.'
+candidate_block_schemas:
+- 'Dashed-border, rounded-corner content box with a solid-pill header chip as the recurring content-grouping device on this slide (3 instances).'
+family_hints:
+- 'High-density infographic-poster treatment (multiple chart types + table on one canvas) rather than the sparser argument-per-slide style seen in the title slide.'
+- 'Consistent green/yellow pill header chips as zone labels — corroborates blk.section-header-chip.001 across a 7th deck.'
+quality_flags:
+- pass1-content-mismatch-corrected

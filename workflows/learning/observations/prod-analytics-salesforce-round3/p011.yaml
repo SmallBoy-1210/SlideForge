@@ -1,0 +1,79 @@
+observation_id: obs.prod-analytics-salesforce-round3.p011
+source_id: src.prod-analytics-salesforce-round3
+page: 11
+slide_archetype: roadmap
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: explicit ''Roadmap and future versions definition'' header + ''Phased Roadmap and MVP Implementation Plan'' subtitle. Left column lists Version 1/2/3 feature sets; right column is a day-scale Gantt-style bar chart sequencing Discovery through V3 Production Rollout, colour-coded by version. Textbook roadmap composition (maturity-stage versions + time-phased chart). No disagreement with pass-1''s slide-level call; confidence and classified_by left unchanged, sections below correct a pass-1 section-label mismatch.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Roadmap title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: roadmap
+    relative_position: top-band
+    section_purpose: 'States the slide topic and frames the two-column layout as a phased roadmap and MVP plan'
+    expected_content_type: 'short bold title + one-sentence descriptive subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-version-feature-list
+    section_name: 'Version 1/2/3 feature list'
+    section_archetype: insight-card
+    parent_slide_archetype: roadmap
+    relative_position: left-third
+    section_purpose: 'Lists the concrete features shipping in each of the three planned product versions'
+    expected_content_type: 'header bar per version + icon-led 1-2 line feature row, 3 rows per version'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''stat-cluster'' label: there are no numeric KPI values here, only an icon + short-text feature checklist grouped under 3 version headers'
+      - 'Observed grouping: 3 versions x 3 feature rows each in this instance, but row count per version is treated as variable'
+  - section_id: sec-roadmap-gantt
+    section_name: 'Implementation roadmap Gantt chart'
+    section_archetype: timeline-band
+    parent_slide_archetype: roadmap
+    relative_position: right-two-thirds
+    section_purpose: 'Shows the day-scale schedule of each roadmap phase from discovery through V3 production rollout, colour-coded by version'
+    expected_content_type: 'horizontal Gantt-style bar chart, numeric day axis (0-350), colour legend keyed to Version 1/2/3'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A narrow rotated ''Implementation Roadmap'' label bar sits at the seam between the feature list and the chart; treated as a label attached to this section rather than its own zone'
+      - 'Rendered as a chart with a numeric axis and legend (chart-pattern: gantt-bar) even though it functions as the slide''s timeline-band'
+  - section_id: sec-deck-nav
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: roadmap
+    relative_position: footer-strip
+    section_purpose: 'Shows the slide''s position within the deck''s narrative structure (Roadmap tab active)'
+    expected_content_type: 'row of section-name chevrons with the current section highlighted, plus a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; body split roughly 1:2 into left-third (3 stacked version panels) and right-two-thirds (Gantt chart with a narrow rotated label bar at the seam); footer-strip: deck-navigation chevrons'
+  reading_flow: 'top-to-bottom then left-to-right: title, then left column top-to-bottom through Version 1/2/3, then right chart top-to-bottom through the 15 scheduled activities, left-to-right along the day axis'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B9BE0 cyan slide-title'
+    - '#0A2A5E navy version-header bars and roadmap-label bar'
+    - '#7FC6EC light-blue V1 Gantt bars'
+    - '#8FD16B green V2 Gantt bars'
+    - '#B9A6DE lavender V3 Gantt bars'
+  font_tendency: 'sans-serif; bold white-on-navy version headers, regular black feature/activity text, small grey axis labels'
+  spacing_rhythm: 'even vertical rhythm of 3 feature rows per version block; chart rows evenly spaced matching one row per Gantt activity'
+  icon_style: 'small colour illustrative icons (calendar, AI chip, robot, medical caduceus, star rating, sofa/people, delivery truck, medication bottle, wearable) leading each feature row -- one distinct icon per feature, drawn from a mixed stock-icon style'
+  chart_treatment: 'Gantt/bar-timeline chart with plain white gridlines, numeric day axis 0-350, colour-legend box top-right keyed to version'
+candidate_block_schemas:
+  - 'icon-feature row: small square icon tile + 1-2 line feature text inside a bordered box, stacked under a version header bar'
+  - 'Gantt bar chart with version-colour legend, reused chart treatment likely to recur wherever this deck shows a schedule'
+family_hints:
+  - 'icon-feature row block matches the icon-heading-bullets pattern seen on p010 and p012, suggesting a deck-wide reusable list block'
+  - 'version-header navy bar matches the panel-header-bar convention seen on p010/p012/p013'
+quality_flags:
+  - pass1-content-mismatch-corrected

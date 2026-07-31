@@ -1,0 +1,105 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p014
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 14
+slide_archetype: candidate:incomplete-slide
+classification:
+  archetype: candidate:incomplete-slide
+  confidence: 0.5
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: pass-1''s ''blank page'' call is factually wrong — this
+    page carries real, deliberately authored chrome (the full 8-tab nav strip with
+    ''Communication'' highlighted, a green topic pill titled ''Strategy for gathering employee
+    feedback'', and a decorative medal/badge icon) plus one instance of this deck''s cream
+    rounded content-card template with its icon already placed. What is missing is the
+    body content itself: the card''s text slot next to the icon is empty, and roughly 80% of
+    the canvas below the card is untouched blue background with no further cards, bullets,
+    or diagrams. This reads as an authored-but-never-finished slide (the author built the
+    chrome and dropped in the first content-card shell, then stopped) rather than either a
+    genuine blank divider or a completed slide of any known archetype. Confidence intentionally
+    kept below the 0.70 usable threshold and escalated: there is not enough finished content to
+    confirm what the completed slide''s slide-level archetype would have been (most likely
+    process or implementation, by analogy to p012, but this is inference from title/position, not
+    from actual body content).'
+  escalation_reason: 'Genuine slide with authored chrome (nav strip, title, decorative icon, one
+    empty content-card shell) but no completed body content — insufficient evidence to confirm
+    a slide archetype with the required-content signals the taxonomy expects. Not a blank/divider
+    page (rules out section-divider: those carry no card shells or content-in-progress) and not
+    a completed process/implementation slide either. Flagging a new candidate:incomplete-slide
+    pattern for orchestrator review rather than forcing a fit to an existing archetype or
+    defaulting to unclassified without explanation.'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: candidate:incomplete-slide
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Communication'' still highlighted, same as p011-p013.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Fully rendered and complete, unlike the rest of the slide — confirms this page was opened in the deck''s working template, not an empty inserted placeholder.'
+- section_id: sec-title-chip
+  section_name: 'Slide topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: candidate:incomplete-slide
+  relative_position: 'top-band'
+  section_purpose: 'Name the intended topic (a strategy for gathering employee feedback) even though the supporting content was never added.'
+  expected_content_type: 'short noun-phrase topic label on a green pill'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'The one fully-formed, unambiguous piece of content on the slide; establishes intended topic but the slide never delivers on it.'
+- section_id: sec-decorative-badge
+  section_name: 'Decorative medal/badge icon'
+  section_archetype: hero-visual
+  parent_slide_archetype: candidate:incomplete-slide
+  relative_position: 'top-center (below title, isolated in empty space)'
+  section_purpose: 'Unclear — likely a placeholder or gamification motif dropped in before the surrounding content was authored.'
+  expected_content_type: 'small winged medal/badge clip-art icon, no accompanying label'
+  visual_priority: 4
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Classified as hero-visual (decorative, no data/labels) despite its small scale relative to that archetype''s usual full-zone use — noted as a scale mismatch, not a confident match.'
+  - 'Isolated with no nearby text or card — consistent with this being an early, unfinished draft state rather than a deliberate minimalist design choice.'
+- section_id: sec-empty-content-card
+  section_name: 'Unpopulated content-card shell'
+  section_archetype: insight-card
+  parent_slide_archetype: candidate:incomplete-slide
+  relative_position: 'top-left'
+  section_purpose: 'Was presumably intended to hold the first feedback-gathering tactic (mirroring the icon+description card pattern used throughout this deck), but the description text was never written.'
+  expected_content_type: 'cream rounded card with a decorative analytics-chart-and-cup icon; text slot beside the icon is blank'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.insight-card.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Genuinely incomplete instance: blk.insight-card.001''s required heading and body-lines content slots are both empty — recorded as evidence of the deck''s build process (icon/shell placed first, copy never added), not as a finished design pattern to learn from.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; green topic pill header; small decorative badge icon top-center; one empty cream content-card top-left; remaining ~80% of the canvas (center and full lower two-thirds) is untouched blue background with no further content; footer strip present.'
+  reading_flow: 'Nav strip -> topic header -> (intended) content-card row, which stops after one unpopulated card -> nothing further'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background (dominant, ~80% of canvas)' }
+  - { hex: '#8DC63F', name: 'green pill topic header' }
+  - { hex: '#FDF6D8', name: 'cream content-card fill' }
+  font_tendencies: 'Bold sans-serif topic header only — no body text exists elsewhere on the slide to sample.'
+  spacing_rhythm: 'Cannot be assessed meaningfully — only one content element is present, so no repetition rhythm exists yet.'
+  icon_style: 'One decorative flat-illustration icon (analytics chart + cup) inside the card, matching this deck''s icon system; one separate ornamental medal/badge clip-art icon of a different, more detailed illustration style (shaded/gradient, not flat) — a style mismatch between the two icons on this slide worth noting.'
+  chart_treatments: 'None — the analytics-chart imagery inside the card icon is decorative clip-art, not a functioning chart.'
+candidate_block_schemas: []
+family_hints:
+- 'Confirms the deck''s build pattern of laying down the nav strip + topic pill chrome first, then populating content — visible here mid-process rather than completed.'
+quality_flags:
+- pass1-content-mismatch-corrected
+- escalate-candidate-archetype
+- sparse-content

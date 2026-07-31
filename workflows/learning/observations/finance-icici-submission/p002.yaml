@@ -1,0 +1,118 @@
+observation_id: obs.finance-icici-submission.p002
+source_id: src.finance-icici-submission
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  secondary_archetype: 'ui-wireframe'
+  rationale: 'Agree with pass-1 primary: an imperative headline pitches the big idea (leverage InstaBiz app to build an MSME entrepreneur community) at concept level, matching solution-overview signals (product name/brand, hero mockup, pillar structure). Re-checked against the promoted ui-wireframe archetype: the slide does show two annotated device mockups with arrow call-outs, a strong ui-wireframe signal, but there is no screen-by-screen interaction flow -- the two mockups illustrate two separate supporting points (in-app feature set, and Instagram social-proof channel) for the single concept-level pitch rather than walking through a prototype. Recording ui-wireframe as secondary_archetype to flag the resemblance for the orchestrator rather than deciding it.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'InstaBiz community pitch headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'States the single big-idea recommendation the rest of the slide supports.'
+    expected_content_type: 'two-line imperative headline with two-tone keyword emphasis'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Orange claim text + blue keyword emphasis ("community") -- two-tone headline pattern.'
+  - section_id: sec-app-mockup
+    section_name: 'InstaBiz app profile mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: left-third
+    section_purpose: 'Shows the concrete in-app feature (customer story/profile page) the pitch refers to.'
+    expected_content_type: 'phone-frame UI screenshot with chrome (like/comment/play buttons)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full phone-frame chrome visible; orange app header matches deck accent color.'
+  - section_id: sec-features-list
+    section_name: 'InstaBiz feature bullets'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: center-left
+    section_purpose: 'Enumerates the pillar features of the proposed app extension.'
+    expected_content_type: '"Features" label + 3 bold-keyword-led bullet lines'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Blue-filled rectangle label ("Features") heads the list; each bullet leads with a bold orange keyword phrase.'
+  - section_id: sec-instagram-mockup
+    section_name: 'Instagram/Apna Karobar page mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: center-right
+    section_purpose: 'Shows the social-channel evidence (Instagram page) supporting the community-building claim.'
+    expected_content_type: 'phone-frame UI screenshot showing a feed of customer photos/captions'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same phone-frame chrome style as sec-app-mockup, reinforcing a matched-pair block.'
+  - section_id: sec-campaign-highlight
+    section_name: 'Apna Karobar campaign callout'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: right-edge
+    section_purpose: 'Names the marketing campaign that operationalizes the social-proof strategy.'
+    expected_content_type: 'solid-fill box with label + italic campaign tagline'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Solid blue-fill box, white text, italic quote-style tagline -- distinct treatment from the outline-only features list.'
+  - section_id: sec-mockup-annotations
+    section_name: 'Arrow-and-caption explainer text'
+    section_archetype: annotation-layer
+    parent_slide_archetype: solution-overview
+    relative_position: right-of-each-mockup
+    section_purpose: 'Explains in plain language what each device mockup is showing.'
+    expected_content_type: 'left-pointing arrow glyph + 2-3 line caption'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly one arrow-caption pair per mockup (2 total on this slide); caption always sits to the right of its mockup.'
+  - section_id: sec-logo-strip
+    section_name: 'Corner logo furniture'
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: top-corners
+    section_purpose: 'Persistent brand/competition identification carried on every interior slide.'
+    expected_content_type: 'ICICI logo (top-left) + Beat the Curve badge (top-right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'ICICI logo moves to top-left on interior slides (was top-right on the title slide); badge shrinks and moves to top-right.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: ICICI logo; top-right: competition badge (smaller); full-width top band: two-line key-message headline; body organized in four columns left-to-right: [app mockup | features list | Instagram mockup | campaign callout], each mockup paired with an arrow-caption to its right; bottom edge: decorative gear-cog watermark strip.'
+  reading_flow: 'Top-down then left-to-right across the four-column body: the headline sets the claim, then the eye tracks left-to-right through app mockup, features, Instagram mockup, and campaign box, with arrow captions guiding attention to each device in turn.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - 'background white #FFFFFF'
+    - 'orange accent approx #E8720C (headline claim text, app header, bold keywords)'
+    - 'blue accent approx #2E5A9C (headline keyword, Features label, campaign box fill)'
+    - 'black body/caption text'
+  font_tendencies: 'Sans-serif throughout; bold headline and bold keyword lead-ins contrasted against regular-weight body captions.'
+  spacing_rhythm: 'Even four-column distribution with generous whitespace gutters between mockup and caption pairs.'
+  icon_style: 'No custom deck icon set on this slide -- only native phone-UI chrome icons (home/like/comment) inside the mockups.'
+  chart_treatments: 'Not applicable (no chart on this slide).'
+candidate_block_schemas:
+  - 'phone-mockup-frame paired with a left-pointing arrow-and-caption annotation'
+  - 'labeled bold-keyword bullet list ("Features" header + colored lead-in phrases)'
+  - 'solid-fill callout box (blue fill, white text) for campaign/CTA highlight'
+family_hints:
+  - 'Two-tone headline color emphasis (orange claim / blue keyword) -- likely a recurring deck-wide device.'
+  - 'Flanking arrow-caption pattern used to narrate visual evidence, distinct from a formal annotation-on-chart treatment.'
+  - 'Solid-fill blue box reserved for quote/CTA-style highlights, contrasted with outline-only informational lists.'
+quality_flags: []

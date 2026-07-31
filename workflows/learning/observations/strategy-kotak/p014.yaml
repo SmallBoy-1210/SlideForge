@@ -1,0 +1,83 @@
+observation_id: obs.strategy-kotak.p014
+source_id: src.strategy-kotak
+page: 14
+slide_archetype: solution-overview
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Full-bleed hero screen naming the solution ''DigiLife Insurance'' with a nav bar, an illustrated hero (family + umbrella + protective icons), and a gradient Login CTA with Google sign-in — textbook solution-overview signals (product name/brand, hero mockup) per the taxonomy, and the first slide of the same product-mockup sequence previewed as a 2x2 thumbnail at p009. No annotation callouts or multi-screen sequencing on this page itself, so it stays solution-overview rather than ui-wireframe (contrast p016 in this batch). Confidence raised from pass-1''s 0.75 after confirming the render matches cleanly; corrected pass-1''s top section from key-message-banner to slide-title — ''DigiLife Insurance'' is a brand/product name, not a claim sentence with a so-what (pass1-content-mismatch-corrected).'
+sections:
+  - section_id: sec-title
+    section_name: 'DigiLife Insurance brand header'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-left'
+    section_purpose: 'Names the solution being pitched — doubles as the mocked website''s own on-screen header.'
+    expected_content_type: 'large light-weight wordmark, ~2 words'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner label: this is a plain product-name label, not a complete claim sentence with a so-what — the corpus ratio strongly favors slide-title for bare topic/name labels.'
+  - section_id: sec-hero-illustration
+    section_name: 'Life-insurance hero illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-left'
+    section_purpose: 'Sets an emotional/protective tone for the product rather than carrying data — decorative illustration inside the mocked webpage.'
+    expected_content_type: 'flat illustration: family on a couch under an umbrella, plus-sign and heart-rate accent icons, shield+checkmark badge, ''Life Insurance'' wordmark'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-login-panel
+    section_name: 'Login / sign-up call-to-action'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third'
+    section_purpose: 'Shows the functional entry point into the product (login, sign-up, Google SSO).'
+    expected_content_type: 'gradient chevron/pill ''Login'' button, ''sign up'' link, Google sign-in row'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'A faint duplicate grey ''Login / Don''t have an account'' text block sits unexplained beneath the primary login area — appears to be a leftover/unresolved layer in the source file rather than intentional content, consistent with this deck''s recurring incomplete-placeholder pattern (see p001/p012).'
+      - 'Zoomed/expanded version of p009''s r1c1 home/login quadrant, confirming this is step 1 of the same product-mockup sequence.'
+  - section_id: sec-footnote
+    section_name: 'Regulatory disclaimers strip'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carries mandatory IRDAI registration and fraud-warning disclosures for the mocked insurance product.'
+    expected_content_type: 'small bold warning line + 2-column fine-print disclaimer text + expandable ''DISCLAIMERS'' chevron'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: title/nav header (overlapping) | center-left: hero illustration | right-third: login panel | bottom-strip: disclaimers'
+  reading_flow: 'title -> hero illustration -> login CTA -> footnote disclaimers'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#000000 (title text, nav icons)'
+    - '#0D7377 (teal ''Life Insurance'' illustration wordmark)'
+    - '#C0392B (red heart/plus accent icons in illustration)'
+    - '#9B2C8F to #4B2E83 (magenta-to-purple gradient Login CTA pill)'
+    - '#B8C6D1 (light blue-grey gradient panel behind login area)'
+    - '#FFFFFF (background)'
+  fonts: 'Large light-weight sans-serif for the ''DigiLife Insurance'' hero wordmark, with thin regular-weight nav labels overlapping it; bold white text on the gradient Login pill — an in-app type register distinct from the deck''s navy-bold poster headers.'
+  spacing_rhythm: 'website-native spacing, looser than the deck''s tight poster pages; nav bar and hero title visibly collide (see quality_flags).'
+  icon_style: 'in-app iconography: hamburger menu glyph, Google ''G'' sign-in icon, flat illustrated protective/health icons (plus signs, heart, shield+checkmark).'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Gradient chevron/pill CTA button (''Login'') — same magenta-purple accent chevron shape reused for ''Submit''/''Pay'' buttons on p015/p016, a consistent in-app button motif across this product-mockup sequence.'
+family_hints:
+  - 'Confirms p009''s ''product UI'' register (purple/plum brand chrome, native app typography and spacing, distinct from the deck''s navy/red analysis-poster family) — this is the zoomed expansion of p009''s r1c1 home/login quadrant.'
+quality_flags:
+  - dense
+  - source-text-overlap
+  - incomplete-placeholder-content
+  - pass1-content-mismatch-corrected

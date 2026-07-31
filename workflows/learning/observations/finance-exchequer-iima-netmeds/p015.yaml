@@ -1,0 +1,110 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p015
+source_id: src.finance-exchequer-iima-netmeds
+page: 15
+slide_archetype: comparison
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  rationale: 'Title ''CRITICAL SUCCESS FACTORS – STRUCTURE CHOICES'', 6-column matrix
+    (Context, Key questions addressed, Choices, Impact, Netmeds, Pharmeasy) across
+    4 structural criteria rows (Focus, Governance, Functionality, Technology).
+    Confirmed on review: two option columns (Netmeds vs Pharmeasy) evaluated against
+    shared criterion rows is a textbook comparison slide; confidence raised slightly
+    from pass-1''s 0.75 given the unambiguous two-company matrix structure.'
+coarse_sections:
+- 'header: key-message-banner'
+- 'matrix-header: option-column'
+- 'matrix-body: comparison-criterion-row'
+- 'table-data: evidence-block'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: 'Shows current position in the deck flow.'
+  expected_content_type: '7 chevron labels + tri-colour underline + logo badge'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-title-banner
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: 'Names the slide as the structure-choices sub-analysis of the Critical Success Factors framework.'
+  expected_content_type: 'title phrase, white on teal band'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-matrix-header-row
+  section_name: 'Matrix column headers'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: comparison
+  relative_position: top of table, full width
+  section_purpose: 'Labels the six comparison dimensions read across every criterion row.'
+  expected_content_type: 'column headers: Context, Key questions addressed, Choices, Impact, Netmeds, Pharmeasy'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-context-labels
+  section_name: 'Structural criteria labels'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: comparison
+  relative_position: left column
+  section_purpose: 'Names the structural criteria being compared (Focus, Governance, Functionality [split Commerce/Content], Technology), each a vertically-merged row group.'
+  expected_content_type: 'bold dark-green category label per row group'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-questions-choices-impact
+  section_name: 'Analytical scaffolding columns'
+  section_archetype: evidence-block
+  parent_slide_archetype: comparison
+  relative_position: center columns (cols 2-4)
+  section_purpose: 'Supplies the shared question, range of choices, and business impact that frame both companies'' approaches for each criterion.'
+  expected_content_type: 'short bullet phrases per cell'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-option-netmeds
+  section_name: 'Netmeds approach column'
+  section_archetype: option-column
+  parent_slide_archetype: comparison
+  relative_position: column 5
+  section_purpose: 'Shows Netmeds'' specific structural choice/approach for each criterion.'
+  expected_content_type: 'bulleted approach description per row'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-option-pharmeasy
+  section_name: 'Pharmeasy approach column'
+  section_archetype: option-column
+  parent_slide_archetype: comparison
+  relative_position: column 6, rightmost
+  section_purpose: 'Shows Pharmeasy''s specific structural choice/approach for each criterion, for direct contrast with Netmeds.'
+  expected_content_type: 'bulleted approach description per row'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; below: title banner; body: full-bleed 6-column x ~5-row-group matrix table with teal header row and alternating white/light-grey row shading.'
+  reading_flow: 'top-to-bottom through row groups (Focus, Governance, Functionality, Technology), left-to-right across the 6 columns within each row'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'table header row teal: approx #2C9C93'
+  - 'alternating row shading: white / light grey approx #F2F2F2'
+  - 'criterion label text: dark green approx #1F6B4A'
+  font_tendencies: 'small sans-serif body text throughout to fit dense cell content; bold used only for column-1 category labels'
+  spacing_rhythm: 'tight cell padding, thin grid rules between columns and rows'
+  icon_style: 'none — pure text/table treatment'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- '6-column comparison matrix: criterion label + question/choice/impact scaffolding + two option columns (company A vs company B), repeated per criterion row group'
+family_hints:
+- 'same teal header/title-banner system as p13-14'
+- 'dense data-table treatment distinct from the pill/card treatment used on p13-14'
+quality_flags:
+- 'content-overflow-bottom-edge — the Technology row''s content is cut off at the slide''s bottom edge in this render'

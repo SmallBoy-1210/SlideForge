@@ -1,0 +1,99 @@
+observation_id: obs.prod-analytics-salesforce-round3.p012
+source_id: src.prod-analytics-salesforce-round3
+page: 12
+slide_archetype: roadmap
+classification:
+  confidence: 0.81
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: ''Feature Evolution & Scalability'' with a Version-2/Version-3 feature-evolution table (user actions -> patient benefit -> hospital benefit), a Technical Scalability feature list, a 3-stage Feature Scalability progression (V1 Post-Discharge Safety Net -> V2 Proactive & Connected Platform -> V3 Holistic care Ecosystem) and a closing vision statement. The V1/V2/V3 maturity-stage sequencing supports keeping ''roadmap'' as the slide archetype; no disagreement with pass-1''s slide-level call. Confidence and classified_by left unchanged; sections below correct two pass-1 section-label mismatches.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Feature Evolution & Scalability title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: roadmap
+    relative_position: top-band
+    section_purpose: 'States the slide topic and frames the content as the future evolution and scaling of Dr. Astro'
+    expected_content_type: 'short bold title + one-sentence descriptive subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-feature-evolution-table
+    section_name: 'Version 2/3 feature-evolution matrix'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: roadmap
+    relative_position: left-two-thirds
+    section_purpose: 'Cross-references each new capability against its benefit to the patient/user and to the hospital/clinic, grouped by version'
+    expected_content_type: '4-column table (Version, Target User Actions, Benefit to Patient/User, Benefit to Hospital/Clinic), 5 feature rows grouped under Version 2 / Version 3'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-technical-scalability
+    section_name: 'Technical Scalability feature list'
+    section_archetype: insight-card
+    parent_slide_archetype: roadmap
+    relative_position: right-third, upper
+    section_purpose: 'Describes the architectural properties (modularity, database, APIs) that let the platform scale'
+    expected_content_type: 'icon + bold heading + short description, 3 stacked items under a dashed-border panel'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''framework-diagram-zone'' label: this is a simple stacked bullet list with icons, no geometric/relational structure'
+  - section_id: sec-feature-scalability-phases
+    section_name: 'V1/V2/V3 feature-scalability progression'
+    section_archetype: phase-row
+    parent_slide_archetype: roadmap
+    relative_position: right-third, lower
+    section_purpose: 'Sequences the three product horizons and the problem each solves, with green connector arrows showing progression'
+    expected_content_type: '3 parallel labelled columns (Post-Discharge Safety Net V1 / Proactive & Connected Platform V2 / Holistic care Ecosystem V3), each with a heading, description, and 2 icon-captioned sub-items'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''stat-cluster'' label: there are no numeric values here, only three sequential labelled stage columns joined by green chevron-style connector shapes'
+  - section_id: sec-vision-statement
+    section_name: 'Our Vision closing statement'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: roadmap
+    relative_position: bottom-band, full-width
+    section_purpose: 'States the product''s overarching mission in one sentence, distinct from the slide title, to close out the roadmap narrative'
+    expected_content_type: 'vertical ''Our Vision'' side-label + icon + one boxed sentence with bold emphasis on key verbs'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-deck-nav
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: roadmap
+    relative_position: footer-strip
+    section_purpose: 'Shows the slide''s position within the deck''s narrative structure (Feature Evolution tab active)'
+    expected_content_type: 'row of section-name chevrons with the current section highlighted, plus a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; body split into left-two-thirds (feature-evolution table) and right-third (technical-scalability list stacked over the V1/V2/V3 phase-row); bottom-band: full-width dashed vision box; footer-strip: deck-navigation chevrons'
+  reading_flow: 'top-to-bottom then left-to-right: title, then the left table row by row, then the right column top-to-bottom, then the bottom vision statement'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B9BE0 cyan slide-title'
+    - '#3D5A99 slate-blue table header row'
+    - '#0A2A5E navy panel-header bars and vision-box side label'
+    - '#DCEEFB and #F3F8FD alternating light-blue table row fills'
+    - '#7FBF6B green progression-connector chevrons'
+  font_tendency: 'sans-serif; bold table header row, bold-highlighted key phrases within otherwise regular body text (e.g. ''escalated directly to a doctor'')'
+  spacing_rhythm: 'dense, evenly striped table rows; right column keeps tight spacing between the 3 technical-scalability items and the 3 phase columns'
+  icon_style: 'small colour illustrative icons throughout (cloud/gear, database stack, lightbulb/gear, question-mark head, calendar-checkbox, sofa/people pair, heart-monitor wearable, ambulance) -- same mixed stock-icon style as p010/p011'
+  chart_treatment: 'no chart; the right-lower zone uses green arrow/chevron shapes purely as a progression connector, not as data encoding'
+candidate_block_schemas:
+  - '4-column comparison table with a slate-blue header row and alternating row shading, row-grouped by a merged left-hand Version label'
+  - 'three-column phase card with a header bar, description, and 2 icon-captioned sub-items, joined by green connector arrows'
+  - 'dashed-border vision/callout box with a rotated side label, reused at the bottom of a dense content slide'
+family_hints:
+  - 'panel-header-bar convention (navy bar, white bold centered text) again used to title every sub-panel, consistent with p010/p011/p013'
+  - 'icon-heading-bullets list block (Technical Scalability) matches the same pattern seen on p010 and p011'
+  - 'dashed-border emphasis box (vision statement) is a distinct treatment not yet seen elsewhere in pages 9-16 -- worth watching for recurrence elsewhere in the deck'
+quality_flags:
+  - pass1-content-mismatch-corrected

@@ -1,0 +1,88 @@
+observation_id: obs.finance-exchequer-iima-submission.p006
+source_id: src.finance-exchequer-iima-submission
+page: 6
+slide_archetype: reference-list
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Slide body is predominantly bibliography with "References" heading and
+    list of 8 numbered citations (Frost, ST, KPMG, Issuu, Redseer, LSW, India Infoline).
+    Left side contains "Thank You" closing statement. Fits reference-list definition:
+    no recap/CTA (ruled out conclusion), no dense tables (ruled out appendix), bibliography
+    is the main content.'
+sections:
+- section_id: sec-thank-you
+  section_name: Thank You closing statement
+  section_archetype: slide-title
+  parent_slide_archetype: reference-list
+  relative_position: left-third, vertically centered
+  section_purpose: Closes the deck with a brief valediction; does not recap the argument,
+    so it reads as a closing title rather than an executive takeaway.
+  expected_content_type: single large bold word/phrase in accent red
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - A flat building-silhouette icon cluster sits beneath this text as decoration and
+    attaches to this section rather than forming its own, per the taxonomy rule that
+    decorative-only elements attach to the nearest section.
+  - 'Re-labeled from the pass-1 coarse ''executive-takeaway'' guess to ''slide-title''
+    on review: there is no argument recap here, just a closing word, which better
+    matches the slide-title archetype definition.'
+- section_id: sec-references-list
+  section_name: References citation list
+  section_archetype: reference-list
+  parent_slide_archetype: reference-list
+  relative_position: right two-thirds, full height
+  section_purpose: Lists the eight sourced references (market reports, brand manuals,
+    news articles) backing the deck's data claims, fulfilling the core purpose of
+    this reference-list slide.
+  expected_content_type: 8 checkmark-bulleted citation lines, each ending in a bolded
+    source-name tag
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - A dashed vertical rule separates this panel from the Thank You panel.
+  - A faint dollar-sign icon watermark and a decorative hand-image graphic sit behind/beside
+    the list as background decoration and attach to this section rather than forming
+    their own, per the taxonomy's decorative-attachment rule.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Two vertical zones: left third is a tan/cream panel holding ''Thank You''
+    plus decorative building silhouettes at its base; right two-thirds is a white
+    panel holding the ''References'' heading and an 8-item checked citation list,
+    with a faint dollar-icon watermark and a decorative hand graphic overlapping its
+    top edge; a dashed vertical rule divides the two zones.'
+  reading_flow: Left-to-right (Thank You panel first, then References panel); top-to-bottom
+    down the citation list.
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#EFDFC0 (tan/cream left panel)'
+  - '#C00000 (red Thank You / References headings)'
+  - '#1F2A44 (dark navy body text)'
+  - '#FFFFFF (right panel background)'
+  - '#D8B98A (muted gold decorative silhouette fill)'
+  font_tendencies: Large bold display sans-serif for 'Thank You' and 'References'
+    headings; regular-weight sans body text for citations with bold source-name tags
+    at line end.
+  spacing_rhythm: Generous whitespace, single-column list with even line-to-line spacing;
+    markedly sparser rhythm than the data-dense slides earlier in the deck.
+  icon_style: 'Decorative only: flat muted-gold building silhouettes, a faint dollar-sign
+    watermark glyph, and a photographic hand-image graphic - no functional/diagrammatic
+    icons.'
+  chart_treatments: None - no charts on this slide.
+candidate_block_schemas:
+- 'closing-title-with-decorative-silhouette: large bold display text + flat building-silhouette
+  icon cluster in a muted panel color'
+- 'checked-citation-list-with-watermark: checkmark-bulleted citation lines (bold source
+  tag) over a faint icon watermark, separated from the title panel by a dashed vertical
+  rule'
+family_hints:
+- Closing/reference slide uses a different template (tan/cream panel + decorative
+  building silhouettes + watermark icon) from the red-banner data slides in pp002-004
+  - likely a reused generic closing template shared across decks, matching the noted
+  duplicate-of relationship with finance-exchequer-iima-round-1.
+quality_flags:
+- duplicate-of:obs.finance-exchequer-iima-pharmeasy.p006

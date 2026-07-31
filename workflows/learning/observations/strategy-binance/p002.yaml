@@ -1,0 +1,106 @@
+observation_id: obs.strategy-binance.p002
+source_id: src.strategy-binance
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: recommendation
+  rationale: 'Presents market opportunity and introduces Binance as the solution ("Why Binance?" section with credibility/tailored solutions). Shows problem context (opportunities amid challenges) and solution pitch (Binance advantages). Hybrid: primary is solution pitch, secondary is recommendation of Binance entry. Verified against render: content matches; sonnet-pass2 agrees this is a defensible primary/secondary call (an alternative reading as problem-framing is plausible but not clearly stronger) and leaves the classification unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band'
+    section_purpose: 'Names the topic of the slide (India''s crypto opportunity for Binance).'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message
+    section_name: 'Three-claim checklist banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (below title)'
+    section_purpose: 'States the slide''s three headline claims in one glance before the supporting detail.'
+    expected_content_type: 'full-width accent band with 3 short check-marked claims'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pale-mint full-width band with a small decorative bulb+magnifying-glass icon at the left edge; each claim is a short check-marked phrase, not full sentences - a checklist variant of the archetype rather than a single takeaway sentence.'
+  - section_id: sec-adoption-evidence
+    section_name: 'Market-adoption stat stack'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third'
+    section_purpose: 'Backs the opportunity claim with concrete adoption/market figures.'
+    expected_content_type: 'yellow chip heading + 2 quantified bullet lines, repeated 3x (Surge in User Adoption / Geographical Expansion / Economic Integration)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-mockup
+    section_name: 'Phone screenshot (crypto price search)'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'center'
+    section_purpose: 'Grounds the abstract market narrative in a concrete, familiar consumer touchpoint (a Google search for bitcoin price).'
+    expected_content_type: 'single device-frame screenshot'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-why-binance
+    section_name: 'Why Binance reasoning row'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third'
+    section_purpose: 'Argues why Binance specifically is positioned to win this opportunity.'
+    expected_content_type: 'yellow chip heading ''Why Binance?'' + icon-badge + heading + 1-2 italic lines, repeated 3x'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001', 'blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Borderless variant: unlike the corpus''s typical bordered insight-card, these three items have no card outline - icon + heading + italic text only, closer to blk.icon-label-list.001''s anatomy.'
+  - section_id: sec-barriers
+    section_name: 'Barriers to mass adoption'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip (full-width, 3-col row)'
+    section_purpose: 'Names the caveats/challenges standing in the way of the opportunity, without paired mitigations (mitigation-less variant).'
+    expected_content_type: 'dashed-border box, 3 icon+heading+bullet groups (Trust and Security Issues / Crypto Literacy and Education Deficit / Regulatory Ambiguity)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the viewer within the six-part deck structure; ''Introduction'' is active.'
+    expected_content_type: '6 tab segments, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title with thin rule; below: full-width mint-green claims banner with decorative icon; left-third: 3 stacked yellow-chip-headed stat boxes; center: smartphone mockup (Google search + price chart); right-third: yellow ''Why Binance?'' chip + 3 icon-badge reasoning rows; bottom: full-width dashed-border 3-column barriers box; bottom-strip: 6-tab chevron nav, ''Introduction'' active.'
+  reading_flow: 'title -> green claims banner -> left column top-to-bottom -> center mockup -> right column top-to-bottom -> barriers row -> nav strip'
+  density: dense
+token_readings:
+  dominant_colors: ['#F0B90B (gold chip headers + active nav tab)', '#D7EFD9 (pale mint claims banner)', '#F2F2F2 (light-gray stat-card fills)', '#1F3864 (navy dashed border on barriers box)', '#000000 (body text)']
+  fonts: 'sans-serif; bold for chip headers and figures, regular for bullet body, italic for the ''Why Binance'' captions'
+  spacing_rhythm: 'tight 3-column grid, consistent card padding, chip headers aligned across columns'
+  icon_style: 'flat duotone circular badges with white line icons (bulb, dollar stack, hand gesture, monitor+people)'
+  chart_treatments: 'none native - the phone shows a screenshotted price chart image, not an editable chart object'
+candidate_block_schemas:
+  - 'yellow header-chip + light-gray bullet-body stack, repeated vertically - combination of blk.section-header-chip.001 + blk.insight-card.001'
+family_hints:
+  - 'gold chip headers recur on nearly every content slide in this deck (p002-p007) - strong section-header-chip family signal.'
+  - 'chevron nav strip present on every content slide but absent from references/appendix/bookend slides - corroborates blk.chevron-nav-strip.001''s ''dropped on the closing/backup slides'' rule.'
+quality_flags: ['pass1-content-mismatch-corrected']

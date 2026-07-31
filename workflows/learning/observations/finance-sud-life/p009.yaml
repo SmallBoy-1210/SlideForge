@@ -1,0 +1,97 @@
+observation_id: 'obs.finance-sud-life.p009'
+source_id: 'src.finance-sud-life'
+page: 9
+slide_archetype: 'financial-projection'
+classification:
+  confidence: 0.92
+  classified_by: 'haiku-pass1'
+  rationale: 'Confirmed on render (no disagreement). Left half models a 3-year revenue projection (new users -> conversion -> policies -> premium -> profit -> revenue, totaling "11.8 Crores") plus a partnership-revenue breakdown by partner type; right half models cost (app development team-cost table, partnership outreach budget) and a cost-saving analysis with explicit claim-incidence assumptions and worked math. Multi-year unit economics, assumption tracking, and payback-style math throughout — a clear financial-projection match. Confidence retained from pass-1.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Financials title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide plainly ahead of the revenue/cost breakdown'
+    expected_content_type: 'short bold red title, small SUD Life logo top-right'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-revenue-incremental'
+    section_name: 'Incremental revenue from new users'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Project 3-year revenue from newly acquired, converted users and total it into one headline figure'
+    expected_content_type: 'dashed assumption note + Year/New-Users/Conversion%/Additional-Policies/Average-Premium/Profit%/Final-Revenue table (2026-2028), ending in a "Total Revenue opportunity ... 11.8 Crores" callout'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-revenue-partnerships'
+    section_name: 'Partnership revenue model'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'left-half (lower)'
+    section_purpose: 'Show the logic and 3-year size of revenue earned through partner referral/licensing fees'
+    expected_content_type: 'branching tree (3 partner types -> fee mechanism -> conversion-rate assumption notes) plus a Year x partner-type revenue table (Diagnostics/Telemedicine/Enterprise, Y1-Y3, 3Y total)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-cost-app-development'
+    section_name: 'App development cost table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-half (upper-left)'
+    section_purpose: 'Itemize the engineering cost of building the platform'
+    expected_content_type: 'principle statement + Role/Team-size-x-Rate-x-Duration/Subtotal table (Backend, Mobile, UI/UX, QA, PM, licenses, legal), totaling to a single Cr figure'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-cost-partnership-outreach'
+    section_name: 'Partnership outreach cost'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-half (upper-right)'
+    section_purpose: 'State the staffing and budget assumptions behind partner acquisition cost'
+    expected_content_type: 'principle statement + staffing assumption bullets + a boxed conservative Y1 budget figure with Y2/Y3 scaling note'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-cost-saving-wellness'
+    section_name: 'Cost-saving through wellness angle'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-half (lower, full-width)'
+    section_purpose: 'Quantify the insurer-side claim savings the wellness program could capture, under conservative and base scenarios'
+    expected_content_type: 'labeled assumption rows (baseline claim incidence, average claim amount, engaged-cohort size, relative reduction, platform capture share) plus a worked "Math (per 100,000 engaged users)" box with conservative/base scenario figures'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: title | left-half, top-to-bottom: incremental-revenue assumptions + table + total callout, then partnership-revenue tree + table | right-half, top-to-bottom: app-development-cost table + partnership-outreach-cost box side by side, then cost-saving-through-wellness assumption/math block spanning the width'
+  reading_flow: 'title -> left column top-to-bottom (revenue: incremental then partnerships) -> right column top-to-bottom (cost: development then outreach then wellness savings)'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#4472C4', name: 'medium blue', usage: '"Revenue Side" header banner, blue table headers and cell fills' }
+    - { hex: '#C0392B', name: 'dark red', usage: '"Cost side" header banner, red table headers, cost-saving box borders' }
+    - { hex: '#D9E4F5', name: 'pale blue', usage: 'revenue-table alternating row fills' }
+    - { hex: '#F6DDD3', name: 'pale peach/pink', usage: 'cost-saving assumption and math-box fills' }
+    - { hex: '#1B2A4A', name: 'navy', usage: 'body text, table borders' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate — bold blue/red section headers and bolded key figures (e.g. "11.8 Crores") vs. regular-weight table body text'
+  spacing_rhythm: 'two-column macro-split (Revenue | Cost) each stacked with 2-3 sub-blocks; denser and more numerically granular than any other slide in the deck'
+  icon_style: 'no icons — this slide is purely tabular/numeric, a departure from the icon-heavy evidence and insight cards elsewhere in the deck'
+  chart_treatments: 'none — all figures presented as tables and inline worked math rather than charts, notable given financial-projection''s typical chart-zone prior'
+candidate_block_schemas:
+  - 'assumption + table + total-callout block: dashed assumption note above a multi-column year-by-year table, ending in a bolded total figure'
+  - 'cost-role table: Role/Team-size-x-Rate-x-Duration/Subtotal rows summing to a total, paired with a principle statement above it'
+  - 'worked-math scenario box: baseline calculation followed by 2 side-by-side named scenarios (Conservative/Base) with parallel arithmetic'
+family_hints:
+  - 'blue-for-revenue / red-for-cost color coding is a new binary specific to this slide, distinct from the red/blue product-vs-marketing coding on p008'
+  - 'this is the only slide observed so far with zero icons, suggesting the deck reserves icon-free, pure-numeric treatment specifically for the financial-model slide'
+  - 'dashed-border assumption boxes continue the deck-wide convention for flagging explicit assumptions vs. stated fact'
+quality_flags:
+  - 'very-dense'

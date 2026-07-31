@@ -1,0 +1,125 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-2.p003
+source_id: src.marketing-asian-paints-canvas-2020-2
+page: 3
+slide_archetype: customer-persona
+classification:
+  confidence: 0.70
+  classified_by: haiku-pass1
+  secondary_archetype: process
+  rationale: 'Primary content is consumer profiling with DIY Consumer Profile section, persona cards with photos/attributes, and segmentation matrix. Secondary process element in the "Consumer Decision making journey" section showing buyer stages. Confirmed on visual check: top half is unambiguously persona-card content (two full profile cards plus a TG segmentation matrix); bottom half is a 5-stage journey with two segment lanes and a touchpoint row, matching the process secondary read.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-section deck navigation chevron'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Orients the reader within the deck flow, marking this slide as still within Research/Insights.'
+    expected_content_type: 'five arrow-chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape)'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-profile-header
+    section_name: '"DIY Consumer Profile" section title'
+    section_archetype: slide-title
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-left'
+    section_purpose: 'Labels the top half of the slide as covering consumer-profile attributes before the two named personas.'
+    expected_content_type: 'bold red-bordered boxed heading text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-consumer-attributes
+    section_name: 'Social / Basics / Home attribute clusters'
+    section_archetype: evidence-block
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-left column'
+    section_purpose: 'Establishes shared demographic and psychographic traits of the DIY consumer segment before the individual persona cards.'
+    expected_content_type: 'three labeled bullet clusters (rotated side labels "Social" and "Home", plus "Basics") each with 3-5 short traits'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-tg-matrix
+    section_name: 'TG Matrix (Corporates/Individuals x Simple/Complex)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: 'center-left column'
+    section_purpose: 'Positions the target-group segments (Early DIY Adopters, DIY Enthusiast Influencers) within a nature-of-product/customer-type grid.'
+    expected_content_type: '2x2 grid, rows Corporates/Individuals, columns Simple/Complex nature of product, with green-highlighted Individuals cells labeled'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-persona-cards
+    section_name: 'Sapna and Srikanth persona cards'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'right two-thirds of top half'
+    section_purpose: 'Gives the DIY consumer segment two concrete, named faces with consistent attribute structure for downstream product and marketing decisions.'
+    expected_content_type: 'photo + name/age/city/occupation bullets, under a shared "Consumer Persona" vertical red label, each followed by icon-labeled DIY Pattern / Motivation / Occasion rows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Both cards repeat an identical internal sub-structure: photo, top demographic bullets, then three icon-flagged rows (DIY Pattern, Motivation, Occasion) each in its own dashed-border callout - strong candidate block schema.'
+  - section_id: sec-journey-header
+    section_name: 'Consumer decision-journey stage chevron'
+    section_archetype: phase-row
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-half, top edge, full-width'
+    section_purpose: 'Names the five sequential stages of the DIY home-décor purchase journey that the lanes below map content against.'
+    expected_content_type: 'five colored chevrons: Need/Awareness, Information Search, Evaluation, Purchase, Advocacy'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-journey-lanes
+    section_name: 'DIY Enthusiast and COVID Inspired Customer journey lanes'
+    section_archetype: workstream-lane
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-half, center, full-width'
+    section_purpose: 'Maps how each of the two customer segments behaves and needs support differently at every journey stage.'
+    expected_content_type: 'two labeled rows (DIY Enthusiast, COVID Inspired Customer) x five stage columns, each cell holding 2-3 short phrases'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-touchpoints-row
+    section_name: 'Touch Points/Motivators icon row'
+    section_archetype: workstream-lane
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-half, lower edge, full-width'
+    section_purpose: 'Attaches concrete channel/touchpoint icons (ads, social platforms, stores, app, support team) to each journey stage.'
+    expected_content_type: 'third lane row of small flat icons (TV, phone, social logos, storefront, app, people) per stage, with short captions'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-loyalty-loop
+    section_name: 'Loyalty loop callout'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Closes the journey narrative by showing repeat-purchase behavior looping back from Advocacy.'
+    expected_content_type: 'small circular arrow icon with "Loyalty loop" caption, paired with a short repeat-purchase-driver text block'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top half: profile header (top-left), three attribute clusters (Social/Basics/Home, left), a TG Matrix 2x2 (center-left), and two persona cards (Sapna, Srikanth) spanning the right two-thirds under a vertical "Consumer Persona" red label. A horizontal rule divides top from bottom half. Bottom half: a bold section title, a five-stage journey chevron, two segment lane rows and a touchpoint icon row beneath it, with a small loyalty-loop diagram in the bottom-right corner.'
+  reading_flow: 'Top-down and left-to-right across the profile attributes and persona cards in the top half, then top-down again across the journey chevron, lane rows, and loyalty loop in the bottom half.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red vertical labels, chevrons, dashed callout borders)'
+    - '#F2A900 (gold chevron / journey-stage accents)'
+    - '#8BC34A (green TG-matrix highlighted cells)'
+    - '#BEBEBE (gray "Corporates" cells)'
+  fonts: 'Sans-serif throughout; bold headings for section titles and persona names; regular bullet text for attributes; small caption text under journey-lane icons.'
+  spacing: 'Two-tier layout separated by a full-width horizontal rule; persona cards use consistent internal padding with small red-circle bullet markers; journey grid uses a strict 5-column x 3-row structure.'
+  icon_style: 'Flat gray/black silhouette people icons for persona/demographic markers; small red-circle bullet dots throughout; flat multi-color touchpoint icons (TV, phone, Facebook/Instagram/YouTube logos, storefront, app, support-team) in the bottom icon row.'
+  chart_treatment: 'No true charts on this slide - all data is presented via matrices, cards, and lane grids rather than axes/bars/pies.'
+candidate_block_schemas:
+  - 'Persona card: photo + demographic bullets + three icon-flagged dashed-border rows (DIY Pattern / Motivation / Occasion).'
+  - 'Five-stage journey chevron paired with per-segment lane rows and a dedicated touchpoint-icon lane beneath.'
+  - 'Small circular "loyalty loop" arrow diagram closing a customer-journey narrative.'
+family_hints:
+  - 'The red vertical rotated "label tab" (here "Consumer Persona") is the same divider device that recurs as POSITIONING/PLACE/CAMPAIGNS/PRODUCT MIX FINANCIALS/COMPETITOR INSIGHTS tabs on p005-p007 - a clear deck-wide family signature.'
+  - 'Red-circle bullet markers used here also appear in the p002 bullet lists - shared micro-token across the deck.'
+quality_flags: []

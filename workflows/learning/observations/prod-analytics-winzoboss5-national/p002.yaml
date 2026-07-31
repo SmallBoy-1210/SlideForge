@@ -1,0 +1,186 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p002
+source_id: src.prod-analytics-winzoboss5-national
+page: 2
+slide_archetype: problem-framing
+classification:
+  confidence: 0.55
+  classified_by: sonnet-pass2
+  secondary_archetype: competitive-landscape
+  rationale: 'Re-read against the render (sonnet-pass2): this is a genuine three-way hybrid, not a clean primary+secondary pair. The explicit ''Problem Statement'' claim box (WinZO''s 175M+ user base vs. <20% Tier-1 paying-user share) is the strongest textual signal for problem-framing and is read first (top-left). But roughly two-thirds of the canvas is market-sizing evidence (a market-size bar chart and a twin population funnel down to ''paying gamers'', both with population/currency figures) and competitive-landscape evidence (a brand-logo positioning scatter and a full WinZO/Dream11/MPL comparison table) in exactly equal visual weight to each other. Pass-1''s 0.78 with secondary competitive-landscape understated the market-sizing component, which is just as dominant as the competitive matrix. Keeping problem-framing as primary (it is the slide''s own explicit label and entry point) but the confidence reflects that this is closer to a 3-way tie than a solid primary read.'
+  escalation_reason: 'Three co-dominant purposes (problem-framing / market-sizing / competitive-landscape) on one slide; schema only carries one secondary_archetype so the market-sizing component (bar chart + twin funnel, each with population/currency figures) has no field to record. Orchestrator should decide whether this deck''s "Market Analysis" nav-tab pages need a documented hybrid pattern or a taxonomy note.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-part structure and highlight the current section (Market Analysis) in the accent color.'
+    expected_content_type: '8 chevron segments, 1 highlighted'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Active segment (orange) must be visually unambiguous against the grey inactive segments.']
+  - section_id: sec-problem-claim
+    section_name: 'Problem Statement claim box'
+    section_archetype: key-message-banner
+    parent_slide_archetype: problem-framing
+    relative_position: 'left-third (upper)'
+    section_purpose: 'State the core opportunity gap driving the whole slide: massive scale vs. low Tier-1 paying-user penetration.'
+    expected_content_type: 'header chip + 1 boxed claim sentence'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Claim is a full sentence with a quantified so-what, not a topic label.']
+  - section_id: sec-problem-rationale
+    section_name: 'Supporting bullets for the problem claim'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: problem-framing
+    relative_position: 'left-third (upper-mid)'
+    section_purpose: 'Give three quantified reasons behind the claim: portfolio scale, underserved metros, RMG revenue leadership.'
+    expected_content_type: '3 bold-lead-in bullets'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-portfolio
+    section_name: 'Gaming portfolio icon grid'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Provide visual proof of catalog breadth (6 categories x 4 titles) supporting the ''breadth of games'' differentiation argument made elsewhere on the slide.'
+    expected_content_type: '6 labeled category groups, each a 2x2 grid of app icon thumbnails'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Evidence form is an icon grid rather than numbers/citations -- unusual for evidence-block; no existing block schema matches this icon-grid-per-category form closely, flagged as a candidate block.']
+  - section_id: sec-market-claim
+    section_name: 'Market growth claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: problem-framing
+    relative_position: 'center-right (upper band)'
+    section_purpose: 'State the claim that smartphone/data/UPI trends are driving market growth, heading the chart+funnel evidence below it.'
+    expected_content_type: 'full-width banner, 1 claim sentence'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-market-chart
+    section_name: 'India gaming market size bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'center (upper-mid, left of funnels)'
+    section_purpose: 'Quantify market growth 2024-2029E, split Non-RMG vs RMG.'
+    expected_content_type: 'stacked bar chart, 6 years, 2 series, labeled values'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-funnel-legend
+    section_name: 'Funnel stage legend'
+    section_archetype: candidate:legend-key
+    parent_slide_archetype: problem-framing
+    relative_position: 'center (upper-mid, between chart and funnels)'
+    section_purpose: 'Name the 5 funnel stages (Access to Internet -> Paying Gamers) shared by both funnels to their right, so the tier labels do not need to repeat inside each funnel.'
+    expected_content_type: 'dashed-border list of 5 stage names'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-market-funnels
+    section_name: 'Metro/Tier-1 vs Tier 2-4 addressable-market funnels'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'right-two-thirds (upper-mid)'
+    section_purpose: 'Quantify the addressable-market drop-off at each stage for two geographic segments side by side, to argue where the paying-user gap concentrates.'
+    expected_content_type: '2 tapering 5-tier funnels with population figures per tier'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.funnel-diagram.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Two funnels mirrored side by side (segmented by geography) with a ''VS'' marker between them -- a paired-funnel variant not yet noted in blk.funnel-diagram.001''s variants list.']
+  - section_id: sec-diff-claim
+    section_name: 'Differentiation claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: problem-framing
+    relative_position: 'center-right (lower band)'
+    section_purpose: 'State the claim that WinZO''s breadth of games is its differentiator vs. single-category competitors, heading the matrix+table evidence below.'
+    expected_content_type: 'full-width banner, 1 claim sentence'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-monetisation-matrix
+    section_name: 'Monetisation model x game-type positioning plot'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'center (lower half)'
+    section_purpose: 'Position WinZO and named competitor brands spatially against two axes (monetisation model, game type) to argue relative market position.'
+    expected_content_type: '2-axis plot with 7-8 brand logos as markers'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.two-by-two-matrix.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['This is a continuous 2-axis scatter using brand logos as markers, not a hard-quadrant grid -- linked as partial evidence for blk.two-by-two-matrix.001''s ''plotted'' variant (engineered, previously zero corpus occurrences); orchestrator should judge whether a logo-marker scatter counts as grounding evidence for that block.']
+  - section_id: sec-competitor-table
+    section_name: 'WinZO vs Dream11 vs MPL comparison table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: problem-framing
+    relative_position: 'right-third (lower half)'
+    section_purpose: 'Compare WinZO against two named competitors across 7 criteria (product breadth, Tier-1 focus, marketing spend, channel mix, brand ambassadors, UX differentiators, creative themes).'
+    expected_content_type: '7-row x 3-column data table'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['This is a native table (rows x columns), not a chart -- must stay tagged comparison-criterion-row, not chart-zone.']
+  - section_id: sec-source-footnote
+    section_name: 'Source citation strip'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-strip (center-right)'
+    section_purpose: 'Cite the 4 data sources behind the slide''s figures.'
+    expected_content_type: 'tiny italic text line'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution on every content slide.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip full width. Below it, a vertical dashed rule splits a left column (~25% width, Problem Statement + rationale + portfolio, stacked) from a right region (~75%) that is itself split into an upper half (claim banner + market chart + funnel legend + twin funnels) and a lower half (claim banner + monetisation scatter + competitor table). Bottom-strip footer spans full width.'
+  reading_flow: 'top nav -> left claim/rationale/portfolio column (top to bottom) -> right region upper half (banner -> chart+funnels, left to right) -> right region lower half (banner -> matrix+table, left to right) -> bottom footnote/footer'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#3D1152 (deep purple chrome/claim box)', '#F0592B to #FBB040 (orange-red gradient banners/chips)', '#3FC1C9 (teal chart/accent)', '#EDE7F6 (light lavender bullet box)', '#FFFFFF (card backgrounds)']
+  font_tendencies: 'Bold sans-serif for all header chips and banner claims; regular sans-serif for body bullets and table cells; small italic for source footnote.'
+  spacing_rhythm: 'Tight, edge-to-edge tiling with thin rules/dashed dividers between zones; almost no unused whitespace.'
+  icon_style: 'Colorful branded app-icon thumbnails (photographic/flat mixed) in the portfolio grid; competitor/own-brand logo marks used as scatter-plot markers; a starburst ''VS'' icon and a flat map-pin-free geometric funnel shape.'
+  chart_treatments: 'Stacked bar chart with inline value labels; twin tapering funnel diagrams with per-tier population labels; brand logos substituted for dots/points on a 2-axis scatter; native ruled table for the competitor comparison (no chart used for tabular data -- correctly kept off chart-zone).'
+candidate_block_schemas:
+  - 'Category icon-grid portfolio block: 6 labeled rounded-rect groups (Board Games, Card Games, Arcade, Casual, E-Sports, Others), each a 2x2 grid of small square app-icon thumbnails -- no existing block schema matches this closely.'
+  - 'Brand-logo scatter/positioning plot: competitor and own-brand logos plotted as markers along two labeled axes instead of dots or text labels -- a logo-as-marker variant, partially evidenced against blk.two-by-two-matrix.001.'
+family_hints:
+  - 'Purple + orange-red two-tone accent system carried from the title slide into content chrome (nav strip active tab, header chips, banners).'
+  - 'Solid-fill rounded header chips/banners with bold white text label every zone (Problem Statement, Winzo''s Gaming Portfolio, both claim banners).'
+  - 'Extremely high information density: chart + funnel + scatter + table tiled edge-to-edge on a single slide, typical of this deck''s analysis-heavy pages.'
+quality_flags: ['hybrid-escalation']

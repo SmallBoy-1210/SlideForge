@@ -1,0 +1,76 @@
+observation_id: obs.strategy-avalon-suntzu.p008
+source_id: src.strategy-avalon-suntzu
+page: 8
+slide_archetype: diagnosis
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Under the "ISSUE TREE HYPOTHESIS" nav tab. Full-canvas root-cause issue tree: a key-message sentence framing three root problems blocking Life Guard''s 5x growth target, decomposed through Potential Problems -> Possible Reasons -> Critical Factors -> Derived Hypothesis/Testing Points, color-coded by impact, with a legend. Textbook diagnosis archetype signal: an explicit issue tree explaining "why" the company faces its challenges.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Issue Tree Hypothesis" active.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-key-message
+    section_name: 'Growth-blocker key message'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, below nav'
+    section_purpose: 'State the so-what that frames the whole issue tree: three root problems must be addressed to hit the 5x growth target.'
+    expected_content_type: 'full-width bold claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-impact-legend
+    section_name: 'Impact-color legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right corner'
+    section_purpose: 'Decode the two shading colors (moderate/high impact) used throughout the issue tree.'
+    expected_content_type: '2 color-swatch + label pairs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-issue-tree
+    section_name: 'Root-cause issue tree'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center, full-width majority'
+    section_purpose: 'Decompose the five-year growth objective into root problems, underlying reasons, critical factors, and testable hypotheses.'
+    expected_content_type: '5-column root-cause tree: target objective -> 3 potential problems (icon-labeled) -> 8 possible reasons -> 8 critical factors -> 8 derived hypotheses, color-coded by impact'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.issue-tree.001
+    section_specific_rules:
+      - 'Textbook, unambiguous instance of the block: single root, 3 first-level branches, one further level of reasons/factors/hypotheses beneath each branch.'
+      - 'Impact color-coding (peach = high, yellow = moderate) is an added visual layer beyond the block''s base construction_notes - worth folding into the block''s variants on synthesis.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip, full-width key-message sentence, small 2-item legend top-right. Below: a single dense 5-column tree spanning nearly the full canvas width and remaining height, with a vertical spine of 3 root-problem boxes on the left feeding rightward through reasons, factors, and hypotheses columns.'
+  reading_flow: 'Nav strip, key message, legend, then the tree read top-to-bottom by root problem and left-to-right across each row''s decomposition.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red root-problem boxes and nav-strip active tab)'
+    - '#1E4E8C (blue "Possible Reasons" column boxes)'
+    - '#595959 (grey "Critical Factors" column boxes)'
+    - '#FCE4D6 and #FFF2CC (peach = high impact, yellow = moderate impact, in the Derived Hypothesis column)'
+  font_tendencies: 'Bold sans-serif for column headers and root-problem labels; regular sans-serif for reasons/factors/hypothesis text; italic labels for the four column-header captions (Target Objective, Potential Problems, etc.).'
+  spacing_rhythm: 'Strict 5-column grid with elbow connector lines linking root to problems, problems to reasons, and reasons to factors/hypotheses; consistent row height per problem branch.'
+  icon_style: 'One black-line icon per root problem (bar-chart-with-arrow, gear-with-lightbulb, two-figures-on-podium), the only icon use on the slide.'
+  chart_treatments: 'No charts - the issue tree itself is the sole visual device.'
+candidate_block_schemas: []
+family_hints:
+  - 'Root-and-branches tree construction matches the smaller evaluation-criteria tree on p3, suggesting a house convention for decomposition diagrams in this deck.'
+  - 'Elbow-connector line style is consistent with the dashed-callout connector lines used on the p7 cluster map, though solid rather than dashed here.'
+quality_flags: []

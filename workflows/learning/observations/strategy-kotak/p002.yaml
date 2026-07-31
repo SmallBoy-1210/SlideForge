@@ -1,0 +1,200 @@
+observation_id: obs.strategy-kotak.p002
+source_id: src.strategy-kotak
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: research-methodology
+  rationale: 'Verified against render. Persistent deck header ''Driving Digital Transformation
+    in Life Insurance: A Customer-Centric Approach'' sits above a red-highlighted
+    claim sentence naming the actual diagnosis (''lack of trust, complex product portfolios
+    and over-dependence on agents deter online insurance sales''). Left rail is pure
+    methodology (Survey 50+/Callbacks 10/Interviews 4); center-right is customer-insight
+    evidence (quotes, drivers, funnel, trends). Primary purpose is the customer-side
+    diagnosis; methodology is clearly secondary scaffolding, consistent with pass-1.
+    Confidence trimmed slightly from 0.70 to 0.72 (no material change) because extraction
+    confirms 9+ competing zones and pervasive text overlap that lower reading certainty
+    — see quality_flags.'
+sections:
+- section_id: sec-deck-title
+  section_name: Persistent deck header
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: Names the overarching deck theme, repeated verbatim across pages
+    2-11.
+  expected_content_type: headline text, ~10 words
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Identical wording reused across at least pages 2-11 (Driving Digital Transformation
+    in Life Insurance: A Customer-Centric Approach) — deck-level chrome, not a per-slide
+    message.'
+- section_id: sec-key-message
+  section_name: Diagnosis claim line
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band (qualifier: directly beneath deck title)'
+  section_purpose: States the specific customer-insight finding this slide argues.
+  expected_content_type: one claim sentence with inline red-bold emphasis on key phrases
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Key nouns (lack of trust, complex product portfolios, over-dependence on agents)
+    are bolded and colored red inline — recurring deck-wide emphasis convention.
+- section_id: sec-methodology-rail
+  section_name: Primary research methodology cards
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: left-third
+  section_purpose: Establishes the evidentiary basis (survey/callback/interview counts)
+    underpinning the insights shown elsewhere on the slide.
+  expected_content_type: icon + bold count + short caption, x3 (Survey 50+, Callbacks
+    10, Interviews 4)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.stat-ring-badge.001
+  section_specific_rules:
+  - Recurs near-identically on p003 — this appears to be a reusable methodology-sidebar
+    template across the primary-research pages.
+- section_id: sec-secondary-charts
+  section_name: Secondary-data chart cluster
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (lower, below methodology rail)
+  section_purpose: 'Backs the diagnosis with market-level secondary data: channel
+    mix, premium segment split, and reasons for purchase.'
+  expected_content_type: stacked bar (distribution channels), twin donut/blob stats
+    (77%/23% premium), vertical bar chart (reasons for purchase)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Three distinct chart forms crowded into one zone — a density risk, not a clean
+    single-chart region.
+- section_id: sec-quote-cards
+  section_name: Voice-of-customer insight cards
+  section_archetype: insight-card
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-right (qualifier: spans full width under ''Insights'' header)'
+  section_purpose: Grounds the diagnosis in first-person customer quotes with named
+    personas.
+  expected_content_type: circular photo + italic quote + name/age/segment attribution,
+    x3
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each card doubles as a lightweight persona-card (name+age+segment) fused with
+    a quote-block — a hybrid micro-pattern worth tracking at family synthesis.
+- section_id: sec-conversion-funnel
+  section_name: Digital-vs-offline conversion funnel
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: center (cols 3-5, below quote cards)
+  section_purpose: Shows where customers drop from digital research into offline/agent-closed
+    deals across Advice -> Price Info -> Deal Closing stages.
+  expected_content_type: two tapering horizontal bands (Direct, Digital) narrowing
+    left-to-right across 3 labeled stages
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.funnel-diagram.001
+  section_specific_rules:
+  - Structurally a horizontal dual-channel funnel, not the corpus's vertical single-stack
+    trapezoid (blk.funnel-diagram.001 anatomy assumes vertical stacking) — link is
+    directional evidence of the same narrowing-stages purpose, not a literal anatomy
+    match; flag for orchestrator to confirm whether the block's anatomy should be
+    broadened or a horizontal variant added.
+- section_id: sec-drivers-row
+  section_name: Purchase-driver callouts
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: center (cols 3-5, below quote cards, left of funnel)
+  section_purpose: Names the underlying reasons (trust, ease of understanding, awareness,
+    convenience) driving the quoted behaviors.
+  expected_content_type: 4 short reason phrases with bold keywords
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules: []
+- section_id: sec-trends-list
+  section_name: Emerging digital-native trends
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: right-third
+  section_purpose: Forward-looking evidence of where digital-native life insurance
+    is heading (AI underwriting, Gen-AI copilots, blockchain, usage-based insurance).
+  expected_content_type: bulleted list, 5 items, bold lead phrases
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules: []
+- section_id: sec-nonpurchase-stats
+  section_name: Reasons for not purchasing life insurance
+  section_archetype: stat-cluster
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-strip (left half)
+  section_purpose: Quantifies barriers to purchase as three big percentages.
+  expected_content_type: 3 oversized percentages (19%, 40%, 26%) with short captions
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-deterrents-list
+  section_name: Deterrents for online purchase
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-strip (right half)
+  section_purpose: Enumerates specific frictions in the online buying flow (agent
+    preference, confusing forms, claims uncertainty).
+  expected_content_type: icon + fraction/stat + short label, ~4 items
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  section_specific_rules: []
+  section_archetype_original: icon-label-list
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: deck title + claim line | left-third: methodology cards over
+    secondary charts | center: quote cards over drivers + funnel | right-third: trends
+    list | bottom-strip: non-purchase stats + deterrents icon list'
+  reading_flow: top claim -> left evidence base -> center customer voice/behavior
+    -> right forward trends -> bottom barrier stats
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#1B3A6B (navy — headers, chart bars, card borders)'
+  - '#C21F26 (red — emphasis text, one bar-chart series, ''Main Suggestion'' box)'
+  - '#FFFFFF (background/card fills)'
+  - '#D9D9D9 (light gray secondary panel fill)'
+  fonts: sans-serif throughout; bold navy section headers on solid-color header bars;
+    recurring inline pattern of bold red text for key claim terms inside otherwise
+    regular-weight body copy.
+  spacing_rhythm: tight, near-zero margins between adjacent zones — text boxes visibly
+    collide/overlap in several places (see quality_flags)
+  icon_style: flat monochrome navy/gray glyphs (document, people, chat, laptop) for
+    internal icons; circular photo crops for customer quote avatars
+  chart_treatments: stacked horizontal bar (channel share), twin filled-blob stat
+    badges (premium split), vertical bar chart alternating navy/red, horizontal tapering
+    dual-band funnel
+candidate_block_schemas:
+- Reusable left-rail methodology sidebar (Primary/Secondary headers + icon-count cards)
+  recurring on p002 and p003 — candidate for its own block if a third occurrence appears
+  elsewhere in the corpus.
+family_hints:
+- 'Dense infographic-poster layout style: many independent chart/data modules packed
+  edge-to-edge rather than a spacious consulting-slide grid — distinct visual family
+  from the sparser bookend pages (p001, p012, p013).'
+quality_flags:
+- very-dense
+- sections-uncertain
+- source-text-overlap

@@ -1,0 +1,109 @@
+observation_id: obs.marketing-itc-interrobang-2024.p013
+source_id: src.marketing-itc-interrobang-2024
+page: 13
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from solution-overview. Render shows two real phone device frames (Home screen, Kundli input screen) with orange-bordered leader-line callouts pointing at specific UI elements (icon row, form fields, CTA button), each labeled with a feature explanation. Per docs/slide-archetype-taxonomy.md this is the canonical ui-wireframe signal set (device frames + pointer callouts + feature names attached to screens, not to an argument) rather than solution-overview, which pitches the idea at concept level and may merely include a mockup. The slide carries no single ''big idea'' claim — it walks the Kundli screen feature-by-feature, matching the screen-by-screen walkthrough definition. Consistent with the ui-wireframe promotion note''s finding that the archetype is not domain-restricted to Prod-Analytics decks (see finance-sud-life precedent).'
+  original_candidate_slug: null
+sections:
+  - section_id: sec-title
+    section_name: 'Screen name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band'
+    section_purpose: 'Name the specific app screen documented on this slide (a topic label, not a claim).'
+    expected_content_type: 'short screen-name heading, e.g. ''HOME PAGE KUNDLI SCREEN'''
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold white text centered on a full-width solid-orange band, consistent chrome across the wireframe run (p013-p018).'
+  - section_id: sec-mockup-left
+    section_name: 'Home screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column'
+    section_purpose: 'Show the app home screen as it will appear, establishing where the Kundli/Matching/Horoscope entry points live.'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above the frame names the screen (''HOME SCREEN WITH KUNDLI, MATCHING AND HOROSCOPE FEATURE'').'
+  - section_id: sec-annotation-left
+    section_name: 'Home screen callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column (lower-right overlay)'
+    section_purpose: 'Explain two specific home-screen elements (the Kundli/Matching/Horoscope icon row; the Buy Mangaldeep store banner) via pointer-line callout boxes.'
+    expected_content_type: '2 orange-bordered rectangular callout boxes with arrow leader lines, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Tied to sec-mockup-left; do not treat as an independent zone in retrieval — always paired with a device frame.'
+  - section_id: sec-mockup-right
+    section_name: 'Kundli input screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column'
+    section_purpose: 'Show the Kundli data-entry screen (name, birth date/time/place, gender, Get Horoscope CTA).'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above the frame names the screen (''KUNDLI SCREEN''); small home-icon glyph at top-right corner of this column reinforces screen context.'
+  - section_id: sec-annotation-right
+    section_name: 'Kundli screen callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column (left-side overlay)'
+    section_purpose: 'Explain three Kundli-screen elements (screen identity, the four required inputs, the Get Horoscope action) via pointer-line callout boxes.'
+    expected_content_type: '3 orange-bordered rectangular callout boxes with arrow leader lines, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Tied to sec-mockup-right; leader lines point left-to-right into the frame, mirroring the left column''s right-to-left pointing.'
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer reinforcing competition branding, matching the same band used on the appendix divider.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical band/position to p012''s bottom-strip — confirms deck-wide chrome, not archetype-specific.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (orange, screen-name title) / left-column (phone mockup + 2 callouts) / center gutter (vertical dashed rule + large ''WIREFRAMES'' word, decorative section-label chrome, not a content zone) / right-column (phone mockup + 3 callouts) / top-right corner (small home icon glyph)'
+  reading_flow: 'top title -> left mockup (with its callouts) -> center WIREFRAMES divider -> right mockup (with its callouts)'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'chrome orange (top band, callout borders)' }
+    - { hex: '#000000', name: 'heading/body black text' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+  font_tendencies: 'Bold sans-serif for all headings/captions (screen names, WIREFRAMES label, callout body text); no serif; captions use the same bold weight as headings with only size differentiating hierarchy.'
+  spacing_rhythm: 'Two symmetric device-frame columns separated by a generous center gutter; callouts placed in adjacent whitespace with connector arrows rather than overlapping the screenshots.'
+  icon_style: 'Small line/flat home glyph (top-right); app-internal iconography (devotional icons) is screenshot content, not deck design signal.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Orange chrome band + bold black sans-serif headings continues the same palette established on the p012 divider — likely a deck-wide token, not archetype-specific.'
+  - 'Orange-bordered rectangular callout-with-arrow is the recurring annotation device across this wireframe run; distinct from blk.icon-label-list.001 (no icons here, pure text callouts).'
+quality_flags: []

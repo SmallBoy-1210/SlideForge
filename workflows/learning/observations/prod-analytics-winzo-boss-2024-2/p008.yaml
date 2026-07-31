@@ -1,0 +1,150 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p008
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 8
+slide_archetype: recommendation
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Rebuilt from the actual render for this filename (the record previously stored here described content that belongs to render p009.png, two positions later in the shift chain). Content: two feature briefs (Dynamic Difficulty & Duration; Update Game Portfolio) each with mechanism explanation, supporting data/table, and primary+secondary research validation with expected revenue/adoption impact. Matches recommendation cleanly (rationale + expected impact per chosen feature); solution-overview as secondary since each brief also functions as a detailed product-feature pitch.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding; "Solution Brief" tab highlighted (same stage as p007)'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-difficulty-label
+    section_name: 'Dynamic Difficulty and Duration banner'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column-top'
+    section_purpose: 'Name the first feature brief as a topic heading'
+    expected_content_type: 'short phrase on a solid purple full-column-width banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-difficulty-mechanism
+    section_name: 'Dynamic difficulty user-flow diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column, upper half'
+    section_purpose: 'Explain how the dynamic-difficulty feature mechanically works, including its AI personalisation logic'
+    expected_content_type: 'intro paragraph + 6-step S-shaped dashed-box flow with dotted arrows + a rotated "User Flow" rail label + an AI-integration explainer paragraph anchored to the flow by a curved connector'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rejected blk.flywheel-diagram.001: despite the conceptually cyclical logic (output data feeds back into future adjustments), the visual construction is a rectilinear S-shaped box-and-arrow flowchart, not arc segments arranged around a center - the anatomy does not match, so the link was not forced'
+      - 'Rail label "User Flow" is the same rotated-caps zone-kicker convention seen on p002/p006'
+  - section_id: sec-difficulty-levels-stats
+    section_name: 'Current difficulty/duration/retries mini-stats'
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column, center'
+    section_purpose: 'Show the current fixed values for difficulty, duration, and retries before the proposed variable system'
+    expected_content_type: '3 icon + bold value cells in a row (Constant / 1 min. / 3)'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rejected blk.stat-ring-badge.001: values sit in plain rectangular cells beneath icons, no ring/circle outline - consistent with the same non-match reasoning used on p002/p003'
+  - section_id: sec-difficulty-suggested-table
+    section_name: 'Suggested difficulty/duration/retries table'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column, lower-center'
+    section_purpose: 'Specify the proposed variable difficulty/duration/retry values across 8 entry-amount tiers'
+    expected_content_type: '8-row x 4-column data table (Entry Amount, Difficulty Level, Duration, # Retries)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-difficulty-revenue
+    section_name: 'Potential revenue impact rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column-bottom'
+    section_purpose: 'Argue the upselling revenue benefit of the dynamic-difficulty feature'
+    expected_content_type: 'icon (upselling motif) + heading + 2 bullet points'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-portfolio-label
+    section_name: 'Update Game Portfolio banner'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'right-column-top'
+    section_purpose: 'Name the second feature brief as a topic heading'
+    expected_content_type: 'short phrase on a solid purple full-column-width banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-portfolio-analysis
+    section_name: 'Market gap, response, and interventions'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-column, center-left'
+    section_purpose: 'Walk from the identified market gap (retro games missing) through the response approach to 2 concrete proposed retro-game interventions'
+    expected_content_type: '3 stacked sub-blocks: gap-question bullets, response-approach bullets, and 2 game-cover images with captions'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-portfolio-primary-research
+    section_name: 'Primary research support'
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: 'far-right-column, upper'
+    section_purpose: 'Validate the game-portfolio update with primary-research user-interest figures'
+    expected_content_type: '2 circular ring badges (80% Yes / 75% Yes) each with a caption sentence'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.stat-ring-badge.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Strong match for blk.stat-ring-badge.001''s ring-outline-plus-external-caption variant - genuine additional corpus corroboration for this already-corpus-grounded block'
+  - section_id: sec-portfolio-secondary-research
+    section_name: 'Secondary research support'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'far-right-column, lower'
+    section_purpose: 'Cite external market data validating retro/arcade gaming demand'
+    expected_content_type: 'cited web-article screenshot + small bar chart + a row of 4 icon+stat mini-badges'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The 4 icon+stat mini-badges (YoY %, CAGR %, growth-momentum icon, market-size figure) match blk.icon-label-list.001''s icon+short-label row pattern even though the "label" here is a numeric stat rather than text'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; left half: Dynamic Difficulty and Duration brief (banner, user-flow diagram, current-vs-suggested stats/table, revenue rationale); right half further split into a center-left sub-column (Update Game Portfolio banner + gap/response/interventions) and a far-right sub-column (primary + secondary research support)'
+  reading_flow: 'top nav, then left column top-to-bottom (mechanism -> data -> revenue), in parallel with right side read top-to-bottom then its far-right research sub-column'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#5c2d91 purple feature-brief banners', '#c9a227 gold and #1a1a1a black sub-header chips (consistent deck convention)', '#ede4f7 lavender table row and stat-cell fills', '#5c2d91 purple stat-ring badge outlines']
+  background_treatment: 'white canvas, vertical hairline divider between the two feature briefs'
+  font_tendencies: 'bold sans-serif white-on-purple banners; bold black/gold-chip sub-headers; regular sans body paragraphs; bold black table figures'
+  spacing_rhythm: 'very tight, many stacked sub-panels per column, dashed-border boxes used for the flow-diagram steps'
+  icon_style: 'flat black line icons for the difficulty gauge/hourglass/retry icons and the revenue-upsell icons; small flat colorful icons for the secondary-research stat badges'
+  chart_treatments: 'small single-series bar chart (Market Size Outlook, 2017-2027) embedded within the secondary-research panel; otherwise data is tabular or badge-based, not charted'
+candidate_block_schemas:
+  - 'S-shaped dashed-box flow diagram with dotted connector arrows, looping from a final "collects data for future adjustments" step conceptually back to the first step - a distinct process-visualization idiom worth tracking as a candidate cyclical-process block distinct from blk.flywheel-diagram.001''s arc form'
+family_hints:
+  - 'blk.stat-ring-badge.001 confirmed again in its documented ring-plus-caption form - now evidenced on both p002-family stat clusters and here'
+  - 'gold/black dual-tone sub-header chip and purple banner convention hold consistently across p002, p003, p005, p006, p007, and this page - strong deck-wide chrome signal for family synthesis'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'page-shift-corrected'

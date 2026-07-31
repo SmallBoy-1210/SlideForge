@@ -1,0 +1,113 @@
+observation_id: obs.test9.p002
+source_id: src.test9
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  secondary_archetype: comparison
+  rationale: Pitches the named big idea (IDEA 1 Myntra E-Wardrobe) with feature boxes and benefits; a large current-vs-E-wardrobe comparison table dominates the center as the supporting device.
+sections:
+  - section_id: sec-slide-title
+    section_name: "IDEA 1: Myntra E-Wardrobe title banner"
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Names the pitched idea; flanked by decorative category and problem-reference tags.
+    expected_content_type: short title phrase
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Purple rounded-pill banner, white bold centered text; pink \"Category: Fashion and accessories\" tag attaches at left, \"PROBLEM 2\"/\"PROBLEM 3\" reference pills attach at right — decorative, read as part of this section."
+  - section_id: sec-feature-highlights
+    section_name: E-Wardrobe capability boxes
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Pitches the idea's core capabilities (what E-Wardrobe is and does) directly beneath the title, each linked to the title by a connector arrow.
+    expected_content_type: purple-outline rounded box, 1-3 lines of bolded-keyword prose
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 4 boxes, each connected to the title banner by a short down-arrow; the 4th box carries small competitor logo marks (Amazon, Ajio, Nykaa) as decorative evidence of first-mover claim."
+  - section_id: sec-benefit-icon-list
+    section_name: Sunk-cost-fallacy benefit list
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: left-third
+    section_purpose: Explains why the feature works, framed through a named behavioral-economics lens (sunk-cost fallacy) as a vertical benefit list.
+    expected_content_type: icon + 1-2 line benefit statement, repeated
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Pink vertical side-label (\"SUNK-COST FALLACY\") anchors a stack of ~6 icon+text rows."
+  - section_id: sec-comparison-table
+    section_name: Current vs E-Wardrobe comparison table
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: solution-overview
+    relative_position: center
+    section_purpose: Substantiates the pitch by contrasting the current recommendation structure against the proposed E-Wardrobe feature, row by row.
+    expected_content_type: two-column table, purple header row, ~5 criterion rows
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Pink section-label banner (\"Comparison between current solution & E-wardrobe\") sits directly above the table; row dividers are thin gray rules, no cell borders."
+  - section_id: sec-cost-benefit-cluster
+    section_name: Cost / Benefit figure cluster
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: Quantifies the feature's cost breakdown and projected financial benefit to close the pitch.
+    expected_content_type: pink circle label ("Cost"/"Benefit") + branching dashed-line list of figures/sourced values
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 2 clusters (Cost, Benefit); some line items carry inline hyperlinked source citations (e.g. \"Development Cost\", \"Glassdoor\")."
+  - section_id: sec-footnote
+    section_name: Appendix reference footnote
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: Points to backup detail for the cost figures.
+    expected_content_type: 'tiny numbered footnote text ("1: Appendix")'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >
+    top-band: title banner with flanking tags, then a row of 4 feature-highlight
+    boxes. Below: left-third benefit icon list; center-right holds the large
+    comparison table under its pink label banner. bottom-strip: cost/benefit circle
+    clusters with a tiny footnote at the far bottom-left.
+  reading_flow: "title -> 4 feature boxes left-to-right -> down into benefit list (left) and comparison table (center-right) -> bottom cost/benefit figures."
+  density: dense
+token_readings:
+  dominant_colors:
+    - hex: "#5B2C8C"
+      name: deep purple (title banner, table header row, box outlines)
+    - hex: "#EC1279"
+      name: myntra pink (category tag, section label banner, cost/benefit circles)
+    - hex: "#FFFFFF"
+      name: white canvas
+    - hex: "#D98F35"
+      name: thin gold/orange header rule (approx)
+  font_tendencies: "Sans-serif; bold for headers/labels and italicized keywords inside prose boxes (e.g. \"one stop fashion solution\"); regular body text in table cells."
+  spacing_rhythm: "Feature boxes evenly gapped in a single row; comparison table uses generous row padding with thin gray dividers; cost/benefit clusters radiate from a circular anchor via dashed connector lines."
+  icon_style: "Small flat colorful icons paired with each benefit list item (hand/checkmark, magnifier, person, t-shirt, gift, star-badge); brand competitor logos shown at small scale, full color."
+  chart_treatments: "No native charts; the comparison is an unruled two-column table, and cost/benefit figures are shown as dashed-line branching label clusters, not charts."
+candidate_block_schemas:
+  - "Purple rounded-pill title banner flanked by decorative pink category tag (left) and reference pills (right)."
+  - "Purple-outline rounded feature box connected to the title by a short down-arrow, repeated in a row of ~4."
+  - "Pink circular \"Cost\"/\"Benefit\" anchor node with dashed branch lines to labeled figures, some hyperlinked to sources."
+  - "Two-column comparison table, purple header row, no cell borders, thin gray row rules."
+family_hints:
+  - "Idea-pitch template: title -> feature-highlight row -> supporting evidence (table/rationale) -> cost/benefit cluster -> footnote; recurs on pp2, 5, 7 for IDEA 1/2/3."
+  - "Cost/Benefit circle-cluster block recurs verbatim (visual treatment and layout) on pp2, 5, 7."
+quality_flags: []

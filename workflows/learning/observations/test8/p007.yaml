@@ -1,0 +1,83 @@
+observation_id: obs.test8.p007
+source_id: src.test8
+page: 7
+slide_archetype: section-divider
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: Explicit "ANNEXURE" label marking section break and start of appendix.
+    Signals dense backup detail and supporting materials for main deck arguments.
+    Title-only slide separating main narrative from appendix content. Visually verified.
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26
+    boundary rule. Missed by the original prose-matching pass because the rationale
+    says ''separating main narrative from appendix content'' rather than the word
+    ''divider''. Caught by a structural test instead: the page''s only sections are
+    slide-title + logo-strip x2, i.e. chrome with no backup material, which is a divider
+    by definition regardless of wording.'
+sections:
+- section_id: sec-divider-title
+  section_name: Annexure section-break label
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: center
+  section_purpose: Mark a clean break between the main deck narrative and the appendix/backup
+    material that follows.
+  expected_content_type: 'two-line stacked title: small recurring competition tagline
+    over a large bold section label (''Annexure'')'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Mirrors the p001 title-block treatment exactly, but with a section label instead
+    of a team name.
+- section_id: sec-institute-logo
+  section_name: JBIMS institution crest
+  section_archetype: logo-strip
+  parent_slide_archetype: appendix
+  relative_position: r1c1
+  section_purpose: Maintain the deck-wide brand anchor at the section break.
+  expected_content_type: single institution crest image with wordmark
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-sponsor-logo
+  section_name: Marico corporate logo
+  section_archetype: logo-strip
+  parent_slide_archetype: appendix
+  relative_position: r1c3
+  section_purpose: Maintain the deck-wide sponsor brand anchor at the section break.
+  expected_content_type: single corporate wordmark/logo image
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Identical frame to p001: top corners hold institute/sponsor logos, center-left
+    holds the two-line title block ("Over The Wall" kicker + "Annexure" label), rest
+    of the canvas is empty brick texture.'
+  reading_flow: Logos register brand context first, then the eye lands on the large
+    section-break label.
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#F1F1F1 light-gray brick-texture background'
+  - '#1B3F82 navy blue title text and border'
+  - '#8DC63F Marico logo green accent'
+  font_tendencies: Bold sans-serif caps for the section label; smaller regular-weight
+    caps for the competition kicker line.
+  spacing_rhythm: Very open - large negative space below/around the title block, consistent
+    with a divider slide.
+  icon_style: None.
+  chart_treatments: None on this slide.
+candidate_block_schemas:
+- 'brick-texture-frame: photographic white-brick-wall background with a thin navy
+  rectangle border, reused from p001'
+- 'dual-logo-header: institution crest top-left + sponsor wordmark top-right, reused
+  from p001'
+family_hints:
+- 'Confirms the ''bookend'' brick-texture family (p001, p007, p021): identical title-block/logo
+  treatment reused as a section-divider template, only the large word changes (''House
+  Targaryen'' -> ''Annexure'' -> ''Thank You'').'
+quality_flags:
+- appendix-divider-boundary

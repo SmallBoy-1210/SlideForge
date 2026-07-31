@@ -1,0 +1,107 @@
+observation_id: obs.marketing-drl-ac-dc.p008
+source_id: src.marketing-drl-ac-dc
+page: 8
+slide_archetype: 'implementation'
+classification:
+  classified_by: 'haiku-pass1'
+  confidence: 0.92
+  rationale: 'Four sequential quarterly phase cards (Q1 Planning & Alignment through Q5-Q6 Consolidate & Scale), each with numbered execution steps and closing KPI line, followed by an end-state outcome summary -- a textbook execution/implementation roadmap. No Horizon 1/2/3 strategic framing, so implementation fits better than roadmap.'
+
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide topic label'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide''s topic ("18-Month Roadmap (Foundation Phase)") for orientation within the deck; not a so-what claim.'
+    expected_content_type: 'short all-caps title text, flanked by house logo (left) and campaign wordmark (right)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 labeled this key-message-banner, but the text is a plain topic label ("18-MONTH ROADMAP (FOUNDATION PHASE)"), not a complete-sentence claim -- reclassified slide-title per known defect pattern.'
+      - 'House logo mark and campaign wordmark are decorative brand furniture attached to this zone, not independent sections.'
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits among the deck''s seven named sections, with the current one highlighted.'
+    expected_content_type: 'row of 7 short section-name labels in rounded rectangles, one filled dark to indicate current section'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed 7-tab set (Executive Summary, Portfolio Composition, Financial Assessment, GTM Optimisation, Market Entry Strategy, Implementation Roadmap, Risk Management) recurs identically across content slides in this deck; only the highlighted tab changes.'
+      - 'Not present in pass-1 coarse_sections -- added during extraction.'
+  - section_id: 'sec-phase-row'
+    section_name: 'Quarterly phase cards'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'center'
+    section_purpose: 'Lays out the four sequential quarters of the 18-month foundation phase, each with concrete numbered actions and a closing KPI line.'
+    expected_content_type: '4 rounded cards in a horizontal sequence, each with a gradient header (phase name + month range), 4-5 numbered bullet items, and a bold KPI line; pink chevron arrows connect consecutive cards'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 listed both "phase-row" and "timeline-band" for this same center zone; merged into a single phase-row entry -- there is no separate dated axis, only sequential labeled stage cards, which is the phase-row signal.'
+      - 'Numbered circular badges (1-5) mark discrete action items within each card, not sub-sections.'
+  - section_id: 'sec-end-state-takeaway'
+    section_name: 'End-state outcome narrative'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-band-left'
+    section_purpose: 'Condenses the roadmap into a 4-step bottom-line outcome narrative ending in the recommended model-switch decision.'
+    expected_content_type: 'numbered 4-item flow of short outcome statements joined by pink connector arrows, under an "END-STATE AT 18 MONTHS" header bar'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Shares the "END-STATE AT 18 MONTHS" full-width header bar with sec-end-state-stats; the bar itself is treated as the boundary/label for both, not its own section.'
+  - section_id: 'sec-end-state-stats'
+    section_name: 'End-state KPI tiles'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-band-right'
+    section_purpose: 'Summarizes the headline end-state metrics as scannable icon-led stat tiles.'
+    expected_content_type: '4 tiles, each a flat icon (globe, pill capsule, cash stack, lightning bolt) over a bold short caption'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Icon set is flat, single-color-line style (green), consistent caption formatting (bold, 2-line max) across all 4 tiles.'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: house logo mark; top-center: topic title; top-right: campaign wordmark; full-width band beneath: 7-tab deck-navigation strip with "Implementation Roadmap" tab highlighted dark; center: four rounded phase cards (Q1, Q2, Q3-Q4, Q5-Q6) in a left-to-right sequence linked by pink chevron arrows; bottom: full-width "End-State at 18 Months" header bar, split into left ~55% numbered 4-step outcome narrative with connector arrows and right ~45% row of four icon+caption stat tiles.'
+  reading_flow: 'top-to-bottom, then left-to-right across the four phase cards in the center band, then left-to-right again across the bottom end-state band (numbered narrative first, icon stats second).'
+  density: 'dense'
+
+token_readings:
+  dominant_colors:
+    - 'deep violet-purple gradient headers, approx #6A4FCF to #8B6FE8'
+    - 'white canvas background'
+    - 'purple circular numbered badges, approx #7C5CE0'
+    - 'pink/magenta connector chevrons, approx #F06FA0'
+    - 'flat green icon set for end-state stats, approx #2E7D32'
+  fonts:
+    - 'sans-serif throughout (Arial/Calibri-like)'
+    - 'bold uppercase for phase-card headers and section title'
+    - 'regular weight body text for bullet items, bold for KPI lines and stat captions'
+  spacing_rhythm: 'consistent card-grid padding; rounded-rectangle cards with gradient header bars sit on a uniform baseline; generous internal margin between numbered items'
+  icon_style: 'flat, single-color line icons (globe, capsule, coin stack, bolt) with light fill, no gradients or shadows -- simpler treatment than the gradient card headers'
+  chart_treatments: 'none present on this slide -- all quantitative content shown as text/numerals, not charted'
+
+candidate_block_schemas:
+  - 'phase-card-with-numbered-list: rounded rectangle, gradient header bar (phase name + date range), numbered circular badges for bullet items, bold KPI closing line -- repeats 4x'
+  - 'icon-stat-tile: flat icon over bold short caption, repeats 4x in a row'
+  - 'deck-nav-tab-strip: 7 rounded-corner tabs in a row, current tab filled dark -- recurs across content slides'
+
+family_hints:
+  - 'Violet/purple corporate gradient palette with pink accent arrows is consistent house-brand styling seen across pp8-10.'
+  - 'Rounded-rectangle card-with-gradient-header treatment recurs for both phase cards here and risk/mitigation callouts on pp9-10 -- likely a shared block family.'
+  - 'Deck-navigation tab strip is pixel-identical in position/style to pp9-10, only the highlighted tab differs -- strong template-level signal.'
+
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

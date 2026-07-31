@@ -1,0 +1,68 @@
+observation_id: obs.strategy-tatasteel.p013
+source_id: src.strategy-tatasteel
+page: 13
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2 re-check, no disagreement): textbook deck closer. Confirms the p001 family_hints prediction exactly — identical hero photograph, identical dark-purple card position/size, identical TATA STEEL logo placement, and the same ''TEAM - GREY MATTERS / From IIM Lucknow'' credit line, with only ''Case Study 12: Crafting the Future...'' swapped for ''THANK YOU!'' and the 3 team headshots dropped. This is the same master template (blk.split-band-bookend.001) reused for title and closer, exactly matching that block''s documented replication rule.'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'TATA STEEL client logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top-left'
+    section_purpose: 'Maintain brand identity consistency with the opening slide.'
+    expected_content_type: 'single wordmark logo on a white plate'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pixel-identical position/size to p001''s logo — deck bookend chrome, not per-slide styling.'
+  - section_id: sec-thankyou-card
+    section_name: 'Thank You card with team credit'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'center-left'
+    section_purpose: 'Close the deck with a final thank-you statement and re-state team/institution identity.'
+    expected_content_type: 'large italic ''THANK YOU!'' headline + smaller team-name/institution credit line beneath'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same card geometry and text hierarchy as p001''s slide-title card (large headline + lighter-weight team-name sub-line + italic institution line) — confirms the bookend-template reuse.'
+  - section_id: sec-hero-visual
+    section_name: 'Full-bleed abstract hero photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'full-bleed (right two-thirds)'
+    section_purpose: 'Bookend the deck visually with the same atmospheric photograph used on the title slide.'
+    expected_content_type: 'decorative photographic image, no labels'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical image, crop, and position to p001 — direct corpus confirmation of blk.split-band-bookend.001''s ''one master, three uses'' replication rule (here: title + closer, no divider observed in this deck).'
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Identical to p001: top-left logo plate on gradient band; full-bleed hero photo right two-thirds; dark-purple card left-center with ''THANK YOU!'' + team credit; no bottom persona row this time.'
+  reading_flow: 'Logo -> hero photo -> thank-you card -> team credit line.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#8E2DB0 (purple gradient/title card, matches p001)'
+    - '#E8497A (magenta band, bottom)'
+    - '#F2994A (orange gradient, top-left corner)'
+    - '#FFFFFF (logo plate, text)'
+  fonts: 'Same as p001: clean sans-serif; ''THANK YOU!'' set large bold italic; team name in lighter purple, institution line italic beneath.'
+  spacing_rhythm: 'Identical composition to p001 minus the bottom persona row — confirms a true template reuse rather than independent design.'
+  icon_style: 'None.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Direct confirmation of the split-band-bookend template hinted on p001: same master reused for title (p001) and closer (p013) with only headline text and the persona row changing.'

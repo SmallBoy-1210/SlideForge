@@ -1,0 +1,82 @@
+observation_id: 'obs.others-rb-global-challenge.p001'
+source_id: 'src.others-rb-global-challenge'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.93
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: textbook deck opener. Large papercut world-landmark hero illustration (bridge, Eiffel Tower, Statue of Liberty, Ferris wheel silhouettes under a magenta-to-purple gradient cloud) with a paper-airplane motif fills the left two-thirds; right side carries the competition title (''Global Challenge 2020'' / ''Entrepreneurs with purpose''), institution/team/member credits, and a single rb sponsor logo top-right. No argument or body content — matches title signals exactly. Confidence trimmed slightly from pass-1''s 0.95 only because the hero illustration is unusually large relative to the identity text, but the slide is unambiguously a bookend/opener.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Competition title + theme subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-right'
+    section_purpose: 'Names the competition and its year, and states the year''s theme line.'
+    expected_content_type: 'short headline (competition + year) + one-line theme subtitle on a dark chip'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Headline ''Global Challenge 2020'' is bold rounded display sans in magenta; subtitle ''Entrepreneurs with purpose'' sits on a solid dark-slate chip directly beneath, separated by a thin rule — same two-tier title+subtitle-chip grammar as blk.section-header-chip.001 uses for zone labels, applied here at title scale.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Brands the slide with the competition sponsor (RB / Reckitt Benckiser).'
+    expected_content_type: 'single sponsor mark (stylised ''rb'' paper-plane wordmark)'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Only one logo image present (rb) — no paired institution logo image, so blk.dual-logo-header.001 (which requires an institution+sponsor image pair) is rejected; ''IIM Lucknow'' appears only as plain text in sec-team-credits, not as a logo mark. Same single-mark pattern as src.strategy-rb p001, which is the sibling deck for this same competition.'
+  - section_id: 'sec-team-credits'
+    section_name: 'Institution, team name and member names'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-right'
+    section_purpose: 'Identifies the presenting team, institution, and individual members for the competition record.'
+    expected_content_type: 'three stacked plain-text lines: institution, team name, member names — no photos/portraits'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'All three lines share identical magenta plain-text styling (no banners/chips, unlike src.strategy-rb''s magenta bar treatment for the same content) — text-only variant of the team-credits slot.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Papercut world-landmark illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'left two-thirds'
+    section_purpose: 'Sets a global/travel/aspiration tone for the deck; purely decorative, carries no data or label.'
+    expected_content_type: 'large layered papercut-style silhouette illustration (bridge, towers, Eiffel Tower, Statue of Liberty, Ferris wheel) under a magenta-to-purple gradient cloud shape, with a paper-airplane accent'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Small cloud accents and the paper-airplane silhouette are decorative-only and attach to this section rather than forming their own zone, per taxonomy rule on decorative elements.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left two-thirds: papercut world-landmark hero illustration with paper-airplane motif | top-right corner: rb sponsor logo | center-right: title ''Global Challenge 2020'' + subtitle chip ''Entrepreneurs with purpose'' | bottom-right: institution/team/member credit lines'
+  reading_flow: 'Eye lands first on the bold magenta headline (highest-contrast text on white), drops to the dark subtitle chip immediately below, then down to the plain-text credit lines, with the papercut hero illustration read as ambient framing on the left and the sponsor logo as a fixed corner mark.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta/pink (headline, credit text, hero gradient start)' }
+    - { hex: '#5B2D82', name: 'deep purple (hero gradient end / cityscape silhouette)' }
+    - { hex: '#3B4652', name: 'dark slate (subtitle chip fill)' }
+    - { hex: '#FFFFFF', name: 'white canvas background' }
+  font_tendencies: 'Bold rounded display sans for the headline (playful, slightly condensed); regular sans on the dark subtitle chip; plain regular sans in magenta for all credit-line text — no serif use on this slide, unlike src.strategy-rb''s serif banner treatment for the same content type.'
+  spacing_rhythm: 'Asymmetric collage composition: hero image bleeds from the left edge, text block is right-aligned in a loose vertical stack with generous whitespace bottom-left — not a gridded template.'
+  icon_style: 'No standalone icons; only the papercut/silhouette illustration style (layered flat landmark silhouettes) and a paper-airplane graphic.'
+  chart_treatments: 'None — no data visualization on this slide.'
+candidate_block_schemas:
+  - 'Papercut world-landmark hero illustration with paper-airplane motif (global/travel theme) as the title-slide decorative hero — distinct illustration style from src.strategy-rb''s circular-badge title device even though both serve the same bookend role for the same sponsor/competition.'
+family_hints:
+  - 'Magenta-to-purple gradient hero over white canvas with rounded playful display type is a distinct visual family from src.strategy-rb''s magenta/navy split-band circular-badge title, despite both being RB Global Challenge decks for the same competition (different year/team, so likely a different design freedom given to each finalist team rather than a fixed sponsor template).'
+  - 'Single rb sponsor mark, no institution logo image — same single-mark logo pattern as src.strategy-rb p001.'
+quality_flags: []

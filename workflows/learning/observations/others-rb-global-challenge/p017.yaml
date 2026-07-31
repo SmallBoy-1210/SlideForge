@@ -1,0 +1,66 @@
+observation_id: obs.others-rb-global-challenge.p017
+source_id: src.others-rb-global-challenge
+page: 17
+slide_archetype: conclusion
+classification:
+  primary: conclusion
+  confidence: 0.95
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1: final-position slide, decorative world-landmark hero art plus competition brand lockup and a bare ''THANK YOU'' -- no recap/CTA content, but ''thank you'' + final position is itself a sufficient conclusion signal per the taxonomy.'
+sections:
+- section_id: sec-hero-visual
+  section_name: 'World-landmarks hero illustration'
+  section_archetype: hero-visual
+  parent_slide_archetype: conclusion
+  relative_position: left-two-thirds
+  section_purpose: 'Sets a closing, thematic ''global reach'' tone (world landmarks, paper airplane motif) without carrying data or argument.'
+  expected_content_type: 'full-height decorative illustration'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pink-to-purple gradient cloud silhouette containing recognizable world landmarks (Golden Gate Bridge, Eiffel Tower, Statue of Liberty, London Eye, Taj Mahal-like dome) with a paper airplane flying off the cloud''s trailing edge toward the text block -- purely decorative, no labels or data.'
+- section_id: sec-brand-lockup
+  section_name: 'Competition brand lockup'
+  section_archetype: logo-strip
+  parent_slide_archetype: conclusion
+  relative_position: right-third-upper
+  section_purpose: 'Reasserts the competition identity (Global Challenge 2020 / Entrepreneurs with purpose) as the deck''s closing brand mark, alongside the small rb corner logo.'
+  expected_content_type: 'stylized wordmark + tagline bar'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.dual-logo-header.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'rb swoosh logo top-right corner (small, consistent with every other page) plus an enlarged ''Global Challenge 2020'' wordmark and ''Entrepreneurs with purpose'' tagline bar -- the same lockup that appears as a small footer element on every content slide, here promoted to full size for the closer.'
+- section_id: sec-thank-you
+  section_name: 'Thank you closing line'
+  section_archetype: slide-title
+  parent_slide_archetype: conclusion
+  relative_position: right-third-lower
+  section_purpose: 'States the deck''s closing message directly -- functions as this slide''s title/heading since no other heading text exists.'
+  expected_content_type: 'two-word closing phrase'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this executive-takeaway; ''THANK YOU'' is not a condensed conclusion/recap statement (no summary content exists to condense) -- it is the slide''s sole heading text and functions as slide-title. Conversely pass-1''s ''center-right: slide-title'' actually pointed at the ''Global Challenge 2020'' brand wordmark, which is logo-strip content, not a title -- the two labels were swapped between adjacent zones.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left-two-thirds: full-bleed hero illustration | right-third (stacked): small rb logo top, brand lockup center, THANK YOU text bottom'
+  reading_flow: 'left hero draws the eye first (paper airplane leads right), then top-to-bottom down the right column to the closing line'
+  density: sparse
+token_readings:
+  dominant_colors: ['#E6399B (hero cloud, pink zone)', '#6B2C91 (hero cloud, purple zone)', '#FFFFFF (landmark silhouettes)', '#D6127D (Global Challenge 2020 wordmark, THANK YOU text)', '#3F4B5A (Entrepreneurs with purpose tagline bar)']
+  fonts: 'sans-serif; bold rounded display font for the brand wordmark, lighter weight for THANK YOU and the tagline bar'
+  spacing_rhythm: 'sparse, generous white space on the right column contrasting with the dense illustration on the left'
+  icon_style: 'none beyond the illustrative silhouettes and paper-airplane motif'
+  chart_treatment: 'none'
+  logo_treatment: 'this is the deck''s split-band bookend register -- matches blk.split-band-bookend.001''s pattern of a full-bleed decorative treatment reserved for title/divider/closer slides only'
+candidate_block_schemas: []
+family_hints:
+- 'This slide''s full-bleed color illustration is the only page in this batch (pp011-020) where non-white background art is used -- consistent with blk.split-band-bookend.001''s rule that full-bleed treatments are reserved for bookend slides.'
+- 'The ''Global Challenge 2020 / Entrepreneurs with purpose'' lockup recurs at small footer scale on every content page in this deck and at full scale here -- same asset, two scales.'
+quality_flags: []

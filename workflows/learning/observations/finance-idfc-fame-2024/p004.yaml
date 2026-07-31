@@ -1,0 +1,112 @@
+observation_id: obs.finance-idfc-fame-2024.p004
+source_id: src.finance-idfc-fame-2024
+page: 4
+slide_archetype: process
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Explains UPI payment mechanism for Big Idea 1 continuation with WhatsApp-based workflow and triple-click process flow. Clear input-to-output logic with step sequences.'
+sections:
+  - section_id: sec-header
+    section_name: 'Page header'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Signal this page continues Big Idea 1 with a second payment method'
+    expected_content_type: 'FASTag logo + bold maroon title ("(Contd.)") + FAME logo'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-adoption-stats
+    section_name: 'UPI and WhatsApp penetration evidence'
+    section_archetype: chart-zone
+    parent_slide_archetype: process
+    relative_position: 'top-left'
+    section_purpose: 'Justify why UPI/WhatsApp are trustworthy rails for this payment method'
+    expected_content_type: 'column chart (UPI penetration by income group) + donut chart (97% WhatsApp penetration) + 2 short supporting paragraphs'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-method2-summary-flow
+    section_name: 'Method 2 registration-to-scan summary flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'left-column (mid)'
+    section_purpose: 'Summarize the 4-step setup path before the detailed back-end sequence'
+    expected_content_type: 'horizontal 4-box flow connected by red arrows'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-backend-sequence
+    section_name: 'Back-end payment process sequence diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'left-column (bottom, full width of left two-thirds)'
+    section_purpose: 'Detail the multi-party message sequence between fuel station, hub, and customer apps that completes the payment'
+    expected_content_type: 'swimlane-style sequence diagram: 4 vertical actor lanes (Fuel Stations / IDFC FASTag Hub / Customer WhatsApp / Customer UPI App) with 12 numbered horizontal arrows between them'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A rotated side-label "Back-end payment process" runs down the left edge in a solid maroon vertical bar'
+      - 'A dashed oval callout ("Verify in the database") interrupts the sequence mid-flow to mark a decision point'
+  - section_id: sec-triple-click-mockup
+    section_name: 'Triple-click payment process app flow'
+    section_archetype: product-mockup
+    parent_slide_archetype: process
+    relative_position: 'right-third (top)'
+    section_purpose: 'Show the exact WhatsApp + UPI screens the customer sees during the 3-tap payment'
+    expected_content_type: '3 phone-frame screenshots in sequence with numbered circular callouts and a captioned label under each'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-why-need-this
+    section_name: 'Why do we need this'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: process
+    relative_position: 'right-third (bottom)'
+    section_purpose: 'Justify the value of this second payment method versus the first'
+    expected_content_type: '3-item bulleted list under a maroon header bar'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-footer
+    section_name: 'Team/institution footer'
+    section_archetype: team-attribution
+    parent_slide_archetype: process
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck branding footer'
+    expected_content_type: 'maroon bar with team name (left) and institution (right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: FASTag logo, title "BIG IDEA 1 (Contd.): ...", FAME logo
+    left two-thirds: UPI/WhatsApp adoption stats (top) -> 4-step summary flow -> back-end sequence diagram (4-lane swimlane), separated from the right column by a solid maroon vertical rule
+    right-third: Triple-click payment process phone mockups (top), "Why do we need this?" bullets (bottom)
+    bottom-strip: team/institution footer bar
+  reading_flow: 'title -> adoption stats -> summary flow -> swimlane sequence diagram (left-to-right, top-to-bottom through numbered arrows) in parallel with the phone-mockup walkthrough on the right -> rationale bullets'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#8C1D2B', name: 'deep maroon-red', usage: 'header bars, swimlane actor headers, sequence-diagram arrows and side-label bar' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'page and phone-mockup background' }
+    - { hex: '#25D366', name: 'WhatsApp green', usage: 'WhatsApp icon and chat-bubble UI in phone mockups' }
+    - { hex: '#5B2A86', name: 'purple', usage: 'UPI-pay screen accent color in the middle phone mockup' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'bold maroon actor-lane headers vs. small regular sequence-arrow labels; phone-mockup text mimics real WhatsApp/UPI app chrome'
+    notes: 'the sequence diagram uses small numbered labels directly on the connecting arrows rather than a separate legend'
+  spacing_rhythm: 'dense - swimlane diagram packs 12 labeled arrows into a compact vertical space; generous whitespace preserved around the 3 phone mockups by contrast'
+  icon_style: 'realistic WhatsApp/UPI app-chrome icons within phone mockups; simple arrow/box flowchart icons elsewhere; bar/donut chart icons for adoption stats'
+  chart_treatments: 'column chart with direct value labels per income group; donut/ring chart with a single bold center percentage (97%)'
+candidate_block_schemas:
+  - 'swimlane sequence diagram: vertical actor-lane headers with numbered bidirectional arrows tracing a multi-party transaction'
+  - 'triple phone-mockup with numbered circular callouts, same device as p003 but extended to 3 screens'
+  - 'rotated vertical side-label bar marking a diagram sub-zone (reused pattern)'
+family_hints:
+  - 'maroon header-bar and dual-logo top band consistent with p003, confirming the "Big Idea" page family'
+  - 'numbered circular callout badges on phone mockups reused from p003, now extended to 3 screens'
+  - 'swimlane/sequence-diagram device appears to be this deck''s signature way of explaining backend mechanics (distinct from the simpler linear flows on p003 and p005)'

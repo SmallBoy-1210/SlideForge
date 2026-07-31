@@ -1,0 +1,76 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p003'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 3
+slide_archetype: 'agenda'
+classification:
+  confidence: 0.72
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'research-methodology'
+  rationale: 'Reclassified from pass-1 ''research-methodology'' (flagged at 0.70, resolved here). The dominant visual element is the looped 6-box orange flow diagram under ''What we have for you today?'', whose box labels (Research Base, How do consumers buy home decor?, Our playing field, Impact of challenges in pursuing D2C, Enabling the phygital experience, Attributing digitally inspired sales) map directly onto this deck''s own upcoming slide sequence (p004-p008) — i.e. it functions as the deck''s agenda/roadmap, not primarily as a methodology explanation. Per the taxonomy''s tie-break rule (primary = the purpose the title/key message serves), the title ''The Case Canvas & Strokes for today'' and the ''what we have for you today'' framing both point to agenda as primary. The right-hand ''Research Sources'' panel (in-store observation, consumer interviews, in-depth conversations, website journey) is real and substantial but occupies only the right third of the slide, so it is recorded as secondary_archetype rather than primary. A row of three session objectives (bullseye icons) sits at the top and is captured at section level.'
+  escalation_reason: 'None required — hybrid resolved with primary confidence >= 0.70 and secondary_archetype recorded per confidence-rubric guidance. Flagging for orchestrator awareness only because this reclassification changes the previously escalated 0.70 pass-1 call, and because one section below proposes a new candidate: archetype.'
+sections:
+  - section_id: 'sec-title-banner'
+    section_name: 'Case Canvas title banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'agenda'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Full-width purple banner titling the slide as today''s agenda/roadmap overview.'
+    expected_content_type: 'banner headline text'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-objectives'
+    section_name: 'Session objectives row'
+    section_archetype: 'candidate:objective-row'
+    parent_slide_archetype: 'agenda'
+    relative_position: 'upper-band, 3 columns below title'
+    section_purpose: 'States the three guiding objectives/questions the session (and deck) sets out to answer.'
+    expected_content_type: '3 icon-plus-short-text objective statements'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Flagged as a new candidate section archetype (candidate:objective-row) for orchestrator review — no existing archetype in the taxonomy cleanly covers a row of forward-looking session goals distinct from supporting-rationale or key-message-banner.'
+      - 'All three items reuse an identical bullseye/target icon — the icon does not differentiate content, purely decorative reinforcement.'
+  - section_id: 'sec-agenda-flow'
+    section_name: 'What we have for you today flow diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'agenda'
+    relative_position: 'center-left, ~60% width, mid-to-lower area'
+    section_purpose: 'Visual roadmap of the deck''s upcoming sections, presented as a looped 6-step connected-box flow.'
+    expected_content_type: '6 connected orange process boxes with icons and arrow connectors'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Box labels are near-verbatim copies of upcoming slide titles/themes in this deck (p004-p008) — useful signal for detecting deck-wide agenda-to-section correspondence.'
+  - section_id: 'sec-research-sources'
+    section_name: 'Research sources panel'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'agenda'
+    relative_position: 'right-third, below its own orange banner'
+    section_purpose: 'Lists the primary research inputs underpinning the case analysis, supporting the secondary research-methodology purpose.'
+    expected_content_type: 'bulleted list of 4 research methods, each paired with an icon'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+layout:
+  canvas_aspect: '16:9 widescreen (~1.78:1)'
+  zone_map: 'top: full-width purple title banner; upper band: 3 objective columns (target icon + text + small pictogram); middle: two orange sub-banners (''What we have for you today?'' left ~60%, ''Research Sources'' right ~30%); lower-left/center: 2x3 grid of orange rounded-rect boxes connected by arrows in a loop; lower-right: 4-item bulleted research-source list with icons'
+  reading_flow: 'title banner, then the three objective targets left-to-right, down to the two sub-banners, then the looped orange flow boxes (left-to-right top row, then right-to-left bottom row), with the research-source bullets scanned in parallel on the right'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'dark purple title banner (approx #4B2E83); orange accent banners and flow boxes (approx #F5A623/#FDB44B); salmon/pink arrow connectors (approx #F4A9A0); white background; black body text; multicolor line icons (teal, red, blue)'
+  fonts: 'sans-serif (Arial/Calibri-like) throughout; bold white text on the purple banner; bold text on orange sub-banners; regular body text'
+  spacing_rhythm: 'grid-based; tight vertical spacing in the objective row; evenly spaced flow boxes with arrow connectors; moderate internal padding in orange boxes'
+  icon_style: 'flat multicolor line/glyph icons of mixed provenance — identical bullseye icons repeated 3x for objectives; storefront/people/hard-hat/smartphone icons for sources; small circular journey icons above the flow boxes; inconsistent stroke weights suggest stock/clipart sourcing rather than a single icon family'
+  chart_treatments: 'none — only a labeled-box flow diagram, no charts'
+candidate_block_schemas:
+  - 'orange rounded-rect process box with connecting arrow, forming a looped 6-step flow (repeatable roadmap/agenda block)'
+  - 'bullseye/target icon plus short objective text, repeated 3x'
+  - 'bulleted source-list item with a right-aligned icon, repeated 4x'
+family_hints:
+  - 'Orange section-header banner over a white/gray content zone recurs on p003-p008 — a strong candidate for a deck-wide ''orange banner + purple title'' design family distinct from the p001/p002 cover pages.'
+quality_flags:
+  - 'candidate-section-archetype-proposed:objective-row'
+  - 'resolved-pass1-flagged-confidence'

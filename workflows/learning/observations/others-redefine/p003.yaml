@@ -1,0 +1,93 @@
+observation_id: obs.others-redefine.p003
+source_id: src.others-redefine
+page: 3
+slide_archetype: recommendation
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render, confirms pass-1: key-message banner states the recommended approach (technology + protocols + training for ESG data collection), and the body elaborates need/challenges/method. Confidence nudged down slightly from 0.80 to 0.78: roughly half the slide (top row: ''Need''/''Challenges'') is diagnostic/contextual rather than prescriptive, giving it a mild diagnosis undertone that stops short of a true hybrid.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Section progress strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck position'
+    expected_content_type: 'row of 9 chevron tabs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Identical strip to p002; see that record for the full tab list and the note on the (not visibly distinct) current-tab highlight.']
+  - section_id: sec-key-message
+    section_name: 'Full-slide takeaway banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'State the recommended approach to ESG data collection'
+    expected_content_type: 'one to two-line claim sentence with a colored key-phrase highlight'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Plain black sentence with one phrase (''ESG data collection'') recolored red for emphasis -- this red-highlighted-phrase-within-black-sentence pattern recurs on every key-message-banner in this deck (p003-p009).']
+  - section_id: sec-need-challenges
+    section_name: 'ESG data collection: definition, need, challenges'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (3-column row, upper-middle)'
+    section_purpose: 'Explain why ESG data collection matters and what makes it hard, motivating the recommended approach below'
+    expected_content_type: '3-column row: definition paragraph, icon-labelled benefit list, and challenge-label + description pairs'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['Column 1 is a plain paragraph under a black ''ESG Data Collection'' header; column 2 (''Need for ESG Data Collection'') is 4 icon+bold-label rows; column 3 (''Challenges in ESG Data Collection'') is 3 bold-label + description rows -- three different internal layouts sharing one visual row.']
+  - section_id: sec-effective-method
+    section_name: 'Effective data collection method'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-band (left column)'
+    section_purpose: 'Detail the three-part method (technology, training, protocols) that is the substance of the recommendation'
+    expected_content_type: 'stacked bold sub-heading + paragraph, x3'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 3 sub-sections under a black ''Effective Data Collection'' header: Leverage Technology, Regular Training, Clear Protocols -- each a bold centered sub-heading followed by a left-aligned paragraph.']
+  - section_id: sec-esg-data-grid
+    section_name: 'Environmental / Social / Governance data actions'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-band (right 3 columns)'
+    section_purpose: 'Give concrete action items for each ESG data category, color-coded to match the E/S/G pillars introduced on p002'
+    expected_content_type: '3x3 grid of bold-label + description cards, color-coded by column'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 3 columns (Environmental=green, Social=blue, Governance=peach) x 3 rows each; each cell is a bold action label + 1-2 sentence description on a tinted fill -- color-coding matches the E/S/G tiles on p002, reinforcing that as a deck-wide token.']
+  - section_id: sec-footer
+    section_name: 'Source citations'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-strip (thin)'
+    section_purpose: 'Cite the two external sources behind this slide''s content'
+    expected_content_type: '2 stacked plain-text URL lines'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'nav strip; key-message banner; a 3-column upper-middle row (definition/need/challenges); a 4-column lower row (method text + 3 color-coded ESG columns); thin footnote strip'
+  reading_flow: 'nav -> banner -> upper row (why it matters) -> lower row (how to do it, then what to do per ESG category) -> footnotes'
+  density: dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1B4B66 (nav strip)', '#E2231A (red key-phrase highlight)', '#8BC34A (green Environmental column)', '#BBDEFB (light blue Social column)', '#F8CBA6 (peach Governance column)', '#000000 (black header bars)']
+  fonts: 'sans-serif; black header bars with white bold text label each panel; bold labels within cards, regular-weight body/description text'
+  spacing_rhythm: 'moderate-dense, rule-line separated columns/rows; the bottom E/S/G grid uses tinted fills rather than borders to separate cells'
+  icon_style: 'small flat monochrome/2-color icons for the ''Need'' column (lightbulb, person with money bag, shield-checklist, podium-star) -- consistent with the value-chain icon style on p002'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - '3x3 color-coded action grid (Environmental/Social/Governance columns), directly reusing the E/S/G palette introduced on p002'
+  - 'icon + bold-label ''need'' row, repeated'
+family_hints:
+  - 'consistent black-header-bar-with-white-text panel labelling and dark-teal nav strip, matching p002'
+  - 'E/S/G tri-color coding (green/blue/peach) established on p002 and reapplied here as a cross-slide token'
+quality_flags: []

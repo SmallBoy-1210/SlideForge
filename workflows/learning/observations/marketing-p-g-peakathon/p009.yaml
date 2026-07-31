@@ -1,0 +1,71 @@
+observation_id: obs.marketing-p-g-peakathon.p009
+source_id: src.marketing-p-g-peakathon
+page: 9
+slide_archetype: research-methodology
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Research methodology documentation slide ''Primary & Secondary Research''. Summary section shows interview respondents (15 interviews), focus group discussions (2), demographic breakdowns, and sample composition. Excerpts section presents qualitative insights from two target-audience segments with moderator names, dates, and conclusions. Render-verified 2026-07-26 by sonnet-pass2 extraction; slide-archetype agreed, no change.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title'
+    section_archetype: slide-title
+    parent_slide_archetype: research-methodology
+    relative_position: top-band
+    section_purpose: 'Names the slide''s topic (''Primary & Secondary Research'') with no claim sentence attached.'
+    expected_content_type: 'short bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 recorded this zone as key-message-banner; corrected to slide-title because the text is a bare topic label with no claim.'
+  - section_id: sec-research-summary
+    section_name: 'Interview and focus-group summary stats'
+    section_archetype: stat-cluster
+    parent_slide_archetype: research-methodology
+    relative_position: upper-band
+    section_purpose: 'Quantifies the research base (respondent counts, ratios, format, behavior) for both interview and focus-group tracks.'
+    expected_content_type: 'two rounded info boxes, each holding 4 labeled stat lines'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A full-width navy ''SUMMARY'' banner sits above these two boxes as an in-slide divider label, not a separate section.'
+      - 'Exactly 2 boxes: Interview Summary (n=15) and Focus Group Summary (n=2 discussions).'
+  - section_id: sec-discussion-excerpts
+    section_name: 'Discussion excerpt panels'
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: lower-band
+    section_purpose: 'Provides qualitative evidence from each target-audience discussion group, including questions asked and conclusions drawn.'
+    expected_content_type: 'two rounded text panels, each with target audience, group composition, logistics, questions asked, and a bolded conclusion line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A full-width navy ''EXCERPTS FROM DISCUSSIONS'' banner sits above these two panels as an in-slide divider label, not a separate section.'
+      - 'Exactly 2 panels: Teen Trendsetters (moderator Vibha Patawari) and Nurturers (moderator Anuj Maheshwari).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: plain title band | full-width navy ''SUMMARY'' banner | two light-gray rounded info boxes side by side (Interview Summary left, Focus Group Summary right) | full-width navy ''EXCERPTS FROM DISCUSSIONS'' banner | two light-gray text panels side by side (Teen Trendsetters left, Nurturers right), each ending in a bolded Conclusion line'
+  reading_flow: 'top-down through two navy-banner-separated bands, left-to-right within each band'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1b2e52 navy (banner fills)'
+    - '#ececec light gray (content panels)'
+    - '#2f6fb3 mid-blue (sub-header text inside panels, e.g. ''Interview Summary'')'
+    - '#ffffff white background'
+  fonts: 'sans-serif; bold white caps inside navy banners, bold blue sub-headers inside gray panels, bold black key terms within panel body text'
+  spacing_rhythm: 'rounded-rectangle panels with generous internal padding, consistent 2-column symmetry'
+  icon_style: 'none present'
+  chart_treatments: 'none — purely textual/numeric stat panels'
+candidate_block_schemas:
+  - 'navy-banner-section-divider: full-width solid navy bar with centered bold white caps label, used purely to separate stacked content bands within a single slide'
+  - 'twin-summary-box: two rounded light-gray boxes side by side, each holding a small set of labeled stat lines (n-size, ratio, format, behavior)'
+  - 'twin-excerpt-panel: two rounded light-gray text panels side by side, each structured as target audience -> composition list -> logistics -> questions -> bolded conclusion'
+family_hints:
+  - 'rounded light-gray panel treatment echoes the dashed-citation boxes seen on the initiative slides, suggesting a house style of soft-edged content containers'
+  - 'navy solid-fill banners here are used purely as in-slide divider labels, distinct from the gray full-width banner used for slide-title elsewhere in the deck'
+quality_flags:
+  - pass1-content-mismatch-corrected

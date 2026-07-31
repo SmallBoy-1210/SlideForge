@@ -1,0 +1,91 @@
+observation_id: 'obs.prod-analytics-publicis-sapient-prod-spotlight.p009'
+source_id: 'src.prod-analytics-publicis-sapient-prod-spotlight'
+page: 9
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'solution-overview'
+  rationale: 'Confirmed against render: left half is a Value Proposition Canvas (pain relievers/gain creators mapped to customer gains/pains/needs) validating product-market fit; right half is a 4-stage funnel (Awareness/Consideration/Installation/Adoption) with concrete channel tactics per stage -- a textbook go-to-market phase-row. Title explicitly names both ''product market fit'' and ''product GTM strategy''. Kept pass-1''s primary/secondary split and confidence; title corrected from key-message-banner to slide-title.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band'
+    section_purpose: 'Names the two analyses covered by the slide (fit validation and GTM plan).'
+    expected_content_type: 'single-line descriptive headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''key-message-banner'' -- past-tense descriptive phrasing (''Analyzed whether...''), no claim sentence, plain serif treatment; flagged pass1-content-mismatch-corrected.'
+  - section_id: 'sec-value-prop-canvas'
+    section_name: 'Value proposition canvas'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-half, upper'
+    section_purpose: 'Validates that the product''s pain relievers/gain creators match customer pains/gains and needs.'
+    expected_content_type: 'classic Value Proposition Canvas: Product side (Pain reliever, Gain creator boxes) linked to Customer side (Gains/Pains circle converging on Need)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is a named, standard consulting framework (Osterwalder Value Proposition Canvas) -- a reusable, recognizable diagram type.'
+  - section_id: 'sec-features-list'
+    section_name: 'Feature list'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-third, lower-upper'
+    section_purpose: 'Enumerates the product features being validated.'
+    expected_content_type: '4-item bullet list (Travel, Investment, Buy cars & car loans, Restaurants)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules: []
+  - section_id: 'sec-substitutes'
+    section_name: 'Substitute products'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-third, bottom'
+    section_purpose: 'Names existing single-purpose apps the product must displace.'
+    expected_content_type: '3 icon + short-label items (hotel booking websites, food delivery apps, digital banking apps)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules: []
+  - section_id: 'sec-gtm-phases'
+    section_name: 'Go-to-market funnel phases'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'right-half'
+    section_purpose: 'Lays out the launch funnel and the specific tactic per stage.'
+    expected_content_type: '4 stacked colored horizontal bands (Awareness, Consideration, Installation, Adoption), each with bullet tactics and 2 bolded callout labels at its base'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 4 funnel stages; each band uses a distinct flat color (cyan/red/salmon/purple) and ends in 2 bold short tactic labels.'
+layout:
+  canvas_aspect: 'widescreen 16:9'
+  zone_map: 'top: slide-title; left-half: value-prop canvas over features list and substitutes; right-half: 4 stacked color-banded funnel stages'
+  reading_flow: 'title -> left half top-down (canvas -> features -> substitutes) -> right half top-down through the 4 funnel bands'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#79B4BE (teal panel-header bars over left/right halves)'
+    - '#3FC1D6 (Awareness band cyan)'
+    - '#C0392B (Consideration band red)'
+    - '#E8927A (Installation band salmon)'
+    - '#7C5CBF (Adoption band purple)'
+  font_tendencies: 'serif title; sans-serif body; bold used for column labels (Pain reliever/Gain creator/Gains/Pains/Need) and for the bolded tactic labels at the base of each funnel band'
+  spacing_rhythm: 'left half divided into nested boxed sub-sections around a central circular diagram; right half is 4 evenly stacked full-width color bands'
+  icon_style: 'flat colored line icons throughout (chair, puzzle piece, shield, star ribbon, gift, airplane, chart, buildings, cash-hand, calendar, no-entry circle) illustrating each canvas/need item'
+  chart_treatments: 'Value Proposition Canvas (structured framework diagram, not a data chart); funnel bands are categorical stage blocks, not charted data'
+candidate_block_schemas:
+  - 'Value Proposition Canvas block: paired Product (pain reliever/gain creator) and Customer (gains/pains/need) panels linked by center arrows -- a named, reusable consulting framework.'
+  - 'Funnel phase-row: fixed 4-stage colored horizontal bands, each carrying bullet tactics plus 2 bold callout labels at its base.'
+family_hints:
+  - 'Same teal-header case-analysis family; introduces a distinct color-banded phase-row block not seen elsewhere in this deck.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

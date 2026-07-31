@@ -1,0 +1,153 @@
+observation_id: obs.finance-exchequer-iima-submission.p003
+source_id: src.finance-exchequer-iima-submission
+page: 3
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  rationale: Explicit "Competitive Landscape" label in section title. Slide maps pharma
+    value chain with multiple retail channels, analyzes Indian e-pharmacies growth
+    drivers and segment characteristics, displays competitor logos in landscape section,
+    and outlines critical success factors. Primary purpose is competitive positioning
+    and market structure analysis; could support solution-overview as secondary.
+sections:
+- section_id: sec-deck-nav
+  section_name: Section-flow chevron banner
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: competitive-landscape
+  relative_position: top-band
+  section_purpose: Shows the four-stage analysis flow that structures this run of
+    slides; identical banner to pp002 and p004.
+  expected_content_type: 4 chevron-shaped labels in sequence
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - No chevron is highlighted to mark the current slide; static section-flow banner
+    rather than a true position indicator.
+- section_id: sec-value-chain
+  section_name: Pharma value chain flow diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: competitive-landscape
+  relative_position: top-band, full width beneath nav
+  section_purpose: Maps the pharma value chain from manufacturer to distributor to
+    four parallel retail/access channels and finally to customers, setting up the
+    competitive-landscape structure.
+  expected_content_type: flat icon glyphs + labels connected left-to-right by red
+    arrows; 4 channel nodes numbered 1-4
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - The four channel nodes (organized retailers, unorganized retailers, online retailers,
+    IPD pharma/hospitals) are numbered 1-4 and rendered as a repeated icon+label sub-pattern
+    within this single diagram section.
+- section_id: sec-e-pharmacies-table
+  section_name: Indian e-pharmacies fact table
+  section_archetype: evidence-block
+  parent_slide_archetype: competitive-landscape
+  relative_position: middle-left column
+  section_purpose: 'Backs the e-pharmacy growth narrative with sourced facts: origin
+    year, count of players, growth rate, market size, financials, benefits.'
+  expected_content_type: two-column key/value table, 6 rows, red-header/gray-body
+    alternating fill
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-growth-drivers
+  section_name: Growth drivers for online-pharmacy sector
+  section_archetype: insight-card
+  parent_slide_archetype: competitive-landscape
+  relative_position: middle-center column
+  section_purpose: Names four growth drivers (internet penetration, e-healthcare initiatives,
+    healthcare insurance, FDI) and substantiates each with a supporting checklist.
+  expected_content_type: oval header card + paired dashed-border checklist of 2 check-marked
+    facts, repeated 4 times
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each of the 4 cards pairs a bold rounded-oval title with a dashed-border detail
+    box directly beneath it; treat the pair as one repeatable unit.
+- section_id: sec-healthcare-spend-chart
+  section_name: Indian healthcare spend split chart
+  section_archetype: chart-zone
+  parent_slide_archetype: competitive-landscape
+  relative_position: middle-right column
+  section_purpose: Shows the waterfall-style breakdown of healthcare consumer spend
+    by category, with pharma called out as ~16 percent.
+  expected_content_type: ascending waterfall/step bar chart with category axis labels
+    + callout annotation text above
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-ehealth-verticals
+  section_name: India e-health landscape logo grid
+  section_archetype: logo-strip
+  parent_slide_archetype: competitive-landscape
+  relative_position: bottom-band, left ~two-thirds
+  section_purpose: Maps the competitive landscape by vertical (ePharmacy, Tele-Consultation,
+    Medical Supplies, Home Healthcare, Personal Healthcare), each with named competitor
+    logos.
+  expected_content_type: 5 labeled columns, each holding 2-5 brand logos
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - Logo count per column varies 2-5; this is the section that most directly evidences
+    the slide's competitive-landscape purpose.
+- section_id: sec-critical-success-factors
+  section_name: Critical success factors for e-pharma checklist
+  section_archetype: supporting-rationale
+  parent_slide_archetype: competitive-landscape
+  relative_position: bottom-band, right ~one-third
+  section_purpose: Poses four diagnostic questions an e-pharma platform must satisfy
+    to compete effectively, inside a red-dashed callout box.
+  expected_content_type: 4 question-form bullet lines
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Four horizontal bands: (1) top chevron nav; (2) full-width pharma value-chain
+    flow diagram; (3) 3-column row - e-pharmacies fact table | growth-drivers insight
+    cards | healthcare spend chart; (4) 2-zone row - 5-column e-health verticals logo
+    grid (left, wider) | critical success factors checklist (right, narrower).'
+  reading_flow: Top-to-bottom through four bands; left-to-right along the value-chain
+    arrow in band 2; left-to-right across three columns in band 3; left-to-right across
+    the two zones of band 4.
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#C00000 (red headers/banners)'
+  - '#D9D9D9 (light gray table rows and panel fills)'
+  - '#E8A499 (coral oval headers for growth drivers)'
+  - '#1A1A1A (body text)'
+  - '#FFFFFF (background)'
+  font_tendencies: Sans-serif throughout; bold white-on-red section headers, bold
+    black table row labels, regular black body copy, bold small-caps-style column
+    headers.
+  spacing_rhythm: Four dense horizontal bands with minimal vertical gutter; 3-column
+    and 5-column sub-grids keep equal column widths and a consistent header-then-detail
+    vertical rhythm.
+  icon_style: Flat, two-tone (teal/gray) minimalist line-fill icon glyphs for value-chain
+    nodes (factory, truck/distributor, storefronts, mobile, hospital, customer); brand
+    logos elsewhere are full-color as supplied by each company.
+  chart_treatments: One ascending waterfall/step bar chart (Indian Healthcare Spend
+    Split) in flat red tones with axis category labels and a callout caption; no other
+    charts on this slide.
+candidate_block_schemas:
+- 'numbered-icon-step-diagram: circular numbered badge + flat icon glyph + label,
+  connected left-to-right with red arrows (value-chain / process flow)'
+- 'red-header-fact-table: two-column key/value table with alternating red-header and
+  gray-body rows'
+- 'oval-header-insight-card-with-checklist: rounded oval title header + paired dashed-border
+  checklist box beneath, repeated in a row of 4'
+- 'logo-grid-column: category label header + stacked column of 2-5 partner/competitor
+  logos, repeated across 5 columns'
+family_hints:
+- Consistent red/maroon banner system matches pp002 and 004, same source.
+- Flat minimalist icon glyph set (factory/store/phone/hospital) suggests a shared
+  icon family across process-flow sections.
+quality_flags:
+- duplicate-of:obs.finance-exchequer-iima-round-1.p003

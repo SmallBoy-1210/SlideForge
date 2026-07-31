@@ -1,0 +1,137 @@
+observation_id: obs.marketing-drl-ac-dc.p002
+source_id: src.marketing-drl-ac-dc
+page: 2
+slide_archetype: executive-summary
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Verified against render: multi-part layout condensing company context, segmentation, GTM model and top-level decisions on one dense slide - matches executive-summary. Pass-1 archetype confirmed; only the top-band section label needed correction (see quality_flags).'
+sections:
+- section_id: sec-brand-header
+  section_name: 'Sponsor + campaign logo strip'
+  section_archetype: logo-strip
+  parent_slide_archetype: executive-summary
+  relative_position: 'top-band'
+  section_purpose: 'Brand every interior page with the sponsor logo and the deck''s own wordmark.'
+  expected_content_type: 'two logo/wordmark marks'
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Positions are pixel-stable top-left/top-right and recur unchanged on every interior page in this batch (p002-p007).'
+- section_id: sec-slide-title
+  section_name: 'Section topic label'
+  section_archetype: slide-title
+  parent_slide_archetype: executive-summary
+  relative_position: 'top-band, center'
+  section_purpose: 'Name the current deck section/topic ("Executive Summary"); it is a bare label, not a claim.'
+  expected_content_type: 'short topic label, all-caps'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Text is a bare topic word with no complete claim or so-what sentence - reclassified from pass-1''s key-message-banner to slide-title per taxonomy (key-message-banner requires a claim).'
+  - 'Identical bold-purple-on-white treatment recurs on every content page; only the word changes to match the active nav tab.'
+- section_id: sec-nav-tabs
+  section_name: 'Deck section tab strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: executive-summary
+  relative_position: 'top-band, below header'
+  section_purpose: 'Show where this slide sits among the deck''s seven named sections.'
+  expected_content_type: '7 short section labels, one highlighted'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same 7 labels/order recur on every content slide observed (p002-p007): Executive Summary, Portfolio Composition, Financial Assessment, GTM Optimisation, Market Entry Strategy, Implementation Roadmap, Risk Management.'
+  - 'Active tab renders as solid dark-purple fill vs. a lighter gradient-purple for inactive tabs.'
+- section_id: sec-context-definitions
+  section_name: 'Who we are / aim / drug-type definitions'
+  section_archetype: evidence-block
+  parent_slide_archetype: executive-summary
+  relative_position: 'left column, full height'
+  section_purpose: 'Ground the summary in company identity, the growth target, and the Primary-vs-Specialty drug definitions before presenting decisions.'
+  expected_content_type: 'label + 1-3 sentence definition, repeated 5x, with the last one a two-column icon contrast'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'The final box ("Key Difference") is visually distinct: light-pink fill with two icon-labeled sub-columns (Primary vs Specialty) rather than a single paragraph.'
+  - 'Boxes alternate light/mid-purple fills top-to-bottom for a subtle ladder rhythm.'
+- section_id: sec-country-bucket-diagram
+  section_name: 'Country-bucket pyramid'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: executive-summary
+  relative_position: 'center column, upper-half'
+  section_purpose: 'Define the Big/Mid/Small market segmentation used throughout the rest of the deck.'
+  expected_content_type: 'short intro sentence + labeled 3-tier pyramid diagram'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.pyramid-diagram.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pyramid tiers are ordered Big (top, widest) / Mid / Small (base) - inverted vs. the taxonomy''s default foundational-at-base tier semantics, because revenue-bucket size (not conceptual hierarchy) drives the order here.'
+  - 'A single pink arrow connects the bucket-definition text above to the diagram.'
+  - 'Middle tier uses a distinct teal fill, breaking from the deck''s otherwise purple/pink palette.'
+- section_id: sec-gtm-operations-map
+  section_name: 'GTM model x operations mapping'
+  section_archetype: insight-card
+  parent_slide_archetype: executive-summary
+  relative_position: 'center column, lower-half'
+  section_purpose: 'Preview how each go-to-market model maps to a country bucket, foreshadowing the later GTM Optimisation content.'
+  expected_content_type: 'icon + bold model name + one-line description, x4'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Always 4 models in fixed order: Direct, Partner, Hybrid, Outsourced.'
+- section_id: sec-key-decisions
+  section_name: 'Key decisions panel'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: executive-summary
+  relative_position: 'right column, full height'
+  section_purpose: 'Condense the whole deck''s bottom-line decisions in one place, distinct from the plain-label title.'
+  expected_content_type: 'bold sub-heading + 2-4 sentence paragraph + icon, x4'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  - blk.insight-card.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Each of the 4 decisions (Invest / Optimise / Expand / Risk Mitigation) previews a later deck tab, functioning as a whole-deck argument preview.'
+layout:
+  canvas_aspect: '16:9 widescreen (3000x1688px render)'
+  zone_map: 'Top strip: sponsor logo (L) / plain title chip "EXECUTIVE SUMMARY" (C) / deck wordmark (R). Below: 7-segment nav-tab strip, "Executive Summary" active. Body in 3 columns: left = 5 stacked definition boxes; center = country-bucket pyramid over a GTM-operations icon list; right = "Key Decisions" panel with 4 icon-headed paragraphs.'
+  reading_flow: 'Left column top-to-bottom (context/definitions) in parallel with center column (buckets, then GTM-model mapping), resolving in the right column (key decisions) - a 3-column Z-pattern.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '~#5B3A9E mid-purple panel fills and header bars'
+  - '~#FFFFFF white canvas with a thin dotted purple border framing the whole slide'
+  - '~#EC4899 pink/magenta icon accents (piggy-bank, warning triangle, pin icons)'
+  - '~#3CB878 teal-green accent (recurring/optimise icon, pyramid mid tier)'
+  - '~#F8D2DE light-pink fill on the "Key Difference" callout box'
+  font_tendencies: 'Bold sans headings on solid-color chips; regular-weight sans body text; consistent bold emphasis on key figures/phrases inline within paragraphs.'
+  spacing_rhythm: '3-column grid with consistent gutters; each column built from stacked bordered panels of similar corner radius.'
+  icon_style: 'Flat, two-tone line icons (single accent fill inside an outline), one icon per list item, denotative rather than decorative.'
+  chart_treatments: 'One diagrammatic (non-chart) visual: a 3-tier pyramid with tier labels, no axes/data points.'
+candidate_block_schemas:
+- 'Icon-labeled definition box (heading + paragraph), repeated 5x down the left column'
+- '3-tier pyramid diagram (Big/Mid/Small) with a distinct teal middle tier'
+- 'Icon + bold-label + description row repeated 4x for GTM models'
+- 'Icon-headed decision paragraph repeated 4x ("Key Decisions" panel)'
+family_hints:
+- 'Solid-fill header chip with bold white text ("Country Buckets", "GTM x EMBU Operations", "Key Decisions") is the deck''s standard tier-2 heading device, matching blk.section-header-chip.001.'
+- 'Dotted rounded-rectangle border framing the entire slide recurs on every interior page.'
+quality_flags:
+- pass1-content-mismatch-corrected

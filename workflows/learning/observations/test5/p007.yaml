@@ -1,0 +1,85 @@
+observation_id: obs.test5.p007
+source_id: src.test5
+page: 7
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: 'Reclassified from pass-1''s "comparison": render shows only Scenario 1 (15+8) network structure and analysis in isolation - no side-by-side criteria/option evaluation appears on this page (no comparison-criterion-row or option-column signal). Structurally and functionally parallel to p006 (the AS-IS baseline, independently classified diagnosis): same nav-tab chassis, network-diagram-zone + evidence-block + chart-zone composition, analytical "why/how this scenario behaves" narrative (allocation logic, near-global optimality, unutilized converters). The deck''s actual cross-scenario comparison happens on p011 (comparison-criterion-row table). Kept recommendation as secondary since this analysis builds the case for a later recommended scenario. Original pass-1 rationale retained below for provenance: "Scenario 1 (15+8) network configuration alternative; evaluates option against AS-IS baseline with hub-customer allocation details and inter-hub transfers; hybrid slide demonstrates optimization approach (comparison function) while analysis section provides supporting evidence for superiority (recommendation signals); visually verified: key-message-banner at top, left-third shows network structure and allocation maps (framework-diagram-zone), right-third contains analysis callouts (evidence-block)"'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: Orients the audience within the deck flow, highlighting "Scenario Analysis" as the active section.
+    expected_content_type: 6-tab horizontal strip; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-scenario1-network
+    section_name: Scenario 1 network configuration
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: left-top
+    section_purpose: Introduces Scenario 1 (15 WH + 8 Hub) network structure and its complete node-link topology.
+    expected_content_type: Icon-flow diagram with facility counts + a separate labeled node-link "Complete network structure" diagram + 3 bullets
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-analysis-callouts
+    section_name: Allocation-logic analysis
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: right-top
+    section_purpose: Explains how customer-facility allocation works in this scenario and asserts near-global optimality.
+    expected_content_type: 3 bullets + a circular "27 Converters" stat badge
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-wh-customer-map
+    section_name: WH-customer allocation map
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: right-mid
+    section_purpose: Visualizes which customer cities are served by which WH/Hub across India.
+    expected_content_type: India map with dense allocation lines connecting facility and customer nodes
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-inter-facility-map
+    section_name: Inter-facility movement map
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: right-bottom
+    section_purpose: Visualizes inter-hub/facility transfer routes and flags unutilized converters as a risk note.
+    expected_content_type: India map with hub-network lines (highlighted circles on key hubs) + 3 bullets + a small unutilized-converters list
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip | left-top: network flow + node-link structure diagram | right column, 3 stacked zones: analysis callouts, WH-customer allocation map, inter-facility movement map with unutilized-converter notes'
+  reading_flow: 'nav strip, then left column top-to-bottom, then right column top-to-bottom through the 3 analysis sub-blocks'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0176B magenta pill header ("Scenario 1 (15+8)")'
+    - '#12235A navy pill header ("Analysis")'
+    - '#29ABE2 cyan divider/badge ring ("27 Converters")'
+    - '#3B4CCA blue node-link connector lines on maps'
+  font_family_body: 'plain sans-serif; bold spans for key figures and named hubs'
+  font_family_display: 'bold sans-serif pill headers, consistent with other pages'
+  weight_contrast: 'high — bold pill headers and bold named entities against regular body text'
+  spacing_rhythm: 'quadrant grid with dashed connector lines on the left; right column stacks 3 sub-blocks with thin rule separators'
+  icon_style: 'flat corporate icon set for flow diagram nodes; circular color-coded map dots for facility/customer nodes'
+  chart_treatment: 'India route/allocation maps with dense connector-line overlays; node-link topology diagram; circular stat badge'
+candidate_block_schemas:
+  - 'Node-link "complete network structure" topology diagram (distinct from the icon-flow diagram, appears alongside it)'
+  - 'Circular stat badge (ring + centered number/label), e.g. "27 Converters"'
+  - 'India route-map with dense allocation/transfer line overlay (recurs pp6,7,9,10,15)'
+family_hints:
+  - 'Continues the pink-border/nav-tab/pill-header chassis; this is the first scenario page to combine two distinct diagram types (icon-flow + node-link topology) in one zone'
+quality_flags:
+  - 'coherence-review: slide_archetype changed from "comparison" (haiku-pass1, confidence 0.79) to "diagnosis" (sonnet-pass2, confidence 0.80). Reason: extracted sections contain no comparison-criterion-row or option-column - this page analyzes only Scenario 1 in isolation, structurally and functionally matching sibling page p006 (AS-IS baseline, classified diagnosis). The deck''s actual cross-scenario comparison lives on p011.'

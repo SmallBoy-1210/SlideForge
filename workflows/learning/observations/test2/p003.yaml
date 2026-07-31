@@ -1,0 +1,102 @@
+observation_id: obs.test2.p003
+source_id: src.test2
+page: 3
+slide_archetype: customer-persona
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: "Three distinct customer persona segments (Young Parents, NRI Consumers, Premier Consumers) with named attributes, triggers, and behavioral signals; includes digital channel affinity data. Confirmed against render: three dashed-border persona cards each headed by a lifestyle photo collage, bulleted descriptors, and an icon-led 'Triggers' subsection, plus a bottom band detailing the 4 digital channels used to reach them."
+
+sections:
+  - section_id: sec-slide-title
+    section_name: "'Consumer Segments and Communication' headline"
+    section_archetype: slide-title
+    parent_slide_archetype: customer-persona
+    relative_position: top-band
+    section_purpose: "States that the slide covers both audience segmentation and the channels used to reach each segment."
+    expected_content_type: "single-line bold caps headline"
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-persona-cards
+    section_name: "Young Parents / NRI Consumers / Premier Segment cards"
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: top-two-thirds
+    section_purpose: "Profiles each of the three target segments with descriptors and the triggers that move them to purchase."
+    expected_content_type: "3-image lifestyle photo strip + segment name + 2-3 bullet descriptors + 'Triggers' icon-list"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Card boundary is a rounded black dashed outline, not a filled card -- lighter-weight than typical solid persona-card treatments."
+      - "'Triggers' subsection always led by a circular navy lightning-bolt icon; the 1-2 strongest triggers per segment are bolded in green."
+      - "Segment name set on a yellow highlighter-style text background rather than a card header bar."
+
+  - section_id: sec-channel-stats
+    section_name: "Channel/platform usage charts"
+    section_archetype: chart-zone
+    parent_slide_archetype: customer-persona
+    relative_position: right-third
+    section_purpose: "Quantifies which social and e-commerce platforms the target segments use, supporting the channel choices below."
+    expected_content_type: "2 donut charts (social platform split, shopping-site split) + 1 bar chart (channel of communication reach)"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-research-callout
+    section_name: "Primary research callout box"
+    section_archetype: evidence-block
+    parent_slide_archetype: customer-persona
+    relative_position: bottom-right
+    section_purpose: "Adds a supporting research stat (40% check YouTube, 65% research on Amazon) to justify the channel priorities."
+    expected_content_type: "short highlighted stat callout, 2-3 lines"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Pale-yellow rounded-rectangle fill distinguishes it from the plain-white chart area it sits beside."
+
+  - section_id: sec-digital-channels-row
+    section_name: "Digital Channels and Platforms row"
+    section_archetype: insight-card
+    parent_slide_archetype: customer-persona
+    relative_position: bottom-strip
+    section_purpose: "Details how each priority digital channel (Social, Display, Video, Amazon) will be used and why, translating segment insight into channel rationale."
+    expected_content_type: "4 columns, each: platform logo(s) + bold channel-name label + 3-4 supporting bullet facts"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Each column sits inside its own rounded black dashed outline, echoing the persona-card treatment above -- visual consistency device linking segments to channels."
+      - "Row is introduced by its own small dashed-outline banner reading 'Digital Channels and Platforms.'"
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top band: centered headline. Middle: 3 persona cards left-to-right spanning ~75% width, donut/bar charts and callout stacked in right column. Bottom strip: labeled banner + 4 dashed-outline channel columns."
+  reading_flow: "top headline -> left-to-right across 3 persona cards -> right-column charts -> bottom-strip channel columns left-to-right"
+  density: dense
+
+token_readings:
+  dominant_colors:
+    - "#F4A94C (orange donut segment / highlight fills)"
+    - "#1BADA6 (teal donut segment)"
+    - "#1B3A6B (navy trigger icon / accents)"
+    - "#FCE9A8 (pale-yellow highlight text background)"
+    - "#FFFFFF (card background)"
+  fonts: "Same grey bold condensed caps headline as p002; body copy in a standard sans-serif with bold spans for emphasis; segment/channel names in bold black on yellow highlight."
+  spacing_rhythm: "Persona cards and channel columns use consistent rounded-dashed-border padding; generous internal card padding vs. the tightly packed p002."
+  icon_style: "Flat circular badge icons (lightning bolt for triggers) and brand platform logos (Instagram, Facebook, YouTube, Amazon) used as literal channel markers rather than abstract icon set."
+  chart_treatments: "Flat donut charts with outside percentage labels; simple vertical bar chart with value labels on top of bars."
+
+candidate_block_schemas:
+  - "Dashed-outline card with photo header + bullets + icon-led trigger list (repeatable persona-card block)"
+  - "Dashed-outline column with platform logo + bold label + supporting bullets (repeatable channel block)"
+  - "Pale-yellow rounded stat callout box"
+
+family_hints:
+  - "Rounded black dashed-outline card treatment recurs for both persona cards and channel columns on this slide -- likely a signature container style for this deck's body-slide family."
+  - "Same dense dashboard-infographic family as p002 (flat donut/bar charts, bold-highlight body text), reinforcing that p002-p006/p008-p009 share one design family distinct from the hero-photo and appendix-document families."
+
+quality_flags: []

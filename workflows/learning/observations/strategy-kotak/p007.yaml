@@ -1,0 +1,118 @@
+observation_id: obs.strategy-kotak.p007
+source_id: src.strategy-kotak
+page: 7
+slide_archetype: solution-overview
+classification:
+  confidence: 0.77
+  classified_by: sonnet-pass2
+  rationale: Verified against render. Title pitches the AI post-sale services idea
+    ('AI-powered post-sale services enhance customer loyalty and drive [retention]');
+    body shows the underlying mechanism (form -> AI underwrite -> top-3 suggestions
+    -> policy -> one-click agent connect -> loyalty loop) plus a services catalog
+    and a team-ownership legend. The mechanism diagram is prominent (as in p004),
+    but the slide's framing and the named services catalog make this a solution pitch
+    rather than a pure process explainer — held near pass-1's 0.75, nudged to 0.77.
+sections:
+- section_id: sec-key-message
+  section_name: Post-sale AI claim line
+  section_archetype: key-message-banner
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: Names the AI-powered post-sale services idea.
+  expected_content_type: one claim sentence
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-chevron-nav
+  section_name: Customer-journey stage nav
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: solution-overview
+  relative_position: 'top-band (qualifier: below key message)'
+  section_purpose: Same 4-stage journey nav, now on the Experience stage.
+  expected_content_type: 4-segment chevron strip
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  section_specific_rules:
+  - Same active-index reading uncertainty as p004-006.
+- section_id: sec-post-sale-flow
+  section_name: Post-sale AI mechanism flow
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: center-left
+  section_purpose: 'Shows the AI-assisted post-sale mechanism: form intake, underwriting/suggestion
+    engine, policy issuance, one-click agent connect, and the resulting loyalty/word-of-mouth
+    loop.'
+  expected_content_type: flowchart with icons, decision diamond, and looping arrows
+    back to a customer-loyalty node
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-services-grid
+  section_name: AI-enhanced robust post-sale services catalog
+  section_archetype: evidence-block
+  parent_slide_archetype: solution-overview
+  relative_position: right-third
+  section_purpose: Names the concrete post-sale service categories (customer engagement/loyalty,
+    claims/policy, advanced financial/risk).
+  expected_content_type: header bar + 3 stacked 2-column mini-tables
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - Header bar ('AI Enhanced Robust Post Sale Services') is a solid-fill navy chip
+    matching blk.section-header-chip.001.
+- section_id: sec-team-legend
+  section_name: Relevant DigiLife teams legend
+  section_archetype: owner-responsibility-box
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-strip
+  section_purpose: Identifies which internal teams (E-Operations, Tech-support, SQA,
+    Digital Marketing, Training) own each numbered step referenced in the flow diagram
+    above.
+  expected_content_type: numbered circle badge + team name, 5 items
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  section_specific_rules:
+  - Same numbered-badge-as-legend-key device as p003's bottleneck row — recurring
+    convention for cross-referencing numbers scattered across a diagram.
+  section_archetype_original: icon-label-list
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: key message + chevron nav | center-left: post-sale AI flow
+    | right-third: services catalog | bottom-strip: team legend'
+  reading_flow: top claim -> center mechanism -> right service catalog -> bottom team-ownership
+    key
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#1B3A6B (navy)'
+  - '#C21F26 (red/crimson — Gen-AI Copilot node, ''Top 3 AI suggestions'' bar)'
+  - '#F2C230 (gold — coin/revenue icon)'
+  - '#D9D9D9'
+  - '#FFFFFF'
+  fonts: consistent navy-bold-header system across the deck
+  spacing_rhythm: tight; flow diagram nodes and numbered callouts crowd the canvas
+  icon_style: flat monochrome navy/gray glyphs (form, phone, agent, shield); hand-drawn-style
+    WOW burst and heart icons repeated from p004
+  chart_treatments: none (flowchart only)
+candidate_block_schemas:
+- Solid navy header-bar + stacked 2-column mini-table catalog (services grid) — a
+  compact evidence-block variant worth watching for repetition elsewhere.
+family_hints:
+- Same process-diagram visual family as p004-006; the Gen-AI Copilot node and WOW/heart
+  icon cluster recur verbatim from p004, confirming shared master assets across the
+  deck.
+quality_flags:
+- very-dense
+- complex-flow
+- source-text-overlap

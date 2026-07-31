@@ -1,0 +1,141 @@
+observation_id: obs.test8.p003
+source_id: src.test8
+page: 3
+slide_archetype: solution-overview
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: Clear big-idea pitch slide. Hero visual with "OUR BIG IDEA" title and Saffola Super Oats branding (product name, logo). Pillar structure showing key benefits (whole protein source, high fibre, good for diabetic people, overall nutritional value). Sourcing strategy (pre-cooked dehydrated quinoa from Rajasthan). Business case for Marico (brand expansion, market opportunity, infrastructure, premium positioning). Signals all solution-overview archetypes. Visually verified.
+sections:
+  - section_id: sec-slide-title
+    section_name: "Our Big Idea kicker"
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: "Announce that the slide reveals the team's central proposed solution."
+    expected_content_type: "short centered bold caption ('OUR BIG IDEA')"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-product-hero-logo
+    section_name: "Saffola Super Oats product mark"
+    section_archetype: hero-visual
+    parent_slide_archetype: solution-overview
+    relative_position: top-center
+    section_purpose: "Name and brand the proposed product as the visual centerpiece of the pitch."
+    expected_content_type: "heart-shaped product logo lockup with product name"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-benefit-callouts
+    section_name: "Flanking benefit boxes"
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: "State the 4 key nutritional benefit claims that justify the big idea."
+    expected_content_type: "icon + bold claim heading + 1-2 line supporting text, in a light-blue filled rounded rectangle"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 4 boxes arranged 2-left/2-right, flanking the central hero logo."
+  - section_id: sec-formula-box
+    section_name: "Composition formula statement"
+    section_archetype: recommendation-panel
+    parent_slide_archetype: solution-overview
+    relative_position: center
+    section_purpose: "State the recommended product composition as a concrete ratio."
+    expected_content_type: "two navy boxes joined by a plus sign: '1 part pre-cooked dehydrated quinoa' + '2 parts instant masala oats'"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-formula-checkmarks
+    section_name: "Formula rationale checklist"
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: center
+    section_purpose: "Support the chosen composition with short benefit-restating checkmarked bullets."
+    expected_content_type: "green checkmark + short benefit phrase, 2 bullets flanking each side of the formula box"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-dehydration-process
+    section_name: "Why pre-cooked dehydrated quinoa"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-left
+    section_purpose: "Explain the cooking-time reduction rationale for using pre-cooked dehydrated quinoa as an ingredient."
+    expected_content_type: "sequence of steaming-pot icons each labeled with a cook time, linked by arrow/plus/equals connectors"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-sourcing-map
+    section_name: "Quinoa sourcing rationale"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-left
+    section_purpose: "Justify Rajasthan as the sourcing location for quinoa procurement."
+    expected_content_type: "India-state outline map silhouette + 3 icon-paired bullet notes on supply/procurement/alternates"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-marico-business-case
+    section_name: "What's in it for Marico"
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-right
+    section_purpose: "Justify the strategic and financial upside of the idea from Marico's perspective."
+    expected_content_type: "icon + bold-lead-in sentence, stacked list of business-rationale points"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-source-footnote
+    section_name: "Sources citation strip"
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: "Disclose the data/reference sources backing the pitch."
+    expected_content_type: "small italic one-line citation list"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Light-blue-bordered outer frame with a dashed sage-green horizontal divider splitting the
+    canvas roughly in half. Top half: 4 benefit boxes flanking a central 'OUR BIG IDEA' title +
+    hero product logo, with a formula-plus-checkmarks strip beneath. Bottom half split by a
+    dashed vertical divider: left column stacks the dehydration-process diagram over the
+    sourcing map; right column holds the Marico business-case list. Footer: source citation.
+  reading_flow: >-
+    Title and hero logo anchor attention center-top; eye scans out to the 4 flanking benefit
+    claims; drops to the formula statement as the concrete "so what"; then splits bottom-left
+    (process/sourcing justification) vs bottom-right (business-case payoff).
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#DCEBF9 light-blue content boxes"
+    - "#1B4F91 navy formula box with white text"
+    - "#D32F2F / #F4C430 red/gold Saffola heart-logo colors"
+    - "#4CAF50 green checkmarks"
+    - "#1A1A1A black body text"
+  font_tendencies: >-
+    Sans-serif; bold caps for section headers; bold lead-in phrases within paragraphs followed
+    by regular-weight explanation - a recurring inline-emphasis convention across the deck.
+  spacing_rhythm: "Tight grid within dashed zone dividers; generous internal box padding."
+  icon_style: >-
+    Flat colored icons paired 1:1 with each benefit box (protein jar, grain-seed circle,
+    elderly figure, scale/balance); steaming-pot icons in the process flow; watering-can/
+    handshake/trophy/growth-arrow icons in the Marico business-case list.
+  chart_treatments: "None - process flow uses connector arrows/plus/equals operators rather than an axis chart."
+candidate_block_schemas:
+  - "icon-benefit-box: colored icon + bold claim heading + 1-2 line supporting text in a light-blue rounded rectangle, arranged flanking a central hero logo"
+  - "formula-equation-strip: two navy boxes joined by a plus sign stating an ingredient ratio, flanked by green-checkmark bullet reasons"
+  - "pot-icon-time-flow: sequence of pot icons labeled with time durations, connected by arrow/plus/equals operators to show a process reduction"
+  - "icon-text-business-case-row: icon + bold-lead-in sentence, stacked in a list, repeated per stakeholder benefit"
+family_hints:
+  - "Same dashed-zone / light-blue-border infographic-poster family as p002; this page adds a centered heart-shaped product hero-logo as the pivot of a benefit-flanked pitch layout, distinct from p002's stat-cluster-led layout."
+  - "Bold-lead-in-phrase-then-regular-explanation sentence pattern recurs across body copy in this family (also p002 personas, p004 rationale text)."
+quality_flags: []

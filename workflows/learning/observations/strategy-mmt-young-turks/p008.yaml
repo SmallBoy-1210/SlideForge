@@ -1,0 +1,70 @@
+observation_id: 'obs.strategy-mmt-young-turks.p008'
+source_id: 'src.strategy-mmt-young-turks'
+page: 8
+slide_archetype: 'ui-wireframe'
+classification:
+  confidence: 0.65
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'reference-list'
+  rationale: 'Reclassified from pass-1''s appendix. Render shows two dissimilar, roughly equal-weight zones rather than one dominant purpose: (1) left ~50% — a genuine annotated phone-frame wireframe ("Arrive and Pay Feature") with a real makemytrip.com select-room screenshot, a highlighted "Arrive and Pay" option, and a red-boxed leader-line callout ("Pay just 20% advance payment and rest on arrival") — the actual device-frame/annotated-screen evidence the canonical ui-wireframe ruling requires; (2) right ~50% — a "REFERENCES" heading with 3 bulleted, underlined, hyperlinked source URLs, matching the reference-list archetype''s own signals (Source/References heading, list of URLs, no recap or CTA) almost as cleanly as a dedicated reference-list slide would.'
+  escalation_reason: 'True hybrid between two dissimilar slide archetypes (ui-wireframe vs. reference-list) occupying near-equal canvas share, not a dominant purpose with supporting evidence. Per confidence-rubric.md''s "50/50 hybrid = score < 0.70 and escalation" guidance, flagging for orchestrator rather than forcing a single primary; ui-wireframe recorded as best-guess primary because it carries the more substantive (feature-demonstrating) content, but this is a judgment call the orchestrator should confirm.'
+sections:
+  - section_id: 'sec-appendix-label'
+    section_name: 'Appendix wireframes and references banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Label this page as backup wireframe and source-reference material'
+    expected_content_type: 'centered bold white two-line text "APPENDIX - WIREFRAMES & REFERENCES" on a solid red band'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-arrive-pay-mockup'
+    section_name: 'Arrive and Pay feature mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'left half'
+    section_purpose: 'Show exactly where and how the recommended partial-advance-payment feature would appear in the live app'
+    expected_content_type: 'single black phone-frame screenshot of a MakeMyTrip "Select Room" screen with a red-boxed "Arrive and Pay" line item and a leader line to a callout: "Pay just 20% advance payment and rest on arrival"'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+  - section_id: 'sec-references-list'
+    section_name: 'Source references list'
+    section_archetype: 'reference-list'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'right half'
+    section_purpose: 'Cite the external market-research sources used across the deck'
+    expected_content_type: '"REFERENCES" heading followed by 3 bulleted, underlined, hyperlinked URLs (alliedmarketresearch.com, mordorintelligence.com, statista.com)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Distinct from source-footnote-strip: this is a dedicated body-zone bibliography (half the canvas), not small bottom-edge text.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: red "APPENDIX - WIREFRAMES & REFERENCES" banner | left half: single annotated phone mockup (Arrive and Pay Feature) | right half: "REFERENCES" heading with 3 bulleted hyperlinked URLs, separated from the left half by a vertical dashed red divider'
+  reading_flow: 'top banner -> left mockup with its callout -> right references list top-to-bottom'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - { hex: '#C41E24', name: 'deep red', usage: 'top banner background, callout box border, leader line, vertical divider' }
+    - { hex: '#000000', name: 'black', usage: 'phone device frame, callout and reference text' }
+    - { hex: '#1A73E8', name: 'hyperlink blue', usage: 'underlined reference URLs' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'canvas background, in-app UI background' }
+  typography:
+    family: 'sans-serif for slide labels/callouts/references; native app UI typography inside the screenshot'
+    weight_contrast: 'moderate — bold feature-name heading and callout text vs. regular-weight, underlined reference links'
+  spacing_rhythm: 'generous whitespace around the single phone frame; references listed with wide vertical spacing, giving this page a noticeably lower density than p007'
+  icon_style: 'no illustrative icons; content is a real app screenshot plus plain hyperlinked text'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'annotated phone-mockup card: black device frame + real in-app screenshot + 1 red-boxed callout with leader line to a specific UI element, labeled by feature name above (matches p007''s pattern)'
+  - 'bulleted hyperlink reference list: heading + underlined blue URLs, no numbering'
+family_hints:
+  - 'this page and p007 share an identical red-banner-plus-annotated-phone-mockup treatment, confirming a consistent 2-page wireframe-appendix pattern within this deck'
+  - 'the reference-list zone here is a dedicated half-canvas body section, distinct from the tiny source-footnote-strip citations seen in other decks'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'hybrid-uncertain'

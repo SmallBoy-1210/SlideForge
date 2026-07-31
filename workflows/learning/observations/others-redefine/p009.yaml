@@ -1,0 +1,60 @@
+observation_id: obs.others-redefine.p009
+source_id: src.others-redefine
+page: 9
+slide_archetype: financial-projection
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render, confirms pass-1''s primary archetype at a slightly lower confidence (0.75 -> 0.72): this is a one-time itemized cost/budget breakdown with benchmark rationale and a total, matching the ''Cost Analysis'' deck-nav position and the archetype''s cost-forecasting intent, but it lacks the chart-zone/stat-cluster/multi-year projection signals the taxonomy lists as typical for financial-projection -- the entire body is a single table. Held above the 0.70 threshold because the deck-level context (nav tab literally reads ''Cost Analysis'') and the presence of assumption-like benchmark reasoning per line item still fit this archetype better than any alternative.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Section progress strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck position'
+    expected_content_type: 'row of 9 chevron tabs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Identical strip to earlier body slides.']
+  - section_id: sec-title
+    section_name: 'Estimated Cost of Each Component Required for Digitization'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'Label the slide as the itemized cost estimate'
+    expected_content_type: 'short plain-text heading'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Plain black text, no color highlight -- consistent with p002/p007/p008.']
+  - section_id: sec-cost-table
+    section_name: 'Cost component table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'center (full-width body)'
+    section_purpose: 'Itemize every cost component of the digitization solution with a benchmark justification and a summed total'
+    expected_content_type: '3-column table (Cost Component, Estimated Cost in Cr., Benchmark rationale) with a bold total row'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1''s coarse labels split this single table into ''center: chart-zone'' + ''right: evidence-block''; the render shows one continuous 3-column table (Cost Component | Estimated Cost | Benchmark) with no chart/axis element anywhere on the slide -- re-typed as one evidence-block section spanning the full body.'
+      - '12 line-item rows (ERP Integration, IoT Sensors Installation, Cloud Infrastructure Setup, Data Lake Development, AI/ML Development, API Integration with Partners, Blockchain for Auditability, ESG Data Management Platform, Dashboard Development, Training and Workshops, Support and Maintenance, Contingency Fund) plus a bold double-ruled ''Total Budget: 95.6 Cr'' row; alternating light-grey/white row shading, black header row with white text.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'nav strip; plain title; one full-width 3-column table filling essentially the entire remaining canvas, top-aligned with empty space below the total row'
+  reading_flow: 'nav -> title -> top-to-bottom down the table rows to the total'
+  density: dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1B4B66 (nav strip)', '#000000 (black table header row)', '#EDEDED (light-grey alternating row shading)']
+  fonts: 'sans-serif throughout; bold white-on-black header row, bold row labels/total row, regular-weight benchmark description text (visibly smaller and lighter than the row labels)'
+  spacing_rhythm: 'tight vertical rhythm, no row gutters beyond alternating shading; this is a plain data-table layout with no icons or card framing, the most text-table-like slide observed across both decks sampled'
+  icon_style: 'none'
+  chart_treatment: 'none -- despite pass-1 mislabeling part of this zone chart-zone, there is no chart on this page'
+candidate_block_schemas:
+  - 'alternating-shade 3-column cost/benchmark table with a bold double-ruled total row'
+family_hints:
+  - 'plain black-and-grey table styling, distinct from the colorful card/panel treatments used on p002-p006 -- likely a simpler ''appendix-adjacent'' or late-deck template variant'
+quality_flags: ['pass1-content-mismatch-corrected']

@@ -1,0 +1,110 @@
+observation_id: obs.finance-exchequer-iima-round-1.p003
+source_id: src.finance-exchequer-iima-round-1
+page: 3
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  rationale: 'Explicit "Competitive Landscape" label in section title. Slide maps pharma value chain with multiple retail channels, analyzes Indian e-pharmacies growth drivers and segment characteristics, displays competitor logos in landscape section, and outlines critical success factors. Primary purpose is competitive positioning and market structure analysis; could support solution-overview as secondary.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck Section Chevron Breadcrumb'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band, full width'
+    section_purpose: 'Show the four-part structure of this analytical arc'
+    expected_content_type: '4 red chevron-arrow tabs with white caption text'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical chevron strip recurs on p2-p5; highlight state of the current tab could not be visually confirmed'
+  - section_id: sec-value-chain
+    section_name: 'Pharma Value Chain'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'upper band beneath nav, full width'
+    section_purpose: 'Map the pharma distribution value chain from manufacturer to customer and enumerate the four retail channel types'
+    expected_content_type: 'linear icon-and-arrow diagram: Pharma Mfg. -> Distributor -> 4 numbered retailer types (Organized/Unorganized/Online/IPD Pharma) -> Customers'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-epharmacy-table
+    section_name: 'Indian E-Pharmacies Snapshot Table'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'middle-left column'
+    section_purpose: 'Summarize the Indian e-pharmacy segment''s origin, scale, growth and economics as factual evidence'
+    expected_content_type: 'red-labelled 2-column key/value table with 6 rows (Originated, Number, Growth rate, Market Size, Financials, Benefits)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-growth-drivers
+    section_name: 'Online-Pharmacy Growth Drivers'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'middle-center column'
+    section_purpose: 'Explain the four structural forces accelerating online-pharmacy adoption'
+    expected_content_type: '4 circular icon nodes (Rapid Internet Penetration, E-Healthcare Initiatives, Increased Healthcare Insurance, Foreign Direct Investment) each with a 2-3 line checklist beneath'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-healthcare-spend-split
+    section_name: 'Indian Healthcare Spend Split Waterfall'
+    section_archetype: chart-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'middle-right column'
+    section_purpose: 'Show how pharma spend accumulates within overall healthcare consumer spending'
+    expected_content_type: 'waterfall chart with roughly 8 incremental categories and a callout stat (~16% of consumer spend)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-ehealth-landscape
+    section_name: 'India E-Health Landscape And Verticals'
+    section_archetype: logo-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-band, left roughly 70% width'
+    section_purpose: 'Map the competitive landscape of adjacent e-health verticals and name representative players in each'
+    expected_content_type: '5 vertical categories (ePharmacy, Tele-Consultation, Medical Supplies, Home Healthcare, Personal Healthcare) each headed by a label with 2-4 company logos beneath'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Logo count per vertical varies from 2 to 4'
+      - 'This is the slide''s primary competitive-landscape evidence'
+  - section_id: sec-csf-epharma
+    section_name: 'Critical Success Factors For E-Pharma Org'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-right, roughly 30% width'
+    section_purpose: 'Frame the evaluative questions used to judge which e-pharma players will win'
+    expected_content_type: 'dashed-border box with 4 bulleted evaluative questions'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav chevrons; upper band: value-chain diagram; middle: 3-column grid (e-pharmacy table / growth-driver icon row / spend waterfall); bottom: 2-column split (e-health vertical/logo landscape left, CSF dashed box right)'
+  reading_flow: 'left-to-right along the value chain, then down and across the middle 3-column evidence row, then down into the bottom landscape and CSF boxes'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C00000 (header red)'
+    - '#E9917A (growth-driver circle fill)'
+    - '#1F1F1F (table text)'
+    - '#FFFFFF (background)'
+  font_tendencies: 'Bold white caps on red header strips; plain dark sans throughout body copy and table cells; no serif'
+  spacing_rhythm: 'Uniform red header strips top every block; middle row uses even 3-column gutters; bottom row logos are loosely grid-aligned within each vertical group'
+  icon_style: 'Flat white line icons inside solid circles for the value chain and growth-driver nodes (factory, storefront, phone, hospital); check-mark glyphs prefix the growth-driver bullet lists'
+  chart_treatments: 'Waterfall chart with unlabeled rising red bars and a single annotated total'
+candidate_block_schemas:
+  - 'icon-node-driver-circle: solid-fill circle icon + bold label, arranged in a row of 4, each paired with a checklist beneath'
+  - 'criteria-comparison-table: red-shaded label column with value cells to the right, reused for the e-pharmacy snapshot'
+  - 'logo-category-grid: category label heading a cluster of 2-4 company logos, repeated per vertical'
+  - 'dashed-border-callout-box: reused for the CSF question list'
+family_hints:
+  - 'Same red-header-strip and chevron-nav system as p2, confirming a shared body-slide family'
+  - 'Circle-icon nodes reappear as a distinct sub-pattern versus the flatter rectangular evidence tables on the same slide'
+quality_flags:
+  - 'nav-tab-highlight-unclear'
+  - 'high-section-count'

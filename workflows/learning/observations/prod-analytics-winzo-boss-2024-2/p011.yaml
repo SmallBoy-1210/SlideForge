@@ -1,0 +1,147 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p011
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 11
+slide_archetype: candidate:success-metrics-framework
+classification:
+  confidence: 0.6
+  classified_by: sonnet-pass2
+  rationale: 'Rebuilt from the actual render for this filename (the record previously stored here described content belonging to render p012.png, the Thank You closer). Content: KPI tables for two features (User Engagement / Dynamic Difficulty, Player Retention / Update Game Portfolio), each paired with an AARRR-framework impact-metrics column and a shared North-Star/Negative-metric legend, plus a Monetization Strategy & Benchmarks band. Grid-of-metrics structure matches kpi-dashboard cleanly; classification agrees with the original pass-1 read, only the page assignment was wrong. Coherence review (2026-07-29) overturns the archetype call above: both KPI tables and the AARRR impact-metrics columns hold KPI *names* and calculation *definitions* only (e.g. "% of times user accept & play at the difficulty level proposed by dynamic difficulty algo") -- verified against the render, there is no filled-in value, gauge, oversized-numeral stat cluster, or chart anywhere on the page. This is a measurement-definition framework for two prioritized features, not a live metrics panel, so kpi-dashboard''s core signal (grid of numbers/gauges, targets vs actuals) is absent by content, not by an extraction miss. Reclassifying as candidate:success-metrics-framework pending orchestrator review.'
+  escalation_reason: 'New candidate: archetype proposed (candidate:success-metrics-framework) during a/b/c coherence review of kpi-dashboard records lacking stat-cluster/chart-zone. The identical pattern (per-feature/per-initiative KPI-definition tables, zero filled-in values) independently recurs on strategy-flipkart-wired-7-0-hr-track/p013 -- two unrelated decks. Needs an orchestrator taxonomy decision on whether this becomes a canonical archetype.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding; "Success Metrics" tab (final stage) now highlighted'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-engagement-kpi-label
+    section_name: 'KPIs for User Engagement banner'
+    section_archetype: slide-title
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'left-column-top'
+    section_purpose: 'Name the engagement-KPI zone as a topic heading'
+    expected_content_type: 'icon + short phrase on a solid purple banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-engagement-kpi-table
+    section_name: 'User engagement KPI table'
+    section_archetype: evidence-block
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'left-column'
+    section_purpose: 'Define platform- and feature-level KPIs for the Dynamic Difficulty and Clubbing-of-Cards features'
+    expected_content_type: 'nested table: platform-level KPI row + feature-level KPI rows per feature, some cells starred (North Star) or minus-marked (Negative)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-retention-kpi-label
+    section_name: 'Metrics for Player Retention banner'
+    section_archetype: slide-title
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'right-column-top'
+    section_purpose: 'Name the retention-KPI zone as a topic heading'
+    expected_content_type: 'icon + short phrase on a solid purple banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-retention-kpi-table
+    section_name: 'Player retention KPI table'
+    section_archetype: evidence-block
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'right-column'
+    section_purpose: 'Define platform- and proposal-level KPIs for the Update Game Portfolio feature'
+    expected_content_type: 'nested table: platform-level KPI row + proposal-level KPI rows, some cells starred or minus-marked'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-feature-impact-metrics
+    section_name: 'AARRR impact-metrics columns'
+    section_archetype: evidence-block
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'far-left and far-right narrow columns'
+    section_purpose: 'Break each feature''s impact down by Acquisition/Activation/Retention/Referral/Revenue stage'
+    expected_content_type: 'vertical stack of large A/A/R/R/R letter badges, each with a one-line bullet metric'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Uses the AARRR (pirate metrics) framework as content, not a distinct visual block - letter badges are plain bold text, no icon or ring device to link'
+  - section_id: sec-metrics-legend
+    section_name: 'North Star / Negative metric legend'
+    section_archetype: candidate:legend-key
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'center, between the two KPI tables'
+    section_purpose: 'Define the star and minus-circle glyphs used throughout both KPI tables'
+    expected_content_type: 'two glyph + label pairs (star = North Star Metric, circled minus = Negative Metric)'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-monetization-label
+    section_name: 'Monetization Strategy & Benchmarks banner'
+    section_archetype: slide-title
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'bottom-band-full-width'
+    section_purpose: 'Name the monetisation-synergy zone as a full-width topic heading'
+    expected_content_type: 'short phrase on a solid purple full-width banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-monetization-synergies
+    section_name: 'RMG synergy rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'bottom-left and bottom-center'
+    section_purpose: 'Argue how the two features reinforce the existing RMG (real-money-gaming) revenue model'
+    expected_content_type: '2 dashed-border boxes, each 3 bullet points'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Dashed-border boxes match blk.insight-card.001''s dashed = emphasis variant, consistent with p005''s engagement-column treatment'
+  - section_id: sec-monetization-success-metrics
+    section_name: 'Monetary success metrics'
+    section_archetype: evidence-block
+    parent_slide_archetype: candidate:success-metrics-framework
+    relative_position: 'bottom-right'
+    section_purpose: 'List the specific revenue metrics that will confirm monetary success for each prioritized feature'
+    expected_content_type: 'header chip + 2 icon+heading+3-bullet sub-columns'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; upper ~65%: 2 mirrored KPI zones (User Engagement left, Player Retention right), each a banner + nested KPI table + adjoining narrow AARRR impact-metrics column, with a shared legend between them; bottom ~35%: full-width Monetization Strategy & Benchmarks band with 2 synergy boxes and a success-metrics panel'
+  reading_flow: 'top nav, then left KPI zone and right KPI zone read in parallel top-to-bottom, then the full-width monetisation band read left-to-right'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#5c2d91 purple KPI-zone and monetisation banners', '#ede4f7 lavender table-cell fills', '#f5c518 gold star (North Star) glyph', '#c0392b red circled-minus (Negative) glyph', '#c9a227/#1a1a1a gold-black monetisation sub-headers']
+  background_treatment: 'white canvas, thin dashed vertical divider between the two KPI zones, hairline table rules throughout'
+  font_tendencies: 'bold sans-serif white-on-purple banners; bold black table headers and metric labels; large bold black AARRR letter badges; regular sans bullet text'
+  spacing_rhythm: 'very tight nested-table grid in the upper zone; slightly looser dashed-box spacing in the lower monetisation band'
+  icon_style: 'flat colored icons beside each KPI-zone banner (dial/gauge for engagement, game controller for retention)'
+  chart_treatments: 'none - all quantitative content is tabular or bullet-based, no charts on this page'
+candidate_block_schemas:
+  - 'AARRR letter-badge metrics column (large A/A/R/R/R letters each with one bullet) - a recognizable framework but not yet a named visual block'
+family_hints:
+  - 'star/circled-minus legend pair is the first explicit legend-key seen in this deck - tag as candidate:legend-key per convention'
+  - 'dashed-border insight-card idiom recurs a third time (p005, p008-adjacent context, here) - increasingly solid evidence this deck treats dashed borders as its default emphasis convention'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'page-shift-corrected'
+  - 'reclassified-from-kpi-dashboard-coherence-review: previous slide_archetype was kpi-dashboard (confidence 0.87, sonnet-pass2); changed because both KPI tables and the AARRR impact-metrics columns contain metric names/definitions only, never filled-in values, gauges, or charts -- fails kpi-dashboard''s core signal by content, not by an extraction gap'
+  - 'escalate-orchestrator'

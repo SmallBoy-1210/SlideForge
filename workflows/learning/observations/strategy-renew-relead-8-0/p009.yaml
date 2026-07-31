@@ -1,0 +1,94 @@
+observation_id: obs.strategy-renew-relead-8-0.p009
+source_id: src.strategy-renew-relead-8-0
+page: 9
+slide_archetype: recommendation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: "Growth Strategy 2 – Short Term" title with tagline, a full-width claim banner on de-risking SPVs/WACC, a 2-lane swimlane (Phases x Instruments & actions across 4 stage columns), an InvIT asset-recycling structure box, and a financial-partners logo row — a clear recommendation with heavy execution/instrument detail. Unchanged from pass-1; consolidated pass-1''s "left: phase-row" and "middle: supporting-rationale" into one workstream-lane section since both rows share the same 4 stage columns and explicit lane labels ("Phases", "Instruments & actions").'
+sections:
+  - section_id: sec-title
+    section_name: 'Growth Strategy 2 title + tagline'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Name the strategy and give it a memorable capital-management tagline.'
+    expected_content_type: 'bold topic label + smaller non-bold tagline line beneath'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Tagline ("ReNew-ed Capital Management Philosophy") is a pun/name, not a claim sentence — kept inside slide-title rather than treated as key-message-banner.'
+  - section_id: sec-key-message
+    section_name: 'De-risk-SPVs claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the so-what: de-risk SPVs, align tenors, diversify funding sources to lower WACC.'
+    expected_content_type: 'one bold full-width claim sentence on a solid dark-green banner'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-strategy-swimlane
+    section_name: 'Phases x Instruments & Actions swimlane'
+    section_archetype: workstream-lane
+    parent_slide_archetype: recommendation
+    relative_position: 'full-width (upper two-thirds of body)'
+    section_purpose: 'Lay out the capital-management plan as two lanes (build Phases; the Instruments & Actions that fund each phase) across a shared 4-stage timeline, grouped into a "Fully-funded Growth" era and a "De-risking of Liquidity Risk" era.'
+    expected_content_type: '2 vertical lane labels ("Phases", "Instruments & actions") x 4 stage columns; each Phases cell = circled numeral + stage name + 1-line description on a timeline arrow; each Instruments cell = dashed-border bullet list of 2-3 financial actions'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'A genuine 2-lane swimlane (rotated lane-label chips on the left edge, shared columns) rather than a single phase-row — consolidates pass-1''s separate "phase-row" and "supporting-rationale" coarse labels into the one composite structure they actually form.'
+      - 'The 4 Instruments & Actions boxes are a dashed-border, equal-size, aligned grid of bulleted cards — linked to blk.insight-card.001 on that basis, distinct from the numbered Phases cells above them (which are not card-shaped).'
+      - 'Phase cells use circled numerals (1-4) as sequence markers, resembling blk.icon-label-list.001''s optional numbering slot, though the overall row is classified workstream-lane given the explicit lane-label chips.'
+  - section_id: sec-seit-asset-structure
+    section_name: 'R-SEIT asset-recycling structure'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left'
+    section_purpose: 'Detail the specific InvIT vehicle (R-SEIT) and its terms that operationalize the "tenor-matched monetization" phase.'
+    expected_content_type: 'small brand logo + tag, beside a single bordered box with 5 bullet items (portfolio size, yield target, proceeds, governance, anchor LPs)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single lone bordered box (not a grid) — same structural note as p003''s Debt Restructuring card; not linked to blk.insight-card.001 for the same reason.'
+  - section_id: sec-financial-partners
+    section_name: 'Potential financial partners row'
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-right'
+    section_purpose: 'Name specific financial institutions that could help ReNew deleverage and sustain growth, each tagged with its likely role.'
+    expected_content_type: '5 institution logos, each with a short (≤ 6 word) dashed-border role caption beneath'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    section_specific_rules:
+      - 'Unlike this deck''s earlier icon/logo + long-sentence rows (p002/p003/p005, all rejected), these captions genuinely stay within blk.icon-label-list.001''s "≤ 6 words" constraint — a clean link, using institution logos in place of pictogram icons.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top-left title+tagline; full-width dark-green claim banner beneath; a 2-lane swimlane (Phases lane on a green timeline arrow, Instruments & Actions lane beneath with dashed bullet boxes) spanning 4 stage columns, split by a vertical dashed divider between columns 2 and 3 with era labels "Fully-funded Growth" and "De-risking of Liquidity Risk"; bottom band splits into the R-SEIT structure box (left) and financial-partners logo row (right); thin decorative footer bar at the very bottom.'
+  reading_flow: 'Title -> claim banner -> Phases lane left-to-right -> Instruments & Actions lane left-to-right beneath each phase -> R-SEIT structure box (bottom-left) alongside financial-partners row (bottom-right).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (phase boxes, claim banner, partners banner)' }
+    - { hex: '#A5D6A7', name: 'pale green ("Phases"/"Instruments & actions" lane-label chips)' }
+    - { hex: '#F0F0F0', name: 'light grey (Instruments & Actions dashed bullet boxes)' }
+    - { hex: '#FFFFFF', name: 'canvas/card background' }
+  font_tendencies: 'Sans-serif throughout; bold white on dark-green banners/phase boxes; bold black inline emphasis on figures and instrument names within bullet text; regular-weight small captions beneath partner logos.'
+  spacing_rhythm: 'Strict 4-column grid alignment shared by both swimlane lanes and by the bottom logo captions — the most rigorously gridded slide in the deck so far.'
+  icon_style: 'No pictogram icons — circled numerals substitute for icons in the Phases lane; institution/brand logos substitute for icons in the partners row.'
+  chart_treatments: 'No charts; the only geometric device is the horizontal timeline arrow beneath the Phases lane.'
+candidate_block_schemas:
+  - '2-lane swimlane with rotated lane-label chips ("Phases", "Instruments & actions") sharing a 4-column timeline, plus era-grouping sub-labels spanning column pairs — a fuller instance of workstream-lane than any seen earlier in this deck; worth using as the canonical example if a workstream-lane block schema is drafted.'
+family_hints:
+  - 'First clean, unambiguous icon-label-list fit in this deck (financial-partners row) — contrasts with the recurring "exceeds 6-word constraint" near-misses on p002/p003/p005/p008, useful as a positive control for that block''s constraint.'
+  - 'Dashed-grey Instruments & Actions boxes are a plainer (non-colored) insight-card variant than the colored dashed cards seen on p003/p008 — same structural family, different fill treatment.'
+quality_flags: []

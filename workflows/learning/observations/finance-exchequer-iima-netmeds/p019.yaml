@@ -1,0 +1,109 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p019
+source_id: src.finance-exchequer-iima-netmeds
+page: 19
+slide_archetype: diagnosis
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.72
+  secondary_archetype: competitive-landscape
+  rationale: 'Reclassified from pass-1''s ''solution-overview'' (0.7, flagged borderline).
+    The slide presents two 2x2 classification frameworks (Based on Structure: Sponsor
+    x Provider; Based on Function: Number of sides x Transaction-partner identity)
+    that categorize networked-market platform types and locate Netmeds/Pharmeasy/1mg
+    within them, each closed by an explicit analytical conclusion (''Netmeds & peers
+    are Proprietary platforms'' / ''...a Variety platform''). This continues the
+    market-analysis thread begun on p17-p18 (market definition, then characteristics)
+    rather than pitching Netmeds'' own solution — no proposal, no new product, no
+    imperative. Diagnosis fits the continued-analysis purpose better; solution-overview
+    was likely triggered by the presence of competitor logos and pillar-like 2x2
+    boxes, which is exactly the competitive-landscape archetype''s signal (2x2
+    positioning maps + competitor logo grid) — recorded as secondary given the maps
+    double as a competitor-positioning device.'
+coarse_sections:
+- 'header: key-message-banner'
+- 'left-framework: framework-diagram-zone'
+- 'right-framework: framework-diagram-zone'
+- 'supporting-text: supporting-rationale'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows current position in the deck flow.'
+  expected_content_type: '7 chevron labels + tri-colour underline + logo badge'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-title-banner
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Names the slide topic (''Networked Market Typology'').'
+  expected_content_type: 'title phrase, white on teal band'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-structure-2x2
+  section_name: 'Structure-based typology quadrant'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: left-half
+  section_purpose: 'Classifies networked-market platforms by ownership structure (sponsor count x provider count) and locates Netmeds/Pharmeasy/1mg within the resulting quadrant.'
+  expected_content_type: '2x2 grid, 4 labelled quadrants (Joint Venture, Shared, Proprietary, License), competitor logo trio placed in the applicable quadrant'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-structure-caption
+  section_name: 'Structure typology conclusion'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: diagnosis
+  relative_position: left-bottom, boxed
+  section_purpose: 'States the conclusion of the structure classification: ePharmacy platforms, including Netmeds, are Proprietary.'
+  expected_content_type: '2-sentence grey-boxed conclusion'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-function-2x2
+  section_name: 'Function-based typology quadrant'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: right-half
+  section_purpose: 'Classifies platforms by functional role (sidedness x transaction-partner discovery timing) and locates Netmeds/Pharmeasy/1mg within the resulting quadrant.'
+  expected_content_type: '2x2 grid, 4 labelled quadrants (Connectivity, Price Setting, Variety, Matching), competitor logo trio placed in the applicable quadrant'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-function-caption
+  section_name: 'Function typology conclusion'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: diagnosis
+  relative_position: right-bottom, boxed
+  section_purpose: 'States the conclusion of the functional classification: Netmeds and peers are a Variety platform.'
+  expected_content_type: '2-sentence grey-boxed conclusion'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; below: title banner; body split by a thin vertical rule into two mirrored halves, each: framework label, 2x2 quadrant grid with axis labels, grey conclusion caption box beneath.'
+  reading_flow: 'left half top-to-bottom first (structure typology + conclusion), then right half top-to-bottom (function typology + conclusion)'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'title banner teal: approx #2C9C93'
+  - 'quadrant fill: pale mint approx #D6EEE7 (top row), pale blue approx #C9E4EF (bottom-left highlighted quadrant)'
+  - 'framework sub-title text: teal approx #2CAFA6'
+  - 'conclusion caption box: light grey approx #EDEDED'
+  font_tendencies: 'sans-serif, larger teal sub-headers (''Based on Structure''/''Based on Function'') above each 2x2, plain black axis labels'
+  spacing_rhythm: 'mirrored symmetric layout either side of a central vertical divider'
+  icon_style: 'competitor logo images (netmeds.com, PharmEasy, 1mg) used as placement markers inside quadrants, not abstract icons'
+  chart_treatments: 'none — quadrant/matrix diagram, not a chart'
+candidate_block_schemas:
+- 'twin 2x2 typology block: axis-labelled quadrant grid + logo-in-quadrant placement + boxed takeaway caption, mirrored left/right around a vertical divider'
+family_hints:
+- 'competitor logo trio (netmeds/PharmEasy/1mg) reused as a placement marker, distinct from the single netmeds-only logo usage on p17'
+- 'boxed grey executive-takeaway captions recur here and on p18''s standalone conclusion line, suggesting a deck-wide ''conclusion callout'' convention'
+quality_flags:
+- 'slide-archetype-reclassified-from-pass1'

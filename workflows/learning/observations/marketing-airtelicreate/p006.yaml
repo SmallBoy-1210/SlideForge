@@ -1,0 +1,240 @@
+observation_id: obs.marketing-airtelicreate.p006
+source_id: src.marketing-airtelicreate
+page: 6
+slide_archetype: recommendation
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: competitive-landscape
+  rationale: 'Render-confirmed: primary purpose is recommendation -- the slide states
+    three imperative strategic aims (AIM #1 solve misconceptions, AIM #2 build trust,
+    AIM #3 make aspirational) as three matched boxed statements, each flanked by a
+    bulleted evidence list of target-customer characteristics. Corrected secondary
+    archetype from pass-1''s ''go-to-market'' to ''competitive-landscape'': the slide''s
+    central and largest visual is a 2x2 positioning map (Orbi-Tel vs Competitors,
+    Postpaid vs Prepaid quadrants with 4 labeled user nodes and directional arrows)
+    -- a textbook competitive-landscape signal, not a channel-mix or campaign-phase
+    signal. No channels, tactics, or campaign assets appear on this slide; those begin
+    on p007-008, which is where a go-to-market reading actually belongs.'
+  original_candidate_slug: candidate:campaign-tagline-strip
+sections:
+- section_id: sec-logo-airtel
+  section_name: Airtel corner logo
+  section_archetype: logo-strip
+  parent_slide_archetype: recommendation
+  relative_position: top-band, far-left corner
+  section_purpose: Persistent brand identification chrome
+  expected_content_type: single company logo mark + wordmark
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Same red swirl mark + lowercase 'airtel' wordmark seen deck-wide (p001, p005,
+    p010, p013).
+- section_id: sec-logo-competition
+  section_name: Campus and competition logo lockup
+  section_archetype: logo-strip
+  parent_slide_archetype: recommendation
+  relative_position: top-band, far-right corner
+  section_purpose: Identify the host campus and case competition
+  expected_content_type: IIM Lucknow crest + iCreate 2025 lightbulb mark, side by
+    side
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-slide-title
+  section_name: Slide headline
+  section_archetype: slide-title
+  parent_slide_archetype: recommendation
+  relative_position: top-band, center-left (between the two logo groups)
+  section_purpose: 'Frame the slide as the pivot from segmentation to targeting: educate,
+    inspire, convert youth toward postpaid'
+  expected_content_type: one bold black headline sentence
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-deck-nav
+  section_name: Deck section navigation strip
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: recommendation
+  relative_position: nav-band, directly under the header
+  section_purpose: Show deck structure and highlight the current section (Customer
+    Targeting)
+  expected_content_type: row of 8 chevron labels, current one filled dark maroon,
+    others pale pink
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-aim1-panel
+  section_name: 'AIM #1 statement panel'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: body-left, upper
+  section_purpose: 'State the first strategic targeting aim: solve consumer and salesperson
+    misconceptions about postpaid'
+  expected_content_type: dark-red rectangular banner with a bold white all-caps imperative
+    statement
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Forms a matched set with sec-aim3-panel and sec-aim2-banner: same dark-red/rose
+    fill family and bold white caps treatment, despite sitting in three different
+    positions (left, right, bottom full-width).'
+- section_id: sec-postpaid-characteristics
+  section_name: Postpaid green-flag trait list
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: 'body-left, below the AIM #1 panel'
+  section_purpose: List observable/behavioral traits that flag a prepaid user as a
+    strong postpaid-conversion candidate
+  expected_content_type: 7 short bulleted trait statements (frequent data top-ups,
+    frequent travel, corporate/government employment, multiple SIMs, multiple OTT
+    subscriptions, large data plans, affluent lifestyle)
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - A green curly-brace bracket visually groups the whole list under the caption 'Green
+    Flag Indicators for Postpaid Conversion', echoing the green arrows used for the
+    same concept on the right side of the slide.
+- section_id: sec-quadrant-diagram
+  section_name: Targeting 2x2 positioning map
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: recommendation
+  relative_position: body-center, full height
+  section_purpose: Map four customer nodes on an Orbi-Tel/Competitors x Postpaid/Prepaid
+    grid and show the desired conversion, education, and marketing movements between
+    them
+  expected_content_type: 2x2 axis grid with 4 person-icon nodes, a dartboard-target
+    icon marking the goal node (Orbi-Tel Postpaid User), dark-red arrows labeled with
+    action verbs (need to market/educate), green arrows labeled with opportunity notes,
+    inside a dashed red border, topped by a bold maroon caption
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - The caption line 'Targeting Our Various Consumer Segments' sits directly above
+    the grid and is treated as this diagram's title rather than a separate section,
+    per the decorative-attaches-to-nearest-section rule.
+  - 'Arrow color coding is semantic: dark red/maroon = conversion action still needed,
+    green = an opportunity already emerging -- the same red/green logic used in the
+    flanking characteristic lists.'
+- section_id: sec-aim3-panel
+  section_name: 'AIM #3 statement panel'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: body-right, upper
+  section_purpose: 'State the third strategic targeting aim: make Orbi-Tel postpaid
+    the aspirational, premium option'
+  expected_content_type: dark-red rectangular banner with a bold white all-caps imperative
+    statement
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-conversion-characteristics
+  section_name: Competitor-user conversion cues
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: 'body-right, below the AIM #3 panel'
+  section_purpose: List situational cues that flag a competitor user as reachable
+    for Orbi-Tel conversion
+  expected_content_type: 3 bulleted situational notes (employees at non-Orbi-Tel firms
+    via reimbursement schemes, competitors' limited support/service gaps, international
+    travel patterns) under a 'Green Flag Indicators for Orbi-Tel Conversion' caption
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-aim2-banner
+  section_name: 'AIM #2 statement banner'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: bottom-strip, full-width
+  section_purpose: 'State the second strategic aim: build trust in Orbi-Tel''s network,
+    service, and quality superiority'
+  expected_content_type: full-width rose-pink banner with a bold white imperative
+    headline and a smaller italic parenthetical framing the competitive problem (Rio
+    seen as value, Fi seen as cheap fallback)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-footer-tagline
+  section_name: Campaign hashtag footer band
+  section_archetype: candidate:tagline-strip
+  parent_slide_archetype: recommendation
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent campaign-branding chrome closing every slide; carries
+    no slide-specific argument or citation
+  expected_content_type: full-width red/maroon marbled-gradient band with a single
+    right-aligned white hashtag (#BeLimitless)
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  _orig: {}
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: Airtel logo far-left, slide title left-center, IIM Lucknow
+    + iCreate logos far-right. nav-band: 8-chevron deck strip, ''Customer Targeting''
+    filled dark maroon. body-left: AIM #1 panel over a green-bracketed postpaid-characteristics
+    list. body-center: full-height 2x2 targeting quadrant with a maroon caption above
+    it. body-right: AIM #3 panel over a green-flag conversion-cues list. bottom-strip
+    (above footer): full-width AIM #2 banner. bottom-strip: red marbled #BeLimitless
+    band.'
+  reading_flow: 'top logos/title, then nav strip, then the maroon caption over the
+    center quadrant as the anchor, eyes moving out to the left AIM #1 panel and its
+    characteristics list, across to the right AIM #3 panel and its conversion cues,
+    then down to the full-width AIM #2 banner, closing on the hashtag footer.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#ED1C24'
+    name: Airtel red
+    usage: logo mark, dashed quadrant border, dark-red conversion arrows
+  - hex: '#7A2530'
+    name: deep maroon
+    usage: 'AIM #1/#3 panel fills, active nav chevron'
+  - hex: '#C97B7E'
+    name: rose/salmon
+    usage: 'AIM #2 bottom banner fill'
+  - hex: '#5B4A82'
+    name: muted purple
+    usage: '''COMPETITORS'' quadrant label chip'
+  - hex: '#4CAF50'
+    name: green
+    usage: green-flag bracket and opportunity arrows
+  - hex: '#F3D9DA'
+    name: pale pink
+    usage: inactive nav chevrons, characteristic-list row fills
+  - hex: '#231F20'
+    name: near-black charcoal
+    usage: body text, headline
+  typography:
+    family: sans-serif (consistent corporate sans used deck-wide)
+    weight_contrast: 'bold white caps on the three AIM panels; bold black key phrases
+      within bulleted characteristic lines; italic sub-label under the AIM #2 banner'
+    notes: quadrant node labels (POSTPAID/PREPAID/ORBI-TEL/COMPETITORS) are bold caps
+      in small boxed chips
+  spacing_rhythm: symmetric left/right column widths flanking the center quadrant;
+    even bullet-row spacing within both characteristic lists
+  icon_style: simple black silhouette person icons for the four quadrant nodes; a
+    red-and-blue dartboard/target icon marks the goal node -- no other functional
+    icon system
+  chart_treatments: 2x2 axis-based positioning map (not a data chart) with icon nodes
+    and labeled directional arrows
+candidate_block_schemas:
+- 'Matched AIM-statement panel: dark-red/rose banner with bold white imperative headline,
+  reused in 3 positions (left, right, bottom full-width) on this slide and echoed
+  as ''Achieving Aim #N'' banners on p007-008.'
+- 'Green-bracket characteristic list: a curly-brace bracket visually grouping bulleted
+  traits under a ''Green Flag Indicators'' caption.'
+- 2x2 positioning grid with person-icon nodes and semantic red/green directional arrows.
+family_hints:
+- 'The ''AIM #N'' panel introduced here is the header device that p007-008 later expand
+  into ''Achieving Aim #N'' sections -- a strong three-slide narrative arc worth modeling
+  as a linked family.'
+- Red = needs-to-change and green = already-working color semantics recur on this
+  slide and are worth checking against other decks for a shared-token convention.
+- 'Corner-logo chrome (Airtel top-left, IIM Lucknow + iCreate top-right) and the #BeLimitless
+  footer band match p001/p005/p010/p013 exactly.'
+quality_flags:
+- pass1-content-mismatch-corrected

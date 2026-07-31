@@ -1,0 +1,112 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p002'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 2
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.85
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'research-methodology'
+  rationale: 'Render confirms root-cause problem breakdown (Service Reliability Gaps, Surge & Cost Pressures, Urban Logistics Constraints) and pain-points identified — core diagnosis signals. However roughly half the canvas (Primary Research panel: interview N-counts, dealer visits, semi-structured calls; Interview Insights quotes) is dedicated to describing HOW the data was gathered, which is the research-methodology archetype''s defining signal — recorded as secondary. Confidence lowered from pass-1''s 0.92 to reflect this genuine dual purpose, not an error.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Journey topic banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide''s topic/process arc (problem understanding to pain-point identification).'
+    expected_content_type: 'headline text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reclassified from pass-1''s key-message-banner: this is a topic/process label ("the journey from understanding the problem to identify pain-points"), not a claim sentence with a so-what — corrected per taxonomy rule.'
+      - 'Gradient yellow-to-orange fill inside a dashed purple border; small decorative tick-mark strip sits above it (deck-chrome, not its own section).'
+  - section_id: 'sec-problem-breakdown'
+    section_name: 'Problem breakdown -> future-state model'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'upper-band'
+    section_purpose: 'Decompose the core problem into three contributing factors and show how solving all three combines into the required future-ready distribution model.'
+    expected_content_type: 'numbered badge + heading + 1-2 line description x3, joined by "+" glyphs, arrow into a 3-line checklist outcome box'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Circled numeral badges (navy circle, white numeral) label each of the 3 components — a sequence-numbering device, not an icon-label-list (no icons here).'
+      - 'Rejected blk.issue-tree.001: this is a linear left-to-right additive combination (three boxes + "+" signs -> arrow -> outcome), not a root node with branch/sub-branch connector lines — structurally different, not linked.'
+  - section_id: 'sec-key-challenges'
+    section_name: 'Key challenges icon row'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'upper-band (below problem breakdown)'
+    section_purpose: 'Explain why the three problem components are hard to solve — congestion/regulation, demand-spike strain, and cost/manpower pressure.'
+    expected_content_type: 'icon + heading-in-text + 1-2 line caption x3'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Icons are denotative (truck = congestion/delay, line-chart = demand spike, house+dollar = cost/manpower), consistent with the corpus-wide icon-label-list rule.'
+  - section_id: 'sec-primary-research'
+    section_name: 'Primary research methodology panel'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-left (two-thirds column)'
+    section_purpose: 'Document the research basis (interview counts, respondent names/tenure, dealer visits) underpinning the diagnosis.'
+    expected_content_type: 'gradient banner + 3-stage chevron label + N= count bars with named respondents + dealer-shop photos'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Nested 3-stage horizontal chevron ("Understand SC cycle" -> "Understand D2D" -> "Dealer Painpoints") sequences the research scope; light-to-dark purple fill deepens left to right.'
+      - 'Rejected blk.funnel-diagram.001 for the chevron: it is a horizontal sequence of arrow/chevron segments naming successive research stages, not vertically stacked tapering trapezoid tiers narrowing a quantity — a phase-sequence shape, not a funnel.'
+      - 'Photos of real dealer shops (Ajanta Paints, Bharat Enterprise) ground the field-visit claim; not decorative.'
+  - section_id: 'sec-interview-insights'
+    section_name: 'Interview quote bubbles'
+    section_archetype: 'quote-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-right (upper)'
+    section_purpose: 'Give verbatim voice-of-stakeholder evidence for the operational pain points.'
+    expected_content_type: 'silhouette avatar icon + 1-2 line verbatim quote x3'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Attribution is role-level only (generic avatar icon, no named speaker) — lighter-weight than a fully attributed quote-block, but still verbatim quoted text in a speech-bubble-style tile.'
+  - section_id: 'sec-pain-points'
+    section_name: 'Pain points identified tile grid'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-right'
+    section_purpose: 'State the concrete pain points the research surfaced, as short scannable claims.'
+    expected_content_type: 'single bold line per tile, 2x2 grid of 4'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Rejected blk.insight-card.001 as a direct link: these tiles are flat solid/gradient-fill rounded rects with a single bold line and no border, header chip, or icon — missing the card anatomy (border + header + body lines) the block requires. Recorded instead as a new candidate variant.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Thin decorative tick strip (top edge) -> gradient title banner (top-band) -> dashed-border body frame divided into: Problem Breakdown row (upper, numbered 1-2-3 + outcome), Key Challenges row (icon x3) -> lower split into left two-thirds (Primary Research: chevron + N-count bars + photos) and right third (Interview Insights quotes, then Pain Points 2x2 tile grid) -> thin decorative dot/gear strip (bottom edge).'
+  reading_flow: 'Title banner -> Problem Breakdown (left-to-right, numbered) -> Key Challenges icon row -> left column Primary Research (top-down) in parallel with right column Interview Insights -> Pain Points tiles bottom-right.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2683', name: 'indigo/purple (labels, dashed borders, chevron)' }
+    - { hex: '#F7941E', name: 'orange (title/research banner gradient, pain-point tiles)' }
+    - { hex: '#FBC02D', name: 'yellow (banner gradient top)' }
+    - { hex: '#1F3B8C', name: 'navy blue (numbered sequence badges)' }
+    - { hex: '#D9C9EA', name: 'light lavender (chevron first stage)' }
+  font_tendencies: 'Bold sans-serif for purple label boxes and headings (white-on-purple); regular-weight sans body text; italic for methodology sub-labels ("Semi Structured Calls", "Physical Meets").'
+  spacing_rhythm: 'Tight dashed-border grid partitioning the canvas into clearly bounded cells; minimal gutter; appendix-like density for a main-body slide.'
+  icon_style: 'Small flat multi-color icons (green delivery truck, blue rising-line chart, teal/red house-with-dollar) used denotatively; separate flat blue silhouette avatar icons for the quote row.'
+  chart_treatments: 'One decorative line-chart icon (not a real data chart) standing in for "rising costs" inside the Key Challenges row.'
+candidate_block_schemas:
+  - 'Numbered-badge problem-component row joined by "+" glyphs feeding an arrow into a checklist outcome box (Problem Breakdown zone) — no existing block matches this additive combination-diagram shape.'
+  - 'Horizontal 3-stage chevron/arrow sequence with progressively darker fill, labeling research scope stages (distinct from the funnel block''s vertical taper).'
+  - 'Flat solid/gradient-fill rounded-rect single-line claim tile deployed in a 2x2 grid, no border or header chip (Pain Points zone) — a lighter-weight cousin of blk.insight-card.001.'
+family_hints:
+  - 'Dashed purple border used as the primary zone-partitioning device across a dense body slide (a "notebook frame" family cue), distinct from solid-line card grids seen elsewhere.'
+  - 'Gradient yellow-to-orange fill reused for both the slide-title banner and the Primary Research sub-banner — a repeating tier-2 header treatment.'
+  - 'Circled navy numeral badges as the deck''s sequence-numbering device (parallel to but distinct from icon-label-list numbering).'
+quality_flags: ['pass1-content-mismatch-corrected']

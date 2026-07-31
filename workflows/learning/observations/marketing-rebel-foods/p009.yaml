@@ -1,0 +1,82 @@
+observation_id: 'obs.marketing-rebel-foods.p009'
+source_id: 'src.marketing-rebel-foods'
+page: 9
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.8
+  classified_by: 'haiku-pass1'
+  rationale: 'Proposes multiple campus engagement and sponsorship tactics (Food Stalls, Stage Setups, Campus Branding, Bollywood Night Sponsors, Contests) to increase market awareness. Clear marketing strategy with channel/activity mix for product penetration in college segment. Verified against the p009.png render: this is the 3rd of an explicit 4-part "Solution (3/4)" mini-series and enumerates concrete campus channel tactics, matching go-to-market''s channel-mix signal.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Solution 3/4 title band'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band'
+    section_purpose: 'States the specific sub-topic of this solution slide -- campus fest sponsorship tactics -- and its position in a 4-part solution sequence.'
+    expected_content_type: 'left-aligned bold single-line title with a "(n/4)" sequence suffix'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'White bold sans-serif text on a solid purple full-bleed band spanning the slide width.'
+      - 'Carries an explicit "(3/4)" progress marker tying it to a 4-part solution sequence across adjacent pages (see p010''s matching "(4/4)").'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud brand lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent brand identification (EatSure Cloud) repeated on every content slide of the deck.'
+    expected_content_type: 'EatSure "Cloud" wordmark logo'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Sits inside the same purple title band as the headline, right-aligned.'
+  - section_id: 'sec-key-message'
+    section_name: 'So-what claim beneath the title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'upper-band'
+    section_purpose: 'States the single takeaway of the slide -- why fest sponsorships matter for market awareness -- distinct from the plain topic label in the band above it.'
+    expected_content_type: 'italic full-sentence claim spanning the slide width, underlined by a thin rule'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrects a pass-1 pattern (seen elsewhere in this corpus) of conflating this italic claim line with the plain-label title band above it; the two are distinct sections here -- slide-title carries only the topic label, key-message-banner carries the actual "so-what" claim.'
+  - section_id: 'sec-tactic-rows'
+    section_name: 'Campus-fest tactic rows'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'body, full-width stacked rows'
+    section_purpose: 'Enumerates concrete campus-fest sponsorship tactics (the channel mix) supporting the market-awareness message.'
+    expected_content_type: 'label + photo + 3-bullet description, repeated per tactic (5 instances here: Food Stalls, Stage Setups, Campus Branding, Bollywood Night Sponsors, Contests)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Each row shares a fixed three-part anatomy: a purple label box (far left), a real photograph (center-left), and a dotted-border bullet box (right, roughly 70% of the row width).'
+      - 'Bullet count is fixed at 3 per row in this instance, but the row count itself (5 here) is content-driven.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: full-width purple bar with left-aligned white bold title and right-aligned EatSure Cloud logo; below it: italic black subtitle line spanning the width, underscored by a thin blue rule; body: 5 stacked horizontal rows, each split into a purple label box (far left), a photograph (center-left), and a dotted-border bullet-point box (right); thin light-blue full-bleed frame around the whole white canvas; small page-number "9" bottom-right corner.'
+  reading_flow: 'Top-down: plain topic label, then the italic so-what claim, then top-to-bottom through the 5 tactic rows, each read left (label) to right (bullets).'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'title band and row-label boxes solid purple approx #453E90 with white bold text'
+    - 'body background white; bullet boxes tinted pale blue approx #DCEEF9 with dark dotted borders approx #1B3A34'
+    - 'outer frame light cyan-blue approx #AEE1F7'
+  font_tendencies: 'Sans-serif throughout (Segoe/Open-Sans-like); bold uppercase for the row labels, bold title case for the main title, italic for the subtitle claim, regular weight for bullet body text.'
+  spacing_rhythm: 'Five rows evenly spaced with consistent vertical gaps; each row is a fixed-height band regardless of bullet-text length.'
+  icon_style: 'No iconography -- real photographs stand in for icons on each tactic row.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'three-part tactic row: purple label box + photograph + dotted-border 3-bullet description box'
+  - 'purple full-bleed title band with right-aligned logo lockup'
+family_hints:
+  - 'Purple (approx #453E90) + pale-blue palette consistent with the deck''s EatSure Cloud branding.'
+  - 'Dotted dark navy/green border convention on content boxes, distinct from the solid-fill label boxes.'
+  - 'Sequential "(n/4)" numbering in the title ties this slide to a 4-part solution mini-series (compare p010''s "(4/4)").'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

@@ -1,0 +1,162 @@
+observation_id: 'obs.strategy-asian-paints-chain-reaction-submission-1.p002'
+source_id: 'src.strategy-asian-paints-chain-reaction-submission-1'
+page: 2
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.78
+  classified_by: 'haiku-pass1'
+  rationale: 'Title "Problem Identification: Primary and Secondary Research" signals
+    analytical investigation. Slide contains multiple analysis layers: pie chart showing
+    business segments by plastic usage (market structure), government regulations
+    box (external constraints), Asian Paints position box (competitive context), stakeholder
+    insights from personas (voice-of-customer perspectives), value chain diagram (as-is
+    flow), and current challenges (root issues). Dense but structured diagnostic content
+    drawing from primary research.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Problem Identification topic label'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-left'
+    section_purpose: 'Names the slide''s analytical topic (research methodology split) as a plain topic label.'
+    expected_content_type: 'bold black colon-separated topic phrase'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo'
+    section_name: 'Competition logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right corner'
+    section_purpose: 'Persistent deck-chrome branding carried onto content slides.'
+    expected_content_type: 'small combined "asianpaints Chain Reaction" wordmark'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-objective-banner'
+    section_name: 'Objective framing statement'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band, full-width below title'
+    section_purpose: 'States the controlling problem/question the whole slide''s research answers — the slide''s "so-what" framing.'
+    expected_content_type: 'full quoted claim/question sentence, bold white on orange fill'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules:
+      - 'The banner''s wrapped second line visually collides with the "Government Regulations:" header directly beneath it — a genuine source-file layout defect (see quality_flags), not a rendering artifact.'
+  - section_id: 'sec-business-segments-chart'
+    section_name: 'Plastic-usage-by-business-segment pie chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third, upper-row'
+    section_purpose: 'Shows which business segment (Decorative/Industrial/International/Kitchen & Bath) accounts for the bulk of plastic pail usage.'
+    expected_content_type: 'single flat 2D pie chart with leader-line segment labels, no legend box'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-business-segments-text'
+    section_name: 'Business-segment plastic-usage commentary'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-left, upper-row'
+    section_purpose: 'Explains which segments consume more/less plastic and why Decorative is the focus.'
+    expected_content_type: '3-4 short prose sentences'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules:
+      - 'Shares one continuous purple header bar with sec-business-segments-chart ("Business Segments" / "Focus (Plastic Usage)" read as one row of two column titles).'
+  - section_id: 'sec-govt-regulations'
+    section_name: 'Government regulation constraints'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center, upper-row'
+    section_purpose: 'Documents the external regulatory mandate (recycled-plastic quotas) constraining the problem space.'
+    expected_content_type: '2 checkbox-style bullet facts with dates/percentages'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Header is plain bold black text directly on white, not a filled chip — does not match blk.section-header-chip.001 (contrast sec-objective-banner/sec-business-segments-text on the same slide).'
+  - section_id: 'sec-ap-position'
+    section_name: 'Asian Paints current position'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-third, upper-row'
+    section_purpose: 'Documents Asian Paints'' own recycling/EPR baseline figures as competitive/company context.'
+    expected_content_type: '3 checkbox-style bullet facts with tonnage/percentage figures'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Header is plain bold black text directly on white, not a filled chip — same non-match as sec-govt-regulations.'
+  - section_id: 'sec-stakeholder-insights'
+    section_name: 'Stakeholder voice-of-customer quotes'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third, lower-row'
+    section_purpose: 'Grounds the diagnosis in field research by giving each value-chain stakeholder type a first-person voice.'
+    expected_content_type: 'flat cartoon avatar icon + role label + one italic first-person quote, x4 (Household Customer, Painters/Contractors, Dealers, Waste Aggregators)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules:
+      - 'Header banner ("Stakeholder Insights via Field Research") is a filled orange chip — link is for the header only; the icon+quote rows themselves exceed blk.icon-label-list.001''s short-label constraint (quotes are full sentences, not <=6-word labels), so that block is not linked.'
+  - section_id: 'sec-value-chain-diagram'
+    section_name: 'Current RCPP collection value chain'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-right, lower-row'
+    section_purpose: 'Maps the as-is flow of recycled-plastic pails through the current (broken) value chain, including the reverse loop back to manufacturers.'
+    expected_content_type: '6 labeled rectangular nodes connected by directional arrows, plus one large loop-back arrow closing the cycle'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules:
+      - 'Header banner overlaps the bottom edge of the "Position of Asian Paints" box above it — a source-file layout defect (see quality_flags).'
+      - 'The diagram itself is a rectangular flow chain with one explicit loop-back arrow, not an arc-segmented cycle — does not match blk.flywheel-diagram.001; no existing framework block fits (see candidate_block_schemas).'
+  - section_id: 'sec-current-challenges'
+    section_name: 'Current challenges'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-band'
+    section_purpose: 'Lists the structural obstacles blocking pail recovery today, without paired mitigations (the mitigation-less variant).'
+    expected_content_type: '3 bordered short-phrase boxes'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top: title + objective key-message banner (overlaps row below) + corner logo | row 2 (3 cols): business-segments chart+text | government regulations | Asian Paints position | row 3 (2 cols): stakeholder-insight personas | current value-chain diagram (banner overlaps row-2 box above) | bottom band: current challenges (3 boxes)'
+  reading_flow: 'title -> objective banner -> left-to-right across row 2 (segments -> regulations -> AP position) -> left-to-right across row 3 (stakeholder insights -> value chain) -> bottom challenges band'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#E8720C (orange accent banners/borders)'
+    - '#B4A7D6 (lavender/purple header chips and flow-node fills)'
+    - '#F2AD79 (pale peach pie-chart fill)'
+    - '#FFFFFF (background)'
+    - '#231F20 (body text)'
+  fonts: 'Bold black sans-serif for plain-text headers and title; bold white sans-serif on colored chip bars; regular sans-serif for body bullets and prose; bold italic for stakeholder quotes.'
+  spacing_rhythm: 'Tight grid, minimal padding between adjacent boxes — bars/banners collide with neighboring zones at least twice (see quality_flags).'
+  icon_style: 'Flat 2D cartoon avatar icons (rounded, flat-color) representing stakeholder roles: woman for household customer, painter with roller for contractor, shopfront for dealer, masked figure for waste aggregator.'
+  chart_treatments: 'One flat 2D pie chart with leader-line labels, no legend box; the "value chain" visual is a process/flow diagram, not a chart.'
+candidate_block_schemas:
+  - 'Persona-with-quote icon list (icon + role name + italic first-person quote, x4) — related to but not matching blk.icon-label-list.001, whose items are constrained to short (<=6-word) labels; flag as a possible future variant.'
+  - 'Value-chain flow-loop diagram (rectangular nodes + directional arrows + one large loop-back arrow forming a cycle) — no existing framework block matches (not 2x2/pyramid/issue-tree/funnel/flywheel); candidate for a future "process-flow-chain" block. Same motif recurs on p003 of this deck.'
+family_hints:
+  - 'Orange (attention/emphasis) + purple/lavender (neutral/process) two-hue semantic coding recurs across boxes and headers on this and the following page (p003) — a consistent local color-semantic convention worth checking cross-deck.'
+  - 'blk.section-header-chip.001 is reused for five separate zone labels on this single slide (objective banner, "Focus", "Stakeholder Insights", "Current Value Chain", "Current Challenges") — strong within-deck confirmation of that block.'
+quality_flags:
+  - 'high-density'
+  - 'source-text-overlap'

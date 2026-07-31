@@ -1,0 +1,70 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p003
+source_id: src.finance-exchequer-iima-netmeds
+page: 3
+slide_archetype: section-divider
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  reasoning: 'Section boundary page: large title text (''INDUSTRY OVERVIEW''), minimal
+    content, full-width colored bar. Does not fit canonical taxonomy — marks section
+    start with no content substance. Proposed as section-divider archetype (divider/chapter
+    marker).'
+  pre_promotion_confidence: 0.65
+  promotion_note: Re-scored on promotion of this archetype (checkpoint-5). The original
+    score measured the absence of a fitting archetype, not classifier uncertainty
+    about the slide's purpose.
+sections:
+- section_id: sec-divider-title
+  section_name: 'Section name headline'
+  section_archetype: slide-title
+  parent_slide_archetype: section-divider
+  relative_position: center-left
+  section_purpose: 'Names the deck section that begins here (''Industry Overview'').'
+  expected_content_type: 'single large section-name headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same brand-teal large sans-serif treatment as the title-slide headline (p001), reused as the section marker style.'
+- section_id: sec-divider-band
+  section_name: 'Accent color block'
+  section_archetype: 'candidate:divider-visual'
+  parent_slide_archetype: section-divider
+  relative_position: bottom-band
+  section_purpose: 'Provides a bold color-block accent beneath the section name; carries no text or data of its own.'
+  expected_content_type: 'empty solid-color rectangle'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Band uses the same teal as the content-slide key-message banners elsewhere in the deck, but here is left intentionally blank — a pure accent, not a content container.'
+- section_id: sec-logo
+  section_name: 'Netmeds logo mark'
+  section_archetype: logo-strip
+  parent_slide_archetype: section-divider
+  relative_position: top-right
+  section_purpose: 'Brand identification.'
+  expected_content_type: 'single small logo image'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: three accent bars (decorative) plus small logo top-right; center-left: large section-name headline; bottom: full-width empty teal band'
+  reading_flow: 'top accent bars, then the headline, then down to the empty accent band'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - 'teal/turquoise #2CA9A6 (headline text, bottom band)'
+  - 'white background'
+  fonts: 'sans-serif; same large light-weight display type as the title slide'
+  spacing_rhythm: 'very sparse — a single headline and a single color block, no body copy'
+  icon_style: 'none beyond the netmeds logomark'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'divider-headline-plus-accent-band: large section-name text over a blank full-width color band, no other content'
+family_hints:
+- 'netmeds-teal corporate brand system carried through from the title/agenda slides'
+- 'section-divider family shared with p016/p047/p053/p058 in this deck (per orchestrator promotion note)'
+quality_flags: []

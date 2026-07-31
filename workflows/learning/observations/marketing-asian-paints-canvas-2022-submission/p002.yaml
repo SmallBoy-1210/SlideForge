@@ -1,0 +1,105 @@
+observation_id: obs.marketing-asian-paints-canvas-2022-submission.p002
+source_id: src.marketing-asian-paints-canvas-2022-submission
+page: 2
+slide_archetype: process
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  secondary_archetype: diagnosis
+  rationale: 'Verified against render: primary content is a two-lane (DIGITAL JOURNEY / OFFLINE JOURNEY) customer journey map across five sequential stages (NEED/AWARENESS, INTEREST AND CONSIDERATION, CHOICE REDUCTION, PURCHASE, POST PURCHASE) with per-step sentiment icons -- textbook process/mechanism signals (stage sequence, input to output logic). A lower competitor-analysis grid (''Company in focus - THE HOME DEPOT'' plus 7 more topic boxes) diagnoses a comparator''s practices as supporting evidence rather than the slide''s stated purpose, so it is recorded as secondary_archetype rather than folded into the primary label. Pass-1 rationale was accurate; confidence adjusted slightly down from 0.85 to reflect the genuine dual-purpose composition (added secondary_archetype).'
+sections:
+  - section_id: sec-context-banner
+    section_name: 'Scenario/context banner'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Frames the persona and scenario (Sohan redecorating a 3BHK flat) that the journey map illustrates; functions as the slide''s header rather than a stated takeaway claim.'
+    expected_content_type: 'bolded lead phrase + 2-line scenario description'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Purple-bordered banner shape with a pointed right edge is the deck''s recurring title-container convention (same shape reused on pp.3-4).'
+      - 'Bold purple lead phrase followed by red-highlighted scenario prose within the same banner.'
+  - section_id: sec-stage-header
+    section_name: 'Journey stage header row'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: 'row directly under top banner, full-width'
+    section_purpose: 'Names the five sequential stages of the customer journey that both lanes below are organized against.'
+    expected_content_type: '5 short stage-name labels in orange chevron-style cells, plus a leading ''STAGES'' label cell'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed at 5 stages; orange fill with bold black caps text.'
+  - section_id: sec-digital-lane
+    section_name: 'Digital journey lane'
+    section_archetype: workstream-lane
+    parent_slide_archetype: process
+    relative_position: 'middle-upper band, full-width'
+    section_purpose: 'Describes what the persona does at each of the 5 stages when shopping through digital/online channels.'
+    expected_content_type: '5 cells of 1-3 sentence step descriptions, each paired with a colored sentiment icon'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Lane label (''DIGITAL JOURNEY'') sits in a bold orange cell at the row''s left edge.'
+      - 'Each of the 5 step cells carries a small circular smiley icon (green/amber/red) coding the persona''s sentiment at that step.'
+  - section_id: sec-offline-lane
+    section_name: 'Offline journey lane'
+    section_archetype: workstream-lane
+    parent_slide_archetype: process
+    relative_position: 'middle-lower band, full-width'
+    section_purpose: 'Describes the same persona''s parallel path through 5 stages when shopping through physical/offline channels, enabling direct digital-vs-offline comparison.'
+    expected_content_type: '5 cells of 1-2 sentence step descriptions, each paired with a colored sentiment icon'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Directly below the digital lane, sharing the same 5 stage columns for row-by-row comparison.'
+      - 'Sentiment icons flip more often to red/negative than in the digital lane, visually reinforcing the ''dissonant journeys'' takeaway below.'
+  - section_id: sec-synthesis-banner
+    section_name: 'Journey synthesis takeaway'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: process
+    relative_position: 'full-width strip, below both lanes'
+    section_purpose: 'States the bottom-line implication of the two journey lanes above (channels are dissonant; a ''phygital'' model is needed) before the supporting competitor evidence begins.'
+    expected_content_type: 'single bolded sentence with one emphasized phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain white strip with a thin black border, purple body text and one bold black emphasized phrase (''Phygital model'').'
+  - section_id: sec-competitor-grid
+    section_name: 'Home Depot competitor analysis grid'
+    section_archetype: insight-card
+    parent_slide_archetype: process
+    relative_position: 'bottom band, full-width, 4-column x 2-row grid'
+    section_purpose: 'Supplies supporting evidence (a named competitor''s practices) for the phygital recommendation implied by the synthesis banner; this is the secondary diagnosis content on the slide.'
+    expected_content_type: '8 short cards, each a bold dashed-border heading plus a 2-4 line body paragraph'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed 4x2 grid (8 cards); first card (top-left) is wider/leads with company facts, remaining 7 are topical (Sharing Data, D2C as experiment, All in one-app, Price fairness, In Store Pickup Option, Experience Centers).'
+      - 'Card headers use a dashed orange top border rather than the solid orange fill used in the journey lanes above, visually separating this section from the process content.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: full-width bordered context banner + logo. Row 2: 6-cell stage header (label + 5 stages). Rows 3-4: two workstream lanes (digital, offline), each split into the same 5 stage columns. Row 5: full-width synthesis strip. Bottom band: 4-column x 2-row grid of dashed-border insight cards.'
+  reading_flow: 'Top banner first, then left-to-right across the digital lane''s 5 stage cells, then left-to-right across the offline lane directly below it (inviting vertical comparison per stage), then the synthesis strip, then left-to-right/top-to-bottom across the 4x2 competitor grid.'
+  density: very-dense
+token_readings:
+  dominant_colors: 'orange/amber header and lane-label fills (approx #F5A93B), alternating light-gray and white lane-content cells (approx #E7E7E7), purple banner border and headings (approx #6B2FA0), red emphasis text within the banner and bullets (approx #E2231A)'
+  font_tendencies: 'plain sans-serif throughout (no script/display font on this interior slide); bold caps for stage and lane labels; regular weight for step descriptions; bold red for emphasized keywords inline in prose'
+  spacing_rhythm: 'tight table-grid padding with uniform cell heights across the header and lane rows; consistent column widths reused across all three row-groups (header, digital lane, offline lane)'
+  icon_style: 'flat colored circular smiley-face icons (green=positive, amber/gray=neutral, red=negative) as a per-step sentiment data marker; no other iconography'
+  chart_treatments: 'none -- this slide uses a matrix/table layout rather than a rendered chart'
+candidate_block_schemas:
+  - 'journey-lane block: orange stage-header cell + two stacked lane cells (one per lane), each lane cell holding a short step description and a colored sentiment smiley, repeated across 5 stage columns'
+  - 'dashed-border insight card: bold header line under a dashed orange top rule, followed by a 2-4 line body paragraph, repeated in a 4x2 grid'
+family_hints:
+  - 'sentiment-emoji-as-data-point is a distinctive lightweight infographic device likely reused on other journey-map slides in this deck'
+  - 'orange/purple/red palette matches the p001 cover tokens, confirming a consistent deck-level color system'
+  - 'purple pointed-banner title container recurs verbatim on later slides (see p003), suggesting a deck-level master-slide title component'
+quality_flags: []

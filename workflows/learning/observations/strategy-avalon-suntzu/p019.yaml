@@ -1,0 +1,51 @@
+observation_id: obs.strategy-avalon-suntzu.p019
+source_id: src.strategy-avalon-suntzu
+page: 19
+slide_archetype: appendix
+classification:
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. "APPENDIX B" backup analysis: a single 3D bubble chart plotting sophistication-level-of-technology (y) against level-of-imports (x) for 12 medical-device categories, bubble size implying a third dimension (likely market size), each bubble leader-lined to its category name. Confirms pass-1: single-purpose technical exploration with reduced design care (no header chips, no icon system), matching the appendix register established on p018.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix B title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Label the slide as backup technical analysis and state the chart''s two axes.'
+    expected_content_type: 'bold white title on full-width red banner, "APPENDIX B: Sophistication level of technology vs level of imports by medical device type", Avalon Consulting logo top-right'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-bubble-chart
+    section_name: 'Technology-sophistication vs import-dependency bubble chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'center, full body'
+    section_purpose: 'Position 12 medical-device categories by their technology sophistication and import dependency, with bubble size implying relative market/segment scale, to support a build-vs-import strategic argument elsewhere in the deck.'
+    expected_content_type: '3D-shaded bubble chart, x-axis "Level of Imports" (0-120), y-axis "Sophistication level of technology" (0-4.5), 12 labeled bubbles each connected to its category name by a thin leader line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rejected blk.two-by-two-matrix.001: this is a continuous numeric-axis bubble/scatter chart with gridlines and no quadrant-dividing cross-line or pole labels, not a conceptual/plotted 2x2 positioning grid - the two look superficially similar (items positioned on two axes) but the matrix block requires an explicit quadrant structure this chart lacks.'
+      - 'Leader-line category labels function as an annotation-layer overlay; kept attached to this single chart-zone section per the taxonomy rule that decorative/annotation elements attach to the nearest section.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: full-width red title banner with logo at right. Center/body: single large bubble chart with axis labels and 12 leader-lined category bubbles clustered in a lower-left group (low sophistication/low imports) and an upper-right cluster (high sophistication/high imports).'
+  reading_flow: 'Title, then the chart read roughly bottom-left (basic consumables) to top-right (sophisticated, import-heavy equipment).'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#C0272D (red title banner)'
+    - 'green, orange, yellow, olive/gold, dark red-brown (5-6 distinct 3D-shaded bubble hues, no clear category-to-color mapping evident)'
+    - '#FFFFFF background, light grey gridlines'
+  font_tendencies: 'Bold white sans-serif title; regular black sans-serif axis titles, tick labels, and category labels - plain chart-native typography, no decorative chip system.'
+  spacing_rhythm: 'Standard chart gridline spacing; category labels positioned to avoid overlap with connector leader lines of varying length and angle.'
+  icon_style: 'None - purely a data visualization.'
+  chart_treatments: '3D-rendered bubble/scatter chart with radial-gradient sphere shading (glossy highlight per bubble) - a more ornate chart-rendering style than the flat stacked-bar/funnel charts seen in the main body (e.g. p9), consistent with this being a native Excel/PowerPoint 3D bubble chart rather than a custom-built shape.'
+candidate_block_schemas: []
+family_hints:
+  - 'Second consecutive appendix page with the same register: plain red-banner title, Avalon logo only (no institution crest), single dense analytical zone, no icon/chevron chrome.'
+  - '3D-gloss bubble-chart rendering is a distinct chart-treatment variant not seen in the main body; worth flagging that appendix pages may draw on native Office chart types more freely than body slides, which favor custom shape-built visuals.'
+quality_flags: []

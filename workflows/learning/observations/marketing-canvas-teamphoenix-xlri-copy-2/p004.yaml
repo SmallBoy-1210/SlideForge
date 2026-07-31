@@ -1,0 +1,160 @@
+observation_id: obs.marketing-canvas-teamphoenix-xlri-copy-2.p004
+source_id: src.marketing-canvas-teamphoenix-xlri-copy-2
+page: 4
+slide_archetype: solution-overview
+classification:
+  confidence: 0.8
+  classified_by: haiku-pass1
+  rationale: Verified against the render. Titled 'The 'PHYGITAL' Experience', naming
+    the combined digital+physical solution concept before detailing it. Top-left panel
+    gives brand-precedent learnings (Cleanipedia, GoPro, Coke, Limeroad); center panel
+    shows the 'ap'peal' app as a 4-screen mockup flow; right panel shows the physical/miniature-room
+    experience with a supporting photo; bottom band is a process-flow diagram showing
+    how a customer moves through the combined model. This pitches the big idea at
+    concept level and only partially uses UI mockups (one of three panels plus the
+    bottom flow), so it is correctly 'solution-overview' rather than 'ui-wireframe'
+    per the taxonomy's explicit distinction; pass-1 classification and confidence
+    stand.
+sections:
+- section_id: sec-title
+  section_name: Slide title band
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: Names the solution concept ('PHYGITAL').
+  expected_content_type: single-line title text on a full-width red band
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-bic-learnings
+  section_name: Key learnings from brand precedents
+  section_archetype: evidence-block
+  parent_slide_archetype: solution-overview
+  relative_position: left-third, upper
+  section_purpose: Grounds the PHYGITAL concept in outside brand precedent before
+    presenting it, giving the idea credibility.
+  expected_content_type: dotted-border box, numbered list of 4 brand examples with
+    a one-line takeaway each (Cleanipedia, GoPro, Coke, Limeroad)
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Dotted (not solid) border distinguishes this as supporting/background evidence
+    rather than core content.
+- section_id: sec-digital-experience
+  section_name: Digital experience app mockup
+  section_archetype: product-mockup
+  parent_slide_archetype: solution-overview
+  relative_position: center-third, upper
+  section_purpose: Shows concretely what the digital half of the solution looks and
+    feels like as a screen-by-screen flow.
+  expected_content_type: 4 phone-frame screenshots in sequence (Take a Photo, Choose
+    a Look, See it Transformed, Explore Designs) under the 'ap'peal' app logo, with
+    a caption line beneath
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Screens read left-to-right as a single user flow rather than four independent
+    screenshots.
+- section_id: sec-physical-text
+  section_name: Physical experience description
+  section_archetype: supporting-rationale
+  parent_slide_archetype: solution-overview
+  relative_position: right-third, upper
+  section_purpose: Explains the two post-app options a customer has in the physical/dealer
+    channel.
+  expected_content_type: heading + numbered 2-item list (request miniature at dealer's
+    shop; request paid trial of the original item)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-physical-visual
+  section_name: Miniature-room mockup photo
+  section_archetype: hero-visual
+  parent_slide_archetype: solution-overview
+  relative_position: right-third, upper-right corner
+  section_purpose: Gives a tangible, non-data visual sense of the physical/miniature-room
+    touchpoint referenced in sec-physical-text.
+  expected_content_type: single decorative photo of a miniature furnished room
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-process-flow
+  section_name: End-to-end customer process flow
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-half
+  section_purpose: Ties the digital and physical panels together by showing the full
+    path a customer takes from initial content exposure to final order.
+  expected_content_type: 'branching flowchart: avatar icons feeding into a beautifulhomes.com
+    node, splitting into two parallel paths (direct purchase vs. deliberation/consult),
+    each with 2-3 sequential boxes joined by arrows, converging on a single final
+    ''orders for actual decor item'' box'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Two parallel branches share the same start and end nodes, encoding alternative
+    customer paths rather than a strict single sequence.
+- section_id: sec-logo-footer
+  section_name: Brand and institution logo lockups
+  section_archetype: logo-strip
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-corners
+  section_purpose: Provides consistent AP and XLRI attribution.
+  expected_content_type: two small logo marks
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width red title band at top, over three side-by-side panels separated
+    by dotted vertical rules: brand-learnings list (left), app screen-flow mockup
+    (center), physical-experience text + photo (right). A dotted horizontal rule separates
+    this from a bottom-half branching process-flow diagram. AP and XLRI logos sit
+    in the bottom corners.'
+  reading_flow: 'Top-to-bottom: title, then left-to-right across the three upper panels,
+    then left-to-right/top-to-bottom through the bottom process-flow diagram following
+    its arrows.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'red title band, approx #C00000'
+  - orange/purple 'ap peal' wordmark logo
+  - black text, arrows, and box borders on white background
+  - blue directional arrow connecting the two building icons on the right panel of
+    the deck (context from adjacent pages)
+  font_tendencies: Sans-serif body text; underlined bold headings introduce each of
+    the three upper panels ('Key learnings from BIC:', 'The Digital Experience:',
+    'The Physical Experience:'); no serif use.
+  spacing_rhythm: Solid-border boxes for flow-diagram nodes, dotted borders/rules
+    for panel separators and the evidence box — a consistent dotted-vs-solid distinction
+    between framing and content.
+  icon_style: Flat black silhouette avatar icons (woman, couple, house) as flow-diagram
+    starting points; no icons within the app-mockup or brand-learnings panels.
+  chart_treatment: None — the bottom zone is a flowchart of boxes and arrows, not
+    charted data.
+  background_motif: Plain white background; no paint-splash border on this page (unlike
+    p002/p003).
+candidate_block_schemas:
+- 'sequential-phone-mockup-flow: app logo heading + N phone-frame screenshots in a
+  left-to-right row + summary caption beneath'
+- 'branching-process-flowchart: avatar/entity start icon, boxes joined by arrows,
+  with parallel paths that reconverge at a single end box'
+- 'dotted-evidence-box: dotted border + numbered list of named external examples,
+  each with a one-line takeaway'
+family_hints:
+- Dotted borders reserved for framing/evidence elements; solid borders reserved for
+  core flow/content boxes — a consistent weight hierarchy
+- No decorative paint-splash border on this page, unlike the persona/competitive-landscape
+  pages earlier in the deck — suggests the splash motif is used selectively on more
+  'canvas-board'-style pages
+- Underlined bold sans-serif sub-headings used to title panels within a slide, distinct
+  from the colored-band titles used at the whole-slide level
+quality_flags:
+- duplicate-of:obs.marketing-asian-paints-canvas.p004

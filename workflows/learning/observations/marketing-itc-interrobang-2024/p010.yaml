@@ -1,0 +1,166 @@
+observation_id: obs.marketing-itc-interrobang-2024.p010
+source_id: src.marketing-itc-interrobang-2024
+page: 10
+slide_archetype: comparison
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: Disagree with pass-1's primary call of "recommendation". Render shows
+    a 2-axis positioning scatter (Brand Awareness x Revenue Generation) plotting ~13
+    initiatives with explicit scoring parameters and target-KPI criteria per axis,
+    plus a Cost Structure table ranking initiatives by spend — this is an evaluative
+    comparison of many options against explicit criteria (matches comparison's taxonomy
+    signal "matrices... scoring" precisely), not a single chosen action with rationale.
+    No option is visually marked as "the" recommendation on this slide. Kept recommendation
+    as secondary since the positioning implicitly sets up which initiatives to prioritize
+    going into the roadmap. Confidence held at 0.75 (>= 0.70, no escalation needed).
+sections:
+- section_id: sec-nav
+  section_name: Deck navigation chevron strip
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: comparison
+  relative_position: top-band (full-width)
+  section_purpose: Show current position in the deck (Solution Feasibility active).
+  expected_content_type: 10-tab chevron strip, "Solution Feasibility" tab in solid
+    dark-maroon fill
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-key-message
+  section_name: Feasibility analysis claim banner
+  section_archetype: key-message-banner
+  parent_slide_archetype: comparison
+  relative_position: top-band (below nav, full-width)
+  section_purpose: State that all solutions were analyzed on brand-awareness and revenue
+    criteria, with a detailed backup file.
+  expected_content_type: full sentence on yellow band referencing brand awareness,
+    revenue generation, and an attached Excel breakdown
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-scoring-parameters
+  section_name: Scoring parameters callout
+  section_archetype: assumption-note
+  parent_slide_archetype: comparison
+  relative_position: top-left (above the matrix)
+  section_purpose: State the basis on which initiatives were scored/positioned on
+    the matrix.
+  expected_content_type: 'small red-labeled line: "Scoring Parameters: Reach Expected,
+    Potential value of Customers reached, Time to Execute, Engagement, Expected Conversion"'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-positioning-matrix
+  section_name: Brand awareness x revenue generation positioning scatter
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: comparison
+  relative_position: left-two-thirds (full-height)
+  section_purpose: Position all proposed initiatives spatially by expected brand-awareness
+    impact and revenue-generation impact to argue relative prioritization.
+  expected_content_type: 2-axis scatter with ~13 labeled plotted dots (e.g. Temple
+    Time Slot Booking, WhatsApp Marketing, Sponsored Product Ads, Influencer Marketing,
+    SEO/SEM, AstroWorld, Mandir Setup, Hashtag Contest, Content Marketing, Emotional
+    Video Ads, Personalised Offers, Customer Testimonials, Separate content on diff.
+    platforms), a diagonal "Balance between brand awareness & revenue generation"
+    reference line, axis end-labels (Low->High on both axes), and two rotated dashed
+    "Target KPIs" boxes listing the KPI basis for each axis
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.two-by-two-matrix.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Strong corpus match for blk.two-by-two-matrix.001''s "plotted" variant (multiple
+    labeled dots positioned within a 2-axis space) — first real occurrence of this
+    previously zero-evidence engineered block. Differences worth flagging for its
+    parameter re-evaluation: (1) no explicit cross-line dividing the space into 4
+    discrete quadrants, only two perpendicular axes plus a diagonal reference line;
+    (2) ~13 plotted items, exceeding the block''s documented "2-8" item_count range;
+    treat as an extended/dense variant rather than a mismatch.'
+  - The two rotated "Target KPIs" dashed boxes function like assumption-notes attached
+    to each axis rather than independent sections.
+- section_id: sec-cost-structure
+  section_name: Initiative cost structure table
+  section_archetype: evidence-block
+  parent_slide_archetype: comparison
+  relative_position: right-third (full-height)
+  section_purpose: Rank all initiatives by projected cost to complement the awareness/revenue
+    positioning.
+  expected_content_type: chip header "Cost Structure" + 2-column table (Initiatives
+    / Cost in Rs.), 9 rows from Brand Campaign (4,65,000) to Sustainability-focused
+    video upload (60,000), including a 0-cost Hashtag Contest row
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Genuine cost data table — correctly evidence-block, not chart-zone.
+- section_id: sec-excel-reference
+  section_name: Detailed analysis cross-reference
+  section_archetype: candidate:annex-reference-tag
+  parent_slide_archetype: comparison
+  relative_position: bottom-right
+  section_purpose: Point to the external Excel workbook containing the full financial
+    breakdown referenced in the key-message banner.
+  expected_content_type: '"For detailed analysis, refer" text + arrow + green Excel
+    file icon'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.appendix-badge.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Same green Excel-icon + "click/refer" affordance as p005's t-test export link
+    — confirms this as a recurring deck convention for pointing to external supporting
+    workbooks (distinct from the in-deck wireframe-appendix links on p009, which point
+    to slides, not external files).
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | banner: yellow key-message sentence | top-left:
+    scoring-parameters note | left-two-thirds: 2-axis positioning scatter with diagonal
+    balance line and axis-KPI callouts | right-third: cost-structure table + Excel
+    cross-reference at bottom'
+  reading_flow: nav -> yellow banner -> scoring-parameters note -> positioning scatter
+    (read dot-by-dot, generally bottom-left to top-right along the diagonal) -> right
+    column cost table -> Excel reference
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#B5451D'
+    name: burnt orange (axis bars, table header, dots)
+  - hex: '#7A1F12'
+    name: dark maroon (axis end-labels "High", chip headers)
+  - hex: '#F2C230'
+    name: yellow (key-message banner)
+  - hex: '#E9D9C9'
+    name: pale taupe (alternating table rows)
+  fonts:
+  - bold sans-serif for axis titles and initiative labels
+  - regular sans-serif for the scoring-parameters and Target-KPIs note text
+  spacing_rhythm: open scatter canvas with generous whitespace between plotted points;
+    dense, evenly-rowed table on the right
+  icon_style: no decorative icons on the matrix itself; one green Excel file icon
+    as a document-type affordance
+  chart_treatments: labeled-dot positioning scatter (2 continuous axes, no gridlines)
+    — first genuine 2-axis positioning chart in this deck, distinct from the earlier
+    radar chart (p005) and donut/ring stats (p003/p008)
+candidate_block_schemas: []
+family_hints:
+- First real corpus occurrence of a 2x2-style positioning scatter — see sec-positioning-matrix
+  link to blk.two-by-two-matrix.001; important evidence for that block's confidence
+  re-evaluation.
+- Green Excel-icon external-reference affordance now confirmed twice in this deck
+  (p005, p010) as a distinct convention from the in-deck wireframe-link buttons on
+  p009.
+quality_flags:
+- 'coherence-reviewed-accepted: legitimate comparison WITHOUT a criterion-row/option-column.
+  A SPATIAL comparison — options positioned on two axes rather than scored criterion-by-criterion.
+  Render-verified 2026-07-29; the published family comparison--quadrant-scenario-chassis
+  covers this variant.'

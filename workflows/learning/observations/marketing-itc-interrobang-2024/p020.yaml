@@ -1,0 +1,84 @@
+observation_id: obs.marketing-itc-interrobang-2024.p020
+source_id: src.marketing-itc-interrobang-2024
+page: 20
+slide_archetype: 'candidate:solution-video-showcase'
+classification:
+  confidence: 0.55
+  classified_by: sonnet-pass2
+  rationale: 'Render confirms a full-bleed video-still image of a spokesperson presenting outdoors, with a single bottom-edge ''Drive link: Link'' hyperlink and a ''SOLUTION VIDEO'' top banner; no argument text, no data, no dense backup content. Sections themselves are extractable and confident (hero-visual + source-footnote-strip), but I share pass-1''s doubt about the slide-archetype label itself.'
+  secondary_archetype: appendix
+  escalation_reason: 'Genuine uncertainty at the slide-archetype level, escalating per the < 0.70 rule rather than deciding it myself. Two concerns: (1) Artifact risk — the proposed slug ''solution-video-showcase'' is a near-literal restatement of the slide''s own banner text (''SOLUTION VIDEO''), the same failure mode flagged elsewhere for section labels (a topic label is not automatically a distinct purpose category). (2) But the underlying pattern may be real and recurring: case-competition submissions frequently require an embedded/linked pitch video as a mandatory deliverable, structurally distinct from solution-overview (which visualizes the idea itself, not a spokesperson video) and from reference-list/appendix (this is one hero visual + one link, not a bibliography or dense backup). Positionally the slide sits inside the appendix section (after the p012 APPENDICES divider, alongside the wireframes and comparison matrix), so appendix is a plausible secondary/fallback reading if the orchestrator judges this is not a distinct enough pattern to keep as a candidate. Recommend the orchestrator decide whether to promote, merge into appendix as a video-exhibit variant, or fold into hero-visual + reference-list without a new slide archetype.'
+sections:
+  - section_id: sec-title
+    section_name: 'Solution Video banner'
+    section_archetype: slide-title
+    parent_slide_archetype: 'candidate:solution-video-showcase'
+    relative_position: 'top-band'
+    section_purpose: 'Name the content type of this slide (topic label, not a claim).'
+    expected_content_type: 'short heading, e.g. ''SOLUTION VIDEO'''
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold white text on full-width solid-orange band, identical chrome to the deck-wide top banner treatment.'
+  - section_id: sec-hero-video
+    section_name: 'Video still / placeholder image'
+    section_archetype: hero-visual
+    parent_slide_archetype: 'candidate:solution-video-showcase'
+    relative_position: 'full-bleed'
+    section_purpose: 'Stand in for the actual video asset (a spokesperson pitch filmed on a campus lawn) — sets tone/proof-of-delivery rather than carrying data or argument.'
+    expected_content_type: 'single full-bleed photographic still of a person speaking to camera'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No text overlay, caption, or callout on the image itself — the entire persuasive weight sits in the (external, unembedded) video the image stands in for, not in this static slide.'
+  - section_id: sec-link
+    section_name: 'Drive link footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: 'candidate:solution-video-showcase'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Point to the actual external video file, since the video itself cannot be embedded/played from the static slide.'
+    expected_content_type: 'single small hyperlink line, ''Drive link: <url>'''
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rejected reference-list as the archetype here: reference-list is defined as the slide''s main body content (a list of citations); this is a single supplementary line at the bottom edge, structurally matching source-footnote-strip''s position/size signal far more closely even though it links out to media rather than a citation.'
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: 'candidate:solution-video-showcase'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (orange, title) / full-bleed center (video-still photo, majority of canvas) / bottom-strip (white sub-band with link text, then dark-orange footer band with logo)'
+  reading_flow: 'top title -> full-bleed photo (sole focal point) -> bottom link'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'chrome orange (top band)' }
+    - { hex: '#FFFFFF', name: 'bottom link-strip white' }
+    - { hex: '#1155CC', name: 'hyperlink blue on ''Link'' text' }
+    - { hex: '#000000', name: 'label text black' }
+  font_tendencies: 'Bold sans-serif banner text, consistent with the deck; link-strip text is regular weight, small size, standard hyperlink-blue for the clickable word.'
+  spacing_rhythm: 'Single dominant full-bleed image dominates the canvas; only a thin text strip breaks it at the bottom — most sparse content layout observed in this run besides the p012 divider.'
+  icon_style: 'None.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Full-bleed photographic still with no overlay text is a distinct treatment from every other slide in this deck (all of which use bordered device frames, chips, or dashed cells) — worth checking whether other decks that require video-pitch submissions show the same bare full-bleed + link-footnote pattern.'
+quality_flags:
+  - hybrid-archetype
+  - escalate-to-orchestrator
+  - candidate-archetype-artifact-risk

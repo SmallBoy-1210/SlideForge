@@ -1,0 +1,54 @@
+observation_id: obs.strategy-tatasteel.p009
+source_id: src.strategy-tatasteel
+page: 9
+slide_archetype: appendix
+classification:
+  confidence: 0.87
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified (disagreement with pass-1''s secondary): dropped ''team-intro''. The subtitle explicitly reads ''LinkedIn Profiles: Primary Research Stakeholders'' and all 4 profiles shown (Pratik Patange, Kaushal Kishore, Jatin Singh, Yudhajit Roy) are the external interviewees introduced back on p002 as primary-research sources — not the presenting team (contrast p001''s actual team photos). team-intro requires the deck''s own members; applying it here would be a slide-archetype-as-section-archetype conflation. This is appendix backup evidence for the research methodology, single-archetype, no secondary needed.'
+sections:
+  - section_id: sec-title
+    section_name: 'ANNEXURES title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Mark this page as backup annex material and specify its content (interviewee LinkedIn profiles).'
+    expected_content_type: 'all-caps title bar + centered subtitle line'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same top-edge title-clipping defect as p008 (only the lower half of ''ANNEXURES'' letterforms is visible) — recurring layout defect, not an extraction artifact.'
+  - section_id: sec-profile-screenshots
+    section_name: 'LinkedIn profile screenshots (4)'
+    section_archetype: persona-card
+    parent_slide_archetype: appendix
+    relative_position: 'center (2x2 grid)'
+    section_purpose: 'Provide verifiable, real-world identity evidence for the 4 named primary-research interviewees.'
+    expected_content_type: 'full LinkedIn profile screenshot (banner photo + avatar + name + verified badge + headline + location + org logos), x4'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Explicitly NOT ui-wireframe: these are screenshots of a third-party website (LinkedIn) used as sourcing evidence, not the team''s own annotated product/app mockup — no device frame, no feature callouts, no interaction flow. Rejected per the canonical rule that ui-wireframe requires real device frames of the team''s own product.'
+      - 'Fixed at 4 profiles, one per interviewee named on p002 (minus Wendy Gu, covered separately on p008) — same underlying people as p002''s evidence-block, now presented as standalone identity-verification cards.'
+quality_flags: ['layout-defect-title-clipped', 'pass1-content-mismatch-corrected']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top purple title band (clipped). Centered subtitle below. Body: 2x2 grid of LinkedIn profile screenshots, each a rectangular banner-photo + avatar + text-block card.'
+  reading_flow: 'Title -> subtitle -> profiles left-to-right, top-to-bottom.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (title bar)'
+    - '#FFFFFF (page background)'
+    - '#0A66C2 (LinkedIn-blue link text, native to the screenshots)'
+  fonts: 'Bold sans-serif title/subtitle; the profile cards themselves carry LinkedIn''s native UI typography (unstyled by this deck''s design system).'
+  spacing_rhythm: 'Simple 2x2 grid with generous margins; no dashed-border framing (contrast main body pages).'
+  icon_style: 'Native LinkedIn UI icons (verified badge, bell) plus small org/institution logos (RWTH Aachen, Tata Steel, IIT Bombay, IIM Lucknow, Tata Communications, IIFT) inline in each card — not this deck''s own icon set.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Second consecutive appendix page (after p008) using plain white background and no deck-native chrome — reinforces the ''reduced design care in appendix'' pattern flagged on p008.'

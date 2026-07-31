@@ -1,0 +1,88 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p009'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 9
+slide_archetype: 'financial-projection'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Parallel financial model for inorganic (post-acquisition) growth scenario, covering FY25(E)-FY30(E). Same table structure as p8 but incorporating Barry''s acquisition economics, synergy impacts on COGS and expenses, and pro-forma net profit trajectory. Numbered callouts explain acquisition-specific assumptions (revenue growth rates, cost synergies, employee benefits, D&A/finance costs). Rationale confirmed against the render: no chart is present, contrary to the pass-1 coarse-section label of "chart-zone" - the body is a dense heat-mapped table, corrected below.'
+sections:
+  - section_id: 'sec-kicker-label'
+    section_name: 'Exhibit kicker label'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-left corner, above title'
+    section_purpose: 'Label the exhibit as the inorganic growth model before the formal title is read.'
+    expected_content_type: 'single small gray caption line'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-title'
+    section_name: 'Financial model title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-band'
+    section_purpose: 'Name the exhibit as an inorganic growth projection incorporating post-acquisition economics of Barry''s.'
+    expected_content_type: 'two-tone bold headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-financial-table'
+    section_name: 'FY25(E)-FY30(E) financial model table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'full-width body'
+    section_purpose: 'Lay out the full multi-year P&L bridge from revenue to net profit, splitting existing-business and Barry''s-segment contributions post-acquisition.'
+    expected_content_type: 'dense table: Value/% column pairs per fiscal year, nested Existing vs Barry''s sub-rows'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'COGS, Gross profit, and Net profit (post tax) rows use a red-to-green heat-map fill by value magnitude; Revenue and Total expense/EBITDA rows are unshaded.'
+      - 'Each top-level line item (Revenue, COGS, Gross profit, Net profit) has nested "Existing" and "Barry''s" sub-rows.'
+  - section_id: 'sec-assumption-callouts'
+    section_name: 'Model assumption callouts'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-margin'
+    section_purpose: 'Explain the acquisition-specific drivers and assumptions behind specific table rows.'
+    expected_content_type: 'circled number + explanatory paragraph, four times, keyed to table rows'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Numbered badges (1-4) also appear inline to the left of the corresponding table row for cross-reference.'
+  - section_id: 'sec-footnote'
+    section_name: 'Percentage-basis note and legend'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Clarify that percentages are reported on a revenue base and provide the heat-map color legend.'
+    expected_content_type: 'small gray note text plus a Low-High color-gradient legend'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top-left kicker label "Inorganic growth model of ABC" above the title. Top: two-tone bold title bar with thin gradient rule beneath. Body: full-width dense FY25(E)-FY30(E) financial table (Value/% column pairs per year) with heat-mapped COGS/Gross-profit/Net-profit(post tax) rows, each showing nested Existing vs Barry''s sub-rows; Revenue and Total-expense/EBITDA rows are unshaded. Right margin: 4 circled-number annotation callouts keyed to specific table rows. Footer: percentage-basis note plus a Low-High color-gradient legend.'
+  reading_flow: 'Title first, then a left-to-right scan across the six FY columns row by row, cross-referencing the 4 numbered right-margin callouts against their aligned table rows.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#E74C3C to #58D68D red-to-green heat-map gradient (financial rows)'
+    - '#EAF1F8 light blue-gray (alternating row banding / header fill)'
+    - '#1B4F72 navy (circled annotation badges and column headers)'
+  fonts: 'Bold sans-serif headers and row labels; regular sans-serif numeric cells; small gray caption font for the kicker label and footnote - identical type system to p8.'
+  spacing_rhythm: 'Tight 6-year x 2-subcolumn grid identical in rhythm to p8; right-margin callouts spaced to align vertically with their referenced rows.'
+  icon_style: 'None on this slide beyond the circled numeral badges.'
+  chart_treatments: 'No charts - this is a pure heat-mapped financial table, identical treatment to p8.'
+candidate_block_schemas:
+  - 'Multi-year financial table with paired Value/% columns and nested existing-vs-acquired-entity breakdown rows (same block as p8, reused for the inorganic scenario).'
+  - 'Circled numeric annotation callout keyed to a specific table row (same badge style as p4/p8).'
+family_hints:
+  - 'Direct paired slide to p8: identical table/callout/footnote structure reused for the inorganic growth scenario - strong evidence of a fixed "financial-model" template block reused across the deck.'
+  - 'The circled-numeral annotation badge continues as a deck-wide recurring device (p4, p8, p9).'
+quality_flags: []

@@ -1,0 +1,98 @@
+observation_id: 'obs.others-pwc.p003'
+source_id: 'src.others-pwc'
+page: 3
+slide_archetype: 'research-methodology'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: explicitly labelled ''Research Methodology'' chevron flow disclosing sample sizes (9 domains, 82 companies, 25 data points/company) and analysis type (qualitative + quantitative maturity scoring). Right side documents findings (domain summary + AI-capability matrix) and bottom-left lists methodology advantages. Textbook methodology-disclosure slide; classification confirmed unchanged.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'left: evidence-block'
+  - 'top-right: stat-cluster'
+  - 'middle-right: chart-zone'
+  - 'bottom: framework-diagram-zone'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Slide headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States the slide''s purpose: showcasing a domain-based research approach.'
+    expected_content_type: 'Single-line bold claim on red background'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-methodology-flow'
+    section_name: 'Research methodology chevron flow'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'left-column (upper)'
+    section_purpose: 'Discloses the 4-step research process from domain scoping to value-creation use.'
+    expected_content_type: '1 header chevron + 4 stacked downward chevron steps with descriptive sentences'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-advantages-list'
+    section_name: 'Advantages of the domain-based approach'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'left-column (lower)'
+    section_purpose: 'Justifies why the domain-based methodology is valuable.'
+    expected_content_type: '1 header + 2-column x 4-row grid of short phrase pairs (e.g. ''Cross sectoral relevance'', ''Holistic understanding'')'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: originally read as part of a bottom ''framework-diagram-zone''; this is a plain 2x4 phrase-pair list, not a geometric relationship diagram -- re-labelled supporting-rationale.'
+  - section_id: 'sec-domain-summary-text'
+    section_name: 'Domain summarisation note'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'right-column (upper)'
+    section_purpose: 'Explains how the 9 domains were summarised into 4 capability characteristics, with a worked example.'
+    expected_content_type: 'Grey box, 2-paragraph justified prose'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: originally labelled stat-cluster; this zone is prose paragraphs, not oversized numerals -- re-labelled evidence-block.'
+  - section_id: 'sec-capabilities-matrix'
+    section_name: 'AI capabilities-by-domain matrix'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'right-column (lower)'
+    section_purpose: 'Presents research findings as a criteria matrix: which of 4 AI capabilities apply to each of the 9 sustainability domains.'
+    expected_content_type: 'Table: 9 domain rows x 4 capability columns, green checkmarks where applicable'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: originally labelled chart-zone; this is a checkmark table, not an axes/bar/line/pie chart -- known table-labelled-as-chart-zone defect, re-labelled comparison-criterion-row.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Full-width red banner top. Left column (~50% width): blue-headed chevron methodology flow (upper half) above a blue-headed 2x4 advantages grid (lower half). Right column (~50% width): grey ''Summarisation'' text box (upper) above a bordered checkmark matrix table (lower), separated from the left column by a vertical rule.'
+  reading_flow: 'Banner -> left chevron flow top-to-bottom -> left advantages grid -> right summary text -> right matrix table.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#C00000 (red banner)'
+    - '#4472C4 (blue chevron/header fills)'
+    - '#D9E1F2 (light blue advantages-grid alternating rows)'
+    - '#EDEDED (grey summary text box)'
+    - '#F4B183 (orange matrix row-label sidebar)'
+    - '#70AD47 (green checkmarks)'
+  fonts:
+    - 'Sans-serif; bold white headers on blue; bold black lead-ins inside chevrons'
+    - 'Table text small regular black on white/light-blue banding'
+  spacing_rhythm: 'Two-column 50/50 split with a vertical divider rule; consistent chevron heights; table rows tightly banded (zebra striping).'
+  icon_style: 'No icons; chevrons and checkmarks carry the visual signal.'
+  chart_treatments: 'None (matrix table is discrete, not a plotted chart).'
+candidate_block_schemas:
+  - 'Downward chevron process-flow block (header + N stacked chevron steps), reused methodology-disclosure component.'
+  - '2-column phrase-pair advantages grid block.'
+  - 'Domain-by-capability checkmark matrix block with rotated axis label sidebar.'
+family_hints:
+  - 'Same red banner + blue-header block family as p002; blue/orange colour-coding continues across the deck for structured lists vs. highlighted rows.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

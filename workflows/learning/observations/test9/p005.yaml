@@ -1,0 +1,100 @@
+observation_id: obs.test9.p005
+source_id: src.test9
+page: 5
+slide_archetype: solution-overview
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  secondary_archetype: process
+  rationale: Pitches IDEA 2 (MYRA AI lifestyle influencer) with feature boxes, first-mover claim, and cost/benefit; the center walks the feature via labeled app-screen flow (influencer, brand collaborations, personalised chat).
+sections:
+  - section_id: sec-slide-title
+    section_name: "IDEA 2: AI Lifestyle Influencer MYRA title banner"
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Names the pitched idea; flanked by decorative category and problem-reference tags.
+    expected_content_type: short title phrase
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Purple rounded-pill banner, white bold centered text; pink \"Category: Fashion and accessories\" tag attaches left, \"PROBLEM 1\"/\"PROBLEM 3\" reference pills attach right."
+  - section_id: sec-feature-highlights
+    section_name: MYRA capability boxes
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Pitches MYRA's core capabilities (brand collaboration, personalized chat, future social-platform scope, first-mover claim) beneath the title.
+    expected_content_type: purple-outline rounded box, 1-3 lines of bolded-keyword prose
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 4 boxes, each connected to the title by a short down-arrow; the 4th box carries Instagram/Telegram/Facebook logo marks as decorative first-mover evidence."
+  - section_id: sec-app-flow
+    section_name: MYRA app-screen flow
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: center
+    section_purpose: Demonstrates the MYRA feature in use across three connected app states (influencer profile, brand-collaboration post, personalized chat).
+    expected_content_type: phone-frame UI screenshot with status bar chrome, connected by pink arrows
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "3 phone mockups left-to-right, each capped by a purple vertical stage-label tab (AI LIFESTYLE INFLUENCER, BRAND COLLABORATIONS, PERSONALISED CHAT); short italic captions sit beneath each screen."
+  - section_id: sec-cost-benefit-cluster
+    section_name: Cost / Benefit figure cluster
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: Quantifies MYRA's cost breakdown and projected financial/behavioral benefit.
+    expected_content_type: pink circle label ("Cost"/"Benefit") + branching dashed-line list of figures/sourced values
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 2 clusters (Cost, Benefit); line items include team-size/cost detail and inline hyperlinked source citations."
+  - section_id: sec-footnote
+    section_name: Appendix reference footnote
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: Points to backup detail for the cost figures.
+    expected_content_type: 'tiny numbered footnote text ("1: Appendix")'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >
+    top-band: title banner with flanking tags, then a row of 4 feature-highlight
+    boxes. Center: three phone mockups chained left-to-right by pink arrows under
+    purple stage-label tabs. bottom-strip: cost/benefit circle clusters with a tiny
+    footnote at bottom-left.
+  reading_flow: "title -> 4 feature boxes left-to-right -> center app-flow mockups left-to-right -> bottom cost/benefit figures."
+  density: moderate
+token_readings:
+  dominant_colors:
+    - hex: "#5B2C8C"
+      name: deep purple (title banner, box outlines, stage-label tabs)
+    - hex: "#EC1279"
+      name: myntra pink (category tag, cost/benefit circles, arrow connectors)
+    - hex: "#FFFFFF"
+      name: white canvas
+    - hex: "#1A1A1A"
+      name: near-black body text
+  font_tendencies: "Sans-serif; bold white text on purple pill/tab elements; italic captions under each mockup screen; bolded keywords inside the feature boxes."
+  spacing_rhythm: "Feature boxes evenly gapped in a single row; app-flow mockups evenly spaced with generous whitespace between them, giving this slide a lighter density than the comparison-table pitch page (p2)."
+  icon_style: "Real in-app UI iconography inside the mockups; small brand-platform logo marks (Instagram, Telegram, Facebook) in the first-mover feature box."
+  chart_treatments: "No charts; cost/benefit shown as dashed-line branching label clusters, consistent with p2 and p7."
+candidate_block_schemas:
+  - "Purple-outline feature box connected to the title by a short down-arrow, row of 4 (shared with p2/p7)."
+  - "Phone-frame UI mockup chained by pink arrows under purple vertical stage-label tabs (shared with p3/p7)."
+  - "Pink circular \"Cost\"/\"Benefit\" anchor node with dashed branch lines (shared with p2/p7)."
+family_hints:
+  - "Idea-pitch template confirmed identical to p2/p7: title -> 4 feature boxes -> product-mockup flow -> cost/benefit cluster -> footnote."
+  - "Product-mockup block visual treatment (phone frame + purple tab + pink arrow) matches p3 exactly, reinforcing it as a deck-wide reusable block."
+quality_flags: []

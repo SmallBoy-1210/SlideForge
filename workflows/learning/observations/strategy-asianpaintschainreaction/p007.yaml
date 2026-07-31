@@ -1,0 +1,105 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p007'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 7
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.88
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'risk-mitigation'
+  rationale: 'Render confirms pass-1: top half is a phased execution timeline (Q1-Y5 colored-cell Gantt across 4 workstreams + Key Metrics list), bottom half is a full risk-impact/probability matrix plus a written priority/medium mitigation list. Both halves carry roughly equal visual weight, so the hybrid call stands; confidence essentially unchanged.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Implementation & risk topic banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide''s two topics (implementation plan; key risk and mitigation strategies).'
+    expected_content_type: 'headline text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Topic label naming two content blocks, not a so-what claim — classified slide-title per taxonomy rule, consistent with p002-p005.'
+  - section_id: 'sec-phase-header'
+    section_name: 'Phase labels over the timeline'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-band'
+    section_purpose: 'Group the Q1-Y5 columns into five named execution phases (Planning & Design, Development, Implementation, Scale & Efficiency Gains, Future-Ready Network).'
+    expected_content_type: '5 phase labels spanning uneven column widths, above a light-blue Q1-Y5 header band'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-gantt-table'
+    section_name: 'Colored-cell workstream Gantt'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-band (below phase header)'
+    section_purpose: 'Show which quarter/year each of the four workstreams'' activities run, as a native-table schedule.'
+    expected_content_type: '4 workstream rows x Q1-Y5 columns; lavender-filled cell-runs holding task names, some with italic sub-notes'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.colored-cell-gantt.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Single pastel (lavender) fill for all task bars regardless of workstream — a variant of blk.colored-cell-gantt.001 that does not differentiate phase by color (color is reserved elsewhere on this slide for risk severity).'
+  - section_id: 'sec-key-metrics'
+    section_name: 'Key metrics tracked list'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'right-third (upper)'
+    section_purpose: 'List the operational KPIs that will be used to judge implementation success.'
+    expected_content_type: 'header chip + 6-item bullet list of metric names (no values yet)'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Metrics are named, not quantified (no target values shown) — a forward-looking measurement plan rather than a stat-cluster.'
+  - section_id: 'sec-risk-matrix'
+    section_name: 'Impact x probability risk grid'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-left (half)'
+    section_purpose: 'Plot each named risk by impact level and likelihood to argue which risks are priority.'
+    expected_content_type: '3x3 heat-map grid (High/Moderate/Low Impact rows x Low/Medium/High Probability columns), each populated cell colored red/yellow/green by severity'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rejected blk.two-by-two-matrix.001: this is a 3x3 impact-by-probability heat grid (9 cells, two 3-way axes), not a 4-quadrant 2-axis matrix — close in spirit (risk-impact grid is explicitly named as 2x2-matrix-adjacent content) but the actual construction has one extra division per axis, so linking would misrepresent the block''s fixed-quadrant anatomy. Not linked; flagged as a near-miss for orchestrator awareness.'
+      - 'Cell color (red/yellow/green) encodes composite severity (impact x probability), matching the risk-mitigation-box "risk-matrix cells" signal explicitly named in the taxonomy.'
+  - section_id: 'sec-mitigation-list'
+    section_name: 'Priority/medium risk mitigation list'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-right (half)'
+    section_purpose: 'Pair each high- and medium-severity risk from the matrix with its specific mitigation action.'
+    expected_content_type: 'two dashed-border tiers (Priority Risk = red tag, Medium Risk = yellow tag), each with 2-3 bold risk-name : mitigation-sentence pairs'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Vertical color tab (red/yellow) matches the severity coloring of sec-risk-matrix, directly cross-referencing which matrix risks are addressed here.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title banner (top-band) -> phase-name row -> Q1-Y5 column header band -> 4-row colored-cell Gantt (left four-fifths) beside a Key Metrics list (right one-fifth) -> divider -> bottom-left 3x3 risk-impact grid, bottom-right priority/medium mitigation list.'
+  reading_flow: 'Title -> phase names left-to-right -> Gantt rows top-to-bottom within each phase column -> Key Metrics aside -> risk grid (impact rows, probability columns) -> matched mitigation list on the right.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2683', name: 'purple (impact/probability axis labels, Key Metrics header)' }
+    - { hex: '#B8A8DE', name: 'lavender (Gantt task-bar fill)' }
+    - { hex: '#BEE0F5', name: 'light blue (Q1-Y5 header band)' }
+    - { hex: '#F0524A', name: 'red (high-severity risk cells, Priority Risk tab)' }
+    - { hex: '#F5F3A0', name: 'pale yellow (medium-severity risk cells, Medium Risk tab)' }
+    - { hex: '#8FCB7B', name: 'green (low-severity risk cells)' }
+  font_tendencies: 'Bold sans-serif for phase names, axis labels, and risk-cell names; regular sans for Gantt task text and metric list; italic grey sub-notes under select Gantt bars ("*From CPT to CPKm", "*Home decor").'
+  spacing_rhythm: 'Rigid column-aligned grid for the timeline (consistent Q/Y column widths); dense uniform cell grid for the risk matrix; generous line spacing in the textual mitigation list by contrast.'
+  icon_style: 'Minimal — a bidirectional arrow glyph is the only icon (marking risk trade-off between Resistance to Change and Financial ROI Risk); otherwise text/color-driven, no pictograms.'
+  chart_treatments: 'Native colored-cell table Gantt (no chart object) and a colored heat-grid matrix (no chart object) — both editable-table constructions consistent with corpus-wide practice.'
+candidate_block_schemas: []
+family_hints:
+  - 'Second occurrence of blk.colored-cell-gantt.001 in the broader corpus, here single-hue rather than per-phase colored — a valid within-block variant.'
+  - '3x3 risk-impact heat grid is a distinct, larger relative of the 2x2 matrix family; worth flagging to the orchestrator as a possible future "risk-heat-grid" block rather than forcing into two-by-two-matrix.'
+  - 'Color-tab cross-referencing (matrix severity color reused on the mitigation list) mirrors the same technique seen on p003 and p005.'
+quality_flags: ['pass1-content-mismatch-corrected']

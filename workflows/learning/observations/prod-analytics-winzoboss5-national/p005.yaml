@@ -1,0 +1,244 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p005
+source_id: src.prod-analytics-winzoboss5-national
+page: 5
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2, no change to archetype). Four analytical panels document the current Tier-1 landscape: driver-importance ranking with CSAT overlay, cross-segment time-spend table, gaming-spend bar charts, and gaming-habits pie/stat panel. This is as-is analysis of drivers and consumer behavior, matching diagnosis (''analysis of the current situation... driver analyses, as-is descriptions'') rather than a decision or plan. Correction from pass-1: all four zone headers (''Key Drivers for Growth in Tier 1'', ''Where do our potential consumers spend time'', ''How do consumers spend their money on gaming online'', ''What are the gaming habits of consumers in Tier 1'') are topic/question labels with no asserted conclusion, not claim sentences -- re-tagged from key-message-banner to slide-title at the section level (true corpus ratio favors slide-title for unresolved topic headers per pass-1-content-mismatch guidance).'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-part structure and highlight the current section (Key Insights).'
+    expected_content_type: '8 chevron segments, 1 highlighted'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-drivers-title
+    section_name: 'Key drivers for growth topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-two-thirds (top)'
+    section_purpose: 'Name the topic of the panel below (driver-importance analysis); a topic label, not a stated conclusion.'
+    expected_content_type: 'plain colored text heading, no banner fill'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Re-tagged from pass-1''s implicit key-message-banner reading to slide-title: no claim sentence, question/topic phrasing only.']
+  - section_id: sec-drivers-chart
+    section_name: 'Driver relative-importance bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-two-thirds (upper-mid)'
+    section_purpose: 'Rank 8 growth drivers by relative importance (31% down to 3%).'
+    expected_content_type: 'vertical bar chart, 8 bars, labeled values'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-drivers-csat
+    section_name: 'Per-driver CSAT color-coded badge row'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-two-thirds (upper-mid, below chart)'
+    section_purpose: 'Overlay a second metric (CSAT %) per driver, color-coded red/yellow/green, directly beneath the importance chart to show which high-importance drivers are underperforming.'
+    expected_content_type: '8 colored badges aligned to chart bars, one % value each'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Tied by horizontal alignment to sec-drivers-chart categories -- functions as an annotation layer, not an independent stat-cluster.']
+  - section_id: sec-drivers-insight
+    section_name: 'Top-5-drivers takeaway bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (upper, right of chart)'
+    section_purpose: 'Explain that the top 5 drivers control 82% of rNPS and confirm the Trust-Experience-Social hypothesis.'
+    expected_content_type: '2 bullet lines in a lavender box'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Single lone box, not a repeated grid -- reads as a callout/rationale rather than insight-card.']
+  - section_id: sec-drivers-table
+    section_name: 'CSAT-to-RNPS relationship table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (upper-mid, right of chart)'
+    section_purpose: 'Explain the causal logic linking CSAT improvement to rNPS outcomes for important vs. unhappiest drivers.'
+    expected_content_type: '2-column x 3-row relationship table'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-spend-time-title
+    section_name: 'Where consumers spend time topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (top)'
+    section_purpose: 'Name the topic of the segment-engagement table below; a question header, not a stated conclusion.'
+    expected_content_type: 'full-width banner text, question phrasing'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Re-tagged from pass-1''s implicit key-message-banner reading to slide-title despite the banner styling: content is a question/topic, not a claim.']
+  - section_id: sec-spend-time-table
+    section_name: 'Cross-segment digital-engagement table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (upper-mid)'
+    section_purpose: 'Show % engagement with 6 content/app categories across 4 audience segments (Overall Tier 1, RMG-heavy, Casual/light, Mid-core).'
+    expected_content_type: '6-row x 4-column % data table'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-spend-money-title
+    section_name: 'Gaming spend topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half (lower, top)'
+    section_purpose: 'Name the topic of the two spend-pattern bar charts below; a question header, not a stated conclusion.'
+    expected_content_type: 'full-width banner text, question phrasing'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Re-tagged from pass-1''s implicit key-message-banner reading to slide-title.']
+  - section_id: sec-spend-money-chart-types
+    section_name: 'Game types paid for bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half (lower-left)'
+    section_purpose: 'Rank game categories by share of paying spend (real-money gaming highest).'
+    expected_content_type: 'horizontal bar chart, 5 categories'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-spend-money-chart-payfor
+    section_name: 'Payment-type breakdown bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half (lower-right)'
+    section_purpose: 'Rank what consumers pay for within gaming (entry fees, in-app purchases, subscriptions, gifting).'
+    expected_content_type: 'horizontal bar chart, 4 categories'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-habits-title
+    section_name: 'Gaming habits topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half (lower, top)'
+    section_purpose: 'Name the topic of the discovery-channel, reasons, payment-preference, and time-spent panels below; a question header, not a stated conclusion.'
+    expected_content_type: 'full-width banner text, question phrasing'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Re-tagged from pass-1''s implicit key-message-banner reading to slide-title.']
+  - section_id: sec-habits-piechart
+    section_name: 'Game discovery channels pie chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half (lower-left)'
+    section_purpose: 'Show the share of new-game discovery attributable to each channel (friends/family recommendation dominant at 31.1%).'
+    expected_content_type: 'pie chart, 6 slices, labeled %'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-habits-reasons
+    section_name: 'Top 5 reasons for gaming bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half (lower-right, upper)'
+    section_purpose: 'List the top 5 motivations for gaming (relaxation, entertainment, socialising, self-expression, habit).'
+    expected_content_type: '5 bullet lines in a lavender box'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-habits-upi
+    section_name: 'UPI payment-preference stat callout'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half (lower-right, mid)'
+    section_purpose: 'Highlight that >80% of users prefer UPI for gaming payments, with payment-app logo evidence.'
+    expected_content_type: '1 bold % claim + 3 payment-app logos'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Rounded-rectangle badge, not a ring -- not linked to blk.stat-ring-badge.001.']
+  - section_id: sec-habits-time-badges
+    section_name: 'Average time spent per game-type badges'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half (lower-right, bottom)'
+    section_purpose: 'Compare average session length across 4 game types (RMG, AAA/Hardcore, Casual, Hyper-casual).'
+    expected_content_type: '4 filled-circle badges, each a bold time value + caption'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.stat-ring-badge.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Matches the ''filled circle stat bubble'' variant of blk.stat-ring-badge.001 (previously test9-only) -- corroborating second-source evidence.']
+  - section_id: sec-source-footnote
+    section_name: 'Source citation strip'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Cite the sources behind the slide''s data.'
+    expected_content_type: 'tiny italic text line'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip. Upper region split ~60/40: left (drivers title+chart+CSAT badges, insight bullets, relationship table) and right (spend-time title+table). Lower region split ~50/50: left (spend-money title + 2 bar charts) and right (habits title + pie chart, reasons, UPI stat, time badges). Bottom-strip footer full width.'
+  reading_flow: 'top nav -> upper-left driver analysis -> upper-right segment table -> lower-left spend charts -> lower-right habits panel -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#6A3FA0 (purple driver bars)', '#F0592B to #FBB040 (orange-red gradient header banners)', '#C0392B/#F2C14E/#7CB342 (red/yellow/green CSAT badges)', '#EDE7F6 (lavender callout boxes)', '#3FC1C9/#5B2E90 (pie chart teal/purple slices)']
+  font_tendencies: 'Bold sans-serif for banner headers and bold numerals in stat badges; regular sans-serif for chart labels and table cells; colored plain-text sub-headers (orange ''Game types you pay for'', purple ''Gaming: What you pay for'') without banner fills.'
+  spacing_rhythm: 'Four-quadrant tiling with thin dashed dividers; each quadrant internally dense with 2-4 stacked sub-elements.'
+  icon_style: 'Payment-app brand logos (UPI, PhonePe, Paytm) as evidence icons; no decorative icons otherwise on this data-heavy slide.'
+  chart_treatments: 'Vertical bar chart with color-coded badge overlay row, two horizontal bar charts, one pie chart, one relationship table, and filled-circle stat badges -- five distinct visualization forms.'
+candidate_block_schemas:
+  - 'Per-category color-coded badge row tied to a bar chart above it (red/yellow/green CSAT tags aligned to driver bars) -- a chart-plus-annotation composite worth a dedicated block if recurring.'
+  - 'Rounded-rectangle single-stat callout with supporting logo row (UPI/PhonePe/Paytm) -- distinct from the circular stat-ring-badge form.'
+family_hints:
+  - 'Purple + orange-red two-tone chrome consistent with prior pages.'
+  - 'Four-quadrant dashboard tiling for insight/diagnosis slides, each quadrant independently sourced and charted.'
+  - 'Color-coded (red/yellow/green) badges used as a recurring shorthand for performance/sentiment scoring.'
+quality_flags: ['pass1-content-mismatch-corrected']

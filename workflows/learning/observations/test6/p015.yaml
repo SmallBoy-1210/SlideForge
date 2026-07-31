@@ -1,0 +1,51 @@
+observation_id: obs.test6.p015
+source_id: src.test6
+page: 15
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: Textbook closer - logo strip on white top band, large "Thank You" on solid navy field, mirroring the title/divider slide design; no recap content
+sections:
+  - section_id: sec-logo-strip
+    section_name: Sponsor/Institute Logo Strip
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: top-band
+    section_purpose: Repeat the sponsor/brand strip as the deck's closing bookend
+    expected_content_type: "3 horizontally aligned logos, identical to p001/p005"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Pixel-identical composition to p001 and p005's logo strips"
+  - section_id: sec-closing-message
+    section_name: Thank You Message
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: center
+    section_purpose: Close the deck with a simple thank-you, no recap content
+    expected_content_type: "Single bold word/phrase, left-aligned, white on navy"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Left-aligned like the p005 divider (not centered like p001's title) — this slide is a structural twin of p005's divider template with different text, not of p001's cover"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band (white, red frame): logo-strip centered | lower two-thirds (solid navy): single bold white 'Thank You', left-aligned mid-field"
+  reading_flow: "Top-to-bottom: logos then closing message"
+  density: sparse
+token_readings:
+  dominant_colors: ["#16305C (navy)", "#E8262E (red frame, approx)", "#FFFFFF (white)"]
+  font_tendency: "Bold sans-serif, matches p001/p005"
+  weight_contrast: "High — single bold display weight"
+  spacing_rhythm: "Identical split-band composition to p005"
+  icon_style: "Logos only"
+  chart_treatments: "n/a"
+candidate_block_schemas:
+  - "split-band-divider (same block as p005, confirmed reused for the closer)"
+family_hints:
+  - "p015 is a near-exact template reuse of p005 (Annexure divider) rather than of p001 (cover) — same left-aligned single-word treatment, confirming a single 'split-band statement slide' block used for both divider and closer roles"
+  - "Closes the loop on the branded front-matter family bookending the plain appendix section (p006-p014)"
+quality_flags: []

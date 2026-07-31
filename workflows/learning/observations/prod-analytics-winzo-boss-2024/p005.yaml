@@ -1,0 +1,117 @@
+observation_id: obs.prod-analytics-winzo-boss-2024.p005
+source_id: src.prod-analytics-winzo-boss-2024
+page: 5
+slide_archetype: recommendation
+classification:
+  confidence: 0.84
+  classified_by: haiku-pass1
+  rationale: 'Prioritized feature recommendations: left side shows 13 features ranked by RICE score with scoring criteria (Reach, Impact, Confidence, Effort). Right side shows GTM Strategy with timeline (Oct-Dec, Feb-Mar) and phases (Pre-Launch, During Launch, Post-Launch). Imperative headline states prioritization decision.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band'
+    section_purpose: 'Orient the reader within the deck''s 5-part structure and mark this slide as the "Solution Prioritization" beat.'
+    expected_content_type: '5 chevron segments with short section-name labels, one highlighted as active'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical strip to p002-p004 with the active segment advanced to "Solution Prioritization" (fourth of five).'
+  - section_id: sec-rice-prioritization-table
+    section_name: 'RICE/MoSCoW prioritization table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: recommendation
+    relative_position: 'left two-thirds'
+    section_purpose: 'Score and rank all 13 proposed features by RICE methodology and MoSCoW tag to justify which are recommended for build.'
+    expected_content_type: '13-row x 7-column table (Feature, Reach, Impact, Confidence, Effort, RICE Score, MoSCoW), gold-on-black vertical rail grouping rows into 4 categories (Engagement/Retention/Monetisation/User Education), top-5 RICE scores circled green'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Gold/black vertical category rail on the far left groups the 13 feature rows into the same 4 pillars introduced on p004 — a direct traceability link between proposal and prioritization slides.'
+      - 'Footer line "Prioritised Features - 2,4,6,9 and 13" + the RICE formula + a small checklist/decision icon function as the slide''s recommendation statement, distinct from the table itself.'
+  - section_id: sec-gtm-launch-timeline
+    section_name: 'Product launch plan timeline'
+    section_archetype: timeline-band
+    parent_slide_archetype: recommendation
+    relative_position: 'right two-thirds (upper)'
+    section_purpose: 'Sequence the 4 execution phases of the GTM launch with target date ranges.'
+    expected_content_type: '4 dated pin-marker stages (Aug-Sep, Oct-Dec, Jan, Feb-Mar) connected by a curved dashed path, each with a boxed description callout'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Curved dashed connector path (not a straight axis) linking pin markers is a distinct timeline treatment from p003''s straight chevron journey stages — worth tracking as a family variant.'
+      - '"Product Launch Plan" vertical black rail label on the far right edge acts as this band''s zone header, echoing blk.section-header-chip.001''s "vertical color rail with rotated label" variant.'
+  - section_id: sec-communication-strategy
+    section_name: 'Pre/During/Post launch communication channels'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right two-thirds (center)'
+    section_purpose: 'Enumerate the communication channels planned for each launch stage.'
+    expected_content_type: '3 column headers (Pre Launch / During Launch / Post Launch) each with 2 icon+label items'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '"Communication Strategy" vertical black rail label on the far right edge headers this band, matching the pattern used for sec-gtm-launch-timeline.'
+  - section_id: sec-now-next-later-roadmap
+    section_name: 'Now-Next-Later prioritization roadmap'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right two-thirds (lower-left)'
+    section_purpose: 'Sequence all 13 features into Now/Next/Later delivery bands by relative priority.'
+    expected_content_type: '3 concentric quarter-arc bands (Now/Next/Later) with colored (red/yellow/green), numbered feature chips positioned across them'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'A concentric-arc roadmap, not a quadrant grid — distinct from the 2x2 matrix in the adjacent panel; no existing block schema matches this arc-band form.'
+      - 'Gold vertical rail label "Now-Next-Later Roadmap" on the far left of this sub-panel headers it, matching the rail-label convention used across the right column.'
+  - section_id: sec-effort-impact-matrix
+    section_name: 'Effort vs Impact prioritization plot'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right two-thirds (lower-right)'
+    section_purpose: 'Position all 13 features spatially by effort and impact to argue which combine low effort with high impact.'
+    expected_content_type: 'two-axis plot (Effort vertical, Impact horizontal) with purple dot markers for most features and colored labeled boxes (green = recommended) for the standout items (4, 9, 13)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.two-by-two-matrix.001
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Genuine two-independent-axis positioning plot (Effort vs Impact) with 13 plotted items — matches blk.two-by-two-matrix.001''s "plotted variant" purpose, though this instance omits drawn quadrant-dividing cross-lines (continuous scatter rather than 4 bounded quadrant rects).'
+      - 'Black vertical rail label "Effort Vs Impact" on the far right edge headers this sub-panel.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 5-segment chevron nav (active "Solution Prioritization") + WINZO logo right | left two-thirds: purple "Prioritisation" header over a 13-row RICE/MoSCoW table with a left-edge gold/black category rail; footer recommendation line + RICE formula | right two-thirds: purple "GTM Strategy" header over 4 stacked horizontal bands, each right-edge-labeled by a vertical rail chip — Product Launch Plan (curved pin-marker timeline) / Communication Strategy (3x2 icon-label grid) / Now-Next-Later Roadmap (concentric arc chips, left) + Effort Vs Impact (scatter plot, right), the last two side by side | bottom-right corner: small red house-shaped page-number badge ("4")'
+  reading_flow: 'Nav strip first, then the RICE table left-to-right/top-to-bottom, then across the right column''s four stacked GTM bands top-to-bottom.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2E83', name: 'purple zone-header fill' }
+    - { hex: '#7A1F3A', name: 'maroon table header row / timeline pin fill' }
+    - { hex: '#EDE0F5', name: 'lavender table body-row fill' }
+    - { hex: '#3FA34D', name: 'green top-priority circle highlight and recommended-item boxes' }
+    - { hex: '#C99A2E', name: 'gold category-rail fill' }
+  font_tendencies: 'Bold white sans-serif on purple/maroon headers; regular sans for table body text; small bold red date labels on the GTM timeline (Aug-Sep, Oct-Dec, Jan, Feb-Mar) as the only colored text accents.'
+  spacing_rhythm: 'Dense tabular-and-diagram grid split roughly 55/45 between the RICE table and the 4-band GTM column; minimal padding, thin rule lines separating bands.'
+  icon_style: 'Small flat black/white line icons for communication channels (envelope, phone+bell, social icons, document, app-store icon, chat bubbles) and a checklist+pointing-hand icon in the table footer; solid maroon pin-drop markers on the launch timeline.'
+  chart_treatments: 'One two-axis scatter plot (Effort vs Impact) with plain dot + labeled-box markers; one concentric quarter-arc "roadmap" diagram with colored numbered chips — no bar/line/pie charts on this slide.'
+candidate_block_schemas:
+  - 'Curved dashed timeline connecting 4 dated pin-drop markers, each paired with a boxed phase-description callout.'
+  - 'Concentric quarter-arc Now/Next/Later roadmap with colored, numbered feature chips positioned across the bands.'
+  - 'Vertical black/gold rail label on the right edge of a sub-panel, rotated text, functioning as that panel''s zone header — a rail variant of the section-header-chip already seen as a corner badge.'
+family_hints:
+  - 'Vertical rail-label headers (Product Launch Plan / Communication Strategy / Now-Next-Later Roadmap / Effort Vs Impact) recur 4 times on this single slide as this deck''s right-column header convention — a strong, consistent family trait distinct from the horizontal purple pillar headers used elsewhere in the deck.'
+  - 'Green circle/box highlighting for "recommended" or "top" items recurs across both the RICE table and the Effort-vs-Impact plot — a consistent semantic color (green = recommended) worth carrying into shared tokens.'
+quality_flags:
+  - 'watermark-present-not-design-signal: diagonal grey/blue "CrackTank" distributor watermark crosses the center of this render; excluded from palette tokens and not recorded as a section.'
+  - 'block-evidence-linked: sec-effort-impact-matrix is genuine two-axis positioning-plot evidence for blk.two-by-two-matrix.001, which previously had zero corpus occurrences — flagged for orchestrator as new grounding evidence (variant lacks drawn quadrant lines, note the caveat when scoring).'

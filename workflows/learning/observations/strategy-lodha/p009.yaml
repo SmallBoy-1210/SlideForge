@@ -1,0 +1,76 @@
+observation_id: obs.strategy-lodha.p009
+source_id: src.strategy-lodha
+page: 9
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.65
+  secondary_archetype: implementation
+  rationale: 'Pass-1 classified this page primary=implementation (citing the Gantt-style
+    timeline) with secondary=recommendation. Render-verified: the slide has no key-message
+    banner or claim sentence at all -- it opens directly with a "MAGNETS" header
+    over six flagship-amenity panels (Waterfront Living, Golf Course & Country Club,
+    Wellness Retreat, Technology Hub, Luxury Lifestyle Center, Sports & Adventure
+    Zone), which occupy roughly 80% of the canvas and continue the product recommendation
+    begun on p8 (still under the PRODUCT STRATEGY tab). The High Level Development
+    Plan Gantt chart is a smaller supporting band at the bottom. Because the amenity/magnet
+    content is both larger and argumentatively primary (what to build), reclassified
+    primary=recommendation, secondary=implementation (when to build it). Confidence
+    held at 0.65 because there is no headline claim to anchor the primary/secondary
+    split with certainty -- escalating for orchestrator review.'
+  escalation_reason: 'Confidence 0.65 (below 0.70) on a page with no key-message-banner
+    to confirm primary intent, and a primary/secondary flip versus pass-1.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with PRODUCT STRATEGY active (continued from p8).'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-magnets-grid
+    section_name: 'Magnets (flagship amenities)'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (2-row x 3-col grid)'
+    section_purpose: 'Recommend six flagship community amenities intended to differentiate the development, each with a short concept description and reference image.'
+    expected_content_type: '6 panels, each icon-labeled amenity list + 1-2 sentence description + reference photo'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.icon-label-list.001, blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Whole grid sits inside one large dashed-border outer frame with a single "MAGNETS" gold header chip, containing 6 sub-groups rather than 6 separate cards.'
+  - section_id: sec-development-gantt
+    section_name: 'High Level Development Plan'
+    section_archetype: timeline-band
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Show the construction schedule for 5 workstreams across Year 1-2, quarter by quarter.'
+    expected_content_type: '5 task rows x 8 quarter columns, colored bar per phase'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.colored-cell-gantt.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pastel-colored contiguous bar per workstream row (gold/gray/pink/green/light-gray), spanning only the quarters that workstream is active -- a close match to the colored-cell-gantt block''s "native-table Gantt substitute" convention, here rendered as colored bars rather than shaded table cells but serving the identical purpose.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip. A large dashed outer frame below it holds the MAGNETS header and a 2-row x 3-col grid of amenity panels (Waterfront Living / Golf Course & Country Club / Wellness Retreat & Nature Park on row 1; Technology & Innovation Hub / Luxury Lifestyle Community Center / Sports & Adventure Zone on row 2), each with icon-labeled sub-items, a short description, and a reference photo. Bottom band: HIGH LEVEL DEVELOPMENT PLAN Gantt-style bar chart with an assumption note to its left.'
+  reading_flow: 'Left-to-right, top-to-bottom across the 6 magnet panels, then down to the development-plan bar chart at the bottom.'
+  density: dense
+token_readings:
+  dominant_colors: ['#A9822E gold header chip and outer dashed border', '#1A1A1A charcoal text', '#D98A8A pink Gantt bar (Common area & amenities)', '#8FBF8F green Gantt bar (Green/open spaces)']
+  fonts: 'Bold sans-serif for the MAGNETS header and 6 amenity-category subheadings; regular sans-serif for descriptions.'
+  spacing_rhythm: 'Even 3-column, 2-row grid for the amenity panels; the Gantt band below uses a tighter quarter-by-quarter column grid.'
+  icon_style: 'Small flat colored text labels function as category tags (no icon glyphs); photographic reference images (lake, golf course, wellness pavilion, etc.) illustrate each amenity.'
+  chart_treatments: 'Bar-style Gantt chart with solid pastel fills, one color per workstream, no gridlines beyond the quarter column headers.'
+candidate_block_schemas: []
+family_hints:
+  - 'Third within-deck occurrence of the gold-header-chip + dashed-outer-frame container pattern, here wrapping a 6-panel sub-grid rather than a single card.'
+quality_flags: [sections-uncertain]

@@ -1,0 +1,61 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p001'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook deck opener with sparse content, a large display headline, the Asian Paints logo paired with a ''Canvas 2022'' event badge, and no substantive argument. Purple-to-black gradient background with a decorative hero illustration of 3D icon-cubes, network nodes, light-trail glows, and a translucent reaching hand. Verified against render: matches original pass-1 description closely.'
+sections:
+  - section_id: 'sec-logo-strip'
+    section_name: 'Asian Paints Canvas 2022 logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left'
+    section_purpose: 'Establishes brand identity and names the competition/event (''Canvas 2022'') before any argument begins.'
+    expected_content_type: 'stacked logo wordmark with an accent-colored event-year badge'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Logo lockup always anchors the top-left on cover slides in this deck.'
+  - section_id: 'sec-slide-title'
+    section_name: 'Deck tagline headline'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-third, vertically centered'
+    section_purpose: 'States the creative theme/tagline of the competition (''Stroke your way through endless possibilities'') that frames the whole deck.'
+    expected_content_type: 'two-line display headline in a casual/marker-style display font'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Abstract innovation collage'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'right two-thirds, full-bleed background'
+    section_purpose: 'Sets an innovative, tech-forward tone via decorative 3D icon-cubes, network nodes, and a reaching hand; carries no data or argument.'
+    expected_content_type: 'decorative 3D illustration collage with embedded pictogram icons'
+    visual_priority: 1
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Purely decorative — no labels or data; do not extract as evidence.'
+layout:
+  canvas_aspect: '16:9 widescreen (~1.78:1)'
+  zone_map: 'top-left: logo lockup; left-middle third: two-line headline; right two-thirds + full background: dark gradient hero illustration (floating 3D cubes, network nodes, light-trail glows, translucent hand reaching from bottom-right)'
+  reading_flow: 'top-left logo, then headline directly below it, then eye drawn rightward/downward into the glowing illustration and reaching hand'
+  density: 'sparse'
+token_readings:
+  dominant_colors: 'deep purple-to-near-black gradient background (approx #3B1F5C to #1A0F2E); accent orange cubes (approx #F7941D); magenta/pink glow streaks (approx #E91E8C); white headline and logo text'
+  fonts: 'rounded, casual marker/brush-style display font for the headline; custom bold wordmark for the logo; no serif use'
+  spacing_rhythm: 'generous negative space, left third text-heavy, right two-thirds visual-heavy — strongly asymmetric'
+  icon_style: '3D isometric cube icons with embedded flat line-icon glyphs (bar chart, person, gear, lightbulb, house) on cube faces; thin white constellation-dot network lines connecting the cubes'
+  chart_treatments: 'none — the small bar-chart glyph is a decorative icon on a cube face, not a real chart'
+candidate_block_schemas:
+  - 'isometric icon-cube (colored cube face with an embedded pictogram), repeated ~5 times'
+  - 'logo + program-year badge lockup (wordmark plus an accent-colored pill badge)'
+family_hints:
+  - 'Dark gradient hero cover with glow/particle effects marks a distinct ''digital-innovation cover'' visual family, contrasted with the light/white content-slide family used from p003 onward.'
+  - 'Casual script-style headline font is unique to this cover slide relative to the Arial/Calibri-like body sans used on content slides — likely a cover-only type treatment.'
+quality_flags: []

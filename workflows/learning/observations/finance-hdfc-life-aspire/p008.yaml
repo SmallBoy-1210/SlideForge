@@ -1,0 +1,107 @@
+observation_id: obs.finance-hdfc-life-aspire.p008
+source_id: src.finance-hdfc-life-aspire
+page: 8
+slide_archetype: recommendation
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  secondary_archetype: solution-overview
+  rationale: 'Titled ''Proposed Solutions: Channel Wise Distribution''. Visual check confirms a 2x2 grid of dashed-border panels: a channel-mix chart (top-left) justifying Bancassurance as the priority channel, then three parallel channel-strategy panels - Bancassurance Strategy (top-right, itself split into Cross-Bundling and Platform/Payment-based tactics), Direct-Digital Sales Strategy (bottom-left), and Agency & Brokers Strategy (bottom-right). Corrected from the stored pass-1 wording, which listed ''Cross-Bundling'' as a fourth, separate strategy bundle alongside Bancassurance - on the render, Cross-Bundling is a labeled sub-section inside the Bancassurance panel, not a peer panel. Primary purpose remains stating what should be done per channel, so recommendation (with solution-overview as secondary, since each panel pitches concrete new offerings) still holds.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Proposed Solutions header'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Names the slide''s topic: proposed solutions organized by distribution channel.'
+    expected_content_type: 'bold blue header text with HDFC Life logo top-right and a dashed rule beneath'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-channel-mix-chart
+    section_name: 'HDFC Life channel mix chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left quadrant'
+    section_purpose: 'Shows the current channel-mix trend (FY2022-2024) to justify why Bancassurance is the priority channel for the proposed strategies.'
+    expected_content_type: '100%-stacked bar chart, 3 years x 4 channels (Bancassurance/Direct/Agency/Brokers) with percentage labels'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-channel-mix-callout
+    section_name: 'Bancassurance-emerging callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: recommendation
+    relative_position: 'overlapping sec-channel-mix-chart, right edge near the FY2024 bar'
+    section_purpose: 'Calls out that Bancassurance is emerging as the major segment, motivating the channel-wise strategies below.'
+    expected_content_type: 'green rounded speech-bubble with a leader line pointing at the FY2024 Bancassurance segment'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-bancassurance-panel
+    section_name: 'Bancassurance Strategy panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'top-right quadrant'
+    section_purpose: 'States the proposed Bancassurance channel strategy, split into cross-bundling, platform-based, and payment-based tactics.'
+    expected_content_type: 'pill-labeled dashed panel containing two sub-columns: Cross-Bundling Strategies (3 icon + bold-title + caption items) and Platform-based/Payment-based strategies (3 icon + bold-title + caption items)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'One of three parallel channel-strategy panels on this slide; its two internal sub-columns share the same icon+bold-title+caption item pattern as the other panels, just regrouped under two labeled sub-headers instead of one.'
+  - section_id: sec-direct-digital-panel
+    section_name: 'Direct-Digital Sales Strategy panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left quadrant'
+    section_purpose: 'States the proposed Direct-Digital Sales channel strategy via third-party platform partnerships.'
+    expected_content_type: 'pill-labeled dashed panel with 3 icon/logo + bold-title + caption items (Partnership with Insurance Advisors, Investor Education Initiatives, Insurance as an investment instrument), each citing named platforms (Ditto, Zerodha Varsity, moneycontrol, ET Money)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-agency-brokers-panel
+    section_name: 'Agency & Brokers Strategy panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-right quadrant'
+    section_purpose: 'States the proposed Agency & Brokers channel strategy via partner-platform distribution.'
+    expected_content_type: 'pill-labeled dashed panel with 3 icon + bold-title + caption items (Product Sales through Equity Brokers, Partnership with Diagnostics Platforms, Group Corporate Policies)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-footnote
+    section_name: 'Source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left corner'
+    section_purpose: 'Cites the data source for the channel-mix chart.'
+    expected_content_type: 'tiny italic ''Source(s): ...'' line'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: title + logo. Body is a 2x2 grid of dashed-border panels: top-left = channel-mix chart with green callout; top-right = Bancassurance Strategy panel (2 sub-columns); bottom-left = Direct-Digital Sales Strategy panel; bottom-right = Agency & Brokers Strategy panel. Tiny source line bottom-left corner.'
+  reading_flow: 'Top-to-bottom title first, then left-to-right / top-to-bottom across the 2x2 grid (chart -> Bancassurance -> Direct-Digital -> Agency & Brokers), consistent with reading order of a 4-quadrant layout.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (title, panel body text)'
+    - '#3D5A99 (solid-blue panel-header banners: Bancassurance Strategy, Agency & Brokers Strategy)'
+    - '#D9D9D9 (light-gray pill labels: HDFC Life''s Channel Mix, Direct-Digital Sales Strategy)'
+    - '#6FBF73 / #DCEFDC (green callout bubble)'
+    - '#0F6FB0 to #C9E3F2 (four-shade blue gradient in the stacked bar chart)'
+  fonts: 'Sans-serif throughout; bold blue slide title; bold dark-blue sub-headings (Cross-Bundling Strategies, Platform-based strategies, etc.); bold-lead-in phrase followed by regular-weight description text within each bullet, matching the deck-wide bullet convention.'
+  spacing: '2x2 grid of dashed-bordered rectangular panels with generous internal padding; each panel carries a rounded-pill or solid-bar title label straddling or sitting atop its border; icon + text rows stacked with consistent vertical rhythm within each panel.'
+  icon_style: 'Flat, simple, colorful icons - one per strategy item (credit cards, loan/money bag, coin jar, person+document for e-KYC, zero-percent hand, wallet/phone for payment aggregators, chart/monitor for equity brokers, clipboard+magnifier for diagnostics, people-group for corporate policies) plus a few third-party brand logos (Ditto, moneycontrol, ET Money) - consistent with the flat-icon convention noted on p7.'
+  chart_treatment: '100%-stacked bar chart (FY2022-FY2024) with inline percentage labels and a green speech-bubble annotation - same chart-plus-callout pattern used on p4 (ULIP share) and p7 (positioning map).'
+candidate_block_schemas:
+  - 'Dashed-border rounded-rectangle panel with an overlapping pill-shaped or solid-bar title label straddling the top edge - the deck''s primary ''strategy panel'' container, reused for all three channel-strategy zones on this slide.'
+  - 'Icon + bold-title + 1-2 line description row, stacked repeatably within a panel (3 rows per panel here) - the core repeatable content block across the Bancassurance/Direct-Digital/Agency panels.'
+  - '100%-stacked bar chart with a callout speech-bubble annotation pointing at a specific series - same chart+annotation pattern as p7''s positioning-map callout and p4''s ULIP-share callout.'
+family_hints:
+  - 'Dashed blue border + overlapping pill/bar title label is a panel-container treatment not seen on earlier pages (p2/p5/p7 used solid header bars only) - likely marks a distinct ''solutions grid'' sub-family within this deck, continued on p9-p10.'
+  - 'Green annotation-bubble color is again used for a positive/growth callout (Bancassurance emerging as major segment), consistent with p4 and p7.'
+quality_flags:
+  - pass1-content-mismatch-corrected

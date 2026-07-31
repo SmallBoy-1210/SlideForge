@@ -1,0 +1,61 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p012
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 12
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: sonnet-pass2
+  rationale: 'Rebuilt from the actual render for this filename (the record previously stored here described content belonging to render p013.png, the Appendix reference list). Content: "THANK YOU!" plus "We are open to Questions now :)" on an otherwise empty canvas - textbook deck closer with recap-free thank-you phrasing and an implicit Q&A prompt. Classification agrees with the original pass-1 read, only the page assignment was wrong.'
+coarse_sections: []
+sections:
+  - section_id: sec-logo-header
+    section_name: 'Sponsor logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top-right corner'
+    section_purpose: 'Retain sponsor branding on the closing slide'
+    expected_content_type: 'single small logo mark'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-thankyou-message
+    section_name: 'Thank you statement'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'center-left'
+    section_purpose: 'Deliver the deck''s final sign-off statement'
+    expected_content_type: 'one large bold headline ("THANK YOU!")'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-questions-prompt
+    section_name: 'Q&A invitation'
+    section_archetype: next-step-callout
+    parent_slide_archetype: conclusion
+    relative_position: 'center-left, below headline'
+    section_purpose: 'Invite the audience into the next forward action (live Q&A)'
+    expected_content_type: 'one short bold subline'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'thin purple accent bar at the very top; small sponsor logo top-right; center-left: bold "THANK YOU!" headline with a shorter Q&A subline beneath it; thin orange accent bar at the very bottom; otherwise empty white canvas'
+  reading_flow: 'eye drawn directly to the center-left bold headline, then down to the shorter subline'
+  density: sparse
+token_readings:
+  dominant_colors: ['#ffffff white canvas', '#5c2d91 purple top accent bar', '#e8a94a orange bottom accent bar', '#000000 black bold text']
+  background_treatment: 'plain white canvas with only thin top/bottom accent bars - no full-bleed gradient or texture'
+  font_tendencies: 'large bold black sans-serif headline; smaller bold sans-serif subline'
+  spacing_rhythm: 'extremely sparse, single focal statement with no competing elements'
+  icon_style: 'none'
+  chart_treatments: 'not applicable'
+candidate_block_schemas: []
+family_hints:
+  - 'this closer does NOT reuse the rich full-bleed purple-gradient/faceted-triangle treatment from p001''s title slide (split-band-bookend variant) - here the background is plain white with only thin accent bars, meaning this deck does not follow the "one bookend template reused for title/divider/closer" convention documented for other decks; worth flagging at synthesis so the family spec does not assume bookend reuse for this source'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'page-shift-corrected'

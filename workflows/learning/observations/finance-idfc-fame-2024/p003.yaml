@@ -1,0 +1,124 @@
+observation_id: obs.finance-idfc-fame-2024.p003
+source_id: src.finance-idfc-fame-2024
+page: 3
+slide_archetype: solution-overview
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  rationale: 'Presents "Big Idea 1" as unified payment solution with market context, product mockups showing app flow, and implementation method. Primary purpose is introducing the solution concept.'
+sections:
+  - section_id: sec-header
+    section_name: 'Page header'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band'
+    section_purpose: 'Name the solution concept being introduced (Big Idea 1)'
+    expected_content_type: 'FASTag logo (left) + bold maroon title naming the idea + FAME logo (right)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Titles of this form ("BIG IDEA <n>: <name>") recur on p003-p008; they name/label the concept rather than assert a persuasive claim sentence, so classified as slide-title rather than key-message-banner'
+  - section_id: sec-fuel-industry-context
+    section_name: 'Retail fuel industry market context'
+    section_archetype: chart-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (top)'
+    section_purpose: 'Establish the addressable fuel-retail market and its concentration'
+    expected_content_type: 'pie chart (market share by brand) + 3 supporting bullet points'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-ev-growth
+    section_name: 'EV vehicle and charging station growth'
+    section_archetype: chart-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (mid)'
+    section_purpose: 'Show the growth trajectory of the adjacent EV market as future context for the solution'
+    expected_content_type: 'column chart (2018-2023) + supporting paragraph + cited source line'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-parking-context
+    section_name: 'Parking station opportunity'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (bottom)'
+    section_purpose: 'Identify parking stations as a high-potential use case for the payment method'
+    expected_content_type: '3-cell table row (mall/retail/airport) + 2 numbered bullet points'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-payment-process-mockup
+    section_name: 'Interoperable unified payment process app flow'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-column'
+    section_purpose: 'Demonstrate the proposed in-app fuel-payment flow step by step'
+    expected_content_type: '2 phone-frame screenshots side by side with 4 numbered circular callouts, each callout captioned below in a numbered list'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Numbered red circle badges (1-4) sit on the screenshots and are echoed by matching numbered captions below, tying UI elements to explanatory text'
+  - section_id: sec-method1-flow
+    section_name: 'Method 1: Instant Pay (offline) mechanism'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (top)'
+    section_purpose: 'Explain the offline instant-pay verification mechanism and its branch logic'
+    expected_content_type: 'vertical flowchart of process steps ending in a not-found/found branch to Method 1 / Method 2'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-where-used-advantages
+    section_name: 'Use cases and advantages of instant payment'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (bottom)'
+    section_purpose: 'Justify where the mechanism applies and why it is beneficial'
+    expected_content_type: 'two bulleted lists under sub-headers ("Where will this be used?", "Advantages of instant payment")'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-footer
+    section_name: 'Team/institution footer'
+    section_archetype: team-attribution
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck branding footer'
+    expected_content_type: 'maroon bar with team name (left) and institution (right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: FASTag logo, title "BIG IDEA 1: Fuel Payment Simplified with Interoperable Unified Payment", FAME logo
+    left-third: Retail Fuel Industry (pie chart) -> EV vehicle & Charging stations (bar chart) -> Parking Stations table, stacked, dashed maroon divider to the right
+    center-column: Interoperable Unified Payment Process - two phone mockups with numbered callouts, numbered caption row below
+    right-third: Method 1: Instant Pay (Offline) flowchart, "Where will this be used?" and "Advantages" bullet lists below
+    bottom-strip: team/institution footer bar
+  reading_flow: 'title -> left column top-to-bottom (fuel industry -> EV growth -> parking) in parallel with center phone mockups (numbered 1-4) -> right column flowchart -> use-cases/advantages'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#8C1D2B', name: 'deep maroon-red', usage: 'section header bars, title text, callout numbering circles' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'page and phone-mockup background' }
+    - { hex: '#F58220', name: 'brand orange', usage: 'pie chart segment, FASTag brand references' }
+    - { hex: '#1A1A1A', name: 'near-black', usage: 'phone UI chrome, body text' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'bold maroon section headers vs. regular body text; phone-mockup UI text mimics a real app''s condensed sans-serif'
+    notes: 'numbered captions use a bold red circular badge matching the callout badges on the phone screenshots'
+  spacing_rhythm: '3-column grid with dashed maroon vertical dividers; phone mockups centered with generous whitespace around them'
+  icon_style: 'flat colorful icons in the left column (pie/bar charts); realistic app-chrome UI icons within the phone mockups; simple line-drawn flowchart boxes/arrows on the right'
+  chart_treatments: 'pie chart with direct percentage labels; column chart with value labels above each bar and a cited source line beneath'
+candidate_block_schemas:
+  - 'twin-phone product-mockup with numbered red circular callout badges and a matching numbered caption row underneath'
+  - 'vertical flowchart with a binary branch (not-found / found) resolving to two named methods'
+  - 'maroon header-bar + white content-panel card, consistent with p002'
+family_hints:
+  - 'maroon header-bar card treatment matches p002, confirming a deck-wide family signature'
+  - 'FASTag + FAME dual-logo header band recurs on every "Big Idea" page (p003-p008)'
+  - 'numbered red circular badge device used to link UI screenshots to explanatory captions - likely a reusable block across the deck''s product-mockup sections'

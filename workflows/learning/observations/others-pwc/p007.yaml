@@ -1,0 +1,108 @@
+observation_id: 'obs.others-pwc.p007'
+source_id: 'src.others-pwc'
+page: 7
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.82
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: continues the pp.4-6 template. Red banner emphasises simulation & design AI capabilities; left ''Key Insights'' block outlines 3 AI-powered use cases (case-packing visual quality, genetic engineering, custom packaging); right ''Domain in Focus: Sustainable Packing'' scopes the domain with radar chart and text; bottom row of 5 connected case-study nodes (Optioryx, SimPro, Indigo Ag, Gingko Bioworks) proves the value. Classification confirmed unchanged.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'top-left: evidence-block'
+  - 'top-right: framework-diagram-zone'
+  - 'bottom: stat-cluster'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Solution-pitch headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States simulation and design AI''s role in sustainable outcomes.'
+    expected_content_type: 'Single-line bold claim on red background'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-key-insights'
+    section_name: 'Key insights for simulation & design'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-column (upper)'
+    section_purpose: 'Explains 3 use cases (visual quality inspection, genetic/microbial engineering, custom packaging design).'
+    expected_content_type: '1 header + 3 stacked bold-lead-in text boxes'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-case-studies'
+    section_name: 'AI value-addition case studies'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-column (lower)'
+    section_purpose: 'Proves the domain claim with named-company case studies (Smurfit Kappa, SimaPro, Indigo Ag, Gingko Bioworks).'
+    expected_content_type: '1 header + connected circle icon nodes (numbered 01-05, one node visually unlabeled/decorative), each with heading, icon, and short company example'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Node 03 (''Data Gaps in Modelling'') on this instance carries no separate icon heading beyond its number in the render -- treat as a minor authoring gap in the source deck, not an extraction defect.'
+  - section_id: 'sec-radar-chart'
+    section_name: 'Domain evolution radar chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (upper)'
+    section_purpose: 'Plots the domain (Sustainable Packing) on 5 evaluation axes.'
+    expected_content_type: 'Pentagon radar/spider chart, 0-10 scale, single data polygon'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-domain-description'
+    section_name: 'Domain description paragraph'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (middle)'
+    section_purpose: 'Describes sustainable materials & packaging and AI''s role in it.'
+    expected_content_type: 'Grey box, 1 justified paragraph'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-metric-table'
+    section_name: 'Domain metrics of interest'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (lower)'
+    section_purpose: 'Summarises quick facts about the domain research scope.'
+    expected_content_type: '2-column x 3-row table: Companies Analysed, Average Investment, Reference example'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-footnote'
+    section_name: 'Metric disclosure footnote'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Discloses that investment figures only reflect companies with disclosed data.'
+    expected_content_type: 'Small italic asterisked note'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Identical template to pp.4-6.'
+  reading_flow: 'Banner -> left insights -> right domain scoping -> left case-study proof row.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#C00000 (red banner)'
+    - '#4472C4 (blue section headers)'
+    - '#EDEDED (grey insight/description boxes)'
+    - 'orange-to-magenta gradient across the 5 circle case-study nodes'
+  fonts:
+    - 'Sans-serif; bold lead-in phrases, regular continuing body text'
+  spacing_rhythm: 'Same rhythm as pp.4-6.'
+  icon_style: 'Flat white line icons in filled circles connected by a curved ribbon.'
+  chart_treatments: 'Radar/spider chart identical structure to pp.4-6.'
+candidate_block_schemas:
+  - 'Same ''Domain in Focus'' right-rail block, content swapped for Sustainable Packing.'
+  - 'Circle-node case-study ribbon (5 repeats), closing out the pp.4-7 template family.'
+family_hints:
+  - 'Final instance of the pp.4-7 recurring template family -- 4 consecutive pages share an identical structural spec with only text/data/icon swaps, a strong candidate for a single parametrised family entry.'
+quality_flags: []

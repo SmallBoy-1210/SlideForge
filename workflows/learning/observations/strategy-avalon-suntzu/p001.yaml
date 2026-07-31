@@ -1,0 +1,76 @@
+observation_id: obs.strategy-avalon-suntzu.p001
+source_id: src.strategy-avalon-suntzu
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Textbook title slide: stacked display wordmark "SUN TZU" with a dragon glyph, subtitle "Case 3 - LIFE GUARD", team attribution "The Luminaries, IIM Lucknow", institution + sponsor logos in the top corners, full-bleed stethoscope photograph. Sparse content, no body argument, large display text.'
+sections:
+  - section_id: sec-hero-photo
+    section_name: 'Stethoscope hero photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'left-half'
+    section_purpose: 'Set a healthcare/medical-device tone through a product photograph rather than carrying any data or argument.'
+    expected_content_type: 'full-bleed lifestyle/product photograph'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Purely thematic image; no captions, labels, or callouts are layered onto it.'
+  - section_id: sec-title-wordmark
+    section_name: 'Case title wordmark'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center-right'
+    section_purpose: 'Announce the case competition round and case name as the deck''s cover identity.'
+    expected_content_type: 'stacked display wordmark ("SUN TZU") + dragon glyph + case subtitle ("Case 3 - Life Guard")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+  - section_id: sec-team-attribution
+    section_name: 'Team and institution credit'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-right'
+    section_purpose: 'Credit the presenting team and its institution beneath the case title.'
+    expected_content_type: 'team name + institution, one line, serif type'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-logo-strip
+    section_name: 'Institution and sponsor logo pair'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top corners (top-left + top-right)'
+    section_purpose: 'Brand the submission with the institution crest and the competition/consulting-sponsor wordmark.'
+    expected_content_type: 'two small logo marks, one per top corner'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+      - blk.split-band-bookend.001
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Left half: full-bleed cyan-background stethoscope photograph. Right half, stacked top-to-bottom: dragon glyph, "SUN TZU" display wordmark, "Case 3 - LIFE GUARD" subtitle, "The Luminaries, IIM Lucknow" credit line. Institution crest top-left corner, sponsor wordmark top-right corner.'
+  reading_flow: 'Photograph draws the eye first via color contrast against the flat cyan background, then the oversized red wordmark, then the subtitle and team credit line beneath it.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#8FD3E8 (cyan-blue full-bleed background)'
+    - '#CC1F2C (red display wordmark, dragon glyph, and sponsor wordmark accent)'
+    - '#111111 (black body/credit text)'
+  font_tendencies: 'Bold stencil/slab-style display face for the "SUN TZU" wordmark; serif type for the case subtitle and team credit line. No sans-serif appears on this slide (interior pages switch to sans-serif).'
+  spacing_rhythm: 'Generous whitespace; single right-aligned text column stacked with wide vertical gaps between wordmark, subtitle, and credit line.'
+  icon_style: 'Single red dragon emblem above the wordmark; institutional crest and sponsor wordmark are the only other marks.'
+  chart_treatments: 'None on this slide.'
+candidate_block_schemas:
+  - 'Full-bleed thematic photo + stacked display wordmark + subtitle + team credit line + corner logo pair - matches blk.split-band-bookend.001 anatomy closely (title-register template).'
+family_hints:
+  - 'Red-on-cyan brand palette established here recurs as the deck''s section-header red on interior pages.'
+  - 'Serif type is reserved for this cover slide only; interior content pages use sans-serif throughout.'
+quality_flags: []

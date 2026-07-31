@@ -1,0 +1,126 @@
+observation_id: obs.strategy-kotak.p004
+source_id: src.strategy-kotak
+page: 4
+slide_archetype: process
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Verified against render. Slide introduces the chevron-nav journey band (Awareness/Exploration/Decision/Experience — first appearance in the deck) and a dense mechanism diagram: user fills a simplified form, an AI engine underwrites and ranks top-3 suggestions, a feedback loop refines results, one-click agent connect routes to a nearby agent, and a swimlane below shows the actual multi-step customer flow across digital and agent-driven channels in parallel. This explains HOW the strategy works end-to-end, matching process; the solution (phygital AI-assisted journey) is named/pitched at the same time, so solution-overview is a genuine secondary. Confidence held at pass-1''s 0.70, nudged to 0.72 after confirming the mechanism (not just the pitch) dominates the canvas.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Strategy claim line'
+    section_archetype: key-message-banner
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'States the overall AI/phygital strategy this and the following journey-stage slides will unpack.'
+    expected_content_type: 'one long claim sentence with inline red-bold emphasis'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-chevron-nav
+    section_name: 'Customer-journey stage nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: 'top-band (qualifier: below key message)'
+    section_purpose: 'Orients the reader within the 4-stage customer journey (Awareness/Exploration/Decision/Experience) that recurs across pages 4-7.'
+    expected_content_type: '4-segment chevron strip, one segment per journey stage'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    section_specific_rules:
+      - 'Which segment is visually ''active'' could not be confirmed with confidence — pervasive text-overlap in the source rendering obscures the highlight state across pages 4-7; treat active-index reading as low-confidence until a cleaner source is available.'
+  - section_id: sec-stage-captions
+    section_name: 'Journey-stage descriptions'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: 'top-band (qualifier: below chevron nav)'
+    section_purpose: 'Gives a one-line explanation of what happens at each of the 4 journey stages.'
+    expected_content_type: '4 short paragraphs, one per stage'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-ai-flow
+    section_name: 'AI-assisted decision/underwriting flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'center'
+    section_purpose: 'Shows the mechanism by which a customer''s form fill becomes an AI-ranked top-3 suggestion, feeds a feedback loop, and connects to an agent.'
+    expected_content_type: 'flowchart: person icon -> form -> decision diamond -> outputs, with a feedback-loop arrow and a Gen-AI copilot node'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-post-sale-grid
+    section_name: 'AI-enhanced post-sale services grid'
+    section_archetype: evidence-block
+    parent_slide_archetype: process
+    relative_position: 'right-third'
+    section_purpose: 'Catalogs the AI-assisted digital, financial, and policy services available post-sale.'
+    expected_content_type: '3 stacked mini-tables of service label + category, plus 2 lower tags (Usage Based, Pay As You Insurance)'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-channel-swimlane
+    section_name: 'Digital vs agent-driven onboarding swimlane'
+    section_archetype: workstream-lane
+    parent_slide_archetype: process
+    relative_position: 'bottom-strip (left half)'
+    section_purpose: 'Shows the same 4-step onboarding sequence (pre-requisite info, enter details, make payment, upload docs) executed via a multi-point digital channel and an agent-driven channel in parallel.'
+    expected_content_type: 'left-hand ''Customer'' rail feeding into 4 pill-shaped process steps, split into a red digital-channel band and a blue agent-channel band, exiting to a ''Policy'' rail'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-quality-gauge
+    section_name: 'Portfolio-quality gauge'
+    section_archetype: chart-zone
+    parent_slide_archetype: process
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Visualizes an aggregate portfolio-quality-style score across 4 named bands (Foundation/Growth/Prime/Legacy).'
+    expected_content_type: 'semi-circular gauge chart with needle and 4 colored bands'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-cx-tagline
+    section_name: 'Refocused agent KPI tagline'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: process
+    relative_position: 'bottom-right'
+    section_purpose: 'Condenses the swimlane/gauge into a one-line takeaway about industry-leading customer experience via refocused agent KPIs.'
+    expected_content_type: 'short italic/bold phrase'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: key message + chevron nav + stage captions | center: AI flow diagram | right-third: post-sale services grid | bottom-strip: channel swimlane + gauge chart + CX tagline'
+  reading_flow: 'top claim+journey nav -> center mechanism -> right services catalog -> bottom execution swimlane + KPI gauge'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B3A6B (navy — chevron, headers, flow nodes)'
+    - '#A9CCE3 (light blue — inactive chevron segments)'
+    - '#C21F26 (red — digital-channel band, WOW/heart accents)'
+    - '#F2C230 (gold/yellow — coin icons, gauge ''Legacy'' band)'
+    - '#FFFFFF'
+  fonts: 'same navy-bold-header/red-emphasis system as p002-003; smaller body text than the diagnosis pages due to higher diagram density.'
+  spacing_rhythm: 'extremely tight — flowchart nodes, callout numbers, and swimlane chips crowd with little margin'
+  icon_style: 'flat monochrome navy/gray glyphs (person, form, phone, coins, agent) plus a hand-drawn-style ''WOW'' burst and heart icons'
+  chart_treatments: 'semi-circular gauge/dial chart with needle; small numbered blue circle badges (1-7) annotate flow steps'
+candidate_block_schemas:
+  - 'Numbered circle-badge annotations (1,2,3...) scattered over a flowchart to key a legend elsewhere on the slide — distinct micro-pattern from the icon-label-list''s own numbering.'
+  - 'Dual-channel onboarding swimlane (customer rail -> 4 pill steps split red/blue -> policy rail) recurs verbatim on p006 — strong candidate for a dedicated block once corroborated by a third occurrence.'
+family_hints:
+  - 'This page introduces the deck''s ''process-diagram'' visual family: navy/red flowchart nodes on white, distinct from the poster-style diagnosis pages (p002-003).'
+quality_flags:
+  - very-dense
+  - complex-flow
+  - source-text-overlap
+  - sections-uncertain

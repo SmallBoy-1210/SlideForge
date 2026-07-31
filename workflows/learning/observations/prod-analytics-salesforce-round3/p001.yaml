@@ -1,0 +1,96 @@
+observation_id: 'obs.prod-analytics-salesforce-round3.p001'
+source_id: 'src.prod-analytics-salesforce-round3'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: textbook title slide -- competition name, team name, three team-member headshot photos, dual institutional logos, and a branded mascot hero illustration; no body argument or evidence present. Pass-1 classification confirmed unchanged.'
+sections:
+  - section_id: 'sec-logo-strip'
+    section_name: 'IIM Lucknow / Salesforce logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Establishes the two co-branding parties behind the deck: the academic institution and the case-competition sponsor.'
+    expected_content_type: '2 logos side by side separated by a thin vertical rule'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 2 logos, separated by a thin vertical divider rule, right-aligned to the canvas edge.'
+      - 'Same corner placement recurs (Salesforce logo alone, no divider) on every subsequent content slide in this deck.'
+  - section_id: 'sec-slide-title'
+    section_name: 'Deck title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'upper-left'
+    section_purpose: 'States the name of the competition/event the deck was produced for.'
+    expected_content_type: 'two-line large bold display headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rendered in the deck''s bright accent blue, notably larger and bolder than any other text on the slide.'
+  - section_id: 'sec-team-name'
+    section_name: 'Team and institution attribution'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-left'
+    section_purpose: 'Names the presenting team and its academic affiliation, distinct from the individual member photo row below it.'
+    expected_content_type: 'team name line + smaller institution line, no portraits'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Set in navy, two size tiers: larger team name, smaller all-caps institution name directly beneath.'
+  - section_id: 'sec-team-photos'
+    section_name: 'Team member photo row'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-left'
+    section_purpose: 'Introduces the individual team members by face and name.'
+    expected_content_type: 'headshot photo + name caption, repeated in a horizontal row'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 3 cards in this instance: rounded-rectangle photo frame on a brick-texture background, bold name caption centered below each.'
+      - 'No role/title text under the names -- name only.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Dr. Astro mascot illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'right-half'
+    section_purpose: 'Sets a friendly, branded visual tone and previews the mascot character used to represent the team''s solution later in the deck.'
+    expected_content_type: 'large branded character illustration on a colored circular backdrop, with one small supporting badge icon'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Character (raccoon-doctor mascot with stethoscope) sits on a solid purple circular backdrop with small pine-tree silhouettes at its feet.'
+      - 'A small white circular badge bearing a heart-pulse icon overlaps the top-right edge of the backdrop circle.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: dual logo lockup. upper-left to center-left: two-line deck title, then team name + institution line beneath it. bottom-left: row of 3 headshot photo cards with name captions. right-half: large mascot hero illustration on a purple circular backdrop with a small badge icon. Generous white space fills the remaining canvas.'
+  reading_flow: 'Eye lands on the large blue title top-left first, drops to the team name/institution, then to the photo row at bottom-left, while the large colorful mascot illustration on the right anchors the composition as a secondary focal point throughout.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - 'title text bright blue, approx #1E88E5'
+    - 'team name / institution navy, approx #0B2C6B'
+    - 'mascot backdrop circle purple, approx #7D5BA6'
+    - 'salesforce logo blue, approx #00A1E0'
+    - 'background white'
+  font_tendencies: 'Sans-serif throughout; heavy/bold weight for title and team name, regular weight for photo-caption names -- clear weight contrast between display and label text.'
+  spacing_rhythm: 'Very generous negative space typical of a title slide; no grid lines or dividers; elements loosely left-aligned in a vertical stack with the hero illustration balancing the right side.'
+  icon_style: 'Single flat-color circular badge icon (heart + pulse line) on the mascot backdrop; otherwise no iconography on this slide.'
+  chart_treatments: 'None present.'
+candidate_block_schemas:
+  - 'headshot-photo-card: rounded-rect photo frame on a brick-texture background + bold name caption beneath, used in a horizontal row of 3.'
+  - 'dual-logo-lockup: two partner/sponsor logos separated by a thin vertical rule, top-right corner placement.'
+  - 'mascot-hero-illustration-with-badge: large branded character illustration on a colored circular backdrop with a small circular capability-badge icon overlapping its edge.'
+family_hints:
+  - 'Salesforce case-competition title-slide family: bright-blue display title + navy team-name line + photo row + branded mascot hero on the right.'
+  - 'The Dr. Astro mascot reappears in miniature inside the solution panel on p002, suggesting a single reusable character asset carried through the deck for solution branding.'
+quality_flags: []

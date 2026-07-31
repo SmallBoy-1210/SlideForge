@@ -1,0 +1,305 @@
+source_id: src.test2
+deck_token_record_id: tokens.test2
+pages_total: 14
+pages_sampled: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+sampling_note: >
+  Suggested sample (1,2,3,5,8,12) extended to all 14 pages because the known
+  funnel-palette question (p005/p006/p010) required cross-checking p004 as a
+  fourth occurrence of the same Awareness/Consideration/Conversion concept,
+  and the appendix family (p008-p014) turned out to span at least four
+  distinct visual sub-treatments (evidence-gallery, plain-table,
+  screenshot-annotation, raw-document-scan) that needed individual
+  confirmation rather than being assumed uniform.
+
+structure_split:
+  hero_photo_bookends:
+    pages: [1, 7]
+    description: >
+      Matched title/close pair: full-bleed color-washed cityscape photograph,
+      IIM Kozhikode logo top-left, circular competition/team emblem top-right,
+      bold rounded white display headline, mint/pale-teal subtitle and
+      section-label accent, circular team headshots + name captions
+      bottom-right. p007 is a near-exact template repeat of p001 minus the
+      subtitle line. Sparse density, generous whitespace - the opposite
+      register from the rest of the deck.
+  dashboard_infographic_body:
+    pages: [2, 3, 4, 5, 6]
+    description: >
+      Dense dashboard/infographic family: bold grey condensed-caps centered
+      titles, flat-color vertical rails / colored header bars labeling zones,
+      dashed-border cards and cells, donut/bar/line charts paired with bolded
+      one-line takeaways, heavy inline bold-for-emphasis body text, brand
+      platform logos (Google/Instagram/Facebook/YouTube/Amazon) used as
+      literal channel icons. Very dense, low whitespace, tight dashed-rule
+      grid.
+  appendix_family:
+    pages: [8, 9, 10, 11, 12, 13, 14]
+    description: >
+      All carry an identical dashed-outline navy "Appendix" badge top-left,
+      but otherwise split into at least 4 distinct visual sub-treatments
+      with no shared internal system: evidence-gallery (p008-p009: competitor
+      ad screenshots + teal statement banner under title), plain
+      spreadsheet-style backup table (p010), annotated product screenshots +
+      word clouds (p011), and raw unstyled document-facsimile scans of the
+      survey instrument (p012-p014, native Qualtrics-export styling retained
+      verbatim, own "Page X of 6" footers).
+
+color_system:
+  primary:
+    hex: "#1B3A6B"
+    name: navy blue
+    usage: >
+      Structural/wayfinding color - slide titles on body and appendix pages,
+      "Appendix" badge text, objective-rail label, trigger-icon fill,
+      key-figure emphasis text. Reads as the deck's institutional anchor
+      color (echoes the IIM Kozhikode logo blue) rather than a data or
+      emphasis accent.
+    seen_on: [2, 3, 6, 8, 10, 12]
+  secondary:
+    hex: "#FFFFFF"
+    name: white
+    usage: "Base canvas for every body/appendix slide; also the headline color on the two hero-photo bookend slides."
+    seen_on: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  background_strategy: >
+    Two backgrounds only: full-bleed dark-washed photography on the cover/
+    close bookends (p001, p007), and plain white canvas everywhere else
+    (body and appendix). Zone separation on white-canvas slides is done
+    entirely with colored rails, header bars, and dashed borders rather than
+    background color blocking - there is no tinted-panel background
+    convention in this deck (contrast with decks that use lavender/gray
+    panel fills for grouping).
+  accent_colors:
+    - { hex: "#1BADA6", name: teal, usage: "'Primary Research' rail label (p002), Right-Place/Time/Message gradient cards (p002), Competition-Snapshot statement banner (p008), donut chart segments - reads as a secondary institutional/brand accent alongside navy", seen_on: [2, 3, 8] }
+    - { hex: "#B9E7D2", name: mint, usage: "Subtitle and section-label text on the hero-photo bookends only (p001, p007) - a cover-specific accent not reused on body slides", seen_on: [1, 7] }
+    - { hex: "#F4A94C", name: orange/amber, usage: "Donut-chart segments, 'Metrics' header (p006), and the Awareness-phase rail on p005 - reused across slides but not tied to one fixed meaning (chart color on p002/p003, funnel-phase color on p005, section-header color on p006)", seen_on: [2, 3, 5, 6] }
+    - { hex: "#8874C9", name: purple/lavender, usage: "'Secondary Research' rail (p002, close variant #8B7FC7), the Conversion-phase rail on p005, and the entire (undifferentiated) funnel fill on p006 - another color reused across slides with drifting meaning", seen_on: [2, 5, 6] }
+    - { hex: "#D9EAD3", name: pale green, usage: "Stat-callout box fills (p002, p006), closing-note box fill (p005), and the Retargeting-phase table row on p010 - the deck's default 'positive/summary highlight' fill", seen_on: [2, 5, 6, 10] }
+    - { hex: "#FCE9A8", name: pale yellow/cream, usage: "Highlight text backgrounds (p003), Challenges/Success-Realization callout boxes (p006), Consideration-phase table row on p010 (close variant #FCEBB6)", seen_on: [3, 6, 10] }
+  accent_usage_pattern: >
+    Accent colors function as flexible zone/category markers (one color per
+    rail, chart segment, or callout box) rather than a fixed semantic
+    palette. The same hex recurs across slides but its *meaning* shifts
+    (orange = a chart-data color on p002/p003, a funnel-phase label on p005,
+    and a section-header fill on p006) - see the funnel-palette inconsistency
+    documented below for the clearest case of this drift.
+  competition_vs_team_brand_split: >
+    IIM Kozhikode institutional logo (navy/white crest + wordmark) and a
+    round "Team Kollaborators"/competition emblem appear identically on both
+    hero-photo bookends (p001, p007) in fixed top-left/top-right corner
+    positions - this is fixed academic-institution + case-competition
+    submission branding, not a client/product brand system. No client-brand
+    palette is present; body-slide colors read as team-chosen rather than
+    institutionally mandated (IIM Kozhikode's own brand blue does loosely
+    match the deck's navy primary, but nothing else on the body slides ties
+    back to institutional branding). Flag as family-level override material
+    (competition-submission title-template), not shared-token evidence.
+
+typography:
+  family_guess: >
+    Two distinct type registers. Hero-photo bookends (p001, p007): a bold,
+    rounded geometric sans-serif (closest guess Poppins/Quicksand-class) used
+    for both headline and subtitle at different weights. Body/appendix
+    slides (p002-p014): a standard corporate sans-serif (closest guess
+    Calibri/Arial-class) for nearly everything, with bold condensed caps
+    reserved for slide titles; appendix document-facsimile pages (p012-p014)
+    revert entirely to the source survey tool's own default font, unstyled
+    by the deck.
+  weight_size_hierarchy: >
+    Bookends: large bold rounded headline (white) > lighter-weight subtitle/
+    label line (mint) > small name captions. Body slides: bold grey
+    condensed-caps title (~centered, no color banner) > white bold caps
+    labels on solid-color rail/header bars > standard-weight body/label text
+    with very heavy use of inline bold spans on key phrases and numbers
+    (the deck's single most consistent typographic habit) > italic
+    underlined sub-headers inside citation boxes.
+  action_title_style: >
+    Body-slide titles are short descriptive noun phrases in bold grey
+    condensed caps, centered, undecorated (no banner, no color fill,
+    no icon) - a plain "topic label" style rather than a full-sentence
+    "so-what" action title. Appendix titles repeat the same bold-caps
+    styling in navy instead of grey, sometimes followed by a plain rule
+    (p012) and sometimes by a colored statement banner (p008) - a further
+    minor drift within the appendix family itself.
+  label_style: >
+    Section rails use white bold caps text on a solid color bar, rotated
+    vertically when the rail is tall (p002's "CUSTOMER NEED AND RESEARCH");
+    "Appendix" badge and phase/column headers use short bold caps or
+    title-case labels inside dashed-outline or solid-fill chips.
+  text_density: >
+    Bimodal: hero bookends are sparse (single headline + subtitle + credits);
+    dashboard-infographic body slides (p002-p006) are very dense, favoring
+    stacked small text blocks, stat call-outs, and bolded inline phrases over
+    prose paragraphs; appendix ranges from moderate (evidence-gallery,
+    plain-table pages) to dense (raw document-facsimile spreads, which
+    inherit the source survey tool's own compact layout).
+  seen_on: [1, 2, 3, 4, 5, 6, 7, 8, 12]
+
+spacing_structure:
+  margin_discipline: >
+    Bookends: generous, consistent wide left margin and bottom-right credit
+    cluster (identical between p001/p007). Body/appendix slides: thin,
+    fairly consistent outer margins, but almost no internal breathing room -
+    content is packed edge-to-edge within dashed cell borders.
+  grid_tendency: >
+    Body slides use bespoke horizontal-band grids per page rather than one
+    reused column count: p002 stacks 3 horizontal research/objective bands
+    behind a left color-rail; p003 uses a 3-persona-card row plus a 4-column
+    channel-row band; p004 is an explicit 6-column x 4-row swimlane grid;
+    p005 is a phase-rail (rows) x 4-column plan matrix; p006 splits into
+    left/center/right thirds. Each page's internal grid is rigorous, but no
+    single grid module repeats verbatim slide to slide.
+  alignment_rigor: >
+    High within each individual slide (rail labels, dashed cell borders,
+    and chart/callout blocks align tightly to that slide's own grid); lower
+    across the deck as a whole, since grid shape and column count change
+    page to page. Appendix document-facsimile pages (p012-p014) are notably
+    looser - left-aligned rather than centered, with large unused canvas
+    margin to the right.
+  whitespace_character: >
+    Low on body slides (dense dashboard packing, dashed-border cells used to
+    contain rather than separate content) and on raw appendix material;
+    high and deliberate on the two hero-photo bookends, which is the
+    sharpest whitespace contrast in the deck.
+  wayfinding: >
+    Dashed-outline "Appendix" badge, top-left, identical wording/position/
+    style on every page p008-p014 - the deck's one fully consistent
+    navigation device. No equivalent running header/breadcrumb exists on
+    the body slides (p002-p006).
+  seen_on: [1, 2, 3, 4, 5, 6, 8, 10, 12]
+
+iconography:
+  style: >
+    Mixed and opportunistic rather than a single designed icon set: (a)
+    verbatim third-party brand/platform logos (Google, Instagram, Facebook,
+    YouTube, Amazon Advertising, Flipkart) used directly as channel markers
+    in their native multi-color branding; (b) one deck-authored flat icon -
+    a navy circle with a yellow lightning bolt - used repeatedly as a
+    "trigger" marker on p003; (c) circular photographic headshots/stock
+    photos used illustratively (team credits, persona lifestyle photos);
+    (d) native UI icons (radio buttons, checkboxes, sliders) inherited
+    unstyled from the pasted survey-tool screenshots in the appendix.
+  source_guess: >
+    Platform logos are official brand assets pulled as-is; the lightning-
+    bolt glyph is a generic flat stock icon (Flaticon/Noun-Project-style),
+    not custom-drawn or from an Office default set.
+  usage_pattern: >
+    Icons/logos mark literal channels or triggers rather than decorating
+    section headers generically; there is no icon used as a title-prefix
+    or card-header glyph anywhere in the deck (contrast with decks that use
+    an icon-per-card-header convention).
+  seen_on: [1, 3, 7]
+
+chart_treatment:
+  chart_types_seen:
+    - "flat 2D donut charts with outside percentage labels (p002, p003, p006) - reused for demographic splits, platform-share splits, and channel-budget splits"
+    - "vertical/horizontal bar charts with direct value labels above/on bars, minimal-to-no gridlines (p002, p003)"
+    - "thin single-series line chart, no markers (Google Trends style, p002)"
+    - "solid-fill inverted-trapezoid funnel diagram with green leader-line stat callouts and curved white conversion-rate annotation arrows (p006)"
+    - "spreadsheet-style budget table with color-coded phase row groups in place of a chart (p010)"
+  labeling_style: >
+    Direct data labels on/near chart elements throughout (percentages on
+    donut slices, values above bars); each primary-research chart on p002
+    is paired with a short bolded one-sentence takeaway rather than a plain
+    caption - a consistent "chart + insight sentence" habit on the
+    dashboard-infographic pages.
+  color_usage_in_data: >
+    Chart color differentiates categories/slices using a recurring but
+    non-fixed qualitative palette (blue/orange/yellow/gray/teal); the same
+    swatches are reused chart to chart without a stable category-to-color
+    legend, and - per the funnel-palette note below - the same swatches are
+    also reused for structural/zone coloring, further blurring "data color"
+    from "layout color."
+  annotation_habits: >
+    Curved arrow + percentage annotations directly on the funnel diagram
+    (p006, drop-off rates 30%/1%/0.1%); green rounded stat-callout boxes with
+    leader lines attached to chart elements (p006); otherwise charts are
+    largely unannotated beyond their direct value labels.
+  funnel_palette_inconsistency: >
+    KNOWN TOKEN QUESTION - CONFIRMED INCONSISTENT. The deck restates the
+    Awareness/Consideration/Conversion funnel concept on four separate
+    pages with four different color mappings and no shared legend:
+      - p004 (Customer Journey Map): phase-group headers Awareness=#ADE0EA
+        (pale blue), Consideration=#C9E4C5 (pale green), Conversion=#F6D9B6
+        (peach); a second, unrelated color layer is then applied to the 6
+        individual stage names within those phases (e.g. Exploration=teal
+        #00A99D, Compare=blue #4472C4).
+      - p005 (Media Plan): phase rail Awareness=#F4A94C (orange),
+        Consideration=#5B9BD5 (blue), Conversion=#8874C9 (purple); a second,
+        independent color layer is applied to the matrix's own column
+        headers (Channels/Targeting/Creatives/Landing Page), which don't
+        match the row-phase colors either.
+      - p006 (Funnel + ROI slide): the Awareness/Consideration/Conversion
+        funnel is rendered as a single undifferentiated solid-purple
+        (#8874C9) shape - no per-stage color distinction at all, even
+        though this is the deck's most literal "funnel" visualization. The
+        adjacent "Metrics" header reuses p005's orange (#F4A94C) and the
+        three channel-budget donut charts use their own repeating 5-slice
+        channel palette (unrelated to funnel-stage identity).
+      - p010 (Appendix budget table): row groups colored
+        Awareness=#DCD3EE (lavender), Consideration=#FCEBB6 (pale yellow),
+        and a third stage relabeled "Retargeting" (not "Conversion") =
+        #D9EAD3 (pale green) - both the color mapping and the stage name
+        for the third funnel step drift here.
+    No two of these four pages use the same three-color mapping for the
+    same three-stage concept, and one page (p006) drops stage-level color
+    coding entirely. This should NOT be promoted as a stable "funnel-stage
+    color token" during synthesis; it is evidence of ad hoc, likely
+    per-author styling rather than a deliberate deck-wide code, and is a
+    template case for a slide-family/consistency caveat rather than a
+    reusable shared token.
+  seen_on: [2, 3, 4, 5, 6, 10]
+
+consistency_score: 0.5
+consistency_rationale: >
+  The deck is cleanly split into three visually distinct families - a
+  sparse, spacious hero-photo bookend pair (p001/p007, internally near-
+  perfectly consistent with each other); a dense dashboard-infographic body
+  (p002-p006, internally consistent in its "dashed-border cell + colored
+  rail + chart-plus-takeaway" grammar, structural wayfinding stable); and a
+  heterogeneous appendix (p008-p014, unified only by the repeated "Appendix"
+  badge, but internally splitting into four unrelated visual sub-treatments:
+  evidence-gallery, plain-table, screenshot-annotation, raw-document-scan).
+  Within-family consistency is reasonably high (bookends ~0.9, body ~0.65
+  if scored alone), but the deck's own recurring conceptual device - the
+  Awareness/Consideration/Conversion funnel - is stated with four different
+  color codings across p004/p005/p006/p010 and one inconsistent stage label
+  ("Retargeting" vs "Conversion" on p010), which is strong evidence this was
+  built by multiple contributors without a shared style guide for anything
+  beyond the title-template and the Appendix badge. Net score reflects that
+  a shared-token consumer should treat only the bookend photographic
+  template and the Appendix-badge/dashed-cell wayfinding devices as reliable
+  signal from this source; specific color-to-meaning mappings (especially
+  funnel-phase color) are weak, contradictory evidence and should not be
+  merged into shared tokens without corroboration from other decks.
+
+institution_specific_flags:
+  - >
+    The dual-logo cover/close lockup (IIM Kozhikode institute crest
+    top-left + circular "Team Kollaborators"/competition emblem top-right,
+    identical on p001 and p007) is fixed academic-competition submission
+    furniture, not a generalizable design token - candidate for
+    family-level override tied to this specific institution/competition
+    template rather than shared-tokens.
+  - >
+    The "Appendix" badge (dashed navy rounded-rect, top-left, identical
+    wording/position across p008-p014) is a strong, deliberately repeated
+    wayfinding device worth flagging as reusable family-level pattern
+    material, distinct from the weak/contradictory color tokens elsewhere
+    in the deck.
+  - >
+    The funnel-stage color mapping (Awareness/Consideration/Conversion)
+    should explicitly NOT be treated as shared-token evidence from this
+    source - see funnel_palette_inconsistency above - given four mutually
+    contradictory colorings within a single 14-page deck.
+
+character_sketch: >
+  A case-competition submission with a striking split personality: two
+  spacious, photography-led "hero" bookends framing a densely packed,
+  dashboard-style research/strategy core (colored rails, dashed-border
+  cells, chart-plus-takeaway pairs, heavy inline bold emphasis), trailed by
+  a grab-bag appendix unified only by a repeated navy "Appendix" badge. Its
+  most distinctive - and least reliable - visual habit is restating the
+  same Awareness/Consideration/Conversion funnel concept with a different
+  color code almost every time it appears, marking this as a
+  multi-author deck without a shared style guide for anything beyond the
+  title template and appendix wayfinding.

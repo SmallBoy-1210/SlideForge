@@ -1,0 +1,46 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p011
+source_id: src.prod-analytics-makemytripyoungturks
+page: 11
+slide_archetype: reference-list
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: ''Appendix-1'' labeled slide whose entire body is a bordered box listing 6 numbered reference links with resource titles and inline hyperlinks. Matches the promoted reference-list archetype (mostly empty canvas, no recap or CTA). Archetype confirmed, no change.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix label'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'Labels this slide as backup/appendix material'
+    expected_content_type: 'short label (''Appendix-1'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-reference-list
+    section_name: 'Resource link list'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'center, bordered box'
+    section_purpose: 'Lists the external sources/links used to inform the analysis'
+    expected_content_type: 'numbered list of 6 citation titles, each ending in an inline hyperlink (''Link'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top: navy title bar reading ''Appendix-1''; body: a single light-gray bordered box containing a ''Resource Links Used:'' header followed by 6 numbered citation lines, each ending in a blue hyperlink'
+  reading_flow: 'top-to-bottom down the numbered list'
+  density: sparse
+token_readings:
+  dominant_colors: 'navy title bar; light-gray box fill approx #F2F2F2 with a cyan border; blue hyperlink text'
+  fonts: 'regular sans-serif body list, plain non-bold numbered items'
+  spacing: 'generous line spacing between the 6 citations'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'bordered box containing a numbered citation list with inline ''Link'' hyperlinks'
+family_hints:
+  - 'cyan-bordered light-gray box matches the card-container styling used throughout the deck (p003, p007) applied here to a much sparser reference slide'
+  - 'this is the sparsest content slide in the deck aside from the title/closer pair, consistent with reference-list''s ''mostly empty canvas'' taxonomy signal'
+quality_flags: []

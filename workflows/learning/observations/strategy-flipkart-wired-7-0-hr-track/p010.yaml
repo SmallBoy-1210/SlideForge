@@ -1,0 +1,128 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p010
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 10
+slide_archetype: implementation
+classification:
+  archetype: implementation
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: nav strip has advanced to the ''Implementation'' tab,
+    and the slide demonstrates a working sample dashboard employees would actually use to
+    redeem Flexi Reward tickets, with a numbered ''Steps to be followed'' list and links to a
+    supporting Excel file/video walkthrough — this is execution demonstration, not a UI
+    concept pitch. Considered ui-wireframe but rejected: per this deck''s canonical distinction,
+    that archetype requires real device frames, and this is a flat, frameless screenshot of a
+    spreadsheet-based tool, not a phone/web mockup. Pass-1 archetype and confidence confirmed.'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: implementation
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Implementation'' highlighted as current section.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-title-chip
+  section_name: 'Slide topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: 'top-band'
+  section_purpose: 'Name the slide''s topic (the implementation sample and dashboard design).'
+  expected_content_type: 'short noun-phrase topic label on a green pill'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-intro-context
+  section_name: 'Dashboard purpose explanation'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: implementation
+  relative_position: 'top-center (below title)'
+  section_purpose: 'Explain why the sample dashboard exists and what problem it solves (shifting customization onus from Flipkart to the employee).'
+  expected_content_type: '2-3 line italic paragraph'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Italic styling, consistent with this deck''s convention for explanatory prose.'
+- section_id: sec-external-resource-links
+  section_name: 'Excel file and video walkthrough links'
+  section_archetype: candidate:external-resource-link
+  parent_slide_archetype: implementation
+  relative_position: 'left margin (top and mid, stacked)'
+  section_purpose: 'Point the reader to supplementary materials (a working Excel model, a recorded video demo) hosted outside the deck.'
+  expected_content_type: '2 underlined hyperlink-style text callouts'
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'No existing section archetype fits cleanly: not deck-navigation-tab (no progress strip), not annex-reference-tag (that archetype points inward to other deck slides, e.g. ''see Annexure 3''; these point outward to external files/drives, same direction as source-footnote-strip but mid-slide rather than bottom-edge and not citing a source). Proposing candidate:external-resource-link and flagging for orchestrator review rather than forcing a fit.'
+- section_id: sec-dashboard-mockup
+  section_name: 'Flexi Reward dashboard tool screenshot'
+  section_archetype: product-mockup
+  parent_slide_archetype: implementation
+  relative_position: 'center (dominant, full-width lower two-thirds)'
+  section_purpose: 'Demonstrate, screen-accurate, how an employee would use the actual dashboard to view and redeem their reward tickets.'
+  expected_content_type: 'flat screenshot of a spreadsheet-based dashboard: employee ID/name/grade fields, ticket counts and values by tier, a numbered ''Steps to be followed'' list, a reward-item code grid, and a Submit button'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Rejected blk.product-mockup-flow.001: that block''s anatomy requires at least one device/window frame (need not be a phone, but a frame must be present). This is a flat, frameless screenshot pasted directly onto the slide background with no bezel/window chrome at all — a genuinely different construction, not linked.'
+  - 'The embedded numbered ''Steps to be followed'' list (5 steps) is part of the captured screenshot itself, not separately authored slide content, so it is described here rather than broken into its own implementation-step section.'
+  - 'A faint large ''Flipkart'' ghost-text watermark is visible behind the form fields — this reads as the dashboard tool''s own internal branding treatment (consistent with an internal Flipkart system mockup), not a distributor/provenance mark, so it is not flagged as a stripped-watermark case.'
+- section_id: sec-reward-stats-chart
+  section_name: 'Reward stats pie chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: implementation
+  relative_position: 'center-right (within dashboard mockup, bottom)'
+  section_purpose: 'Show, within the dashboard itself, how an employee''s selected rewards break down by category and tier.'
+  expected_content_type: '3D-tilted pie chart, 6 categories with % labels'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same 3D-tilted pie-chart rendering style as p002''s market-share chart — a consistent chart_treatment across this deck even though this instance is embedded inside a tool screenshot rather than authored directly on the slide canvas.'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: implementation
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Carry the confidentiality marker and competition wordmark as persistent deck chrome.'
+  expected_content_type: '''Flipkart Confidential'' + small logo, no citation text this slide'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; green topic pill header; italic intro paragraph (center) with two hyperlink callouts stacked in the left margin; large dashboard-tool screenshot spanning the lower two-thirds, itself containing a reward-stats pie chart in its bottom-right corner; footer strip.'
+  reading_flow: 'Nav strip -> topic header -> intro paragraph (with side hyperlinks noted in passing) -> dashboard screenshot top-to-bottom, ending on the embedded pie chart -> footer'
+  density: dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#4A6FA5', name: 'mid-blue dashboard panel fill (screenshot)' }
+  - { hex: '#FFCB05', name: 'gold accent text and Submit button' }
+  - { hex: '#FFFFFF', name: 'white input-field fill (screenshot)' }
+  font_tendencies: 'Italic sans-serif for narrative/explanatory text and hyperlink callouts; the embedded screenshot uses its own distinct UI typography (bold gold dashboard title, plain sans-serif form labels) that visually differs from the deck''s own type system — expected, since it is a captured external tool rather than deck-native content.'
+  spacing_rhythm: 'Deck-native zones (title, intro, links) follow the same rhythm as prior slides; the screenshot itself follows a dense form-grid rhythm belonging to the external tool, not the deck''s design system.'
+  icon_style: 'None deck-native on this slide; the screenshot contains its own UI iconography (filter/list icons) as part of the captured tool.'
+  chart_treatments: '3D-tilted pie chart (matches p002''s treatment) embedded within the screenshot.'
+candidate_block_schemas:
+- 'Underlined hyperlink-style text callout (''Click here to...'') as a lightweight external-resource pointer, distinct from source-footnote-strip (bottom-edge citations) and annex-reference-tag (intra-deck references) — see candidate:external-resource-link reasoning above.'
+family_hints:
+- 'First slide in this deck whose primary content is an external captured screenshot rather than deck-native shapes/text — a distinct family register from the infographic-poster slides (p002-p009).'
+quality_flags:
+- escalate-candidate-section-archetype

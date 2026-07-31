@@ -1,0 +1,73 @@
+observation_id: obs.test2.p014
+source_id: src.test2
+page: 14
+slide_archetype: appendix
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: "Final appendix page with 'SURVEY QUESTIONNAIRE - III' label; closes backup survey documentation section. Confirmed against render: final installment of the 3-page document-spread template, covering Q10-Q14, with an 'End of Block' marker on the last visible page confirming this is the questionnaire's terminal page and the deck's last content slide before nothing further follows."
+
+sections:
+  - section_id: sec-appendix-tag
+    section_name: "'Appendix' section badge"
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: "Marks this slide's position within the deck's backup/appendix section."
+    expected_content_type: "small dashed-outline rounded rectangle, bold navy 'Appendix' label"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-slide-title
+    section_name: "'Survey Questionnaire - III' headline"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Labels this as the final part of the multi-page survey-instrument exhibit."
+    expected_content_type: "bold centered navy caps title, thin full-width rule beneath it"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-questionnaire-spread
+    section_name: "Survey instrument page-spread facsimile (Q10-Q14, end of block)"
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: "Closes the survey-instrument record with the remaining channel/preference/platform questions and an explicit end-of-survey marker."
+    expected_content_type: "2 side-by-side document pages: left = Q10 (channel checkbox list) + Q11 (purchase-reason single-select, 9 options); right = Q12 (star-rating single-select) + Q13 (platform single-select) + Q14 (comparison-platform single-select) + 'End of Block' footer marker"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Right page ends with a greyed-out 'End of Block: Default Question Block' marker -- a structural end-of-document signal unique to this page among the 3 questionnaire spreads."
+      - "Same black vertical spine divider and native 'Page X of 6' footers as p012/p013 (this page: Page 5 of 6 / Page 6 of 6)."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top-left: Appendix badge. Top-center: title + rule. Center: 2-page document spread with dark divider bar, left-aligned."
+  reading_flow: "appendix badge -> title -> left document page (Q10-Q11) -> divider -> right document page (Q12-Q14 + end-of-block marker)"
+  density: moderate
+
+token_readings:
+  dominant_colors:
+    - "#1B3A6B (navy badge/title text)"
+    - "#000000 (page-spread divider bar)"
+    - "#FFFFFF (document page background)"
+    - "#F4F4F4 (deck canvas background outside the document pages)"
+  fonts: "Identical to p012/p013: deck navy bold caps title; document body in the survey tool's native unstyled sans-serif; end-of-block marker in light-grey small caps."
+  spacing_rhythm: "Identical layout rhythm to p012/p013 -- left-aligned document spread, large empty right margin."
+  icon_style: "none"
+  chart_treatments: "n/a (form fields: checkboxes, radios)"
+
+candidate_block_schemas:
+  - "Dashed-outline 'Appendix' badge (recurs p008-p014, final instance)"
+  - "Title + thin rule header, identical block to p012/p013"
+  - "Two-page document facsimile with black spine divider, native page-footer numbering, and terminal 'End of Block' marker"
+
+family_hints:
+  - "Confirms the 3-page raw-document-scan appendix sub-family (p012-p014) as a fixed repeating template; this final instance's 'End of Block' marker is a reliable signal for detecting the last page of a multi-page questionnaire exhibit."
+  - "This is the deck's final slide -- no conclusion/thank-you slide follows the appendix, meaning p007 (Thank you!) is the deck's actual narrative close and p008-p014 are pure backup appended after it."
+
+quality_flags: []

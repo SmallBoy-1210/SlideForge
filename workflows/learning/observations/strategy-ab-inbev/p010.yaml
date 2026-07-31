@@ -1,0 +1,71 @@
+observation_id: obs.strategy-ab-inbev.p010
+source_id: src.strategy-ab-inbev
+page: 10
+slide_archetype: implementation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Verified against render: an 18-month Gantt-style table plan across four workstreams (Product Development, Marketing, Distribution & Supply Chain, Monitoring & Control), each activity row shaded with a gradient bar spanning its active months, plus a right-hand panel of tracked KPI names grouped and color-matched to each workstream. Phased, owner/workstream-organized execution content confirms `implementation` unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: 'Name the slide as the implementation plan.'
+    expected_content_type: 'short bold title text + company logo'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain topic label ("IMPLEMENTATION PLAN"), no claim sentence — slide-title, not key-message-banner.'
+  - section_id: sec-workstream-gantt
+    section_name: '18-month workstream Gantt table'
+    section_archetype: workstream-lane
+    parent_slide_archetype: implementation
+    relative_position: 'left-two-thirds (full-height)'
+    section_purpose: 'Sequence every activity within each of the four workstreams across an 18-month table grid, showing start/duration per activity.'
+    expected_content_type: 'table: lane label column + activity-name column + 18 month columns; gradient-filled bar per active activity'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.colored-cell-gantt.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - '4 lanes (Product Development, Marketing, Distribution & Supply Chain, Monitoring & Control), 6-8 activity rows each, separated by full-width red divider bars.'
+      - 'Variant on blk.colored-cell-gantt.001: bars use a directional color gradient rather than the corpus-default flat pastel fill — same table-as-Gantt idiom, different fill treatment.'
+  - section_id: sec-kpi-tracking-panel
+    section_name: 'Tracked-KPI list by workstream'
+    section_archetype: 'candidate:kpi-tag-list'
+    parent_slide_archetype: implementation
+    relative_position: right-third
+    section_purpose: 'Name the KPIs used to monitor each workstream''s progress, without values — reading aid tied directly to the Gantt lanes at left.'
+    expected_content_type: '4 groups of 2-3 rounded-pill labels, each group border-colored to match its workstream lane'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'No canonical section archetype fits cleanly: not stat-cluster (no numeric values, only metric names), not annotation-layer (no pointer lines into the Gantt, only color-matching). Flagging as candidate:kpi-tag-list rather than forcing a mismatch.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: red title bar with ABInBev wordmark + small KPI bar-chart icon top-right; body left two-thirds: 4-lane Gantt table (segment label column, activity column, 18 month columns) separated by red divider bars; body right third: 4 color-grouped KPI pill clusters aligned to each lane'
+  reading_flow: 'top band, then down the left lane labels while scanning left-to-right across each activity''s month bar, with the right-hand KPI clusters read alongside their matching lane'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    title_red: '#C0272D'
+    product_gradient_orange: '#F2A340'
+    marketing_gradient_gold: '#C9B21A'
+    distribution_gradient_orange: '#E08A3C'
+    monitoring_gradient_blue: '#1B6FB5'
+  typography: 'Sans-serif throughout; bold black text in white table cells; bold white text on the colored lane-label column and red divider bars.'
+  spacing_rhythm: 'Uniform table grid (18 equal month columns); 4 lane blocks stacked vertically, each separated by a full-width red rule; right-side KPI pills spaced to align vertically with their lane block.'
+  icon_style: 'Minimal — one small bar-chart pictogram beside the "KPI" wordmark in the header; no icons within the table or KPI pills.'
+  chart_treatments: 'Table-based Gantt: 18 month columns, gradient-filled horizontal bar per activity row indicating active-month span; no axis lines or legend beyond the header row.'
+candidate_block_schemas:
+  - 'candidate:kpi-tag-list — rounded pill labels naming tracked KPIs (no values, no icons), grouped and color-bordered to match each of the 4 workstream lanes at left; flagged for orchestrator review as a possible new block or section-archetype refinement.'
+family_hints:
+  - 'Gradient-fill Gantt bars are a variant of blk.colored-cell-gantt.001''s flat-pastel convention — same table-as-schedule idiom, different fill treatment; worth noting in the block''s variants list.'
+quality_flags:
+  - 'block-evidence-linked: blk.colored-cell-gantt.001 (gradient-fill variant)'
+  - 'new-candidate-proposed: candidate:kpi-tag-list (KPI-name pill panel, no numeric values) — flag for orchestrator'

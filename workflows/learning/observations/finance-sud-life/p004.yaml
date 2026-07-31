@@ -1,0 +1,93 @@
+observation_id: 'obs.finance-sud-life.p004'
+source_id: 'src.finance-sud-life'
+page: 4
+slide_archetype: 'ui-wireframe'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'process'
+  rationale: 'Reclassified from process (secondary solution-overview) to ui-wireframe (secondary process). The pass-1 rationale described only the top journey band (Onboarding/Everyday Wellness/Verified Health/Policy Conversion) and did not account for the slide''s actual visual center of gravity: a row of 6 annotated phone-screen mockups shown in sequence, explicitly labeled "Wireframes & in-app communication" in the left margin, with red callout lines pointing at named UI elements (Bloom Score, Family Dashboard, Connect Devices, Verify Your Bloom Index, Policy Plans, Congratulations modal). This is the discriminating signal for the newly canonical ui-wireframe archetype (multiple device frames in sequence + callouts pointing at UI elements + feature names attached to screens rather than to arguments) and it occupies roughly half the canvas with the most granular annotation on the slide. The service-blueprint journey band above it and the marketing "Communication Avenues" band below remain present and substantial, so process is retained as secondary rather than dropped.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Touchpoint-mapping headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-band'
+    section_purpose: 'Frame the slide as mapping how users experience Bloom Index across touchpoints, from steps to holistic wellness'
+    expected_content_type: 'single-line bold red claim sentence, small SUD Life logo top-right'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-journey-phase-strip'
+    section_name: 'Customer journey phase strip'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'upper-band (full-width)'
+    section_purpose: 'Segment the customer journey into named stages that the wireframes below will be organized under'
+    expected_content_type: '4 chevron-style stage labels (Onboarding, Everyday Wellness, Verified Health, Policy Conversion) on a teal band, last stage highlighted gold with a star'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-service-blueprint-flow'
+    section_name: 'Service blueprint step flow'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'upper-middle band'
+    section_purpose: 'Walk through the concrete backend/product actions that fulfil each journey stage, tying the "Customer Journey" and "Line of interaction" swimlane to specific system steps'
+    expected_content_type: 'sequential navy boxes connected by arrows (e.g. "Get First Bloom Index" -> "Daily Tracking Begins" -> "Unlock Verified Health Benefits" -> "Verified Bloom Index Unlocked" -> "Rewards & Savings Unlocked" -> "Personalized Cover Conversion"), with a labeled "Line of interaction" swimlane distinguishing existing vs. new users'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-wireframe-flow'
+    section_name: 'Annotated app wireframe sequence'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'center-band (full-width)'
+    section_purpose: 'Show the literal in-app screens a user moves through, with callouts explaining what each highlighted UI element does'
+    expected_content_type: '6 phone-frame mockups in a left-to-right sequence (Everyday Wellness home, Family Dashboard, Connect Devices, Verify Bloom Index, Policy Plans, Congratulations modal), each paired with 1-3 red-line callouts to labeled feature descriptions'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Explicitly labeled "Wireframes & in-app communication" in a vertical side tab, distinguishing this zone''s purpose from the journey/blueprint bands above it'
+      - 'Callout lines always originate from a specific on-screen element and terminate in a short bolded-keyword sentence, never freestanding commentary'
+  - section_id: 'sec-communication-avenues'
+    section_name: 'Communication/marketing avenues row'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Show the real-world (non-app) channels that drive users into the wireframed journey above'
+    expected_content_type: '6 icon + photo + bold-title + short-caption cards (celebrity campaign, OOH/digital screens, campus drives, corporate tie-ups, branch activations, sonic/visual branding)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: red key-message headline | upper-band: teal 4-stage phase strip (Onboarding/Everyday Wellness/Verified Health/Policy Conversion) | upper-middle band: navy service-blueprint step-flow with "Line of interaction" swimlane | center-band: 6-phone annotated wireframe sequence labeled "Wireframes & in-app communication" | bottom-band: 6-card "Communication Avenues" marketing-channel row'
+  reading_flow: 'headline -> phase strip left-to-right -> service-blueprint flow left-to-right -> wireframe sequence left-to-right with per-phone callouts -> communication-avenues row left-to-right'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C0392B', name: 'dark red', usage: 'key-message headline text' }
+    - { hex: '#2E8B8B', name: 'teal', usage: 'phase-strip band background' }
+    - { hex: '#1B3A6B', name: 'navy', usage: 'service-blueprint step boxes, "CUSTOMER JOURNEY" label box' }
+    - { hex: '#F2C94C', name: 'gold', usage: 'highlighted "Policy Conversion" phase chip with star icon' }
+    - { hex: '#2E86C1', name: 'callout blue', usage: 'red callout lines are actually a saturated blue in places; phone-app UI accent chrome (buttons, progress rings)' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate-high — bold red headline and bold navy step labels vs. small regular-weight callout captions'
+  spacing_rhythm: 'four stacked horizontal bands of differing rhythm: airy phase strip, compact step-flow diagram, tightly packed phone row, evenly gridded bottom card row'
+  icon_style: 'simple flat line icons in the communication-avenues cards (eye, chat bubbles, briefcase, hand, ear); phone mockups use realistic in-app UI chrome (rings, progress bars, dropdowns) rather than icon abstractions'
+  chart_treatments: 'small in-app circular progress/score rings (Bloom Index score) rendered as part of the phone-screen UI mockups, not standalone charts'
+candidate_block_schemas:
+  - 'annotated phone-mockup card: black device frame + realistic screen UI + 1-3 leader-line callouts to bolded feature captions, repeated across a horizontal sequence'
+  - 'service-blueprint step box: navy rounded box with short imperative/gerund phrase, connected to the next box by a directional arrow'
+  - 'phase strip chevron: teal (or gold, if the terminal/goal stage) band segment with a stage name, connected by curved arrow to the next segment'
+  - 'communication-avenue card: real photo + icon + bold channel name + 1-2 line caption, repeated 6x in a row'
+family_hints:
+  - 'this is the first of two slides in the deck (with p006) built around a row of annotated black-frame phone mockups with red/blue leader-line callouts — a distinct wireframe-family treatment separate from the boxed-panel analysis family seen on p002/p003'
+  - 'teal is introduced here as a phase/journey color, distinct from the red/navy palette used on the dense analysis slides'
+  - 'realistic in-app UI chrome (not stylized icons) is used specifically inside phone-mockup sections, a different visual register from the flat-icon insight cards elsewhere in the deck'
+quality_flags:
+  - 'dense'
+  - 'pass1-content-mismatch-corrected'

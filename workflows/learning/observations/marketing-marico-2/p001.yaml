@@ -1,0 +1,209 @@
+observation_id: obs.marketing-marico-2.p001
+source_id: src.marketing-marico-2
+page: 1
+slide_archetype: customer-persona
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.78
+  secondary_archetype: market-sizing
+  rationale: 'Disagree with pass-1 (solution-overview / secondary customer-persona). No product is named or visualized on this page — ''Saffola Super Oats'' is only introduced on p002 (''OUR BIG IDEA''). This page is dominated by two named persona treatments (5 named ''Pain Points'' micro-personas plus 3 detailed TG1/TG2/TG3 persona cards with photo, motivation, and attributed quotes) occupying roughly half the canvas, matching customer-persona''s signals (named personas, needs/pain lists, segment cards) closely. Promoted customer-persona to primary. Market-sizing set as secondary for the bubble-chart TAM figures (4,746 crore / 81,982 crore with CAGR%) and the ''Primary Research'' % stats, which are real but secondary supporting evidence, not the page''s main purpose. Cross-deck corroboration: obs.test8.p002 (see quality_flags ''duplicate-of'' note) independently reached customer-persona primary at confidence 0.72, with secondary=problem-framing rather than market-sizing — supports this primary-archetype call, though given the likely shared origin of the two source files it should be weighted as the same underlying content rather than a second independent data point.'
+sections:
+- section_id: sec-title
+  section_name: Saffola Next Stop title
+  section_archetype: slide-title
+  parent_slide_archetype: customer-persona
+  relative_position: top-band (center)
+  section_purpose: Names the page's framing device — that this analysis identifies
+    where the Saffola brand goes next.
+  expected_content_type: short bold all-caps phrase
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pass-1 defect corrected: originally labeled key-message-banner; content is a
+    plain topic label (''SAFFOLA NEXT STOP''), not a claim sentence, so re-labeled
+    slide-title.'
+- section_id: sec-portfolio-strip
+  section_name: Existing Saffola product-portfolio row
+  section_archetype: evidence-block
+  parent_slide_archetype: customer-persona
+  relative_position: top-band (left, wide)
+  section_purpose: Establishes Marico's existing Saffola healthy-food portfolio as
+    the base the new idea will extend from.
+  expected_content_type: row of product-package photos, each with a 2-3 word name
+    caption
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 8 product cards shown (Healthy Heart Oils, Healthy Masala Oats, Fitify Healthy
+    Gourmets, Immunity Boosters (x2 packs), Mealmaker Chunks, Instant Oddles, Healthy
+    Soya, Instant Soya Bhurji).
+- section_id: sec-opportunity-capability
+  section_name: Opportunity + Capability framework
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: customer-persona
+  relative_position: top-right (corner)
+  section_purpose: Synthesizes market opportunity and existing brand capability into
+    the rationale for pursuing a next-stop product.
+  expected_content_type: two labeled boxes joined by a '+' glyph, feeding into an
+    arrow with a lightbulb icon
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-market-evaluation-charts
+  section_name: Market Evaluation bubble charts
+  section_archetype: chart-zone
+  parent_slide_archetype: customer-persona
+  relative_position: center-left (mid)
+  section_purpose: Quantifies the size and growth rate of the Breakfast Cereals and
+    Health Focused F&B markets as sizing context for the personas that follow.
+  expected_content_type: two circle/bubble figures, each with a currency value, a
+    hand-drawn-style CAGR arrow, and a growth percentage
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Values: Breakfast Cereals 4,746 crore at 16% CAGR; Health Focused F&B 81,982
+    crore at 20% CAGR; arrows are sketch-style curved black lines rather than the
+    straight red arrows used on marketing-marico p001''s equivalent chart.'
+- section_id: sec-market-evaluation-notes
+  section_name: Market Evaluation supporting bullets
+  section_archetype: evidence-block
+  parent_slide_archetype: customer-persona
+  relative_position: center-left (mid, lower)
+  section_purpose: Adds two icon-led facts (spend growth, health-conscious population
+    growth) supporting the market-evaluation charts.
+  expected_content_type: icon + 1-2 line fact, x2
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-primary-research-stats
+  section_name: Primary Research findings
+  section_archetype: stat-cluster
+  parent_slide_archetype: customer-persona
+  relative_position: center-right (mid)
+  section_purpose: Backs the persona work with primary-survey percentages on nutrition,
+    trial willingness, and price willingness.
+  expected_content_type: 4 rows of (bold % chip + one-line finding)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Each row is a dark-blue % chip on the left, light-blue-tinted text row extending
+    right; 4 rows: 92%, 54%, 61%, 42%.'
+- section_id: sec-target-group-banner
+  section_name: Target Group definition banner
+  section_archetype: key-message-banner
+  parent_slide_archetype: customer-persona
+  relative_position: center (band, above persona rows)
+  section_purpose: States the overall target-group scope (geography + income) that
+    both persona treatments below elaborate on.
+  expected_content_type: one bolded-lead sentence
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-pain-points
+  section_name: Pain-point micro-personas
+  section_archetype: persona-card
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-left
+  section_purpose: Surfaces raw, named pain points across a spread of consumer types
+    as qualitative grounding for the target-group definition.
+  expected_content_type: speech-bubble pain statement + small avatar icon + name/role
+    caption, repeated
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - '5 named micro-personas: Jitesh (Sportsman), Arjun (Student), Aditiee (Housewife),
+    Eshaani (Employed), Sayali (Activist); each is a simple colored-icon avatar, not
+    a photo — a lighter-weight persona-card variant than sec-target-segment-cards.'
+- section_id: sec-target-segment-cards
+  section_name: TG1/TG2/TG3 detailed persona cards
+  section_archetype: persona-card
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-right
+  section_purpose: Profiles the three formal target-age segments in full depth (photo,
+    motivation, needs, attributed verbatim quote) as the page's core deliverable.
+  expected_content_type: photo + age-range label + Motivation line + Needs & Wants
+    quote with name/role/age attribution, x3
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Exactly 3 cards, banner-labeled TG1 Youngsters (16-25), TG2 Mid Age (26-50), TG3
+    Old Age (51+); each uses a stock/celebrity-style photo, not an illustrated avatar
+    — the heavier-weight persona-card variant vs. sec-pain-points.
+- section_id: sec-source-footnote
+  section_name: Sources & Details footnote
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-strip
+  section_purpose: Cites the data sources backing the market and research figures
+    above.
+  expected_content_type: small italic text line with underlined source names
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Sources listed: Marico Investor Presentation 2021, Eurometer Report, Avendus
+    Report, Primary Research.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Three horizontal bands separated by thin dashed green rules: (1) top
+    band — title, existing-portfolio product row, opportunity+capability framework;
+    (2) middle band — market-evaluation bubble charts + notes (left/center) and primary-research
+    stat list (right); (3) bottom band — target-group definition banner, then pain-point
+    micro-personas (left) and TG1/TG2/TG3 detailed persona cards (right). Footnote
+    strip along the very bottom edge.'
+  reading_flow: Top band left-to-right (existing business -> opportunity/capability),
+    then middle band left-to-right (market size -> research proof), then bottom band
+    left-to-right (raw pain points -> resolved target-segment profiles) — a diagnosis-to-persona
+    narrative arc.
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'Deep blue, approx #1B4F9C'
+  - White canvas background
+  - 'Light-blue tint fills on stat/bullet rows, approx #DCE9F8'
+  - 'Green dashed section-divider rules, approx #8FBF6B'
+  fonts: Sans-serif throughout; bold for headings, section labels, and stat chips;
+    regular for body/quote text.
+  spacing_rhythm: Slide is divided into 3 clearly dashed-bordered horizontal zones,
+    each internally dense but with more breathing room between the 3 major zones than
+    within marketing-marico's single-flow layout.
+  icon_style: Mix of simple colored flat icons (money-with-wings, heart-with-muscle-arm,
+    lightbulb) and small illustrated avatar icons for the pain-point personas; TG1-3
+    cards use real/stock photography instead of icons.
+  chart_treatments: Bubble/circle-value charts with hand-drawn-style curved black
+    CAGR arrows (a looser, sketch-like annotation treatment vs. the straight red arrows
+    on marketing-marico p001's equivalent chart) — worth tracking as a possible cross-deck
+    template variant.
+candidate_block_schemas:
+- 'Named speech-bubble pain-point card: small colored avatar icon + name/role caption
+  + a hand-drawn speech-bubble pain statement, repeated in a loose cluster (not a
+  strict grid).'
+- 'Full persona card: stock photo + age-bracket banner label + ''Motivation'' line
+  + ''Needs & Wants'' attributed verbatim quote, repeated fixed x3 — heavier-weight
+  than the pain-point cards above; both are persona-card archetype but visually distinct
+  families worth keeping separate in the block library.'
+- 'Existing-portfolio product row: repeated product-package photo + short name caption,
+  used to ground a new-idea pitch in the brand''s current lineup.'
+- 'Two-input synthesis framework (''X + Y -> arrow/insight''): two labeled boxes joined
+  by a ''+'' feeding an arrow tipped with a lightbulb icon.'
+family_hints:
+- Shares the blue/green/white palette and bordered-box convention with marketing-marico,
+  but organizes content into fewer, larger dashed-bordered zones rather than one continuous
+  dense flow — a slightly different family variant within the same broader visual
+  system.
+- Uses two distinct persona-card weights (icon-avatar micro-persona vs. photo-based
+  detailed persona) on the same page — a reusable 'persona depth ladder' pattern.
+quality_flags:
+- very-dense
+- pass1-content-mismatch-corrected
+- watermark-present
+- duplicate-of:obs.test8.p002

@@ -1,0 +1,109 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p067
+source_id: src.finance-exchequer-iima-netmeds
+page: 67
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: Social macro-factor diagnosis analyzing incidence of lifestyle diseases
+    (cancer and diabetes) as drivers of pharmaceutical demand, with dual chart evidence
+    and full-width supporting-rationale callout.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Macro Factors - Social banner + Lifestyle Diseases sub-topic'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band'
+  section_purpose: 'Name the macro-driver category (Social) and the single sub-topic ("Incidence of Lifestyle diseases") that both charts on this slide share.'
+  expected_content_type: 'category banner ("MACRO FACTORS - SOCIAL") + one bold sub-topic label spanning the whole slide rather than per column'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Single-subheading pattern matching p065 and p068, distinct from the two-per-column subheading pattern on p063/p064/p066.'
+  - 'Fixed tri-color accent stripe directly above the banner, identical across p061-p068 — decorative, not its own section.'
+- section_id: sec-logo-strip
+  section_name: 'Netmeds corner logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-right corner'
+  section_purpose: 'Brand identification/attribution.'
+  expected_content_type: 'single company logo mark'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-chart-left
+  section_name: 'Incidence of Cancer chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column'
+  section_purpose: 'Show rising cancer incidence alongside pharma net sales as demand-growth evidence.'
+  expected_content_type: 'bar+line combo chart, 2014-2017, with legend'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Bars = incidence count (left axis); line = net sales in INR Cr (right axis).'
+- section_id: sec-chart-right
+  section_name: 'Incidence of Diabetes chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column'
+  section_purpose: 'Show rising diabetes incidence alongside pharma net sales as demand-growth evidence.'
+  expected_content_type: 'bar+line combo chart, two data points (2014, 2019), with legend'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Only two x-axis categories, sparser than the cancer chart alongside it — same sparse-data pattern seen on p066''s right chart.'
+- section_id: sec-rationale-combined
+  section_name: 'Lifestyle diseases takeaway'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-band, full width'
+  section_purpose: 'State the single so-what tying both disease-incidence charts together as pharma demand drivers.'
+  expected_content_type: 'white-on-teal takeaway text, single centered line, full-width'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'One full-width callout, shorter (single line) than most other callouts in the series.'
+- section_id: sec-footnote
+  section_name: 'Source citation and page number'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-band, left-aligned'
+  section_purpose: 'Attribute chart data sources; orient the reader in the deck.'
+  expected_content_type: 'single small grey "Source:" line + page number bottom-right'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Single source line ("Source: ICMR; LSI Financial Services; Annual Reports; KPMG Re...") is clipped at the slide''s bottom edge — recurring overflow defect, same pattern as p063/p064/p066.'
+  - 'Page number "67" bottom-right in small blue text.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right logo; top-band tri-stripe + teal banner + single sub-topic label; two-column chart body sharing one topic; full-width bottom teal callout; bottom-left source line + page number.'
+  reading_flow: 'Banner and sub-topic label frame the shared theme, then left-to-right comparison of the two charts, resolving in the single full-width takeaway below.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#2AA8A6 (title banner and callout fill)'
+  - '#29ABE2 (chart bar default blue)'
+  - '#1F5C99 (chart line default navy)'
+  - '#FFFFFF (background)'
+  font_tendencies: 'Sans-serif throughout; bold for sub-topic label and banner, regular weight for body/callout text; chart-native font close to but not identical to body sans-serif.'
+  spacing_rhythm: 'Two-column chart grid collapses into one full-width callout band beneath, matching p065/p068.'
+  icon_style: 'none observed'
+  chart_treatment: 'Both charts use the same bar+line combo pattern; right chart is data-sparse (two points only), same convention as p066''s right chart.'
+candidate_block_schemas:
+- 'Single-theme macro-factor block: one shared sub-topic label + two charts + one full-width combined insight callout (variant also seen on p065/p068).'
+- 'Bottom-band source citation strip, small sans-serif grey text, occasionally clipped by the slide edge.'
+family_hints:
+- 'Netmeds brand palette: teal/cyan/green triad used consistently for header banner, accent stripe, and callout fills.'
+- 'Single-combined-callout variant of the macro-factor template (shared with p065, p068).'
+- 'Recurring text-clipping defect in the source-footnote line, fourth occurrence in the series.'
+- 'Sparse two-point charts (only 2 x-axis categories) recur when the underlying public dataset only has two comparable years available (p066 right, p067 right) — a data-availability constraint rather than a design choice.'
+quality_flags:
+- 'source-footnote-clipped-left'

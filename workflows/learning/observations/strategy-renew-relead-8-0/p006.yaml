@@ -1,0 +1,119 @@
+observation_id: obs.strategy-renew-relead-8-0.p006
+source_id: src.strategy-renew-relead-8-0
+page: 6
+slide_archetype: diagnosis
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: "Company Analysis" title with a full claim subtitle on ReNew''s strategic fragility, a VRIO capability-assessment table, a controllable/uncontrollable challenges column, and a value-chain positioning band with a closing so-what banner — a thorough diagnostic composition. Slide-level call unchanged; several coarse section labels corrected (see quality_flags), notably a colored scoring table and a plain risk list that had been read as framework-diagram-zone.'
+sections:
+  - section_id: sec-title
+    section_name: 'Company Analysis title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide''s topic.'
+    expected_content_type: 'short topic label'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message
+    section_name: 'Strategic fragility claim subtitle'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width, below title, 2 lines)'
+    section_purpose: 'State the so-what: ReNew''s current strength (scale, capital, execution) is not defensible without deeper integration.'
+    expected_content_type: 'italicized 2-line sentence with inline bold emphasis'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-vrio-table
+    section_name: 'VRIO Analysis of ReNew'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left three-quarters (upper-middle)'
+    section_purpose: 'Assess each of ReNew''s resources/capabilities against the VRIO criteria to ground the claim that its edge is narrow (only capital access and land/TER clear the bar).'
+    expected_content_type: '10-row x 5-column data table with Yes/No cells colored green/red, a Competitive Implication column, and a 2-line bold takeaway footnote'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'VRIO is a named strategy framework but is rendered here as a coded data table, not a geometric structure — classified evidence-block rather than framework-diagram-zone, since the taxonomy ties framework-diagram-zone specifically to 2x2s/funnels/pyramids/Venn/flywheels/issue trees.'
+      - 'Corrected from pass-1''s "framework-diagram-zone" coarse label.'
+  - section_id: sec-controllable-factors
+    section_name: 'Controllable Factors'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-quarter (upper)'
+    section_purpose: 'List the strategy risks ReNew can act on directly.'
+    expected_content_type: 'pale-green panel with 3 bold-lead bullet-less statements'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Mitigation-less caveats-list variant; no card borders or icons, just a colored background panel of bold statements — not linked to blk.insight-card.001 for lack of card structure.'
+  - section_id: sec-uncontrollable-factors
+    section_name: 'Uncontrollable Factors'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-quarter (lower-middle)'
+    section_purpose: 'List the strategy risks outside ReNew''s direct control (sovereign/regulatory, fragmented state rules).'
+    expected_content_type: 'pale-red/salmon panel with 2 bold-lead bullet-less statements'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Color-coded red to visually distinguish uncontrollable from controllable (green) risk within the same banner zone — corrected from pass-1''s single ambiguous "risk-mitigation-box"/"framework-diagram-zone" split into these two explicit groups.'
+  - section_id: sec-value-chain
+    section_name: 'Value Chain Analysis'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-band (full-width, upper part)'
+    section_purpose: 'Map where ReNew and competitors sit across the six value-chain stages to identify integration gaps.'
+    expected_content_type: '6 gold chip-labeled stages joined by one continuous arrow, each with a row of competitor logos and a supporting paragraph'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Six discrete labeled stages in sequence with a connecting arrow — matches phase-row''s chevron/stage-sequence signal more precisely than pass-1''s generic "framework-diagram-zone" coarse label.'
+      - 'Per-stage gold pill labels match blk.section-header-chip.001''s anatomy (solid-fill label chip); the connecting arrow and per-stage logo rows are additional content layered beneath the chips, not part of that block itself.'
+  - section_id: sec-value-chain-conclusion
+    section_name: 'Value chain closing takeaway'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Deliver the slide''s final bottom-line: ReNew risks being squeezed unless it closes the identified gaps.'
+    expected_content_type: 'italicized bold 2-line sentence on a solid gold banner'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s generic "supporting-rationale" — this is a condensed bottom-line conclusion, not an explanatory rationale, matching executive-takeaway''s "often boxed or placed at the bottom" signal exactly.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top-left title + full-width italic claim subtitle; upper-middle body splits into a wide dark-green "VRIO Analysis of ReNew" table (left three-quarters) beside a "Key Challenges in Current Strategy" column (right quarter, itself split into green Controllable and red Uncontrollable panels); bottom band = full-width dark-green "Value Chain Analysis" banner over a 6-stage gold chevron/arrow row with logos and descriptions; a full-width gold conclusion banner closes the slide.'
+  reading_flow: 'Title -> claim subtitle -> VRIO table (left) in parallel with Key Challenges column (right) -> down into the Value Chain stage row, left to right -> closing gold takeaway banner.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (section banners)' }
+    - { hex: '#4CAF50', name: 'medium green (VRIO "Yes"/advantage cells)' }
+    - { hex: '#E53935', name: 'red (VRIO "No"/gap cells)' }
+    - { hex: '#E8F5E0', name: 'pale green (Controllable Factors panel)' }
+    - { hex: '#F5CFC7', name: 'pale red/salmon (Uncontrollable Factors panel)' }
+    - { hex: '#F5A623', name: 'gold/amber (Value Chain stage chips + closing banner)' }
+    - { hex: '#FFFFFF', name: 'canvas/table background' }
+  font_tendencies: 'Sans-serif throughout; italic reserved for claim/takeaway sentences (consistent with p005); bold used heavily for inline emphasis on risk factors and the VRIO footnote; table text is regular-weight except column headers (bold).'
+  spacing_rhythm: 'Dense, ruled data-table gridlines (VRIO table) contrast with the borderless colored-panel style of the Key Challenges column — two different density textures on one slide.'
+  icon_style: 'None on this slide — the only visual coding is cell/panel color (green=pass/controllable, red=fail/uncontrollable, gold=value-chain/conclusion).'
+  chart_treatments: 'No charts; VRIO table uses color-coded Yes/No cells as its only visual-encoding device.'
+candidate_block_schemas:
+  - 'Colored Yes/No cell scoring table (VRIO-style): green/red cell fills encode pass/fail per criterion column, closing with a bold takeaway row — distinct from blk.colored-cell-gantt.001 (schedule-specific); a generic "colored-cell scoring matrix" block would need to be broader to cover both.'
+  - 'Two-tone risk panel split (green=controllable vs. red=uncontrollable) within one "Key Challenges" banner — a color-semantic variant of risk-mitigation-box worth noting if it recurs.'
+family_hints:
+  - 'Same dark-green banner system as p002/p003/p005, confirming deck-wide chrome consistency across executive-summary and diagnosis archetypes alike.'
+  - 'Gold/amber accent introduced here for the Value Chain band and closing banner — first use of this hue in the deck, paired specifically with sequential-stage and conclusion content.'
+quality_flags:
+  - pass1-content-mismatch-corrected

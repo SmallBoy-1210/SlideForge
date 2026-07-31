@@ -1,0 +1,148 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p004
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 4
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Time-series analysis investigating seasonality patterns in home-buying behavior and COVID-19 impact. Approach section shows 4-step methodology. Analysis presents: seasonality index line chart and table showing monthly indices with ~41% seasonality range; Effect of COVID section with findings about spike in home purchases March 2020-January 2022; two time-series trend charts showing housing activity and interest rate movements. Data points section provides quantified evidence (140,000 home sales, $53.6B volume). Signals: temporal analysis with multiple supporting visualizations, findings about anomalies (COVID spike), quantified conclusions.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem 2 title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the seasonality/COVID-effect problem under investigation (topic label, not a claim).'
+    expected_content_type: 'single-line bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered method (plot homes-bought by date, compute seasonality index, secondary research on COVID, plot interest rates) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: corrected from "framework-diagram-zone" to phase-row, consistent with p002/p003 — same chevron device, no fixed x-position (varies slightly page-to-page) but identical grammar.'
+  - section_id: sec-seasonality-chart
+    section_name: 'Seasonality index line chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Visualize the monthly seasonality index curve across the year.'
+    expected_content_type: 'single line chart, x-axis months 01-12, y-axis index 0-1.5'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-seasonality-finding
+    section_name: 'Seasonality range finding'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (lower)'
+    section_purpose: 'State the quantified seasonality range and the Q4 buying-pattern conclusion drawn from the chart and table.'
+    expected_content_type: 'bold one-line stat callout ("Range of Seasonality Index: 0.41...") + 2-3 sentence paragraph'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-seasonality-table
+    section_name: 'Month x Seasonality Index table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (cols 2-3)'
+    section_purpose: 'Provide the exact per-month seasonality index values backing the chart.'
+    expected_content_type: '2-column x 12-row table: Month / SI'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Real data table (green header row, alternating pale rows) directly adjacent to the line chart — kept separate from sec-seasonality-chart rather than merged, since one is a plotted chart and the other tabular evidence.'
+  - section_id: sec-covid-effect-text
+    section_name: 'Effect of COVID narrative'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Explain the observed home-buying spike and connect it to the COVID period as a hypothesis to be confirmed.'
+    expected_content_type: 'heading + 3-sentence paragraph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-covid-trend-charts
+    section_name: 'Homes-bought and interest-rate trend charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Show the time-series trends in home-buying volume and interest rates that corroborate the COVID-spike hypothesis.'
+    expected_content_type: '2 side-by-side line charts, dense monthly x-axis labels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-data-points
+    section_name: 'Data Points evidence tiles'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (left half)'
+    section_purpose: 'Cite external sourced figures quantifying the 2020 home-sales spike.'
+    expected_content_type: '2 text tiles, each 2-3 sentences with an inline bolded/quantified figure'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-spike-reasons
+    section_name: 'Reasons for spike during COVID tiles'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (right half)'
+    section_purpose: 'List the contributing reasons behind the COVID-period home-buying spike.'
+    expected_content_type: '3 short text tiles (1-2 sentences each), no icons'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Text-only reason tiles with no icon glyphs — does not match blk.icon-label-list.001 (which requires an icon per item); rejected that link for this reason.'
+  - section_id: sec-reference-footnote
+    section_name: 'Source reference link'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite the external report the secondary-research figures were drawn from.'
+    expected_content_type: 'bold "Reference:" label + hyperlinked URL'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title; below: 4-chevron approach row; left-third: seasonality chart over range finding text; center: month/SI table; right-third: COVID-effect text over 2 trend charts; bottom-strip: Data Points tiles (left) + Reasons tiles (right); very-bottom: reference link; bottom corners: footer logos'
+  reading_flow: 'title -> approach chevrons -> seasonality chart+table (left/center) -> COVID narrative + trend charts (right) -> data points -> reasons -> reference'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons, chart lines, table headers)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, tiles, table rows)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+    - { hex: '#1155CC', name: 'hyperlink blue (reference URL only)' }
+  fonts:
+    - 'Bold green sans-serif for headings, identical family across the deck so far'
+    - 'Regular dark-grey/black sans-serif for body text and data-point tiles'
+  spacing_rhythm: 'Three-column upper zone (chart/table/COVID-text+charts) over a two-part bottom tile row, all within thin-rule-separated bands'
+  icon_style: 'None present on this page'
+  chart_treatments: 'Single-hue green line charts throughout (seasonality index, homes-bought volume, interest rate) — dense x-axis tick labels on the two lower trend charts'
+candidate_block_schemas:
+  - 'Plain-text evidence/reason tile (no icon, no border, just a light background cell with 1-3 sentences) deployed in repeated rows of 2-3 — distinct from blk.insight-card.001 (which requires a bordered card + heading) and blk.icon-label-list.001 (requires an icon); potential new lightweight "text-tile-row" candidate block worth tracking.'
+family_hints:
+  - 'Same title -> chevron-approach -> chart/table evidence rhythm as p002/p003, now extended with a bottom tile row (Data Points / Reasons) — this deck seems to vary section count by problem complexity while keeping the same opening rhythm.'

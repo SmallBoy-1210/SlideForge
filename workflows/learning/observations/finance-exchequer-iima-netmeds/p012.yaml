@@ -1,0 +1,79 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p012
+source_id: src.finance-exchequer-iima-netmeds
+page: 12
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  reasoning: 'Conclusion of Porter''s 5 Forces analysis: ''5. Competitor Rivalry -
+    High''. Analytical table with parameters, measurements, and facts. Concludes with
+    summary statement ''Overall Attractiveness: Moderately Attractive''. Final diagnosis
+    of competitive landscape.'
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows which deck section this slide belongs to via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' remains the active label; this is the final (4th) page of the Porter''s Five Forces sub-series.'
+- section_id: sec-key-message
+  section_name: 'Porter''s Five Forces banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Labels the recurring sub-series subject, identical text to p009-p011.'
+  expected_content_type: 'full-width banner headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-force-table-rivalry
+  section_name: 'Competitor Rivalry table'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: top-half
+  section_purpose: 'Scores the fifth and final force (Competitor Rivalry) across competitor concentration, industry growth, and differentiation.'
+  expected_content_type: '4-column table (Parameter, Measurement, Facts, Attractiveness), 3 rows'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Introduced by sub-heading ''5. Competitor Rivalry - High'', a single line with a clean gap above the table — no overlap defect here, unlike p009-p011.'
+- section_id: sec-overall-conclusion
+  section_name: 'Overall attractiveness verdict'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-center
+  section_purpose: 'Synthesizes all 5 forces into a single overall industry-attractiveness verdict, closing the 4-page Porter''s analysis.'
+  expected_content_type: 'bold two-tier centered statement: label plus a colored verdict word/phrase'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Reads "Overall Attractiveness" (black, bold) above "Moderately Attractive" (teal, bold) — the only slide in the sub-series carrying a concluding verdict.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip plus banner; upper-body: sub-heading plus a 3-row force table (Competitor Rivalry); lower-center: bold two-line conclusion statement'
+  reading_flow: 'banner, then top-to-bottom through the table, then the centered concluding verdict beneath it'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'teal #2CA9A6 (table header row, verdict text)'
+  - 'dark green #2E6B4F (bold left-column labels)'
+  - 'black body text (table facts, verdict label)'
+  fonts: 'sans-serif; bold dark-green row labels; bold black/teal two-tier conclusion text, notably larger than table body text'
+  spacing_rhythm: 'single table with generous white space beneath it before the centered conclusion — least cramped page in the sub-series'
+  icon_style: 'round bullet dots inside Facts cells'
+  chart_treatments: 'none (table only)'
+candidate_block_schemas:
+- '4-column attractiveness-table: teal header row, bold left-label cells, bulleted facts cell, right-aligned Attractive/Unattractive verdict cell — same schema as p009-p011, final occurrence'
+family_hints:
+- 'multi-page repeated-table analytical block (shared with p009-p011), closed out by a centered executive-takeaway verdict'
+- 'breadcrumb-chevron-navigation strip (shared with p004 and onward)'
+quality_flags: []

@@ -1,0 +1,102 @@
+observation_id: obs.prod-analytics-salesforce-round3.p013
+source_id: src.prod-analytics-salesforce-round3
+page: 13
+slide_archetype: 'candidate:business-model-pricing'
+classification:
+  confidence: 0.55
+  classified_by: sonnet-pass2
+  secondary_archetype: market-sizing
+  rationale: 'Disagree with pass-1''s ''go-to-market'' call. Render is titled ''Pricing & Business Model'' / ''Securing our revenue model by aligning our success with our hospital partners'' and contains: a THEY-PAY/THEY-BENEFIT value-flow diagram (who pays, who benefits), a Market size panel with three big TAM/SAM/SOM-style currency figures on a US map, a 3-tier pricing table (Professional/Enterprise/Enterprise Plus $/user/month), and an Additional Requirements assumption list. There is no channel mix, campaign phasing, or launch-selection content (the discriminating signals for go-to-market) anywhere on this slide -- that content is entirely on the next slide, p014, whose own title literally is ''Go-To-Market Strategy''. Section composition instead matches market-sizing''s typical sections closely (stat-cluster + framework-diagram-zone + assumption-note, 3 of its 4 priors present), but the slide''s own primary subject -- a B2B SaaS pricing/business model -- is not itself a market-sizing slide either. No existing archetype cleanly names ''how the business/pricing model works''; proposing candidate:business-model-pricing rather than deciding the taxonomy question.'
+  escalation_reason: 'True hybrid with no clean single-archetype fit (business-model flow diagram + market sizing + tiered pricing + assumptions), confidence below 0.70; also flags an archetype confusion in the corpus where pass-1 assigned ''go-to-market'' to this slide instead of to p014, which is the deck''s actual, explicitly-labelled GTM slide.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Pricing & Business Model title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: 'candidate:business-model-pricing'
+    relative_position: top-band
+    section_purpose: 'States the slide topic and frames the content as securing the revenue model with hospital partners'
+    expected_content_type: 'short bold title + one-sentence descriptive subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-business-model-flow
+    section_name: 'They-pay / they-benefit value flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: 'candidate:business-model-pricing'
+    relative_position: top-left
+    section_purpose: 'Shows who pays for the product and how value flows from that payment to each stakeholder group'
+    expected_content_type: 'labelled icon flow: payer icon -> $ -> product icon -> 3 fan-out arrows to stakeholder icons, each with a benefit callout box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-size
+    section_name: 'US market-size figures'
+    section_archetype: stat-cluster
+    parent_slide_archetype: 'candidate:business-model-pricing'
+    relative_position: top-right
+    section_purpose: 'Quantifies the addressable, serviceable, and obtainable revenue opportunity to justify the pricing model'
+    expected_content_type: '3 oversized currency figures ($261MN/YR, $12.3M/YR, $615K/YR) each with a short explanatory caption, overlaid on a US map with nested circles'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Nested-circle-on-map treatment is a TAM/SAM/SOM-style funnel; recorded here as stat-cluster since the big currency numerals + captions are the dominant content, with the map/circles as decorative structure'
+  - section_id: sec-pricing-tiers
+    section_name: 'Professional/Enterprise/Enterprise Plus pricing tiers'
+    section_archetype: option-column
+    parent_slide_archetype: 'candidate:business-model-pricing'
+    relative_position: bottom-left
+    section_purpose: 'Presents the three purchasable subscription tiers side-by-side so a buyer can compare price and included features'
+    expected_content_type: '3 parallel cards, each with tier name, $/user/month price, and a 3-4 item feature checklist'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A fourth, narrower intro column (AppExchange icon + descriptive paragraph) sits to the left of the three tier cards and is treated as supporting context for this section rather than a fourth tier'
+  - section_id: sec-additional-requirements
+    section_name: 'Additional Requirements assumptions'
+    section_archetype: assumption-note
+    parent_slide_archetype: 'candidate:business-model-pricing'
+    relative_position: bottom-right
+    section_purpose: 'States the operating assumptions underlying the pricing and business model (platform dependency, credit consumption, licensing mechanics)'
+    expected_content_type: 'icon + one-line assumption statement, 3 stacked rows'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-deck-nav
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: 'candidate:business-model-pricing'
+    relative_position: footer-strip
+    section_purpose: 'Shows the slide''s position within the deck''s narrative structure (Business Model tab active, distinct from the later GTM Strategy tab)'
+    expected_content_type: 'row of section-name chevrons with the current section highlighted, plus a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; body in a 2x2 grid separated by dashed rules -- top-left (business-model flow), top-right (market-size map), bottom-left (pricing tiers), bottom-right (additional requirements); footer-strip: deck-navigation chevrons'
+  reading_flow: 'top-to-bottom then left-to-right through each quadrant: title, business-model flow, market size, pricing tiers, additional requirements'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B9BE0 cyan slide-title'
+    - '#0A2A5E navy panel-header bars'
+    - '#CFE4F7 light-blue panel fill'
+    - '#2FA84F green ''they pay'' dollar-flow arrow'
+    - '#5B7FB5 blue-grey nested market-size circles'
+  font_tendency: 'sans-serif; bold navy panel headers, oversized bold currency figures on the market-size panel, bold tier prices ($30/$40/$50) as the largest numerals in the lower-left panel'
+  spacing_rhythm: 'even 2x2 quadrant grid with dashed separators; pricing tiers use equal-width parallel columns'
+  icon_style: 'flat colour illustrative icons (hospital building, dollar sign, salesforce cloud, clinician/patient figures, rocket, robot pair, handshake/dollar, badge/person) -- same mixed stock-icon style as prior pages'
+  chart_treatment: 'no true chart; market-size panel uses a decorative US map with nested circles to imply TAM/SAM/SOM scale rather than plotted data'
+candidate_block_schemas:
+  - 'value-flow diagram: payer icon -> currency arrow -> product/hub icon -> fan-out arrows to labelled stakeholder benefit boxes'
+  - 'tiered pricing card: bold tier name, oversized $/period figure, bulleted feature checklist -- 3-across comparison'
+  - 'nested-circle map stat block: big currency figure + caption, arranged in decreasing-size circles over a geographic backdrop'
+family_hints:
+  - 'panel-header-bar convention again used for every quadrant, consistent with p010/p011/p012'
+  - '3-across tiered-card pattern here is structurally identical to the phase-row block seen on p012 and p014 (three parallel columns with header + body) -- likely the same underlying block schema reused for pricing, phases, and feature-evolution stages across this deck'
+quality_flags:
+  - pass1-content-mismatch-corrected
+  - escalate-orchestrator
+  - new-candidate-archetype-proposed

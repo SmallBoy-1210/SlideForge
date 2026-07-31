@@ -1,0 +1,48 @@
+observation_id: obs.strategy-binance.p010
+source_id: src.strategy-binance
+page: 10
+slide_archetype: section-divider
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Section divider labeled "Appendix" with minimal content. Clear signal of backup/supplementary material section.'
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26 boundary rule: a bare APPENDIX/ANNEXURE card carries no backup material and is structurally a divider. See docs/slide-archetype-taxonomy.md. Verified against render (sonnet-pass2): confirmed - the slide is a bare ''Appendix'' title on the deck''s bookend chrome, identical in construction to the title (p001) and closing (p009/p014) slides, with no data or backup content of its own. Boundary-rule reclassification stands.'
+sections:
+  - section_id: sec-appendix-title
+    section_name: 'Divider label'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: 'center'
+    section_purpose: 'Announces the upcoming appendix section of the deck.'
+    expected_content_type: 'single-word display text (''Appendix'')'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: section-divider
+    relative_position: 'center (above title)'
+    section_purpose: 'Maintains brand presence on the divider.'
+    expected_content_type: 'single centered logo mark'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: thin gold accent bar (decorative); center: Binance diamond logo above ''Appendix'' text with an underscoring rule; remainder is empty white space; bottom-band: thin gold accent bar (decorative); no nav strip.'
+  reading_flow: 'logo -> divider text'
+  density: sparse
+token_readings:
+  dominant_colors: ['#F0B90B (gold accent bars + logo + rule)', '#000000 (bold title text)', '#FFFFFF (background)']
+  fonts: 'sans-serif; bold for ''Appendix'''
+  spacing_rhythm: 'very sparse, centered composition, identical layout to p001/p009/p014'
+  icon_style: 'single brand mark only'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'byte-for-byte the same bookend template as p001/p009/p014 with only the label text swapped (''Appendix'' vs ''Thank You!'' vs the title-slide content) - the cleanest possible corpus instance of blk.split-band-bookend.001''s ''one master, many uses'' replication rule.'
+quality_flags: ['appendix-divider-boundary']

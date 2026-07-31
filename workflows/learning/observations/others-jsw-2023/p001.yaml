@@ -1,0 +1,51 @@
+observation_id: obs.others-jsw-2023.p001
+source_id: src.others-jsw-2023
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (2026-07-26, sonnet-pass2 re-check, no disagreement). Textbook title slide: competition name (JSW Challenge 2023), win status (National Winner), case topic (Technology Strategy for Sustainable Steel), full-bleed hero photo, no body argument.'
+sections:
+  - section_id: sec-hero-visual
+    section_name: 'Industrial hero background photo'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'full-bleed'
+    section_purpose: 'Set an industrial steel-manufacturing tone for the deck opener without carrying data or argument'
+    expected_content_type: 'full-bleed photographic image (molten/coiled steel close-up)'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A faint diagonal ''Crack Tank'' watermark is baked into this photo; it is a raster artifact of the source file, not a design element -- never treat as design signal.'
+      - 'Same photo family (and dark overlay treatment) reused on p005, the deck''s conclusion slide, visually bookending the deck.'
+  - section_id: sec-slide-title
+    section_name: 'Deck title stack'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'left-third (center-left, upper-middle to center)'
+    section_purpose: 'State competition name, win status, and case topic as the deck opener'
+    expected_content_type: 'headline text + status banner + subtitle line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Three-tier stack: bold white headline (''JSW Challenge 2023''), black highlight bar containing red ''National Winner'' + white ''Case Deck'', then lighter tracked-out caps subtitle naming the case topic.'
+      - 'No logos or team-member names appear on this page -- contrast with p005 (conclusion), which carries institutional logos.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'full-bleed background photo (steel coil close-up); left-anchored text stack occupies roughly the left 45% of the canvas, vertically centered'
+  reading_flow: 'top-down within the left text stack: headline -> highlighted status banner -> subtitle; the background photo reads as ambient context, not sequenced content'
+  density: sparse
+token_readings:
+  dominant_colors: ['#1A1410 (near-black background shadow)', '#E8A33D (molten-steel orange-gold)', '#FFFFFF (headline white)', '#D3222A (red accent word ''National Winner'')', '#000000 (black highlight bar)']
+  fonts: 'sans-serif throughout; heavy bold weight for headline and banner text; lighter-weight tracked-out caps for the subtitle -- strong weight contrast between headline and subtitle tiers'
+  spacing_rhythm: 'generous vertical gaps between headline, banner, and subtitle; text confined to the left portion of the canvas, leaving the right two-thirds to the photo'
+  icon_style: 'none on this page'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - 'full-bleed photographic title background with left-anchored stacked text (headline + status banner + subtitle) -- recurs on p005 (conclusion) with the same photo family'
+family_hints:
+  - 'industrial/steel photographic hero imagery with dark overlay, warm orange/gold palette, black-bar text highlight treatment'
+quality_flags: ['watermark-present-not-design-signal']

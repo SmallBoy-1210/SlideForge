@@ -1,0 +1,79 @@
+observation_id: obs.finance-exchequer-iima-round-1.p001
+source_id: src.finance-exchequer-iima-round-1
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title slide with sparse content, competition name "Exchequer", team name "Lucknow Nawabs", team member credentials (names, degrees, internships), institution logo, and decorative cityscape imagery. Strong signals for slide archetype.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Deck Title And Kicker'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-left, spanning upper third'
+    section_purpose: 'State the competition entry name and case/round identifier that opens the deck'
+    expected_content_type: 'large display wordmark (''Exchequer'') plus a smaller grey kicker line (''TRBS-2022'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Wordmark rendered in accent red, kicker directly beneath in muted grey sans'
+      - 'Sits inside a lighter cream card floated over the darker tan background'
+  - section_id: sec-team-attribution
+    section_name: 'Team Name And Member Credential Row'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'center band, five-column row beneath team name'
+    section_purpose: 'Introduce the presenting team and each member''s degree and internship credential'
+    expected_content_type: 'team name heading (''Lucknow Nawabs'') followed by 5 stacked name + italic degree/internship captions, no photos'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed at 5 member columns for this team roster'
+      - 'No portrait imagery present, which is what distinguishes this from persona-card'
+  - section_id: sec-hero-visual
+    section_name: 'Illustrated Background Motif'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'full-bleed background'
+    section_purpose: 'Set a finance/skyline tone for the cover without carrying data or argument'
+    expected_content_type: 'flat-illustration cityscape silhouette, an oversized hand, and a dollar-sign coin motif, all in tonal tan/cream'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same illustration family reappears on the closing slide (p6), bookending the deck'
+  - section_id: sec-logo-strip
+    section_name: 'Institution Logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Attribute the deck to the presenting institution'
+    expected_content_type: 'single circular IIM Lucknow crest logo'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: slide-title card; center-left spanning full width: team name + 5-column credential row; bottom-right: institution logo; full background: illustrated cityscape/hand/dollar motif beneath all text layers'
+  reading_flow: 'top-left title down to center team name, then left-to-right across the five member columns, eye finally settling on the logo at bottom-right'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#EEDDBF (cream background card)'
+    - '#C98F4B (tan/gold accent band, top-right)'
+    - '#E8281F (red wordmark accent)'
+    - '#1A1A1A (body text)'
+  font_tendencies: 'Large sans-serif display wordmark for the title, smaller grey sans kicker, plain sans for names, italic sans for degree/internship captions -- clear weight contrast between name and caption lines'
+  spacing_rhythm: 'Five member columns evenly gridded across the lower two-thirds, generous top margin above the wordmark'
+  icon_style: 'None; imagery is illustrative (flat cityscape/hand/coin), not iconographic'
+  chart_treatments: 'none present'
+candidate_block_schemas:
+  - 'team-member-credential-card: name (regular weight) + italic two-line degree/internship caption, no photo, repeated in a fixed row'
+  - 'building-silhouette-illustration: tan cityscape motif used as a full-bleed decorative background'
+family_hints:
+  - 'Cream/tan illustrated cover treatment is visually distinct from the crimson-and-white analytical body slides seen later in the deck (p2-p5), suggesting a two-part visual family (cover/close vs. content)'
+  - 'Same hand/dollar/cityscape illustration reappears on the closing slide (p6), acting as a deliberate bookend'
+quality_flags: []

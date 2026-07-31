@@ -1,0 +1,69 @@
+observation_id: obs.strategy-binance.p007
+source_id: src.strategy-binance
+page: 7
+slide_archetype: kpi-dashboard
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Metrics panel with multiple KPI clusters for different initiatives (Influencer Partnerships, Jingle Campaign, TV News Channel Partnership, Gamified Treasure Hunt). Bottom row shows five circular metric indicators (CPA, NPS, Revenue, Avg revenue per user, Brand Recall). Textbook KPI dashboard. Verified against render: confirmed, no change.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'top-band'
+    section_purpose: 'Names the metrics/evaluation topic.'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-metric-cards
+    section_name: 'Per-initiative metric cards'
+    section_archetype: insight-card
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'center (2x2 grid)'
+    section_purpose: 'Reports detailed performance figures for each of the four engagement initiatives.'
+    expected_content_type: 'dashed-border card: thumbnail image + bold heading + 3-5 labeled figures, repeated 4x'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Data-heavy variant of blk.insight-card.001: body lines are full metric statements (e.g. ''Engagement Rate: 6.5% vs. industry benchmark of 4%'') rather than the corpus''s typical short fragments - card grammar (dashed border, image + heading + body) still matches.'
+  - section_id: sec-stat-footer
+    section_name: 'Headline KPI ring row'
+    section_archetype: stat-cluster
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'bottom-strip'
+    section_purpose: 'Surfaces the five top-line success metrics for the whole campaign at a glance.'
+    expected_content_type: 'colored circle badge + bold label + 1-2 line detail, repeated 5x (CPA, NPS, Revenue, Avg revenue per user, Brand Recall)'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.stat-ring-badge.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the viewer within the deck; ''Metrics & Evaluation'' is active.'
+    expected_content_type: '6 tab segments, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; center: 2x2 grid of dashed-border metric cards (Influencer Partnerships / Jingle Campaign / TV News Channel Partnership / Gamified Treasure Hunt); footer row: 5 half-filled circle badges (CPA / NPS / Revenue / Avg revenue per user / Brand Recall); bottom-strip: 6-tab chevron nav, ''Metrics & Evaluation'' active.'
+  reading_flow: 'title -> 2x2 cards (left-to-right, top-to-bottom) -> footer badges left-to-right -> nav strip'
+  density: dense
+token_readings:
+  dominant_colors: ['#7B2D8E (purple influencer-card thumbnail)', '#3D8B5F (green jingle-card thumbnail)', '#1F3864 (navy TV-card thumbnail)', '#D9702A (orange treasure-hunt thumbnail)', '#F0B90B (active nav tab)']
+  fonts: 'sans-serif; bold card headings, regular metric-label text, bold inline figures'
+  spacing_rhythm: 'even 2x2 card grid with generous internal padding; footer badges evenly spaced in a single row'
+  icon_style: 'half-filled solid-color circle badges (no icon glyph, color-block only) for the footer row; duotone photographic thumbnails for the 4 metric cards'
+  chart_treatments: 'none native charts - all figures presented as labeled text, not plotted'
+candidate_block_schemas: []
+family_hints:
+  - 'dashed-border card container recurs across p002 (barriers), p007 (metric cards), and the appendix chart pages (p011/p012) - a deck-wide convention worth flagging for family-level documentation as ''the'' generic content-zone container, independent of section archetype.'
+quality_flags: ['pass1-content-mismatch-corrected']

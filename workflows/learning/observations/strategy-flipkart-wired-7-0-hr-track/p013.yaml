@@ -1,0 +1,115 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p013
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 13
+slide_archetype: candidate:success-metrics-framework
+classification:
+  archetype: candidate:success-metrics-framework
+  confidence: 0.6
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: 3 grouped tables define a specific KPI and its
+    definition for every communication tactic named on p012, organized under a central
+    ''Measuring KPI For'' hub branching to 3 employee segments — a metrics-definition panel
+    matching kpi-dashboard even though it defines KPIs rather than displaying live values.
+    Pass-1 archetype and confidence confirmed; corrected the section-level grid, which mixed
+    stat-cluster/chart-zone labels that do not match the actual all-table, no-chart content.
+    Coherence review (2026-07-29) overturns this call: on reflection, "even though it defines
+    KPIs rather than displaying live values" is disqualifying, not incidental -- verified
+    against the render, all 3 tables (Communication Strategy / Specific KPI / Definition
+    columns) state only what each KPI measures conceptually (e.g. "% delivery executives
+    engaging with beacons"), with zero filled-in values, scores, gauges, or charts anywhere on
+    the slide. This does not match kpi-dashboard''s core signal (grid of numbers/gauges,
+    targets vs actuals). Reclassifying as candidate:success-metrics-framework, the same
+    candidate independently proposed for prod-analytics-winzo-boss-2024-2/p011, which shows the
+    identical pattern (per-initiative KPI-definition tables, zero values) in an unrelated deck.'
+  escalation_reason: 'New candidate: archetype (candidate:success-metrics-framework) proposed
+    during a/b/c coherence review of kpi-dashboard records lacking stat-cluster/chart-zone.
+    Needs an orchestrator taxonomy decision; two independent decks now show this pattern.'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: candidate:success-metrics-framework
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Communication'' still highlighted as current section.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-title-chip
+  section_name: 'Slide topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: candidate:success-metrics-framework
+  relative_position: 'top-band'
+  section_purpose: 'Name the slide''s topic (monitoring utilization of the communication initiatives) before the detail.'
+  expected_content_type: 'short noun-phrase topic label on a green pill'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-audience-diagram
+  section_name: 'Measuring-KPI-for audience hub'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: candidate:success-metrics-framework
+  relative_position: 'center'
+  section_purpose: 'Decompose the single question ''who are we measuring KPIs for'' into the 3 employee segments (off-premise, on-premise, other/specially-abled) that the surrounding tables are each scoped to.'
+  expected_content_type: 'central circular icon hub labeled ''Measuring KPI For'' with 3 curved-arrow branches to icon+label employee-segment nodes'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.issue-tree.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Genuine match for blk.issue-tree.001''s purpose (one root/central question decomposed into parallel, MECE branches) despite a different visual vocabulary than the block''s anatomy assumes: this uses a circular icon hub and curved connector arrows rather than a rectangular root node and orthogonal elbow connectors, and icon+label branch nodes rather than plain rects. Linking as real corpus evidence for this previously zero-evidence engineered block, flagged for orchestrator re-evaluation of its confidence score and anatomy description (may need a ''hub-and-spoke'' visual variant noted).'
+- section_id: sec-kpi-definition-tables
+  section_name: 'Per-segment KPI definition tables'
+  section_archetype: evidence-block
+  parent_slide_archetype: candidate:success-metrics-framework
+  relative_position: 'left-third / right-third / bottom-center'
+  section_purpose: 'Define, per employee segment, which communication tactic maps to which specific KPI and what that KPI means operationally.'
+  expected_content_type: '3 native tables (4 rows, 3 rows, 4 rows respectively), each with a maroon header row (Communication Strategy / Specific KPI / Definition), gold strategy-name cells, blue definition cells'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected pass-1''s mixed ''stat-cluster'' + ''chart-zone'' + ''comparison-criterion-row'' labeling — there are no charts or numeric stat badges anywhere on this slide, only 3 native definition tables; kept as evidence-block throughout rather than forcing a chart or comparison label onto tabular content (the exact table-tagged-chart-zone pitfall this project flags).'
+  - 'Each table maps 1:1 to the tactics introduced for the same employee segment on p012, confirming the two slides are a matched pair (tactic -> KPI).'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: candidate:success-metrics-framework
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Carry the confidentiality marker and competition wordmark as persistent deck chrome.'
+  expected_content_type: '''Flipkart Confidential'' + small logo, no citation text this slide'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; green topic pill header; left table (off-premise tactics) and right table (on-premise tactics) flanking a central hub-and-spoke diagram; bottom-center table (other/specially-abled tactics) below the diagram; footer strip.'
+  reading_flow: 'Nav strip -> topic header -> central hub diagram (identifying 3 segments) -> left table, right table, then bottom table, each read top-to-bottom row-by-row -> footer'
+  density: dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#8B1E1E', name: 'maroon table header row' }
+  - { hex: '#D4A017', name: 'gold strategy-name cells' }
+  - { hex: '#2E6DA4', name: 'blue definition cells' }
+  - { hex: '#FFCB05', name: 'yellow hub-icon circle' }
+  font_tendencies: 'Bold sans-serif table headers and strategy names; regular sans-serif definitions; bold white sans-serif for the central hub label and branch captions.'
+  spacing_rhythm: 'Three tables of differing row counts (4/3/4) sharing identical column proportions and header styling — same template-stretched-to-content pattern as p009''s cost tables.'
+  icon_style: 'Flat illustration icons for the 3 employee-segment branches (delivery worker with cart, remote/home-office worker, wheelchair user) plus a circular icon-in-badge for the central hub (person at multi-monitor desk) — consistent with this deck''s recurring flat-illustration icon system.'
+  chart_treatments: 'None — pure tables and a diagram, no charts, despite the kpi-dashboard archetype.'
+candidate_block_schemas: []
+family_hints:
+- 'Maroon-header scored/definition table convention (p004, p008, now p013) is the single most consistent recurring device across this deck''s data slides.'
+- 'This is the third slide (after p003''s decision flowchart and p008''s commitment ladder) to use a hub/branch-style relationship diagram — worth checking at synthesis whether this deck has a house style for relationship diagrams distinct from bare bullet lists.'
+quality_flags:
+- pass1-content-mismatch-corrected
+- 'reclassified-from-kpi-dashboard-coherence-review: previous slide_archetype was kpi-dashboard (confidence 0.85, sonnet-pass2); changed because all 3 tables are pure KPI definitions with zero filled-in values, gauges, or charts -- fails kpi-dashboard''s core signal by content, not by an extraction gap'
+- escalate-orchestrator

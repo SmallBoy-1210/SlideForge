@@ -1,0 +1,164 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p006
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 6
+slide_archetype: recommendation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  secondary_archetype: diagnosis
+  rationale: 'Explicit "Solution 1:" claim banner states the recommended move (tap Tier 1 via untapped F1/UFC fantasy formats); left column diagnoses why cricket/football-anchored competitors leave this gap open, right column details the proposed fantasy models with mockups and gameplay mechanics. Confirmed against render; confidence trimmed slightly from pass-1''s 0.88 to reflect the genuinely two-part diagnosis+recommendation structure.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Deck wayfinding, "Solution Stack" highlighted.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-message
+    section_name: 'Solution 1 claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: upper-band
+    section_purpose: 'State the recommended move: tap Tier 1 markets via untapped fantasy sports formats.'
+    expected_content_type: 'one full-width italic claim sentence, "Solution 1:" prefix bolded'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-industry-gap
+    section_name: 'Industry gap diagnosis'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: left-column-upper
+    section_purpose: 'Establish the competitive gap: incumbents derive ~95% of revenue from cricket/football fantasy leagues, making direct entry there a competitive disadvantage.'
+    expected_content_type: 'header question + one bordered sourced-stat sentence'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-entry-rationale
+    section_name: 'Chosen-games rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: left-column-middle
+    section_purpose: 'Explain why WinZO should enter fantasy gaming specifically via UFC and F1, using competitors'' "11"-anchored naming/branding as the diagnostic hook.'
+    expected_content_type: 'header question + short explanatory text + 2 competitor logos + one bordered insight callout'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dream11/My11Circle logos are used as evidentiary exhibits (their "11" naming is the argument''s hook), not decorative branding.'
+  - section_id: sec-viewership-chart
+    section_name: 'F1 and UFC viewership surge chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: left-column-lower
+    section_purpose: 'Quantify the growing Tier-1 audience opportunity for F1/UFC as supporting market evidence.'
+    expected_content_type: 'combo bar (viewers) + line (Tier-1 subset) chart, 2015-2024, with a one-line takeaway caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-viewership-stats
+    section_name: 'Growth and openness stat badges'
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: bottom-left-corner
+    section_purpose: 'Close the left column with two headline figures reinforcing the opportunity: market growth and user openness to new apps.'
+    expected_content_type: '2 ring-badge numerals ("2x", "45%") with short captions'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.stat-ring-badge.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-solution-tagline
+    section_name: 'Proposed-solution header + tagline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: right-column-upper
+    section_purpose: 'Introduce the proposed response to the diagnosed gap with a creative tagline framing the fantasy-model concept.'
+    expected_content_type: 'header question + one quoted campaign-tagline sentence'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-fantasy-models
+    section_name: 'F1 and UFC fantasy model cards'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: right-column-middle
+    section_purpose: 'Describe the two proposed fantasy-format models and their core mechanics.'
+    expected_content_type: 'icon + heading + 2 bullet points, per model'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-fantasy-mockups
+    section_name: 'F1 and UFC app-screen mockups'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: right-column-middle-lower
+    section_purpose: 'Demonstrate the proposed fantasy-model UI concepts concretely (driver team-builder screen, fight-outcome prediction screen).'
+    expected_content_type: '2 full app-screen mockups side by side'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-gameplay-flow
+    section_name: 'Fantasy gameplay flow chevron'
+    section_archetype: phase-row
+    parent_slide_archetype: recommendation
+    relative_position: right-column-lower
+    section_purpose: 'Summarize the gameplay loop as 4 sequential steps.'
+    expected_content_type: '4-segment chevron strip: Select Players -> Predict outcomes -> Earn points -> Top Leaderboards'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Visually identical chevron-strip construction to blk.chevron-nav-strip.001 but used here for a gameplay-step sequence, not deck wayfinding — rejected as a direct link since that block''s typical_section_archetypes is scoped to deck-navigation-tab; noted as a candidate cross-purpose reuse instead.'
+  - section_id: sec-gameplay-pillars
+    section_name: 'Core gameplay pillars'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: bottom-band
+    section_purpose: 'List the 3 mechanical pillars underpinning the Fantasy League Model.'
+    expected_content_type: '3 parallel light-fill cards: heading + one-line description'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+candidate_block_schemas:
+  - 'Chevron strip repurposed as a 4-step gameplay-loop phase-row, structurally identical to the deck-nav chevron block but scoped to process content rather than wayfinding — worth considering whether blk.chevron-nav-strip.001''s typical_section_archetypes should broaden to include phase-row.'
+family_hints:
+  - 'Green/olive header bars mark diagnostic "question" headers ("What are the gaps...", "What do we propose..."), separate from the gold header bars used for solution/answer content — a consistent question-vs-answer color code worth tracking across other solution slides in this deck.'
+  - 'Stat-ring badges (2x, 45%) reappear here in the same style as noted on other pages — consistent corpus-wide device.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: chevron nav | band: Solution 1 claim | left column: gap diagnosis, entry rationale, viewership chart, stat badges | right column: tagline header, 2 fantasy-model cards, 2 mockups, gameplay-flow chevron, 3 pillar cards'
+  reading_flow: 'nav -> claim banner -> left column top-to-bottom (diagnosis) -> right column top-to-bottom (proposed response)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'deep navy/purple claim-banner background, approx #241A3D'
+    - 'olive-green question-header bars, approx #5C6B2E'
+    - 'gold/mustard answer-header bars, approx #C9A227'
+    - 'dark crimson-red insight callout boxes, approx #7A2020'
+    - 'light lavender fill for the fantasy-model and pillar cards, approx #E4DEF2'
+  fonts: 'bold sans-serif headers; italic sans for the claim banner and tagline; regular sans body/bullets'
+  weight_contrast: 'high — bold inline phrases within claim/evidence sentences throughout'
+  spacing_rhythm: 'two-column layout with vertically stacked bordered panels of varying height; consistent panel border rule-weight'
+  icon_style: 'small denotative pictograms (racing car/checkered flag, boxing glove) prefixing the two fantasy-model headings; real in-app screenshots otherwise'
+  chart_treatments: 'one dual-axis bar+line combo chart (viewers in millions, dual country/tier series)'
+quality_flags: []

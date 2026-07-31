@@ -1,0 +1,108 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p065
+source_id: src.finance-exchequer-iima-netmeds
+page: 65
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: Economic macro-factor analysis of cost of borrowing with dual chart evidence
+    (lending rate over time vs. international comparison) and supporting-rationale
+    callout explaining the diagnostic insight.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Macro Factors - Economic banner + Cost of Borrowing sub-topic'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band'
+  section_purpose: 'Name the macro-driver category (Economic) and the single sub-topic ("Cost of Borrowing") that both charts on this slide share.'
+  expected_content_type: 'category banner ("MACRO FACTORS - ECONOMIC") + one bold sub-topic label spanning the whole slide rather than per column'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Unlike p063/p064/p066 (two distinct per-column subheadings), this page uses a single sub-topic label heading the entire two-chart body — the same single-subheading pattern recurs on p067 and p068, marking a distinct variant within the series.'
+  - 'Fixed tri-color accent stripe directly above the banner, identical across p061-p068 — decorative, not its own section.'
+- section_id: sec-logo-strip
+  section_name: 'Netmeds corner logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-right corner'
+  section_purpose: 'Brand identification/attribution.'
+  expected_content_type: 'single company logo mark'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-chart-left
+  section_name: 'Lending Rate vs PBT chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column'
+  section_purpose: 'Show the relationship between lending rates and pharma industry profit-before-tax over time.'
+  expected_content_type: 'dual-axis bar+line combo chart, 2012-2018, with legend'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Bars = lending rate percentage (left axis); line = PBT in INR Cr (right axis).'
+- section_id: sec-chart-right
+  section_name: 'Cost of borrowing cross-country chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column'
+  section_purpose: 'Benchmark India''s lending rate against comparable emerging markets.'
+  expected_content_type: 'horizontal bar chart, 5 countries, 2018 snapshot'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Single-series horizontal bars, countries listed on the y-axis (Vietnam, Thailand, Malaysia, India, China); India is the highest bar, visually flagging the diagnostic point without extra annotation.'
+- section_id: sec-rationale-combined
+  section_name: 'Cost of borrowing takeaway'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-band, full width'
+  section_purpose: 'State the single so-what tying both charts together (India''s comparatively high lending rates depress pharma profitability).'
+  expected_content_type: 'white-on-teal takeaway text, 2 lines, full-width, centered'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'One full-width callout replaces the two per-column callouts used on p063/p064/p066 — matches the single-topic variant of this template.'
+- section_id: sec-footnote
+  section_name: 'Source citation and page number'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-band, left-aligned'
+  section_purpose: 'Attribute chart data sources; orient the reader in the deck.'
+  expected_content_type: 'single small grey "Source:" line + page number bottom-right'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Only one source line for the whole slide ("Source: World Bank; Group calculations"), positioned bottom-left, rather than one per column — consistent with the single-topic variant.'
+  - 'Renders fully; no clipping observed on this page.'
+  - 'Page number "65" bottom-right in small blue text.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right logo; top-band tri-stripe + teal banner + single sub-topic label; two-column chart body sharing one topic; full-width bottom teal callout; bottom-left source line + page number.'
+  reading_flow: 'Banner and sub-topic label frame the shared theme, then left-to-right comparison of the two charts, resolving in the single full-width takeaway below.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#2AA8A6 (title banner and callout fill)'
+  - '#29ABE2 (chart bar default blue)'
+  - '#1F5C99 (chart line default navy)'
+  - '#FFFFFF (background)'
+  font_tendencies: 'Sans-serif throughout; bold for sub-topic label and banner, regular weight for body/callout text; chart-native font close to but not identical to body sans-serif.'
+  spacing_rhythm: 'Two-column chart grid collapses into one full-width callout band beneath, rather than mirrored per-column callouts — a distinct rhythm from the two-subheading pages.'
+  icon_style: 'none observed'
+  chart_treatment: 'Left: dual-axis bar+line combo. Right: single-series horizontal bar chart — the only horizontal-bar instance observed in this series (used specifically for cross-country ranking comparison).'
+candidate_block_schemas:
+- 'Single-theme macro-factor block: one shared sub-topic label + two charts + one full-width combined insight callout (variant of the two-column template, also seen on p067/p068).'
+- 'Horizontal cross-country ranking bar chart used to make a comparative diagnostic point without additional annotation.'
+family_hints:
+- 'Netmeds brand palette: teal/cyan/green triad used consistently for header banner, accent stripe, and callout fills.'
+- 'Single-combined-callout variant of the macro-factor template (shared with p067, p068), versus the two-separate-callout variant on p063/p064/p066.'
+- 'This is the cleanest-rendered page of the series so far — no text clipping observed.'
+quality_flags: []

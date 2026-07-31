@@ -1,0 +1,149 @@
+observation_id: obs.marketing-itc-interrobang-2024.p004
+source_id: src.marketing-itc-interrobang-2024
+page: 4
+slide_archetype: research-methodology
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Render-verified: this is squarely research-methodology — explicit n-size stats (200+ surveys, 4 expert reviews, 14 customer interviews, 57 telephonic interviews), a primary-research word cloud, four attributed shopkeeper/customer quotes with photographic field evidence, and a secondary-research block (market sizing, a Muslim incense-use bar chart, news-sourced findings). Pass-1 rationale and confidence confirmed as-is; coarse_sections replaced below with the full zone breakdown, which surfaces several sub-zones the 6-entry pass-1 list had merged.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: research-methodology
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show current position in the deck (Research Findings active).'
+    expected_content_type: '10-tab chevron strip, "Research Findings" tab in solid dark-maroon fill'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-key-message
+    section_name: 'Research-scope claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: research-methodology
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'State the section''s so-what: what research was done and what the word cloud represents.'
+    expected_content_type: 'one full sentence on a yellow band explaining the primary-research method and the word-cloud source'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full claim sentence, not a topic label — correctly key-message-banner, matching the same yellow-band device seen on p003.'
+  - section_id: sec-research-stats
+    section_name: 'Research base-size stat row'
+    section_archetype: stat-cluster
+    parent_slide_archetype: research-methodology
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Establish the scale of primary research conducted.'
+    expected_content_type: '4 black-line-icon + bold numeral + caption items (200+ Survey Respondents, 4 Expert Reviews, 14 Customer Interviews, 57 Telephonic Interviews)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical icon set (people, gears-head, mic, phone) and numerals to p002''s sec-primary-research — same stat block reused verbatim across two slides, confirming it as a deck-standing evidence unit.'
+  - section_id: sec-word-cloud-evidence
+    section_name: 'Customer word-cloud evidence'
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Surface repeated customer vocabulary as qualitative evidence of purchase motivations, and point to a linked conjoint-analysis appendix.'
+    expected_content_type: 'dashed-border box containing a multicolor word cloud (Worship, Rose, Tradition, Fragrance, Purity dominant) + a hyperlinked "CONJOINT ANALYSIS" cross-reference line + a closing dark chip banner "Subliminal Marketing – Consumer Insights"'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Word-cloud chart type recorded here (not a separate archetype) per section-archetype-taxonomy guidance that chart type lives in chart_patterns/expected_content_type.'
+      - 'The blue "CONJOINT ANALYSIS" hyperlink text functions like an annex-reference-tag (points to backup detail elsewhere) but is embedded inline in this evidence box rather than a standalone corner tag — noting the near-miss rather than linking the archetype.'
+  - section_id: sec-respondent-quotes
+    section_name: 'Shopkeeper/customer quote cards'
+    section_archetype: quote-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'right-two-thirds (upper-middle, 4-col row)'
+    section_purpose: 'Ground the research findings in verbatim voice-of-customer/shopkeeper testimony with photographic field evidence and a derived insight per respondent.'
+    expected_content_type: '4 parallel cards, each: headshot photo + name/role (Shopkeeper or Customer) + location link + speech-bubble Hindi/Hinglish quote + a field photo + an "INSIGHTS" chip with a dashed-border takeaway sentence'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Considered persona-card as primary archetype (photo + name + descriptors matches that definition too) but chose quote-block because the speech-bubble verbatim quote is the visually dominant, defining element of each card, with the photo/name functioning as attribution rather than a profile — a genuine hybrid worth flagging.'
+      - 'Each card''s "INSIGHTS" label is a small solid-fill chip (blk.section-header-chip.001), reused 4 times identically.'
+  - section_id: sec-secondary-research
+    section_name: 'Secondary research: market sizing'
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'bottom-strip (left-third)'
+    section_purpose: 'Size the overall incense/spirituality market and its branded/unbranded split from secondary sources.'
+    expected_content_type: 'vertical rotated-text rail label "Secondary Research" + bold market-size figures (₹5 lakh crore religion/spirituality market, ₹3,500 crore incense market) + a 2-slice donut chart (55% Unbranded/45% Branded) + a bordered "Branded Incense" fact box'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The rotated vertical-rail label is a direct match to blk.section-header-chip.001''s documented "vertical color rails with rotated caps labels" variant (previously only from src.test2) — second corpus occurrence.'
+      - 'Donut chart is data-bearing (not a decorative stat-ring-badge) — kept in chart_patterns as a pie/donut type, no block link.'
+  - section_id: sec-muslim-usage-chart
+    section_name: 'Incense use-occasion bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: research-methodology
+    relative_position: 'bottom-strip (center-third)'
+    section_purpose: 'Show secondary-sourced usage-occasion data as supporting market evidence.'
+    expected_content_type: 'horizontal bar chart, "Incense Stick Use by Muslims" chip header, 4 labeled occasion bars with percentages (61%, 55%, 51%, 39%), source citation below'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Correctly kept as chart-zone (true axis/bar chart), not conflated with the tabular comparison matrices seen on p003.'
+  - section_id: sec-insights-findings
+    section_name: 'Secondary research insights & findings'
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'bottom-strip (right-third)'
+    section_purpose: 'Summarize secondary-research findings about incense composition and cultural connotations, with a news-source screenshot as evidence.'
+    expected_content_type: 'chip header "Insights & Findings" + 2 bullet points + an embedded news-article screenshot + source citation line'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'News screenshot functions as an evidence image, not a UI/product mockup — kept out of product-mockup.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | banner: yellow key-message sentence | left-third: research stat-row + dashed word-cloud evidence box + subliminal-marketing chip | right-two-thirds: 4-col respondent quote-card row | bottom-strip (3 cols): secondary-research market sizing / Muslim usage bar chart / insights & findings with news clip'
+  reading_flow: 'nav -> yellow claim banner -> left column top-to-bottom (stats -> word cloud -> chip) in parallel with left-to-right quote-card row -> bottom strip left-to-right (market sizing -> bar chart -> insights/news)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#B5451D', name: 'burnt orange (chip headers, INSIGHTS labels)' }
+    - { hex: '#7A1F12', name: 'dark maroon (SUBLIMINAL MARKETING chip, secondary-research rail, bar chart fill)' }
+    - { hex: '#F2C230', name: 'yellow (key-message banner)' }
+    - { hex: '#1F5FBF', name: 'blue hyperlink text (location links, CONJOINT ANALYSIS link)' }
+    - { hex: '#FFFFFF', name: 'white background' }
+  fonts:
+    - 'bold sans-serif all-caps for chip headers and respondent names'
+    - 'regular sans-serif for quotes and body bullets; underlined blue for hyperlinks'
+    - 'multi-size, multi-color decorative type in the word cloud (word size encodes frequency)'
+  spacing_rhythm: 'dense left/center columns with dashed-border separation; quote-card row has more even column spacing'
+  icon_style: 'black line icons for research-method stats (people, gear-head, mic, phone), consistent with p002''s sec-primary-research icon set'
+  chart_treatments: 'word cloud (frequency-by-size), 2-slice donut/pie (branded split), horizontal percentage bar chart (usage occasions) — three distinct chart types on one slide'
+candidate_block_schemas:
+  - 'Speech-bubble quote card with photo/name/role header, field photo, and a dashed "INSIGHTS" takeaway footer — a compound of quote-block + insight-card; recurs 4x here, worth a dedicated block schema if seen again elsewhere in the deck.'
+family_hints:
+  - 'Vertical rotated-caption rail (sec-secondary-research) is a second corpus sighting of blk.section-header-chip.001''s rail variant.'
+  - 'Dashed-border boxes continue as the deck-wide "evidence/insight callout" convention (word cloud box, INSIGHTS boxes, branded-incense box).'
+quality_flags:
+  - very-dense

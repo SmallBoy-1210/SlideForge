@@ -1,0 +1,69 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p002
+source_id: src.prod-analytics-makemytripyoungturks
+page: 2
+slide_archetype: team-intro
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: team credentials slide with team name (Anti-Purgatory), institute (IIM Lucknow), three team-member headshots with contact details, and a decorative travel-illustration hero graphic. Pass-1 classification confirmed, no change.'
+sections:
+  - section_id: sec-title-banner
+    section_name: 'Deck pitch title'
+    section_archetype: slide-title
+    parent_slide_archetype: team-intro
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'States the deck''s overarching pitch tagline ahead of the team credentials'
+    expected_content_type: 'single-line bold headline (''Journeys Reimagined: Designing Seamless Travel Experience'') + small competition badge logo at the right edge'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-team-institute
+    section_name: 'Team name / institute fields'
+    section_archetype: team-attribution
+    parent_slide_archetype: team-intro
+    relative_position: 'left column, upper third'
+    section_purpose: 'Identifies the submitting team and academic institution'
+    expected_content_type: 'two labeled key-value rows with dotted underline fields (Team Name, Institute Name)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-team-members
+    section_name: 'Team member roster'
+    section_archetype: persona-card
+    parent_slide_archetype: team-intro
+    relative_position: 'left column, lower half'
+    section_purpose: 'Introduces the three authors of the submission'
+    expected_content_type: 'circular headshot photo + name + email + phone number, per member'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-hero-illustration
+    section_name: 'Travel-themed hero illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: team-intro
+    relative_position: 'right half, full height'
+    section_purpose: 'Reinforces the deck''s ''journey'' narrative with decorative thematic art'
+    expected_content_type: 'large illustrated world map with three cartoon backpacker characters'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top-band: full-width navy title bar with competition badge logo at the right edge; left column (~50% width): team-name/institute fields upper, an angled ''Team Members'' tab divider, then a 3-across headshot row; right column (~50% width): full-height illustrated hero graphic (world map + three cartoon backpackers)'
+  reading_flow: 'top banner read first, then the left column top-to-bottom (fields, then team members), with the hero illustration read last as a supporting visual on the right'
+  density: moderate
+token_readings:
+  dominant_colors: 'navy blue banner/tab approx #13234F; white banner text; light-gray dotted rule lines; black body text; headshot photos treated in a desaturated grayscale/sepia tone'
+  fonts: 'bold sans-serif banner title; regular sans-serif field labels/body; bold sans-serif name labels under each headshot'
+  spacing: 'generous vertical whitespace between the team-name and institute-name rows'
+  icon_style: 'none (photographic content only)'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'labeled key-value field row with dotted underline (Team Name / Institute Name)'
+  - 'angled-flag tab label (''Team Members'') used as a section-header chip'
+  - 'circular headshot + name + email + phone stacked card, repeated x3'
+family_hints:
+  - 'navy approx #13234F banner with white text is the deck''s consistent header treatment'
+  - 'recurring bottom-left small-caps team-name footer (''Anti Purgatory'') plus bottom-right page number across content slides is deck-wide footer chrome, not treated here as its own major-zone section'
+  - 'competition badge logo repeats top-right on interior-slide banners, echoing the title-slide badge placement'
+quality_flags: []

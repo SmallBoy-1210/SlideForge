@@ -1,0 +1,100 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p004'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 4
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.93
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render confirms: names the solution ("ARLO Engine"), visualizes it as a modular automation platform via a device mockup, contrasts current vs. improved working, then breaks the mechanism into 4 numbered stages (Particle Swarm Optimization) each with its own screen mockup. Textbook solution-overview: big idea first, mechanism detail follows. Pass-1 label retained.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Big Idea banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band'
+    section_purpose: 'Name the proposed solution (ARLO Engine) as the slide''s topic.'
+    expected_content_type: 'headline text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reclassified from pass-1''s key-message-banner: "Big Idea - Adaptive Route & Load Optimizer (ARLO) Engine" names the solution rather than stating a claim/so-what sentence — a topic label, per taxonomy rule.'
+      - 'Same gradient-fill dashed-border banner grammar as p002/p003.'
+  - section_id: 'sec-current-working'
+    section_name: 'Current working (before state)'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-left (third)'
+    section_purpose: 'State the pain points of the existing manual process that the solution replaces.'
+    expected_content_type: 'red header chip + 4 bullet points'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Dashed-border box + solid color header chip matches blk.insight-card.001 anatomy exactly; paired symmetrically with sec-improved-working using a red-vs-green header color code (problem vs. resolution).'
+  - section_id: 'sec-arlo-mockup'
+    section_name: 'ARLO platform mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-center (third)'
+    section_purpose: 'Visualize the solution as a real software product (a modular automation platform) rather than an abstract concept.'
+    expected_content_type: 'italic descriptive sentence + single monitor-frame device mockup with dashboard UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Single hero mockup with adjacent descriptive text (not a screen-flow chain) — matches the "single hero mockup with side callouts" variant of blk.product-mockup-flow.001; device frame is a desktop monitor, not a phone.'
+      - 'Dashed orange border distinguishes this as the focal solution zone, distinct from the purple/dashed frame used for structural chrome elsewhere.'
+  - section_id: 'sec-improved-working'
+    section_name: 'Improved working (after state)'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-right (third)'
+    section_purpose: 'State the operational benefits the solution delivers, mirroring sec-current-working''s problems.'
+    expected_content_type: 'green header chip + 3 bullet points'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Green header chip signals resolution/positive outcome, paired with the red "Current Working" card via matching dashed-border + bullet-list anatomy.'
+  - section_id: 'sec-optimization-steps'
+    section_name: 'Particle Swarm Optimization 4-stage mechanism'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-strip (full-width, 4-col row)'
+    section_purpose: 'Explain how the ARLO engine works mechanically, stage by stage, each backed by a screen mockup and a from-to summary of the improvement.'
+    expected_content_type: 'numbered purple badge + heading + criteria bullets + screenshot mockup + italic caption + bold before->after summary line, x4'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Numbered squares (1-4, purple fill, white numeral) mark true sequential steps, unlike p002''s circular numeral badges used for parallel (non-sequential) components — numbering shape is meaningful, not just decorative.'
+      - 'Each of the 4 screenshots is a distinct UI screen (cluster map, route map, vehicle list, load-packing diagram) chained conceptually left-to-right — matches blk.product-mockup-flow.001''s "screen-flow chain" variant, generalized here from phone frames to desktop monitor frames.'
+      - 'Small purple input/output callout boxes bracket the row ("New order + past schedule orders" feeding step 1; "Dispatch & Track Driver" fed by step 4) — annotation-layer callouts marking the pipeline''s boundaries, not separate sections.'
+      - 'Every stage closes with a bold italic "From X -> To Y" summary line — a consistent rhetorical device for this deck''s mechanism explanations.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title banner (top-band) -> 3-column row (Current Working card | ARLO mockup + description | Improved Working card), connected left-to-right by purple arrows -> "Particle Swarm Optimization" label -> 4-column numbered step row, each column stacked: badge+heading+criteria over a screenshot mockup over an italic caption over a bold summary line.'
+  reading_flow: 'Title -> Current Working (problem) -> arrow -> ARLO mockup (solution) -> arrow -> Improved Working (benefit) -> down to the 4-stage mechanism row, read left to right.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E63329', name: 'red (Current Working header chip)' }
+    - { hex: '#2E9E4F', name: 'green (Improved Working header chip)' }
+    - { hex: '#4B2683', name: 'purple (numbered badges, arrows, input/output callouts)' }
+    - { hex: '#F7941E', name: 'orange (title banner gradient, mockup dashed frame)' }
+    - { hex: '#EDE9F5', name: 'light lavender (4-step row background band)' }
+  font_tendencies: 'Bold sans-serif for header chips and numbered-step headings; italic serif-like descriptive sentence for the mockup caption; bold italic sans for before->after summary lines.'
+  spacing_rhythm: 'Symmetric 3-column top row with equal-width flanking cards; 4-equal-column bottom row on a shared light-lavender band for visual grouping.'
+  icon_style: 'Realistic flat device-frame icons (desktop monitor) containing genuine dashboard/map UI screenshots rather than abstract pictograms — screenshots are the icon content here.'
+  chart_treatments: 'Screenshots include embedded map pin-clusters and a small analytics gauge, but these are inside product mockups, not standalone chart-zones.'
+candidate_block_schemas: []
+family_hints:
+  - 'Red-vs-green header-chip color coding for before/after insight-card pairs is this deck''s recurring problem/resolution convention (also implied by p002/p003''s pink/yellow gap coding).'
+  - 'Numbered square badges (sequential steps) vs. numbered circle badges (parallel components, p002) is a meaningful shape distinction worth preserving in the block library.'
+  - 'Desktop-monitor device frames extend product-mockup-flow beyond phone frames within the same deck family.'
+quality_flags: ['pass1-content-mismatch-corrected']

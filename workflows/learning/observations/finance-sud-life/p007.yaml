@@ -1,0 +1,99 @@
+observation_id: 'obs.finance-sud-life.p007'
+source_id: 'src.finance-sud-life'
+page: 7
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.82
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'implementation'
+  rationale: 'Confirmed on render (no disagreement). The slide is a value-chain/partnership map: Input Partners (wearables, diagnostics, fintech) feed the "You Matter - Processing" hub, which feeds Output Partners (wellness, lifestyle, financial rewards); "Why partners join" rationale sits beneath each side; competitor gaps and a CSR/community-trust layer anchor the bottom. This is squarely a channel/partnership go-to-market structure. Secondary implementation retained — the "Enablers" box (NPCI, DigiLocker, CSC) names concrete technical/regulatory building blocks needed to execute the partnership model, giving the slide a light execution-readiness dimension. Confidence raised slightly from 0.77 to 0.82 given the render shows an unambiguous 3-part value-chain diagram with no competing signal toward implementation timeline/phasing.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Partnership ecosystem headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band'
+    section_purpose: 'State the slide''s takeaway — partnerships across inputs, processing, and outputs drive daily wellness engagement'
+    expected_content_type: 'single-line bold headline (mixed red/navy), small SUD Life logo top-right'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-input-partners'
+    section_name: 'Input partners column'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Name the data/service partner categories feeding the ecosystem and why each would join'
+    expected_content_type: '3 named-partner boxes (Wearables & Fitness, Diagnostics & Health Apps, Fintech/Payments) plus a 3-card "Why Input Partners Join" rationale row'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-processing-hub'
+    section_name: 'You Matter processing hub'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'center (full-height)'
+    section_purpose: 'Position "You Matter" as the single aggregation interface between input and output partners, and justify why the model works economically and technically'
+    expected_content_type: 'circular "You Matter" hub logo surrounded by partner logos, flanked by Reach/Revenue/Capability bullet notes, an "Enablers" logo strip (NPCI, DigiLocker, CSC), and a boxed "risk reduction + financial flexibility" takeaway'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-output-partners'
+    section_name: 'Output partners column'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Name the reward/engagement partner categories the ecosystem pays out to and why each would join'
+    expected_content_type: '3 named-partner boxes (Wellness & Fitness, Lifestyle, Financial) plus a 3-card "Why Output Partners Join" rationale row'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-competitor-gaps'
+    section_name: 'Competitor gaps panel'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'bottom-left'
+    section_purpose: 'Justify why the partnership model beats incumbent approaches by naming their specific shortfalls'
+    expected_content_type: '3 icon + bold-headline + bulleted-gap items (rising group insurance costs, low adoption of wellness perks, no measurable link between wellness and claims)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-csr-layer'
+    section_name: 'CSR / community trust layer'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'bottom-right'
+    section_purpose: 'Extend the partnership model''s benefit story to community trust and ESG value for partners'
+    expected_content_type: 'header statement + 3 icon + bold-headline + short-description items (milestone-linked donations, employer/partner co-branding, SUD''s benefit)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: headline | upper 3-col: input partners (left) | You Matter processing hub with enablers strip (center, full-height) | output partners (right) | bottom 2-col: competitor gaps (left) | CSR/community trust layer (right)'
+  reading_flow: 'headline -> input partners top-to-bottom -> processing hub center -> output partners top-to-bottom -> competitor gaps -> CSR layer'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#4472C4', name: 'medium blue', usage: 'Input/Output Partners section header bars' }
+    - { hex: '#C0392B', name: 'dark red', usage: '"You Matter - Processing" hub header bar, headline accents' }
+    - { hex: '#D9E4F5', name: 'pale blue', usage: 'partner-category box fills' }
+    - { hex: '#F6DDD3', name: 'pale peach', usage: 'takeaway/assumption box fills near the processing hub' }
+    - { hex: '#1B2A4A', name: 'navy', usage: 'body text, box borders' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate-high — bold section headers and named partner headings vs. small regular-weight rationale text'
+  spacing_rhythm: 'symmetric 3-column macro-grid (input / hub / output) with a 2-column bottom band; tight but slightly more breathing room than p003 due to fewer nested sub-panels'
+  icon_style: 'simple flat line icons for gap/risk items (bar chart, dollar-down, broken link) and CSR items (hands, donation, handshake); real partner logos used throughout rather than generic icons'
+  chart_treatments: 'none — evidence is presented via named logos and boxed text rather than charts'
+candidate_block_schemas:
+  - 'partner-category box: bold category name + 2-4 named real-world partner logos/text, repeated across input and output sides'
+  - '"why partners join" rationale card: short bolded-benefit sentence, repeated 3x per side'
+  - 'hub-and-spoke ecosystem diagram: central named product circle + surrounding partner logos + flanking Reach/Revenue/Capability notes'
+  - 'gap/CSR icon item: icon + bold headline + 1-2 line description, repeated 3x per panel'
+family_hints:
+  - 'red/blue header-bar-plus-pale-fill treatment matches the boxed-panel analysis family used on p002/p003'
+  - 'named real-brand logos (rather than generic icons) used specifically for partner-evidence sections, a recurring technique for grounding claims in named market players (also seen in p002''s local/global benchmarking rows)'
+  - 'dashed/boxed takeaway callouts near the center hub continue the deck-wide synthesized-insight-vs-evidence visual distinction'
+quality_flags:
+  - 'very-dense'

@@ -1,0 +1,126 @@
+observation_id: obs.marketing-itc-interrobang-2024.p001
+source_id: src.marketing-itc-interrobang-2024
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed against render: textbook deck-opener bookend. Full-bleed rust-orange top and bottom bands, large navy competition name (INTERROBANG SEASON 14), orange case-title line naming the client (Mangaldeep), three team-member headshot cards with names, team/institution line, guiding-professor credits, and paired institution/competition logos plus a client brand logo. Sparse canvas, no argument. Pass-1 rationale and coarse_sections both check out; no correction needed.'
+sections:
+  - section_id: sec-top-logo-band
+    section_name: 'Top institutional logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Brand the deck with host institution and competition identity before any content.'
+    expected_content_type: '2 logos/wordmarks: IIM Lucknow crest (left), "ITC INTERROBANG" text + ITC diamond logo (right)'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full-bleed rust-orange (~#C1440E) band, fixed height, spans entire slide width.'
+  - section_id: sec-display-title
+    section_name: 'Competition and case title stack'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center (upper-middle)'
+    section_purpose: 'State the competition, sub-round, and specific case/client assignment.'
+    expected_content_type: 'stacked title lines: bold navy display title ("INTERROBANG SEASON 14"), smaller navy kicker ("ITC ON COMPUS" [sic]), orange case-title sentence naming the client ("Designing the Digital Marketing Strategy for Mangaldeep")'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Three visually distinct type treatments stacked in one zone: bold all-caps navy (largest), smaller bold navy kicker, and a lighter-weight orange case-sentence with the client name italicized — treat as one title stack, not separate sections, since they share position and read as one unit.'
+      - 'Kicker line reads "ITC ON COMPUS" — likely a source typo for "CAMPUS"; transcribe verbatim, do not silently correct in downstream specs.'
+  - section_id: sec-team-photos
+    section_name: 'Team member headshots'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'center (lower-middle, 3-col row)'
+    section_purpose: 'Introduce the presenting team members by face and name.'
+    expected_content_type: '3 square headshot photos in thin black-bordered frames, each with a bold name caption below'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Photo count flexes with team size; frames equal-sized and evenly spaced in a single row.'
+  - section_id: sec-team-label
+    section_name: 'Team name and institution'
+    section_archetype: candidate:team-name-tag
+    parent_slide_archetype: title
+    relative_position: 'bottom-center'
+    section_purpose: 'Name the team and its home institution beneath the photo row.'
+    expected_content_type: 'two short bold lines: team name (orange, larger) + institution (black, smaller)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Distinct from team-attribution (which is the professor-credit list, no team branding) — this is the team''s own identity tag, kept separate here pending orchestrator review of whether it merges into team-attribution or stays a new candidate.'
+  - section_id: sec-guided-by
+    section_name: 'Faculty guide credits'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-right'
+    section_purpose: 'Credit the faculty mentors guiding the submission.'
+    expected_content_type: '"Guided by:" heading + 3 italic lines of professor name and department'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Plain text, no portraits — matches team-attribution definition exactly (names + affiliation line, no photos).'
+  - section_id: sec-client-logo
+    section_name: 'Client brand logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'bottom-left'
+    section_purpose: 'Identify the real-world client brand the case is built around.'
+    expected_content_type: 'Mangaldeep incense brand logo, small scale, sitting just above the bottom band'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Client-brand logo is distinct from the institutional/competition logos in sec-top-logo-band; keep as a separate logo-strip instance since its source and purpose differ (client identity vs. deck chrome).'
+  - section_id: sec-bottom-logo-band
+    section_name: 'Bottom competition logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Close the bookend with the competition wordmark/logo, mirroring the top band.'
+    expected_content_type: '"interrobang" stylized wordmark logo, bottom-right of the rust band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same rust-orange fill and full-bleed width as sec-top-logo-band — the pair forms the split-band-bookend frame.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: institutional logo-strip (rust orange, full-width) | center-upper: title stack (navy competition name, navy kicker, orange case-sentence) | center-lower: 3-photo team row + team/institution tag | bottom-right: guided-by credits | bottom-left: client logo | bottom-band: competition logo-strip (rust orange, full-width, mirrors top)'
+  reading_flow: 'top logo band -> large navy title -> orange case-sentence -> team photo row -> team name/institution -> guided-by credits (right) / client logo (left) -> bottom band'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#C1440E', name: 'rust orange (top/bottom bands, case-title text, team-name text)' }
+    - { hex: '#16214F', name: 'deep navy (display title, kicker line)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+    - { hex: '#000000', name: 'black body text and photo borders' }
+  fonts:
+    - 'sans-serif, bold/condensed for the display title and kicker (all-caps)'
+    - 'lighter-weight sans-serif with an italicized brand name for the case-title sentence'
+    - 'sans-serif bold for names and team tag; italic sans-serif for guided-by credits'
+  spacing_rhythm: 'generous whitespace between title stack, photo row, and credits — sparse canvas typical of a bookend slide'
+  icon_style: 'none — logos only, no iconography on this slide'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Full-bleed rust-orange top+bottom band pair framing a white content canvas — matches blk.split-band-bookend.001 anatomy closely (full-bleed background treatment + display title + logo lockup); linked above.'
+  - '3-up square headshot-with-caption row — matches blk.icon-label-list.001 anatomy loosely (item + label row) but content is photographic portraits, not icons; kept as persona-card rather than linking icon-label-list.'
+family_hints:
+  - 'Rust-orange + navy + white as the deck primary palette (competing/complementing the client brand mark, which is red/gold).'
+  - 'Bold all-caps sans-serif for top-level titles vs. lighter sentence-case for case-specific subtitles is a likely deck-wide title convention — watch for repetition on other bookend slides.'
+quality_flags: []

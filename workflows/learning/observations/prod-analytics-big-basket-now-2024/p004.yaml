@@ -1,0 +1,62 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p004
+source_id: src.prod-analytics-big-basket-now-2024
+page: 4
+slide_archetype: solution-overview
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: Slide presents recommended features (Mini-baskets, Quick Baskets, Shopping
+    List, Enhanced Search, Merge Baskets, Gamification) in detailed specification
+    table. Each feature row includes description, pain points, value propositions,
+    pitfalls, and metrics. Primary purpose is feature specification supporting solution
+    introduction.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Recommended Features'
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: 'top-band, centered'
+  section_purpose: 'Names the slide topic; a plain label, not a claim sentence.'
+  expected_content_type: 'short topic headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 recorded this as key-message-banner; the text is a bare topic label ("Recommended Features"), not a complete-sentence takeaway, so it is re-classified slide-title.'
+  - 'Small bb now logo badge sits top-left corner; decorative, attached to this title zone rather than forming its own section.'
+- section_id: sec-feature-spec-table
+  section_name: 'Six-feature specification table'
+  section_archetype: candidate:feature-specification-table
+  parent_slide_archetype: solution-overview
+  relative_position: 'full-width body below title'
+  section_purpose: 'Specifies six recommended app features, each broken down by description, associated pain point, value to user, value to bb now, pitfalls and success metric.'
+  expected_content_type: '6 rows x 6 attribute columns + icon per feature; dense reference table'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Candidate archetype: no existing section-archetype cleanly matches a fixed-column feature-attribute specification table (closest neighbors are evidence-block and comparison-criterion-row, but this table lists per-feature attributes rather than criteria compared across competing options). Flagging candidate:feature-specification-table for orchestrator review — this exact shape does not recur elsewhere in this 11-page batch.'
+  - 'pass1-content-mismatch-corrected: pass-1 additionally recorded a separate "left-margin: insight-card (feature icons)" section; on render inspection the icons live inside this table''s own Feature column, not in a separate left-margin zone.'
+  - 'Each feature row opens with a small flat colorful icon + bold feature name in the left-most column.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Title band across the top; the remaining body is one wide 7-column (Feature/Description/Pain Points/Value to User/Value to BBNow/Pitfalls/Metrics) x 6-row table filling nearly the whole canvas.'
+  reading_flow: 'Title, then row-by-row top-to-bottom, each row read left-to-right across the six attribute columns.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#8DAE52 olive-green table header fill'
+  - '#E5EDD9 and #FFFFFF alternating banded row fill'
+  - '#2F5233 dark-green headline text'
+  font_tendencies: 'Same bold rounded sans for the header row and feature names; smaller regular sans for the dense body cells.'
+  spacing_rhythm: 'Uniform row heights despite uneven text length per cell (rows compress to fit longest cell); consistent cell padding.'
+  icon_style: 'Flat, multi-color filled icons (yellow cart, blue chat bubble, pink shopping-list, blue magnifier, teal cart-with-plus, blue/gold joystick) — a different treatment from the black-outline icon set on p002.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Feature-attribute specification row: icon+name cell followed by 5-6 short-text attribute cells.'
+family_hints:
+- 'Colorful flat icon style used here differs from the black-outline icon set on p002 — two icon families likely coexist in this deck (outline for comparison/insight callouts, filled-color for feature/product identity).'
+- 'Green header-row-fill table convention continues from p002.'
+quality_flags:
+- 'candidate-archetype'
+- 'pass1-content-mismatch-corrected'

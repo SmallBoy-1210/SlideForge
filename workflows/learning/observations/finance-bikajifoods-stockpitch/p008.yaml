@@ -1,0 +1,119 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p008
+source_id: src.finance-bikajifoods-stockpitch
+page: 8
+slide_archetype: financial-projection
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: '"Valuation (2/2)" continuation with trading comparables, Monte Carlo simulation, and transaction comps. Reinforces valuation via multiple methods (comparables and probabilistic modeling). Clear financial-projection purpose with multi-method triangulation of value.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title and editorial subhead'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide as part 2 of 2 of the valuation section and state its headline conclusion.'
+    expected_content_type: 'bold header ("Valuation (2/2)") plus italic subhead sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-right'
+    section_purpose: 'Carry the company brand mark on every content slide for identity reinforcement.'
+    expected_content_type: 'single oval brand logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-trading-comps-table
+    section_name: 'Trading comparables table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'left-panel, top'
+    section_purpose: 'Benchmark the target against 8 listed peers on EV/Revenue, EV/EBITDA, and P/E, with the target company''s row highlighted.'
+    expected_content_type: '8-row peer table with a logo column and 3 multiple columns'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-relative-valuation-table
+    section_name: 'Relative valuation computation'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'left-panel, bottom'
+    section_purpose: 'Apply industry-median multiples to the company''s own financials to derive an implied equity value per share, and narrate the resulting overvaluation finding.'
+    expected_content_type: 'small table (revenue/EBITDA/net income basis, industry median, implied EV, implied equity value, value per share, percentile bands) plus an italic narrative paragraph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-montecarlo-chart
+    section_name: 'Monte Carlo simulation histogram'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'center-panel'
+    section_purpose: 'Show the simulated distribution of outcome share prices from randomized key-driver inputs.'
+    expected_content_type: 'histogram with ~35 bins, two-tone gold shading, x-axis of price levels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-montecarlo-annotations
+    section_name: 'Monte Carlo probability callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: financial-projection
+    relative_position: 'overlaid on the center-panel histogram'
+    section_purpose: 'Convert the raw distribution into decision-relevant probability statements versus CMP and target.'
+    expected_content_type: 'dashed/solid vertical reference lines (CMP, target) with 2 probability call-out sentences and a 90% confidence-interval bracket'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-assumptions-stack
+    section_name: 'Simulation assumption stat cards'
+    section_archetype: stat-cluster
+    parent_slide_archetype: financial-projection
+    relative_position: 'far-right column'
+    section_purpose: 'Disclose the 4 randomized input ranges feeding the Monte Carlo simulation.'
+    expected_content_type: '4 stacked red boxes, each a bold % or multiple plus a labeled driver name and a distribution/range note'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-transaction-comps-table
+    section_name: 'Transaction comparables table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-right, spanning center and right columns'
+    section_purpose: 'Corroborate valuation with recent precedent M&A transactions in the category, including investor identity.'
+    expected_content_type: '2-row table with company logo, date, deal amount, post-money value, EBITDA multiple, and investor logos'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orient the reader within the deck''s 6-part structure and show the current page number.'
+    expected_content_type: 'row of 6 section labels with the current one filled gold, plus a page number at the right edge'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: title left, logo right / left column: trading comps table over relative valuation block / center-to-right: Monte Carlo histogram with overlaid annotations, assumption stat cards on the far right edge, transaction comps table spanning the bottom of center+right / bottom deck-navigation strip'
+  reading_flow: 'title first, then left column top-to-bottom, then center histogram with its annotations, then the assumption stack on the right, then the transaction comps table at the bottom, ending on the nav strip'
+  density: very-dense
+token_readings:
+  dominant_colors: 'brand red #E31E24 (banner headers, table header rows, reference lines, assumption-card fills), gold/tan two-tone histogram bars, light grey narrative box, white background'
+  fonts: 'bold red banner headers; regular sans peer-table cells with the target company''s row in bold gold; italic sans narrative paragraph; bold white text in the assumption stat cards'
+  spacing_rhythm: 'peer table rows tightly packed with a small trailing logo column; assumption cards stacked with small even gaps down the far-right edge; histogram bars packed edge-to-edge with no gutter'
+  icon_style: 'company/investor logos used in place of icons in both comp tables'
+  chart_treatments: 'histogram with a lighter-to-darker gold gradient distinguishing tail bins from the modal range, dotted CMP line and solid target line, bracketed 90% confidence interval annotation beneath the x-axis'
+candidate_block_schemas:
+  - 'peer-comps-table: ranked list of company rows with a trailing brand-logo column and 3 valuation-multiple columns, target row highlighted'
+  - 'histogram-with-reference-lines: simulation histogram overlaid with vertical CMP/target lines and inline probability-statement callouts'
+  - 'assumption-stat-card: solid red box with a bold %/multiple, a driver label, and a small parenthetical range note, stacked vertically'
+family_hints:
+  - 'logo columns in comparables tables recur as a distinct treatment from the icon badges used in p002/p003'
+  - 'assumption-stat-card visual treatment (solid red fill, white bold text) contrasts with the KPI-stack treatment on p002 (white fill, red text, bordered) - worth checking if these are two different families or a deliberate figure/ground inversion within one family'
+  - 'gold two-tone gradient used specifically for probability/simulation charts, distinct from the flat gold bars used elsewhere'
+quality_flags: []

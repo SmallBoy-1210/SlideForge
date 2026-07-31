@@ -1,0 +1,103 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p011'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 11
+slide_archetype: 'appendix'
+classification:
+  confidence: 0.91
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render confirms dense backup material: cited source reports, tool screenshots evidencing the referenced technology (3D bin-packing, routing map, cluster analytics, truck-load animation), a PSO algorithm convergence chart and step diagram, and an extended financial-analysis table. Reduced design care confirmed further here — no deck chrome (tick strip, brand lockup, bottom dot/gear strip) survives onto this page at all, unlike p010. Pass-1 label and confidence retained.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Appendix heading'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-center'
+    section_purpose: 'Label the page as backup material.'
+    expected_content_type: 'plain bold text, 1 word'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bare "Appendix" word, no gradient/frame, and — unlike p010 — no deck-chrome tick strip, brand lockup, or bottom dot/gear strip anywhere on this page; the lowest design-care register observed in the deck so far.'
+  - section_id: 'sec-reference-list'
+    section_name: 'Referenced reports'
+    section_archetype: 'reference-list'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Cite the external reports/papers the analysis drew on.'
+    expected_content_type: 'bold intro line + numbered list of 3 hyperlinked report titles'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Blue underlined "Access Here/here/Here" hyperlink text distinguishes this from source-footnote-strip (tiny bottom text) — this is main-body reference content, matching the promoted reference-list archetype exactly.'
+  - section_id: 'sec-tool-screenshots'
+    section_name: 'Referenced tool screenshots'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'left-half (lower)'
+    section_purpose: 'Show real output from the third-party tools cited above (3D bin-packing visualizer, route/duration table + map, hyperlocal cluster analytics, animated truck-loading sequence) as concrete evidence the referenced approach works.'
+    expected_content_type: '4 grouped software screenshots, no captions'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Screenshots are un-captioned and ungrouped by device frame (plain image crops), unlike the curated device-mockup treatment on p004/p005/p006 — an appendix-register simplification, not a product-mockup pitch.'
+  - section_id: 'sec-pso-convergence-chart'
+    section_name: 'PSO algorithm convergence chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'right-half (upper-left)'
+    section_purpose: 'Provide quantitative evidence that the PSO algorithm converges to a better fit at higher iteration/scale.'
+    expected_content_type: 'line chart, Fitness (y) vs Iteration (x), plus a 1-line bold takeaway'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is the deck''s only true line chart with labeled axes and a title — genuine chart-zone content, distinct from the icon-only "chart" decorations used elsewhere (e.g. p002''s rising-line icon).'
+  - section_id: 'sec-pso-diagram'
+    section_name: 'PSO algorithm step diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'right-half (upper-right)'
+    section_purpose: 'Explain the PSO algorithm''s mechanism as a numbered step flow among supply-chain entities (vehicles, warehouse, service requests).'
+    expected_content_type: 'labeled hexagon/node diagram with 6 numbered steps and directional arrows + a bold caption'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Radiating multi-directional arrow diagram (not a linear chain, not a closed cycle) — does not match any of the 5 parametric diagram blocks; recorded as its own technical-diagram pattern rather than forced onto flywheel or issue-tree.'
+  - section_id: 'sec-financial-analysis-table'
+    section_name: 'Extended financial analysis table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'right-half (bottom-strip)'
+    section_purpose: 'Provide the fuller financial backup behind the main-deck investment figures, adding annual savings potential and ROI/payback rows not shown on p008.'
+    expected_content_type: '4-column native table (Category, Components, Cost Estimate, Notes), bright-yellow header row'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Header row is bright yellow, not the purple used for the equivalent table on p008 — an inconsistent chrome choice within the same appendix register, worth flagging rather than treating as an intentional family variant.'
+      - 'Adds "Annual Savings Potential" and "ROI / Payback" rows absent from p008''s version — this is the more complete backup table, not a duplicate.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Bare "Appendix" heading (top-center, no chrome) -> vertical divider splitting the canvas: left half (reference list over 4 tool screenshots), right half further split by a horizontal divider into upper (PSO convergence chart beside PSO step diagram) and lower (financial analysis table).'
+  reading_flow: 'Title -> reference list -> supporting screenshots (left, top-down) in parallel with chart + diagram (right-upper) -> financial table (right-lower) last.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#1B1B1B', name: 'black (headings, body text)' }
+    - { hex: '#1155CC', name: 'blue (hyperlink text)' }
+    - { hex: '#1F3B8C', name: 'blue (PSO convergence chart line)' }
+    - { hex: '#FFEB3B', name: 'bright yellow (financial table header row — inconsistent with p008''s purple)' }
+  font_tendencies: 'Bold black sans for headings and callout lines; regular sans for list/table body; blue underlined text for hyperlinks.'
+  spacing_rhythm: 'Four-quadrant-like split via simple black divider lines (not the dashed-purple frame used elsewhere) — the plainest layout grammar in the deck.'
+  icon_style: 'None decorative — all imagery is functional (screenshots, chart, technical diagram).'
+  chart_treatments: 'One genuine axis-labeled line chart (Fitness vs Iteration); the PSO diagram uses truck/warehouse pictograms functionally, not as chart replacements.'
+candidate_block_schemas:
+  - 'Radiating multi-arrow algorithm-flow diagram (central hexagon node + surrounding entities connected by numbered bidirectional arrows) — a technical-diagram pattern not covered by any of the 5 existing parametric blocks; likely too specialized/single-instance to warrant a new block yet.'
+family_hints:
+  - 'This appendix page drops all deck chrome (no tick strip, no logo, no dot/gear strip) — a further step down in design care beyond p010, which still kept the chrome. Appendix consistency is not guaranteed even within one deck''s backup section.'
+  - 'Table header color is not held constant across appendix pages (purple on p010, yellow here) — evidence that appendix formatting is the least standardized register in this deck.'
+quality_flags: []

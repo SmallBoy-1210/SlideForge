@@ -1,0 +1,77 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p001
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: textbook deck opener - full-bleed gradient background, large display tagline and product badge (WINZO BOSS Season 4), IIM Lucknow + WinZo logo pair, two team-member photos with names only (no credentials shown - pass-1 rationale overstated this detail but the classification itself holds). Sparse layout, no body argument.'
+coarse_sections: []
+sections:
+  - section_id: sec-logo-header
+    section_name: 'Institution + sponsor logo header'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-band'
+    section_purpose: 'Establish institutional (IIM Lucknow) and sponsor/competition (WinZo) identity before the pitch begins'
+    expected_content_type: 'two logo marks, opposite top corners'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Positions are corner-anchored and pixel-stable; do not resize or recolor either mark'
+  - section_id: sec-hero-title
+    section_name: 'Deck hero title + product badge'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center'
+    section_purpose: 'State the product/case identity as the dominant display element'
+    expected_content_type: 'display tagline (2 lines) + oversized product badge/shield graphic + season label'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Badge/shield graphic (WINZO BOSS Season 4) carries the focal visual weight of the whole slide'
+  - section_id: sec-team-credit
+    section_name: 'Case + team identifier line'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-center'
+    section_purpose: 'Name the case submission and team, distinct from the individual member credits either side of it'
+    expected_content_type: 'two short text lines: case/round name, team name'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-persona-row
+    section_name: 'Team member photo + name pair'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-band'
+    section_purpose: 'Introduce the two presenting team members by face and name'
+    expected_content_type: 'circular photo crop + name label, no descriptors or titles'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed at 2 instances (one per presenter), placed symmetrically left/right flanking the center title'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: dual-logo header (IIM Lucknow left, WinZo right); center: tagline + WINZO BOSS Season 4 badge; bottom-band: team/case line flanked by two circular presenter photos with name labels; thin gold accent bars run the full width at the very top and bottom edges'
+  reading_flow: 'top logos, then center badge/tagline as the focal point, then down to bottom team credits and photos'
+  density: sparse
+token_readings:
+  dominant_colors: ['#3a1a6e deep violet-purple gradient base', '#f5a623 gold/orange accent bars and badge fill', '#ffffff text and logos']
+  background_treatment: 'full-bleed dark purple-to-violet gradient with a faceted low-poly triangle texture overlay'
+  font_tendencies: 'bold condensed sans-serif for institutional text (IIM Lucknow, tagline caps); a chunky distressed game-logo display face reserved only for the WINZO BOSS wordmark; regular-weight sans for presenter names'
+  spacing_rhythm: 'generous whitespace, single strong center focal point, symmetric bottom flanks'
+  icon_style: 'none beyond logos and circular photo crops'
+  chart_treatments: 'not applicable - no data on this slide'
+candidate_block_schemas:
+  - 'thin solid-gold accent bar spanning the full top and bottom edges of the canvas (bookend framing device, not yet a named block)'
+family_hints:
+  - 'full-bleed dark gradient + faceted triangle texture + top/bottom accent bars closely matches the blk.split-band-bookend.001 test4 variant (dark gradient + circuit texture + faceted triangle)'
+quality_flags: []

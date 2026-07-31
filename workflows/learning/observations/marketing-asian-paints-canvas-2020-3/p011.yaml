@@ -1,0 +1,76 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p011
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 11
+slide_archetype: implementation
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: go-to-market
+  rationale: 'PASS-1 CONTENT MISMATCH CORRECTED: the stored pass-1 record described a Product Mix Financials table with India-vs-China market metrics and IKEA competitor insight — that content actually renders on p012, not this page. This page''s actual render is a single full-slide Medium/Details/TG-Targeting-Approach/Monthly-Cost table covering seven marketing channels (Google AdWords, Experience Rooms, Video, Social Media, Blogs/News, Asian Paints Website/App, Email marketing), closed by three highlighted total-cost bars (online/offline/grand total). This is a clean costed channel-execution plan, matching implementation''s typical costed/owner-style content; go-to-market held as secondary since the subject matter is channel/campaign mix. Confidence raised vs. p010 because this slide is single-purpose and unambiguous.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck progress chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits in the deck''s fixed narrative flow and highlights the current section.'
+    expected_content_type: '5 fixed chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape) with the current one highlighted'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Chevrons are red arrow-shapes pointing right; the current step (''Marketing Strategy'') is recolored gold/yellow, all others stay red.'
+  - section_id: sec-channel-cost-matrix
+    section_name: 'Marketing channel plan and cost matrix'
+    section_archetype: 'candidate:channel-plan-matrix'
+    parent_slide_archetype: implementation
+    relative_position: 'center, full width (spans nearly the entire canvas below the nav)'
+    section_purpose: 'Lays out every marketing channel with its execution detail, targeting approach, and a costed line-item, functioning as the complete channel-execution plan itself rather than evidence for a separate claim.'
+    expected_content_type: '4-column table (Medium+tagline / Details / TG-Targeting Approach / Monthly Cost), 7 channel row-groups each with 1-5 detail sub-rows and per-line cost formulas (rate x volume = total)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Each channel-name cell pairs a bold colored medium name with a short italicized-style tagline underneath (e.g. ''Google AdWords'' / ''Targeting customers'').'
+      - 'Row-groups alternate between peach/salmon and light-blue background bands to visually separate adjacent channels.'
+      - 'Cost cells show the underlying rate x volume calculation, not just the resulting total, e.g. ''₹48(CPC) * 2000(Clicks) = ₹96000''.'
+      - 'ORCHESTRATOR FLAG: no existing section-archetype cleanly captures a full-slide itemized channel-plan-with-cost table (closest are evidence-block and framework-diagram-zone, neither fits well); proposing candidate:channel-plan-matrix for review. Section-level confidence for this specific label is roughly 0.55 — flagged rather than decided.'
+  - section_id: sec-cost-totals-band
+    section_name: 'Rolled-up marketing cost totals'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-right (embedded as the final 3 rows of the Monthly Cost column)'
+    section_purpose: 'Rolls the channel-level cost detail up into three bottom-line totals: online, offline, and grand total marketing spend.'
+    expected_content_type: '3 stacked full-width colored bars, each pairing a bold label with a bold rupee total (gold = online total, orange = offline total, blue = grand total)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Grand-total bar (navy/blue fill) is visually the largest and boldest text element on the slide after the channel-cost matrix itself.'
+      - 'Sits inside the same table grid as the channel matrix rather than in a separate box, distinguishing it from p010''s standalone dashed-border total callout.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band: chevron nav + logo. Everything below is one large 4-column table (Medium | Details | TG/Targeting Approach | Monthly Cost) spanning full slide width and nearly its full height; 7 channel row-groups shaded alternately peach and light-blue; the final 3 rows of the Monthly Cost column are highlighted total bars (gold/orange/blue) forming a bottom-right cluster.'
+  reading_flow: 'Nav -> top channel row (Google AdWords) -> down each channel row group top to bottom, reading left to right within each row -> bottom totals band.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'red (approx #C0202D) — nav chevrons'
+    - 'gold/yellow (approx #F2B705) — current-step chevron highlight, online-total bar, some channel-name text'
+    - 'peach/salmon (approx #FBDCC5) — alternating channel row-group fill'
+    - 'light blue (approx #D9E2F3) — alternating channel row-group fill, table column headers'
+    - 'orange (approx #E8792B) — Experience Rooms row fill, offline-total bar'
+    - 'navy blue (approx #2E4C9E) — grand-total bar'
+  font_tendencies: 'Sans-serif throughout; bold colored two-line channel header (medium name + tagline caption); regular weight for detail/targeting cells; bold white text on the light-blue column-header row; bold black/white text on the colored total bars.'
+  spacing_rhythm: 'Dotted-line cell dividers within each colored channel block; tight, consistent row heights per line item; no dead whitespace — the table fills the canvas edge to edge.'
+  icon_style: 'None — entirely tabular text and figures, no icon glyphs on this slide.'
+  chart_treatment: 'No charts; entirely a costed line-item table with inline arithmetic.'
+candidate_block_schemas:
+  - 'channel-cost table row-group: colored medium/tagline header cell + multi-line details cell + multi-line targeting-approach cell + formula-based cost cell, repeated per channel'
+  - 'stacked total-cost bar trio: three full-width colored bars (online/offline/grand total), each pairing a label with a bold rupee figure, embedded as the closing rows of a cost table'
+family_hints:
+  - 'Continues this deck''s red/gold/white nav palette; alternating peach/light-blue row banding parallels the alternating green banding on p010''s stakeholder table, suggesting a family-level ''costed execution table'' block reused with different accent colors.'
+  - 'Formula-visible cost cells (rate x volume = total) are a distinctive, deck-specific convention not seen on other pages so far.'
+quality_flags:
+  - pass1-content-mismatch-corrected
+  - candidate-section-archetype-flagged-for-orchestrator

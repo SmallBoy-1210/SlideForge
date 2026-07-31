@@ -1,0 +1,121 @@
+observation_id: obs.others-renew-2.p002
+source_id: src.others-renew-2
+page: 2
+slide_archetype: executive-summary
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Verified against render p002.png. Explicitly labeled ''Executive Summary''
+    header bar, italic so-what subtitle, and a 3-column x 2-row grid condensing
+    problem statement, industry context, CEMS features, financial analysis, and
+    the main idea in one dense structured layout - matches the archetype cleanly.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + so-what subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: executive-summary
+  relative_position: top-band
+  section_purpose: 'Name the slide and preview that it summarizes industry context and the proposed solution.'
+  expected_content_type: 'bold header label + one italic descriptive sentence'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: the italic line ''A summary of the industry context and proposed solution to enable ReNew attain fast-track growth'' is a noun-phrase topic descriptor with no finite-verb claim clause, so it reads as a subtitle/kicker, not a so-what banner (pass1-content-mismatch-corrected).'
+- section_id: sec-problem-statement
+  section_name: 'Problem statement card'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: executive-summary
+  relative_position: top-left
+  section_purpose: 'Frame the strategic question ReNew must answer and why digitalization matters.'
+  expected_content_type: 'bullet list + one icon-annotated underline note'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  - blk.icon-label-list.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-industry-context
+  section_name: 'Industry context facts'
+  section_archetype: evidence-block
+  parent_slide_archetype: executive-summary
+  relative_position: top-center
+  section_purpose: 'Establish the scale of the emissions problem with sourced global figures.'
+  expected_content_type: 'stat sentence + 2-column negative-effects/reduction-levers list'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-cems-features-grid
+  section_name: 'CEMS feature tile grid'
+  section_archetype: insight-card
+  parent_slide_archetype: executive-summary
+  relative_position: right-column (full height)
+  section_purpose: 'Preview the product''s six modules at a glance.'
+  expected_content_type: 'six icon-free header+body tiles, 3x2 grid'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '6 tiles (Custom Reports, Usage Tracking, AI Suggestions, ESG Reporting, Emission Forecast, Carbon Credits) - same feature set later expanded to full detail on p004.'
+- section_id: sec-financial-analysis
+  section_name: 'Financial headline figures'
+  section_archetype: stat-cluster
+  parent_slide_archetype: executive-summary
+  relative_position: bottom-left
+  section_purpose: 'Give the ROI and value-creation headline numbers.'
+  expected_content_type: '4 icon-bulleted stat lines (ROI %, total value, cost, savings)'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.icon-label-list.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-main-idea
+  section_name: 'Main idea recommendation box'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: executive-summary
+  relative_position: bottom-center
+  section_purpose: 'State the core pitch: a one-stop CEMS platform with multiple modules.'
+  expected_content_type: 'boxed paragraph + 2 icon-captioned mission/target callouts'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'This is the slide''s focal takeaway - the two small icon+caption callouts beneath (mission alignment, Net Zero target coverage) attach here rather than forming their own sections.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: '3-column x 2-row card grid beneath a title band: col1(top=Problem Statement, bottom=Financial Analysis), col2(top=Industry Context, bottom=Main Idea), col3(full height=CEMS Features 3x2 tile grid).'
+  reading_flow: 'Title -> left-to-right across the three columns, top-to-bottom within each column.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - header chips, title bar)'
+  - '#dbead2 (pale green card fill)'
+  - '#cfe2f5 (pale blue card fill)'
+  - '#fbe2d4 (pale peach card fill)'
+  - '#ffffff (page background)'
+  font_tendencies: 'Bold sans-serif chip headers (upper-case), regular sans body, italic sans for the subtitle line; inline bold used for currency/percentage figures (''30.2%'', ''INR 262 Million'').'
+  spacing_rhythm: 'Dense modular card grid; thin dark-green dashed borders around nearly every content cell; small consistent internal padding.'
+  icon_style: 'Small black monoline icons (person+code glyph, windmill, camera-like bullet icon, people, target) used as bullet substitutes, one per line item.'
+  chart_treatments: 'None - all figures presented as bulleted text/stat lines inside bordered cells, no chart objects.'
+candidate_block_schemas:
+- 'Small circular "webcam/aperture" glyph used as a bullet-point marker preceding stat lines - a distinct icon-label-list variant not seen elsewhere in the existing corpus block description.'
+family_hints:
+- 'Section-header-chip (dark bar, bold white label) used as the header for every card on this slide - very strong, consistent corpus reinforcement.'
+- 'Dashed-border pastel card is the deck''s universal content container (matches blk.insight-card.001 anatomy even when the section-level archetype is evidence-block or stat-cluster, not insight-card).'
+quality_flags:
+- pass1-content-mismatch-corrected

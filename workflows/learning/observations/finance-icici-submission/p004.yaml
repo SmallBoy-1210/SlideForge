@@ -1,0 +1,128 @@
+observation_id: obs.finance-icici-submission.p004
+source_id: src.finance-icici-submission
+page: 4
+slide_archetype: recommendation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Clear recommendation message with imperative headline proposing ICICI position itself as a Neobank, not just a lender. Left side provides diagnostic foundation (neobanking CAGR growth, market gap stats: 56% unbanked, 90% no credit access). Center outlines synergies from suggested segments. Right side lists specific partnership recommendations (Financial SuperMarket, ditto insurance, Khatabook, GoalTeller, Cleartax). Classic recommendation structure with market rationale and concrete next steps. Confirmed on visual re-check (sonnet-pass2): three-column layout with dotted dividers, boxed positioning quote functions as the recommendation-panel.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Neobank positioning headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'States the core recommendation: reposition ICICI as a neobank/business partner.'
+    expected_content_type: 'two-line two-tone imperative headline'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-funding-growth-chart
+    section_name: 'Neobank deal-flow bubble chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: left-third
+    section_purpose: 'Evidences neobanking-sector growth via proportional deal-flow figures.'
+    expected_content_type: 'two proportionally-sized circles labeled $8M (2016) and $304M (2020) with a connecting funnel line'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No axes -- values and years are labeled directly on/under the circles.'
+  - section_id: sec-market-gap-stats
+    section_name: 'Unbanked/uncredited population stats'
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: left-third
+    section_purpose: 'Quantifies the demand-side gap the recommendation addresses.'
+    expected_content_type: '2 solid-fill percentage badges (56%, 90%) each with a short caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Blue solid rectangle badges, white bold percentage text, distinct from the outline-style stats on p003.'
+  - section_id: sec-demand-supply-note
+    section_name: 'Neobanking problem-solving callout'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: left-third
+    section_purpose: 'Bridges the market stats to the recommendation by naming the demand/supply problem neobanking solves.'
+    expected_content_type: 'peach-highlight box, 2-3 line statement'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-synergies-list
+    section_name: 'ICICI synergy bullets'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: center-column
+    section_purpose: 'Explains why the recommended segments fit ICICI''s existing assets.'
+    expected_content_type: 'orange banner label + 3 icon+bold-keyword+description rows'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Flat black-line icon (network/people, document+dollar, thumbs-up/shield) precedes each bold-keyword lead-in.'
+  - section_id: sec-positioning-statement
+    section_name: 'Ideal positioning quote'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: center-column
+    section_purpose: 'States the boxed, emphasized positioning statement that operationalizes the recommendation.'
+    expected_content_type: 'orange banner label + italicized boxed quote sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Peach-fill box, italic bold text -- the slide''s clearest "so-what" container besides the headline.'
+  - section_id: sec-partnership-recommendations
+    section_name: 'Concrete partnership recommendations'
+    section_archetype: next-step-callout
+    parent_slide_archetype: recommendation
+    relative_position: right-third
+    section_purpose: 'Lists specific, actionable partnership recommendations to execute the neobank strategy.'
+    expected_content_type: 'orange banner label + subheadings + logo blocks with 2-3 line captions'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Grouped under 2 subheadings ("Create a Financial SuperMarket", "Partnerships"); 4 partner logos total (ditto, KhataBook, GoalTeller, cleartax), each with its own logo + caption pairing.'
+  - section_id: sec-logo-strip
+    section_name: 'Corner logo furniture'
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: top-corners
+    section_purpose: 'Persistent brand/competition identification.'
+    expected_content_type: 'ICICI logo (top-left) + Beat the Curve badge (top-right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: two-tone headline; body split into 3 vertical columns by dotted rules: left = market rationale (CAGR stat text, deal-flow bubble chart, gap-stat badges, highlighted takeaway box), center = synergies icon-list above a "Positioning" banner with a boxed italic quote, right = "Recommendations" banner with 4 partner-logo blocks under 2 subheadings; top corners: dual logos; bottom edge: gear watermark.'
+  reading_flow: 'Headline states the recommendation; eye moves left (market evidence) -> center (synergy rationale + positioning definition) -> right (concrete partnership actions), a diagnosis-to-action left-to-right narrative.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'orange banners approx #E8720C for Synergies/Positioning/Recommendations headers'
+    - 'blue accent approx #2E5A9C for badges and keyword emphasis'
+    - 'peach highlight fill approx #FCE4CC for callout/quote boxes'
+    - 'bubble chart: navy #1F4E79 large circle, light-blue small circle'
+    - 'partner-logo brand colors: ditto (black+blue), KhataBook (maroon), GoalTeller (blue/green), cleartax (blue/green)'
+  font_tendencies: 'Sans-serif; bold banner headers in white-on-orange; italic for the positioning quote; bold blue keyword lead-ins matching p002/p003 pattern.'
+  spacing_rhythm: 'Dotted vertical rules create 3 even columns; icon+text rows left-aligned with consistent gutter.'
+  icon_style: 'Flat black-line outline icons (network/people, document+dollar sign, thumbs-up/shield) -- a small consistent icon family used only for the synergies list.'
+  chart_treatments: 'Proportional bubble/funnel comparison chart, values and years labeled directly rather than via axes.'
+candidate_block_schemas:
+  - 'icon + bold-keyword lead-in text row (repeated 3x in Synergies)'
+  - 'partner-logo-with-caption row (logo left, 2-3 line description right)'
+  - 'peach-highlight quote/callout box'
+  - 'proportional bubble-comparison chart with connecting funnel line and year labels'
+family_hints:
+  - 'Orange banner headers with white bold-caps labels mark sub-sections (Synergies/Positioning/Recommendations) -- recurring header-bar convention.'
+  - 'Dotted vertical column dividers, complementing the solid divider seen on p003.'
+  - 'Flat black-line icon set reused for synergy bullets; likely a deck-wide icon family worth tracking across other slides.'
+quality_flags: []

@@ -1,0 +1,73 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p001
+source_id: src.prod-analytics-makemytripyoungturks
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: textbook title slide with competition name (''MMT Young Turks'''' Business Challenge 2025''), Young Turks'' Business Challenge badge logo, MakeMyTrip wordmark, and a full-bleed collaborative-study stock photo. Sparse content, no body argument. Pass-1 classification confirmed, no change.'
+sections:
+  - section_id: sec-hero-photo
+    section_name: 'Full-bleed collaborative-study photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'left two-thirds, full-bleed, behind diagonal navy panel'
+    section_purpose: 'Sets a warm, human, ''students collaborating'' tone before any text is read'
+    expected_content_type: 'full-bleed stock photograph'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-slide-title
+    section_name: 'Competition + deck title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center-right, mid-band, over navy diagonal panel'
+    section_purpose: 'States the competition and deck name'
+    expected_content_type: '3-line large bold display headline (''MMT Young Turks'' Business Challenge 2025'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo-strip
+    section_name: 'Competition badge + sponsor wordmark'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-right badge over title panel; bottom-left corner MakeMyTrip wordmark over photo'
+    section_purpose: 'Establishes competition and sponsor brand identity'
+    expected_content_type: 'one badge-style logo + one wordmark logo'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-value-pillars
+    section_name: 'Brand-values icon row'
+    section_archetype: 'candidate:value-pillar-strip'
+    parent_slide_archetype: title
+    relative_position: 'bottom-right, small icon row over navy panel'
+    section_purpose: 'Peripheral culture/credibility marker naming six brand values'
+    expected_content_type: '6 thin-line icons each with a one-or-two-word caption (Caring, Curious, Creative, Customer Focus, Commitment to Results, Continuous Improvement)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'No exact taxonomy match: not big numerals (rules out stat-cluster), no borders/parallel card grid (rules out insight-card). Proposed as candidate:value-pillar-strip and flagged for orchestrator.'
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'left ~55%: full-bleed hero photograph (students studying together); right ~45%, cut by a diagonal navy seam: competition badge logo (upper), 3-line slide title (mid), small value-icon row (lower-right); bottom-left corner: MakeMyTrip logo overlaid on the photo'
+  reading_flow: 'diagonal left-to-right — eye enters via the photograph, crosses the diagonal seam to the badge logo, then the title text, terminating at the value-icon row bottom-right; the MakeMyTrip logo anchors bottom-left as a closing brand mark'
+  density: sparse
+token_readings:
+  dominant_colors: 'navy diagonal panel approx #13234F; white title text; Young Turks badge gold/yellow approx #F4B223 and red approx #C8102E; MakeMyTrip red-orange mark approx #EE3F24'
+  fonts: 'bold sans-serif display headline for the title; small regular sans-serif caption under each value icon'
+  spacing: 'generous negative space around the headline; asymmetric diagonal split roughly 55/45 between photo and color panel'
+  icon_style: 'thin-line monochrome white icons for the value strip'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'diagonal-split hero-photo + solid-color panel title block'
+  - 'badge-logo-over-color-panel treatment'
+  - 'bottom-corner sponsor wordmark logo lockup'
+  - 'small icon + single-word value strip (6 items)'
+family_hints:
+  - 'diagonal geometric seam dividing photo from color panel recurs as a title/closer-slide signature cut (see p010)'
+  - 'navy + gold badge branding tied to the competition name, consistent across this source''s title and closing slides'
+  - 'warm human stock photography paired with a cool navy overlay tint'
+quality_flags:
+  - 'candidate-section-archetype-proposed: value-pillar-strip icon row has no exact taxonomy match; flagged for orchestrator'

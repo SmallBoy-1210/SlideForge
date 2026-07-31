@@ -1,0 +1,82 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p007
+source_id: src.prod-analytics-makemytripyoungturks
+page: 7
+slide_archetype: go-to-market
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: launch and marketing strategy with a 3-tier behavioral-adoption framework (Easy/Desirable/Unavoidable), a phased campaign plan (Phase 1 Launch, Phase 2 Sustained Marketing), and an investment breakdown table. Clear channel/adoption strategy with phasing and cost structure. Archetype confirmed, no change; one section label corrected (see quality_flags).'
+sections:
+  - section_id: sec-title
+    section_name: 'Adoption/marketing claim headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'States the adoption-acceleration goal for the marketing plan'
+    expected_content_type: 'single-line bold claim headline (''Accelerating Maps-First Adoption Through Targeted Marketing'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-adoption-strategy
+    section_name: 'Behavioral-adoption framework'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'left column, full height, ~50% width'
+    section_purpose: 'Structures the adoption approach into a 3-tier Easy/Desirable/Unavoidable persuasion framework, each tier illustrated with tactic cards'
+    expected_content_type: '3 stacked icon-labeled tiers, each containing 2-4 short tactic cards'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-marketing-phases
+    section_name: 'Marketing campaign phases'
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-right column'
+    section_purpose: 'Sequences the launch marketing plan into Phase 1 (campaign launch) and Phase 2 (sustained engagement)'
+    expected_content_type: '2 phase bands, each containing 2 initiative boxes with a title and bullets'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-investment-table
+    section_name: 'Strategic investment cost table'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-right, upper part'
+    section_purpose: 'Itemizes the cost of the adoption/marketing plan by category to size the required investment'
+    expected_content_type: '3-row plus total-cost table (Category, Key Components, Cost in Cr)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from stat-cluster: this zone is a cost table, not big-numeral stat callouts.'
+  - section_id: sec-assumption
+    section_name: 'Rollout assumption line'
+    section_archetype: assumption-note
+    parent_slide_archetype: go-to-market
+    relative_position: 'directly beneath the investment table, small text'
+    section_purpose: 'States the rollout/user-volume assumptions behind the cost and conversion math'
+    expected_content_type: '1-2 sentence assumption line'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top: key-message banner; left half: ''Adoption strategy'' card with 3 stacked icon-labeled tiers (Foundational UI/UX; Psychological & Motivational; In-App Marketing & Cross-Promotion), each holding 2-4 white tactic boxes; right half stacked — upper: ''Marketing strategy'' 2-phase chevron header over 4 initiative boxes; lower: ''Strategic Investment'' cost table plus assumption line'
+  reading_flow: 'left column top-to-bottom through the 3 persuasion tiers, then right column top-to-bottom from the phase chevron through the initiative boxes to the cost table and assumption line'
+  density: very-dense
+token_readings:
+  dominant_colors: 'navy card headers approx #13234F; light-cyan tier-icon panels approx #DCEEF7; white tactic/initiative boxes with thin gray borders; pale-yellow highlight row for ''Total Cost'' approx #EEF3D8'
+  fonts: 'bold sans-serif card/tier headers, some italicized sub-headers; regular sans-serif bullet text'
+  spacing: 'uniform box grid within each tier; consistent card padding throughout'
+  icon_style: 'flat black line icons (laptop/UI, brain/network, phone+megaphone) as tier markers, plus small round icon badges (megaphone, up-arrow chart) for the phase headers'
+  chart_treatments: 'none, tables only'
+candidate_block_schemas:
+  - 'icon-tier-label + row of 2-4 white tactic boxes, repeated 3x as a behavioral-design framework block'
+  - '2-phase chevron header with icon badge and boxed initiative cards beneath each phase'
+  - 'category/components/cost 3-column table with a highlighted total row'
+  - 'small italic assumption line beneath a cost table'
+family_hints:
+  - 'thin-gray-border white content boxes nested inside a light-cyan tier panel is a repeated nesting pattern across this deck''s dashboard slides, echoing p003''s card-in-card structure'
+  - 'chevron 2-phase header shape reuses p006''s Hybrid Execution Path treatment — likely a shared phase-row block schema across the deck'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: ''bottom: stat-cluster'' was actually the Strategic Investment cost table plus a separate assumption line — split into evidence-block and assumption-note'

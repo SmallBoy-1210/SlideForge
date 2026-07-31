@@ -1,0 +1,65 @@
+observation_id: obs.finance-hdfc-life-aspire.p001
+source_id: src.finance-hdfc-life-aspire
+page: 1
+slide_archetype: team-intro
+classification:
+  confidence: 0.95
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed on visual re-check: full-bleed blue band holds three pill-shaped photo frames, each with a first name/last name and ''1st Year'' year tag directly over the headshot. Below the band, plain black text gives the team code and business school. No argument, data, or recommendation is present anywhere on the canvas - purely a credentials/identity slide, matching team-intro over the sparser ''title'' archetype (which would not carry photos).'
+sections:
+  - section_id: sec-persona-cards
+    section_name: 'Team member photo pills'
+    section_archetype: persona-card
+    parent_slide_archetype: team-intro
+    relative_position: 'top-band'
+    section_purpose: 'Introduces each of the three team members by name, year, and headshot before the deck begins.'
+    expected_content_type: 'pill-shaped (stadium) frame containing a name (2 lines), a ''1st Year'' tag, and a cropped headshot photo'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Always exactly 3 pills, evenly spaced across the blue band; alternating fill colors (navy, gray, navy) distinguish the pills from each other and from the surrounding blue background.'
+  - section_id: sec-team-title
+    section_name: 'Team code and institution'
+    section_archetype: slide-title
+    parent_slide_archetype: team-intro
+    relative_position: 'bottom-center, below the blue band'
+    section_purpose: 'States the competition team identifier and business school affiliation.'
+    expected_content_type: 'two centered bold lines: team code (e.g. ''TEAM PGP40259'') and institution name (''IIM Lucknow'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo-strip
+    section_name: 'Brand and award badges'
+    section_archetype: logo-strip
+    parent_slide_archetype: team-intro
+    relative_position: 'bottom-corners'
+    section_purpose: 'Establishes sponsor/brand credibility and case-competition branding.'
+    expected_content_type: '3 small badge/logo marks: a consumer-validated award seal (bottom-left), a ''24 years'' anniversary shield (bottom-center), and the HDFC Life logo (bottom-right)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top ~65%: full-bleed blue band with 3 persona-card pills centered; bottom ~35% white background: team code + institution text centered, 3 small badge logos along the bottom edge; decorative red/blue folded-corner triangle graphics top-right and bottom-left of the blue band.'
+  reading_flow: 'Left-to-right across the three photo pills, then down to the team/institution text, then out to the corner badges.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (HDFC-blue background band)'
+    - '#233A5E (navy pill fill)'
+    - '#8C8F92 (gray pill fill, center pill)'
+    - '#C8102E (red corner-fold accent)'
+    - '#FFFFFF (name/label text, background)'
+  fonts: 'Sans-serif throughout; medium-weight white text on the pills; bold dark-navy text for the team code/institution line, notably larger than the pill labels.'
+  spacing: 'Generous, evenly gapped 3-column layout; large empty margin above pills and below the text block gives the slide a deliberately sparse, ceremonial feel.'
+  icon_style: 'No icons; only photographic headshots and small vector badge/seal graphics.'
+  chart_treatment: 'None.'
+candidate_block_schemas:
+  - 'Stadium/pill-shaped photo frame with name + year tag overlaid at top and headshot filling the lower two-thirds (persona-card unit, repeats x3).'
+  - 'Small circular/shield badge logo cluster along the bottom edge (award seal, anniversary badge, brand logo).'
+  - 'Diagonal folded-corner red/blue triangle graphic marking the top-right and bottom-left corners - likely a recurring deck-wide brand accent (also seen on the closing slide).'
+family_hints:
+  - 'HDFC-blue full-bleed band + red corner-fold triangle is a distinctive brand signature that should be checked against the closing (Thank You) slide for a matching bookend treatment.'
+  - 'Pill-shaped persona-card frames (stadium shape, not rectangular or circular) are a distinctive shape choice worth tracking across other team-intro/persona-card slides in this corpus.'
+quality_flags: []

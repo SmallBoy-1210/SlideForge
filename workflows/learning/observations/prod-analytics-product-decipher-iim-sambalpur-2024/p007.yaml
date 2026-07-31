@@ -1,0 +1,59 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p007
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 7
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2): 6 white feature cards in a 2x3 grid on the dark-teal canvas, each with a bold heading, a colorful centered icon, 2 descriptive bullets, and a bold ''Pain Point Solved:'' callout line. Each callout maps directly back to one of p006''s diagnosed pain points (e.g. Notification Reminders solves ''forgetting about desired items'' from p006''s cart-availability pain point) — confirms solution-overview''s defining trait of naming/visualizing the idea before implementation detail, and shows deliberate diagnosis-to-solution sequencing across the deck.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Features title'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (centered)'
+    section_purpose: 'Name the slide''s topic; a plain topic label.'
+    expected_content_type: 'short title, all caps, 1 word'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-feature-cards
+    section_name: 'Six proposed-feature cards'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (2x3 grid, full-width/height)'
+    section_purpose: 'Name and justify 6 proposed product features, each explicitly tied to a previously diagnosed pain point.'
+    expected_content_type: 'bold heading + centered icon + 2 bullets + bold ''Pain Point Solved:'' line, x6'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Icon-below-heading, centered layout, matching the same card grammar seen in p002''s insight cards and p006''s pain-point cells — a consistent deck-wide card family.'
+      - 'Cards are plain white solid fill with no visible border/outline — softer than the corpus''s usual bordered/dashed insight-card treatment.'
+      - 'Every card ends with a bold ''Pain Point Solved:'' sentence explicitly cross-referencing p006''s diagnosis — a fixed structural closing element, not optional filler.'
+      - 'One card (''Complete Your Look'') uses a 2-icon pair (shirt + jewelry) instead of a single icon — a minor content-driven variant, not a new card type.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-teal background; centered title band; below it a 2-row x 3-column grid of equal-size white feature cards with consistent gutters.'
+  reading_flow: 'Title, then left-to-right, top-to-bottom through the 2x3 card grid.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#0B3A40', name: 'dark teal (deck brand background, consistent with p001-p006)' }
+    - { hex: '#FFFFFF', name: 'white (card fills)' }
+    - { hex: '#000000', name: 'black (card heading/body text)' }
+  fonts:
+    heading: 'bold white sans-serif all caps (slide title); bold black sans-serif all caps (card headings)'
+    body: 'regular sans-serif bullets, bold sans-serif for the closing Pain-Point-Solved line'
+    weight_contrast: 'moderate-high (bold headings/callout vs. regular bullet body)'
+  spacing_rhythm: 'even 2x3 grid, consistent card padding and internal vertical rhythm (heading, icon, bullets, callout)'
+  icon_style: 'colorful flat/duotone icon set (bell, reviewer-with-review-card, AR-body-scan, thumbs-up avatar, chat-bot pair, shirt+jewelry) — same colorful register as p003/p006, reused here for solution cards'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Dark-teal brand background recurs for a seventh consecutive page.'
+  - 'Colorful flat icon set (register shared with p003/p006) now applied to solution cards, not just diagnostic/data ones — suggests the icon-color register tracks content warmth/detail rather than slide archetype.'
+  - 'Card family (icon-below-heading, unbordered white card) recurs identically from p002 and p006''s pain-point cells — strong single-family signal for this source''s insight-card implementation.'
+quality_flags: []

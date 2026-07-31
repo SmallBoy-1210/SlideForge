@@ -1,0 +1,70 @@
+observation_id: 'obs.others-mv-cityspace.p005'
+source_id: 'src.others-mv-cityspace'
+page: 5
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Describes implementation of EV charging infrastructure expansion across three workstreams (Charging Locations & Deployment, Renewable Energy Integration, E-bus Transition). Each column shows target goals, strategic placement, and global best practices. Clear execution-focused structure.'
+sections:
+  - section_id: 'sec-logo-strip'
+    section_name: 'Institute and authority logo strip'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band (both corners)'
+    section_purpose: 'Identify the presenting institute and the client authority'
+    expected_content_type: '2 institutional crest logos'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-title'
+    section_name: 'Expansion of EV charging infrastructure title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-center'
+    section_purpose: 'Name the slide''s topic'
+    expected_content_type: 'short bold topic label'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-workstream-panels'
+    section_name: 'Three infrastructure workstream columns'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'full-width, 3-column row'
+    section_purpose: 'State the target and deployment approach for each of three EV-infrastructure workstreams (charging locations, renewable integration, e-bus/e-rickshaw transition)'
+    expected_content_type: 'photo + ''Target'' bullet(s) + strategic-detail bullets, x3 columns'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-global-best-practices'
+    section_name: 'Global Best Practices callouts'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom strip of each of the 3 columns'
+    section_purpose: 'Cite one external precedent justifying each workstream''s approach'
+    expected_content_type: 'dashed-border box with 1-2 sentences citing a real-world example (Netherlands, Nissan Leaf V2G pilot, Delhi NCR)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Full-width title band; below it 3 equal vertical columns each stacking a header banner, a photo, target/strategy bullets, and a dashed ''Global Best Practices'' box at the foot'
+  reading_flow: 'Left-to-right across the 3 workstream columns, top-to-bottom within each'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#4B1E73'
+    - '#EDE3F5'
+    - '#FFFFFF'
+  font_tendencies: 'Bold purple column-header banners, bold purple sub-labels (''Target:'', ''Strategic Placement:''), black bullet body text'
+  spacing_rhythm: 'Even 3-column grid, consistent photo-then-bullets-then-dashed-box stacking order per column'
+  icon_style: 'Photographic images (real charging stations, solar canopy, e-buses, battery-swap kiosk) rather than icons on this slide'
+  chart_treatments: 'None'
+candidate_block_schemas:
+  - 'Photo + Target bullets + strategy bullets + dashed best-practice box, repeated column (workstream panel)'
+family_hints:
+  - 'Photographic imagery (vs. flat icons) used specifically for infrastructure-deployment workstream slides'
+  - 'Dashed-border ''Global Best Practices'' box recurs as this deck''s external-precedent citation pattern (also seen on pp004, 006)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: top section coarse-labeled key-message-banner for the plain topic title ''Expansion of EV charging infrastructure''; corrected to slide-title'

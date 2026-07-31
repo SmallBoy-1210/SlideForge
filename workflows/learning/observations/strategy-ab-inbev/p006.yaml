@@ -1,0 +1,83 @@
+observation_id: obs.strategy-ab-inbev.p006
+source_id: src.strategy-ab-inbev
+page: 6
+slide_archetype: go-to-market
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.78
+  rationale: 'Reclassified from pass-1''s `implementation`. The render shows a target-market/distribution map (place), a 4-row pricing table (price), and a quick-commerce order-fulfillment flow (channel mechanics) — classic 4P/GTM signals per docs/slide-archetype-taxonomy.md. There are no phases, owners, or a schedule/Gantt band, which is what `implementation` requires (see p010 for a genuine example in this same deck). Reclassified as `go-to-market` to align with the GTM sequence continued on pp007-008.'
+  secondary_archetype: market-sizing
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (production, distribution, and pricing strategy) as a plain label.'
+    expected_content_type: 'short bold title text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: the text is a topic label, not a claim sentence; fits slide-title.'
+  - section_id: sec-distribution-map
+    section_name: 'Production and distribution network map'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-half'
+    section_purpose: 'Show primary/secondary/tertiary target markets, raw-material sources, factories, and distribution centers on an India map, plus a small supply-flow sketch.'
+    expected_content_type: 'shaded region map + colored pin markers + legend + small node/arrow flow sketch'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Strong match to blk.pin-marker-map.001: region outline base, colored pin markers by category, and an explicit swatch legend (target-market tiers + facility types) are all present.'
+  - section_id: sec-pricing-table
+    section_name: 'Pricing strategy of 3 new Beats variants'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-half (upper)'
+    section_purpose: 'State SKU size, price per unit, and pricing rationale for each Beats variant.'
+    expected_content_type: '4-row x 4-column pricing table'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This is a table (row/column cells, no axes/bars) — correctly kept as evidence-block, not chart-zone.'
+  - section_id: sec-quick-commerce-flow
+    section_name: 'Hyper-local quick-commerce fulfillment flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-half (lower)'
+    section_purpose: 'Explain the order-to-delivery loop between customer, app, local shop, and delivery provider.'
+    expected_content_type: '4-node cyclic flow diagram with directional arrow labels + 2 supporting text panels'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A 4-node rectangular cyclic flow, not curved arcs around a shared center — does not match blk.flywheel-diagram.001''s construction; recorded as a free-text candidate instead (contrast with the true flywheel match on p008).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; left half: distribution map with legend; right half upper: pricing table; right half lower: quick-commerce flow diagram'
+  reading_flow: 'top band, then left map first (place), then right column top-to-bottom (price, then channel mechanics)'
+  density: dense
+token_readings:
+  dominant_colors:
+    header_red: '#C0272D'
+    map_primary_navy: '#1F3B73'
+    map_secondary_green: '#9ACD7A'
+    map_tertiary_orange: '#F4A45C'
+  typography: 'Sans-serif; bold red pricing figures in the ''Pricing Cues'' column for emphasis.'
+  spacing_rhythm: 'Left/right 50-50 split; right column stacked two-thirds/one-third.'
+  icon_style: 'Product-can photography (3 cans) top-left of the map; flat icons in the fulfillment flow (delivery van/building icons implied via labeled boxes rather than icons); pin markers (red/purple/blue) for source/factory/distribution types.'
+  chart_treatments: 'none — this page is map/table/flow-led.'
+candidate_block_schemas:
+  - '4-node rectangular cyclic order-fulfillment flow (Delivery Service Provider -> Customer -> Budweiser App/web -> Local Shop) — structurally distinct from the arc-based flywheel block.'
+  - 'Small S-F-D node/arrow sketch (raw-material sources -> factories -> distribution centers) — a miniature supply-chain flow, too thin/generic to ground a new block on its own.'
+family_hints:
+  - 'Pin-marker-map convention reused verbatim from p005''s sourcing maps, now applied to target-market tiers instead of ingredient sourcing.'
+quality_flags:
+  - 'slide-archetype-corrected: implementation -> go-to-market (no phases/owners/schedule present; content is place/price/channel mechanics)'
+  - 'section-label-corrected: key-message-banner -> slide-title (topic label, no claim sentence)'

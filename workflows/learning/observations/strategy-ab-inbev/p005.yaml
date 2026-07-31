@@ -1,0 +1,68 @@
+observation_id: obs.strategy-ab-inbev.p005
+source_id: src.strategy-ab-inbev
+page: 5
+slide_archetype: solution-overview
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  rationale: 'Verified against render: three named product variants (Green Beats, Beats Zero, Beats Lite), each with a business-opportunity rationale, followed by raw-material sourcing maps. `solution-overview` confirmed unchanged — the product pitch is primary, sourcing detail is supporting/implementation-adjacent.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (business opportunity and RM sourcing) as a plain label.'
+    expected_content_type: 'short bold title text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: the text is a topic label, not a claim sentence; fits slide-title.'
+  - section_id: sec-product-opportunity-cards
+    section_name: 'Three product opportunity panels'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-two-thirds (3-column row)'
+    section_purpose: 'Pitch each of the three Beats variants with a tagline, lifestyle photo, and three business-opportunity call-outs.'
+    expected_content_type: '3x (product photo + bold tagline + 3 opportunity mini-cards)'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-sourcing-maps
+    section_name: 'Raw material sourcing maps'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-third (3-panel row)'
+    section_purpose: 'Show where each variant''s key raw materials are sourced across India, one map per product.'
+    expected_content_type: '3x India outline maps with colored pins and ingredient/location labels'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each map''s dashed border color substitutes for a formal swatch legend, still matching blk.pin-marker-map.001''s "region outline + colored markers + category mapping" anatomy.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; top two-thirds: 3-column product-opportunity panel row; bottom third: 3-panel sourcing-map row, one map per product'
+  reading_flow: 'top band, then left-to-right across the product panels, then left-to-right again across the matching sourcing maps below'
+  density: dense
+token_readings:
+  dominant_colors:
+    header_red: '#C0272D'
+    green_beats: '#4C7A3D'
+    beats_zero_blue: '#2F6FB0'
+    beats_lite_red: '#C0272D'
+  typography: 'Sans-serif; large italic product wordmarks (Green Beats, Beats Zero, Beats Lite) in each variant''s accent color.'
+  spacing_rhythm: 'Three parallel equal-width columns repeated across both halves of the slide.'
+  icon_style: 'Product-can photography + lifestyle stock photos (runner, yoga figure, gym figure); pin markers on maps colored per variant.'
+  chart_treatments: 'none — this page is diagram/map-led, not chart-led.'
+candidate_block_schemas: []
+family_hints:
+  - 'Per-variant color coding (green/blue/red) established here carries through the pricing table on p006 and the pie-chart product breakdowns on p011.'
+quality_flags:
+  - 'section-label-corrected: key-message-banner -> slide-title (topic label, no claim sentence)'

@@ -1,0 +1,94 @@
+observation_id: 'obs.prod-analytics-isb-analytics-strategy.p003'
+source_id: 'src.prod-analytics-isb-analytics-strategy'
+page: 3
+slide_archetype: 'research-methodology'
+classification:
+  confidence: 0.78
+  classified_by: 'haiku-pass1'
+  rationale: 'Slide titled ''Strategic Approach and Engagement Metrics'' details research and analytics methodology. Upper section shows data sources (five channels: social media groups, niche apps, pharma apps, websites, forums). Central matrix table specifies the data-collection approach by tool (Social Listening Tools, Web Scraping) with columns Objective/Tools-Method/Why/Problem/Solution. Right column lists engagement metrics. Bottom sections (Sentiment Analysis, Named Entity Recognition) describe analytical methodology with objectives and implementation approaches. Re-verified against render p003.png -- content and archetype confirmed, no change.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Title banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide topic as a full-width banner headline.'
+    expected_content_type: 'italic bold headline on a solid navy full-width band'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same full-width navy banner treatment as p002''s title, confirming this as the deck''s standard title block.'
+  - section_id: 'sec-data-sources'
+    section_name: 'Data source logo cards'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'upper-band, left ~85% width'
+    section_purpose: 'Names the five online channels the research methodology draws data from, each anchored by the channel''s real product logo.'
+    expected_content_type: 'bold label + product logo, in rounded cards, x5'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 5 (Reddit/social groups, Sermo, Practo, OpenMD, Healthline). Each card carries a real third-party logo, closer to logo-strip than insight-card despite the short header label above each logo.'
+  - section_id: 'sec-data-collection-matrix'
+    section_name: 'Data collection method matrix'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'middle-band, left ~85% width'
+    section_purpose: 'Compares two data-collection approaches (Social Listening Tools, Web Scraping) across five method criteria.'
+    expected_content_type: 'table, 2 method rows x 5 criteria columns (Objective, Tools/Method, Why, Problem, Solution)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is a literal grid/table, not a chart -- keeping it out of chart-zone per the known pass-1 defect of mislabeling tables. Row labels (Social Listening Tools, Web Scraping) sit in a vertical header column on the left.'
+  - section_id: 'sec-engagement-metrics'
+    section_name: 'Engagement metrics definitions'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'right-column, full height'
+    section_purpose: 'Defines the five quantitative metrics (formulas + rationale) that will be used to measure engagement.'
+    expected_content_type: 'numbered list, bold metric name + formula/definition + 1-2 sentence explanation, x5'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 5 (Engagement Rate, Post Frequency, Influence Score, Content Reach, Virality Score); no external citations, so this is methodology-definition evidence rather than a reference-list.'
+  - section_id: 'sec-nlp-methodology'
+    section_name: 'Sentiment analysis / NER method matrix'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'research-methodology'
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Compares two NLP techniques (Sentiment Analysis, Named Entity Recognition) across objective/method/downstream-use criteria.'
+    expected_content_type: 'table, 3 criteria rows (Objective, How, Relation to Physician ID Tagging) x 2 technique columns'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same comparison-criterion-row archetype as sec-data-collection-matrix but transposed (criteria as rows, options as columns here vs. the reverse above) -- both are literal tables, confirming this deck''s consistent use of grid tables for methodology comparisons.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: full-width navy title banner. Below it, left ~85%: a vertical ''Data Sources'' label beside 5 logo cards, then a vertical ''Data Collection'' label beside a 2x5 method matrix table. Right ~15%, full height: dashed-bordered ''Engagement Metrics'' numbered list of 5. Bottom band, full width: a 2-column x 3-row Sentiment Analysis / Named Entity Recognition matrix table.'
+  reading_flow: 'top banner, then left column top-to-bottom (data sources, then the collection-method matrix), then right to the engagement-metrics list, then down to the bottom NLP-methodology matrix.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'navy #17335C (title banner, vertical side-labels, table header cells)'
+    - 'light blue #CFE2F3 (table header row fills)'
+    - 'light gray #F2F2F2 (table body row fills, panel backgrounds)'
+    - 'white #FFFFFF background'
+  font_tendencies: 'bold italic for the title banner and boxed sub-headers (''Engagement Metrics''); plain bold sans-serif for table header cells; regular-weight sans-serif for table body text, noticeably smaller/denser than pp001-002.'
+  spacing_rhythm: 'strict grid/table layout with ruled cell borders throughout -- a much more tabular, less card-based rhythm than p002.'
+  icon_style: 'real third-party product logos (Reddit, Sermo, Practo, OpenMD, Healthline) rather than generic icon badges; no decorative icons elsewhere on this page.'
+  chart_treatment: 'not applicable -- no charts on this page; both data structures are literal ruled tables.'
+candidate_block_schemas:
+  - 'vertical side-label + logo-card row: rotated/vertical category label running the height of a panel, paired with a horizontal row of labeled logo cards.'
+  - 'criteria matrix table: ruled grid with a light-blue header row/column, used interchangeably with rows-as-options or rows-as-criteria depending on content.'
+  - 'numbered definition list: bold term + formula/definition + explanation sentence, numbered 1-N.'
+family_hints:
+  - 'This page is markedly more tabular/text-dense than pp001-002 of the same deck -- a methodology/appendix-adjacent page style within the same navy-banner family.'
+  - 'Real third-party logos used as data-source markers is a distinctive research-methodology convention not seen in deck A.'
+  - 'Full-width navy title banner confirmed consistent across pp002-003.'
+quality_flags:
+  - 'dense-information'

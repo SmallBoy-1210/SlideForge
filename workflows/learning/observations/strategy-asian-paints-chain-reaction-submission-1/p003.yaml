@@ -1,0 +1,148 @@
+observation_id: 'obs.strategy-asian-paints-chain-reaction-submission-1.p003'
+source_id: 'src.strategy-asian-paints-chain-reaction-submission-1'
+page: 3
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.82
+  classified_by: 'haiku-pass1'
+  rationale: 'Orange header states "Our Solution: Two channels for collection..."
+    introducing the proposed solution. Shows two distinct collection channels (Household→Painter
+    and Commercial Contractor→Start-ups) flowing to Reverse Supply Chain. Left side
+    explains two Touchpoints (incentive mechanisms). Center includes product mockup
+    (mobile message sample). Right sections detail Capabilities Leveraged and Feasibility/Risk
+    assessment. Presents the big idea and visualizes solution structure before implementation
+    detail.'
+  secondary_archetype: 'recommendation'
+sections:
+  - section_id: 'sec-title'
+    section_name: '"Our Solution" topic label'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-left'
+    section_purpose: 'Plain topic kicker introducing the slide as the solution reveal.'
+    expected_content_type: 'bold black short phrase, "Our Solution :"'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1''s rationale described this as the opening words of the adjacent orange banner ("Orange header states ''Our Solution: Two channels...''"), but the render shows two distinct boxes: this plain black kicker label, and a separate orange key-message banner to its right. Corrected split into two sections (pass1-content-mismatch-corrected).'
+  - section_id: 'sec-key-message'
+    section_name: 'Two-channel collection claim'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band, right of title'
+    section_purpose: 'States the core solution claim — two parallel collection channels differentiated by customer type/volume — as the slide''s so-what.'
+    expected_content_type: 'full claim sentence, bold black on orange fill'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules:
+      - 'See sec-title for the pass-1 split correction (pass1-content-mismatch-corrected): this banner is a separate box, not a continuation of the "Our Solution :" label.'
+  - section_id: 'sec-logo'
+    section_name: 'Competition logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-right corner'
+    section_purpose: 'Persistent deck-chrome branding.'
+    expected_content_type: 'small combined "asianpaints Chain Reaction" wordmark'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-solution-flow-diagram'
+    section_name: 'Two-channel collection flow'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-band, full width'
+    section_purpose: 'Visualizes how Household and Commercial Contractor pails converge through Touchpoint intermediaries into a shared Retailer -> Depot -> Recycler chain.'
+    expected_content_type: 'two input branches (Household; Commercial Contractor) each through a labeled touchpoint box, converging into 3 shared purple flow nodes (Retailer/Dealer, Depot, Recycler), all connected by directional arrows'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The two touchpoint boxes ("Painter: Acts as a Green Agent"; "Start-ups like Repurpose and Loop") are filled green, distinct from the lavender/purple fill of the other flow nodes — a highlighted-role color convention (see family_hints).'
+      - 'No existing parametric diagram block matches this shape (not a 2x2/pyramid/issue-tree/funnel/flywheel); it is a converging rectangular flow chain, the same motif as p002''s value-chain diagram in this deck (see candidate_block_schemas).'
+  - section_id: 'sec-reverse-supply-chain-note'
+    section_name: 'Reverse supply chain explanation'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-right, below diagram'
+    section_purpose: 'Explains in prose how retailers and depots physically execute the reverse flow shown in the diagram above.'
+    expected_content_type: '2-3 sentence prose paragraph'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules: []
+  - section_id: 'sec-touchpoint-notes'
+    section_name: 'Touchpoint incentive rationale'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-third, middle'
+    section_purpose: 'Explains why/how each touchpoint intermediary is incentivized to participate in collection.'
+    expected_content_type: '2 orange-bordered paragraphs ("Touchpoint 1", "Touchpoint 2")'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+  - section_id: 'sec-product-mockup'
+    section_name: 'Sample customer SMS mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-bottom'
+    section_purpose: 'Demonstrates the concrete customer-facing touchpoint: the message a household receives prompting pail return.'
+    expected_content_type: 'single phone-frame mockup with a chat-style message screenshot, labeled "Sample Message to Customer"'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Matches the "single hero mockup with side callouts" variant already on record for this block (previously test7-only) — a second corpus data point, flagged for orchestrator review when updating that block''s source_references/confidence.'
+  - section_id: 'sec-capabilities-leveraged'
+    section_name: 'Capabilities leveraged'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-third, middle'
+    section_purpose: 'Lists the existing organizational assets the solution relies on, backing its feasibility.'
+    expected_content_type: '3 bordered short-phrase boxes'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules: []
+  - section_id: 'sec-feasibility-risks'
+    section_name: 'Feasibility check and potential risks'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-third, bottom'
+    section_purpose: 'Surfaces execution risks and adoption caveats for the proposed solution.'
+    expected_content_type: '3 bordered short-paragraph risk boxes'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: title | top-band (right of title): key-message banner | top-right corner: logo | center-band: two-channel flow diagram | center-right: reverse-supply-chain label + explanation | left-middle: touchpoint rationale boxes (2) | center-bottom: product mockup (phone) | right-middle: capabilities leveraged (3 items) | right-bottom: feasibility & risks (3 items)'
+  reading_flow: 'title + key-message banner -> flow diagram left-to-right -> reverse-supply-chain explanation -> touchpoint rationale (left) and product mockup (center) in parallel -> capabilities and risks column (right), top-to-bottom'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#E8720C (orange accent banners/borders)'
+    - '#B4A7D6 (lavender/purple flow-node and header-chip fill)'
+    - '#92D14F (green highlight fill for special intermediary nodes)'
+    - '#4472C4 (blue arrow connectors)'
+    - '#FFFFFF (background)'
+  fonts: 'Bold black sans-serif for headers and flow-node labels; regular sans-serif for prose paragraphs; bold orange lead-ins ("Touchpoint 1", "Touchpoint 2").'
+  spacing_rhythm: 'Grid of boxes with consistent arrow connectors; more breathing room than p002 despite similar density of content.'
+  icon_style: 'None beyond the phone-mockup UI chrome; flow-diagram roles are differentiated by fill color, not icons.'
+  chart_treatments: 'No charts; only a flow/process diagram and a device-mockup screenshot.'
+candidate_block_schemas:
+  - 'Converging rectangular flow-chain diagram (lavender nodes + blue arrows + green highlight nodes for special intermediary roles, two input branches merging into one path) — same "process-flow-chain" motif as p002''s value-chain diagram; recurring within this deck, candidate for a future dedicated block distinct from the 5 parametric diagram blocks.'
+family_hints:
+  - 'Green fill reserved for a "special/highlighted intermediary role" within an otherwise lavender-purple flow chain (Painter as "Green Agent", eco-startups) — extends the orange/lavender/green semantic coding also seen on p002 into a consistent 3-hue local convention.'
+  - 'blk.section-header-chip.001 reused for "Reverse Supply Chain" / "Capabilities Leveraged" / "Feasibility Check and Potential Risks" bars and for the key-message banner — same device as p002, reinforcing it as deck-wide (not single-slide) chrome.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

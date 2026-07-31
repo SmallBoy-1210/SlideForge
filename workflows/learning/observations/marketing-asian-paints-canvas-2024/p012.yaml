@@ -1,0 +1,109 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p012
+source_id: src.marketing-asian-paints-canvas-2024
+page: 12
+slide_archetype: process
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from implementation on render review — the stored rationale cited
+    phase-row/workstream-lane/owner-responsibility-box structures (installation phases with
+    locations, ''customer experiences'', ''appointment scheduling'') that do not actually appear
+    as a plan: there are no owners, no durations, and no time-phased rollout. What the slide
+    shows is a 3-stage operational how-it-works flow (install locations -> customer interaction
+    -> booking), the exact ''Contd'' mechanism-slide pattern also seen on p010 for Idea 1.
+    Flagged as a content mismatch, not a taxonomy-boundary judgment call.'
+sections:
+  - section_id: sec-idea-title
+    section_name: 'Idea name banner (continuation)'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'Marks this slide as the mechanism continuation of the Idea 2 (kiosk) pitch.'
+    expected_content_type: 'short bold-italic title phrase with ''(Contd...)'' suffix'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical red-orange banner treatment to p010.'
+  - section_id: sec-process-phase-header
+    section_name: 'Three-stage process chevron'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: upper-band
+    section_purpose: 'Labels the three high-level stages the rest of the slide illustrates.'
+    expected_content_type: '3 chevron-linked purple segments: Installation of Self-Help Kiosks / Customer Experiences & Interaction / Schedules Appointments'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Purely a labeling strip; each stage''s detail lives in the body sections below it, not inside the chevron itself.'
+  - section_id: sec-install-locations-diagram
+    section_name: 'Installation-venue hub diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: left-column
+    section_purpose: 'Maps the physical venues targeted for kiosk placement back to a single kiosk hub image.'
+    expected_content_type: '5 dashed-border icon+label venue tiles (airport lounges, shopping malls, residential complexes, corporate offices, festivals & expos) connected by red arrows to a central kiosk photo'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Hub-and-spoke layout: kiosk photo sits centered among the 5 venue tiles with bidirectional-looking arrows.'
+  - section_id: sec-customer-interaction-photo
+    section_name: 'Kiosk interaction hero photo'
+    section_archetype: hero-visual
+    parent_slide_archetype: process
+    relative_position: center
+    section_purpose: 'Illustrates a customer actively using the kiosk to visualize a room design, with a caption stating the action.'
+    expected_content_type: 'photoreal image of a customer at the kiosk in a mall atrium + red caption box below'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same kiosk photo style as p011''s hero image, reused for continuity across the two-slide idea.'
+  - section_id: sec-booking-mockup
+    section_name: 'Booking-confirmation screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: process
+    relative_position: right-column
+    section_purpose: 'Shows the on-device screen a customer sees when scheduling an appointment from the kiosk.'
+    expected_content_type: 'zoomed kiosk-screen mockup with room render, ''Book Your Appointment'' call-to-action and store/contact details + red caption box below'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vertical device-style frame distinct from the wide hero photo beside it.'
+  - section_id: sec-closing-takeaway
+    section_name: 'Closing value-proposition banner'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: process
+    relative_position: bottom-strip
+    section_purpose: 'Summarizes the overall payoff of the kiosk mechanism in one sentence after walking through the steps.'
+    expected_content_type: 'one- to two-sentence bold white text on a full-width purple banner'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bottom-edge placement and summary phrasing distinguish it from the top slide-title banner.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; upper-band: 3-stage chevron header; left-column: venue hub diagram; center: interaction hero photo; right-column: booking-screen mockup; bottom-strip: closing takeaway banner'
+  reading_flow: 'left-to-right following the 3-stage chevron, then top-to-bottom within each column, ending at the bottom takeaway'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#EE3A21 (title banner red-orange)'
+    - '#5B1F8C (chevron and closing-banner purple)'
+    - '#E8443D (dashed venue-tile borders and arrows, caption boxes)'
+  fonts: 'sans-serif throughout; bold uppercase for chevron/closing banner, regular weight for venue labels and captions'
+  spacing_rhythm: 'irregular hub-and-spoke cluster on the left vs. even 2-column photo/mockup pairing on the right'
+  icon_style: 'flat line-art venue icons (plane, mall building, apartment block, office tower, festival gate) in dashed red boxes'
+  chart_treatments: 'not applicable — no charts on this page'
+candidate_block_schemas:
+  - 'hub-and-spoke venue diagram: central product photo with radiating dashed icon+label tiles connected by arrows'
+  - 'photo-plus-mockup pairing: wide lifestyle photo beside a narrow device-screen mockup, each with its own caption strip'
+family_hints:
+  - '3-stage purple chevron header used as a lightweight process label distinct from the fuller phase-row chevrons on p010'
+  - 'Recurs the kiosk photo asset from p011, suggesting shared image assets across an idea''s two-slide pair'
+quality_flags:
+  - pass1-content-mismatch-corrected

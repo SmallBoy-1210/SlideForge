@@ -1,0 +1,88 @@
+observation_id: obs.others-renew-2.p012
+source_id: src.others-renew-2
+page: 12
+slide_archetype: section-divider
+classification:
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Re-classified from pass-1''s appendix. Verified against render p012.png:
+    a bare full-bleed "APPENDIX" display card with the ReNew wordmark and a decorative
+    sustainability icon collage - no dense backup tables, survey data, or workings
+    of its own. Per the 2026-07-26 boundary rule, a bare APPENDIX/ANNEXURE card is
+    a section-divider; ''appendix'' denotes the dense backup material itself, which
+    begins on the following pages.'
+sections:
+- section_id: sec-appendix-label
+  section_name: 'APPENDIX display text'
+  section_archetype: slide-title
+  parent_slide_archetype: section-divider
+  relative_position: 'center-left'
+  section_purpose: 'Announce the start of the deck''s appendix/backup section.'
+  expected_content_type: 'single bold display word'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.split-band-bookend.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Re-classified from pass-1''s appendix per the 2026-07-26 boundary rule: a bare
+    APPENDIX card with no dense backup content is a section-divider, not the appendix
+    material itself (pass1-content-mismatch-corrected).'
+  - 'Full-bleed color background + large display title + logo + decorative hero visual
+    matches blk.split-band-bookend.001''s anatomy closely, though this instance carries
+    only a single company logo rather than a dual institution+sponsor lockup - noted
+    as a single-logo variant.'
+- section_id: sec-hero-icon
+  section_name: 'Sustainability icon collage'
+  section_archetype: hero-visual
+  parent_slide_archetype: section-divider
+  relative_position: 'right-third'
+  section_purpose: 'Decorative sustainability-themed icon collage reinforcing the ReNew
+    brand identity; carries no data or argument.'
+  expected_content_type: 'icon collage + circular logo mark'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-logo-mark
+  section_name: 'ReNew wordmark'
+  section_archetype: logo-strip
+  parent_slide_archetype: section-divider
+  relative_position: 'top-left'
+  section_purpose: 'Brand the divider with the company wordmark.'
+  expected_content_type: 'single company logo'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed deep-green background; ReNew wordmark logo top-left corner;
+    large bold white "APPENDIX" display text left-of-center; circular leaf-in-globe
+    logo mark surrounded by a ring of white sustainability pictograms (factory, wind
+    turbine, solar panels, houses, trees, clouds) on the right half.'
+  reading_flow: 'Logo (top-left) -> APPENDIX display text (focal, left-center) -> decorative
+    icon collage (right).'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#1a5c34 (deep forest-green full-bleed background)'
+  - '#8dc63f (light lime-green accent ring on the globe icon)'
+  - '#ffffff (white display text, logo, and pictogram collage)'
+  font_tendencies: 'Large bold sans-serif display type for APPENDIX; small bold sans-serif
+    wordmark logo; no body copy on this slide.'
+  spacing_rhythm: 'Generous full-bleed negative space; title and decorative visual
+    balanced across the left and right halves.'
+  icon_style: 'Flat white silhouette pictograms (factory, wind turbine, solar panels,
+    houses, trees, clouds) arranged in a ring around a circular leaf-and-globe brand
+    mark - purely decorative, not data-bearing.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Full-bleed color-block divider with large display title + brand logo + decorative
+  icon collage, matching blk.split-band-bookend.001''s anatomy except for carrying
+  only a single company logo rather than a dual institution+sponsor lockup - single-logo
+  variant worth noting if corroborated on this deck''s other bookend slides.'
+family_hints:
+- 'Deep forest-green + lime-green ReNew brand palette carries over unchanged from
+  the phase-row slide (p011) and the financial-analysis slides (p013/p014), suggesting
+  one consistent family across the whole deck.'
+quality_flags:
+- pass1-content-mismatch-corrected

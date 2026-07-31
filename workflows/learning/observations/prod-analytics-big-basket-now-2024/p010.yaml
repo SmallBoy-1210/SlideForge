@@ -1,0 +1,61 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p010
+source_id: src.prod-analytics-big-basket-now-2024
+page: 10
+slide_archetype: appendix
+classification:
+  confidence: 0.93
+  classified_by: haiku-pass1
+  rationale: 'Explicitly labeled ''Appendix - 1'' with market-sizing calculation for
+    single working professionals. Shows funnel-tree structure: India population →
+    Metro/Tier 1-2 cities → Age segments → Single status → White-collar jobs with
+    math notation. High-density backup detail typical of appendix content.
+    Render-verified against the 2026-07-26 section-divider ruling: this page is
+    not a bare "Appendix" card — it carries the full calculation tree as dense
+    backup material, so it correctly stays appendix and is not reclassified
+    section-divider.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Appendix - 1 / market-sizing subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: 'top-band, centered'
+  section_purpose: 'Labels this as backup material (Appendix - 1) and names the specific calculation shown below (market sizing guesstimate for single working professionals).'
+  expected_content_type: 'two-line stack: bold short label + smaller descriptive subtitle'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass-1 recorded the label and subtitle as two separate slide-title coarse entries; they are one title zone (kicker + descriptive subtitle) and are merged into a single section here.'
+- section_id: sec-funnel-diagram
+  section_name: 'Market-size guesstimate calculation tree'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: appendix
+  relative_position: 'vertical center of canvas, otherwise empty page'
+  section_purpose: 'Shows a top-down Fermi/guesstimate calculation, narrowing India''s population down to the addressable single-working-professional segment through successive filters.'
+  expected_content_type: 'root box, one child box, four-way branch, converging back through two sequential boxes, each labeled with a filter and a running number/percentage'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Structure is a tree/funnel with an unusual branch-then-reconverge shape (four parallel age-bracket boxes reconverge into a single "Single" box) rather than a pure top-down funnel or symmetric tree — closest taxonomy fit remains framework-diagram-zone (labeled geometric structure encoding relationships).'
+  - 'All connectors are simple right-angle lines in the same olive green as the box borders; no arrowheads.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Title band top-center; a single tree/funnel diagram occupies the vertical-center third of an otherwise empty canvas, leaving roughly half the page as unused white space.'
+  reading_flow: 'Top-down through the tree: population -> city-tier filter -> four parallel age-bracket boxes -> down through the relevant age bracket -> single-status filter -> white-collar-jobs filter.'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#8DAE52 olive-green box borders'
+  - '#2F5233 dark-green text'
+  - '#FFFFFF white box fill and background'
+  font_tendencies: 'Same bold rounded sans for the title; smaller regular sans inside the calculation boxes.'
+  spacing_rhythm: 'Generous vertical spacing between tree levels; consistent box height/border weight throughout.'
+  icon_style: 'None.'
+  chart_treatments: 'None — this is a labeled box-and-connector diagram, not a chart.'
+candidate_block_schemas:
+- 'Fermi/guesstimate calculation tree: bordered boxes connected by right-angle lines, branching then reconverging toward a final numeric answer.'
+family_hints:
+- 'Same olive-green bordered-rectangle style as the insight cards (p002) and callout boxes (p006/p007), reinforcing one shared "bordered box" visual family across the deck.'
+- 'Page is markedly sparser than every other body slide in this batch, consistent with reduced design care typical of appendix material even though the content itself is dense.'
+quality_flags: []

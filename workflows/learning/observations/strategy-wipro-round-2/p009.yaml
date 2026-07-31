@@ -1,0 +1,66 @@
+observation_id: 'obs.strategy-wipro-round-2.p009'
+source_id: 'src.strategy-wipro-round-2'
+page: 9
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.93
+  classified_by: 'haiku-pass1'
+  rationale: 'Deck closer: large centered "THANK YOU!" text with Wipro logo in corner, minimal content, signal of end of presentation. Clear conclusion/closing slide rather than title (no team/deck info), reference-list (no bibliography), or unclassified.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Thank You sign-off'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center'
+    section_purpose: 'Closes the deck with a plain valediction.'
+    expected_content_type: 'large plain all-caps title text'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'A valediction/title phrase, not a condensed conclusion claim — slide-title, consistent with the equivalent correction made on the sparsh deck''s closing page.'
+  - section_id: 'sec-logo'
+    section_name: 'Wipro logo mark'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'top-right'
+    section_purpose: 'Brands the closing slide with the sponsor logo, consistent with every other page in this deck.'
+    expected_content_type: 'single wordmark + dotted-circle icon'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-footer'
+    section_name: 'Deck footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carries the persistent B-PRO 2.0 footer brand and multicolor accent stripe, plus the vertical purple accent bar reused from every content slide''s title position.'
+    expected_content_type: 'bold competition-name footer + thin multicolor stripe'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The vertical purple accent bar (normally sitting beside a title on content slides) appears here in the top-left with no title text beside it — a vestigial chrome element on this near-empty closing slide.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: vestigial vertical accent bar; top-right: Wipro logo; center: Thank You title; bottom-strip: footer'
+  reading_flow: 'center title is the only real reading step; logo and footer are peripheral chrome'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - 'approx #2E1A47 (deep purple) — title text, accent bar, footer wordmark'
+    - 'white background'
+    - 'multicolor thin footer stripe'
+  fonts:
+    - 'sans-serif, plain-weight all-caps title — matches the deck''s other titles'' weight rather than introducing a distinct closing-slide treatment'
+  spacing_rhythm: 'almost entirely empty canvas apart from title, logo, and footer'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'No hero illustration or photo bookend on this closer, unlike both decks'' title slides — this deck''s closing register is minimal-chrome-only rather than a matching bookend template.'
+quality_flags: []

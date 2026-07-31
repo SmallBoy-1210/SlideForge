@@ -1,0 +1,139 @@
+observation_id: 'obs.strategy-wipro-round-2.p002'
+source_id: 'src.strategy-wipro-round-2'
+page: 2
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'market-sizing'
+  rationale: 'Render-verified hybrid, confirming pass-1''s call. Left side is situational diagnosis: a key-message-banner framing the BFSI tipping point, a supporting paragraph, and a 6-icon benefit-chain diagram (Stronger Resource Management -> Become more Competitive -> Fraud Detection -> Customer Relationship Mgmt -> Data-Driven Insights -> Increased Profits). Right side is market-sizing evidence: a bar+line consulting-market chart (2018-2022, both $B market size and firm count), a CAGR 15.4% growth callout, and a two-circle $52B-to-$164B BFSI digital-transformation growth comparison. Roughly even split by area; primary stays diagnosis because the title and left-column narrative frame the whole slide''s purpose, with market-sizing as substantial supporting evidence rather than the slide''s own stated purpose.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Consumer Research'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-left'
+    section_purpose: 'Names the research theme this slide covers.'
+    expected_content_type: 'plain topic phrase with a short vertical accent bar beside it'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Small solid purple vertical bar precedes the title text — a minimalist title-marker convention distinct from the chevron/banner titles in the sparsh deck.'
+  - section_id: 'sec-key-message'
+    section_name: 'BFSI tipping-point claim'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band (left two-thirds)'
+    section_purpose: 'States the so-what: the Banking & Insurance industry is at a tipping point as companies adopt new digital models.'
+    expected_content_type: 'one bold claim sentence in a rounded pale-yellow box'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Genuine claim sentence with a so-what, correctly key-message-banner rather than slide-title.'
+  - section_id: 'sec-rationale'
+    section_name: 'BFSI transformation rationale'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third'
+    section_purpose: 'Explains why end-to-end digital transformation and new business models are needed to stay competitive.'
+    expected_content_type: 'one justified paragraph'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-benefits-diagram'
+    section_name: 'Digital-adoption benefit chain'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (lower, 2x3 grid)'
+    section_purpose: 'Enumerates 6 benefits of digital adoption (resource management, competitiveness, fraud detection, customer relationships, data-driven insights, profits/agility), connected by a yellow flow line implying a sequential/cyclical relationship.'
+    expected_content_type: '2 rows x 3 columns of purple rounded icon tiles, each with a line icon + 2-line label, linked by a yellow connector line'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'The yellow connector line traces a path across all 6 tiles rather than leaving them as an unconnected grid — closer to a benefit-chain diagram than a plain icon list, though the icon-label-list block still matches each tile''s anatomy.'
+  - section_id: 'sec-market-chart'
+    section_name: 'Consulting market size and competition'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Shows IT consulting market size growth ($B, 2018-2022) alongside the growing number of IT consulting firms, evidencing rising competitive intensity.'
+    expected_content_type: 'combo bar (market size $B) + line (firm count, dual axis) chart, 5 years'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Dual y-axis (bars on left axis, line on right axis) — an editable-native chart, not an image.'
+      - 'Caption below the chart (''More number of firms are entering...'') is an annotation tied to this chart rather than a separate section.'
+  - section_id: 'sec-demand-banner'
+    section_name: 'Digital-transformation demand callout'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-third (lower-left)'
+    section_purpose: 'States the market-sizing takeaway: BFSI digital-transformation demand will grow at a 15.4% CAGR through 2027.'
+    expected_content_type: 'one bold claim sentence with an embedded figure, in a rounded pale-yellow box'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same pale-yellow rounded-box treatment as sec-key-message — a consistent callout-box convention for claim statements in this deck.'
+  - section_id: 'sec-growth-stat'
+    section_name: 'BFSI digital-transformation market growth'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-third (lower-right)'
+    section_purpose: 'Visualizes the BFSI digital-transformation market growing from $52B (2020) to $164B (2027E) as two size-proportional circles.'
+    expected_content_type: 'two filled circles sized to value, smaller labeled $52B/2020 and larger labeled $164B/2027E, connected by converging lines'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.stat-ring-badge.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Filled-circle ''stat bubble'' variant (matches the existing test9 filled-circle note on blk.stat-ring-badge.001), here paired two-up with size scaled to value and joined by a growth-cone connector rather than appearing singly.'
+  - section_id: 'sec-footnotes'
+    section_name: 'Source citations and deck footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cites the 2 data sources (Statista, Allied Market Research) behind the chart and stat-cluster figures; also carries the persistent ''B-PRO 2.0'' footer brand and a multicolor stripe.'
+    expected_content_type: 'small numbered citation lines + bold competition-name footer + thin multicolor accent stripe'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - '''B-PRO 2.0'' footer wordmark and the multicolor stripe are persistent deck-chrome elements attached here rather than broken into their own sections; expect them to recur on every content page of this deck.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title; top-band (left 2/3): key-message banner; left column: rationale paragraph over 2x3 benefit-icon grid; right column: market chart over (demand banner + growth-stat circles); bottom-strip: footnotes + footer + color stripe; top-right corner: Wipro logo'
+  reading_flow: 'title, then key-message banner, then down through the left rationale/benefit-chain column, in parallel across to the right column''s chart then demand banner and growth circles, ending at the footnote strip'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #2E1A47 (deep purple) — title accent bar, chart axis labels, connector-line context'
+    - 'approx #FCE9A8 (pale yellow) — key-message and demand callout box fills'
+    - 'approx #0B1E45 (navy) — bar chart fills, some icon strokes'
+    - 'approx #8064A2 / #B39DDB (medium/light purple) — icon tile fills and growth-stat circles'
+    - 'multicolor thin footer stripe (green/magenta/orange/teal)'
+  fonts:
+    - 'sans-serif for body/UI text; serif (or serif-styled) for the chart title ''Consulting: Market size & Competition'' — a deliberate typographic contrast for chart headers'
+    - 'bold black slide title; bold dark-purple claim text in callout boxes'
+    - 'bold black icon-tile labels'
+  spacing_rhythm: 'dense two-column layout; icon grid tightly packed with a connecting line threading through'
+  icon_style: 'monochrome black line icons (smartwatch, gear-refresh, person+chart, people-pyramid, phone+brain, piggybank+gear) — consistent line-icon family'
+  chart_treatments: 'dual-axis bar+line combo chart with value labels above each bar/point; separate size-scaled circle comparison for the 2-point growth figure'
+candidate_block_schemas:
+  - 'Two size-proportional circles joined by converging lines to show growth between two time points — a bespoke ''growth cone'' variant, related to but simpler than a funnel; worth watching for recurrence.'
+family_hints:
+  - 'Pale-yellow rounded callout box is this deck''s key-message-banner convention, distinct from the sparsh deck''s navy full-width bars.'
+  - 'Serif chart-title typography contrasted against sans-serif body text — a family trait worth checking on later pages.'
+quality_flags: []

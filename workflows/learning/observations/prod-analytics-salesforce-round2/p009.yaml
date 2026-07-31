@@ -1,0 +1,81 @@
+observation_id: 'obs.prod-analytics-salesforce-round2.p009'
+source_id: 'src.prod-analytics-salesforce-round2'
+page: 9
+slide_archetype: 'ui-wireframe'
+classification:
+  confidence: 0.85
+  classified_by: 'sonnet-pass2'
+  original_candidate_slug: 'candidate:ui-prototype-flow'
+  pre_promotion_confidence: 0.65
+  promotion_note: 'Re-scored on promotion of this archetype (checkpoint-5). The original score measured the absence of a fitting archetype, not classifier uncertainty about the slide''s purpose.'
+  rationale: 'PAGE-SHIFT CORRECTION: this content (a 4-screen phone-mockup appointment-booking walkthrough) was previously filed one page earlier, under p008, where it did not match that render. Verified directly against the p009.png render. Textbook ui-wireframe: sequential phone-frame mockups showing a quick-reply/time-slot-selection booking flow, ending in a lock-screen reminder notification.'
+sections:
+  - section_id: 'sec-header'
+    section_name: 'Title + one-line takeaway subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-band'
+    section_purpose: 'Name the wireframe section and its framing subtitle.'
+    expected_content_type: 'bold azure headline (''Wireframes'') + one-line black subtitle sentence + thin gradient accent rule beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-mockup-flow'
+    section_name: 'Andrew appointment-booking chat mockup sequence'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'center (full-width row)'
+    section_purpose: 'Walk through Andrew''s booking flow for a follow-up appointment via quick-reply buttons and time-slot selection.'
+    expected_content_type: '4 phone mockups: quick-reply Yes/No prompt, appointment time-slot list, confirmed selection, lock-screen reminder notification'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'A full-width blue gradient scenario-label bar (''Andrew''s journey for follow-up appointment booking'') introduces this zone; treated as part of it rather than a separate section.'
+      - 'Quick-reply Yes/No pill buttons appear beneath an agent chat bubble -- a distinct chat-UI affordance not seen on the p008 flow.'
+      - 'Appointment time options render as a tappable list inside a chat bubble.'
+  - section_id: 'sec-annotation-captions'
+    section_name: 'Narrative step captions'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'bottom-band'
+    section_purpose: 'Label each step of the booking narrative in plain language beneath its corresponding screen.'
+    expected_content_type: '4 short caption boxes connected by bold chevron arrows'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-nav'
+    section_name: 'Deck progress breadcrumb'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Show where this slide sits within the deck''s 9-part structure.'
+    expected_content_type: '9 chevron labels with the current stage highlighted + a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header. below: full-width blue scenario-label bar. center: 4 phone-device mockups left-to-right connected by bold arrows. bottom: 4 caption boxes with connecting arrows narrating the beats. footer: nav strip.'
+  reading_flow: 'header, scenario label, then left-to-right through the 4 phone mockups, with captions read in sync beneath, then footer nav.'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - 'device bezel: black/dark gray'
+    - 'user chat bubble: solid deep blue, approx #0B5CAB'
+    - 'agent chat bubble: white with thin blue-gray outline'
+    - 'lock-screen wallpaper (screen 4): vivid warm gradient, red-orange-purple, iOS-style'
+  font_tendencies: 'System-UI-style sans-serif inside the mockups (mimicking iOS chat font); the deck''s normal sans-serif for captions beneath.'
+  spacing_rhythm: 'Evenly spaced device row with uniform arrow gaps; caption row mirrors the same horizontal rhythm.'
+  icon_style: 'Mic and send glyphs in the chat input bar; small red medical-cross icon in the lock-screen notification.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'phone-frame-mockup: black-bezel device outline containing screen content (chat thread or lock screen), used in a connected sequence'
+  - 'quick-reply-button-pair: two outlined pill buttons (Yes/No) appended beneath an agent chat bubble for fast user response'
+  - 'step-caption-arrow-row: short caption box + bold chevron arrow, repeated to narrate a flow beneath the mockups'
+family_hints:
+  - 'Realistic iOS-style phone bezel and lock-screen treatment signal a high-fidelity, consumer-facing mockup family distinct from the deck''s flatter consulting-diagram pages.'
+  - 'Blue gradient scenario-label bar reused as a sub-heading convention wherever a named user-journey vignette is introduced (identical treatment on p008).'
+  - 'Quick-reply button affordance is a variant chat-UI pattern not seen in the p008 flow -- worth tracking as a distinct interactive block in this ui-wireframe family.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

@@ -1,0 +1,190 @@
+observation_id: obs.strategy-natwest-2022.p002
+source_id: src.strategy-natwest-2022
+page: 2
+slide_archetype: recommendation
+classification:
+  primary: recommendation
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: solution-overview
+  rationale: 'Verified against render. Title ''THE BIG IDEA'' is followed by two labeled
+    claim rows -- ''Objective'' (digital transformation goal) and ''Recommendation''
+    (the chosen product, ''Habite'', a real-estate investment platform for foreign
+    property purchase) -- then a bordered comparison of the traditional vs. new
+    customer journey, a 4-item value-proposition list, and survey-findings evidence
+    with a radar chart. This maps closely onto the recommendation archetype''s typical
+    sections (key-message-banner, recommendation-panel, supporting-rationale/evidence-block).
+    However the title itself (''Big Idea''), the first appearance of the product
+    name/brand (''Habite''), and journey-comparison framing are also a strong solution-overview
+    signal -- recorded as secondary_archetype rather than escalated, since primary
+    confidence stays >= 0.70 and the explicit Objective/Recommendation chip format
+    is the stronger discriminator. Pass-1 rationale was accurate; no correction needed.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Slide title: THE BIG IDEA'
+  section_archetype: slide-title
+  parent_slide_archetype: recommendation
+  relative_position: top-band, full-width
+  section_purpose: Name the slide's topic before the claim rows elaborate it.
+  expected_content_type: short bold headline
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Sits on a full-width blush/pink band; two thin dashed diagonal lines decorate
+    the top-right corner (decorative, attaches to this section, not its own zone).'
+- section_id: sec-objective
+  section_name: Objective statement row
+  section_archetype: key-message-banner
+  parent_slide_archetype: recommendation
+  relative_position: upper-band, full-width, below title
+  section_purpose: State the overarching digital-transformation goal the recommendation
+    serves.
+  expected_content_type: icon + chip label + one-sentence claim
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Dark-purple rounded-rect chip reads ''Objective'' in bold white, followed by
+    the claim sentence in black on a light dashed-border lavender field -- chip
+    matches blk.section-header-chip.001 exactly (bold white label on solid fill).'
+  - 'Small circular ''i'' info icon precedes the chip.'
+- section_id: sec-recommendation
+  section_name: Recommendation statement row
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: upper-band, full-width, directly below Objective row
+  section_purpose: State the chosen recommended action -- the named product offering.
+  expected_content_type: icon + chip label + one-sentence claim naming the solution
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Identical visual grammar to the Objective row (chip + dashed lavender field)
+    but labeled ''Recommendation'' with a lightbulb icon; contains the first mention
+    of the product name ''Habite'' with bold emphasis on ''foreign''.'
+- section_id: sec-journey-comparison
+  section_name: Traditional vs. new customer journey diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: recommendation
+  relative_position: center, full-width, largest bordered region of the slide
+  section_purpose: Contrast the current (traditional) real-estate investment journey
+    against NatWest's proposed new journey to justify the recommendation.
+  expected_content_type: two horizontal sequences of circular icon nodes connected
+    by a line, each node labeled with a journey stage, plus explanatory bullet
+    notes under each sequence
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Two parallel journey rows (traditional: 6 steps; new: 8 steps), each with an
+    underlined subheading; not a match for any existing block -- see candidate_block_schemas.'
+  - 'Traditional journey includes a branching Accept/Reject decision (green ''Accepted''
+    / red ''Rejected'' arrows) at the Credit Review node -- the only branch point
+    in either flow.'
+  - 'Bullet annotations beneath each journey sit inside the same bordered zone and
+    read as evidence supporting the comparison, not a separate section.'
+- section_id: sec-value-proposition
+  section_name: Value Proposition for NatWest
+  section_archetype: insight-card
+  parent_slide_archetype: recommendation
+  relative_position: bottom-left, roughly half-width
+  section_purpose: List the concrete benefits the recommendation delivers to NatWest.
+  expected_content_type: 4 icon + short-caption items in a horizontal row
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Purple chip header ''Value Proposition for Natwest'' atop a dashed-border box;
+    4 items (First mover, Easy new customer acquisition, Extremely low costs due
+    to digital, International Presence), each a black-outline icon over an underlined
+    2-line caption -- matches blk.icon-label-list.001''s horizontal icon-tile-row
+    variant.'
+- section_id: sec-survey-findings
+  section_name: Survey Findings
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: bottom-right, roughly half-width
+  section_purpose: Back the recommendation with market-research evidence of latent
+    demand.
+  expected_content_type: paragraph + radar/spider chart + legend
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Contains a 4-axis radar/spider chart (grey concentric rings, 0-30% scale) comparing
+    ''willingness to invest traditionally'' vs. ''willingness to invest with NatWest''s
+    new platform'' with a 2-line text legend -- an unusual chart type for this corpus,
+    worth tracking in chart_treatments.'
+- section_id: sec-footer
+  section_name: Footer logo and page number
+  section_archetype: logo-strip
+  parent_slide_archetype: recommendation
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent deck branding and pagination.
+  expected_content_type: small logo + page number badge
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Solid dark-purple footer bar with white NatWest logo bottom-left and a blush
+    page-number chip (''2'') bottom-right -- likely repeats on every content slide;
+    confirm across remaining pages before treating as deck chrome.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band (pink): slide title + decorative dashed lines; two full-width
+    dashed-border claim rows (Objective, Recommendation); large bordered center
+    zone: two stacked customer-journey diagrams with bullet annotations; bottom
+    row split into two dashed-border boxes (Value Proposition left, Survey Findings
+    right); bottom strip: purple footer bar with logo + page number.'
+  reading_flow: 'title -> Objective claim -> Recommendation claim -> traditional
+    journey (top row) -> new journey (bottom row) -> value proposition / survey
+    findings (side by side) -> footer.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'deep purple #4B2E5B (chips, footer, journey-node fills)'
+  - 'blush pink #FCE9E9 (title band, dashed-box fills, page-number chip)'
+  - 'white #FFFFFF (card backgrounds, node icon linework)'
+  - 'NatWest red #C8102E (footer logo accent)'
+  - 'grey #808080 (radar chart gridlines, muted line-icon strokes)'
+  font_tendencies: 'Bold sans-serif for title and chip labels; regular sans-serif
+    body text; underlined sub-headings mark diagram-group titles; selective inline
+    bold for emphasis words (e.g. ''foreign'', ''Habite'').'
+  spacing_rhythm: 'Very tight, stacked full-width rows with minimal vertical padding
+    between the two claim rows; generous internal padding inside the journey-diagram
+    box relative to the dense bottom row.'
+  icon_style: 'Two icon systems on one slide: (1) simple black-line icons prefixing
+    claim-row chips (info circle, lightbulb) and value-prop items (stamp, magnet,
+    arrow, globe); (2) filled purple circular badges with white line-icons for
+    journey-diagram nodes -- consistent size, one per step.'
+  chart_treatments: 'One radar/spider chart (4-axis, percentage scale, two overlaid
+    series) -- first chart observed in this deck.'
+candidate_block_schemas:
+- 'Chip + full-sentence claim row (Objective/Recommendation): matches blk.section-header-chip.001
+  for the chip itself; linked above.'
+- 'Icon+caption 4-item horizontal list (Value Proposition): matches blk.icon-label-list.001;
+  linked above.'
+- 'Circular icon-node customer-journey flow: N filled-circle icon badges connected
+  by a horizontal axis line, one label per node, with an optional accept/reject
+  branch arrow pair at a decision node. Not a match for any existing block (distinct
+  from icon-label-list -- nodes sit ON a connecting axis line implying sequence/flow,
+  not a parallel tile grid; distinct from chevron-nav-strip -- this is body content,
+  not deck navigation). Two parallel instances (traditional vs. new journey) appear
+  stacked on this slide. Worth watching for repetition before proposing a new block
+  ID.'
+family_hints:
+- 'Purple + blush duo-tone palette continues from the p001 title slide.'
+- 'Dashed-border rounded rectangles are the recurring grouping/container convention
+  (claim rows, value-prop box, survey-findings box) -- likely a family-wide trait.'
+- 'Filled-circle icon-badge system for process/journey nodes is a distinctive family
+  signature, separate from the outline icons used for value-prop captions.'
+- 'Footer bar (logo bottom-left, page number bottom-right) recurs -- check for deck-wide
+  consistency.'
+quality_flags: []

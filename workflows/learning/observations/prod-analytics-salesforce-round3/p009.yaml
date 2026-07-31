@@ -1,0 +1,90 @@
+observation_id: obs.prod-analytics-salesforce-round3.p009
+source_id: src.prod-analytics-salesforce-round3
+page: 9
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Verified against the render as requested. Four sequential iPhone-frame mockups of the ''Dr. Astro'' chat agent depict an appointment-booking flow (offer to book -> list of time options -> user selects a slot -> confirmation + reminder lock-screen), each frame captioned with the user''s action and linked by bold directional arrows. This is a clean, unambiguous instance of the canonical ui-wireframe pattern (device chrome, screen-by-screen flow, captions tied to screens rather than to an argument) shared with the adjacent p008 slide. Confidence raised from pass-1''s 0.75 now that render inspection confirms no ambiguity.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Wireframes title + framing subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: top-band
+    section_purpose: 'States the slide topic and frames the mockup row below as a post-implementation interaction preview'
+    expected_content_type: 'short bold title + one-sentence descriptive subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Salesforce cloud logo sits top-right of this band; treated as decoration attached to the title, not its own section'
+  - section_id: sec-scenario-banner
+    section_name: 'Andrew''s journey for booking an appointment banner'
+    section_archetype: 'candidate:scenario-caption-banner'
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band, full-width, below slide-title'
+    section_purpose: 'Names the specific persona and task that the four device frames below dramatize'
+    expected_content_type: 'single centered phrase naming a persona and their task (e.g. ''X''s journey for Y'')'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No existing taxonomy entry fits cleanly: it is purely descriptive scene-setting (no claim, ruling out key-message-banner) and is visually distinct from the slide-title band above it. Flagging as a section-level candidate for orchestrator review.'
+      - 'Recurs verbatim in format on the adjacent wireframe slide p008 (''Andrew''s journey for care plan understanding and medicine reminders'') with only the persona task text changed -- looks like a deck-standard heading block for this section of the deck.'
+  - section_id: sec-mockup-flow
+    section_name: 'Four-frame appointment-booking mockup row'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'center-band, full-width 4-column row'
+    section_purpose: 'Walks through the appointment-booking interaction screen-by-screen inside the chat agent'
+    expected_content_type: '4 sequential phone-frame screenshots connected by directional arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed count of 4 frames observed; matches the fixed count on the sibling p008 wireframe slide'
+  - section_id: sec-step-captions
+    section_name: 'Per-frame action captions'
+    section_archetype: implementation-step
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-band, aligned under mockup-flow'
+    section_purpose: 'Labels the user action being depicted in the screen directly above each caption'
+    expected_content_type: '1-2 line caption per frame in a rounded pill, plus a connecting arrow to the next caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-deck-nav
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: ui-wireframe
+    relative_position: footer-strip
+    section_purpose: 'Shows the slide''s position within the deck''s ten-part narrative structure'
+    expected_content_type: 'row of section-name chevrons with the current section highlighted, plus a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title + logo (full width); sub-band: full-width accent scenario banner; center-band: 4-across row of phone mockups linked by right-pointing arrows; bottom-band: 4-across row of rounded caption pills under each phone, linked by arrows; footer-strip: deck-navigation chevrons + circular page-number badge'
+  reading_flow: 'top-to-bottom (title -> scenario banner) then strict left-to-right across the 4-frame sequence, captions read in the same left-to-right order beneath the phones'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#1B9BE0 cyan slide-title'
+    - '#0B2E6B navy scenario-banner and active deck-nav chevron'
+    - '#EAF2FB pale-blue chat-bubble/caption-pill fill'
+    - '#000000 phone-frame chrome'
+    - '#FFFFFF canvas background'
+  font_tendency: 'sans-serif throughout (Salesforce Sans/Arial-like); bold cyan slide-title, regular-weight black body copy inside chat bubbles, medium-weight caption text in the pills'
+  spacing_rhythm: 'four equal-width columns with generous even gutters; consistent arrow-connector spacing between each device frame and between each caption pill'
+  icon_style: 'minimal -- only the salesforce cloud wordmark logo and small native chat-UI glyphs (mic, send) inside the mockups; no illustrative icon set on this slide'
+  chart_treatment: 'not applicable, no chart present'
+candidate_block_schemas:
+  - 'device-frame chat mockup: black rounded phone chrome + status bar + contact header (avatar initials + name + online status) + stacked chat bubbles (agent = white/light card left-aligned, user = accent-blue bubble right-aligned) + bottom message-input bar; recurs across every wireframe slide in this deck'
+  - 'rounded caption pill: light-blue rounded rectangle holding a 1-2 line action caption under each device frame, connected by bold navy arrows'
+  - 'chevron deck-navigation strip: light-blue chevron per deck section, current section rendered as a solid dark-navy chevron, terminating in a filled cyan circular page-number badge'
+family_hints:
+  - 'device-mockup treatment (black iPhone chrome, chat-bubble UI) is a strong, repeatable family signal for this deck''s ui-wireframe pages'
+  - 'full-width accent scenario-banner (dark blue gradient bar, white centered bold text) is a deck-specific heading convention seen only on wireframe/journey slides so far'
+quality_flags: []

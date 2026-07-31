@@ -1,0 +1,133 @@
+observation_id: obs.strategy-renew-relead-8-0.p010
+source_id: src.strategy-renew-relead-8-0
+page: 10
+slide_archetype: recommendation
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: "Sustainable Growth Strategy 1 – Long Term" title with a claim subtitle on green-hydrogen revenue diversification, an icon-illustrated process-flow design concept, key benefits, downstream markets, a geographic location map, and a biodiversity callout — a recommendation slide heavy on illustrative supporting detail. Unchanged from pass-1; two coarse labels refined (Key Benefits from a singleton "insight-card" read to supporting-rationale; Downstream Markets to evidence-block) and the location map linked to blk.pin-marker-map.001, a strong structural match.'
+sections:
+  - section_id: sec-title
+    section_name: 'Sustainable Growth Strategy 1 title'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Name the strategy and its time horizon.'
+    expected_content_type: 'short topic label'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message
+    section_name: 'H2 revenue-diversification claim subtitle'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width, below title)'
+    section_purpose: 'State the so-what: green hydrogen demand is rising and electrolysers/storage can diversify ReNew''s revenue.'
+    expected_content_type: 'one-line claim sentence with a footnote marker'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-design-concept-diagram
+    section_name: 'Design Concept process flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left two-thirds (middle)'
+    section_purpose: 'Show how offshore hybrid farms, the grid, electrolysers, H2 storage, and downstream markets interconnect, including a feedback loop where stored H2 firms up the hybrid farms.'
+    expected_content_type: 'illustrative flat-icon nodes (farms, grid tower, electrolyser, storage tanks, factory) joined by labeled directional arrows, including one closing feedback arrow'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Contains a genuine closed feedback loop (H2 Storage -> Off-shore Hybrid Farms) making the underlying logic cyclical, but the visual form is an icon-and-arrow flow diagram, not arc segments around a hub — considered and rejected blk.flywheel-diagram.001 as a link on anatomy grounds (that block requires curved-arrow segments arranged in a circle); recorded instead as a candidate icon-flow diagram with no current library match.'
+  - section_id: sec-design-concept-annotations
+    section_name: 'Enabling-condition callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: recommendation
+    relative_position: 'left two-thirds (embedded within the diagram)'
+    section_purpose: 'Flag two enabling conditions (Dholera manufacturing reuse, faster transmission rollout) the design concept depends on.'
+    expected_content_type: '2 red dashed-border text boxes layered inside the process-flow diagram'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-benefits
+    section_name: 'Key Benefits'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Explain why the design concept is strategically attractive (bid strength, new revenue, non-carbon-intensive H2, de-risked land acquisition).'
+    expected_content_type: 'single dashed-border box, 4 bullet items'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single lone bulleted box, not a repeated card group — refined from pass-1''s "insight-card" coarse label (that archetype''s taxonomy definition expects usually-repeated groups) to supporting-rationale.'
+  - section_id: sec-downstream-markets
+    section_name: 'Downstream markets'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third (middle)'
+    section_purpose: 'Ground the revenue-diversification claim in specific downstream-market facts for the hydrogen produced.'
+    expected_content_type: 'icon + dashed-border box with 4 bullet items (ammonia, refineries, steel feedstock, mobility)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-location-map
+    section_name: 'Location = Potential + H2 Downstream + Grid map'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Justify the specific Gulf of Khambhat site by overlaying identified wind zones with nearby downstream-market and grid anchors.'
+    expected_content_type: 'satellite/map image with colored zone-outline overlays (Zone A-F), location tags (Vadodara, Dholera Manuf., RIL Jamnagar, BPCL/IOCL, Taloja MH), and a color-coded zone legend'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+    section_specific_rules:
+      - 'Strong structural match to blk.pin-marker-map.001: geographic base image + colored category markers + swatch legend + labeled location tags standing in for the block''s numbered-location index.'
+  - section_id: sec-biodiversity
+    section_name: 'Proactive Sustainability & Biodiversity Initiatives'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left'
+    section_purpose: 'Add a sustainability/biodiversity commitment (IoT monitoring, Biorock artificial reefs) to the offshore design concept.'
+    expected_content_type: 'solid-color label box + icon, beside a dashed-border paragraph with inline bold emphasis'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A singleton instance of the insight-card pattern (icon + heading chip + short text) rather than a repeated grid — not linked to blk.insight-card.001, which documents a "lone card reads as a callout instead" caution for exactly this case.'
+  - section_id: sec-source-footnote
+    section_name: 'Footnotes and annex cross-reference'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Cite the two footnoted claims and point to backup annexures for supporting financial/demand detail.'
+    expected_content_type: 'one line: 2 numbered hyperlinked source citations + an inline "Refer to Annexures for..." cross-reference'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Blends a source-footnote-strip (numbered citations) with an inline annex-reference-tag function ("Refer to Annexures...") in one text run — kept as a single section since both live in the same one-line strip, not split into a separate corner tag.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top-left title + full-width claim subtitle; left two-thirds = bordered "Design Concept" process-flow diagram with 2 embedded red-dashed callouts; right third stacks Key Benefits, Downstream Markets, and the Location map (each under its own dark-green banner); bottom-left = biodiversity callout box; full-width footnote/annex-reference line at the very bottom (no decorative footer bar visible on this slide).'
+  reading_flow: 'Title -> claim subtitle -> Design Concept diagram (left, generation-to-storage-to-market flow with feedback loop) in parallel with the right-column stack (Key Benefits -> Downstream Markets -> Location map) -> biodiversity callout -> footnote strip.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (section banners)' }
+    - { hex: '#E53935', name: 'red (enabling-condition dashed callouts)' }
+    - { hex: '#1F6FB2', name: 'blue (map water, transmission-flow arrows)' }
+    - { hex: '#F5A623', name: 'gold/amber (H2 storage tank fill, one map zone)' }
+    - { hex: '#FFFFFF', name: 'canvas/card background' }
+  font_tendencies: 'Sans-serif throughout; italic used for the arrow-flow labels inside the process diagram (e.g. "Renewable electricity generated"), consistent with the deck''s italic-for-explanatory-annotation convention; bold inline emphasis within bullet lists and the biodiversity paragraph.'
+  spacing_rhythm: 'Open, illustrative diagram canvas on the left (generous whitespace between icon nodes) contrasts with the tightly stacked right-column banners — a deliberate density split within one slide.'
+  icon_style: 'Flat, colorful isometric-style pictograms (offshore turbines, transmission tower + solar panel, electrolyser stack, H2 storage tanks, factory, ammonia pour icon, coral+fish) — a distinctly more illustrative icon register than the flatter two-tone corporate icon set used on the exec-summary/diagnosis dashboard pages (p002/p003/p005).'
+  chart_treatments: 'No conventional charts; the location map is the only geo/data visualization, using colored zone-outline overlays rather than plotted marks.'
+candidate_block_schemas:
+  - 'Icon-illustrated process-flow diagram with directional labeled arrows and one closing feedback loop (offshore farm -> electrolyser -> storage -> back to farm) — content is genuinely cyclical but the visual form (network of icons, not arcs around a hub) does not match blk.flywheel-diagram.001''s anatomy; a distinct diagram type if it recurs.'
+family_hints:
+  - 'First appearance of an illustrative/isometric icon style in this deck, distinct from the flatter corporate icon set on the dashboard-style pages — likely marks a family shift for the "long-term strategy deep-dive" slides versus the executive-summary/diagnosis dashboards.'
+  - 'Real geographic map with colored zone overlays (Gulf of Khambhat) is the clearest blk.pin-marker-map.001 corpus match seen in this deck so far.'
+quality_flags: []

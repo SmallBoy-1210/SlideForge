@@ -1,0 +1,86 @@
+observation_id: obs.strategy-lodha.p005
+source_id: src.strategy-lodha
+page: 5
+slide_archetype: financial-projection
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.9
+  rationale: 'P&L Summary slide with top-level financial projections: Total Revenue
+    (563.8 Cr), Total Cost (414.2 Cr), Total Profit (149.5 Cr). Detailed P&L unit
+    economics table, cashflow line chart across 4 years, and land distribution percentage
+    breakdown. Shows revenue/cost forecasts and profit model. Render-verified by
+    Sonnet pass-2: no disagreement; coarse_sections mislabeled the land-distribution
+    table as framework-diagram-zone -- corrected to evidence-block below.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with P&L SUMMARY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-stat-trio
+    section_name: 'Total Revenue / Cost / Profit'
+    section_archetype: stat-cluster
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (3 boxes spanning full width)'
+    section_purpose: 'State the three headline P&L figures for the whole project.'
+    expected_content_type: '3 dashed-border boxes, each a label + one bold currency value'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Dashed rectangular boxes with label-left/value-right layout -- not the ring/circle stat-badge treatment used elsewhere in the corpus; no block match forced.'
+  - section_id: sec-pl-table
+    section_name: 'P&L Details per Unit'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'middle-left'
+    section_purpose: 'Break down cost, revenue, profit per unit and profit margin for each of the 4 product types.'
+    expected_content_type: '5-row x 4-column data table'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-cashflow-chart
+    section_name: 'Cashflows chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'middle-left (lower)'
+    section_purpose: 'Show how cost, revenue, and net cashflow move across the 4-year development period.'
+    expected_content_type: '3-series line chart, Year 1-4 x-axis'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-land-distribution-table
+    section_name: 'Project Land Distribution'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'middle-right'
+    section_purpose: 'Show the 75-acre land-use split by category in both acres and square feet.'
+    expected_content_type: '6-row x 2-column data table'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip. Below it, 3 dashed stat boxes spanning the full width (Total Revenue / Total Cost / Total Profit). Middle band: left = P&L Details per Unit table; center-left = Cashflows line chart; right = Project Land Distribution table.'
+  reading_flow: 'Stat trio read first as the headline, then left-to-right through the supporting unit-economics table, cashflow chart, and land-distribution table.'
+  density: moderate
+token_readings:
+  dominant_colors: ['#A9822E gold table headers', '#F4F1EA cream/pale-gold row banding', '#1A1A1A charcoal text', '#C9962E gold dashed stat-box borders']
+  fonts: 'Bold sans-serif for stat values and table headers; regular sans-serif for table body figures.'
+  spacing_rhythm: 'Even 3-column grid in the middle band; consistent row height in both tables.'
+  icon_style: 'None -- purely tabular/chart page.'
+  chart_treatments: 'One 3-series line chart (Cost/Revenue/Net Cashflow) in muted gold-and-tan palette, no 3D effects, native-table formatting elsewhere.'
+candidate_block_schemas:
+  - 'Dashed rectangular label+value stat box (not a ring) -- appears again in a similar plain form on other financial pages of this deck; worth tracking as a possible distinct "plain-stat-box" block if it recurs across the corpus.'
+family_hints: []
+quality_flags: []

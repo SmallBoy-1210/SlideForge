@@ -1,0 +1,85 @@
+observation_id: obs.strategy-lucknownawabs-iimlucknow-cr22-2.p001
+source_id: src.strategy-lucknownawabs-iimlucknow-cr22-2
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Render-verified: textbook title slide — full-bleed light-grey gradient
+    background, centered Asian Paints "Chain Reaction" competition lockup, "IGNITING
+    INNOVATION" letter-spaced kicker, team name "Lucknow Nawabs (IIM Lucknow)" with three
+    member names, and a purely decorative network-mesh/growth-illustration hero graphic.
+    Sparse content, no body argument, no data claims — pass-1''s classification and
+    confidence stand unchanged.'
+sections:
+- section_id: sec-logo-lockup
+  section_name: 'Asian Paints Chain Reaction competition logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: top-center
+  section_purpose: 'Brand the deck with the competition/sponsor identity.'
+  expected_content_type: 'combined Asian Paints + "Chain Reaction" wordmark lockup image'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Both marks are fused into one centered lockup rather than opposite top corners, so blk.dual-logo-header.001 (corner-pair anatomy) is not a fit; withheld rather than forced.'
+- section_id: sec-title-block
+  section_name: 'Case tagline and team/case title'
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: center
+  section_purpose: 'State the competition tagline and identify the submitting team and institution.'
+  expected_content_type: 'letter-spaced kicker line ("IGNITING INNOVATION") + bold 2-line team/institution name'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.split-band-bookend.001
+  section_specific_rules:
+  - 'Full-bleed decorated background + large display title + logo lockup + team credits matches the split-band-bookend master-template anatomy closely, even though the "split-band" color-block treatment itself is here replaced by a light gradient — linked as the display-title slot of that template.'
+- section_id: sec-team-credits
+  section_name: 'Team member names'
+  section_archetype: team-attribution
+  parent_slide_archetype: title
+  relative_position: center-lower
+  section_purpose: 'Credit the three submitting team members by name.'
+  expected_content_type: '3 stacked plain-text names, no portraits'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules: []
+- section_id: sec-hero-visual
+  section_name: 'Growth/network decorative illustration'
+  section_archetype: hero-visual
+  parent_slide_archetype: title
+  relative_position: bottom-right
+  section_purpose: 'Set an innovation/growth tone decoratively without carrying data or labels.'
+  expected_content_type: 'stock-style illustration: rising bar/line chart dissolving into a network-mesh funnel shape, plus a separate mesh pattern along the bottom-left edge'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'No tier labels, stage names, or figures anywhere in the graphic — purely decorative, so it is recorded as hero-visual and NOT linked to blk.funnel-diagram.001 despite the funnel-like silhouette; that block requires labeled, data-bearing tiers.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-center: sponsor/competition logo lockup | upper-center: kicker tagline | center: team/case title | center-lower: team member names | bottom-right: decorative rising-chart-into-funnel network illustration | bottom-left: decorative network mesh pattern | full-bleed light-grey gradient background'
+  reading_flow: 'top-center logo -> kicker -> team/case title -> team names, with the bottom-right hero illustration as a secondary decorative focal point'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#F2F2F5 (light grey gradient background)'
+  - '#E8622C (Asian Paints/"Chain Reaction" orange wordmark accent)'
+  - '#4B2E83 (purple wordmark accent)'
+  - '#1A1A1A (black bold title text)'
+  - '#C1611A (burnt-orange team-credit text)'
+  - 'multi-hue network mesh nodes (blue/green/red/purple) in the decorative illustrations'
+  font_tendencies: 'Sans-serif throughout; bold black for the team/case title, medium-weight burnt-orange for credits, light letter-spaced tracking for the kicker line.'
+  spacing_rhythm: 'Generous whitespace, vertically centered content stack — sparse title-slide rhythm, a clear contrast to the very-dense JSW-Challenge deck.'
+  icon_style: 'No functional icons; the only graphic elements are decorative stock-style network/chart illustrations, not denotative pictograms.'
+  chart_treatments: 'Bar/line chart forms appear only as decoration inside the hero illustration — no axes, labels, or real data values, so not a genuine chart-zone.'
+candidate_block_schemas:
+- 'Decorative "growth chart dissolving into network mesh" hero illustration — stock-asset style, no labels; recorded as a hero-visual instance, not proposed as a new structural block since it carries no repeatable content slots.'
+family_hints:
+- 'Light neutral-gradient full-bleed background with a single fused sponsor+competition logo lockup and burnt-orange credit text is a distinct, cleaner title-slide family from the JSW-Challenge deck''s dense red/navy corporate register.'
+quality_flags: []

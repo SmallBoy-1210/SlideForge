@@ -1,0 +1,84 @@
+observation_id: obs.finance-hdfc-life-aspire.p006
+source_id: src.finance-hdfc-life-aspire
+page: 6
+slide_archetype: process
+classification:
+  confidence: 0.93
+  classified_by: sonnet-pass2
+  rationale: 'Visual check confirms pass-1: the slide is built around two sequential flow diagrams (buying process with customer/company swimlanes; claims decision process with an approve/deny branch), each paired with a linked pain-point callout list. This is a mechanism explanation, not a plan with owners/dates, matching process over implementation.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Process flow and pain point analysis header'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-left'
+    section_purpose: 'Labels the slide as covering both the process mechanics and the pain points within it.'
+    expected_content_type: 'bold blue header text with HDFC Life logo top-right'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-top-process-flow
+    section_name: 'Buying life insurance flow'
+    section_archetype: workstream-lane
+    parent_slide_archetype: process
+    relative_position: 'top-two-thirds, left ~65%'
+    section_purpose: 'Traces the end-to-end policy-purchase process across customer and company actions.'
+    expected_content_type: 'three labeled vertical swimlanes (Customer Action / Company Action / Customer Action) each holding 2-3 connected process-step boxes, oval start/actor nodes, directional arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Swimlane labels are oriented vertically along each lane rather than as row headers - a variant of the standard workstream-lane pattern worth noting for the section library.'
+  - section_id: sec-bottom-process-flow
+    section_name: 'Claims decision flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'bottom-third, left ~65%'
+    section_purpose: 'Shows how a claim proceeds to either payout or denial depending on the insurer''s decision.'
+    expected_content_type: 'diamond decision node (Insurance Company Response) branching into an ''Approved'' path (thumbs-up) and a ''Denial'' path (thumbs-down), each with parallel notification/document/decision boxes converging on a rounded outcome node'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-pain-points-top
+    section_name: 'Key highlighted pain points (buying)'
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: 'right column, upper'
+    section_purpose: 'Attaches researched customer/company pain points to specific stages of the buying-flow diagram.'
+    expected_content_type: 'bordered panel, header bar, 7 bold-lead-in bullets, connected to the flow diagram via a dotted arrow'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-pain-points-bottom
+    section_name: 'Key highlighted pain points (claims)'
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: 'right column, lower'
+    section_purpose: 'Attaches researched pain points to the claims-decision flow below it.'
+    expected_content_type: 'bordered panel, no separate header (continuation of the same panel style), 6 bold-lead-in bullets, connected via a dotted arrow'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title + logo; body split into a left ~65% area stacked with two flowcharts (buying process above, claims-decision branch below, separated by a dashed horizontal rule) and a right ~35% column holding two stacked pain-point panels linked to the flows via dotted arrows.'
+  reading_flow: 'Left-to-right and top-to-bottom through the buying-process swimlanes, then down to the claims-decision branch, with the eye pulled right at each stage to the corresponding pain-point callouts via the dotted connector arrows.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (header, swimlane fill, process boxes)'
+    - '#0D2E4E (dark navy pain-points header bar)'
+    - '#DCEEF9 (light-blue pain-points panel background)'
+    - '#2ECC71 / #C0392B (thumbs-up green / thumbs-down red accent icons)'
+  fonts: 'Sans-serif; bold black process-box labels with regular-weight descriptive sub-text; bold lead-in phrases in the pain-point bullets, consistent with the deck-wide bullet convention.'
+  spacing: 'Rigid grid of rectangular process boxes connected by straight arrows; vertical swimlane bands are shaded a consistent blue with white lane-label text running vertically.'
+  icon_style: 'Minimal icon use - mostly a document icon, oval actor labels (''A''/''B''), and green thumbs-up/red thumbs-down glyphs marking the branch outcome.'
+  chart_treatment: 'No charts; entirely box-and-arrow flowchart diagrams with a decision-diamond branch.'
+candidate_block_schemas:
+  - 'Vertical swimlane band (shaded color fill, vertical lane-label text) with connected process-step boxes - core building block of sec-top-process-flow.'
+  - 'Decision-diamond branching into two parallel outcome paths (approve/deny), each with matching box sequences - reusable ''branching process'' block.'
+  - 'Dotted connector arrow linking a diagram to an external callout panel, distinct from the direct-overlay annotation bubbles seen on p2/p4/p7.'
+family_hints:
+  - 'This slide is the first to use dotted connector arrows (rather than overlay bubbles) to link a diagram to its annotation - a second annotation-layer sub-style worth tracking alongside the speech-bubble style.'
+  - 'Dark-navy header-bar-on-light-blue-panel treatment for the pain-points list matches the styling of the ''KEY FACTS'' and quadrant-header boxes elsewhere in the deck.'
+quality_flags: []

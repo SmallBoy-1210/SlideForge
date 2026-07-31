@@ -1,0 +1,77 @@
+observation_id: 'obs.strategy-accenture-b-school-challenge-2023.p001'
+source_id: 'src.strategy-accenture-b-school-challenge-2023'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.96
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: unambiguous deck opener. Signals: sparse main content, competition branding (Accenture B-School Challenge Season 8) top-left, large case-title display text over a full-bleed blurred hero photograph, and a bottom footer band with 4 team-member headshots, names, phone numbers and emails under the team/institution line "Seasoned Scrummers - IIM Lucknow". Textbook title-slide composition; pass-1 classification and confidence confirmed.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Case title display'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left kicker plus center-left title panel'
+    section_purpose: 'State the competition/season kicker and the full case title the team is presenting'
+    expected_content_type: 'small bold kicker line ("Accenture B-School Challenge / Season 8") above a large multi-line case title ("Reimagining Chemical Industry: Strategies for a Changing World") set in white on a solid dark-purple overlay panel, with team name/institution line beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Thematic hero photograph'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-right (full-height, roughly two-thirds canvas width)'
+    section_purpose: 'Set an abstract technology/transformation tone rather than carry data or labels'
+    expected_content_type: 'large blurred photographic image of a hand touching a glowing digital surface, no text or labels'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-brand-mark'
+    section_name: 'Accenture brand mark'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-left corner'
+    section_purpose: 'Carry the sponsoring organization''s brand mark on the deck opener'
+    expected_content_type: 'single small white ">" Accenture logo glyph, no other logos present'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-credits'
+    section_name: 'Team member credit strip'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-band (full-width footer)'
+    section_purpose: 'Identify the submitting team members and their contact details'
+    expected_content_type: '4 circular headshot photos in a row, each with name, phone number, and email beneath, on a solid magenta footer band'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Team name + institution line ("TEAM Seasoned Scrummers - IIM Lucknow") sits inline above the photo row rather than as a separate header block'
+      - 'Exactly 4 members photographed here; count should track actual team roster rather than a fixed design constant'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: competition/season kicker text | center-left: dark-purple case-title overlay panel on top of hero photo | center-right: full-bleed blurred hero photograph | bottom-left: Accenture arrow brand mark | bottom-band: magenta footer strip with team name and 4 member headshot+contact cards'
+  reading_flow: 'top-left kicker -> center-left case title -> hero visual (background, read passively) -> bottom footer team credits left-to-right'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#6A1B9A', name: 'deep purple', usage: 'top gradient background and title overlay panel' }
+    - { hex: '#F0653C', name: 'warm orange', usage: 'lower-left corner gradient' }
+    - { hex: '#C2185C', name: 'magenta', usage: 'bottom footer band background' }
+    - { hex: '#1B2A4A', name: 'dark navy-blue', usage: 'hero photograph base tones' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'all title, kicker, and footer text' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'high — bold kicker and case-title display type vs. regular-weight footer contact details'
+  spacing_rhythm: 'generous negative space around the title panel and hero image; tight, evenly gridded footer row for team credits'
+  icon_style: 'single flat white Accenture arrow glyph; no other icons on this slide'
+  chart_treatments: 'none — purely photographic/typographic slide'
+candidate_block_schemas:
+  - 'title overlay panel: solid dark-purple rounded rectangle holding multi-line case title, positioned lower-left third over a full-bleed hero photo'
+  - 'team-credit footer strip: circular headshot + name + phone + email, evenly spaced across a solid-color bottom band'
+family_hints:
+  - 'full-bleed photographic hero + solid-color title overlay panel + footer team-credit strip closely matches the corpus split-band-bookend template pattern (blk.split-band-bookend.001), though this deck has not yet shown a matching divider/closer reuse of the same master'
+  - 'orange-to-magenta corner gradient plus deep purple title panel is a distinct palette signature for this deck, unlike any single dominant chrome hue seen elsewhere so far'
+quality_flags: []

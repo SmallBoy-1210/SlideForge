@@ -1,0 +1,82 @@
+observation_id: obs.others-rb-global-challenge.p019
+source_id: src.others-rb-global-challenge
+page: 19
+slide_archetype: appendix
+classification:
+  primary: appendix
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1: ''APPENDIX - II'' banner over dense refill-revenue-by-segment workings is genuine backup detail, matching appendix per the divider-vs-appendix ruling (this is dense material, not a bare divider card).'
+sections:
+- section_id: sec-title
+  section_name: 'Appendix banner and topic subheading'
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: top-band
+  section_purpose: 'Marks the page as backup material (Appendix II) and names the specific topic (additional refill revenue) covered below.'
+  expected_content_type: 'banner label + secondary topic subheading'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged the ''ADDITIONAL REVENUE THROUGH SALE OF REFILLS'' subheading key-message-banner; it is a plain topic label naming the table below, not a claim sentence -- folded into this title zone as a second tier, per defect (c), consistent with p018.'
+  - 'Same two-tier header chrome as p018/p020: full-width gradient ''APPENDIX - II'' banner + centered bold pink topic subheading.'
+- section_id: sec-refill-revenue-table
+  section_name: 'Refill revenue by institution segment table'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: center-left-two-thirds
+  section_purpose: 'Works out additional refill revenue per institution segment (offices, hospitals, schools, malls/hotels, domestic households) from usage-frequency assumptions to a per-segment revenue figure.'
+  expected_content_type: '5-column x 6-row data table (segments x usage/revenue metrics)'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this chart-zone; it is a plain workings table with no axes or plotted marks -- reclassified evidence-block per defect (d).'
+  - 'Magenta header row and left label column, alternating light-pink row banding, bold final ''Revenue ($ Mn)'' row -- identical visual convention to p018''s financial table.'
+- section_id: sec-financial-viability
+  section_name: 'Financial viability bottom-line statement'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: appendix
+  relative_position: bottom-left-strip
+  section_purpose: 'States the condensed bottom-line conclusion (free cash flow capacity) justifying that RB can fund the ProtecDoor initiative.'
+  expected_content_type: 'boxed 2-3 sentence conclusion with 2 embedded figures'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Not present in pass-1''s coarse_sections at all -- added on extraction. Dashed magenta rounded-rect box, bold ''FINANCIAL VIABILITY:'' lead-in followed by prose citing 87% free-cash-flow ratio and GBP 2,145 Mn free cash flow -- boxed, bottom-placed, summary phrasing matches executive-takeaway signals directly.'
+- section_id: sec-key-metrics
+  section_name: 'Refill assumption key metrics'
+  section_archetype: insight-card
+  parent_slide_archetype: appendix
+  relative_position: right-third
+  section_purpose: 'States the per-unit assumptions (refill size, cost, reuse rate) feeding the revenue table to its left.'
+  expected_content_type: '3-line dashed card, one bolded key figure'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.insight-card.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this stat-cluster; the values are plain-weight text with only the ''50%'' figure bolded, inside a dashed-border card with a bold ''KEY METRICS:'' heading -- matches blk.insight-card.001''s dashed-emphasis variant, not stat-cluster''s oversized-numeral signal -- reclassified insight-card.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: two-tier appendix banner + subheading | center-left: 5-segment revenue table | bottom-left: financial-viability takeaway box | right: key-metrics insight card'
+  reading_flow: 'top-to-bottom banner then table, viability box read last at bottom-left, metrics card as a side reference on the right'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#C2136E (banner, table header row)', '#4B2A6E (purple banner)', '#F3D9EB (light-pink alternating row fill)', '#1F1F1F (body text)', '#FFFFFF (background)']
+  fonts: 'sans-serif throughout; bold white table headers and bold subtotal row, regular weight data rows and card prose'
+  spacing_rhythm: 'very dense table, two dashed-border boxes provide the only visual breathing room on the page'
+  icon_style: 'none'
+  chart_treatment: 'none -- table and prose only'
+  logo_treatment: 'rb swoosh logo top-right; Global Challenge 2020 footer lockup bottom-right, consistent with the rest of the deck'
+candidate_block_schemas: []
+family_hints:
+- 'Same two-tier appendix banner chrome and table styling as p018 -- confirms a consistent appendix-register template (banner + subheading + dense table + optional dashed side/bottom cards) reused across all 3 appendix pages in this batch.'
+- 'Dashed-border insight-card device (blk.insight-card.001) recurs a third time in this deck (p016 Key Metrics, p019 Key Metrics, p019 Financial Viability) -- strong within-deck corroboration.'
+quality_flags:
+- high-density

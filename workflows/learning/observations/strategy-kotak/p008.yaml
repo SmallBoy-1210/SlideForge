@@ -1,0 +1,187 @@
+observation_id: obs.strategy-kotak.p008
+source_id: src.strategy-kotak
+page: 8
+slide_archetype: solution-overview
+classification:
+  confidence: 0.76
+  classified_by: sonnet-pass2
+  secondary_archetype: org-structure
+  rationale: 'Resolving pass-1''s 0.65 escalation. Verified against render: the slide
+    names and personifies a specific solution — the ''Gen-AI Copilot'', introduced
+    with its own persona (''Kiran'', MBTI-typed, described as a friendly trusted aide)
+    — and visualizes it via a governance-principles wheel, a risk/value usage cube,
+    and supporting KPIs. This is a big-idea solution pitch: naming a product/persona
+    and giving it a pillar structure (hub-spoke implementation model, governance wheel,
+    GANDALF design principles) squarely matches solution-overview''s definition. The
+    hub-and-spoke diagram is labeled ''Implementation'' but shows a static org/reporting
+    structure (hub + spokes + gray-area ownership), not a phased rollout with dates
+    or owners-over-time, so it reads as org-structure evidence rather than a genuine
+    implementation archetype — recorded as secondary rather than displacing the primary.
+    No 50/50 tie: the Kiran persona and copilot framing dominate 2 of 3 columns, clearing
+    the 0.70 escalation threshold.'
+sections:
+- section_id: sec-key-message
+  section_name: AI governance strategy claim line
+  section_archetype: key-message-banner
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: Names the AI governance/literacy strategy that powers the Gen-AI
+    Copilot solution.
+  expected_content_type: one claim sentence
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-hub-spoke
+  section_name: Hub & spoke AI implementation model
+  section_archetype: candidate:org-model-diagram
+  parent_slide_archetype: solution-overview
+  relative_position: left-third (upper)
+  section_purpose: 'Depicts the governance reporting structure: a central Hub (Chief
+    AI Officer group) with Business-Unit/Regional spokes and a ''gray area'' of shared
+    ownership.'
+  expected_content_type: center circle (Hub) + surrounding circles (Spoke/BU/RO) connected
+    by lines, with 2 annotation callouts
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Not a match for any of the 5 parametric diagram blocks — no tapering tiers, no
+    2-axis grid, no root/branch tree, and no reinforcing-cycle arrows (this is static
+    org topology, not a cycle) — proposing candidate:org-model-diagram for future
+    library consideration rather than forcing a fit.
+- section_id: sec-risk-cube
+  section_name: Business value vs risk usage matrix
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: left-third (lower)
+  section_purpose: Classifies Gen-AI usage into 4 policy zones (general governance,
+    restricted/experimental, blocked, strict-policy) plotted against Business Value
+    and Risk axes.
+  expected_content_type: isometric 3D cube with 4 colored quadrant faces + 2 axis
+    labels
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.two-by-two-matrix.001
+  section_specific_rules:
+  - Genuine 2-axis (Business Value x Risk) quadrant classification with 4 distinct
+    named zones — real corpus evidence for the previously zero-evidence blk.two-by-two-matrix.001,
+    rendered as an isometric cube rather than a flat quadrant grid; flag for orchestrator
+    as the block's first corroborating occurrence.
+- section_id: sec-governance-wheel
+  section_name: Responsible Gen-AI governance wheel
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: center
+  section_purpose: Shows the 6 governance pillars (business resilience, identity/access,
+    people/culture, key process, AI design/security, security operations) around a
+    central 'Responsible Gen-AI' hub, ringed by 8 ethical principles (privacy, explainability,
+    transparency, sustainability, accountability, governance, fairness, reliability,
+    risk appetite).
+  expected_content_type: central hexagon + 6 surrounding hexagons + outer ring of
+    9 labeled arc segments
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Outer ring resembles blk.flywheel-diagram.001's arc-segment anatomy but carries
+    no directional arrows or rotation implying a reinforcing cycle — these are static
+    categorical principles, not sequential/cyclical stages; not linked.
+- section_id: sec-gandalf-list
+  section_name: GANDALF design principles
+  section_archetype: supporting-rationale
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-center
+  section_purpose: Names the modern-systems design principles (design for modern systems,
+    high-performing agile teams, automate everything) plus a shift note (project-to-product,
+    change org structure).
+  expected_content_type: icon + short label, 5 items
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  section_specific_rules: []
+  section_archetype_original: icon-label-list
+- section_id: sec-persona-kiran
+  section_name: Kiran persona introduction
+  section_archetype: persona-card
+  parent_slide_archetype: solution-overview
+  relative_position: right-third (upper)
+  section_purpose: Introduces the Gen-AI copilot's persona (name, personality type,
+    tone) to make the AI assistant feel approachable.
+  expected_content_type: circular avatar illustration + descriptive paragraph + MBTI
+    callout
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-usage-treemap
+  section_name: Usage/engagement treemap
+  section_archetype: chart-zone
+  parent_slide_archetype: solution-overview
+  relative_position: right-third (center, beside persona card)
+  section_purpose: Shows a proportional breakdown (likely usage-share or sentiment
+    mix) as colored rectangles next to the Kiran persona.
+  expected_content_type: mosaic/treemap chart, unlabeled segments
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Segment labels/values were not legible on the render — recorded as chart-zone
+    on visual form alone; content meaning uncertain.
+- section_id: sec-kpi-list
+  section_name: Gen-AI copilot KPIs
+  section_archetype: stat-cluster
+  parent_slide_archetype: solution-overview
+  relative_position: right-third (lower)
+  section_purpose: Names the KPIs that will measure the copilot's performance (resolution
+    rate, CSAT, response time, containment rate, drop-off rate, intent recognition).
+  expected_content_type: 2-column grid of 6 metric-name labels (no values shown)
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Metric names only, no values populated — a KPI framework definition rather than
+    a reported-results stat-cluster.
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: key message | left-third: hub-spoke model over risk cube |
+    center: governance wheel | right-third: Kiran persona + treemap + KPI list'
+  reading_flow: top claim -> left governance structure -> center principles wheel
+    -> right persona + measurement
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#1B3A6B (navy — headers)'
+  - '#8B1A2B (dark red — ''Responsible Gen-AI'' center hexagon)'
+  - '#F2A6A6 (salmon-pink — surrounding hexagons)'
+  - '#AACBE8 (light blue — outer principles ring)'
+  - '#7B2D8E (purple accent — persona card ''Namaste'' quote text)'
+  - '#FFFFFF'
+  fonts: consistent navy-bold-header system; persona description mixes regular and
+    bold-red emphasis text as elsewhere in the deck.
+  spacing_rhythm: very tight — 3 independent diagram systems (hub-spoke, cube, wheel)
+    plus persona/chart column compete for space
+  icon_style: flat monochrome navy icons (agile runner, robot arm, gears) for GANDALF
+    list; illustrated avatar for Kiran
+  chart_treatments: isometric 3D cube (2x2-style quadrant classification), radial
+    hexagon-and-ring governance wheel, unlabeled mosaic/treemap chart
+candidate_block_schemas:
+- Hub-and-spoke org/governance topology (center hub circle + peripheral spoke circles
+  + informal 'gray area' ownership zone) — proposed as candidate:org-model-diagram;
+  not evidenced elsewhere in this batch.
+- Hexagon-cluster-in-a-ring framework (central theme hexagon + 6 pillar hexagons +
+  outer arc of ethical-principle labels) — a distinctive circular framework device
+  worth tracking as its own pattern, separate from blk.flywheel-diagram.001 since
+  it lacks directional/cyclical semantics.
+family_hints:
+- Governance/persona palette (maroon-red hexagons, salmon pillars, purple persona
+  accents) differs from the navy/red process-diagram family used on p004-007 — possible
+  distinct sub-family for AI-governance content within this deck.
+quality_flags:
+- very-dense
+- sections-uncertain
+- source-text-overlap

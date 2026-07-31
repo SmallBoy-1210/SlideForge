@@ -1,0 +1,91 @@
+observation_id: obs.strategy-ab-inbev.p012
+source_id: src.strategy-ab-inbev
+page: 12
+slide_archetype: conclusion
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.75
+  secondary_archetype: section-divider
+  rationale: 'Verified against render: yellow full-bleed canvas with a hero lightbulb photograph (hand-drawn glow rays), the "ABInBev 100+ Challenge" campaign badge, "#TogetherForASustainableFuture" hashtag, "Team Luminaries / IIM Lucknow" plain-text credit, a bold "THANK YOU" line, and a black chevron banner reading "APPENDIX" beneath it. This is a genuine two-purpose hybrid, not the bare-card case the section-divider ruling addresses: the slide carries real closer content (thank-you + team credit, matching the deck''s split-band-bookend template also seen at open/section beats) AND an explicit forward pointer into backup material. Primary purpose is the closing beat (title/team-credit content dominates the left column and the hero visual sets a "wrap-up" tone) — `conclusion`. The APPENDIX chevron is recorded as `secondary_archetype: section-divider` per the taxonomy''s own boundary rule (a bare APPENDIX card would be a pure divider; here it is one element within a closer, not the slide''s entire content). This resolves pass-1''s 0.65 flag: the ambiguity was a genuine dual-purpose slide, not a taxonomy gap, so it is recorded as a confident hybrid (primary >= 0.70 + secondary) rather than re-escalated.'
+sections:
+  - section_id: sec-hero-visual
+    section_name: 'Lightbulb hero photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: right-half
+    section_purpose: 'Set a positive, idea/innovation-themed closing tone rather than carry data or argument.'
+    expected_content_type: 'full-height decorative photograph with hand-drawn glow-ray overlay'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-challenge-badge
+    section_name: 'Campaign challenge badge'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Identify the sponsoring competition/campaign ("ABInBev 100+ Challenge") and its sustainability hashtag.'
+    expected_content_type: 'circular program badge + hashtag caption line'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-team-credit
+    section_name: 'Team and institution credit'
+    section_archetype: team-attribution
+    parent_slide_archetype: conclusion
+    relative_position: 'left-third (mid)'
+    section_purpose: 'Attribute the submission to its presenting team and institution.'
+    expected_content_type: 'plain-text team name + institution name, no portraits'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-thank-you
+    section_name: 'Thank-you display line'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'left-third (lower-mid)'
+    section_purpose: 'State the closing beat''s display text — the bookend template''s title slot repurposed as a thank-you line.'
+    expected_content_type: 'large bold display text, 2 words'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-appendix-tag
+    section_name: 'Appendix forward-pointer chevron'
+    section_archetype: annex-reference-tag
+    parent_slide_archetype: conclusion
+    relative_position: 'left-third (bottom)'
+    section_purpose: 'Signal that backup/appendix material follows immediately after this slide.'
+    expected_content_type: 'solid-fill chevron banner with bold "APPENDIX" label'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.appendix-badge.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Larger chevron-banner treatment than blk.appendix-badge.001''s corpus-default small dashed corner badge, but same forward-pointing-to-backup-material function; flagged as a new variant on that block rather than a mismatch.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'full-bleed yellow background; left third stacked top-to-bottom: campaign badge, hashtag, team/institution credit, "THANK YOU" line, APPENDIX chevron; right two-thirds: hero lightbulb photograph with drawn glow rays; top-right corner: ABInBev wordmark'
+  reading_flow: 'top-left badge downward through the stacked left-column text to the APPENDIX chevron at bottom, with the hero visual anchoring the right side throughout'
+  density: sparse
+token_readings:
+  dominant_colors:
+    background_yellow: '#F5D000'
+    text_black: '#1A1A0A'
+    badge_gold_ring: '#C9A227'
+  typography: 'Sans-serif, bold throughout; size hierarchy from small hashtag/regular text up to large bold "THANK YOU"; all-caps for badge, hashtag in mixed case, "APPENDIX" in bold caps.'
+  spacing_rhythm: 'Generous vertical whitespace between left-column stacked elements; sparse composition typical of the deck''s bookend beats.'
+  icon_style: 'Hand-drawn glow-ray marks around the lightbulb photo (illustrative, not a denotative icon); circular campaign badge functions as a logo rather than an icon.'
+  chart_treatments: 'none — no data on this slide.'
+candidate_block_schemas: []
+family_hints:
+  - 'Matches blk.split-band-bookend.001''s "one master template reused across title/divider/closer beats" pattern — same yellow full-bleed canvas and hero-visual placement style expected at this deck''s p001 title slide; only the title-slot text and forward-pointer element change.'
+  - 'APPENDIX chevron banner shares the section-header-chip grammar (solid-fill shape, bold white label) noted in blk.section-header-chip.001''s "banner-arrow shapes" variant, but its function here is forward-pointing/wayfinding rather than zone-labeling, so it stays classified against blk.appendix-badge.001 instead.'
+quality_flags:
+  - 'escalation-resolved: pass-1''s 0.65 flag reflected a genuine two-purpose hybrid (closer + divider pointer), not taxonomy ambiguity — recorded as primary conclusion (0.75) + secondary_archetype section-divider rather than re-escalating.'
+  - 'block-evidence-linked: blk.split-band-bookend.001, blk.appendix-badge.001 (new chevron-banner variant)'

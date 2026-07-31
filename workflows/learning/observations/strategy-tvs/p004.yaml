@@ -1,0 +1,105 @@
+observation_id: obs.strategy-tvs.p004
+source_id: src.strategy-tvs
+page: 4
+slide_archetype: appendix
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Appendix: titled "Appendix 1.1: Segment wise Projections of Portfolio Mix". Very dense financial projection tables showing 2022-2027 actuals and projections. First table: product/year breakdown with portfolio mix percentages (Two-Wheeler Loans, Used Car Loans, Tractor Loans, etc.). Second table: revenue projections by segment with CAGR calculations and detailed comments. Typical appendix density, clearly labeled as backup material, not main argument. Verified against render: confirmed correct — top-level archetype and rationale hold; the two content zones are native tables, not charts (see corrected sections below).'
+quality_flags:
+  - pass1-content-mismatch-corrected
+correction_note: >-
+  Pass-1 coarse_sections tagged both content zones "chart-zone" — both are native data
+  tables (no axes/bars/lines/pies anywhere on the page), corrected to `evidence-block` per
+  the taxonomy''s explicit "mini-table, sourced figures" signal. Defect type (d) — table
+  mistagged as chart-zone.
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: chart-zone'
+  - 'right: assumption-note'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'TVS Credit corporate logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: top-right
+    section_purpose: 'Brand the appendix page with the client wordmark.'
+    expected_content_type: 'single wordmark logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-title-1
+    section_name: 'Appendix 1.1 label'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Name and number the first backup exhibit (portfolio-mix projections).'
+    expected_content_type: 'single-line title on a solid-color banner'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-table-1
+    section_name: 'Segment-wise portfolio mix projections'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: upper-left
+    section_purpose: 'Provide the detailed year-by-year percentage-mix backup data supporting the main-deck portfolio-mix claim.'
+    expected_content_type: '7-product x 6-year (+1 actual) percentage table with a totals row, green header row'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-note-1
+    section_name: 'Portfolio-balance interpretation note'
+    section_archetype: assumption-note
+    parent_slide_archetype: appendix
+    relative_position: upper-right
+    section_purpose: 'Explain the strategic basis (revenue-balancing, market/risk diversification) behind the portfolio-mix numbers in the adjacent table.'
+    expected_content_type: 'short gray-boxed paragraph, serif italic-adjacent text'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-title-2
+    section_name: 'Appendix 1.2 label'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: middle-band
+    section_purpose: 'Name and number the second backup exhibit (revenue projections).'
+    expected_content_type: 'single-line title on a solid-color banner'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-table-2
+    section_name: 'Segment-wise revenue projections with CAGR and sourcing comments'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: lower-half
+    section_purpose: 'Provide the detailed year-by-year revenue backup data, growth rates, and per-row sourcing/rationale comments supporting the main-deck AUM growth claim.'
+    expected_content_type: '8-row x 6-year revenue table + CAGR column + inline italic comments/citation column'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Inline comments column carries source citations per row (e.g. "CAGR based on Crisil Research Report for NBFC") — this is embedded evidentiary sourcing, not a separate bottom-of-page source-footnote-strip.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: small logo; upper-band: "Appendix 1.1" title banner; upper-body: 7-row portfolio-mix percentage table (left) + gray interpretation note box (right); mid-band: "Appendix 1.2" title banner; lower-body: 8-row revenue table with CAGR + comments columns spanning full width.'
+  reading_flow: 'Banner 1 -> table 1 rows top-to-bottom -> side note -> banner 2 -> table 2 rows top-to-bottom, each row read left (product) to right (comment/citation).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'steel-blue title banner (Appendix 1.1), approx #1C6EA4'
+    - 'darker navy title banner (Appendix 1.2), approx #1B4F72'
+    - 'green table header row, approx #2E8B3D'
+    - 'light gray alternating row banding and note-box fill, approx #E8E8E8'
+  font_tendencies: 'Serif typeface used throughout both tables and the note box (not just the headline) — a denser, more document-like register than the sans-serif body text seen on p002/p003.'
+  spacing_rhythm: 'Tight tabular grid with alternating row shading; no whitespace buffer around tables — reduced design care consistent with the appendix archetype''s density signal.'
+  icon_style: 'None — no icons or illustration anywhere on this page.'
+  chart_treatments: 'None — both data zones are native editable tables, no chart objects; corroborates the corpus-wide preference for tables over native charts for tabular financial detail.'
+candidate_block_schemas:
+  - 'Plain financial data table with solid-color header row and alternating row shading, paired with a small gray sidebar interpretation-note box — a backup/appendix-register table pattern not covered by any existing corpus block (closest neighbor blk.colored-cell-gantt.001 is phase-shaded, not row-banded, and not linked here).'
+family_hints:
+  - 'Same navy/green accent pairing as p002''s chips and charts carries through into the appendix register — one consistent color system across body and backup content in this deck.'
+  - 'Appendix pages drop illustration/icons entirely, matching the taxonomy''s "reduced design care" signal for this archetype.'

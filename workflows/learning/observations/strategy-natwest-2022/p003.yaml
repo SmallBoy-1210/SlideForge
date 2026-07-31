@@ -1,0 +1,175 @@
+observation_id: obs.strategy-natwest-2022.p003
+source_id: src.strategy-natwest-2022
+page: 3
+slide_archetype: solution-overview
+classification:
+  primary: solution-overview
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Slide elaborates the ''Habite'' product (named
+    on p002) across seven customer segments via a pain-point severity heat-map,
+    then shows the platform''s differentiated feature set as six capabilities radiating
+    from a central AI/tech hub, backed by survey evidence and a shortlist of institution
+    types best suited to the investment need. This is the solution being visualized
+    in depth before implementation detail -- solid solution-overview fit. Note the
+    pass-1 coarse_sections mislabeled the pain-point heat-map matrix as ''stat-cluster''
+    (twice) -- corrected below to comparison-criterion-row, since it is a scored
+    row x column matrix, not headline figures. Flagging as pass1-content-mismatch-corrected.
+    Confidence nudged from 0.82 to 0.85 given the clear hub/pillar structure.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Slide title: CUSTOMER SEGMENT & PRODUCT PORTFOLIO'
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: top-band, full-width
+  section_purpose: Name the slide's dual focus -- who the segments are and what
+    the portfolio offers them.
+  expected_content_type: short bold headline
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same blush-pink band with top-right dashed diagonal decoration as p002 --
+    confirms this is deck-wide chrome, not a one-off.'
+- section_id: sec-pain-point-matrix
+  section_name: Segment pain-point severity matrix
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: solution-overview
+  relative_position: upper-half, full-width
+  section_purpose: Quantify how severely each of 8 pain points affects each of
+    7 customer segments, to justify why a differentiated portfolio is needed.
+  expected_content_type: 8 row x 7 column heat-map table, cells hold a 1-5 rank
+    plus a purple-intensity fill
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pass-1 mislabeled this zone ''stat-cluster'' twice in coarse_sections; it is
+    a scored matrix (row labels = pain points, columns = segments, ranked 1-5 fill
+    intensity), which is comparison-criterion-row, not headline stat figures. Corrected
+    (pass1-content-mismatch-corrected).'
+  - 'Column headers pair a pictogram with the segment name (Businessmen/women, Elderly
+    grandparents, Permanent Relocators, Postgrad students, Corporate Jacks, Foreign
+    Nationals, HNIs).'
+  - 'A ''Major Pain points'' bracket-callout annotation on the right edge highlights
+    the top two rows (Lack of legal advisory services, Huge Capital Requirement)
+    -- treat as an annotation-layer cue attached to this section, not its own zone.'
+  - 'Color scale appears rank-ordered within each row rather than a fixed value-to-hue
+    map -- verify before generalizing this as a reusable heat-map convention.'
+- section_id: sec-habite-differentiation
+  section_name: Habite platform differentiated offering (hub diagram)
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: lower-left, roughly two-thirds width
+  section_purpose: Show how the platform's feature set addresses the pain points
+    above, organized as capabilities radiating from a central technology hub.
+  expected_content_type: central hub icon with 6 surrounding icon nodes connected
+    by bidirectional arrows, each paired with a short explanatory sentence
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Radial hub-and-spoke layout: central circular AI/circuit-brain icon connects
+    via straight double-headed arrows to 6 surrounding circular icon nodes (ML/AI
+    support, property listing/search via Google APIs, separate owner app, legal-advisor
+    aggregation, easy onboarding terms, insurance services).'
+  - 'Not a match for any parametric diagram block: arrows are straight (not curved/cyclical,
+    so not blk.flywheel-diagram.001), structure is radial-symmetric (not tapering,
+    so not blk.funnel-diagram.001/blk.pyramid-diagram.001), and there is no root-to-branch
+    hierarchy (so not blk.issue-tree.001). Recorded as a new candidate_block_schema
+    below rather than force-matched.'
+- section_id: sec-survey-results
+  section_name: Survey results for platform services
+  section_archetype: evidence-block
+  parent_slide_archetype: solution-overview
+  relative_position: lower-right, upper portion
+  section_purpose: Provide market-research percentages backing which services the
+    platform should prioritize.
+  expected_content_type: 8-row label + percentage table, top row highlighted
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Dark purple chip header ''Survey results for services to be present in the
+    platform''; first row (Broad portfolio of products across countries, 37.93%)
+    highlighted in blue to mark it as the standout finding.'
+- section_id: sec-best-suited-institutions
+  section_name: Best-suited institution types
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: lower-right, bottom strip
+  section_purpose: Name the institution categories most relevant to fulfilling
+    the cross-border investment need.
+  expected_content_type: 3 icon + short-label items in a horizontal row
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Underlined subheading ''Best suited for such an investment/survey findings''
+    above 3 items (Own country traditional bank, Foreign banks, Govt. schemes),
+    each a black-line institution icon + short label -- matches blk.icon-label-list.001.'
+- section_id: sec-footer
+  section_name: Footer logo and page number
+  section_archetype: logo-strip
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent deck branding and pagination.
+  expected_content_type: small logo + page number badge
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Identical to p002''s footer (purple bar, NatWest logo bottom-left, blush page-number
+    chip bottom-right) -- confirms deck-wide footer chrome.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band (pink): slide title; upper-half: 8x7 pain-point heat-map matrix
+    with a callout bracket; lower-left (~65% width): bordered hub-and-spoke differentiation
+    diagram; lower-right (~35% width): survey-results table over a 3-item best-suited-institutions
+    row; bottom strip: purple footer bar.'
+  reading_flow: 'title -> pain-point matrix (top, establishes the problem across
+    segments) -> Habite hub diagram (lower-left, the solution response) -> survey
+    results + best-suited institutions (lower-right, supporting evidence) -> footer.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'deep purple #4B2E5B (chip headers, footer, dark heat-map cells)'
+  - 'mid purple/violet #8B5FBF (mid-range heat-map cells)'
+  - 'blush pink #FCE9E9 (title band, low-value heat-map cells, page-number chip)'
+  - 'light lavender-grey #D6D3E0 (neutral heat-map cells)'
+  - 'blue accent #2E75B6 (single highlighted survey-results row)'
+  font_tendencies: 'Bold sans-serif title and chip headers; regular sans-serif body
+    and table text; underlined subheadings group diagram sections (consistent with
+    p002).'
+  spacing_rhythm: 'Dense grid table with thin cell padding in the pain-point matrix;
+    looser spacing with generous whitespace in the hub diagram; compact stacked
+    rows in the survey table.'
+  icon_style: 'Three icon registers on one page: (1) simple black-line pictograms
+    for segment column headers and institution icons; (2) white-on-dark circular
+    hub-diagram icons matching p002''s journey-node badge style; (3) no icons in
+    the tabular zones.'
+  chart_treatments: 'No true charts -- both data zones (pain-point matrix, survey
+    results) are tables using color fill and percentage text rather than bars/axes;
+    heat-map fill appears rank-normalized per row rather than a fixed value scale.'
+candidate_block_schemas:
+- 'Segment x pain-point heat-map table: rows = criteria, columns = segments, cells
+  = rank + purple-intensity fill. Structurally the same family as blk.colored-cell-gantt.001''s
+  ''shaded native table'' idiom but for severity scoring rather than scheduling
+  -- worth watching for a possible ''colored-cell scorecard'' block if this repeats.'
+- 'Central-hub radial icon diagram: one hub icon with N (6 observed) surrounding
+  icon nodes connected by straight bidirectional arrows, each paired with an explanatory
+  sentence. Distinct from all five parametric diagram blocks (no taper, no rotation,
+  no root-branch hierarchy, no quadrant axes) -- a genuinely new shape, not force-matched
+  to any existing block.'
+family_hints:
+- 'Blush-pink + deep-purple palette and top-right dashed-diagonal title decoration
+  persist unchanged from p002 -- strong family consistency.'
+- 'Circular white-icon-on-dark-fill node style reused from p002''s journey diagram,
+  now applied to a hub-and-spoke rather than a sequential flow -- same icon-badge
+  vocabulary, different diagram grammar.'
+- 'Underlined subheadings continue as the convention for labeling diagram groups
+  within a bordered zone.'
+quality_flags:
+- pass1-content-mismatch-corrected

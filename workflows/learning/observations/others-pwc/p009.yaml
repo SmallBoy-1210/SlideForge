@@ -1,0 +1,60 @@
+observation_id: 'obs.others-pwc.p009'
+source_id: 'src.others-pwc'
+page: 9
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: forward-looking ''Looking Ahead'' banner introduces 6 domain-specific AI capability forecasts (Supply Chain/Logistics, Life Cycle Analysis, Carbon Accounting, Energy Efficiency/Renewable Energy, Consumer Behavior, Sourcing), each phrased as a prescriptive ''AI will...'' statement. Purpose is recommending what AI will enable going forward as strategic guidance. Classification confirmed unchanged.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'left-1: insight-card'
+  - 'left-2: insight-card'
+  - 'left-3: insight-card'
+  - 'right-1: insight-card'
+  - 'right-2: insight-card'
+  - 'right-3: insight-card'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Forward-looking headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Frames the slide as a forward-looking statement on AI''s evolving role in sustainability.'
+    expected_content_type: 'Single-line bold claim on red background'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-capability-forecast-list'
+    section_name: 'Six AI capability forecasts'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'center (full-width, single-column stack)'
+    section_purpose: 'Prescribes what AI will enable across 6 sustainability domains, as strategic forward guidance.'
+    expected_content_type: '6 full-width rounded-rectangle rows, each pairing a photographic/illustrative thumbnail (left) with a bold domain label + italicised capability sentence (right)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse_sections described a 2-column x 3-row grid (left-1/2/3, right-1/2/3); the render shows a single vertical stack of 6 full-width rows, not a 2-column grid -- position/geometry corrected.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Full-width red banner top. Below, a single centred column of 6 stacked light-grey rounded rows spanning nearly the full slide width, each row split internally into a left image thumbnail (~20% width) and right text (~80% width).'
+  reading_flow: 'Banner -> top-to-bottom reading of the 6 stacked capability rows.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#C00000 (red banner)'
+    - '#EDEDED (light grey row backgrounds)'
+    - 'varied photographic/illustration thumbnail colours per row (blue tech collage, green LCA icon scene, red/orange nature illustration, dark navy energy-grid icon scene, pastel consumer-behaviour illustration, green precision-farming photo)'
+  fonts:
+    - 'Sans-serif; bold domain-name lead-in, italic bold-emphasis phrases within the descriptive sentence, regular remainder'
+  spacing_rhythm: 'Even vertical spacing between 6 rows, consistent row height and internal image/text split.'
+  icon_style: 'Mix of photographic and flat-illustration thumbnails (not icons in the strict sense) -- more varied than the icon-in-circle treatment used on pp.4-7.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Full-width image-left/text-right row block, repeated 6x -- a variant of insight-card without a card border, using a thumbnail rather than a flat icon.'
+family_hints:
+  - 'Departs from the pp.4-7 circle/hexagon-node family; uses full-bleed photographic thumbnails instead, suggesting a distinct ''forecast list'' block within the same red-banner family.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

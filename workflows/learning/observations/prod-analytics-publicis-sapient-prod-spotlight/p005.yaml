@@ -1,0 +1,110 @@
+observation_id: obs.prod-analytics-publicis-sapient-prod-spotlight.p005
+source_id: src.prod-analytics-publicis-sapient-prod-spotlight
+page: 5
+slide_archetype: process
+classification:
+  confidence: 0.58
+  classified_by: sonnet-pass2
+  secondary_archetype: process
+  rationale: 'Disagree with pass-1''s 0.72 confidence: on render inspection, the top
+    half is a segmentation-rules panel (criteria tables for Individuals/Institutions
+    -- existing-user?, convenience-seeker?, size, preference), not named/photo personas,
+    so customer-persona''s discriminating signals (portrait + name + descriptors)
+    are absent here; that content is closer to a diagnosis/segmentation-framework
+    panel. The bottom half is a genuine 8-step customer-journey flow with icon bubbles
+    and connecting arrows, a strong process signal. Neither existing archetype cleanly
+    covers the top panel. This is a true 50/50 hybrid with no fully-fitting primary
+    -- escalating rather than forcing a decision.'
+  escalation_reason: 'Confidence <0.70 and genuine hybrid: top panel (segmentation-criteria
+    tables) does not cleanly match any listed archetype (not persona cards, not root-cause
+    diagnosis, more a classification framework); bottom panel is a clear process/customer-journey
+    flow. Needs orchestrator judgment on whether segmentation-criteria content warrants
+    a candidate archetype (e.g. candidate:segmentation-framework) or folds into diagnosis,
+    and whether primary should be process instead of customer-persona given the journey
+    band''s dominant visual weight (roughly half the canvas).'
+sections:
+- section_id: sec-slide-title
+  section_name: Slide title
+  section_archetype: slide-title
+  parent_slide_archetype: process
+  relative_position: top-band
+  section_purpose: Names the topic of the slide.
+  expected_content_type: single-line descriptive headline
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Pass-1's coarse_sections omitted the title entirely; added here on render inspection.
+- section_id: sec-segmentation-panel
+  section_name: Segmentation criteria panel
+  section_archetype: candidate:segmentation-framework
+  parent_slide_archetype: process
+  relative_position: top-half
+  section_purpose: Defines the rules used to classify target customers into segments
+    before persona/journey work is done.
+  expected_content_type: intro paragraph plus 2 side-by-side criteria tables (Individuals;
+    Institutions) with color-coded highlighted rows
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Proposed as a new candidate archetype because neither customer-persona (no named/photo
+    profiles here) nor diagnosis (not root-cause analysis) fit the segmentation-rules-table
+    content cleanly; flagged for orchestrator.
+- section_id: sec-journey-panel
+  section_name: Customer journey flow
+  section_archetype: implementation-step
+  parent_slide_archetype: process
+  relative_position: bottom-half
+  section_purpose: Walks through a concrete existing-user journey to surface pain
+    points feeding the persona work on the following slide.
+  expected_content_type: 8 sequential icon-bubble steps with speech-bubble captions
+    above and short descriptions below, linked by curved arrows
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - Alternating bubble fill colors per step; each step pairs an action caption (speech
+    bubble, above) with a rationale/detail line (below) -- a two-tier annotation pattern
+    distinct from a plain timeline.
+layout:
+  canvas_aspect: widescreen 16:9
+  zone_map: 'top: slide-title; upper-half: dashed panel with intro text + 2 side-by-side
+    criteria tables; lower-half: dashed panel with horizontal 8-step journey band'
+  reading_flow: title -> segmentation intro paragraph -> two criteria tables left-to-right
+    -> journey band left-to-right through 8 steps
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#79B4BE (teal panel-header bars, table header row fill)'
+  - '#C0392B (red dashed highlight row)'
+  - '#2E6DA4 (blue dashed highlight row, journey step-1 bubble)'
+  - '#D9711F (orange journey step bubble)'
+  - '#1A1A1A (serif title, black arrow connectors)'
+  font_tendencies: serif title; sans-serif body and table text; bold used for column
+    headers and orange emphasis words in the intro paragraph
+  spacing_rhythm: even table-row rhythm in the top panel; evenly spaced icon bubbles
+    with alternating vertical offset (captions above/below) in the bottom panel
+  icon_style: flat solid-color circular icon bubbles (plane, taxi, form, building,
+    restaurant, receipt, airport, house), each a different flat color, consistent
+    scale
+  chart_treatments: none -- both panels are tables/flow diagrams, not charts
+candidate_block_schemas:
+- 'Criteria-classification table: yes/no branching columns collapsing into a rated
+  outcome column (Growth potential / Preference degree), with dashed-line callouts
+  highlighting specific row combinations.'
+- 'Icon-bubble journey band: alternating-color circular icons connected by curved
+  arrows, each paired with an above-caption and below-detail text block.'
+family_hints:
+- Same teal/serif-title case-analysis family; the journey-band block is a new recurring
+  shape (icon bubbles + curved connectors) not seen on p002-p004.
+quality_flags:
+- sections-uncertain
+- 'orchestrator-resolved-2026-07-30: slide_archetype customer-persona -> process.
+  The record''s own rationale states persona signals (portrait + name + descriptors)
+  are absent; the lower half is an unambiguous 8-step customer-journey flow occupying
+  about half the canvas, which is the clearest signal on the page. The upper segmentation-criteria
+  panel stays recorded as candidate:segmentation-framework. Remains a genuine hybrid
+  - confidence deliberately left at 0.58 - but a primary whose signals are documented
+  absent cannot stand.'
+secondary_archetype: candidate:segmentation-framework

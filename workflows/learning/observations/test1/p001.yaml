@@ -1,0 +1,138 @@
+observation_id: obs.test1.p001
+source_id: src.test1
+page: 1
+slide_archetype: market-sizing
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: competitive-landscape
+  rationale: >
+    Confirmed on render. Headline is a sizing claim (India EV charging market to surpass
+    USD 5 Bn by 2027) backed by a three-country EV-sales/charging-station comparison
+    (US/China/India bar charts + circled totals) and a right-column "400,000 charging
+    stations by 2026" figure with four numbered demand drivers - textbook market-sizing
+    quantification. Bottom band (global business-model categories + a 7-logo "Major
+    Competitors in India" grid) is genuinely secondary content, not just a footnote, so
+    competitive-landscape is retained as secondary_archetype. No source-footnote-strip is
+    present on this page (unusual for the deck - all cited figures are shown inline).
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section navigation strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: top-band
+    section_purpose: Show where this slide sits in the deck's 5-part narrative arc
+    expected_content_type: 5 short section-name labels in chevron segments, current one highlighted
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Always 5 segments in this deck: EV Charging Industry / Revamped Business Model / Implementation Roadmap / Infrastructure Analysis / Feasibility & Policy Recommendations"
+      - "Current-section tab (here: 'EV Charging Industry') renders in a darker purple fill with bolder white text; others are lighter/gradient"
+  - section_id: sec-key-message
+    section_name: Key message headline
+    section_archetype: key-message-banner
+    parent_slide_archetype: market-sizing
+    relative_position: top-band
+    section_purpose: State the slide's single takeaway - the market-sizing claim
+    expected_content_type: one- to two-line bold claim sentence with an embedded figure (USD 5 Bn by 2027)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Sits directly under the nav strip, full canvas width, underlined by a thin purple rule that separates header from body on every content slide"
+  - section_id: sec-country-sales-charts
+    section_name: Country EV-sales comparison charts
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: "center (r2, c1-c3 of an implicit 4-col grid: 3 country cards + right-third rationale column)"
+    section_purpose: Benchmark India's EV sales trajectory against US and China
+    expected_content_type: grouped vertical bar chart, 3 historical years + 1 hashed/patterned projected year, per country
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Always 3 country cards (US, China, India); each uses a distinct accent color tied loosely to the country flag (slate for US, gold for China, green for India)"
+      - "India card is singled out with a red dashed border and a red pointer arrow, marking it as the focal country"
+  - section_id: sec-country-station-stats
+    section_name: Country charging-station totals
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: "center (r3, c1-c3, directly beneath sec-country-sales-charts)"
+    section_purpose: Show the current scale gap in public charging infrastructure per country
+    expected_content_type: one large circled numeral per country (e.g. 41,400 / 807,000 / 1,800)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Big-number treatment: bold oversized numeral inside a colored-outline ellipse, matching that card's accent color"
+  - section_id: sec-demand-drivers
+    section_name: India demand-driver list
+    section_archetype: supporting-rationale
+    parent_slide_archetype: market-sizing
+    relative_position: right-third
+    section_purpose: Explain why India will need 400,000 charging stations by 2026
+    expected_content_type: 4 short numbered reason labels in a vertical list
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Fed by a purple chevron arrow from the '400,000 stations / 2 Mn EVs by 2026' framing statement above the list"
+  - section_id: sec-business-models
+    section_name: Global business-model categories
+    section_archetype: insight-card
+    parent_slide_archetype: market-sizing
+    relative_position: "bottom-strip (left half)"
+    section_purpose: Contextualize the range of EV-charging business models seen globally
+    expected_content_type: 6 short category labels in chevron-shaped tiles, 2 rows x 3 cols
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "No icons on these tiles (text-only chevrons) - a lighter-weight variant of the deck's usual icon+text insight card"
+  - section_id: sec-competitor-logos
+    section_name: Major competitors in India logo grid
+    section_archetype: logo-strip
+    parent_slide_archetype: market-sizing
+    relative_position: "bottom-strip (right half)"
+    section_purpose: Evidence the current competitive intensity in the Indian market
+    expected_content_type: aligned grid of 7 competitor logos
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: |
+    top-band: 5-tab chevron nav strip (current tab highlighted)
+    top-band (below nav): full-width key-message headline + thin purple rule
+    center, 4-col grid: r2 = 3 country sales-chart cards (US | China | India, India red-dashed) + right-third demand-drivers column; r3 = matching circled charging-station stat per country
+    bottom-strip, 2-col: left = business-models chevron grid; right = competitor logo grid
+  reading_flow: "top nav strip -> headline claim -> left-to-right across US/China/India cards (charts then circled totals) -> right column numbered demand drivers -> bottom-left business models -> bottom-right competitor logos"
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: "#6B2FA0", name: "deep purple", usage: "nav strip, section header bars, box borders" }
+    - { hex: "#EDE6F7", name: "light lavender", usage: "card/panel fill backgrounds" }
+    - { hex: "#6E8B3D", name: "olive green", usage: "India accent (flag, chart bars, big-number outline)" }
+    - { hex: "#F2B705", name: "gold/amber", usage: "China accent (flag, chart bars, big-number outline)" }
+    - { hex: "#3F4756", name: "slate navy", usage: "US accent (chart bars, big-number outline)" }
+    - { hex: "#C0392B", name: "red", usage: "emphasis dashed border + pointer arrow on the focal India card" }
+    - { hex: "#231F20", name: "near-black charcoal", usage: "headline and body text" }
+  typography:
+    family: sans-serif (single corporate sans throughout, no serif observed)
+    weight_contrast: high - bold black headline (~24-28pt) vs. regular body/caption text (~10-12pt) vs. extra-bold oversized circled stat numerals
+    notes: "nav tab labels are small (~11-12pt), white, regular-to-semibold weight"
+  spacing_rhythm: "grid-aligned card columns with consistent internal padding; thin 1-2px purple borders on solid boxes; heavier dashed border reserved for the single emphasized card"
+  icon_style: "no informational icons on this page beyond the flag thumbnails; the bottom chevron tiles are plain text (no icon)"
+  chart_treatments: "grouped vertical bar chart, 3 solid historical-year bars + 1 hashed/patterned projected-year bar, value labels above each bar, no gridlines"
+candidate_block_schemas:
+  - "nav-tab-strip: 5-segment chevron progress bar, current tab bolded/darker"
+  - "country comparison card: flag/label header + grouped bar chart with hashed projection bar + circled big-number stat below; repeats per entity, with an optional dashed emphasis border variant"
+  - "numbered-driver-chip: circle-numbered rounded rectangle label used for a vertical reasons list"
+  - "chevron-label-tile: arrow-chevron shaped text tile used for plain category lists"
+family_hints:
+  - "corporate purple/violet palette (deep purple headers/nav, lavender panel fills, white canvas)"
+  - "circled/oval big-number stat treatment as the signature way to surface headline figures"
+  - "dashed border used purely as an emphasis/highlight device on one otherwise-parallel card"
+  - "5-tab chevron deck-navigation strip present at the top of content slides"
+quality_flags: []

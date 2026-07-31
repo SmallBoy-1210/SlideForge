@@ -1,0 +1,148 @@
+observation_id: obs.marketing-itc-interrobang-2024.p006
+source_id: src.marketing-itc-interrobang-2024
+page: 6
+slide_archetype: go-to-market
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Disagree with pass-1''s primary call. Render shows a digital-persona-driven channel strategy: WhatsApp Marketing, Search Engine Marketing, Differentiated Content (per platform), a Hashtag Contest, and Product Journey Videos — each panel argues channel selection rationale with secondary-source evidence and a boxed "bottom line" takeaway. This matches go-to-market''s taxonomy signal set almost exactly ("channel mixes... 4P/STP structures") better than solution-overview, which is reserved for naming/visualizing a single big-idea product concept before detail. Kept solution-overview as secondary since the slide does still introduce named channel "solutions" persona-first, echoing that archetype''s framing. Re-classifying per CLAUDE.md ladder (genuine disagreement, not an escalation-worthy hybrid — confidence stays >= 0.70).'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show current position in the deck (Digital Solutions active).'
+    expected_content_type: '10-tab chevron strip, "Digital Solutions" tab in solid dark-maroon fill'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-key-message
+    section_name: 'Digital-solutions claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'State that the following channel recommendations are grounded in persona/behavior research plus secondary data.'
+    expected_content_type: 'full sentence on yellow band naming the three channel solutions to follow'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-digital-personas
+    section_name: 'Digital persona profiles'
+    section_archetype: persona-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-column (full-height)'
+    section_purpose: 'Ground the channel recommendations in 3 named digital-behavior personas.'
+    expected_content_type: 'chip header "Digital Personas" + 3 stacked sub-cards (Newlyweds, Professional Workforce, Homemakers/Senior Citizens), each: illustrated avatar + chip name label + Age/Digital Behavior/Digital Age fields + dashed-border verbatim quote'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Illustrated flat-vector avatars here, unlike the photographic portraits used for the same 3-segment persona set on p002/p003 — a within-deck style inconsistency (illustration vs. photo) to flag for token/family synthesis.'
+  - section_id: sec-whatsapp-marketing
+    section_name: 'WhatsApp marketing rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'center (upper-left third)'
+    section_purpose: 'Justify WhatsApp as a channel for reaching Mangaldeep''s core and older-generation audience.'
+    expected_content_type: 'chip header + WhatsApp icon + dashed bullet rationale box + a boxed bold-white takeaway bar + 2 secondary-source screenshot images with "source" links'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The solid dark-red "boxed bold takeaway" line beneath the bullets functions as an executive-takeaway nested inside this supporting-rationale panel, not a second key-message-banner (it is column-width, not slide-width, and mid-panel, not top-of-slide).'
+  - section_id: sec-sem
+    section_name: 'Search Engine Marketing rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'center (upper-right third)'
+    section_purpose: 'Justify SEM as an inbound-marketing channel via a 4-step Q&A logic.'
+    expected_content_type: 'chip header + SEM icon + 4 numbered (circled) dashed Q&A boxes + boxed takeaway bar + 2 secondary-source screenshots with source links'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Circled numeral badges (1-4) match the icon-label-list numbered variant, applied here to sequential Q&A logic rather than items.'
+  - section_id: sec-differentiated-content
+    section_name: 'Platform-differentiated content strategy'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'center (lower-left third)'
+    section_purpose: 'Tailor content strategy per social platform to reach different personas cost-effectively.'
+    expected_content_type: 'chip header + 3 platform icon (Instagram/Facebook/YouTube) + dashed bullet columns + boxed takeaway bar + 2 secondary-source screenshots'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.icon-label-list.001
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - '3-column icon+bullet-list layout matches blk.icon-label-list.001''s horizontal tile-row variant closely.'
+  - section_id: sec-hashtag-contest
+    section_name: 'Hashtag contest mechanic'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'center (lower-mid third)'
+    section_purpose: 'Detail a UGC hashtag-contest tactic to drive engagement.'
+    expected_content_type: 'chip header + dashed box with Why Contest / Contest Details / Engagement subheadings and bulleted mechanics, hashtags in bold red italics'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-product-journey-videos
+    section_name: 'Product journey video concept'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'center (lower-right third)'
+    section_purpose: 'Propose USP-and-sustainability-led video content, benchmarked against competitor video examples.'
+    expected_content_type: 'chip header + 2 dashed text boxes (USP framing, eco-friendly framing) + 2 clickable competitor-video thumbnail photos with "Click:" labels'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Thumbnails link out to competitor videos (Phool, Cycle) as benchmarking evidence, not the deck''s own product — distinct from product-mockup, which shows the team''s own UI.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | banner: yellow key-message sentence | left-column: digital-personas stack (3 cards) | center-right area (2x3 grid of chip-headed panels): WhatsApp Marketing / Search Engine Marketing (upper row); Differentiated Content / Hashtag Contest / Product Journey Videos (lower row, 3 narrower columns)'
+  reading_flow: 'nav -> yellow claim banner -> left persona column (read top-to-bottom in parallel) -> upper row left-to-right (WhatsApp -> SEM) -> lower row left-to-right (Differentiated Content -> Hashtag Contest -> Product Journey Videos)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#B5451D', name: 'burnt orange (chip headers)' }
+    - { hex: '#7A1F12', name: 'dark maroon/red (takeaway bars, active nav tab)' }
+    - { hex: '#F2C230', name: 'yellow (key-message banner)' }
+    - { hex: '#1F5FBF', name: 'blue hyperlink text (source/click links)' }
+  fonts:
+    - 'bold sans-serif all-caps chip headers'
+    - 'regular sans-serif bullets, bold inline emphasis on key phrases; bold white text on takeaway bars'
+  spacing_rhythm: 'tight 2-3 column grid of equally-sized panels with dashed-border internal separation; left persona column has its own internal rhythm'
+  icon_style: 'mix of brand app icons (WhatsApp, Instagram, Facebook, YouTube in native brand colors) and flat illustrated persona avatars — a different icon register from the black line icons used in research/experiment sections'
+  chart_treatments: 'none — this slide is argument/evidence-driven via screenshots and text, no native charts'
+candidate_block_schemas:
+  - 'Boxed bold-white "takeaway bar" beneath a bulleted rationale panel, recurring 3x on this slide (WhatsApp, SEM, Differentiated Content) — a column-scoped executive-takeaway convention; worth a dedicated block schema if it recurs deck-wide.'
+family_hints:
+  - 'Illustrated flat-vector persona avatars here vs. photographic persona portraits on p002/p003 for the same 3-segment set — track this inconsistency at family synthesis (may indicate the deck mixes two authored sources/templates).'
+  - 'Dashed-border evidence boxes and solid chip headers remain the deck-wide grammar, now paired with a new "boxed takeaway bar" sub-convention.'
+quality_flags:
+  - very-dense

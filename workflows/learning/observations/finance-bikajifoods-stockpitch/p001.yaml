@@ -1,0 +1,83 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p001
+source_id: src.finance-bikajifoods-stockpitch
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title slide with sparse content, large display text (team name, company name), product/hero imagery, and minimal argument. Stock ticker and "BUY" recommendation present but subordinate to identity/brand messaging.'
+sections:
+  - section_id: sec-team-kicker
+    section_name: 'Team name kicker'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'top-band'
+    section_purpose: 'Identify the presenting team by name above the company/brand identity, ahead of any argument.'
+    expected_content_type: 'single centered line of bold italic text (team name)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Sits above a thin gold rule that separates it from the hero-image band below.'
+  - section_id: sec-hero-photo-strip
+    section_name: 'Product and lifestyle photo collage'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'center-band, full-width'
+    section_purpose: 'Set brand tone through juxtaposed product-packaging and lifestyle/consumption photography before any argument is made.'
+    expected_content_type: '4 edge-to-edge photographic panels (2 product-pack shots, 1 brand-ambassador portrait, 1 family dining scene)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Panels are unequal width, cropped tight with no borders, captions, or gutters between them.'
+      - 'One panel doubles as a faint background watermark (factory image) beneath the ambassador photo.'
+  - section_id: sec-company-title
+    section_name: 'Company name display title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'bottom-band, full-width'
+    section_purpose: 'State the pitched company as the slide''s largest and most prominent text element.'
+    expected_content_type: 'single line, oversized bold red caps company name'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-ticker-stats
+    section_name: 'Ticker and price identifiers'
+    section_archetype: stat-cluster
+    parent_slide_archetype: title
+    relative_position: 'bottom-left'
+    section_purpose: 'Ground the pitch in a specific tradeable security with its current price and target.'
+    expected_content_type: 'exchange/ticker line plus 2 labeled price stats (CMP with date, 12-month target)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-buy-badge
+    section_name: 'Buy call badge'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: title
+    relative_position: 'bottom-right'
+    section_purpose: 'Announce the investment call and expected upside as a standalone emphasized badge, visible even on the cover.'
+    expected_content_type: 'filled green rectangle badge with action word (BUY) and upside percentage'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'thin top band (team kicker) / large center band (4-panel photo strip) / bottom band with full-width title text overlaying ticker-stats on the left and the buy badge on the right'
+  reading_flow: 'top-down: team kicker, then photo strip, then bottom band scanned left-to-right (title spans full width but eye settles on ticker info, then the buy badge)'
+  density: sparse
+token_readings:
+  dominant_colors: 'brand red #ED1C24 (title text, buy-badge border), brand green #6EA82D (buy-badge fill), gold #D8A73D (thin top rule), white background'
+  fonts: 'bold italic sans-serif for the team kicker; extra-bold condensed sans caps for the company title (largest element on the slide); regular sans for ticker/price text; bold white sans for the buy badge'
+  spacing_rhythm: 'generous whitespace above/below the gold rule; photo panels butt together with zero gutter; bottom text band is tightly stacked (2 lines of price data)'
+  icon_style: 'none - slide is photography-led with no iconography'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'photo-strip-hero: 4 unequal-width juxtaposed product/lifestyle photographs, edge-to-edge, no captions or borders'
+  - 'ticker-buy-badge: green rounded-rectangle recommendation badge (action word + upside %) paired beside a plain-text ticker/CMP/target block'
+family_hints:
+  - 'red/gold/green/white finance-brand palette carried from the cover'
+  - 'bold condensed red display type reserved for the single most important identity line'
+  - 'thin gold rule used as a top-of-slide divider, recurs as the deck''s framing device'
+quality_flags: []

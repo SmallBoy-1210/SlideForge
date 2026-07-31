@@ -1,0 +1,90 @@
+observation_id: obs.strategy-ashok-leyland.p004
+source_id: src.strategy-ashok-leyland
+page: 4
+slide_archetype: diagnosis
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  rationale: 'Render-confirmed: title ''SEGMENTED VIEW OF CUSTOMER & CUSTOMER''''S CUSTOMERS'', nav strip with Market Research active. A full-width root-and-branch decomposition tree: root ''Segmentation'' splits into ''B2B Customers'' and ''End Beneficiary''; B2B Customers splits into Business & Profit Focused / Community Focused, each with 2 icon leaf-nodes (Healthcare Providers, Large Corporates / NGOs, Govt & Policy Makers); End Beneficiary splits into Geographic / Economic / Demographic segments, each with icon leaf-nodes (disease burden & disaster zones / subsidy & low-income / rural, construction, army). Two colored summary bars at the bottom label the two branches as ''Customers of CareCruiser'' vs ''Customers of AL''''s Customers''. RECLASSIFIED on coherence review: every node on this tree is a category label only (a market-segmentation taxonomy of customer types) -- no segment is profiled by attributes, needs, or pain points, so customer-persona''s discriminating signal (named personas or segment profiles with demographic/needs detail) is not met despite the ''Demographic Segments'' branch label. The claim line''s own framing (''understand the market need and existing Gap'') plus the canonical root-branches-sub-branches-leaves construction match diagnosis''s explicit issue-tree signal instead.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (customer segmentation)'
+    expected_content_type: 'centered bold white heading on dark navy bar'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck-phase chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, below title'
+    section_purpose: 'Show deck phase position (Market Research active)'
+    expected_content_type: '6-segment chevron strip, one active'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-claim-line
+    section_name: 'Segmentation framing statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'below nav strip, full width'
+    section_purpose: 'State the claim that 2 segments explain the market need and gap'
+    expected_content_type: 'two-color sentence naming the B2B and End-beneficiary segments'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-segmentation-tree
+    section_name: 'Customer segmentation decomposition tree'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center, full width'
+    section_purpose: 'Decompose the total customer base into B2B vs. end-beneficiary branches and their sub-segments'
+    expected_content_type: 'root node + 2 branches + 2-3 sub-branches each + icon leaf nodes, elbow connectors'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.issue-tree.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Two-level branching (root -> branch -> sub-branch -> icon leaves) matches the issue-tree construction exactly; first genuine corpus occurrence for this engineered block']
+  - section_id: sec-segment-summary-bars
+    section_name: 'Branch-summary highlight bars'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom, two side-by-side bars'
+    section_purpose: 'Label each branch''s relationship to the product (direct customers vs. customers'' customers)'
+    expected_content_type: '2 colored highlight bars with a connecting dotted arrow labeled ''Provides Service'''
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-footer
+    section_name: 'Team + institution + sponsor footer band'
+    section_archetype: team-attribution
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome crediting team and sponsor'
+    expected_content_type: 'team name + members + institution + sponsor logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + nav strip + claim line; center: full-width 3-level segmentation tree; bottom: 2 branch-summary bars + team footer'
+  reading_flow: 'top-down, then root-to-leaves left-to-right across the tree, converging on the two bottom summary bars'
+  density: dense
+token_readings:
+  dominant_colors: ['dark navy title (~#0B1F4D)', 'orange tree nodes/connectors (~#F0821E)', 'dashed orange leaf-node borders', 'mint-green ''CareCruiser customers'' bar (~#39E6A0)', 'peach ''AL customers'' bar (~#F2C08C)']
+  fonts: 'Bold serif title; sans-serif tree-node labels, bold for node headings'
+  spacing_rhythm: 'Strict symmetric grid: 2 top-level branches, evenly split leaf columns beneath each'
+  icon_style: 'flat colorful stock icons (hospital building, corporate towers, NGO/pill icon, government emblem, virus/disaster icons, rural family/construction/army photos)'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Orange elbow-connector tree diagram is a recurring construction device in this deck (also seen on p009 for market-entry decision)'
+  - 'Dashed-border leaf boxes mark the terminal/detail nodes of a tree, consistent with dashed = emphasis/detail convention'
+quality_flags:
+  - 'coherence-review-reclassified: previous slide_archetype was customer-persona (haiku-pass1, 0.82). Changed to diagnosis because the tree''s nodes are segment-category labels with no attribute/needs/pain-point profiling of any individual or segment -- a market-segmentation decomposition, not a persona profile. Note: blk.issue-tree.001''s recorded corpus_evidence.parent_archetypes still tallies this page under customer-persona as of this review; re-tally at next synthesis pass.'

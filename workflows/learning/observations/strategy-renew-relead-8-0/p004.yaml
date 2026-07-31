@@ -1,0 +1,48 @@
+observation_id: obs.strategy-renew-relead-8-0.p004
+source_id: src.strategy-renew-relead-8-0
+page: 4
+slide_archetype: section-divider
+classification:
+  confidence: 0.65
+  classified_by: sonnet-pass2
+  pre_promotion_confidence: 0.6
+  promotion_note: Re-scored on promotion of this archetype (checkpoint-5). The original
+    score measured the absence of a fitting archetype, not classifier uncertainty
+    about the slide's purpose.
+  rationale: 'Render shows a fully bare white canvas with the centered ReNew wordmark logo (no section-name text anywhere) and a thin decorative green accent bar down the left edge — nothing else. This is sparser than the canonical section-divider signal in docs/section-archetype-taxonomy.md, which specifies "one large section name on a mostly empty canvas" (e.g. "INDUSTRY OVERVIEW", "APPENDIX"): there is no section name here, only a brand mark. Functionally it still reads as a boundary/transition bumper between the Executive Summary pair (p002-p003) and the deeper analysis that follows, carrying no argument/evidence/recommendation, which is why section-divider remains the closest existing archetype. But because the taxonomy''s defining signal (a named section label) is entirely absent, this may be a distinct pattern (a logo-only "brand bumper" interstitial) rather than a true section-divider instance — flagging for orchestrator rather than deciding the taxonomy question myself.'
+  escalation_reason: 'Confidence 0.65 (< 0.70) — genuine ambiguity between filing this as section-divider (functional match: sparse, boundary-marking, no argument) versus proposing a new candidate:brand-bumper archetype for logo-only interstitials that carry no section-name text at all. The single prior corpus citation for this page (docs/section-archetype-taxonomy.md''s evidence list) marked it "pass-1 only, not yet render-verified" — this record is that verification, and it surfaces the taxonomy-fit question rather than resolving it.'
+sections:
+  - section_id: sec-client-logo
+    section_name: 'Centered ReNew logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: section-divider
+    relative_position: 'center'
+    section_purpose: 'Serve as the slide''s entire content — a brand-mark interstitial marking a transition point in the deck with no accompanying section name.'
+    expected_content_type: 'single logo image, no text'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No section-name text accompanies the logo, unlike the taxonomy''s canonical section-divider examples (bare text labels) — the logo alone stands in for a section label.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Thin vertical light-green accent bar along the full left edge (~1.5% of width); remainder of the canvas is blank white with the ReNew wordmark logo centered both horizontally and vertically.'
+  reading_flow: 'Single focal point — the centered logo; no other reading path.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#8BC34A', name: 'light green (left accent bar)' }
+    - { hex: '#2E7D32', name: 'ReNew dark green (logo wordmark)' }
+    - { hex: '#8BC34A', name: 'ReNew light green (logo accent leaf)' }
+    - { hex: '#FFFFFF', name: 'canvas background' }
+  font_tendencies: 'No body text present; logo wordmark uses a bold custom sans-serif.'
+  spacing_rhythm: 'Maximal whitespace — the sparsest slide observed in this deck so far.'
+  icon_style: 'none present'
+  chart_treatments: 'none present'
+candidate_block_schemas:
+  - 'Left-edge thin accent color bar as a persistent decorative frame element — first seen here; worth checking whether it recurs on other slides as deck chrome or is unique to this bumper.'
+family_hints:
+  - 'Logo-only interstitial/bumper slide, structurally simpler than the corpus''s split-band-bookend template (no title text, no team credits, no photo) — if this pattern recurs across decks it may warrant its own minimal-divider family distinct from named section-dividers.'
+quality_flags:
+  - sparse-content
+  - needs-orchestrator-review

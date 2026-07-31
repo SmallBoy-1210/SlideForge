@@ -1,0 +1,111 @@
+observation_id: 'obs.others-asian-paints-chain-reaction.p007'
+source_id: 'src.others-asian-paints-chain-reaction'
+page: 7
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.78
+  classified_by: 'haiku-pass1'
+  rationale: 'Continues demand forecasting analysis. Shows challenges for new vs existing distributors with proposed approaches. Provides analytical breakdowns (market size, competition, investment capacity). Confirmed against render: diagnosis archetype fits, analyzing challenges and prescribing a methodological response per segment; the prescriptive content is proportionate enough to remain secondary to the challenge framing, unlike the more solution-dominant p006.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Scope Subheading'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band (left-aligned, small)'
+    section_purpose: 'Scopes this page to demand forecasting for the Distributor Model, implicitly continuing the topic introduced on the previous page.'
+    expected_content_type: 'short bold subheading'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rendered smaller than the deck''s usual full title treatment, and there is no separate large title bar; this page reads as a direct visual continuation of p006''s topic.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right corner'
+    section_purpose: 'Displays the sponsoring brand and competition identity.'
+    expected_content_type: 'two-part logo lockup'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-new-distributor-problems'
+    section_name: 'New-Distributor Forecasting Problems'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'States the two forecasting problems specific to newly onboarded distributors: variable/growing distributor count and no sales history to forecast from.'
+    expected_content_type: '2 gray rounded-rectangle statements'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-new-distributor-approach'
+    section_name: 'New-Distributor Forecasting Approach'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-right (upper)'
+    section_purpose: 'Describes the qualitative approach for forecasting new-distributor demand: categorize by market/penetration/competition/investment factors, then forecast conservatively from similar-class distributors.'
+    expected_content_type: '2 green boxes of prose'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Entirely missing from the pass-1 coarse_sections; added during extraction.'
+  - section_id: 'sec-new-distributor-factor-tags'
+    section_name: 'Categorization Factor Tags'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center (diamond tags between problems and approach boxes)'
+    section_purpose: 'Labels the four qualitative factors (market size, penetration rate, competition, investment capacity) that feed the categorization approach.'
+    expected_content_type: '4 small diamond-shaped icon tags'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Entirely missing from the pass-1 coarse_sections; added during extraction.'
+  - section_id: 'sec-existing-distributor-problems'
+    section_name: 'Existing-Distributor Forecasting Problems'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (lower)'
+    section_purpose: 'States two problems specific to existing distributors: minimal stocking creating crunch lead times, and no visibility into retailer sales data.'
+    expected_content_type: '2 bullet points in a gray rounded box'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-existing-distributor-approach'
+    section_name: 'Existing-Distributor Forecasting Method'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-right (lower)'
+    section_purpose: 'Presents the quantitative forecasting method for existing distributors: an exponential smoothing formula plus an inter-distributor product-transfer tactic to reduce lost sales.'
+    expected_content_type: 'a 3-line formula block plus 2 lines of supporting text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Formula block (Holt''s exponential smoothing notation) is the only explicit mathematical evidence on this page.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: small subheading (left) plus logo (right) | upper half: new-distributor problems (left) leading to diamond factor tags (center) leading to green approach box (right) | lower half, below a dashed divider: existing-distributor problems (left) leading to an approach box with formula (right)'
+  reading_flow: 'subheading, then upper row left-to-right (problem, factors, approach), then lower row left-to-right (problem, approach)'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 background gradient'
+    - 'gray rounded problem boxes'
+    - '#E2EFDA light green approach boxes'
+    - 'orange diamond factor tags'
+    - 'brown/rust arrow connectors'
+  fonts: 'consistent deck sans-serif; red bold sub-labels (''For new distributors'', ''For existing distributors'')'
+  spacing: 'symmetric 2-row layout split by a dashed horizontal divider'
+  icon_style: 'circular avatar/line icons (people silhouette, bar-chart, package-cycle) mark the problem-to-approach transitions, a distinct icon treatment (circular badge) not seen elsewhere in this batch'
+  chart_treatments: 'one explicit statistical formula (exponential smoothing) rendered as typeset math, not a chart'
+candidate_block_schemas:
+  - 'gray problem-statement box, circular icon connector, green approach box, repeated as a row pattern (used twice on this page)'
+  - 'diamond-shaped small factor/criterion tag'
+family_hints:
+  - 'circular badge-style connector icons are unique to this page in the batch, another sign of mixed icon sourcing across the deck'
+  - 'gray-box-to-green-box problem/approach pairing pattern echoes the challenge/proposed-model pairing on p006 and p008'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

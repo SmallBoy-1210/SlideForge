@@ -1,0 +1,83 @@
+observation_id: obs.strategy-renew-relead-8-0.p019
+source_id: src.strategy-renew-relead-8-0
+page: 19
+slide_archetype: appendix
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: market-sizing
+  rationale: 'Disagrees with pass-1 (market-sizing, 0.92). Render shows two visibly
+    different chart styles glued together: a large stacked-bar chart (blue title,
+    one font) and a separately bordered "India Hydrogen Market" panel bundling a
+    stacked bar, a pie chart, and a technology bar chart in its own font/heading
+    style - both read as pasted-in market-research report screenshots, continuing
+    the zero-house-chrome appendix register of p016-p018 rather than deck-authored
+    slide design. The quantification content (TAM figures, CAGR, USD market size)
+    remains a clean match for market-sizing, kept as secondary.'
+  escalation_reason: 'Same register-vs-content pattern as the preceding three pages
+    - part of one batch policy question for the orchestrator (does the appendix
+    section default to appendix archetype, or keep content-specific archetypes with
+    a register flag?).'
+coarse_sections: []
+sections:
+  - section_id: sec-title
+    section_name: 'Forecast Global Hydrogen Demand heading'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: 'Names the chart''s topic (global hydrogen demand forecast by sector).'
+    expected_content_type: 'bold blue headline, 1 line'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Blue heading color and font differ from every prior page''s black plain headings and from the deck''s own green chrome - consistent with a pasted-in report chart rather than deck-authored text.'
+  - section_id: sec-main-chart
+    section_name: 'Global hydrogen demand stacked bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: left-two-thirds
+    section_purpose: 'Quantifies global hydrogen demand growth 2022-2070F by sector as the primary market-sizing evidence.'
+    expected_content_type: 'stacked bar chart, 6 year-columns x 7 sector series, value labels per segment'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A diagonal arrow annotation ("47.2% CAGR (2022-2070F)") is layered over the chart body - an annotation-layer element attached to this section rather than broken out separately.'
+  - section_id: sec-india-market-panel
+    section_name: 'India Hydrogen Market panel'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: right-third
+    section_purpose: 'Supplements the global forecast with India-specific market sizing: regional share, market size by year, type split, and technology split.'
+    expected_content_type: 'bordered panel containing a stacked horizontal bar (regional share), 2 USD stat values (2023/2030 market size), a pie chart (merchant vs captive), and a horizontal bar chart (technology, in Bn)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single rectangular border frames four distinct chart types under one heading - reads as an imported analyst-report exhibit rather than a deck-native construction; recorded as a candidate multi-chart panel pattern (see candidate_block_schemas).'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left two-thirds: title + large stacked bar chart with legend and CAGR arrow annotation. right third: bordered India-market panel with 4 sub-charts/stats stacked vertically.'
+  reading_flow: 'left chart read first (global scale), then right panel for India-specific detail'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1F5C99', name: 'blue heading text (report-style, not deck green)', approx: true }
+    - { hex: '#F2C230', name: 'yellow/gold (Transport series, pie captive slice)', approx: true }
+    - { hex: '#8E7CC3', name: 'purple/lavender (Industry series)', approx: true }
+    - { hex: '#1C1C1C', name: 'black (Power series)', approx: true }
+    - { hex: '#4472C4', name: 'blue (pie merchant slice, technology bars)', approx: true }
+  font_tendencies: 'sans-serif chart-native fonts, two distinct heading styles between the two chart sources - itself evidence of two different pasted-in origins'
+  spacing_rhythm: 'dense chart-native tick/legend spacing; right panel sub-charts stacked with minimal gutter inside its border'
+  icon_style: 'none'
+  chart_treatments: 'stacked column chart (main), stacked horizontal bar, pie chart, and horizontal bar chart (India panel) - the only slide so far in this range with native chart objects rather than screenshots/photos, though still visually foreign to the deck''s own chrome'
+candidate_block_schemas:
+  - 'bordered multi-chart market-sizing panel: one rectangular frame bundling 3-4 small charts/stats under a single sub-heading - candidate pattern worth tracking if it recurs in other market-sizing/financial-projection slides across the corpus'
+family_hints:
+  - 'fourth consecutive appendix-register page with no deck chrome, this time via native (not screenshot) charts in a foreign color/font system - reinforces the deck''s appendix section as assembled from external source material'
+quality_flags:
+  - sections-uncertain

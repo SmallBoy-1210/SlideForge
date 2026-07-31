@@ -1,0 +1,144 @@
+observation_id: 'obs.strategy-rb.p004'
+source_id: 'src.strategy-rb'
+page: 4
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified. Imperative headline states the recommended action (product line extension for children-focused handwash), followed by a boxed recommendation-panel restating the strategy, a persona justifying the target user, a rationale block (''Why This Product''), a feature-focus grid, an industry precedent, and promotion-channel next steps — full recommendation-slide anatomy confirmed.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Recommendation headline banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States the imperative recommendation: create a children-focused handwash line extension for Tier 1-2 penetration.'
+    expected_content_type: 'full claim sentence, bold, on solid accent-color band'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Authoring defect, not a design device: the headline''s final word (''...for pa-rents'', truncated to ''rents'' on render) overflows below the green banner onto the white canvas in unbacked yellow text — text did not fit the box. Flagged in quality_flags; do not treat as an intentional three-line overflow style.'
+  - section_id: 'sec-logo-strip-header'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent sponsor branding (Reckitt).'
+    expected_content_type: 'single sponsor wordmark/logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-user-persona'
+    section_name: 'Target persona — Meera'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-column'
+    section_purpose: 'Grounds the recommendation in a concrete target user, justifying the children-focus decision through her voice and attributes.'
+    expected_content_type: 'illustrated avatar + 2 speech-bubble quotes + 4-item checkmarked attribute list, with a rotated ''User Persona'' tab label'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001', 'blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The green-checkmark attribute checklist matches blk.icon-label-list.001''s icon+short-label anatomy; the rotated ''User Persona'' tab matches blk.section-header-chip.001''s rotated-rail variant (same device as p003''s ''Portfolio Width/Length'' tabs).'
+      - 'No dedicated persona-card block exists yet in the library — this illustrated-avatar-plus-speech-bubble treatment is a new candidate_block_schema.'
+  - section_id: 'sec-recommendation-panel'
+    section_name: 'Strategy statement and named proposition'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'center (upper)'
+    section_purpose: 'States the chosen strategy in a solid banner and names the specific product proposition beneath it.'
+    expected_content_type: 'solid orange banner (strategy sentence) + dashed-outline tagline box (''Our Proposition- Children focused Handwashes by Dettol'')'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Solid banner matches blk.section-header-chip.001; the dashed proposition tagline beneath it reuses the same lighter dashed sub-header treatment seen on p003''s ''Our Proposition-'' labels rather than a solid chip.'
+  - section_id: 'sec-why-this-product'
+    section_name: 'Why This Product rationale'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'center (middle)'
+    section_purpose: 'Gives 3 reasons the recommendation holds: brand loyalty, market attractiveness, willingness to pay.'
+    expected_content_type: '3 icon+sentence rows, each dashed-bordered, with a rotated ''Why This Product'' tab label'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001', 'blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Icons (bar chart, coin-with-plant, browser/laptop) are distinct line-art per reason, one-to-one with blk.icon-label-list.001''s icon+label anatomy.'
+  - section_id: 'sec-product-focus-grid'
+    section_name: 'Product Focus On feature grid'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-column'
+    section_purpose: 'Enumerates 4 parallel product-design features supporting the children-focused positioning.'
+    expected_content_type: '2x2 grid of green-outline rounded-rect cards, each a short phrase, with a rotated ''Product Focus on-'' tab label'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001', 'blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Rejected blk.two-by-two-matrix.001: the 2x2 arrangement here is a space-efficient grid of 4 parallel, unordered feature tags with no axis labels or spatial-position semantics — not a positioning/priority matrix. This is a genuine near-miss on shape alone; matched to insight-card''s ''parallel grid of 2-4'' signal instead.'
+  - section_id: 'sec-industry-use-case'
+    section_name: 'Disney industry precedent'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-left'
+    section_purpose: 'Cites an external industry precedent (Disney) as evidence that children-focused handwash is a proven category.'
+    expected_content_type: 'solid header chip + brand logo + 2 product photos + 2-item bullet list naming real products'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-promotion-campaigns'
+    section_name: 'Promotion campaign channels'
+    section_archetype: 'next-step-callout'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-right'
+    section_purpose: 'Proposes forward-looking promotional channels to execute the recommendation.'
+    expected_content_type: 'solid header chip + 4 icon+short-label channel items (School Campaigns, Dettol game, Park & Mall activities, TV Campaigns)'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.icon-label-list.001', 'blk.section-header-chip.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each channel uses a distinct colorful flat icon (teacher+students, game controller, park scene, monitor) — a different icon treatment from the line-art icons in sec-why-this-product on the same slide.'
+  - section_id: 'sec-deck-footer-band'
+    section_name: 'Team/institution/competition footer strip'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Persistent deck chrome identifying the team, institution, and competition.'
+    expected_content_type: '''TEAM LUCKNOW NAWABS'' text + ''IIM Lucknow'' navy box (left) + ''GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose'' lockup (right)'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: key-message banner (with overflow glitch) + Reckitt logo top-right | left-column: User Persona card | center-column: recommendation-panel banner+tagline, then Why This Product rationale | right-column: Product Focus On 2x2 feature grid | lower band: Industry use case (left) + Promotion Campaigns (right) | bottom-strip: team/institution/competition footer'
+  reading_flow: 'Top banner (recommendation claim, with a rendering overflow), then left to the persona for justification, center for the restated strategy and reasons, right for the feature grid, down to the industry precedent and promotion channels, ending at the footer.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#2CA050', name: 'bright green (banner fill, checkmark icons, dashed rule)' }
+    - { hex: '#FFF200', name: 'bright yellow (headline text)' }
+    - { hex: '#F07F1B', name: 'orange (solid chips, rotated tabs, dashed borders)' }
+    - { hex: '#D9EAD3', name: 'pale green (feature-grid card fills)' }
+  font_tendencies: 'Serif deck-wide, consistent with p001-p003. Bold italic serif again used for none here (plain bold/regular mix); rotated-tab labels are bold serif white-on-orange, matching p003''s rotated tabs exactly.'
+  spacing_rhythm: 'Horizontal dashed green rule separates the upper (persona/strategy/rationale/focus-grid) block from the lower (industry precedent/promotion) block — same dashed-rule structuring device as p002/p003.'
+  icon_style: 'Three distinct icon registers on one slide: flat cartoon avatar + green circle checkmarks (persona), thin line-art icons (why-this-product reasons), and colorful flat scene icons (promotion channels) — the most icon-style variety seen on a single slide so far in this deck.'
+  chart_treatments: 'None — no charts; product photography, illustration, and icon rows carry the argument.'
+candidate_block_schemas:
+  - 'Persona quote-card: illustrated avatar + 2 speech-bubble callouts + checkmarked attribute list under a rotated tab label — not yet a named block in the library (persona-card has no block schema yet).'
+  - 'Recommendation-panel + dashed-tagline combo (solid strategy banner directly above a dashed ''Our Proposition-'' sub-header) recurs in the same structural position as p003''s proposition headers — a possible 2-tier header pattern worth tracking across the deck.'
+family_hints:
+  - 'Same green/yellow/orange palette persists for the 4th consecutive content slide — strong evidence of a deck-wide (not per-slide) accent system.'
+  - 'Icon-style inconsistency continues and intensifies here (3 distinct registers on one slide) — reinforces the p003 flag that icon treatment is not standardized within this deck.'
+  - 'Rotated vertical-rail tab labels (User Persona / Why This Product / Product Focus on-) are now a 3-slide-running device (p003 Portfolio Width/Length, p004 x3) — likely a strong family-level convention for this deck.'
+quality_flags: ['key-message-banner-text-overflow']

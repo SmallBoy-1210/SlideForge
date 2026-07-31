@@ -1,0 +1,112 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p001
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook deck-opener title slide. Central green banner with competition name "National Analytics Challenge 2024 Student Track" in all caps. Team name "Team Prodalytics" displayed prominently with three team member photos below (Shravani Shah, Yash Jain, Viraj Sancheti) in rounded-corner cards. Logo strip at top (XLRI, Tata) and bottom (DARVIX). Background hero image with technology/analytics visualization. Minimal body argument, focus on identification and branding.'
+sections:
+  - section_id: sec-sponsor-logo-cluster
+    section_name: 'Chi Square + Tata Insights and Quants logo cluster'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-left'
+    section_purpose: 'Identify the competition brand (Chi Square) and its data-analytics sponsor (Tata Insights and Quants), with a small "presents" kicker line beneath.'
+    expected_content_type: '2 stacked logo lockups + 1-word kicker text'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Chi Square logo sits directly above the Tata Insights and Quants lockup, both left-aligned; the "presents" kicker is centered beneath in small green bold text.'
+  - section_id: sec-institution-logo
+    section_name: 'XLRI institution crest'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-right'
+    section_purpose: 'Anchor institutional ownership of the submission (host business school).'
+    expected_content_type: 'single crest/seal image with anniversary ribbon device'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Fixed small-scale corner placement, consistent with dual-logo-header corner-pair variant.'
+  - section_id: sec-host-club-logo
+    section_name: 'DARVIX club wordmark'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'bottom-right'
+    section_purpose: 'Credit the student analytics club (DARVIX, Data Analytics Research and Visualization at XLRI) that packaged the submission.'
+    expected_content_type: 'single wordmark logo + tagline'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Reads as the optional third program-badge mark in the dual-logo-header anatomy, sitting opposite the institution crest.'
+  - section_id: sec-competition-title-banner
+    section_name: 'Competition name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'left-third (upper-middle)'
+    section_purpose: 'State the specific competition/track this deck is submitted to.'
+    expected_content_type: 'two-line all-caps headline on a solid-fill banner'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Solid green rounded-rectangle banner, bold white all-caps text, only bordered/filled text block on the slide — reads as the focal element despite being left-aligned rather than centered.'
+  - section_id: sec-persona-cards
+    section_name: 'Team Prodalytics member cards'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Introduce the three team members by name and face beneath a "Team Prodalytics" heading.'
+    expected_content_type: '3x (headshot photo in rounded-border card + name caption)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Group heading "Team Prodalytics" in light-blue rounded display font sits directly above the row and is read as part of this section, not a separate zone.'
+      - 'All three cards share identical green rounded-border framing and equal sizing — no candidate block schema in the library covers this rounded-photo-card treatment; flagging as a new candidate rather than forcing a match.'
+  - section_id: sec-hero-background
+    section_name: 'Green tech/world-map hero backdrop'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'right-two-thirds (full-bleed)'
+    section_purpose: 'Set an analytics/technology tone via decorative imagery; carries no data or labels of its own.'
+    expected_content_type: 'full-bleed photo-illustration: world map silhouette + line-icon hexagons (gear, turbine, recycle, sun) + faint numeric overlays'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Left canvas is plain white; right two-thirds is the green photo-illustration — a literal split-band composition matching the split-band-bookend template.'
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: sponsor logo cluster; top-right: institution crest; center-left (upper): green title banner; center-left (mid): "Team Prodalytics" heading; lower-left: 3 persona photo cards; bottom-right: host club logo; right two-thirds + full background: hero photo-illustration'
+  reading_flow: 'top-left logos -> green title banner -> "Team Prodalytics" heading -> persona card row, with the green hero visual read last as backdrop'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#5A9E3D', name: 'competition green (banner + hero wash)' }
+    - { hex: '#FFFFFF', name: 'white canvas (left half)' }
+    - { hex: '#1560BD', name: 'Tata brand blue (logo only)' }
+    - { hex: '#7EC8E3', name: 'light sky blue (Team Prodalytics display text)' }
+  fonts:
+    - 'Bold sans-serif all-caps for the title banner (high weight contrast vs. body)'
+    - 'Rounded display sans with subtle drop-shadow for "Team Prodalytics" — visually distinct from the banner font, a one-off decorative treatment'
+    - 'Small bold sans for names beneath photos'
+  spacing_rhythm: 'Generous white margin around the left-column stack; persona cards evenly gapped in a single row'
+  icon_style: 'White line-icon glyphs (gear, wind turbine, recycle arrows, sun) inside hexagon outlines, scattered across the hero background — decorative, not denotative labels'
+  chart_treatments: 'none present'
+candidate_block_schemas:
+  - 'Rounded-corner headshot photo card with colored border + centered name caption beneath, deployed in a row of 3 — no existing block_id matches this treatment; potential new candidate block for persona-card rows.'
+family_hints:
+  - 'Split white-canvas-left / full-bleed-photo-right composition strongly matches blk.split-band-bookend.001 anatomy (full-bleed background + display title + logo lockup + team credits/photos).'
+  - 'Green as the singular brand accent (banner, hero wash, card borders) — likely a deck-wide primary hue.'

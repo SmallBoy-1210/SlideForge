@@ -1,0 +1,64 @@
+observation_id: obs.test2.p010
+source_id: src.test2
+page: 10
+slide_archetype: appendix
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: "Appendix section opener with detailed media plan budget breakdown table showing phases (Awareness/Consideration/Retargeting), channels (Social, Display, Video, Amazon, SEO), formats, and budgets by phase; dense backup detail characteristic of appendix material. Confirmed against render: the slide is entirely a single dense spreadsheet-style table under an 'Appendix' badge -- no headline, key message, or narrative framing of any kind, the strongest possible appendix signal (reduced design care, raw tabular backup)."
+
+sections:
+  - section_id: sec-appendix-tag
+    section_name: "'Appendix' section badge"
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: "Marks this slide's position within the deck's backup/appendix section; on this page it is the only header element -- there is no separate slide-title."
+    expected_content_type: "small dashed-outline rounded rectangle, bold navy 'Appendix' label"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Pass-1 coarse labeling assumed a top-band slide-title zone; on inspection the only top-zone element is this badge -- no title text is present on this page."
+
+  - section_id: sec-budget-table
+    section_name: "Phase x Channel x Format budget breakdown table"
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: full-bleed
+    section_purpose: "Provides the granular line-item budget detail underlying the summarized media plan shown earlier in the deck (p005)."
+    expected_content_type: "spreadsheet-style table: Phase / Channel / Format / Budget(Lakhs) columns, ~13 data rows grouped into 3 color-coded phase blocks"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Row groups are color-coded by phase (lavender=Awareness, pale-yellow=Consideration, pale-green=Retargeting), with merged phase-label cells on the left carrying date range and total budget %."
+      - "No chart or visual summary accompanies the raw table -- pure data-dump treatment typical of appendix backup."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top-left: Appendix badge only (no title). Remainder of canvas: single large multi-row, multi-column budget table."
+  reading_flow: "appendix badge -> top-to-bottom through phase-color-coded row groups -> left-to-right within each row (Channel -> Format -> Budget)"
+  density: dense
+
+token_readings:
+  dominant_colors:
+    - "#1B3A6B (navy badge text/table header text)"
+    - "#DCD3EE (lavender Awareness row group)"
+    - "#FCEBB6 (pale-yellow Consideration row group)"
+    - "#D9EAD3 (pale-green Retargeting row group)"
+    - "#F7C9A8 (peach header row)"
+  fonts: "Plain sans-serif table text, no display headline typography on this page at all -- functional/spreadsheet register."
+  spacing_rhythm: "Dense grid rows with thin black rules; minimal padding, values right-aligned in the Budget column."
+  icon_style: "none"
+  chart_treatments: "n/a"
+
+candidate_block_schemas:
+  - "Dashed-outline 'Appendix' badge (recurs p008-p014)"
+  - "Color-coded-by-phase spreadsheet table with merged phase-label cells (repeatable backup-data-table block)"
+
+family_hints:
+  - "Distinct from both the dashboard-infographic family (p002-p006) and the evidence-gallery family (p008-p009) -- this is a plain-table 'raw data backup' sub-family, likely shared with other numeric appendix pages across the corpus."
+  - "Phase color coding (lavender/yellow/green) does not match the orange/blue/purple funnel-phase palette used on p005/p006 -- worth flagging during token synthesis as a possible palette inconsistency within the same deck."
+
+quality_flags: []

@@ -1,0 +1,80 @@
+observation_id: 'obs.strategy-rb.p007'
+source_id: 'src.strategy-rb'
+page: 7
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified. Textbook deck closer: ''THANK YOU'' banner, identical competition badge and hero-illustration background to p001, no argument content. Confirms the split-band-bookend pattern within this single deck (title p001 / closer p007, same master with only the team-credit banners swapped out).'
+sections:
+  - section_id: 'sec-thankyou-banner'
+    section_name: 'Thank-you closing banner'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center-left (lower-middle)'
+    section_purpose: 'Delivers the deck''s final condensed statement, closing the presentation.'
+    expected_content_type: 'short 2-word closing phrase (''THANK YOU''), bold white serif on magenta banner'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Occupies the same banner style (magenta fill, bold white serif) as p001''s team-name/member banners, but this slide drops the member-name and institution bars entirely — only one banner remains, confirming the bookend template''s content slots are optional and swapped per bookend use.'
+  - section_id: 'sec-event-badge'
+    section_name: 'Competition name badge'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center'
+    section_purpose: 'Repeats the competition/theme identity as persistent branding on the closing slide, unchanged from the title slide.'
+    expected_content_type: 'circular badge, competition name + subtitle, identical to p001'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pixel-identical to sec-event-badge on p001 (same circles, same wordmark, same position) — this is the one element of the bookend template that does NOT change between title and closer, unlike the note text in blk.split-band-bookend.001''s anatomy which describes the title text as the variable element; here the badge is fixed chrome and the small magenta banner is the variable slot instead.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent sponsor branding (Reckitt), identical position to every other slide in this deck.'
+    expected_content_type: 'single sponsor wordmark/logo image'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Lightbulb wireframe illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'left-third'
+    section_purpose: 'Repeats the innovation/idea tone illustration from the title slide to bookend the deck visually.'
+    expected_content_type: 'large low-poly wireframe illustration (lightbulb) with scattered triangle/dot accents, plus a smaller partial fragment of the same graphic bleeding off the bottom-left corner'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Three small line-art accent icons (mindset profile head, coin-with-plant growth icon, dashed-circle lightbulb icon) recur in the same positions as p001 and attach to this section as decorative accents, not their own zone.'
+      - 'A second, smaller/cropped fragment of the wireframe pattern bleeds off the bottom-left edge beneath the thank-you banner — not present on p001; treated as decorative bleed of the same asset, not a separate section.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: sponsor logo | center-right: circular competition badge (identical to p001) | left-third: lightbulb hero illustration (plus a smaller cropped fragment bottom-left) | center-left (lower-middle): ''THANK YOU'' banner'
+  reading_flow: 'Eye lands on the high-contrast circular badge first (unchanged competition branding), then to the ''THANK YOU'' banner lower-left, with the hero illustration and sponsor logo read as ambient framing.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta/pink (banner fill, badge accent circle)' }
+    - { hex: '#D9DEE3', name: 'light blue-grey background' }
+    - { hex: '#2E3B4A', name: 'dark navy (subtitle chip fill)' }
+    - { hex: '#FFC72C', name: 'gold accent circle' }
+    - { hex: '#5B3A78', name: 'purple wireframe swirl accent' }
+  font_tendencies: 'Bold serif white-on-magenta for ''THANK YOU'', identical typographic treatment to p001''s banners; bold condensed sans for the badge wordmark — same mixed serif/sans pairing as p001.'
+  spacing_rhythm: 'Matches p001 almost exactly; the only compositional change is fewer banners (1 instead of 5), leaving more open background visible.'
+  icon_style: 'Same thin line-art icon set as p001 (mindset profile, coin-with-plant, dashed-circle lightbulb).'
+  chart_treatments: 'None — no data visualization, consistent with p001.'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms within a single deck (not just via the sibling submission deck) that blk.split-band-bookend.001''s master-reused-for-title-and-closer replication rule applies here: p001 and p007 share the identical background/badge/hero-illustration/logo, differing only in the small banner content and the presence/absence of team-credit bars.'
+quality_flags: []

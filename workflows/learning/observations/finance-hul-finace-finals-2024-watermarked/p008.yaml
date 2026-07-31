@@ -1,0 +1,88 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p008'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 8
+slide_archetype: 'financial-projection'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Detailed organic-growth financial model projecting FY24-FY30 performance. Dense table structure with revenue, COGS, gross profit, operating expense, EBITDA, and net-profit progressions and percentages. Right-side numbered callouts (1-4) explain key assumptions and drivers. Textbook financial-projection archetype with model logic and growth assumptions.'
+sections:
+  - section_id: 'sec-kicker-label'
+    section_name: 'Exhibit kicker label'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-left corner, above title'
+    section_purpose: 'Label the exhibit as the organic growth model before the formal title is read.'
+    expected_content_type: 'single small gray caption line'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-title'
+    section_name: 'Financial model title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-band'
+    section_purpose: 'Name the exhibit as an organic growth projection assuming the homegrown cereals segment.'
+    expected_content_type: 'two-tone bold headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-financial-table'
+    section_name: 'FY24-FY30 financial model table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'full-width body'
+    section_purpose: 'Lay out the full multi-year P&L bridge from revenue to net profit, split between existing business and the new cereals segment.'
+    expected_content_type: 'dense table: Value/% column pairs per fiscal year, nested Existing vs Cereals-segment rows'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'COGS, Gross profit, EBITDA, and Net profit rows use a red-to-green heat-map fill by value magnitude.'
+      - 'Each top-level line item (Revenue, COGS, Gross profit, Net profit) has nested "Existing" and "Cereals segment" sub-rows.'
+  - section_id: 'sec-assumption-callouts'
+    section_name: 'Model assumption callouts'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-margin'
+    section_purpose: 'Explain the key drivers and assumptions behind specific table rows.'
+    expected_content_type: 'circled number + explanatory paragraph, four times, keyed to table rows'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Numbered badges (1-4) also appear inline to the left of the corresponding table row for cross-reference.'
+  - section_id: 'sec-footnote'
+    section_name: 'Percentage-basis note and legend'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Clarify that percentages are reported on a revenue base and provide the heat-map color legend.'
+    expected_content_type: 'small gray note text plus a Low-High color-gradient legend'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top-left kicker label small caption above the title. Top: bold two-tone title bar. Body: full-width dense FY24-FY30 financial table (Value/% column pairs per year) with heat-mapped COGS/Gross-profit/EBITDA/Net-profit rows and nested "Existing" vs "Cereals segment" sub-rows. Right margin: 4 circled-number annotation callouts keyed to specific table rows. Footer: percentage-basis note plus a Low-High color-gradient legend.'
+  reading_flow: 'Title, then a left-to-right and top-to-bottom scan of the financial table by year column, cross-referencing the 4 numbered callouts on the right as they align to table rows.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#E74C3C to #58D68D red-to-green heat-map gradient (financial rows)'
+    - '#F2F3F4 light gray (alternating row banding)'
+    - '#1B4F72 navy (circled annotation badges)'
+  fonts: 'Bold sans-serif headers and row labels; regular sans-serif numeric cells; small gray caption font for the kicker label and footnote.'
+  spacing_rhythm: 'Very tight multi-year column grid (7 years x 2 sub-columns) requiring small font sizes; right-margin callouts spaced to align vertically with their referenced rows.'
+  icon_style: 'None on this slide beyond the circled numeral badges.'
+  chart_treatments: 'No charts - this is a pure heat-mapped financial table.'
+candidate_block_schemas:
+  - 'Multi-year financial table with paired Value/% columns and nested existing-vs-segment breakdown rows.'
+  - 'Circled numeric annotation callout keyed to a specific table row (same badge style as p4).'
+family_hints:
+  - 'The circled-numeral annotation badge is a deck-wide recurring device (p4, p8, p9).'
+  - 'The heat-map financial coloring is the same treatment used in p5''s comparison matrix - shared "financial-detail-table" block family.'
+quality_flags: []

@@ -1,0 +1,128 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p024
+source_id: src.finance-exchequer-iima-netmeds
+page: 24
+slide_archetype: 'candidate:company-profile'
+classification:
+  confidence: 0.55
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: 'Render shows a continuation of the same ''COMPANY PROFILE'' banner/section
+    as p023 (identical title-banner block, same deck-nav highlight on ''Company
+    overview''). Content is a Key Financials table (Revenue/Net profit/margin, 2018-2020
+    actuals with growth%), a matching revenue-vs-net-profit combo chart, a Funding
+    details table (2015-2018 rounds, investor logos), and an M&A activity timeline
+    (2015-2020, ending ''Acquired by Reliance Retail''). All figures are historical/actual,
+    not forward projections, so ''financial-projection'' (pass-1''s label) is only
+    a partial fit driven by taxonomy gap, not a forecasting slide.'
+  escalation_reason: 'Same candidate:company-profile hybrid as p023 (paired background/context
+    page: financial and funding history of the profiled company). Retained financial-projection
+    as secondary since it is the closest existing archetype for retrieval (chart-zone
+    + stat-cluster + evidence-block pattern). Flagging for orchestrator alongside
+    p023: confidence below 0.70 and a new candidate archetype spanning both pages.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck section breadcrumb'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: top-band
+    section_purpose: 'Shows progress through the deck''s 7 major sections, highlighting ''Company overview''.'
+    expected_content_type: '7-item horizontal chevron breadcrumb + tri-color progress bar beneath'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Company Profile title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: top-band
+    section_purpose: 'Names the slide''s topic; identical banner block to p023.'
+    expected_content_type: 'Short title text (''COMPANY PROFILE'') on a full-width solid teal drop-shadowed banner'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-financials-table
+    section_name: 'Key financials table'
+    section_archetype: evidence-block
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: left-upper
+    section_purpose: 'Shows 3-year actual revenue, net profit and margin figures with growth%.'
+    expected_content_type: '3-row x 3-year metrics table (Revenue, Net profit, Net profit margin) for 2018-2020 with growth% in colored text'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Positive growth% shown in green text, negative in red text.'
+      - 'Table bottom row is visually overlapped by the chart legend beneath it (layout collision).'
+  - section_id: sec-financial-chart
+    section_name: 'Revenue/profit trend chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: left-lower
+    section_purpose: 'Visualizes revenue vs. net profit and margin trend across 2016-2020.'
+    expected_content_type: 'Combo bar+line chart, dual y-axis (Amount USD / Margin%), 5 year categories'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bars: blue = Revenue, green = Net Profits; line marker series = Net Profits Margin.'
+      - 'Chart top edge visually overlaps the Key Financials table above it.'
+  - section_id: sec-funding-table
+    section_name: 'Funding details table'
+    section_archetype: evidence-block
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: right-upper
+    section_purpose: 'Lists funding rounds and summarizes total funding, acquirer and acquisition price.'
+    expected_content_type: '4-row funding-round table (Year/Amount/Series/Investors) plus 3 summary rows (Total funding, Acquired by, Acquisition Price)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-investor-logos
+    section_name: 'Investor logo strip'
+    section_archetype: logo-strip
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: right-mid
+    section_purpose: 'Displays the logos of the named investors.'
+    expected_content_type: '4 investor logos in a row, labeled via a rotated side tab reading ''Investors'''
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-ma-timeline
+    section_name: 'M&A activity timeline'
+    section_archetype: timeline-band
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: right-lower
+    section_purpose: 'Shows chronological M&A/acquisition events for the company.'
+    expected_content_type: 'Horizontal dotted timeline with 4 year markers (2015, 2017, 2018, 2020), each with an acquired-company or acquirer logo/label'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Final marker (2020) is distinguished as ''Acquired by'' with the acquirer''s (Reliance Retail) logo, versus earlier markers labeled ''Acquiree''.'
+  - section_id: sec-source-footnote
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: 'candidate:company-profile'
+    relative_position: bottom-right-corner
+    section_purpose: 'Cites the source of the financial/funding data.'
+    expected_content_type: 'Small bold ''Source:'' label, text truncated/cut off at slide edge in the render'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav breadcrumb + logo; below: full-width title banner; body split into left half (key-financials table over a revenue/profit chart) and right half (funding table, investor logos, M&A timeline), separated by a dashed vertical divider'
+  reading_flow: 'top-down then left-to-right: financials/chart column first, then funding/investors/M&A column'
+  density: dense
+token_readings:
+  dominant_colors: ['#1E8F8A (title banner teal)', '#1B3A5C (dark-navy table headers)', '#DCF3F1 (light-cyan table header row)', '#27AE60 (positive growth green)', '#C0392B (negative growth red)', '#FFFFFF background']
+  font_tendencies: 'Same sans-serif family as p023; table headers bold white-on-navy, body figures ~16-18pt, summary-row labels bold'
+  spacing_rhythm: 'Very tight — table and chart elements visually collide, indicating a dense/overloaded layout for this sub-page'
+  icon_style: 'Investor and M&A-party logos only; no custom icon set'
+  chart_treatments: 'Dual-axis combo bar+line chart (bars for Revenue/Net Profits, line for margin%), standard Office chart styling with legend at top'
+candidate_block_schemas:
+  - 'Dark-navy header table block (distinct from p023''s light-cyan header block) — two different table-header color schemes used within the same ''Company Profile'' section'
+  - 'Dotted-line horizontal timeline with circular date markers and logo/label pairs, reused pattern for chronological event strips'
+family_hints:
+  - 'Title banner identical to p023, confirming a shared sub-section family'
+  - 'Introduces a second, darker table-header treatment (navy) alongside the light-cyan chip family seen on p023 — worth reconciling during family synthesis'
+quality_flags: ['layout-overlap-artifact']

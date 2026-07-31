@@ -1,0 +1,66 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p010
+source_id: src.finance-bikajifoods-stockpitch
+page: 10
+slide_archetype: conclusion
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: team-intro
+  rationale: 'Deck closer with ''THANK YOU'' call-out, team member photos with names and IDs, and team/company attribution. Combines closing gratitude with team introduction. Primary archetype is conclusion (deck closer); secondary is team-intro for the explicit team credential display.'
+sections:
+  - section_id: sec-persona-cards
+    section_name: 'Team member portrait cards'
+    section_archetype: persona-card
+    parent_slide_archetype: conclusion
+    relative_position: 'center-band, upper'
+    section_purpose: 'Put a face and name to each team member being thanked, reinforcing personal credit at the deck''s close.'
+    expected_content_type: '3 oval-cropped headshot photos, each captioned with a red name banner and a white student/employee ID row below it'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 3 cards, evenly spaced in a single row, matching the team size established on the title slide.'
+      - 'Each card''s photo has a warm brick-wall background; caption uses a red name banner directly above a white ID row, with no border framing around the photo itself.'
+  - section_id: sec-team-company-attribution
+    section_name: 'Competition, team, and company attribution table'
+    section_archetype: team-attribution
+    parent_slide_archetype: conclusion
+    relative_position: 'center-band, lower'
+    section_purpose: 'State the competition, team name, and pitched company in a formal label:value table beneath the persona cards.'
+    expected_content_type: 'red banner header naming the competition, followed by 2 label:value rows (Team Name, Company Name)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold field labels (''Team Name:'', ''Company Name:'') sit flush-left with values placed to their right, echoing the red-banner-plus-white-row convention used in the persona captions above.'
+  - section_id: sec-thank-you-banner
+    section_name: 'Thank-you closing statement'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-band'
+    section_purpose: 'Deliver the deck''s final valedictory message as the single largest text element on the slide.'
+    expected_content_type: 'one line, oversized bold red caps (''THANK YOU!'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Positioned at the bottom of the canvas rather than the top - an atypical placement for slide-title, used here because the whole slide builds toward this closing line.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'thin gold rule at the top edge (decorative, attaches to no single content section) / center-upper band: 3 persona-card portraits with name/ID captions / center-lower band: 2-row attribution table under a red competition-name banner / bottom band: large red ''THANK YOU!'' display text / thin gold rule at the bottom edge (decorative)'
+  reading_flow: 'top-down: persona photos scanned left-to-right, then down into each photo''s name/ID caption, then down to the team/company attribution table, ending on the large THANK YOU closing statement'
+  density: moderate
+token_readings:
+  dominant_colors: 'deep red #C8102E (persona name banners, competition-name banner fill, THANK YOU display text - consistent with the brand red seen on p001/p009), white background and table rows, thin gold #D8A73D top/bottom framing rules, warm brick-red photo backgrounds behind the 3 portraits'
+  fonts: 'bold red extra-large sans caps for THANK YOU (largest element on the slide); bold white-on-red sans for persona name banners and the competition-name table header; regular sans for ID numbers and table values; bold sans for table row labels (''Team Name:'', ''Company Name:'')'
+  spacing_rhythm: '3 equally spaced oval portrait frames aligned in a single row, each tightly stacked into its red-name/white-ID caption band directly below; the attribution table sits centered with generous whitespace below the persona block; THANK YOU is isolated with wide whitespace above it, anchoring the bottom of the slide'
+  icon_style: 'none - oval-cropped photographic portraits are the only imagery; no icons or iconography present'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'oval-portrait-persona-card: oval-cropped photo + red name banner + white ID caption row, repeated 3x in an evenly spaced row'
+  - 'labeled-attribution-table: red banner header (competition/event name) + 2-row label:value table (Team Name / Company Name)'
+family_hints:
+  - 'red banner-header-plus-white-body-row table convention echoes p009''s gold-banner tabular convention, but uses red instead of gold - likely an identity/attribution-table variant distinct from data tables'
+  - 'oval-cropped portrait frame with brick-wall background recurs as this deck''s persona/photo treatment'
+  - 'thin gold top/bottom rule framing device is consistent with p001 and other slides in this deck, functioning as a deck-wide border motif'
+quality_flags: []

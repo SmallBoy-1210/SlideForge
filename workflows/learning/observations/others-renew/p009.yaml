@@ -1,0 +1,142 @@
+observation_id: obs.others-renew.p009
+source_id: src.others-renew
+page: 9
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render p009.png (nav: BaaS active, printed page "8"). This is the content pass-1 originally filed as p008.yaml (one-page-late shift, see p003.yaml note). Key-message-banner introduces and defines Battery-as-a-Service; body covers target customers, a components/functionality breakdown, industry outlook, and a digital-platform screen-flow -- textbook solution-overview (product concept + hero mockup + pillar structure before the business-case detail that follows on p010). The screen-flow mockup is a supporting section, not the slide''s primary content, so this stays solution-overview rather than ui-wireframe. Confirmed at pass-1''s original confidence.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'center-left: option-column'
+  - 'center-center: framework-diagram-zone'
+  - 'center-right: product-mockup'
+  - 'bottom-left: chart-zone'
+  - 'bottom-center: stat-cluster'
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "BaaS" as the active stage.'
+    expected_content_type: '7-segment chevron strip (fixed root + 6 phases) + brand wordmark'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+  - section_id: sec-key-message-banner
+    section_name: 'BaaS definition statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'Defines Battery-as-a-Service as the concept being pitched.'
+    expected_content_type: 'one italicized full-sentence claim, full width'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-target-customers
+    section_name: 'Target customers'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Enumerates the customer segments BaaS addresses and the supporting policy/scheme factors behind each.'
+    expected_content_type: '4 parallel segment boxes (Industrial, Commercial & Residential, Renewable Projects, EV Charging) each linked by a downward arrow to a supporting-scheme box beneath'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same 2-tier segment-card construction (segment name row + linked sub-detail row) as p002''s Target Customers panels -- a recurring deck template, no dedicated block schema in the library for it'
+  - section_id: sec-industry-outlook
+    section_name: 'Industry outlook (BaaS market)'
+    section_archetype: chart-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Quantifies the global energy-storage-as-a-service market size and growth to support the solution''s market opportunity.'
+    expected_content_type: 'vertical bar chart (2020-2028, with CAGR oval callout) + donut/pie chart (market share by end-user)'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-industry-outlook-logos
+    section_name: 'Major players (BaaS market)'
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Names incumbent players in the energy-storage-as-a-service space.'
+    expected_content_type: '5 company logos'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-baas-components
+    section_name: 'BaaS components'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (upper)'
+    section_purpose: 'Names the 3 underlying technology components (Sensors, AI/ML, Cloud) that power BaaS.'
+    expected_content_type: '3 icons joined by plus signs, under a "Components" vertical rail label'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.icon-label-list.001]
+  - section_id: sec-baas-category-bands
+    section_name: 'BaaS functional categories'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (middle)'
+    section_purpose: 'Explains the 3 functional benefit categories of BaaS (Predictive Maintenance, Demand Management, Battery Health Management).'
+    expected_content_type: '3 stacked bands, each a vertical color-rail category label + heading + bullet list + icon'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.insight-card.001, blk.section-header-chip.001]
+    section_specific_rules:
+      - 'Vertical color-rail rotated labels match the same construction as p007''s Incorporated Technologies panel -- a second in-deck corroboration of blk.section-header-chip.001''s rotated-rail variant'
+  - section_id: sec-baas-services-grid
+    section_name: 'Services provided by BaaS'
+    section_archetype: 'candidate:tag-chip-grid'
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (lower)'
+    section_purpose: 'Enumerates the discrete services BaaS delivers.'
+    expected_content_type: '3x3 grid of solid-fill green pill tags, 2-3 word service names, no icons'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'No existing section archetype cleanly fits a plain label-only tag grid (icon-label-list requires an icon per item, which is absent here) -- proposing as a new candidate for orchestrator review; single occurrence so far'
+  - section_id: sec-user-journey-mockup
+    section_name: 'User journey on digital platform'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third'
+    section_purpose: 'Demonstrates the BaaS software experience via two sequential dashboard screenshots.'
+    expected_content_type: '2 stacked flat UI screenshots (Battery Statistics dashboard; AI-based Recommendations dashboard), connected by down-arrows, each with a vertical rail caption and a descriptive sentence beneath'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.product-mockup-flow.001]
+    section_specific_rules:
+      - 'Screens are flat "ReNew BaaS" software UI panels without a device bezel/frame, matching the block''s note that "device frame need not be a phone... but frames must be consistent within one flow" -- genuine corroborating occurrence for blk.product-mockup-flow.001''s screen-flow-chain variant'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); banner strip; 3 vertical thirds -- left (Target Customers upper / Industry Outlook + logos lower), center (BaaS Components / functional category bands / services tag grid), right (2-screen User Journey mockup with arrows); footer source strip'
+  reading_flow: 'top nav, banner claim, then left-to-right across the 3 thirds, top-to-bottom within each; right column reads top-to-bottom following the arrow-linked screen sequence'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'pale mint band fill, approx #DCEBD3'
+    - 'white background'
+    - 'green solid-fill service tags'
+    - 'UI screenshot native colors (blue chart lines, orange bars, white dashboard chrome)'
+  typography: 'bold sans header chips; italic bold sans key-message banner; regular sans body; small sans UI labels inside the screenshots'
+  spacing_rhythm: 'dashed-border 3-column grouping, tightest in the center column (3 stacked functional bands + tag grid)'
+  icon_style: 'flat monochrome/duotone icons (sensors, AI chip, cloud, gauge, heart-battery) throughout the center column'
+  chart_treatment: 'simple vertical bar chart + donut/pie chart in Industry Outlook, muted green/blue hues, small labels, minimal gridlines'
+candidate_block_schemas:
+  - '2-tier segment card grid (segment name + linked supporting-scheme sub-box), recurring from p002'
+  - '3x3 plain tag/pill grid enumerating discrete service names'
+family_hints:
+  - 'dashed-border zone grouping, consistent deck-wide'
+  - 'vertical color-rail category labels recur a second time (also on p007), a real family pattern'
+  - 'genuine product-mockup-flow occurrence outside the Prod-Analytics decks this block was originally learned from -- consistent with the taxonomy''s note that ui-wireframe/product-mockup is not domain-restricted'
+quality_flags: [pass1-content-mismatch-corrected]

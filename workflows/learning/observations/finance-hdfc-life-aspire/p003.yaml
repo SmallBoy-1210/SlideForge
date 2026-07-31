@@ -1,0 +1,133 @@
+observation_id: obs.finance-hdfc-life-aspire.p003
+source_id: src.finance-hdfc-life-aspire
+page: 3
+slide_archetype: diagnosis
+classification:
+  confidence: 0.87
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed on visual check: four numbered analysis blocks (market size, customer segmentation/journey, insurer journey mapping, market risks/opportunities) build a ''why'' picture of the industry rather than restating the case problem or proposing action. Very dense, multi-framework layout typical of an industry-diagnosis slide.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Industry Overview header'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-left'
+    section_purpose: 'Labels the slide''s function within the deck flow.'
+    expected_content_type: 'short bold blue header text with HDFC Life logo top-right'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message-banner
+    section_name: 'Market opportunity and challenges banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Frames the whole slide as covering both market opportunity and industry challenges.'
+    expected_content_type: 'full-width solid-blue banner, white bold all-caps text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-stat-cluster
+    section_name: 'Key facts pertaining to insurance industry'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, below banner, full-width'
+    section_purpose: 'Grounds the diagnosis in six headline industry figures before the detailed analysis below.'
+    expected_content_type: '6 oversized blue numerals ($193bn, 4%, 60%, $70, 12%, 22.91%), each with a short caption beneath; dark navy ''KEY FACTS'' label box anchors the left edge'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-footnote
+    section_name: 'Key facts sources'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, below the KEY FACTS box'
+    section_purpose: 'Attributes the six headline stats to their research sources.'
+    expected_content_type: 'small italic text: ''Sources: IBEF, Persistence, Bain'''
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-market-size-diagram
+    section_name: 'Market Size (India map)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left column, numbered ''1'''
+    section_purpose: 'Visualizes the size and 2030 growth potential of the Indian insurance market geographically.'
+    expected_content_type: 'India map silhouette overlaid with concentric data rings (market size, premium growth, policies, CAGR by 2030) plus an adjacent ''Market Potential'' callout box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Numbered circular badge (''1'') + icon + heading pattern introduces this and the other three numbered blocks on this slide.'
+  - section_id: sec-market-facts-list
+    section_name: 'Supporting market facts'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left column, below the map diagram'
+    section_purpose: 'Adds sourced factual support beneath the market-size visualization.'
+    expected_content_type: '4 dark navy pill-shaped bars, each with a black circular bullet marker and one factual sentence (FDI, market rank, CAGR, 5Y growth)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-customer-funnel
+    section_name: 'Identifying Customer funnel'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center column, upper, numbered ''2'''
+    section_purpose: 'Segments customers by funnel stage and pairs each stage with a target-market description and strategy note.'
+    expected_content_type: '3-tier funnel graphic (ToFu/MoFu/BoFu, teal/orange/blue) with ''Target Mkt'' and ''Strategy'' text columns flanking each tier'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed 3-tier funnel; each tier''s two side-columns (Target Mkt, Strategy) are a repeating sub-unit.'
+  - section_id: sec-insurer-journey-flow
+    section_name: 'Mapping Insurer Journey'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center column, lower, numbered ''3'''
+    section_purpose: 'Traces the customer''s end-to-end journey with an insurer to surface where diagnosis/opportunity applies.'
+    expected_content_type: '5-stage horizontal flow (Discovery/Research/Selection/Purchase/Post-purchase) with small text boxes and dotted connector arrows, including a feedback loop arrow'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-market-challenges-table
+    section_name: 'Market Challenges and Opportunities'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: diagnosis
+    relative_position: 'right column, full height, numbered ''4'''
+    section_purpose: 'Names the industry-level opportunity and rates the severity of key structural risks.'
+    expected_content_type: 'one ''Opportunity'' highlight box, then a two-column table (Risk name / Adversity rating) with 8 rows and color-coded gauge icons for High/Medium ratings'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Adversity ratings use a repeating gauge-dial icon whose fill color (red/yellow/green segments highlighted) encodes High/Medium - a strong candidate icon-block for other risk tables in the corpus.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + logo; full-width banner; full-width 6-stat KEY FACTS band with sources; body split into three vertical columns numbered 1/2/4 (left: market map + facts list; center: funnel + insurer-journey flow, itself split 2/3; right: challenges/opportunity table).'
+  reading_flow: 'Top-down through title, banner, and stat band, then left-to-right across the four numbered analysis blocks, each internally top-to-bottom.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (banner blue, numeral color)'
+    - '#0D2E4E (KEY FACTS / navy pill fill)'
+    - '#1A9E8F (teal funnel tier)'
+    - '#E07B2E (orange funnel tier)'
+    - '#D6E8F5 (light-blue chip backgrounds)'
+    - '#C0392B / #F1C40F / #2ECC71 (risk gauge red/yellow/green segments)'
+  fonts: 'Sans-serif throughout; very large bold blue numerals for the stat cluster; bold dark headings for each of the four numbered blocks; small regular body text given the high information density.'
+  spacing: 'Tight three-column grid with thin vertical rule dividers; numbered circular badges (1-4) anchor each block''s top-left corner consistently.'
+  icon_style: 'Flat multi-color icons (donut-chart glyph, gear/network glyph, magnifier glyph, warning-triangle glyph) marking each numbered block; small circular gauge-dial icons repeat in the risk table.'
+  chart_treatment: 'India-map infographic with concentric data rings; 3-tier funnel diagram; horizontal stage-flow diagram; risk table with dial icons - four distinct diagram/chart styles coexisting on one slide.'
+candidate_block_schemas:
+  - 'Numbered circular badge + icon + bold heading introducing an analysis block (repeats x4, badges 1-4).'
+  - 'Concentric-ring data map (India silhouette with nested stat callouts).'
+  - '3-tier funnel with paired side-column annotations per tier.'
+  - 'Two-column risk/adversity table with a color-coded gauge-dial rating icon per row.'
+  - 'Dark-navy pill bar with circular bullet marker for a single sourced fact (also seen in similar form on p2 as quadrant bullets).'
+family_hints:
+  - 'The 6-stat ''KEY FACTS'' stat-cluster block (navy label box + large blue numerals + caption) recurs near-identically on p2''s absent-but-similar layout and again on p5 - candidate reusable block schema across this deck.'
+  - 'Blue/navy/white palette with teal-orange accent colors reserved for framework diagrams (funnel) distinguishes ''diagram'' zones from ''data'' zones at a glance.'
+quality_flags:
+  - 'The center-column ''Digital Impact''-style quadrant donut on later slides and this slide''s numbered-block pattern both blur the line between chart-zone and framework-diagram-zone; flagging for orchestrator awareness when building the section library''s block mappings.'

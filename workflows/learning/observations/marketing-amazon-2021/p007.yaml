@@ -1,0 +1,74 @@
+observation_id: 'obs.marketing-amazon-2021.p007'
+source_id: 'src.marketing-amazon-2021'
+page: 7
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Deck closer with ''Thank you!'' message overlaid on a cityscape background. Minimal content, thank-you phrasing. Textbook signals of the conclusion archetype per taxonomy. Confirmed against render: full-bleed daytime aerial cityscape photo (different skyline/angle than p001, slightly more muted/hazier lighting), bold white two-line ''Thank you!'' text left-center, and the same small circular navy/yellow ''SW'' badge top-right corner as p001 -- an intentional matched bookend pair with the cover slide.'
+sections:
+  - section_id: 'sec-hero-background'
+    section_name: 'Full-bleed cityscape hero photograph'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'full-bleed'
+    section_purpose: 'Closes the deck with the same atmospheric photographic tone established on the cover, reinforcing the bookend structure.'
+    expected_content_type: 'full-bleed background photograph (aerial daytime cityscape, hazier/more muted than the cover image)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Different city image than p001 but the same photographic treatment (unfiltered, high-key aerial shot) and text-overlay position.'
+
+  - section_id: 'sec-takeaway-text'
+    section_name: 'Thank you closing statement'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'left-center'
+    section_purpose: 'Delivers the deck''s closing sign-off with no further argument or data.'
+    expected_content_type: 'two-line bold display text, ''Thank you!'''
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Identical typeface, weight, size, and left-margin alignment to the p001 headline, but with no subtitle beneath it.'
+
+  - section_id: 'sec-logo-strip'
+    section_name: 'Team/sponsor circular logo badge'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'top-right'
+    section_purpose: 'Repeats the identifying badge from the cover slide to close the bookend pair.'
+    expected_content_type: 'single small circular badge, navy fill with yellow ''SW'' lettering'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pixel-identical placement and styling to the badge on p001.'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed cityscape photo background (different skyline/time-of-day than the cover), bold ''Thank you!'' text left-mid, small circular logo badge top-right -- mirroring the cover slide''s composition as an intentional bookend.'
+  reading_flow: 'top-right badge (minor) -> large left ''Thank you!'' statement over the photo'
+  density: 'sparse'
+
+token_readings:
+  dominant_colors:
+    - hex: '#FFFFFF'
+      name: 'headline white'
+    - hex: '#7C93A6'
+      name: 'muted daylight cityscape blue-grey (slightly less saturated than p001''s sky)'
+    - hex: '#1B2A6B'
+      name: 'navy circular badge fill'
+  font_tendencies: 'Identical bold rounded-weight sans display face to p001''s headline, set as a two-line stack; no subtitle text on this slide.'
+  spacing_rhythm: 'Identical left margin and vertical rhythm to p001, confirming a matched cover/close template.'
+  icon_style: 'None beyond the same corner logo badge as p001.'
+  chart_treatments: 'n/a'
+
+candidate_block_schemas:
+  - 'Full-bleed cityscape hero-photo bookend block (shared with p001), swapped photo but identical text-overlay treatment.'
+
+family_hints:
+  - 'Confirms p001/p007 as a matched photographic-hero bookend pair -- same logo badge position, headline typeface/weight, and left-margin alignment; the closer simply drops the subtitle line.'
+
+quality_flags: []

@@ -1,0 +1,64 @@
+observation_id: 'obs.strategy-mmt-young-turks.p005'
+source_id: 'src.strategy-mmt-young-turks'
+page: 5
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: full-slide table recommends 7 concrete product features (In-app Negotiation, Partial Advance Payment, Badge Recognition, Brand Positioning, Bundled Offerings, Loyalty Points, Allied Services), each with a description and explicit "Pain Points Resolved/Value For" columns per stakeholder (Lister, Customer, MMT) — a clear recommendation-plus-rationale structure. No phased timeline is shown here (that appears on p006), so roadmap/implementation framing is not primary. Pass-1 classification and confidence confirmed.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section tab strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Orient the audience within the deck, highlighting "Strategic Solution" as the current section'
+    expected_content_type: '5 rectangular tab segments, active tab filled solid red'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  - section_id: 'sec-feature-recommendation-table'
+    section_name: 'Recommended feature and stakeholder-value table'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'full-canvas table, beneath the nav'
+    section_purpose: 'State the 7 recommended product features and justify each with the value it delivers to lister, customer, and MMT'
+    expected_content_type: '7-row table, columns Feature (icon+name) | Description (bullets) | Pain Points Resolved/Value For: Lister | Customer | MMT (each a short bullet list); rows: In-app Negotiation, Partial Advance Payment, Badge Recognition, Brand Positioning, Bundled Offerings, Loyalty Points, Allied Services'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-inapp-negotiation-flow'
+    section_name: 'In-app negotiation step flow'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'first table row, Description cell'
+    section_purpose: 'Illustrate exactly how the in-app negotiation feature would work step by step, since it is the most novel recommended feature'
+    expected_content_type: '5-step chevron sequence (Customer looks per filters -> Customer quotes WTP on seeing images -> Real-time system for price input -> Get revised listings -> Offer confirmation from owner side) with a caveat note on text-only inputs'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: 5-tab nav strip | full-canvas: 7-row feature table with Feature/Description/Lister-value/Customer-value/MMT-value columns; first row''s Description cell contains a nested 5-step chevron flow'
+  reading_flow: 'top nav -> table top-to-bottom by feature row, each row read left-to-right (feature icon -> description -> 3 stakeholder value columns)'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C41E24', name: 'deep red', usage: 'table header rows, active nav tab, chevron outlines' }
+    - { hex: '#F0A986', name: 'salmon/peach', usage: 'alternating feature-row backgrounds' }
+    - { hex: '#FBDDC9', name: 'pale cream-peach', usage: 'secondary alternating row backgrounds' }
+    - { hex: '#000000', name: 'black', usage: 'body text, feature icons' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate-high — bold feature names and all-caps headers vs. regular-weight description/value bullets; select phrases bolded inline for emphasis (e.g. "home away from home")'
+  spacing_rhythm: 'dense uniform table grid; each feature row sized to its longest cell, causing variable row heights'
+  icon_style: 'flat black line icons per feature (chat bubble people, phone with pay symbol, medal/ribbon, family silhouettes, house+plane, heart ribbon, camera) each anchored to the left of its feature name'
+  chart_treatments: 'none — a single large structured table is the entire slide content'
+candidate_block_schemas:
+  - 'feature-recommendation table: icon+name row header, description cell, and 3 parallel stakeholder-value cells (Lister/Customer/MMT) repeated per feature row'
+  - 'in-cell chevron flow: a short step sequence embedded inside a single table cell to explain one specific feature'
+family_hints:
+  - 'red/salmon palette and bold all-caps headers continue unchanged from p002-p004, confirming this deck''s single consistent chrome across every content register (personas, journeys, and now feature recommendations)'
+  - 'this is the first slide in the batch to embed a step-flow diagram inside a table cell rather than as a standalone zone — a compact variant worth noting for implementation-step placement flexibility'
+quality_flags: []

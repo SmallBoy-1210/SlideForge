@@ -1,0 +1,70 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p011
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 11
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook deck-closing thank you slide. Large centered "THANK YOU" text in white. Social media contact information below (Instagram @darvixlri, LinkedIn darvix, Facebook darvixl) shown as icon labels. Background hero image with world map and technology/analytics iconography. No recap or detailed summary text - purely a closing signal with gratitude and contact routing. Signals: final slide position, thank you phrasing, contact information, minimal content density.'
+sections:
+  - section_id: sec-thank-you-title
+    section_name: '"THANK YOU" closing headline'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'center'
+    section_purpose: "Signal the end of the presentation with a single closing word pair."
+    expected_content_type: 'large bold centered display text, 2 words'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-social-contact-strip
+    section_name: 'Social media handle strip'
+    section_archetype: 'candidate:contact-social-strip'
+    parent_slide_archetype: conclusion
+    relative_position: 'center (below title)'
+    section_purpose: 'Route the audience to the club''s social channels (Instagram, LinkedIn, Facebook) for follow-up.'
+    expected_content_type: '3x (platform icon + @handle/name), on a black rounded-pill bar'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'No existing section archetype cleanly names this: logo-strip is defined as company/competition/partner logos, not social-platform icon+handle pairs, and team-attribution requires plain-text names/institution rather than contact routing — flagging candidate:contact-social-strip for orchestrator review rather than forcing a mismatch.'
+      - 'Structurally matches blk.icon-label-list.001 (icon + short label, 3 items in a row) despite the section-archetype naming gap; linked on structural grounds.'
+  - section_id: sec-hero-background
+    section_name: 'Full-bleed green tech/world-map backdrop'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'full-bleed'
+    section_purpose: 'Bookend the deck visually with the same tech/analytics tone established on the title slide; carries no data.'
+    expected_content_type: 'full-bleed dark photo-illustration: world map + line-icon hexagons (gear, turbine, recycle, chart, pin, sun) + faint numeric overlays'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same hero-visual imagery family as p001 sec-hero-background, here rendered darker and full-bleed (no white split) rather than split-band — same template, closing variant per blk.split-band-bookend.001''s "one master, three uses" rule.'
+quality_flags:
+  - 'escalate-for-orchestrator: sec-social-contact-strip proposes a new candidate:contact-social-strip section archetype (confidence in forcing it into an existing archetype < 0.70) — needs orchestrator taxonomy decision.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'full-bleed dark green hero background; center: "THANK YOU" headline; just below center: black pill bar with 3 social-media icon+handle items'
+  reading_flow: '"THANK YOU" headline read first, then the social-contact strip immediately beneath it'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#0B2E1A', name: 'near-black dark green backdrop' }
+    - { hex: '#3FAE55', name: 'mid-green hexagon/line-art accents' }
+    - { hex: '#FFFFFF', name: 'white display text' }
+    - { hex: '#000000', name: 'black pill bar behind social handles' }
+  fonts:
+    - 'Extra-bold wide sans-serif display face for "THANK YOU", larger and heavier than any heading elsewhere in the deck'
+    - 'Small regular sans-serif for the social handles'
+  spacing_rhythm: 'Single centered vertical stack (title, then contact strip) with large empty margins — sparsest page in the deck'
+  icon_style: 'White line-icon glyphs (gear, turbine, recycle, bar-chart, pin, sun) inside hexagon outlines across the full backdrop — identical family to p001; platform icons (Instagram/LinkedIn/Facebook) in the contact strip are flat white-on-black circular glyphs, a different icon style used only here'
+  chart_treatments: 'none present'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms blk.split-band-bookend.001 covers both p001 (title, split white/photo) and p011 (closer, full-bleed photo) — "one master, three uses" pattern holds for this deck with title+closer observed (divider not present in this 11-page excerpt).'
+  - 'Same hero-visual icon family (gear/turbine/recycle/chart/pin/sun in hexagons) recurs verbatim from p001, confirming it is deck-level chrome rather than a one-off illustration choice.'

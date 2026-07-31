@@ -1,0 +1,108 @@
+observation_id: obs.marketing-asian-paints-canvas-2018.p004
+source_id: src.marketing-asian-paints-canvas-2018
+page: 4
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render: pitches the big idea (''A peer to peer online-offline experience sharing platform to drive consumer confidence'') with a two-pillar role structure (BeautifulHomes.com online / AP Homes & Decor on-ground), a 3-row strategy panel explaining how the two pillars complement each other, and a 2x2 framework diagram benchmarking the model against analogous consumer platforms (Yelp/Zomato, Zynga, eBay). Pass-1 rationale matches the render; no changes made.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck Section Navigation Strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Show where this slide sits within the deck''s 5-part flow'
+    expected_content_type: '5 chevron-shaped labels in sequence, current section highlighted'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '''On-Ground Strategy'' now shown highlighted, confirming the nav strip advances in lockstep with the deck''s content'
+  - section_id: sec-key-message
+    section_name: 'Key Message Banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: 'top, below nav strip'
+    section_purpose: 'Name the solution concept before detailing the two pillars that implement it'
+    expected_content_type: 'One bold black sentence, left-aligned, no container fill'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-role-bh
+    section_name: 'Role - BeautifulHomes.com'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third, upper'
+    section_purpose: 'Describe BeautifulHomes.com''s online role within the peer-to-peer platform'
+    expected_content_type: 'Dark header bar + 3 bullet points describing the online role'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A vertical rounded-outline side-tab labeled ''Online'' (rotated 90 degrees) runs down the left edge of this card'
+      - 'Paired visually with sec-role-ap directly below it, sharing one outer border'
+  - section_id: sec-role-ap
+    section_name: 'Role - AP Homes & Decor'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third, lower'
+    section_purpose: 'Describe AP Homes & Decor''s on-ground/offline role within the peer-to-peer platform'
+    expected_content_type: 'Dark header bar + 3 bullet points describing the offline role'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Matching vertical rounded-outline side-tab labeled ''On-ground'' (rotated 90 degrees)'
+  - section_id: sec-complementing-strategy
+    section_name: 'Complementing On-Ground Strategy Panel'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'right two-thirds, upper'
+    section_purpose: 'Elaborate the three strategic pillars that let on-ground execution complement BH''s online presence'
+    expected_content_type: '3 stacked rows, each pairing a bold pillar name (left column) with a bullet-tactic list (right column); 2 of the 3 rows end in an italicized pull-quote line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Dotted horizontal rules separate the 3 pillar rows (Developing active online community / Setting up experience spaces / Customized home décor solutions)'
+      - 'Italicized quoted phrases (e.g. ''References & influencers play a critical role for home décor spend'') serve as a rhetorical clincher within a row rather than a separate quote-block section'
+  - section_id: sec-positioning-matrix
+    section_name: 'Platform Analogy Positioning Matrix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-right'
+    section_purpose: 'Benchmark the proposed peer-to-peer model against analogous consumer platforms to justify its network-effect logic'
+    expected_content_type: '2x2 grid (axes: Social Relationships Establish/Strengthen x Reduce Costs/Increase Willingness to Pay) with one example company/description per cell'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The BH cell is filled solid gold/amber to visually distinguish the proposed solution from the 3 reference analogues (Yelp/Zomato, Zynga, eBay)'
+      - 'Vertical axis label (''Social Relationships'') is rotated 90 degrees along the left edge; horizontal axis label (''Strategy'') sits centered beneath the grid'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | below-nav: key-message sentence | left-third: stacked Role-BH.com (upper) and Role-AP Homes & Decor (lower) cards | right two-thirds upper: 3-row complementing-strategy panel | bottom-right: gold-highlighted 2x2 positioning matrix'
+  reading_flow: 'Nav strip -> key message -> left column top-to-bottom (online role, then on-ground role) in parallel with the right panel''s 3 rows top-to-bottom, ending at the bottom-right positioning matrix'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B4B66 (dark navy header bars)'
+    - '#1B7A6E (teal outline on the Online/On-ground vertical tabs)'
+    - '#F2A900 (gold/amber highlighted BH cell in the positioning matrix)'
+    - '#FFFFFF (background/base)'
+  font_tendency: 'Sans-serif throughout; bold for header bars and pillar names, regular weight for bullet detail'
+  weight_contrast: 'Moderate — bold header bars and row labels against regular-weight bullet text, with occasional italics for pull-quotes'
+  spacing_rhythm: 'Consistent header-bar + bullet-body rhythm across all card types; dotted rules used specifically to separate the 3 pillar rows in the wide right-hand panel'
+  icon_style: 'None beyond brand logos; no illustrative icons on this slide'
+  chart_treatments: 'No charts; one 2x2 framework-diagram matrix'
+candidate_block_schemas:
+  - 'vertical-side-tab card: rounded-outline label rotated 90 degrees running down a card''s left edge, denoting the card''s category (Online / On-ground)'
+  - '3-row pillar-and-bullets panel: bold left-column label + right-column bullet list, rows separated by dotted rules, occasional italic pull-quote line'
+  - 'highlighted-cell 2x2 matrix: standard 2x2 framework grid with one cell solid-filled in accent color to mark the proposed/own option among analogues'
+family_hints:
+  - 'Navy-header-white-body panel convention continues from p002/p003'
+  - 'Gold/amber accent reserved specifically for marking ''our solution'' within a comparison — same accent role could recur wherever this deck highlights a chosen option'
+  - 'Rotated vertical side-tab labels are a distinct block not yet seen in p001-p003, worth tracking for repetition later in the deck'
+quality_flags: []

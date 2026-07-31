@@ -1,0 +1,69 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p001
+source_id: src.finance-exchequer-iima-netmeds
+page: 1
+slide_archetype: title
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  reasoning: Textbook title slide with company name, tagline, team section header,
+    member names, and logo. Sparse content, large display text — matches title archetype
+    signals exactly.
+sections:
+- section_id: sec-logo-mark
+  section_name: 'Netmeds logo mark'
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: top-right
+  section_purpose: 'Establishes brand identity via the sponsor/company logo.'
+  expected_content_type: 'single company logo image'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Logo sits inside a solid-teal square card, not free-floating on white.'
+- section_id: sec-title
+  section_name: 'Deck title and tagline'
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: center-left
+  section_purpose: 'States the deck subject (brand name) and its framing tagline.'
+  expected_content_type: 'large single-word/brand headline plus a one-line tagline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Title uses brand-teal, light-weight, large sans-serif type with no body copy nearby.'
+- section_id: sec-team-band
+  section_name: 'Section/group and team roster band'
+  section_archetype: team-attribution
+  parent_slide_archetype: title
+  relative_position: bottom-band
+  section_purpose: 'Identifies the presenting team and its members for the case competition.'
+  expected_content_type: 'group label plus a list of name/ID pairs, no photos'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Names render as two-line stacks (name, then ID code), right-aligned inside a full-width solid-color band.'
+  - 'Member count flexes with team size (8 shown here); no portraits present, which is what keeps this team-attribution rather than persona-card.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: three short multi-tone accent bars (decorative); top-right: logo card; center-left: brand title plus tagline; bottom: full-width teal band holding the group label and right-aligned team roster'
+  reading_flow: 'accent bars first (decorative), then down to the title block, then to the bottom band, eye moving left-to-right within the band toward the roster'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - 'teal/turquoise #2CA9A6 (title text, brand band)'
+  - 'light teal #8ED9D6 (accent bar 2)'
+  - 'green #4FB783 (accent bar 3)'
+  - 'white background'
+  fonts: 'sans-serif throughout; large light-weight display type for the brand title, smaller regular weight for tagline and roster'
+  spacing_rhythm: 'generous whitespace above the fold, a dense small-text cluster only inside the roster'
+  icon_style: 'none beyond the netmeds cross-plus logomark'
+  chart_treatments: 'none on this slide'
+candidate_block_schemas:
+- 'team-roster-band: full-bleed solid-color band containing a right-aligned two-line (name + ID) list, variable row count'
+family_hints:
+- 'netmeds-teal corporate brand system: three thin multi-tone accent bars used as a recurring header motif'
+- 'consulting-cover-with-team-roster layout (brand title left, roster band bottom)'
+quality_flags: []

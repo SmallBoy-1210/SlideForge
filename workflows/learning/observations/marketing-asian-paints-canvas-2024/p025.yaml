@@ -1,0 +1,95 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p025
+source_id: src.marketing-asian-paints-canvas-2024
+page: 25
+slide_archetype: appendix
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.84
+  rationale: '"APPENDIX 3/4: HOME DÉCOR BUSINESS" explicitly signals backup detail. Three-circle
+    Venn diagram analyzing business opportunity factors (market size, trends, cross-selling,
+    margins, integration). Dense strategic backup. Verified against render during sonnet-pass2
+    extraction: matches exactly, no correction needed.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Appendix banner title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Labels this as backup slide 3 of 4 in the appendix run and names the
+      specific sub-analysis (home décor business).'
+    expected_content_type: 'single-line bold italic uppercase headline with an explicit appendix
+      sequence tag'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full-width orange-red banner spans the entire top edge; white bold italic uppercase
+        text.'
+      - 'Carries an explicit "APPENDIX 3/4:" sequence tag, distinguishing it from a plain
+        slide-title.'
+  - section_id: sec-venn-framework
+    section_name: 'Three-circle Venn: home décor business opportunity factors'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: 'center'
+    section_purpose: 'Maps qualitative factors used to judge the home-décor cross-sell
+      opportunity along two axes (business opportunity vs. complement-to-paint-business),
+      converging on a combined "factors taken" overlap region.'
+    expected_content_type: '3 overlapping circles, each holding a bold sub-heading plus a 1-2
+      line description, alongside 3 purple axis/label bars (Business Opportunity X-axis,
+      Complement to Paint Business Y-axis, Other Factors) and a small "Factors Taken" overlap
+      tag'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Circles are translucent gray-purple fills with black outlines; overlap zones read
+        visibly darker, encoding the Venn logic through fill layering rather than plotted data.'
+      - 'Four decorative flat-illustration icons (purple shopping-cart/color-swap badge
+        top-left, color-wheel illustration top-right, people-with-pie-chart illustration
+        bottom-left, dashed-line icon cluster around a figure bottom-right) frame the diagram;
+        these are non-data decorative accents attached to this section rather than separate
+        sections, per the taxonomy''s attach-to-nearest-section rule.'
+      - 'Purple label bars (~#5A2D82) mark axis names and the overlap region, visually distinct
+        from the orange-red banner accent.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: orange-red slide-title banner (full width) | center: three-circle Venn
+    diagram with purple axis-label bars, spanning from just below the banner to near the
+    bottom edge | far corners (top-left, top-right, bottom-left, bottom-right): small decorative
+    flat-illustration icons framing the diagram | a thin red border frames the entire canvas
+    edge'
+  reading_flow: 'Title banner first, then a roughly clockwise path around the Venn: top circle
+    (Visual Interaction / Color Coordination / Customer Decision Link) to the left circle
+    (Business Opportunity factors) to the right circle (Other Factors), converging on the
+    center overlap labels (Complement to Paint Business, Factors Taken); the corner
+    illustrations are peripheral and read last, if at all.'
+  density: dense
+token_readings:
+  dominant_colors: ['#F03A1E banner/border orange-red', '#5A2D82 purple label bars and cart-icon
+    fill', '#FFFFFF background and banner text', '#000000 body/heading text inside circles',
+    'muted pastel duotone illustration palette (pink, yellow, blue) in the corner icons']
+  font_style: 'sans-serif throughout; banner title is bold italic uppercase; in-circle
+    sub-headings are bold, description lines are regular weight, same sans family'
+  spacing_rhythm: 'generous circle padding with centered multi-line text blocks; consistent
+    small vertical gap between each bolded sub-heading and its description line'
+  icon_style: 'flat, duotone/pastel corporate-illustration style (person + object vignettes),
+    plus one solid-fill circular badge icon; decorative rather than diagrammatic'
+  chart_treatment: 'Venn diagram rendered as three semi-transparent overlapping circles with
+    black strokes; no numeric data plotted, purely categorical/qualitative factor grouping;
+    axis meaning conveyed via purple label bars rather than a drawn axis line'
+candidate_block_schemas:
+  - 'candidate: three-circle Venn framework with two-axis purple label bars and an overlap
+    "factors taken" tag, each circle holding a bold sub-heading plus a description list'
+  - 'candidate: corner decorative-illustration accent (flat pastel person/object vignette) used
+    as non-data page framing'
+family_hints:
+  - 'A thin red-orange border frames the full canvas edge on this appendix slide, matching the
+    banner accent color.'
+  - 'Orange-red full-bleed banner with white bold italic uppercase title text, carrying an
+    explicit "APPENDIX N/4" sequence tag.'
+  - 'Purple (~#5A2D82) is used consistently as the secondary structural-label accent, distinct
+    from the primary orange-red.'
+  - 'Muted pastel duotone flat illustrations are used as non-data decorative page furniture in
+    this deck''s appendix section.'
+quality_flags: []

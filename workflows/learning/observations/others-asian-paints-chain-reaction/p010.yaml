@@ -1,0 +1,80 @@
+observation_id: 'obs.others-asian-paints-chain-reaction.p010'
+source_id: 'src.others-asian-paints-chain-reaction'
+page: 10
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.83
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'comparison'
+  rationale: 'Evaluates regions (North/South/West/East) against criteria (number of MUs, sales %, RM location factors) and recommends manufacturing unit locations. Decision framework with explicit recommendation (checkmarks/crosses plus a concluding suggestion box). Confirmed against render: primary recommendation due to the prescriptive final decision, secondary comparison due to the cross-region evaluation table.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band (left-aligned)'
+    section_purpose: 'Names the topic: manufacturing strategy for the tile adhesive category.'
+    expected_content_type: 'short all-caps title phrase'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-right corner'
+    section_purpose: 'Displays the sponsoring brand and competition identity, rendered smaller than on earlier pages.'
+    expected_content_type: 'two-part logo lockup'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-region-comparison-table'
+    section_name: 'Regional Evaluation Table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left two-thirds'
+    section_purpose: 'Evaluates 4 regions (North/South/West/East) against number of existing manufacturing units, share of sales, and raw-material cost-competitiveness, with reasoning for each.'
+    expected_content_type: '4-row by 5-column table: region, MU count, sales percentage, RM check/cross icon, reasoning bullets'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Rows are the compared options (regions) and columns are the criteria, the inverse of the taxonomy''s literal row-equals-criterion framing, but this remains the closest existing archetype to a comparison matrix.'
+      - 'RM column uses a checkmark/cross icon convention that functions like a compact legend (candidate:legend-key) even though no separate key is printed on the slide.'
+  - section_id: 'sec-recommendation-panel'
+    section_name: 'Manufacturing Site Recommendation Panel'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-third (dark navy box)'
+    section_purpose: 'States the final siting decision: a new manufacturing unit in the Eastern division, justified by low current MU coverage (1 unit for 18% of sales) and cheap, low value-to-weight raw material (river sand).'
+    expected_content_type: 'boxed intro line plus 2 lettered reasoning bullets plus a concluding recommendation sentence, white text on dark navy fill'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 filed this as next-step-callout; there is no forward/CTA framing, this is the boxed statement of the recommendation itself, corrected to recommendation-panel.'
+      - 'Connected to the table by a large blue arrow, reinforcing that it is the table''s conclusion rather than a separate action item.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title (left) plus small logo (right) | body: left two-thirds is a 5-column region comparison table (Region / No of MU / Sales % / RM / Reasoning); right third is a dark navy recommendation panel, connected to the table by a large arrow'
+  reading_flow: 'title, then table top-to-bottom by region row and left-to-right through columns, then the arrow, then the recommendation panel'
+  density: 'moderate-to-dense'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 background gradient'
+    - 'black title'
+    - 'blue circular checkmark icons versus black X icons in the RM column'
+    - '#1F3864 dark navy recommendation panel with white text'
+    - 'large blue arrow connector'
+  fonts: 'consistent deck sans-serif; recommendation panel text is white on navy, the only reversed-color text block in the batch'
+  spacing: 'evenly ruled table rows; generous internal padding in the recommendation panel'
+  icon_style: 'simple checkmark/cross circular icons act as a compact pass/fail legend within the RM column'
+  chart_treatments: 'none; a ruled data table is used, not a chart, correctly distinguished from chart-zone'
+candidate_block_schemas:
+  - '5-column ruled comparison table with an icon-based checkmark/cross criterion column'
+  - 'dark-navy reversed-color recommendation panel connected to its supporting table by an arrow'
+family_hints:
+  - 'this is the only slide in the batch using reversed (white-on-dark) text for its key conclusion box, a strong emphasis device worth carrying into family/token synthesis'
+  - 'checkmark/cross icon convention here could seed a candidate:legend-key entry if similar pass/fail iconography recurs elsewhere in the corpus'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

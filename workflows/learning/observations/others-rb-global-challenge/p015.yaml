@@ -1,0 +1,69 @@
+observation_id: obs.others-rb-global-challenge.p015
+source_id: src.others-rb-global-challenge
+page: 15
+slide_archetype: go-to-market
+classification:
+  primary: go-to-market
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1: a distribution-channel network map (supply-chain flow from factory to consumer with channel-mix percentages) is a go-to-market/channel-strategy artifact. Could also read as market-sizing-adjacent given the percentages, but there is no TAM/SAM math here -- channel mix is the point, so go-to-market remains primary.'
+sections:
+- section_id: sec-title
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: top-band
+  section_purpose: 'Names the topic (Distribution Channels) as a plain label.'
+  expected_content_type: 'short topic phrase'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this key-message-banner; ''Distribution Channels'' is a bare topic label with no claim sentence -- reclassified slide-title per defect (c), consistent with the same correction on pp011-014.'
+- section_id: sec-flow-legend
+  section_name: 'Supply-chain flow direction legend'
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: go-to-market
+  relative_position: left-strip
+  section_purpose: 'Defines the vertical flow-direction vocabulary (Factory -> CFA -> Trade) used as an implicit axis for reading the channel diagram to its right.'
+  expected_content_type: 'downward arrow + 3 icon+label pairs'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.icon-label-list.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Blue line icons (factory, building/CFA, delivery handoff) stacked vertically beside a downward arrow -- functions as a legend/key for the diagram''s vertical axis rather than diagram content itself, per candidate:legend-key usage.'
+- section_id: sec-network-diagram
+  section_name: 'Distribution channel network diagram'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: go-to-market
+  relative_position: center-two-thirds
+  section_purpose: 'Maps RB''s existing distribution network end-to-end (factory to consumer) across 5 channel types with mix percentages, and highlights (dashed red) the specific Modern Trade / Cash & Carry path this plan will leverage.'
+  expected_content_type: 'labeled flow diagram: 5 channel columns (rounded header boxes with %), tiered pink sub-channel boxes, connector arrows into shared Retailers and Consumers bands'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Purple caption bar ''Leveraging existing distribution network of RB'' sits directly above the diagram as its heading.'
+  - 'Considered blk.issue-tree.001 and rejected: this is a converging supply-chain flow (multiple parallel paths reconverging into shared Retailers/Consumers bands with quantified mix %) not a root-question decomposition into MECE branches -- structurally a network/flow chart, not an issue tree. No existing parametric block anatomy matches; noted as a candidate new pattern below.'
+  - 'Red dashed outline boxes emphasize the Modern Trade channel and its Cash & Carry sub-path -- an annotation-layer treatment nested inside this diagram rather than a separate section.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title | left-strip: flow-direction legend | center-to-right: 5-column channel network diagram with converging Retailers/Consumers bands at the bottom'
+  reading_flow: 'top-to-bottom then left-to-right across the 5 channel columns, converging downward into the two full-width bands at the base'
+  density: moderate
+token_readings:
+  dominant_colors: ['#C2136E (magenta banner)', '#4B2A6E (purple banner)', '#7B2382 (purple caption bar)', '#1F5C82 (navy channel-header boxes)', '#D6127D (pink sub-channel boxes)', '#A6A6A6 (grey Retailers band)', '#7B2382 (purple Consumers band)', '#FF0000 dashed (emphasis outline)', '#5B9BD5 (connector arrows/legend icons)']
+  fonts: 'sans-serif throughout; bold white text on all filled diagram boxes/bands, bold black title'
+  spacing_rhythm: 'even column spacing across the 5 channels; consistent box heights per tier'
+  icon_style: 'flat monochrome-blue line icons (factory, building, delivery figures) in the legend column only'
+  chart_treatment: 'no chart -- this is a flow/network diagram with percentage-labeled nodes, not a plotted chart'
+  logo_treatment: 'rb swoosh logo top-right; Global Challenge 2020 footer lockup bottom-right, consistent with prior pages'
+candidate_block_schemas:
+- 'Converging multi-column supply-chain flow diagram (parallel channel columns with % mix, tiered sub-boxes, connector arrows into shared bottom bands, dashed-outline emphasis on one path) -- distinct from all 5 existing framework-diagram-zone blocks; flag for orchestrator if a second occurrence appears elsewhere in the corpus.'
+family_hints:
+- 'Consistent magenta/purple banner + rb/Global-Challenge corner chrome, carried through from pp011-014.'
+- 'Red dashed-outline emphasis overlay on a diagram (highlighting the chosen path within a larger map) is a distinct annotation treatment from the dashed-border insight-card convention seen elsewhere in the corpus -- track separately.'
+quality_flags: []

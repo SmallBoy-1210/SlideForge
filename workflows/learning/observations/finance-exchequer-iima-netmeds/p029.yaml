@@ -1,0 +1,61 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p029
+source_id: src.finance-exchequer-iima-netmeds
+page: 29
+slide_archetype: process
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  rationale: 'Agrees with pass-1''s process classification but revises the section reading: the slide is a plain 3-row table (row label + modules text + vendor/technology logos), not a framework-diagram-zone. The three rows (Front-end application, Core platform architecture, Hosting infrastructure) form an implicit layered input/output stack (front-end calls core services, core runs on hosting) which supports process over a static evidence read, but there are no arrows or explicit sequence markers, so confidence is kept below the 0.80+ band reserved for unambiguous chevron/arrow process slides.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: framework-diagram-zone'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Technology Stack of Netmeds).'
+    expected_content_type: 'short title-case headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-tech-stack-table
+    section_name: 'Technical architecture layer table'
+    section_archetype: evidence-block
+    parent_slide_archetype: process
+    relative_position: center
+    section_purpose: 'Document the three technical architecture layers (front-end, core platform, hosting) with their functional modules and the concrete vendor technologies used, as evidence of platform maturity.'
+    expected_content_type: '3-row x 2-column table (Modules, Technology used) with bold row-label header column and clustered brand/vendor logo icons per row'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Row-label column is bold black text with no border; the two data columns are separated by thin dotted vertical rules and thin dotted horizontal rules between rows.'
+      - 'Technology-used column shows real third-party brand logos (React, Bootstrap, Java, Akamai, AWS, nginx, etc.) rather than generic icons.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | center-upper: 3-row x 2-col table with column headers (Modules, Technology used) | bottom half: empty'
+  reading_flow: 'Title, then top-to-bottom down the row labels (Front-end -> Core platform -> Hosting), reading modules text then logos across each row.'
+  density: moderate
+token_readings:
+  dominant_colors: 'White background, black text, teal-accented column headers, multicolor vendor logos (React blue, Bootstrap purple, Java red/blue, Akamai orange, AWS orange/black, nginx green) providing the only real color variety on the slide.'
+  font_tendencies: 'Sans-serif; row labels and column headers bold; modules list plain regular weight, no bullets (line breaks only).'
+  spacing_rhythm: 'Generous row height with vertical centering of logo clusters; large empty margin below the table (~40% of canvas unused).'
+  icon_style: 'Authentic third-party brand/vendor logos, not the deck''s own icon set — a distinct treatment versus the flat custom icons seen on other pages (e.g. p036).'
+  chart_treatments: 'Not applicable — tabular text/logo layout, no chart.'
+candidate_block_schemas:
+  - 'Three-column technical-architecture table with dotted gridlines: bold row label, plain module text list, right-aligned cluster of vendor/brand logos.'
+family_hints:
+  - 'Dotted (rather than solid) gridlines distinguish this table from the solid-bordered tables used elsewhere in the deck (e.g. p031, p033).'
+  - 'This is the only slide in the batch using genuine third-party brand logos as content.'

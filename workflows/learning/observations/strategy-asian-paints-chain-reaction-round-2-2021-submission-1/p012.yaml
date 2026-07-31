@@ -1,0 +1,53 @@
+observation_id: 'obs.strategy-asian-paints-chain-reaction-round-2-2021-submission-1.p012'
+source_id: 'src.strategy-asian-paints-chain-reaction-round-2-2021-submission-1'
+page: 12
+slide_archetype: 'section-divider'
+classification:
+  confidence: 0.75
+  classified_by: 'haiku-pass1'
+  rationale: 'Slide contains only title text ''QnA with the Jury'' with no supporting content. Functions as section divider/transition marker between main deck and Q&A session. Verified against render on sonnet-pass2 extraction: bare canvas, one bold black phrase left-of-center plus the recurring top-right logo lockup, no argument/evidence/recommendation content of its own — matches the promoted section-divider archetype exactly (candidate:section-divider promoted 2026-07-26; this page listed as one of its confirming pieces of evidence). No reclassification needed.'
+  pre_promotion_confidence: 0.35
+  promotion_note: 'Re-scored on promotion of this archetype (checkpoint-5). The original score measured the absence of a fitting archetype, not classifier uncertainty about the slide''s purpose.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Divider Label'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'section-divider'
+    relative_position: 'center (left-of-center, vertically centered)'
+    section_purpose: 'Names the deck boundary being marked — the transition from the main argument into the live Q&A session.'
+    expected_content_type: 'short bold phrase, 3-5 words'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bold black sans-serif, no accent color, no banner/chip container — plain text directly on the background, distinguishing it from this deck''s key-message-banner treatment elsewhere.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'section-divider'
+    relative_position: 'top-right corner'
+    section_purpose: 'Recurring deck-chrome branding, present even on this near-empty divider slide.'
+    expected_content_type: 'two-mark logo lockup: asianpaints swirl mark plus wordmark beside the Chain Reaction wordmark'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: logo lockup | center (left-of-center): divider title | remainder of canvas: empty'
+  reading_flow: 'logo first (top-right), then the eye settles on the centered divider phrase; no further content to read'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#EDEDED to #FFFFFF light gray-to-white radial-gradient background, consistent with p001 and p006/p008'
+    - '#000000 bold title text'
+  fonts: 'sans-serif, bold, ~28pt — no italics or color accent, unlike the red title treatment on p001'
+  spacing: 'no internal rhythm to speak of; single text block on an otherwise empty canvas'
+  icon_style: 'none present besides the standard logo lockup'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'top-right logo lockup position matches the content-slide convention (p006, p008), confirming it is fixed deck chrome across bookend and body slides alike'
+  - 'plain black bold text with no banner/chip container is this deck''s divider-slide register, distinct from its red-accented title-slide text (p001) and its chevron/box-heavy content slides (p006, p008)'
+quality_flags:
+  - 'low-content'
+  - 'section-divider'

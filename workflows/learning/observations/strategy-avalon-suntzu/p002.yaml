@@ -1,0 +1,121 @@
+observation_id: obs.strategy-avalon-suntzu.p002
+source_id: src.strategy-avalon-suntzu
+page: 2
+slide_archetype: executive-summary
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  secondary_archetype: solution-overview
+  rationale: 'Verified against render. Explicit "EXECUTIVE SUMMARY (1/2)" topic label. Multi-part layout: case background, industry highlights, a 3-fold deliverables structure, and a 10-step approach preview. Condenses the deck''s problem context and structured solution approach on one dense, organized slide. secondary_archetype noted because the deliverables/approach panels effectively pitch the solution structure before the deck develops it.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Executive Summary (1/2) topic label'
+    section_archetype: slide-title
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band'
+    section_purpose: 'Identify the slide as part 1 of 2 of the executive summary.'
+    expected_content_type: 'arrow-shaped red chip reading "EXECUTIVE SUMMARY (1/2)"'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: the text is a topic label ("Executive Summary (1/2)"), not a claim sentence with a so-what — per taxonomy guidance this is slide-title.'
+  - section_id: sec-case-background
+    section_name: 'Case background panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: executive-summary
+    relative_position: 'left-column, upper third'
+    section_purpose: 'Ground the deck in Life Guard''s company background and current product line before presenting the opportunity.'
+    expected_content_type: 'intro paragraph + 3-item icon/product row + supporting product photograph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+  - section_id: sec-opportunities
+    section_name: 'Growth opportunity chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: executive-summary
+    relative_position: 'left-column, middle third'
+    section_purpose: 'Quantify the market growth opportunity available to Life Guard.'
+    expected_content_type: 'area/line growth-projection chart (2022-2030) with CAGR annotation + two supporting stat figures + short paragraph'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-challenges
+    section_name: 'Challenges row'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: executive-summary
+    relative_position: 'left-column, bottom third'
+    section_purpose: 'Flag the headwinds Life Guard must navigate.'
+    expected_content_type: '5 icon + short-caption tiles'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    section_specific_rules:
+      - 'Mitigation-less variant of risk-mitigation-box (bare challenge list) per the 2026-07-15 broadened taxonomy definition.'
+  - section_id: sec-industry-highlights
+    section_name: 'Industry highlights stat trio'
+    section_archetype: stat-cluster
+    parent_slide_archetype: executive-summary
+    relative_position: 'right-column, top strip'
+    section_purpose: 'Headline the scale of the Indian medical-devices industry Life Guard is entering.'
+    expected_content_type: '3 oversized figures ($11Bn / 80% / 4th) with short captions + supporting icon row'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-deliverables
+    section_name: 'Three-fold deliverables cards'
+    section_archetype: insight-card
+    parent_slide_archetype: executive-summary
+    relative_position: 'right-column, upper-middle band'
+    section_purpose: 'Preview the three-part deliverable structure the rest of the deck follows.'
+    expected_content_type: '3 numbered rounded-rect cards, each a bold claim line + grey elaboration paragraph'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Corrected from pass-1''s framework-diagram-zone: this is a parallel set of numbered insight cards, not a geometric relationship diagram.'
+  - section_id: sec-approach-steps
+    section_name: '10-step approach chevron rows'
+    section_archetype: phase-row
+    parent_slide_archetype: executive-summary
+    relative_position: 'right-column, bottom band'
+    section_purpose: 'Lay out the 10-step method the team followed to reach its recommendation.'
+    expected_content_type: 'two stacked rows of 5 chevron-arrow steps each'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Corrected from pass-1''s framework-diagram-zone: sequential numbered steps in chevrons are a phase-row, not a relationship diagram.'
+      - 'No exact block match in the library; candidate two-row chevron process strip (see candidate_block_schemas).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width red topic chip at top with sponsor logo top-right. Below, two main columns: left column stacked (case background / growth-opportunity chart / challenges row); right column stacked (industry-highlights stat trio / three deliverable cards / 10-step chevron approach in two rows).'
+  reading_flow: 'Top band first, then left column top-to-bottom (background -> opportunity -> challenges), then right column top-to-bottom (highlights -> deliverables -> approach).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red section-header bars and chips)'
+    - '#1F3864 (navy borders and chart fill)'
+    - '#FCE4D6 and #FFF2CC (pale peach and yellow highlight-shading fills)'
+    - '#FFFFFF (white panel background)'
+  font_tendencies: 'Bold sans-serif (Arial/Helvetica-style) headers in white-on-red chips; regular sans-serif body text; bold black for emphasized inline figures.'
+  spacing_rhythm: 'Dense grid of bordered panels separated by red header bars or dashed red rules; rounded-rectangle navy-bordered cards for the deliverables row.'
+  icon_style: 'Flat, multicolor cartoon-style icon pack for product and challenge rows (syringe, mountain-flag, coin-hand, gear-hands icons).'
+  chart_treatments: 'Single navy-filled area/line chart with a red CAGR callout arrow; no other chart types on this slide.'
+candidate_block_schemas:
+  - 'Two-row chevron process strip (10 steps, dark-grey top row = analysis actions, red bottom row = decision actions) - no existing library block matches this two-row variant.'
+family_hints:
+  - 'Red section-header bars over white bordered panels are the deck''s standard tier-2 heading device (matches blk.section-header-chip.001).'
+  - 'Numbered circle badges (1, 2, 3) recur to sequence the deliverables cards, echoing the numbered-step convention used elsewhere in the deck.'
+quality_flags:
+  - pass1-content-mismatch-corrected

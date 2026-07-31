@@ -1,0 +1,51 @@
+observation_id: obs.strategy-lodha.p019
+source_id: src.strategy-lodha
+page: 19
+slide_archetype: conclusion
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.93
+  rationale: 'Render-verified: textbook closer -- centered bold "THANK YOU!" with a smaller "We are open to Questions now :)" line beneath, on an otherwise empty canvas. The deck nav strip present on every other content slide is absent here (replaced by a plain gray+gold corner accent), corroborating the chevron-nav-strip block''s documented rule that the strip is dropped on the closing slide. No disagreement with pass-1; confidence trimmed slightly from 0.95 since the slide is sparse enough that "conclusion" and a bare closing card are hard to fully distinguish, though the explicit "Thank you" plus Q&A invite is unambiguous enough to keep it above 0.90.'
+sections:
+  - section_id: sec-thankyou
+    section_name: 'Thank-you headline'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'center'
+    section_purpose: 'Announce the end of the presentation.'
+    expected_content_type: 'single large bold word/phrase ("Thank You!")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-qa-prompt
+    section_name: 'Q&A invitation line'
+    section_archetype: next-step-callout
+    parent_slide_archetype: conclusion
+    relative_position: 'center, directly below title'
+    section_purpose: 'Invite the audience/jury to ask questions now.'
+    expected_content_type: 'one short bold sentence'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Thin gray-and-gold accent strip at the very top (no nav labels); large centered "THANK YOU!" headline with a smaller bold Q&A-invite line directly beneath it; a solid tan band across the full bottom edge. Rest of canvas is empty white space.'
+  reading_flow: 'Single center-of-canvas read: headline, then the Q&A line beneath it.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#808080 gray top-strip segment'
+    - '#A9822E gold top-strip corner accent'
+    - '#D8CBA3 tan bottom band'
+    - '#1A1A1A black centered text'
+  fonts: 'Large bold sans-serif headline; smaller bold sans-serif subline -- same sans family as the rest of the deck, no serif.'
+  spacing_rhythm: 'Generous empty margin on all sides; headline and subline tightly stacked with minimal gap between them.'
+  icon_style: 'None.'
+  chart_treatments: 'n/a'
+candidate_block_schemas: []
+family_hints:
+  - 'Deck nav strip (blk.chevron-nav-strip.001) is dropped on this closing slide, matching that block''s documented replication rule that the strip disappears at the end of the argument.'
+  - 'Top chrome reduces to a plain gray+gold corner accent and bottom chrome to a solid tan band -- simplest chrome treatment observed in the deck, consistent with a deliberate closing-slide simplification.'
+quality_flags: []

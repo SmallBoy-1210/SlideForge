@@ -1,0 +1,68 @@
+observation_id: obs.strategy-kotak.p013
+source_id: src.strategy-kotak
+page: 13
+slide_archetype: reference-list
+classification:
+  confidence: 0.90
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: textbook reference-list. Boxed ''Sources'' title with a double-headed-arrow underline flourish sits above a 3-column (Topic/Source/Link) bibliography table listing ~15 hyperlinked sources (Livemint, IRDAI, Business Standard, Statista, McKinsey, EY, Policybazaar, HubSpot, Gartner). No recap or CTA (rules out conclusion), no dense backup workings (rules out appendix) — matches reference-list precisely. Held near pass-1''s 0.90; not raised further because the table''s lower rows visibly collide (see quality_flags), slightly degrading read-certainty on the last 4-5 entries.'
+sections:
+  - section_id: sec-title
+    section_name: 'Sources title box'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: 'top-left'
+    section_purpose: 'Labels the slide''s single purpose as a bibliography/citation list.'
+    expected_content_type: 'one-word headline in a bordered box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Set in a bold serif/slab display face inside a thin-bordered rectangle with a double-headed arrow underline flourish beneath it — the only serif title treatment observed anywhere in this deck (pages 1-12 all use sans-serif navy-bold headers), a one-off decorative choice for this closing/backup page.'
+  - section_id: sec-brand-logo
+    section_name: 'Growth Manager corner brand mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: reference-list
+    relative_position: 'top-right'
+    section_purpose: 'Persistent deck-corner branding, not slide-specific content.'
+    expected_content_type: 'small circular logo + wordmark'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same corner brand mark recurs on p014, p016, p017 in this batch — running deck chrome rather than a per-slide design choice.'
+  - section_id: sec-reference-table
+    section_name: 'Topic / Source / Link bibliography table'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'center (full-width)'
+    section_purpose: 'Lists every external source cited across the deck''s research and diagnosis pages, with clickable links.'
+    expected_content_type: '3-column table (Topic, Source, Link), ~15 rows, black header row, underlined teal hyperlink text in the Link column'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Row height is too short for several two-line topic entries, causing visible text collision/strikethrough-like overlap in the lower two-thirds of the table (e.g. ''Trends in Digital Insurance Market'', ''Technological Innovations in Life Insurance'' rows) — a source rendering defect, not a design choice; several entries are only partially legible as a result.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: title box | top-right: brand logo | center: full-width 3-column reference table (~15 rows)'
+  reading_flow: 'title -> table, scanned top-to-bottom'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#3B0764 (deep purple/maroon bold serif ''Sources'' title text)'
+    - '#000000 (table header row fill, body text)'
+    - '#FFFFFF (background, table cell fill)'
+    - '#2E75B6 (teal-blue underlined hyperlink text)'
+    - '#808080 (thin title-box border, faint arrow-underline stroke)'
+  fonts: 'Title in a bold serif/slab display face (unique in this deck) inside a bordered box; table header and body in a regular sans-serif matching the rest of the deck.'
+  spacing_rhythm: 'title area generously spaced; table rows cramped, causing lower-row text collision (see quality_flags).'
+  icon_style: 'none beyond the small corner brand mark (circular logo + wordmark).'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Boxed title with double-headed-arrow underline flourish (''Sources'') — a singular decorative title treatment, not observed elsewhere in this batch or in pages 1-12; too one-off to propose as a block yet.'
+family_hints:
+  - 'Serif title-in-box treatment and sparse single-table layout align this page with the white-canvas bookend register of p001/p012 rather than the dense navy-bold-header poster family of pages 2-11.'
+quality_flags:
+  - source-text-overlap
+  - dense

@@ -1,0 +1,48 @@
+observation_id: obs.strategy-sunpharma.p011
+source_id: src.strategy-sunpharma
+page: 11
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: single ''THANK YOU'' statement on an otherwise
+    empty canvas with a peach horizontal band and sponsor logo. Matches the conclusion
+    archetype''s explicit ''thank you'' signal directly. Considered against section-divider
+    (the canonical bare-card-is-a-divider rule) but rejected: unlike an ''APPENDIX''
+    card, ''THANK YOU'' does not name an upcoming section boundary, it closes the
+    argument — the correct speech act for conclusion, not section-divider. No disagreement
+    with pass-1.'
+sections:
+- section_id: sec-thank-you
+  section_name: 'Thank you statement'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: conclusion
+  relative_position: 'center, horizontal band'
+  section_purpose: 'Close the core narrative with a simple thanks, ahead of the appendix pages that follow.'
+  expected_content_type: 'single bold display phrase: ''THANK YOU'''
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.split-band-bookend.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Horizontal full-width peach band across the vertical center, bold black display text, sponsor logo top-right — a bookend-template variant, but not the identical master used on p001 (which used a left-photo/right-text vertical split); this deck varies its bookend composition rather than reusing one master verbatim.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-right corner: sponsor logo; vertical-center: full-width peach band containing bold ''THANK YOU'' text; remainder of canvas is empty white space'
+  reading_flow: 'single focal point, no scan path required'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#F5C89A (peach horizontal band)'
+  - '#000000 (bold black display text)'
+  font_tendencies: 'large bold sans-serif display text, black (not the deck''s usual brown/orange ink)'
+  spacing_rhythm: 'single centered element on an otherwise empty canvas'
+  icon_style: 'none beyond the sponsor logo'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+- 'peach accent color reused from the deck''s recurring panel-fill hue, now as a full-width band'
+- 'bookend composition differs from p001''s (horizontal band vs. left-photo/right-text split) — this deck does not reuse one literal bookend master, unlike several corpus decks'
+quality_flags: []

@@ -1,0 +1,88 @@
+observation_id: 'obs.prod-analytics-publicis-sapient-prod-spotlight.p004'
+source_id: 'src.prod-analytics-publicis-sapient-prod-spotlight'
+page: 4
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Confirmed against render: title is a genuine imperative claim (''Nova Group should enter Travel, Food and Car Loans...''), backed by a dense category-fit evaluation table, a selection-factors insight cluster, and a concentric offerings diagram. Clear, well-supported recommendation slide; pass-1 call and confidence upheld. Note: even though this title is a true claim sentence (unlike most other titles in this deck), it uses the identical plain serif slide-title visual treatment with no accent-background banner -- so it is still recorded as slide-title at the section level, not key-message-banner; this family simply expresses its so-what through title wording rather than a distinct banner component.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title (recommendation claim)'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'States the slide''s recommendation as a complete claim sentence.'
+    expected_content_type: 'single-line imperative headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Unlike most titles in this deck, this one is a genuine claim (''Nova Group should enter...''); still rendered with the plain serif slide-title component, not a banner -- recorded as slide-title for visual consistency with the family, flagged for orchestrator attention on the slide-title/key-message-banner boundary.'
+  - section_id: 'sec-category-fit-table'
+    section_name: 'Business-category fit evaluation table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half'
+    section_purpose: 'Provides the data backing the recommendation by scoring each candidate category against fit criteria.'
+    expected_content_type: 'table: 5 category rows (Travel/Food/Loan/Health/Investments) x 4 fit-criterion columns (Market/Consumer/Operational/Economic Fit), each cell a HIGH/MEDIUM/LOW rating plus supporting figures'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Top 3 rows (Travel, Food, Loan) are boxed off with a red dashed border to visually separate the recommended categories from the rejected ones (Health, Investments).'
+  - section_id: 'sec-selection-factors'
+    section_name: 'Category-selection factors'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-third, upper'
+    section_purpose: 'Names the criteria used to judge which categories to enter.'
+    expected_content_type: 'icon + short-label pairs (Regulation and Legality, Monetization, Projected Growth, Competition Intensity)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+  - section_id: 'sec-offerings-diagram'
+    section_name: 'Possible offerings overview diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-third, lower'
+    section_purpose: 'Visualizes the resulting product ecosystem the recommendation would create.'
+    expected_content_type: 'concentric-ring diagram (core banking / banking ecosystem / non-banking ecosystem rings) with B2C/B2B axis labels'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-offerings-annotation'
+    section_name: 'Ring-segment callouts'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'overlapping right-third, lower'
+    section_purpose: 'Points from the summary sentence to specific ring segments (Core, Banking ecosystem, Nonbanking ecosystem).'
+    expected_content_type: 'pink leader lines connecting label text to diagram regions'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules: []
+layout:
+  canvas_aspect: 'widescreen 16:9'
+  zone_map: 'top: slide-title; left-half: category-fit table; right-third upper: selection-factors icon cluster; right-third lower: concentric offerings diagram with annotated leader lines'
+  reading_flow: 'title -> left table (top-down through categories) -> right-upper factors -> right-lower diagram with annotation callouts'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#79B4BE (teal panel-header bars)'
+    - '#C0392B (red dashed emphasis border)'
+    - '#3E86C7 (blue concentric-ring diagram)'
+    - '#DB7A2C (orange selection-factor labels)'
+  font_tendencies: 'serif title; sans-serif dense table text with bold rating words (HIGH/MEDIUM/LOW/VERY HIGH); bold orange figures within table cells'
+  spacing_rhythm: 'tight table-row rhythm on the left; looser icon-cluster spacing on the right; dashed-line separators consistent with rest of deck'
+  icon_style: 'flat colored icons per category row (globe, plate, cash-hand, health, investment) matching the theme of each row'
+  chart_treatments: 'criteria-rating table (qualitative HIGH/MEDIUM/LOW, not a chart) and a concentric-ring relationship diagram, same family as p003''s ecosystem diagram'
+candidate_block_schemas:
+  - 'Fit-evaluation table: N option rows x M weighted-criterion columns, each cell a qualitative rating + supporting figure -- a recurring consulting evidence pattern worth its own block schema.'
+  - 'Concentric-ring offerings diagram with leader-line annotation, same family as p003''s ecosystem diagram.'
+family_hints:
+  - 'Consistent case-analysis family (teal headers, dashed borders, serif titles); reuses the concentric-ring diagram motif introduced on p003.'
+quality_flags:
+  - 'very-dense'

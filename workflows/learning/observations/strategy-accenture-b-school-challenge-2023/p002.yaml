@@ -1,0 +1,154 @@
+observation_id: 'obs.strategy-accenture-b-school-challenge-2023.p002'
+source_id: 'src.strategy-accenture-b-school-challenge-2023'
+page: 2
+slide_archetype: 'competitive-landscape'
+classification:
+  confidence: 0.76
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'market-sizing'
+  rationale: 'Render-verified: primary competitive-landscape signal is the CAGE Framework table scoring Cultural/Administrative/Geographic/Economic distance for Latin America, Africa and Asia-Pacific, plus per-geography competitor logo strips and a "Current Product Portfolio" panel naming major players (Nestle, Unilever, Coca-Cola, LafargeHolcim, Toyota, VW, Ford). Secondary market-sizing signal: 2022 $716.83Bn -> 2032 $1207.11Bn market-size stat cluster, 5.4% CAGR badge, and paired 2023/2028 growth bars per emerging geography. Extremely dense dashboard-style slide combining a landscape map, donut chart, and table alongside the competitive content; pass-1 primary/secondary split confirmed.'
+sections:
+  - section_id: 'sec-nav-strip'
+    section_name: 'Deck section chevron nav'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Orient the audience within the deck''s five major sections, highlighting the current one'
+    expected_content_type: '5 chevron segments (Global Landscape, Five Year Strategic Roadmap, Gen AI Implementation, Operational Efficiency & Cost Analysis, Digital Twin), active segment in a lighter tint'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    section_specific_rules:
+      - 'Active segment ("Global Landscape") is lighter/brighter than the darker inactive segments, opposite of the original block''s "darker = active" convention noted in blk.chevron-nav-strip.001 — treat active-state contrast direction as a family variable, not fixed.'
+  - section_id: 'sec-global-map'
+    section_name: 'Global market-share map'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'left column, upper-left'
+    section_purpose: 'Show which world region holds the largest current market share'
+    expected_content_type: 'world map outline with APAC region shaded solid, single "Largest Market" dot marker, heading stating "APAC Held Largest Market Share ~45%"'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.pin-marker-map.001']
+    section_specific_rules:
+      - 'Partial match to blk.pin-marker-map.001: uses the choropleth-region-highlight variant with a single marker rather than multiple categorized pins.'
+  - section_id: 'sec-enduse-donut'
+    section_name: 'Polymer end-use donut chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'left column, upper-center'
+    section_purpose: 'Break down polymer demand by end-use industry as a percentage split'
+    expected_content_type: 'segmented donut chart with 8-9 slices and a color-keyed legend list (Automotive, Packaging, Electrical & Electronics, Building & Construction, Consumer Goods, Industrial Machinery, Aerospace & Defense, Optical Media, Medical Devices)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-market-size-stat'
+    section_name: 'Market size and CAGR stat block'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'left column, mid-band'
+    section_purpose: 'Quantify overall market growth from 2022 to 2032'
+    expected_content_type: 'two large currency figures (2022: $716.83Bn, 2032: $1207.11Bn) and a 5.4% CAGR badge with an up-arrow chart icon, inside a dashed-border box'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-challenges-list'
+    section_name: 'Market challenges list'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'left column, mid-band (right of stat block)'
+    section_purpose: 'Flag headwinds facing the market without pairing each to an explicit mitigation'
+    expected_content_type: '3 icon+text bullet lines (fluctuation in crude oil prices, rising ocean freight charges, eco-friendly product shift), inside the same dashed-border box as the stat cluster'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    section_specific_rules:
+      - 'Mitigation-less variant of risk-mitigation-box per the broadened 2026-07-15 definition — a bare challenges/caveats list.'
+  - section_id: 'sec-product-portfolio'
+    section_name: 'Current product portfolio cards'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'right column, upper band'
+    section_purpose: 'Show which polymer products serve each end-industry and name the major players in that industry'
+    expected_content_type: '3 cards (Packaging/Food & Beverage, Construction, Automobile), each with an icon, industry heading, an arrow-bulleted list of 3 polymer types, and a "Major Players" logo row (Nestle/Unilever/Coca-Cola; LafargeHolcim/CRH/Saint-Gobain; Toyota/Volkswagen/Ford)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each card bundles its own logo-strip of major players; treat the logo row as part of this card rather than a separate section.'
+  - section_id: 'sec-cage-framework'
+    section_name: 'CAGE distance scoring table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'right column, lower band'
+    section_purpose: 'Score market-entry distance across four CAGE dimensions for three candidate geographies'
+    expected_content_type: '4x3 table: row labels Cultural/Administrative/Geographic/Economic Distance, columns Latin America/Africa/Asia-Pacific, each cell a short qualitative label plus an X/10 score'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reclassified from pass-1''s framework-diagram-zone label: the CAGE framework is rendered here as a literal scored table (grid lines, header row, numeric cells), matching comparison-criterion-row''s signal (row labels + per-option scores) rather than a geometric diagram.'
+  - section_id: 'sec-emerging-geographies'
+    section_name: 'Emerging geography growth charts'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'bottom band (full-width, 3 columns)'
+    section_purpose: 'Show projected growth 2023->2028 for three emerging geographies and the strategic rationale behind each'
+    expected_content_type: '3 paired-year bar charts (Latin America 30->39, Africa 10->14, Asia Pacific 85->120) each with a CAGR arrow label, plus adjacent "Driving Factor" and "Opportunities" callout text boxes'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Driving Factor / Opportunities text boxes function as annotation-layer callouts bound to each geography''s bar chart; keep them paired rather than pooling into one shared text block.'
+  - section_id: 'sec-competitor-logos-by-geo'
+    section_name: 'Competitor logos per geography'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'bottom band, beneath sec-emerging-geographies'
+    section_purpose: 'Name the incumbent competitors active in each emerging geography'
+    expected_content_type: '3 dashed-border logo rows (Latin America: Sinopec/Reliance/LG Chem/Formosa Plastics; Africa: Braskem/Dow/Pemex/Solvay; Asia-Pacific: Sasol/LyondellBasell/TotalEnergies/Engen)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-footer-chrome'
+    section_name: 'Brand mark and copyright footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carry persistent deck chrome: sponsor brand mark and copyright disclaimer'
+    expected_content_type: 'small Accenture ">" arrow glyph bottom-left, "Copyright (c) 2024 Accenture. All rights reserved." tiny text bottom-right'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: 5-segment chevron nav | left column: Global Outlook (map, donut chart, market-size + CAGR + challenges dashed box) | right column: Current Product Portfolio (3 insight cards) above CAGE Framework scored table | bottom band: Emerging Geographies (3 paired-year bar charts with driving-factor/opportunity callouts) above 3 competitor logo rows | footer: brand mark + copyright'
+  reading_flow: 'top nav -> left column top-to-bottom (map -> donut -> stats/challenges) -> right column top-to-bottom (portfolio cards -> CAGE table) -> bottom band left-to-right (3 geography columns) -> footer'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#3B0764', name: 'deep purple', usage: 'section header bars (Global Outlook, Current Product Portfolio, Emerging Geographies, CAGE Framework)' }
+    - { hex: '#B39DDB', name: 'light lavender', usage: 'inactive nav-strip segments, alternating bar-chart fill, table header row' }
+    - { hex: '#7C3AED', name: 'bright violet', usage: 'active nav-strip segment, arrow bullets, CAGR badge text' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'panel backgrounds' }
+    - { hex: '#000000', name: 'black', usage: 'body and data text throughout' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate — bold white headings on purple bars vs. regular black body/table text; large bold figures in the stat cluster'
+  spacing_rhythm: 'extremely tight, minimal whitespace; small font sizes and dense panel packing to fit 6+ distinct data zones on one canvas'
+  icon_style: 'flat colorful pictograms (burger/drink cup, hard-hat construction worker, car+wrench, upward-trend arrow) sized small and paired 1:1 with headings or bullets'
+  chart_treatments: 'segmented donut chart with external legend; paired-year vertical bar charts with CAGR arrow annotation; choropleth-style single-region-highlight map; scored (X/10) comparison table cells'
+candidate_block_schemas:
+  - 'paired-year growth bar: two vertical bars (start year vs end year) with a curved CAGR arrow label above, repeated per geography column'
+  - 'dashed-border stat+challenges panel: market-size figures + CAGR badge + icon-bulleted challenges list sharing one bounding box'
+  - 'scored comparison table: criteria rows x geography columns, each cell a qualitative label plus an X/10 numeric score'
+family_hints:
+  - 'dense multi-panel dashboard composition (map + donut + bar charts + table all on one slide) distinguishes this deck from single-focus corpus slides seen elsewhere'
+  - 'deep-purple header bar + white panel background is a consistent deck-wide chrome convention, recurring across every zone on this page'
+  - 'nav-strip active-segment contrast is inverted (lighter = active) relative to blk.chevron-nav-strip.001''s corpus default (darker = active) — worth flagging for that block''s family-variant notes'
+quality_flags:
+  - 'very-dense'
+  - 'pass1-content-mismatch-corrected'

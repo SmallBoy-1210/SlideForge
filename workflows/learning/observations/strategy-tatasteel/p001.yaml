@@ -1,0 +1,84 @@
+observation_id: obs.strategy-tatasteel.p001
+source_id: src.strategy-tatasteel
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2 re-check, no disagreement): textbook title slide — TATA STEEL client logo top-left, full-bleed hero photograph, dark-purple case-title card (''Case Study 12: Crafting the Future...''), team name ''GREY MATTERS'' with institution ''From IIM Lucknow'', and three circular headshots with names/roles bottom-right. No argument content, pure deck-opener branding.'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'TATA STEEL client logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-left'
+    section_purpose: 'Identify the case-sponsor company whose brief the deck responds to.'
+    expected_content_type: 'single wordmark logo on a white plate'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single logo only on this slide (no separate institution/competition mark) — does not match the dual-logo-header pairing seen in other corpus decks; see rejection note in family_hints.'
+  - section_id: sec-slide-title
+    section_name: 'Case study title card'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center-left'
+    section_purpose: 'States the case number, full case prompt, and team/institution identity.'
+    expected_content_type: 'multi-line title text + team name + institution line, on a solid dark card'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Team name ''GREY MATTERS'' rendered in a lighter accent hue/lighter weight than the case-title text above it, functioning as a visual sub-heading inside the same card rather than a separate section.'
+  - section_id: sec-hero-visual
+    section_name: 'Full-bleed abstract hero photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'full-bleed (right two-thirds)'
+    section_purpose: 'Set an atmospheric, futuristic/tech tone (implied: material transformation / advanced manufacturing) without carrying data.'
+    expected_content_type: 'decorative photographic image, no labels'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dominant visual mass of the canvas; functions as mood-setting rather than informational content, consistent with blk.split-band-bookend.001''s bookend-template pattern (full-bleed background + display title + credits).'
+  - section_id: sec-team-persona-row
+    section_name: 'Team member photo row'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-right (3-col row)'
+    section_purpose: 'Introduce the three presenting team members with role tags.'
+    expected_content_type: 'circular headshot + name + functional role, x3'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed at 3 members; circular crop with a magenta caption band beneath each, consistent sizing/alignment across all three.'
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: white logo plate on gradient band. Right two-thirds, full height: full-bleed abstract photograph (hand reaching toward light/particles). Left-center, overlapping the photo edge: dark purple title card with case text + team name + institution. Bottom-right, over the photo''s lower edge: 3 circular team headshots with name/role captions on a magenta strip.'
+  reading_flow: 'Logo (top-left) -> hero photo draws the eye rightward -> purple title card (left-center) for the case prompt -> team credits (bottom-right) as a final beat.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#8E2DB0 (purple gradient/title card)'
+    - '#E8497A (magenta band, bottom)'
+    - '#F2994A (orange gradient, top-left corner)'
+    - '#FFFFFF (logo plate, text)'
+  fonts: 'Clean sans-serif throughout (Calibri/Segoe-like); case title in regular white weight, ''GREY MATTERS'' set larger/lighter-purple as a quasi-wordmark accent, institution line in italic beneath it.'
+  spacing_rhythm: 'Loose, generous whitespace inside the title card; asymmetric composition (dense left third, open photographic right two-thirds).'
+  icon_style: 'None present.'
+  chart_treatments: 'None — no data visuals on this slide.'
+candidate_block_schemas:
+  - 'Row of 3 circular headshot photos, each with a name + role caption on a solid magenta band beneath — a persona-card variant not yet matched to a corpus block_id.'
+family_hints:
+  - 'Vivid magenta-orange-purple gradient + glossy photographic hero treatment reads as a distinct, more playful family than the flatter navy/grey ''clean-consulting'' family seen elsewhere in the corpus.'
+  - 'Considered blk.dual-logo-header.001 for the logo zone but rejected: only one logo (client TATA STEEL) appears; there is no paired institution/competition mark in a corner-pair arrangement, so the block does not match here.'
+  - 'Linked blk.split-band-bookend.001 on the hero-visual section: full-bleed background + display title card + team credits matches its bookend-template anatomy; expect the same treatment recurs on this deck''s closing slide (p013).'

@@ -1,0 +1,77 @@
+observation_id: obs.test6.p012
+source_id: src.test6
+page: 12
+slide_archetype: appendix
+classification:
+  confidence: 0.70
+  classified_by: haiku-pass1
+  secondary_archetype: financial-projection
+  rationale: Three pasted third-party source tables (IRDAI operating-expenses table, ML solution cost table, influencer pricing tiers) documenting the inputs behind the cost estimates; screenshot collage with reduced design care - annexure source-data backup, not a projection itself
+sections:
+  - section_id: sec-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: Label this backup slide as the source-data collage behind the deck's cost estimates
+    expected_content_type: "Plain black centered text"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain appendix-family title styling, matches p006-p011"
+  - section_id: sec-irdai-table
+    section_name: IRDAI Operating Expenses Table
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: upper-half
+    section_purpose: Cite official regulatory data on insurer operating expenses as a benchmark input
+    expected_content_type: "Pasted 3rd-party table screenshot, light-blue header banding, insurer x year x metric grid"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Retains its original source styling (light-blue header, alternating row shading) rather than being reformatted to deck brand — a pasted screenshot, not a native table"
+  - section_id: sec-mlops-cost-table
+    section_name: ML Solution Operational Cost Table
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: lower-left
+    section_purpose: Document the technical cost basis for the ML-scoring component of the product
+    expected_content_type: "Pasted 3rd-party table screenshot, dark-navy header with red category banner, 2-column cost comparison plus TCO totals"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Distinct pasted styling again (dark navy/red, different font from both the IRDAI table and the deck's own brand) — visibly a third, unrelated source"
+  - section_id: sec-influencer-pricing-table
+    section_name: Influencer Pricing Tier Table
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: lower-right
+    section_purpose: Document per-post/video/story influencer marketing cost benchmarks by follower tier
+    expected_content_type: "Pasted plain-grid table, 4 tier columns x 3 content-type rows"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain white/grey grid, yet another distinct pasted source style — no shared formatting across the 3 tables on this slide"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: plain black centered title 'Costs Involved' | upper-half: pasted IRDAI 'Operating Expenses of Life Insurers' table (light-blue header banding) | lower-left: pasted 'Operational Costs of a Machine Learning Solution' table (dark-navy/red banded, 2-column cost comparison: Bare-bones vs MLOps Framework) | lower-right: pasted plain-grid influencer-pricing-by-tier table (Nano/Micro/Power/Celebrity x Post/Video/Story)"
+  reading_flow: "Title, then top-to-bottom through 3 stacked/adjacent pasted source tables, each a distinct cost input to the overall model"
+  density: very-dense
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (title)", "#BEE3F4-ish (light blue, IRDAI table)", "#1F3864-ish navy + #C00000-ish red (MLOps table)", "#D9D9D9-ish grey grid (influencer table)"]
+  font_tendency: "3 different pasted-source fonts/weights within one slide, plus the deck's own plain black title — no unified typography"
+  weight_contrast: "Varies per pasted table"
+  spacing_rhythm: "No consistent grid; tables placed as flattened screenshots with irregular sizes/positions"
+  icon_style: "None"
+  chart_treatments: "n/a (tables only)"
+candidate_block_schemas:
+  - "multi-source-screenshot-collage: 2-3 unrelated pasted table screenshots retaining original source styling, arranged as backup evidence on one slide"
+family_hints:
+  - "Most extreme example yet of the 'pasted external source, unedited styling' pattern already seen in p008/p011 — each of the 3 tables here has a visibly different origin, reinforcing that appendix pages in this deck are literal screenshot collages rather than redesigned content"
+quality_flags:
+  - "low-resolution"
+  - "classification-confidence-at-threshold"

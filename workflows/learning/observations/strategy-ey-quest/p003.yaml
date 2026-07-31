@@ -1,0 +1,109 @@
+observation_id: obs.strategy-ey-quest.p003
+source_id: src.strategy-ey-quest
+page: 3
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Presents the big idea pitch before detail. Signals: product mockup (phone with app interface), feature pillar structure (blue/yellow callout chips either side of the phone), scope/scale description, ML data-flow diagram, growth drivers, user journey map. Confirmed by sonnet-pass2 against render.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title + deck chrome'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band'
+    section_purpose: 'Name and brand the proposed solution.'
+    expected_content_type: 'topic-label headline naming the product ("THE BIG IDEA: Here You Go...")'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'CORRECTED from pass-1 coarse label "key-message-banner": this is a product-naming topic label, not a claim sentence — reclassified slide-title.'
+  - section_id: sec-app-mockup
+    section_name: '"Here You Go" phone mockup + feature callouts'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third'
+    section_purpose: 'Show the product concept and its headline feature set at a glance.'
+    expected_content_type: 'single phone-frame mockup with app icon, flanked by 6 short colored feature-callout pills (3 blue, 3 yellow)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.product-mockup-flow.001]
+    section_specific_rules:
+      - 'blk.product-mockup-flow.001 typically specifies 1-3 callouts per screen; this instance uses 6 proximity-placed callouts around a single screen, exceeding the documented range — note as a variant when this block''s confidence is next revisited.'
+  - section_id: sec-ml-pipeline
+    section_name: 'Backend data-processing flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (cols 3-4)'
+    section_purpose: 'Explain at a conceptual level how inputs become route/fare/wait outputs.'
+    expected_content_type: '3 input boxes -> "Data Processing and ML Algorithms" bar -> 3 output boxes, connected by arrows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-scope-scale
+    section_name: 'Users & scale framing'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (upper)'
+    section_purpose: 'State the target user base and scale ambition.'
+    expected_content_type: 'paragraph + decorative family illustration'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-growth-drivers
+    section_name: 'Key growth drivers list'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (center)'
+    section_purpose: 'List the macro trends that support mass adoption.'
+    expected_content_type: '6-item bulleted list, alternating red/blue bold lead text'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-user-benefits
+    section_name: 'User benefits & community impact list'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Enumerate the benefit categories the solution delivers.'
+    expected_content_type: '4-item bulleted list with bold category lead-ins'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-user-journey-map
+    section_name: 'App user journey map'
+    section_archetype: phase-row
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Walk through the 5-stage in-app experience with paired touchpoint/activity rows.'
+    expected_content_type: '5-column table: header row (stage name) x 2 body rows (touchpoint description, user activity description)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.section-header-chip.001]
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos; left-third: phone mockup with surrounding feature pills; center: ML data-flow diagram; right-third: scope/scale text + growth-driver list + benefits list, stacked vertically; bottom-band: 5-stage user-journey table spanning full width.'
+  reading_flow: 'top title -> left mockup+pillars (primary pitch) -> center ML diagram -> right-column rationale stack -> bottom journey table read left-to-right.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#1C75BC (blue feature pills, header bars)'
+    - '#FFC72C (yellow feature pills)'
+    - '#ED1C24 / #1C75BC (alternating bold lead-ins in bullet lists)'
+  fonts: 'sans-serif; bold white-on-color pill labels; regular body text; bold colored lead-ins for bullets.'
+  spacing_rhythm: 'thin dashed vertical rules dividing the canvas into 3 vertical bands; journey table uses a bordered grid.'
+  icon_style: 'flat phone-frame device chrome; small line-drawn family illustration; no icon glyphs in the bullet lists.'
+  chart_treatments: 'none — the "chart" elements are flow-diagram boxes/arrows, not data charts.'
+candidate_block_schemas: []
+family_hints:
+  - 'Blue/yellow two-tone pill callouts as the deck''s default feature-highlight device.'
+  - 'Blue-bar section headers recur deck-wide — see blk.section-header-chip.001 variants list.'
+quality_flags:
+  - pass1-content-mismatch-corrected

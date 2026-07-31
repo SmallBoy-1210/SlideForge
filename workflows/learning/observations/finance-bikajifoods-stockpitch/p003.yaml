@@ -1,0 +1,95 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p003
+source_id: src.finance-bikajifoods-stockpitch
+page: 3
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Clear competitive landscape signals: market segmentation by product category on the left, competitor mapping charts on the right showing market cap and market share by segment. Competitor identities are recurring and color-coded across every chart. Purpose is to map competitive terrain and position, not to argue a recommendation.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title and editorial subhead'
+    section_archetype: slide-title
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide topic and state its editorial angle in one italic line.'
+    expected_content_type: 'bold header ("Industry Overview") plus italic subhead sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-right'
+    section_purpose: 'Carry the company brand mark on every content slide for identity reinforcement.'
+    expected_content_type: 'single oval brand logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-market-segmentation
+    section_name: 'Market segmentation panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'left-half'
+    section_purpose: 'Size each snack sub-category so the competitive maps on the right have context.'
+    expected_content_type: '4 stacked grey category boxes, each with a bold subheading, an italic parenthetical descriptor, and a market-size sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Exactly 4 categories on this slide (traditional savoury, western salty, packaged sweets, papad); count would flex with taxonomy scope elsewhere.'
+  - section_id: sec-competition-mapping
+    section_archetype: framework-diagram-zone
+    section_name: 'Competitor mapping grid'
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'right-half'
+    section_purpose: 'Map competitive position and share across four dimensions (overall market cap, and per-segment share) as a single structured grid.'
+    expected_content_type: '2x2 grid under one banner header: 1 bar chart (market cap of listed players) plus 3 pie charts (share by segment), each with its own legend'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Competitor color-coding is held constant across all 3 pies (Haldiram=red, Bikano=orange, Bikaji=blue, Others=cream), letting the reader compare share visually without re-reading legends.'
+  - section_id: sec-chevron-connectors
+    section_name: 'Panel-to-panel flow connectors'
+    section_archetype: annotation-layer
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'center, on the vertical divider'
+    section_purpose: 'Visually cue that the reader should move from segmentation (left) into competitive mapping (right).'
+    expected_content_type: 'red circular chevron glyphs on the panel divider'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Appears twice on this slide, evenly spaced down the divider.'
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orient the reader within the deck''s 6-part structure and show the current page number.'
+    expected_content_type: 'row of 6 section labels with the current one filled gold, plus a page number at the right edge'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: title left, logo right / two-column full-height body split by a vertical divider with chevron connectors - left: 4 stacked segmentation cards, right: 2x2 competitor chart grid / bottom deck-navigation strip'
+  reading_flow: 'title first, then left column top-to-bottom, then right column read row-wise across the 2x2 grid, ending on the nav strip'
+  density: dense
+token_readings:
+  dominant_colors: 'brand red #E31E24 (banner headers), gold #D4A017 (panel borders, active nav tab), light grey #F2F2F2 (category-card fills), white background; pie/bar charts in red/orange/blue/cream with one added green slice on the papad chart'
+  fonts: 'bold red italic-caps banner headers; bold red category subheadings with italic grey parenthetical descriptors; regular sans body sentences'
+  spacing_rhythm: 'stacked category cards separated by thin white gaps; 2x2 chart grid separated by a thin vertical/horizontal rule'
+  icon_style: 'single icon motif: red circle with white ">" chevron used as a flow connector'
+  chart_treatments: 'pie charts with white wedge borders, in-wedge percentage labels, small color-swatch legend row beneath; bar chart in solid red with value labels above each bar and no gridlines'
+candidate_block_schemas:
+  - 'category-market-size-card: bold subheading + italic parenthetical descriptor + market-size sentence, stacked list, repeated 4x'
+  - 'quadrant-chart-grid: 2x2 arrangement of small charts under one shared banner header'
+  - 'circular-chevron-connector: red circle with white ">" glyph marking panel-to-panel flow'
+family_hints:
+  - 'competitor color-coding (Haldiram=red, Bikaji=blue/orange, Others=cream) is reused across multiple slides in this deck, not just this one'
+  - 'red circular chevron connector motif recurs at panel boundaries throughout the deck'
+  - 'banner-header + bordered-panel pairing continues the treatment established on p002'
+quality_flags: []

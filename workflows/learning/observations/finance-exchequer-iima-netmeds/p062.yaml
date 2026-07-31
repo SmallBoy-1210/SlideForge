@@ -1,0 +1,77 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p062
+source_id: src.finance-exchequer-iima-netmeds
+page: 62
+slide_archetype: section-divider
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.9
+  rationale: Appendix section divider with explicit "APPENDIX" label and minimal content,
+    signaling dense backup material follows.
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26
+    boundary rule: a bare APPENDIX/ANNEXURE card carries no backup material and is
+    structurally a divider. See docs/slide-archetype-taxonomy.md.'
+sections:
+- section_id: sec-slide-title
+  section_name: Appendix divider headline
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: center-left, vertical-middle
+  section_purpose: Mark the boundary before the deck's dense backup/analysis material
+    begins (confirmed by the macro-factor analysis pages that follow at p063-p068).
+  expected_content_type: one short headline word
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Identical typographic and color treatment to the "THANK YOU" slide (p061): large
+    sans-serif teal text, left-aligned, lower-middle third of an empty canvas.'
+  - Same fixed tri-color accent stripe beneath the logo as p061 and the macro-factor
+    content slides — decorative brand chrome, not a section in its own right.
+  - Same large solid teal footer accent bar as p061, empty of text — shared divider-slide
+    template element.
+- section_id: sec-logo-strip
+  section_name: Netmeds corner logo
+  section_archetype: logo-strip
+  parent_slide_archetype: appendix
+  relative_position: top-right corner
+  section_purpose: Brand identification/attribution.
+  expected_content_type: single company logo mark
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Small boxed logo, consistent placement across the deck's template.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: netmeds logo; top-band: tri-color decorative accent stripe;
+    large blank middle band; left-of-center lower-middle: ''APPENDIX'' title text;
+    bottom-band: solid teal accent bar, empty.'
+  reading_flow: Eye lands briefly on the corner logo, then settles on the large left-aligned
+    title; the bottom accent bar is compositional, not content.
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#2AA8A6 (teal title text and footer bar)'
+  - '#7ED9DB (light cyan stripe segment)'
+  - '#3CB878 (green stripe segment)'
+  - '#FFFFFF (background)'
+  font_tendencies: Sans-serif throughout; title set in a light-to-regular weight at
+    very large display size.
+  spacing_rhythm: Extreme whitespace, identical rhythm to p061.
+  icon_style: none observed
+  chart_treatment: none — no data visualization on this slide
+candidate_block_schemas:
+- Tri-stripe brand accent header (three unequal-width color segments) — fixed template
+  chrome, identical to p061.
+- Large filled accent-color footer bar with drop shadow and no text — divider-slide
+  template element shared with p061.
+- Small corner logo lockup.
+family_hints:
+- Sparse single-word divider template (teal/cyan/green netmeds palette) shared identically
+  with the conclusion slide (p061) — this deck reuses one divider template for both
+  the closer and the appendix marker.
+- This divider is immediately followed by six dense two-column analytical "macro factors"
+  slides (p063-p068), matching the appendix archetype's definition of divider-plus-backup-material.
+quality_flags:
+- appendix-divider-boundary

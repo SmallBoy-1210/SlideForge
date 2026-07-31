@@ -1,0 +1,125 @@
+observation_id: obs.test4.p004
+source_id: src.test4
+page: 4
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: process
+  rationale: Presents two named product solutions (Flipkart Friends, Flipkart Stars) with branded features and visual mockups demonstrating the "big idea" before implementation detail; shows how each feature addresses pain points through step-by-step processes
+sections:
+  - section_id: sec-pillar-header
+    section_name: Solution pillar name + tagline banner
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: "left-half top / right-half top (mirrored pair)"
+    section_purpose: Introduces each named solution feature with its one-line value proposition
+    expected_content_type: "product name + icon + short descriptor, plus a 1-sentence subtitle bar and a small feature-tag badge"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Left = 'Flipkart Friends', right = 'Flipkart Stars' — identical banner treatment (bold blue product name + icon + subtitle bar)"
+      - "Each paired with a small yellow tag badge describing the feature in one phrase ('Screen Sharing on the Flipkart App' / 'A democratised and localised feed section')"
+
+  - section_id: sec-pillar-stat-pair
+    section_name: Feature-adoption stat pair
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: "left-half upper / right-half upper"
+    section_purpose: Quantifies the user need/behavior that justifies the feature
+    expected_content_type: "2 ring-badge percentage stats with short captions"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-pillar-feature-list
+    section_name: Pain points & feature breakdown
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: "left-half center / right-half center"
+    section_purpose: Details the pain points solved and the concrete feature set/mechanics
+    expected_content_type: "chevron bullet list (pain points) + 2-3 labeled feature blocks with icon + bold keyword + description"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Left column uses a rotated 'FEATURES' side-label plus a 2x2 icon-labeled feature grid (Shop Together, Multiplayer Games, Share Supercoins)"
+      - "Right column condenses to a single 'Pain Points Addressed' + 'AIM' statement pair instead of a feature grid"
+
+  - section_id: sec-pillar-mockup
+    section_name: App screenshot mockup
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: "left-half lower-left / right-half center-left"
+    section_purpose: Shows the feature live in the Flipkart app UI
+    expected_content_type: "phone-frame screenshot, one per column"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-stars-flow-diagram
+    section_name: "'How will this work?' process flow"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: right-half center
+    section_purpose: Explains the Stars feature's step-by-step mechanic end to end
+    expected_content_type: "5 sequential boxed steps connected by downward arrows, each with an icon"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Boxed under a yellow 'How will this work?' banner; no equivalent zone exists in the left (Friends) column — an asymmetry between the two pillars"
+
+  - section_id: sec-persona-reaction-strip
+    section_name: Persona reaction callouts
+    section_archetype: persona-card
+    parent_slide_archetype: solution-overview
+    relative_position: "left-half bottom / right-half bottom"
+    section_purpose: Grounds each feature in a named persona's reaction/use case
+    expected_content_type: "small circular persona icon + 1-sentence reaction quote, 2 per column"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Left column labels this 'Persona Based Use Case'; right column presents the same pattern unlabeled, beneath 'Challenge buckets'"
+
+  - section_id: sec-footer-branding
+    section_name: Deck footer lockup + annexure note
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: Persistent branding plus a pointer to backup detail
+    expected_content_type: "italic footnote text ('*refer to annexure for implementation Gantt Chart') + WIRED/Power-of-1 logo lockup"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "vertical divider at the midpoint splits the canvas into left-half (Flipkart Friends pillar: header/stats/features/mockup/persona use-case) and right-half (Flipkart Stars pillar: header/stats/pain-points/mockup/how-it-works flow/persona reactions); bottom-strip spans full width with an annexure footnote + logos"
+  reading_flow: "top-down within each half; left half is read before right half (Friends is pitched first)"
+  density: very-dense
+
+token_readings:
+  dominant_colors:
+    - "#FFFFFF white content background"
+    - "#1F3B8C blue banner headers & thin box borders"
+    - "#FFC220 yellow tag badges and the 'How will this work?' banner"
+    - "#F2662A orange footer strip"
+  font_tendencies: "Bold italic blue product-name headlines; bold caps yellow small tags; regular body text; condensed rotated sidebar labels (FEATURES / IMPACT / SCALABILITY)"
+  spacing_rhythm: "Thin blue-bordered boxes throughout; dotted borders separate AIM/goal sub-groups; dense layout with minimal whitespace"
+  icon_style: "Flat colorful line icons for stats; chevron ('>>>') arrow bullets for feature lists; solid blue arrow connectors in the flow diagram; rotated vertical sidebar text used as mini category tags"
+  chart_treatments: "None — all quantification is via ring-badge stat callouts, not native charts"
+
+candidate_block_schemas:
+  - "Mirrored solution-pillar layout: header banner + stat pair + feature/pain-point list + app mockup + persona reaction, repeated per feature"
+  - "Rotated vertical sidebar label tag (e.g. FEATURES / IMPACT / SCALABILITY) marking a sub-section within a column"
+  - "Boxed sequential process-flow with icon-labeled steps and downward arrows ('How will this work?')"
+
+family_hints:
+  - "Two-pillar mirrored comparison layout — likely a distinct 'feature-pitch' family used for solution-overview slides, more icon/mockup-heavy than the pure-data family seen on pp3, 8"
+  - "Chevron ('>>>') bullet glyph is a recurring family-specific list marker distinct from plain bullets used elsewhere in the deck"
+  - "Product-mockup + chevron-arrow connector token recurs on p10 and p11"
+
+quality_flags: []

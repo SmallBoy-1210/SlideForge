@@ -1,0 +1,71 @@
+observation_id: obs.others-rb-global-challenge.p018
+source_id: src.others-rb-global-challenge
+page: 18
+slide_archetype: appendix
+classification:
+  primary: appendix
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1: bare ''APPENDIX - I'' banner over a dense backup financial detail table matches appendix directly -- per the taxonomy''s divider-vs-appendix ruling this page carries actual dense backup material (not a bare divider card), so appendix (not section-divider) is correct.'
+sections:
+- section_id: sec-title
+  section_name: 'Appendix banner and topic subheading'
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: top-band
+  section_purpose: 'Marks the page as backup material (Appendix I) and names the specific topic (Financial Roadmap) covered below.'
+  expected_content_type: 'banner label + secondary topic subheading'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged the ''FINANCIAL ROADMAP'' subheading key-message-banner; it is a plain topic label (no claim sentence) naming the table below -- folded into this title zone as a second tier rather than kept as a separate key-message-banner, per defect (c).'
+  - 'Two-tier header: full-width magenta/purple gradient banner reading ''APPENDIX - I'' (identical chrome to the main-deck title banner), with a smaller bold pink ''FINANCIAL ROADMAP'' subheading centered beneath it.'
+  - 'Considered blk.appendix-badge.001 and rejected: that block is a small fixed-position corner marker recurring across otherwise design-varied pages; here the appendix label IS the full-width primary banner itself, not a supplementary corner badge.'
+- section_id: sec-financial-table
+  section_name: 'Financial roadmap detail table'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: center-left-two-thirds
+  section_purpose: 'Provides the full year-by-year financial workings (market size, demand, pricing, revenue build-up, margins) backing the summarized revenue chart shown earlier in the deck (p016).'
+  expected_content_type: '6-column x 15-row data table (metric rows x 2021-2025 columns)'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this chart-zone; it is a plain financial workings table with no axes or plotted marks -- reclassified evidence-block per defect (d).'
+  - 'Magenta header row and left label column, alternating light-pink row banding; bold rows mark subtotal lines (Gross Sales, Net Revenue, Gross Margin, Product Contribution).'
+- section_id: sec-pricing-box
+  section_name: 'Unit pricing reference box'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: right-upper-third
+  section_purpose: 'Supplies the two unit-cost inputs (dispenser, sanitizer refill) that feed the pricing assumptions used in the main table.'
+  expected_content_type: 'small 2-row x 2-column mini-table'
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this stat-cluster; the values are presented as ordinary small-table cells (label + Rs. figure), not oversized standalone numerals with captions -- reclassified evidence-block (mini-table variant) per a defect analogous to (d).'
+  - 'Dashed magenta rounded-rect border, matching the same dashed-emphasis card convention seen on p016''s Key Metrics cards (blk.insight-card.001 family) even though the internal layout here is tabular rather than card-prose -- noted for family-drafting attention rather than linked outright.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: two-tier appendix banner + subheading | center-left: large financial detail table | right-upper: small dashed pricing mini-table'
+  reading_flow: 'top-to-bottom banner then left-to-right across the table, pricing box read as a side reference'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#C2136E (banner, table header row)', '#4B2A6E (purple banner)', '#F3D9EB (light-pink alternating row fill)', '#1F1F1F (table body text)', '#FFFFFF (background)']
+  fonts: 'sans-serif throughout; bold white table header row and bold subtotal rows, regular weight data rows'
+  spacing_rhythm: 'very dense, minimal white space -- appendix register intentionally trades visual breathing room for data completeness (consistent with the taxonomy''s ''reduced design care'' appendix signal)'
+  icon_style: 'none'
+  chart_treatment: 'none -- table only, no chart on this page'
+  logo_treatment: 'rb swoosh logo top-right; Global Challenge 2020 footer lockup bottom-right, consistent with the rest of the deck'
+candidate_block_schemas: []
+family_hints:
+- 'This table is the backup detail for the summarized revenue chart on p016 -- same 2021-2025 net revenue figures (40.5/81.9/130.0/195.1/292.6) appear in both, confirming the appendix-to-body cross-reference relationship even without an explicit annex-reference-tag on p016.'
+- 'Appendix banner reuses the exact same gradient chrome as the main-deck title banner (pp011-016) rather than a visually distinct ''reduced-design-care'' treatment for the header itself -- only the body content below drops in design polish.'
+quality_flags:
+- high-density

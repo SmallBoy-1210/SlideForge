@@ -1,0 +1,74 @@
+observation_id: obs.others-renew.p006
+source_id: src.others-renew
+page: 6
+slide_archetype: recommendation
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render p006.png (nav: Thought Leadership active, printed page "5"). This is the content pass-1 originally filed as p005.yaml (one-page-late shift, see p003.yaml note). Two parallel panels, each opening with a bolded imperative goal statement ("Position ReNew as a thought leader..." / "Influence policy decisions & establish ReNew as a first mover...") followed by 4 concrete numbered action items with icons. Imperative recommended-action language throughout -- confirmed as recommendation, matching pass-1''s original read at the same confidence.'
+coarse_sections:
+  - 'left: key-message-banner'
+  - 'left: recommendation-panel'
+  - 'right: key-message-banner'
+  - 'right: recommendation-panel'
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "Thought Leadership" as the active stage.'
+    expected_content_type: '7-segment chevron strip (fixed root + 6 phases) + brand wordmark'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+  - section_id: sec-thought-leadership-panel
+    section_name: 'Thought leadership recommendation'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'left-half'
+    section_purpose: 'States the recommended goal (position ReNew as a thought leader) and the 4 concrete actions to achieve it.'
+    expected_content_type: 'bolded goal sentence + 4 numbered icon+heading+paragraph action items'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    section_specific_rules:
+      - 'Numbered items (1-4) carry a full 1-3 sentence body paragraph rather than a short 1-2 line label -- exceeds icon-label-list''s typical label length, a content-fit variance worth flagging for family review, though the icon+numbered-item grammar still matches'
+      - 'Icons: college building, flask+leaf, gear+lightbulb+pencil, laptop+grad-cap -- flat duotone line icons, one per action'
+  - section_id: sec-first-mover-panel
+    section_name: 'First mover establishment recommendation'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'right-half'
+    section_purpose: 'States the recommended goal (establish ReNew as policy first-mover) and the 4 concrete actions to achieve it.'
+    expected_content_type: 'bolded goal sentence + 4 numbered icon+heading+paragraph action items'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    section_specific_rules:
+      - 'Parallel structure to the left panel: globe+gavel, India-shape+leaf, buildings+leaf, people+lightbulb icons'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); two side-by-side dashed-bordered panels each dark-green-header-chip titled, splitting the canvas evenly left/right; no footer footnote strip visible on this page'
+  reading_flow: 'top nav, then left panel top-to-bottom (goal statement then 4 numbered actions), then right panel top-to-bottom'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'mid-green bold body-lead text, approx #2E7D32'
+    - 'white background'
+    - 'black regular body text'
+    - 'multi-hue flat icons (orange, teal, blue accents within otherwise green-dominant palette)'
+  typography: 'bold sans header chips; bold green sans for the intro goal sentence in each panel; regular sans + selective bold-inline emphasis in the numbered action bodies'
+  spacing_rhythm: 'even 2-column split, generous line spacing between the 4 numbered items per panel'
+  icon_style: 'flat duotone/line icons, one per numbered action, right-aligned beside each item -- more colorful and varied than the monochrome hero icons on p001'
+  chart_treatment: 'none on this page'
+candidate_block_schemas:
+  - 'two-column parallel recommendation panel: bold goal sentence + numbered icon-paired action list, 4 items each'
+family_hints:
+  - 'dashed-border 2-panel split, consistent deck-wide chunking convention'
+  - 'dark-green header chip reused a fifth time as the zone-title device'
+quality_flags: [pass1-content-mismatch-corrected]

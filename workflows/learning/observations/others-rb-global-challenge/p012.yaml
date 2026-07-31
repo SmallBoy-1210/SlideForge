@@ -1,0 +1,82 @@
+observation_id: obs.others-rb-global-challenge.p012
+source_id: src.others-rb-global-challenge
+page: 12
+slide_archetype: go-to-market
+classification:
+  primary: go-to-market
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1: continues the same B2C activation narrative from p011 at the next consumer-journey stage (channel/media plan, competitive stimuli, product-market fit). No secondary archetype.'
+sections:
+- section_id: sec-title
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: top-band
+  section_purpose: 'Names the topic (B2C activation context), identical banner to p011.'
+  expected_content_type: 'short topic phrase'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this key-message-banner; it is the identical plain topic label from p011 with no claim sentence -- reclassified slide-title per defect (c).'
+- section_id: sec-journey-chevron
+  section_name: 'Consumer decision-journey chevron strip'
+  section_archetype: phase-row
+  parent_slide_archetype: go-to-market
+  relative_position: top-strip
+  section_purpose: 'Same 3-stage strip as p011, now with Info Search & Evaluation of Alternatives highlighted -- anchors this slide''s content to the second journey stage.'
+  expected_content_type: '3 chevron segments with stage names, one highlighted'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Identical strip to p011''s sec-journey-chevron with a different active segment -- corroborates that this chevron functions as a repeated content-stage indicator across the go-to-market sub-sequence.'
+- section_id: sec-channel-table
+  section_name: 'Digital channel and media plan table'
+  section_archetype: evidence-block
+  parent_slide_archetype: go-to-market
+  relative_position: center-upper-band
+  section_purpose: 'Lists the concrete digital channels, platforms, media, and spend focus supporting the info-search/evaluation stage.'
+  expected_content_type: '4-column x 3-row data table'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this chart-zone; it is a plain 4-column data table (Channel/Platform/Media/Strategic Outlay) with zebra-striped rows, no axes or plotted marks -- reclassified evidence-block per defect (d).'
+  - 'Bold header row, light-blue alternating row fill for readability.'
+- section_id: sec-product-fit-framework
+  section_name: 'Product-change stimuli and reinforcement framework'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: go-to-market
+  relative_position: bottom-two-thirds
+  section_purpose: 'Argues why the product change is warranted (competitive landscape gap) and how the product reinforces its benefits, via a two-stage labeled framework.'
+  expected_content_type: '2-segment chevron header + 2 bulleted content columns, enclosed in one bordered box'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 split this into ''comparison-criterion-row'' + ''insight-card''; on re-reading the render the two columns are not comparing rival options against shared criteria nor packaged as bordered insight cards -- they are a single bordered two-stage chevron framework (Stimuli for Product Change -> Reinforcing Product Benefits), consolidated as one framework-diagram-zone.'
+  - 'Two-segment chevron header here has no active/inactive contrast state (both segments same blue) -- distinct from the deck-navigation-style chevron in sec-journey-chevron, so blk.chevron-nav-strip.001 is NOT linked here (rejected: missing the highlighted-active-segment anatomy that block requires).'
+  - 'Dettol green circular brand-mark icon reused as bullet glyph, consistent with p011.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title | top-strip: 3-stage chevron | center: 4-column channel/media table | bottom: bordered two-column stimuli-vs-reinforcement framework'
+  reading_flow: 'top-to-bottom: banner, chevron, table, then framework box'
+  density: dense
+token_readings:
+  dominant_colors: ['#C2136E (magenta banner)', '#4B2A6E (purple banner)', '#3E7BC4 (chevron/header blue)', '#D6E4F5 (light-blue zebra row fill)', '#1F1F1F (body text)', '#FFFFFF (background)']
+  fonts: 'sans-serif throughout; bold caps for banner and table headers, regular weight body bullets'
+  spacing_rhythm: 'dense; table occupies a clean grid, framework box below uses a single navy-outlined rounded rectangle enclosing both columns'
+  icon_style: 'small green circular Dettol brand mark as bullet glyph; no other icons on this page'
+  chart_treatment: 'none -- all data presented as tables/bulleted text, no plotted charts on this page'
+  logo_treatment: 'rb swoosh logo top-right; Global Challenge 2020 footer lockup bottom-right, identical placement to p011'
+candidate_block_schemas: []
+family_hints:
+- 'Same magenta/purple banner + rb/Global-Challenge corner-logo chrome as p011, confirming deck-wide bookend consistency.'
+- 'Two-segment (non-active-state) chevron header used purely as a framework label, distinct in function from the deck''s active-state journey chevron -- worth tracking as a second, simpler chevron variant if it recurs.'
+quality_flags: []

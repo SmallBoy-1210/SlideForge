@@ -1,0 +1,71 @@
+observation_id: obs.marketing-asian-paints-canvas-2018.p001
+source_id: src.marketing-asian-paints-canvas-2018
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render: textbook title slide with case title ''ASIAN PAINTS CANVAS'' in large white caps, a boxed subtitle ''TEAM Lucknow_Paints'', three team member names, and an institution/batch line (''IIM Lucknow Batch of 2019'') over a full-bleed duotone interior photograph. Sparse text, no argument content. Pass-1 rationale matches the render; no changes made.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Case Title + Team Name'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center, vertically mid-third'
+    section_purpose: 'State the competition/case title and the team''s chosen name'
+    expected_content_type: 'Large bold white caps title line + a solid-white boxed subtitle line beneath it'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Title sits directly on the photo/overlay with no container; subtitle is set inside an opaque white rectangle for contrast against the busy background'
+      - 'A thick diagonal white slash graphic cuts across the frame to the right of the title block, visually separating it from the attribution block'
+  - section_id: sec-team-attribution
+    section_name: 'Team Members and Institution'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'right-third, lower-middle'
+    section_purpose: 'Identify the individual team members and their academic affiliation'
+    expected_content_type: '3 tracked-letter-spaced name lines in accent teal + one institution/batch line in white'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Names use wide letter-spacing (tracked-out caps-like styling) distinct from the tighter body/title type'
+      - 'Placed to the right of the diagonal slash, opposite the title block'
+  - section_id: sec-hero-visual
+    section_name: 'Interior Hero Photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: full-bleed
+    section_purpose: 'Set the home-decor/interior-design thematic tone for the deck before any argument is made'
+    expected_content_type: 'Full-bleed duotone (grayscale-to-teal) photograph of a modern living room'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A semi-transparent teal color overlay is applied across the center-right two-thirds of the photo to host the text blocks; the left third stays uncolored grayscale'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'full-bleed photo background | left third: uncolored grayscale portion of the photo, no text | center-right two-thirds: teal color-overlay band holding title, subtitle box, diagonal slash, team names, and institution line'
+  reading_flow: 'Title first (largest, top of overlay band) -> boxed subtitle immediately below -> eye carried right along the diagonal slash to team names -> institution/batch line last'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#2B6478 (teal photo overlay)'
+    - '#FFFFFF (title text and subtitle box fill)'
+    - '#1B2A38 (subtitle box text, dark navy-black)'
+    - '#2EC4B6 (accent teal for team member names)'
+  font_tendency: 'Sans-serif throughout; bold heavy weight for the title, medium weight for the subtitle and body lines'
+  weight_contrast: 'High — bold caps title against lighter-weight name/institution lines'
+  spacing_rhythm: 'Generous negative space typical of a title slide; text confined to a single vertical band'
+  icon_style: 'None'
+  chart_treatments: 'n/a'
+candidate_block_schemas:
+  - 'photo-hero title band: full-bleed photograph + semi-transparent color overlay + boxed subtitle strip + diagonal slash graphic divider'
+  - 'tracked-letter-spaced attribution list: stacked name lines in accent color followed by a smaller institution/batch line'
+family_hints:
+  - 'Duotone/photo-hero title treatment (photograph tied to the deck''s subject matter, not generic stock)'
+  - 'Diagonal slash used as a graphic accent/divider'
+  - 'Teal-and-white brand palette carried from the title slide into body-slide accents (nav tabs, headers)'
+quality_flags: []

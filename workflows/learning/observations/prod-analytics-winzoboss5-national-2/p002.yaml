@@ -1,0 +1,121 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p002
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 2
+slide_archetype: market-sizing
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Demand quantification across digital gaming (gamer counts, ARPPU vs global benchmarks), market-size projections (US$ Bn, CY2020-CY2030P) and geographic interest — matches market-sizing signals (big currency/count figures, top-down growth math). Confirmed against render; corrected two mislabeled section archetypes (see quality_flags).'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: top-band
+    section_purpose: 'Show deck wayfinding across 5 sections (Market Pulse / Segments & Personas / Consumer Comparison / Solution Stack / GTM & Success Metrics) with the current section highlighted.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Olive/gold highlight on "Market Pulse" (segment 1 of 5), purple fill on the remaining inactive segments.'
+  - section_id: sec-benchmark-chart
+    section_name: 'Global digital-gamer benchmark chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: top-left-third
+    section_purpose: 'Anchor the market-sizing argument: quantify India''s digital gamer base and paid-gamer share against China/USA/Japan.'
+    expected_content_type: 'combo bar (gamer count) + line (ARPPU) chart, 4 countries x CY2020/CY2024, boxed claim caption above'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dashed-outline highlight box + speech-bubble annotation on the India bars calling out the 28-30% paid-gamer share is a nested annotation-layer element, not a separate section.'
+      - 'Country flags used as compact category icons under each bar pair.'
+  - section_id: sec-digital-market-chart
+    section_name: 'Digital gaming market size by monetization'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: top-center-third
+    section_purpose: 'Show India digital gaming market size growth (US$ Bn) split by monetization type, CY2020-CY2030P.'
+    expected_content_type: 'stacked bar chart with in-bar % shares, CAGR-range callouts on a growth-arrow overlay, boxed claim caption above'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-rmg-market-chart
+    section_name: 'RMG market size by game type'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: top-right-third
+    section_purpose: 'Show India real-money-gaming market size growth (US$ Bn) split by game type, CY2020-CY2030P.'
+    expected_content_type: 'stacked bar chart with in-bar % shares, CAGR-range callouts on a growth-arrow overlay, boxed claim caption above'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-characteristics-matrix
+    section_name: 'RMG game-category characteristics table'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: bottom-left
+    section_purpose: 'Give descriptive segment data (category leaders, gameplay mechanics, transacting users, ARPU) for the four RMG categories, backing the market-sizing figures above with granular facts.'
+    expected_content_type: 'row-labeled matrix: 4 criteria rows x 4 game-category columns, mixing logo images, short text and mini bar strips'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This is a data table, not a relationship diagram — pass-1 mislabeled it framework-diagram-zone; corrected to evidence-block on render inspection.'
+      - 'Left-column criteria labels use circled-arrow icon bullets (numbered 1-4), matching the icon-label-list block; the row/column grid itself is not a cataloged block.'
+      - 'Category-leader cells embed real product logos (RummyCulture, Dream11, My11Circle, Vision11, MPL, WINZO, PokerBaazi, adda52) as small brand marks, not decorative icons.'
+  - section_id: sec-trends-map
+    section_name: 'State-wise Google Trends heatmap'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: bottom-right
+    section_purpose: 'Show which Indian states/regions show the highest search/gaming interest as a geographic demand signal.'
+    expected_content_type: 'India state-outline choropleth with a low-to-high color scale legend'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Heatmap-fill variant of the pin-marker-map block (no discrete pins here), matching its "demand heatmap overlay" variant.'
+  - section_id: sec-trends-annotations
+    section_name: 'State-level takeaway callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: market-sizing
+    relative_position: right-of-map
+    section_purpose: 'Interpret the heatmap for the reader with 4 short state-specific takeaways (Haryana/Andhra Pradesh highest, Delhi the only strong Tier-1 region, etc.).'
+    expected_content_type: '4 solid-color text callout boxes, one sentence each'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+candidate_block_schemas:
+  - 'Bordered white claim-caption strip (italic gold lead-in phrase + bold black sentence) sitting above each top-row chart — recurs 3x on this slide; distinct from section-header-chip because the fill is white/bordered, not solid-color.'
+family_hints:
+  - 'Deep navy/purple (#2E1A5E-ish) + gold/olive accent chrome carried from the title slide into this content slide''s nav strip and panel borders.'
+  - 'Heavy data density with a claim-caption-over-chart convention repeated across all three top panels — likely a family-defining pattern for this deck''s evidence slides.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: 5-segment chevron nav | upper third, 3 equal columns: benchmark chart / digital-market chart / RMG-market chart | lower two-thirds, 2 columns (60/40 split): characteristics matrix / state heatmap + takeaway callouts'
+  reading_flow: 'nav strip -> left-to-right across the three top charts -> left-to-right across the two bottom panels'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'deep navy/purple chrome, approx #2E1A5E (nav strip, panel header bars, borders)'
+    - 'gold/olive accent, approx #C9A227 (active nav segment, italic claim lead-ins, matrix header bars)'
+    - 'primary chart series navy blue, secondary series grey, tertiary series crimson red'
+    - 'white panel backgrounds throughout'
+  fonts: 'bold sans-serif for headers and callout keywords; regular sans-serif body/data labels; italic sans for claim lead-ins'
+  weight_contrast: 'moderate-high — bold keywords inline within otherwise regular sentences (consulting "so-what" bolding convention)'
+  spacing_rhythm: 'tight, grid-locked panels with thin rule borders; minimal whitespace given data density'
+  icon_style: 'flat national flags as country markers; circled-arrow bullet icons for row labels; brand logos used verbatim as category markers'
+  chart_treatments: 'stacked and combo bar+line charts with inline percentage labels and curved growth-trend arrows annotated with CAGR ranges; one choropleth map'
+quality_flags:
+  - pass1-content-mismatch-corrected

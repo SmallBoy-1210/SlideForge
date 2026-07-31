@@ -1,0 +1,92 @@
+observation_id: 'obs.marketing-colgate-transcend-2025.p006'
+source_id: 'src.marketing-colgate-transcend-2025'
+page: 6
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.85
+  classified_by: 'sonnet-pass2'
+  rationale: 'Re-classified from pass-1 implementation to go-to-market: this slide sits under the deck''s own ''E-commerce Strategies'' tab and both of its panels are channel-specific marketing tactics, an AR-preview app experience and Amazon cross-sell/bundling UI, not a phased or owner/timeline-based execution plan; the same reasoning applied to p005.'
+sections:
+  - section_id: 'sec-nav'
+    section_name: 'Deck chapter navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-chapter chevron strip with ''E-commerce Strategies'' highlighted.'
+    expected_content_type: 'row of 8 arrow-shaped tab labels, one highlighted'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same fixed 8-tab set as every other content slide in this deck; only the active tab changes.'
+  - section_id: 'sec-stat-row'
+    section_name: 'E-commerce consumer-preference stat row'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'upper-band, below nav'
+    section_purpose: 'Front-load five consumer-preference statistics that motivate the e-commerce tactics below.'
+    expected_content_type: '5 dashed-outline boxes, each an oversized percentage/fraction plus a short caption'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-mockup-ar'
+    section_name: 'SMILE AR app mockup flow'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-column'
+    section_purpose: 'Demonstrate the experiential-marketing AR preview feature through a screen-by-screen phone UI flow.'
+    expected_content_type: 'three phone-screen UI mockups (face-scan screen, Smile Analyzer recommendation screen, AR virtual try-on view) connected by arrows, with a caption and supporting bullets'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Screen-flow arrows connect the 3 phone frames left-to-right, each frame captioned ''User Interface for- ...''.'
+  - section_id: 'sec-mockup-ecommerce'
+    section_name: 'Amazon cross-sell and kids bundling mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'right-column'
+    section_purpose: 'Show how premium bundling and cross-selling would appear on Colgate''s Amazon storefront.'
+    expected_content_type: 'an Amazon product-page screenshot mockup plus two supporting product/webpage images, each captioned, with supporting bullets (Sales Boost, Cross-Promotion)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Two additional smaller UI mockups (kids-toothpaste shelf talker, kids-bundling webpage) sit below the main Amazon screenshot, each with its own caption line.'
+  - section_id: 'sec-key-message'
+    section_name: 'E-commerce strategy takeaway banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'bottom-band, full-width'
+    section_purpose: 'State the slide''s single takeaway: a strategic e-commerce approach to grow online presence and premium sales.'
+    expected_content_type: 'one full-width sentence on a solid red banner'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-supporting-rationale'
+    section_name: 'E-commerce rationale paragraph'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'bottom-band, below the takeaway banner'
+    section_purpose: 'Tie the two mockup tactics together into one coherent explanation of the e-commerce approach.'
+    expected_content_type: 'one justificatory paragraph in regular body text'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; row-2: 5 dashed stat boxes; body: left panel AR/SMILE app mockup flow (3 phone screens plus arrows plus caption plus bullets), right panel Amazon/e-commerce mockup (webpage screenshot plus 2 product images plus captions plus bullets); bottom: full-width key-message banner plus supporting paragraph'
+  reading_flow: 'top-down, then left-right across the two mockup panels, converging on the bottom takeaway banner and its supporting paragraph'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'Same deck red/white/pink palette; the mockups themselves introduce Amazon''s blue/orange and phone-UI blues against the surrounding red/white template'
+  font_tendencies: 'Consistent bold red-header-white-text convention; regular sans-serif bullets; small captioned labels beneath each mockup image'
+  spacing_rhythm: 'Two mirrored mockup panels either side of a center dashed divider'
+  icon_style: 'None; real UI screenshots and product photography'
+  chart_treatments: 'None'
+candidate_block_schemas:
+  - 'product-mockup-flow: sequential device-frame UI screenshots connected by arrows, captioned ''User Interface for- ...'' beneath, with a supporting bullet list'
+family_hints:
+  - 'Real UI screenshots (phone app screens, Amazon webpage) used here versus 3D concept renders used on the modern-trade slide for the same ''tactic evidence'' purpose, two distinct mockup registers within one deck'
+  - 'Key-message banner plus supporting paragraph pairing at the bottom mirrors the executive-takeaway plus 5P pairing used on the executive-summary slide'
+quality_flags: []

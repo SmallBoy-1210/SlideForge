@@ -1,0 +1,108 @@
+observation_id: 'obs.strategy-wipro-round-2.p005'
+source_id: 'src.strategy-wipro-round-2'
+page: 5
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'competitive-landscape'
+  rationale: 'Render-verified, confirming pass-1''s hybrid call. Title is a genuine imperative claim (''Alpha should target following for higher growth & profits...''), backed by a target-customer segment list and target-user characteristics — clearly recommendation-primary. Secondary competitive-landscape is substantial: a genuine 2-axis (Cost of Solution x Tech Adoption) positioning scatter plots 8 named consulting competitors (Bain, McKinsey, BCG, Accenture Strategy, PwC, IBM Consulting, Deloitte, KPMG) with Alpha''s own star-marked position. Kept above 0.70 since the recommendation framing (title + target segments) leads the slide''s stated purpose.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Target-segment recommendation claim'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-left'
+    section_purpose: 'States the recommendation directly: Alpha should target specific customer segments for higher growth and profit.'
+    expected_content_type: 'one imperative sentence with a vertical accent bar'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same plain-text + vertical-bar visual convention as this deck''s slide-title banners, but the text itself is a directive claim rather than a topic label — key-message-banner by content, not by visual form, consistent with the topic-label-vs-so-what distinction applied elsewhere in this batch.'
+  - section_id: 'sec-target-segments'
+    section_name: 'B2B customer segment options'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-left (below title)'
+    section_purpose: 'Names the 3 B2B BFSI customer segments (Neo banks, Insurance, Banks) Alpha can serve given its capabilities.'
+    expected_content_type: 'dashed-border box with intro sentence + 3 purple pill labels'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+  - section_id: 'sec-target-characteristics'
+    section_name: 'Characteristics of Target Users'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Explains what makes a good-fit target user: low tech adoption, low manpower, trust needs, preference for simple end-to-end solutions.'
+    expected_content_type: 'bordered purple box, italic sub-heading + 5 bullet points'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-positioning-matrix'
+    section_name: 'Competitive positioning map'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'center'
+    section_purpose: 'Plots 8 established consulting competitors and Alpha''s own intended position on Cost-of-Solution x Tech-Adoption axes to argue where Alpha should position itself.'
+    expected_content_type: 'a labeled 2-axis scatter with 8 competitor logos and one star marker for Alpha, under a ''Positioning Alpha as IT Consulting in...'' zone banner'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.two-by-two-matrix.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Genuine plotted-variant evidence for blk.two-by-two-matrix.001 (previously zero corpus evidence): real competitor logos as plotted items on 2 independent axes. Variant note: axes originate at the bottom-left corner (single-quadrant scatter style) rather than crossing at a center point to form 4 equal quadrants as the block''s anatomy describes — record this as a corner-origin variant when updating the block.'
+      - 'The zone banner (''Positioning Alpha as IT Consulting in...'') is folded into this section rather than split out, matching this batch''s treatment of similar mid-slide zone labels.'
+  - section_id: 'sec-synergies'
+    section_name: 'Synergies with existing Business of Alpha'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-third'
+    section_purpose: 'Details 4 synergy arguments for why Alpha''s existing business supports the recommended move: early-adopter access, transaction-facilitation role, data-driven risk reduction, and existing tech credibility.'
+    expected_content_type: '4 stacked rounded lavender cards, each icon + bold-italic sub-heading + paragraph'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001', 'blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'First card''s heading text overlaps its own body paragraph (''Access to Early Adopters:'' overlaid on the first bullet line) — a layout rendering issue, recorded as observed.'
+  - section_id: 'sec-footnotes'
+    section_name: 'Deck footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carries the persistent B-PRO 2.0 footer brand and multicolor accent stripe.'
+    expected_content_type: 'bold competition-name footer + thin multicolor stripe'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title claim; below it: target-segment options box; left-lower: target-characteristics box; center: positioning banner + scatter matrix; right column: synergies banner + 4 stacked cards; bottom-strip: footer'
+  reading_flow: 'title claim, then down the left column (segments, then characteristics), across to the center positioning matrix, then the right column''s synergy cards top to bottom'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #6A3FA0 (purple) — pill labels, zone banners'
+    - 'approx #D9CCEB (pale lavender) — characteristics box and synergy cards'
+    - 'approx #E8483A (red) — chart axis lines'
+    - 'multicolor real competitor logos (Bain navy/gold, McKinsey blue, BCG green, Accenture red, PwC orange, IBM/Deloitte/KPMG navy/blue)'
+  fonts:
+    - 'serif display font for pill labels (Neo banks/Insurance/Banks), zone banners, and axis captions — consistent with this deck''s serif-for-emphasis convention'
+    - 'sans-serif body bullet text throughout'
+    - 'bold-italic sub-headings within the synergy cards'
+  spacing_rhythm: 'dense; at least 2 visible text-overlap issues (segment box wrapping, first synergy card heading/body overlap)'
+  icon_style: 'monochrome black line icons (people-network, globe+people, document+dollar, hand+thumbs-up) for the 4 synergy cards — consistent with this deck''s icon family'
+  chart_treatments: 'labeled 2-axis positioning scatter with real brand logos as plotted markers and a star for Alpha''s own position — no bar/line/pie charts on this page'
+candidate_block_schemas: []
+family_hints:
+  - 'Real competitor brand logos used as scatter-plot markers — a distinct evidentiary device from the sparsh deck''s partner logos (branding vs. positioning-argument use of logos).'
+quality_flags: []

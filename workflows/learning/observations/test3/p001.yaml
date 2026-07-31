@@ -1,0 +1,80 @@
+observation_id: obs.test3.p001
+source_id: src.test3
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: team-intro
+  rationale: Deck opener dominated by competition branding (Asian Paints + Chain Reaction lockup) with sparse content and hero supply-chain imagery; team name, campus, and member photos form a secondary team-intro zone
+sections:
+  - section_id: sec-logo-strip
+    section_name: Competition + brand logo lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: top-left
+    section_purpose: Identify the sponsoring brand and case-competition program at the top of the deck opener
+    expected_content_type: two logo marks side by side (asianpaints wordmark + "Chain Reaction" case-name wordmark with link-chain icon)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - Recurs in the same corner position on every slide in this deck as a running header
+  - section_id: sec-team-attribution
+    section_name: Team & campus attribution box
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: left-third
+    section_purpose: State the presenting team's name and business-school affiliation
+    expected_content_type: 'bordered box with two label:value lines ("Team Name: ...", "Campus Name: ...")'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-persona-cards
+    section_name: Team member photo row
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: bottom-left
+    section_purpose: Introduce the individual team members by face and name
+    expected_content_type: circular headshot photo + 2-line name caption, repeated in a horizontal row
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - Count of member cards will vary by team size across decks; this instance shows 3
+  - section_id: sec-hero-visual
+    section_name: Supply-chain hero collage
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: right-two-thirds
+    section_purpose: Set the case's supply-chain/technology tone with thematic imagery rather than carrying data
+    expected_content_type: icon collage (AI chip, wifi, globe, robotic arm, home/warehouse) over a blurred warehouse photo, plus a circular arrow motif with phone/truck/pin icons
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - Decorative dashed red/purple corner motifs (top-right, bottom-left) attach to this zone rather than forming their own sections
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-left: dual logo lockup | left column (mid): bordered team/campus box, below it 3 circular member photos in a row | right ~55% full-bleed: hero icon-collage over blurred warehouse photo | top-right & bottom-left corners: decorative dashed stripe motif"
+  reading_flow: "Top-left logo -> team/campus box -> member photos (left column, top-to-bottom) -> hero visual (right, ambient/last)"
+  density: sparse
+token_readings:
+  dominant_colors:
+    - "#4B2E83 purple (Chain Reaction wordmark, box border)"
+    - "#E8392C red/coral (asianpaints mark, dashed motif)"
+    - "#FFFFFF white background"
+    - "desaturated blue-orange warehouse photo"
+  font_tendencies: Sans-serif throughout; bold condensed for the wordmark lockup, regular weight for team/name labels — moderate weight contrast
+  spacing_rhythm: Generous whitespace in the left content column; dense, tightly packed icon grid in the right hero zone
+  icon_style: Flat duo-tone (purple/red) line-and-fill icons arranged in a loose grid (wifi, AI chip, house, globe, gears, bar-chart, robotic arm)
+  chart_treatments: none on this slide
+candidate_block_schemas:
+  - "Bordered info box: thin purple rounded-rectangle border, two centered label:value lines"
+  - "Circular photo + 2-line name caption, repeated in a row"
+  - "Dual-logo lockup (brand mark + case wordmark), corner-anchored, reused as a running header across the deck"
+family_hints:
+  - "Recurring dashed red/purple diagonal-stripe corner motif — appears top-right and bottom-left on this slide"
+  - "Purple + red/coral duo-tone icon system reused across the deck (hero collage here, diagram icons on p002/p003)"
+quality_flags: []

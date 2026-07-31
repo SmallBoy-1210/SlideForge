@@ -1,0 +1,98 @@
+observation_id: obs.strategy-kotak.p011
+source_id: src.strategy-kotak
+page: 11
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Six competitor logos (Ethos Ladder, Yu Life, Ping An, MassMutual, Allianz/Aviva, Generali/AXA) head a 3-row comparison table (Strategic Initiatives / Outcomes / Key Result Drivers), followed by a tag-summary row and a closing 3-step strategy-framework callout. Textbook competitive-landscape; held at pass-1''s 0.85.'
+sections:
+  - section_id: sec-title
+    section_name: 'Reused strategy claim line'
+    section_archetype: key-message-banner
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band'
+    section_purpose: 'Frames the competitor scan under the same digital-first strategic claim used on p010.'
+    expected_content_type: 'one claim sentence'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Text is identical, word-for-word, to p010''s title — likely an un-updated copy-paste in the source rather than a deliberate repeated banner; flagged for orchestrator attention rather than asserted as intentional deck chrome.'
+  - section_id: sec-competitor-logos
+    section_name: 'Competitor logo row'
+    section_archetype: logo-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band (qualifier: below title, spans 6 columns)'
+    section_purpose: 'Identifies the 6 benchmarked global insurers/insurtechs.'
+    expected_content_type: '6 real company logos'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-comparison-table
+    section_name: 'Strategic-initiative comparison matrix'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'center'
+    section_purpose: 'Compares the 6 competitors across 3 criteria rows: their strategic initiative, the outcome, and the key result driver.'
+    expected_content_type: '3x6 text-cell matrix'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-tags-row
+    section_name: 'Per-competitor summary tags'
+    section_archetype: annotation-layer
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'center (qualifier: directly below comparison table)'
+    section_purpose: 'Distills each competitor''s column into a short callout tag (e.g. ''Compete with Advisors'', ''High CAC for Digital'', ''Prefer in-person'').'
+    expected_content_type: '6 short label tags, one under each competitor column'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-strategy-icon
+    section_name: '3-step strategy-framework icon'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-right'
+    section_purpose: 'Decorative maturity-model icon (Enlighten/Process/Ecosystem/Execute layered stack) paired with a circled ''3'' marking the strategy-framework callout.'
+    expected_content_type: 'layered 3D rhombus/diamond icon + circled numeral'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Uniform-width stacked layers, not widening-toward-base trapezoids — no hierarchy semantics evident, so blk.pyramid-diagram.001 is not linked; this reads as a generic ''stack/layers'' icon repeated from p010, not a labeled pyramid.'
+  - section_id: sec-recommendation-bullets
+    section_name: 'Strategy-framework action bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-right (qualifier: beside strategy icon)'
+    section_purpose: 'Draws prescriptive conclusions from the competitor scan (explore tech-enabled human-led use cases, prioritise bottleneck fixes, productise tech-solutions, upskill staff).'
+    expected_content_type: 'bulleted list, 4 items, bold lead phrases'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: title + competitor logo row | center: 3x6 comparison matrix + tag row | bottom-right: strategy-framework icon + action bullets'
+  reading_flow: 'top logos -> center criterion-by-criterion comparison -> bottom prescriptive synthesis'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B3A6B (navy — table header row)'
+    - '#EAF2FB (pale blue — highlighted table cells)'
+    - '#8B1A2B (maroon — circled ''3'' badge)'
+    - '#FFFFFF'
+  fonts: 'consistent navy-bold-header system; table body in smaller regular-weight text with scattered bold-red emphasis words matching the deck-wide convention.'
+  spacing_rhythm: 'tight — table rows show visible text overflow/overlap (see quality_flags)'
+  icon_style: 'real competitor brand logos only on this page; one decorative layered-diamond icon'
+  chart_treatments: 'none (table-based comparison)'
+candidate_block_schemas: []
+family_hints:
+  - 'Table-first comparison layout, distinct from the flowchart-heavy process family (p004-007) and the poster-style diagnosis family (p002-003) — a third layout family within this deck.'
+quality_flags:
+  - very-dense
+  - source-text-overlap

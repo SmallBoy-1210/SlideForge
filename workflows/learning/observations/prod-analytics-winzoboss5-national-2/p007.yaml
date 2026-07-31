@@ -1,0 +1,141 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p007
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 7
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.82
+  secondary_archetype: ui-wireframe
+  rationale: 'Recommends WinZO add real-time odds + live stats to MMA fantasy, justified via a benchmark example (Stake) and 4 annotated app-screen mockups with pointer-line callouts. Per taxonomy guidance a mockup walkthrough used to justify a recommendation stays a recommendation slide, so primary is unchanged, but pass-1''s secondary "process" has no supporting evidence on this render (no chevron/step-flow diagram) — corrected to ui-wireframe, which matches the dominant annotated-screen-with-callouts pattern.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Deck wayfinding, "Solution Stack" highlighted.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-message
+    section_name: 'Solution 1 claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: upper-band
+    section_purpose: 'State the recommendation: supercharge regional MMA fantasy leagues with real-time odds and live stats.'
+    expected_content_type: 'one full-width italic claim sentence, "Solution 1:" prefix bolded'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-odds-rationale
+    section_name: 'Why display odds'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: top-left-third
+    section_purpose: 'Justify why odds should be displayed even to non-bettors.'
+    expected_content_type: 'header question + research-session photo + 2 short bordered rationale statements'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Photo of a team around a table functions as evidence of a research/ideation session, not decoration.'
+  - section_id: sec-stake-benchmark
+    section_name: 'Stake benchmark description'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: top-center-third
+    section_purpose: 'Cite an existing global product (Stake) as a proof point that real-time-odds sports betting/fantasy products work at scale.'
+    expected_content_type: 'header + dark card with product name and description'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stake-evidence
+    section_name: 'Stake scale/reach evidence'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: top-right-third
+    section_purpose: 'Reinforce the Stake benchmark with visual proof of its scale and reach (streamer engagement, celebrity endorsement, $1B+ figure).'
+    expected_content_type: 'header + streamer screenshot + celebrity-endorsement image with a large currency figure'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-odds-definition
+    section_name: '"What is Odds?" definition band'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: middle-band
+    section_purpose: 'Define the term "odds" for readers unfamiliar with sports-betting terminology before showing the feature mockups.'
+    expected_content_type: 'one full-width definitional sentence on an accent-color band'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-odds-mockup
+    section_name: 'Odds display + payout mockups'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: bottom-left-third
+    section_purpose: 'Show concretely how odds and estimated-payout information would appear in the WinZO-style UI.'
+    expected_content_type: '2 stacked dark-UI screen mockups with pointer-line callouts'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Purple pointer-line callout labels ("Odds-based on analysis & prediction", "Estimated Payout based on Amount entered") are content_slot callouts of this block, not separate sections.'
+  - section_id: sec-livestats-mockup
+    section_name: 'Live stats mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: bottom-center-third
+    section_purpose: 'Show how live fight statistics would surface in the UI to sustain engagement.'
+    expected_content_type: '1 dark-UI screen mockup with pointer-line callouts'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stake-article-mockup
+    section_name: 'Stake FAQ/article mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: bottom-right-third
+    section_purpose: 'Show the kind of editorial/FAQ content (tips, records, betting odds context) that accompanies live-odds features.'
+    expected_content_type: '1 light-UI article screen mockup with proximity callouts'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: optional
+    repeat_behavior: unique
+candidate_block_schemas: []
+family_hints:
+  - 'Purple rounded-rectangle pointer-line callout labels are this deck''s consistent UI-annotation device across mockup panels — track for a family-level callout-style rule.'
+  - 'Olive-green header bars again mark diagnostic/rationale questions ("Add-in display of Odds, but WHY??", "What is Odds?"), consistent with p006''s question/answer color code.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: chevron nav | band: Solution 1 claim | row of 3: odds rationale / Stake benchmark / Stake scale evidence | band: "what is odds" definition | row of 3 (uneven): odds+payout mockups / live-stats mockup / Stake article mockup'
+  reading_flow: 'nav -> claim banner -> left-to-right across the 3 rationale/benchmark panels -> odds-definition band -> left-to-right across the 3 mockup panels'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'deep navy/purple claim-banner and dark-UI screens, approx #1B1F2E'
+    - 'olive-green question-header bars, approx #5C6B2E'
+    - 'purple callout labels and mockup accent, approx #6B4FA0'
+    - 'light lavender insight-card fills, approx #E4DEF2'
+  fonts: 'bold sans-serif headers; italic sans for claim/definition sentences; regular sans for body copy; native app fonts inside screenshots'
+  weight_contrast: 'high — bolded key phrases within rationale sentences'
+  spacing_rhythm: '3-column top row and 3-column bottom row, both uneven-width, separated by one full-width definition band'
+  icon_style: 'no independent icon set beyond native UI iconography inside the screenshots'
+  chart_treatments: 'none — all evidence is via screenshots, photos and text, not charts'
+quality_flags:
+  - pass1-content-mismatch-corrected

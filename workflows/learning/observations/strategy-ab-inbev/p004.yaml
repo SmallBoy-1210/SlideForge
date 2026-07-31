@@ -1,0 +1,78 @@
+observation_id: obs.strategy-ab-inbev.p004
+source_id: src.strategy-ab-inbev
+page: 4
+slide_archetype: customer-persona
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.88
+  rationale: 'Verified against render: four named personas (Tappu, Anjali, Babita, Mehta) with photo, demographics, psychographics, selection drivers, and a brand-loyalty gauge, culminating in a growth-driver statement and three product concepts. `customer-persona` confirmed unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: customer-persona
+    relative_position: top-band
+    section_purpose: 'Name the slide topic as a narrative phrase, not a claim sentence.'
+    expected_content_type: 'short bold title text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: the title (Arriving To Our Big Idea) has no subject-verb claim; it is a topic label and fits slide-title.'
+  - section_id: sec-persona-table
+    section_name: 'Consumer persona analysis table'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'center (upper two-thirds)'
+    section_purpose: 'Profile four consumer segments with demographics, psychographics, selection drivers, brand loyalty, and primary/secondary Beats-target tagging.'
+    expected_content_type: '4 rows x 6 columns: photo + demographics + psychographics + drivers + gauge + target tag'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Tabular persona variant (photo + rich attribute columns in a table row) rather than a portrait-card grid — distinct presentation from the persona tables on p007/p016, which use narrower 4-column layouts.'
+  - section_id: sec-growth-driver-banner
+    section_name: 'The one big growth driver statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: customer-persona
+    relative_position: 'center (mid-lower band)'
+    section_purpose: 'State the single strategic growth driver as a complete claim (''Increase the Product Mix & Be Everyone''s Drink'').'
+    expected_content_type: 'full-width bold claim sentence on a gold banner'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This IS a genuine key-message-banner (complete imperative claim with a so-what) — unlike the plain topic-label top bands seen elsewhere in this deck, this mid-slide banner is where the deck places its real claims.'
+  - section_id: sec-product-concepts
+    section_name: 'Three product-mix concepts'
+    section_archetype: insight-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-third'
+    section_purpose: 'Introduce the three new Beats variants addressing the health-benefit, health-conscious, and price-sensitive segments.'
+    expected_content_type: '3x (product photo + bold tagline + description)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; center: 4-row persona table; center (mid-lower): gold growth-driver claim banner; bottom-third: 3 product-concept cards'
+  reading_flow: 'top band, down through the persona table row by row, into the growth-driver banner, then left-to-right across the three product cards'
+  density: dense
+token_readings:
+  dominant_colors:
+    header_red: '#C0272D'
+    gold_banner: '#F2A900'
+    table_border_blue: '#3B6FB0'
+  typography: 'Sans-serif throughout; bold red for circled ''PRIMARY'' target annotations (hand-drawn-style red ellipse overlay).'
+  spacing_rhythm: 'Uniform table row heights; consistent card widths in the bottom product row.'
+  icon_style: 'Photographic stock/celebrity-style headshots for personas; gauge/speedometer icons for brand loyalty; product-can photography for the three concepts.'
+  chart_treatments: 'Speedometer/gauge graphic (not a data chart) used for a qualitative High/Medium/Low loyalty read per persona.'
+candidate_block_schemas:
+  - 'Persona attribute table (photo + demographics + psychographics + gauge + target tag) — a tabular variant of persona-card distinct from portrait-grid variants elsewhere in the corpus.'
+  - 'Hand-drawn red circle annotation marking the ''PRIMARY'' target cells — a lightweight annotation-layer device.'
+family_hints:
+  - 'This deck places its actual claim sentences in a secondary mid-slide banner, not the top red topic band — a deck-specific convention worth tracking for family clustering.'
+quality_flags:
+  - 'section-label-corrected: key-message-banner -> slide-title (top band is a topic label; the real claim sentence lives in a separate mid-slide banner, itself correctly tagged key-message-banner)'

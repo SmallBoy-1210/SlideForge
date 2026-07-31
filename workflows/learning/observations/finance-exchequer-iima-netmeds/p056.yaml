@@ -1,0 +1,94 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p056
+source_id: src.finance-exchequer-iima-netmeds
+page: 56
+slide_archetype: comparison
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  note: 'Continued e-pharmacy competitor analysis showing value creation dimensions
+    across competitors'
+  rationale: 'Confirmed via render: second slide of the same tinted-column comparison
+    matrix, this time with 3 criterion rows (Who do we create value for?, How do
+    we create value?, How do we competitively position ourselves?). Agree with
+    pass-1.'
+sections:
+- section_id: sec-deck-nav
+  section_name: 'Deck navigation breadcrumb + progress bar'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: 'Shows deck-wide progress via chevron breadcrumb and tri-color
+    progress bar.'
+  expected_content_type: 'chevron strip of 7 section names + tri-color progress
+    bar + small corner logo'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-slide-title
+  section_name: '''E-Pharmacy Competitor Analysis'' banner'
+  section_archetype: slide-title
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: 'Names the comparison being run; identical wording reused across
+    the whole p055-p058 series.'
+  expected_content_type: 'single-line heading text'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-criterion-labels
+  section_name: 'Parameter label column + competitor logo header row'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: comparison
+  relative_position: left-column
+  section_purpose: 'Identifies each comparison criterion (Who do we create value
+    for?, How do we create value?, How do we competitively position ourselves?)
+    and anchors the 3 competitor logo headers above the answer columns.'
+  expected_content_type: 'tinted left label column (3 rows) + top header row of
+    3 competitor logos'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-option-columns
+  section_name: 'Netmeds / PharmEasy / 1mg answer columns'
+  section_archetype: option-column
+  parent_slide_archetype: comparison
+  relative_position: right-two-thirds
+  section_purpose: 'Presents each competitor''s specific answer for every criterion
+    row, enabling direct left-to-right comparison.'
+  expected_content_type: 'multi-line bullet-style answer per cell, longest in the
+    ''How do we create value?'' row'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Always exactly 3 columns (Netmeds, PharmEasy, 1mg) across this whole comparison
+    series.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'row 1: deck-nav chevron strip + progress bar + logo; row 2: teal slide-title
+    banner; body: tinted left label column, header row of 3 competitor logos, and
+    3 horizontal criterion rows of answer text beneath (the middle row is the tallest,
+    listing many value-creation bullets per competitor).'
+  reading_flow: 'top-to-bottom down the left label column, then left-to-right across
+    each row to compare competitors.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#CDEEEA (pale mint/cyan label-column fill)'
+  - '#FFFFFF (body background)'
+  - 'brand-colored logo tiles (teal netmeds, green PharmEasy, coral 1mg)'
+  - '#111111 (near-black body text)'
+  - '#1E9C98 (teal slide-title banner)'
+  font_tendencies: 'sans-serif; bold for row labels; regular weight for answer text,
+    itself broken into short sub-bullets within each cell.'
+  spacing_rhythm: 'the middle row (How do we create value?) is markedly taller
+    than the other two, driven by its longer bulleted answers.'
+  icon_style: 'none beyond the 3 competitor logos'
+  chart_treatments: 'not applicable'
+candidate_block_schemas:
+- 'tinted-label-comparison-matrix: identical block to p055, third occurrence in
+  the series with only the criterion set and row heights changing'
+family_hints:
+- 'same tinted-column comparison-matrix block as p055/p057/p058 - reinforces this
+  as one repeat-block family rather than four separate layouts'
+quality_flags: []

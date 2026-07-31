@@ -1,0 +1,90 @@
+observation_id: obs.test2.p001
+source_id: src.test2
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: "Textbook title slide with sparse content, large display text, team credentials, competition name, and submission context. Confirmed against render: full-bleed hero photography, institute + competition logos, bold display headline, translucent mint subtitle, three-person team credit row with circular headshots."
+
+sections:
+  - section_id: sec-hero-background
+    section_name: "Full-bleed cityscape hero photograph"
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: full-bleed
+    section_purpose: "Sets tone/mood for the deck opener via large atmospheric photography rather than carrying data."
+    expected_content_type: "full-bleed background photograph with dark blue-teal color-wash overlay"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Photo is desaturated/color-graded with a dark overlay so overlaid white text stays legible."
+      - "Same photographic treatment (different city image) reused on the closing slide (p007), forming a matched cover/close pair."
+
+  - section_id: sec-logo-strip
+    section_name: "Institute and competition logo lockup"
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: top-band
+    section_purpose: "Establishes institutional credibility and competition affiliation."
+    expected_content_type: "2 logos: IIM Kozhikode wordmark+crest top-left, circular competition/team emblem top-right"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Logos anchor opposite top corners rather than forming a contiguous strip."
+
+  - section_id: sec-slide-title
+    section_name: "Deck title and submission subtitle"
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: left-two-thirds
+    section_purpose: "States the campaign/deck name and the competition submission it belongs to."
+    expected_content_type: "2-line bold display headline + 3-line lighter subtitle"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Headline in heavy rounded display sans-serif, white; subtitle in a lighter weight, mint/pale-teal color for contrast."
+
+  - section_id: sec-team-cards
+    section_name: "Team Kollaborators credit row"
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: bottom-right
+    section_purpose: "Credits the three student authors of the submission."
+    expected_content_type: "circular headshot photo + name caption, x3"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Minimal persona-card variant: photo + name only, no role/descriptor text."
+      - "Section heading 'Team Kollaborators' set in the same mint accent color as the subtitle."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Full-bleed photo background; top-left institute logo, top-right emblem; title+subtitle block left-center; team credit row bottom-right."
+  reading_flow: "top-left logo -> large central-left headline -> subtitle -> bottom-right team credits"
+  density: sparse
+
+token_readings:
+  dominant_colors:
+    - "#13202E (dark navy photo-wash overlay)"
+    - "#FFFFFF (headline white)"
+    - "#B9E7D2 (mint subtitle/label accent)"
+  fonts: "Display headline: bold, rounded geometric sans-serif (Poppins/Quicksand-like), large size, tight leading. Subtitle/labels: same family, regular weight, smaller size -- high weight contrast vs. headline."
+  spacing_rhythm: "generous full-bleed whitespace; text block left-aligned with wide left margin; credit row hugs bottom-right corner"
+  icon_style: "none -- photographic and portrait-based, no iconography"
+  chart_treatments: "n/a"
+
+candidate_block_schemas:
+  - "Circular headshot avatar + name-caption row (repeatable team-credit block)"
+  - "Full-bleed color-washed hero photograph background for cover/closer slides"
+  - "Dual-logo corner lockup (institution top-left, competition emblem top-right)"
+
+family_hints:
+  - "Photographic hero-image family reserved for bookend slides (title/conclusion), distinct from the flat infographic-card family used on body slides"
+  - "Rounded bold display typeface used only on hero slides; body slides use a different, more standard sans"
+
+quality_flags: []

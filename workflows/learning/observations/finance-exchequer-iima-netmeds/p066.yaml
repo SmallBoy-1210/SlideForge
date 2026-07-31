@@ -1,0 +1,126 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p066
+source_id: src.finance-exchequer-iima-netmeds
+page: 66
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: Social macro-factor analysis slide with two evidence blocks (health insurance
+    coverage and population age/life expectancy charts) paired with supporting-rationale
+    callouts diagnosing sector demand drivers.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Macro Factors - Social banner'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band'
+  section_purpose: 'Name the macro-driver category (Social) under analysis on this slide.'
+  expected_content_type: 'short category label ("MACRO FACTORS - SOCIAL")'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Solid teal banner, full width, white bold sans-serif text, drop shadow, left-aligned; first of two consecutive "Social" pages (this and p067).'
+  - 'Fixed tri-color accent stripe directly above, identical across p061-p068 — decorative, not its own section.'
+- section_id: sec-logo-strip
+  section_name: 'Netmeds corner logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-right corner'
+  section_purpose: 'Brand identification/attribution.'
+  expected_content_type: 'single company logo mark'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-chart-left
+  section_name: 'Health Insurance Coverage chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, upper-half'
+  section_purpose: 'Show rising health insurance coverage alongside pharma net sales as demand-growth evidence.'
+  expected_content_type: 'bold column subheading ("Health Insurance Coverage") + stacked-bar + line combo chart, FY2016-FY2021, with legend'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Stacked bar has 3 series (government-sponsored, group business, individual business) plus an orange net-sales line on a secondary axis — the most complex chart legend in the series (4 legend entries).'
+- section_id: sec-rationale-left
+  section_name: 'Health insurance coverage takeaway'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, bottom-band'
+  section_purpose: 'State the so-what for the insurance-coverage evidence.'
+  expected_content_type: 'white-on-teal takeaway text, 2 lines, centered'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Single centered callout box, fully legible.'
+- section_id: sec-chart-right
+  section_name: 'Population Age chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, upper-half'
+  section_purpose: 'Show rising life expectancy alongside pharma net sales as demand-growth evidence.'
+  expected_content_type: 'bold column subheading ("Population Age") + bar+line combo chart, two data points (2012, 2017), with legend'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Only two x-axis categories (sparser than most charts in the series); x-axis label reads generic "Axis Title" — an unedited chart-tool default left in the source deck.'
+- section_id: sec-rationale-right
+  section_name: 'Population age takeaway'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, bottom-band'
+  section_purpose: 'State the so-what for the life-expectancy evidence.'
+  expected_content_type: 'white-on-teal takeaway text, 2 lines, centered'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Single centered callout box, mirrors the left column''s treatment.'
+- section_id: sec-footnote
+  section_name: 'Source citations and page number'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-band'
+  section_purpose: 'Attribute chart data sources; orient the reader in the deck.'
+  expected_content_type: 'small grey "Source:" text under the left column + page number bottom-right'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Left citation ("Source: IRDA; Crisil Research Datasets, Annual Reports; KPMG Re...") is clipped at the slide''s bottom edge — same recurring overflow defect as p063/p064.'
+  - 'No separate right-column source line observed for this page (single shared citation).'
+  - 'Page number "66" bottom-right in small blue text.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right logo; top-band tri-stripe + teal title banner; two-column body (subheading+chart+callout per column, symmetric); bottom-band left-aligned source citation + page number.'
+  reading_flow: 'Banner sets topic, then left-to-right, top-to-bottom scan of each column: subheading, chart, teal takeaway callout, shared source line.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#2AA8A6 (title banner and callout fills)'
+  - '#1F5C99 (dark blue stacked-bar series)'
+  - '#7EC8E3 (light blue stacked-bar series)'
+  - '#BFBFBF (grey stacked-bar series)'
+  - '#F7931E (orange net-sales line)'
+  - '#FFFFFF (background)'
+  font_tendencies: 'Sans-serif throughout; bold for subheadings and banner, regular weight for body/callout text; chart-native font close to but not identical to body sans-serif.'
+  spacing_rhythm: 'Two-column grid with center gutter, symmetric rhythm; left chart''s 4-entry legend is visually denser than the rest of the series.'
+  icon_style: 'none observed'
+  chart_treatment: 'Left: multi-series stacked bar + secondary-axis line (most complex chart in the series). Right: simple two-point bar+line combo — an unusually sparse chart for this template.'
+candidate_block_schemas:
+- 'Two-column macro-factor block: bold subheading + native chart + teal-filled insight callout (core repeatable unit of this six-page series).'
+- 'Multi-series stacked-bar + secondary-axis line combo chart used when more than two data series need to be shown.'
+- 'Bottom-band source citation strip, small sans-serif grey text, occasionally clipped by the slide edge.'
+family_hints:
+- 'Netmeds brand palette: teal/cyan/green triad used consistently for header banner, accent stripe, and callout fills.'
+- 'Two-subheading / two-separate-callout variant of the macro-factor template (shared with p063 and p064), versus the single-combined-callout variant on p065/p067/p068.'
+- 'Recurring text-clipping defect in the source-footnote line, third occurrence in the series after p063 and p064.'
+- 'Unedited chart-tool default axis label ("Axis Title") left in the right-hand chart — a quality-control gap worth flagging for any generation contract that reuses this chart pattern.'
+quality_flags:
+- 'source-footnote-clipped-left'
+- 'unedited-chart-axis-label-right'

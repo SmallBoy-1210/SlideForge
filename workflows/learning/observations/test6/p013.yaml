@@ -1,0 +1,79 @@
+observation_id: obs.test6.p013
+source_id: src.test6
+page: 13
+slide_archetype: market-sizing
+classification:
+  confidence: 0.72
+  classified_by: haiku-pass1
+  secondary_archetype: financial-projection
+  rationale: Bottom table is top-down TAM math (India population 138cr -> Gen Z / Millennial segments -> can-afford market size -> premium x conversion rate = total new premium); paired with pasted IRDAI claims chart and growth-rate assumptions table feeding the financial model — visual shows a mixed evidence/assumptions slide, lowering confidence from text-only 0.88
+sections:
+  - section_id: sec-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: market-sizing
+    relative_position: top-band (right-aligned)
+    section_purpose: Label this slide's mixed evidence/assumptions content
+    expected_content_type: "Plain black text, right-aligned rather than left/center"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Title is right-aligned here, breaking from the left/center pattern of every other appendix slide in this batch — minor layout outlier worth flagging"
+  - section_id: sec-claims-chart
+    section_name: Life Insurer Claims Mix Chart
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: top-left
+    section_purpose: Cite regulatory claims-mix data (death/maturity/surrender split) as market-behavior evidence
+    expected_content_type: "Pasted stacked-column chart image with per-segment percentage labels, LIC/Private/Total x 2019-20/2020-21"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Pasted screenshot retaining its own light-blue-boxed native styling, distinct again from the deck's brand palette"
+  - section_id: sec-growth-rate-table
+    section_name: Growth Rate Assumptions Table
+    section_archetype: assumption-note
+    parent_slide_archetype: market-sizing
+    relative_position: top-right
+    section_purpose: State the growth-rate assumptions feeding the financial model
+    expected_content_type: "Navy-header 3-row table (2 timeline columns: Initial 5 years / infinite timeline)"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Navy header row is closer to the deck's brand palette than the other pasted elements on this slide, but the table itself has plain gridlines, no dashed-card frame"
+  - section_id: sec-tam-buildup-table
+    section_name: Top-Down TAM Buildup Table
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: bottom-strip
+    section_purpose: Perform the top-down TAM/demand-sizing calculation from national population down to addressable new premium
+    expected_content_type: "Full-width table: population -> segment % -> can-afford market size -> avg premium -> total new premium -> drivers -> conversion rate, one row per segment (Gen Z, Millennials)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Navy header row with light-blue alternating row banding"
+      - "Widest/most prominent element on the slide — the slide's actual analytical payload despite being placed last in reading order"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: plain black right-aligned title 'Financial Data' | upper-left: pasted 'Chart I.9: Claims of Life Insurers' stacked bar-with-labels chart (light-blue background image) | upper-right: navy-header 'Growth Rates' table | bottom-strip: full-width TAM/demand-sizing table"
+  reading_flow: "Top band split left (sourced claims-mix evidence) / right (assumption-driven growth-rate table), then the bottom-strip top-down TAM calculation reads left-to-right across its columns"
+  density: dense
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (title)", "#1F3864-ish (navy table headers)", "#DCE6F1-ish (light-blue row banding)", "pasted-chart native blues/oranges/grays"]
+  font_tendency: "Mixed — plain black title, navy-branded table headers (closer to deck brand), pasted-chart native fonts"
+  weight_contrast: "Moderate in the deck-styled tables (bold headers), low in the pasted chart"
+  spacing_rhythm: "3 zones of uneven size; bottom table spans full width unlike the top two half-width zones"
+  icon_style: "None"
+  chart_treatments: "One native deck-ish table plus one fully pasted external chart on the same slide"
+candidate_block_schemas:
+  - "top-down-tam-buildup-table: sequential-column table walking from population to addressable premium, one row per target segment"
+family_hints:
+  - "Navy-header/light-blue-banded table styling here is a slightly more 'branded' treatment than the plain grids on p006/p007/p012 — suggests a spectrum of design care within the appendix section rather than one uniform 'plain' family"
+  - "Right-aligned title is a one-off layout deviation worth checking against the source PPTX at synthesis time"
+quality_flags:
+  - "low-resolution"
+  - "classification-confidence-at-threshold"

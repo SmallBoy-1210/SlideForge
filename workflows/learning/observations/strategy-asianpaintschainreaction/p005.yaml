@@ -1,0 +1,93 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p005'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 5
+slide_archetype: 'ui-wireframe'
+classification:
+  confidence: 0.76
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'solution-overview'
+  rationale: 'Disagree with pass-1''s solution-overview primary. The render''s dominant and near-total content is a single annotated device mockup (the ColourTrack360 dashboard) with 7 numbered leader-line callouts pointing at specific UI regions (order table, cluster map, 3D packaging twin, tracking module), each explained in its own caption box — this is ui-wireframe''s defining signal (annotated mockup + callout labels pointing at UI elements), not merely "includes a mockup" as solution-overview allows. Re-classified primary=ui-wireframe; kept solution-overview as secondary because the slide still continues pitching ColourTrack360 as part of the ARLO solution and pairs the mockup with a technology-vendor feasibility table. Confidence reflects genuine dual purpose, not error.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'ColourTrack360 topic banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-band'
+    section_purpose: 'Name the prototype and the technology-integration focus of the slide.'
+    expected_content_type: 'headline text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reclassified from pass-1''s key-message-banner: "ColourTrack360 Prototype & Technology Integration" is a topic label, not a so-what claim sentence.'
+  - section_id: 'sec-prototype-intro'
+    section_name: 'Prototype description paragraph'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-left (below title, beside header chip)'
+    section_purpose: 'Describe what the ColourTrack360 platform does before showing its screen.'
+    expected_content_type: 'header chip + 4-5 line italic descriptive paragraph'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Purple solid-fill header chip ("ColourTrack360 Prototype") matches blk.section-header-chip.001 anatomy.'
+  - section_id: 'sec-annotated-mockup'
+    section_name: 'ColourTrack360 dashboard mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'left (two-thirds, below intro)'
+    section_purpose: 'Show the actual product interface — order management table, cluster map, 3D packaging twin, and tracking module in one composite dashboard screenshot inside a monitor frame.'
+    expected_content_type: 'single monitor-frame device mockup containing 4 composited UI panels'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - '7 numbered, color-coded circular pins are overlaid directly on the screenshot, each linked by a dashed leader line to a caption box below/beside — matches blk.product-mockup-flow.001''s pointer-line callout variant (test9), generalized to a desktop dashboard rather than a phone-screen flow.'
+  - section_id: 'sec-feature-callouts'
+    section_name: 'Numbered feature callout boxes'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'bottom-strip + center-right (surrounding the mockup)'
+    section_purpose: 'Explain each numbered UI region in plain language (clustering, routing, packing, tracking, order management, transporter data).'
+    expected_content_type: 'bold heading + 1-2 line description per callout, x7, each color-matched to its pin number'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Each callout''s dashed-border color matches its numbered pin color exactly (e.g. yellow pin 2 = yellow-bordered "Automated Order Clustering" box) — a consistent color-keyed pointer system, not a legend.'
+  - section_id: 'sec-tech-stack-table'
+    section_name: 'Technology-to-support table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-right (third)'
+    section_purpose: 'Ground the platform''s feasibility by naming real third-party algorithms/vendors that would power each capability.'
+    expected_content_type: 'gradient header chip + 4-row capability->technology table with vendor logos + a highlighted vendor-shortlist box + hyperlinked 3rd-party company names'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Red dashed highlight box isolates the two rows (Route Optimization, 3D Bin Packing) where multiple named vendor options are shown — signals these are the least-settled/most-researched capability choices.'
+      - 'Underlined blue text ("LogiNext | FarEye | Locus") functions as inline reference links, distinct from a dedicated reference-list section.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title banner (top-band) -> left two-thirds: prototype intro text over one large annotated monitor mockup, surrounded by 7 numbered dashed-border callout boxes -> right third: technology-to-support table with vendor logos and a 3rd-party companies note.'
+  reading_flow: 'Title -> prototype intro paragraph -> annotated mockup (numbered pins draw the eye across its sub-panels) -> corresponding callout boxes below/beside -> technology table on the right for feasibility grounding.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2683', name: 'purple (header chips, some callout borders/pins)' }
+    - { hex: '#F7941E', name: 'orange (title banner gradient, tech-stack header chip)' }
+    - { hex: '#E63329', name: 'red (tracking-module callout, vendor-highlight dashed box)' }
+    - { hex: '#2E9E4F', name: 'green (order-ID pin/callout accent)' }
+    - { hex: '#1F9BD8', name: 'blue (3D-bin-packing callout accent, hyperlink text)' }
+  font_tendencies: 'Bold sans headings for callout titles; regular sans for descriptions; italic for the platform-description paragraph; underlined blue for hyperlinked vendor names.'
+  spacing_rhythm: 'Dense radial arrangement of callouts around a single large central mockup; right-column table uses generous row spacing by contrast.'
+  icon_style: 'Real vendor/product logos (RouteXL, UPS Orion, EasyCargo, OptaPlanner, IoT icon) used as evidence marks, distinct from the deck''s usual flat pictogram icons.'
+  chart_treatments: 'Screenshot itself contains a Gantt-like tracking timeline and a cluster map with pin markers, but these are inside the product mockup, not a standalone chart-zone.'
+candidate_block_schemas: []
+family_hints:
+  - 'Color-keyed numbered pin + matching dashed-border callout box is a distinct annotation convention from p003''s highlight-color-coding between diagram and findings — here the same color links a pin directly to its own explanation box.'
+  - 'Real vendor logos used as feasibility evidence is unique to this slide among the deck so far — a research/credibility register distinct from the deck''s decorative icon style.'
+quality_flags: ['pass1-content-mismatch-corrected']

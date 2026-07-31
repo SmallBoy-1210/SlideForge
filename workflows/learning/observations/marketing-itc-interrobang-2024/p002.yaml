@@ -1,0 +1,186 @@
+observation_id: obs.marketing-itc-interrobang-2024.p002
+source_id: src.marketing-itc-interrobang-2024
+page: 2
+slide_archetype: executive-summary
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Render-verified: confirmed executive-summary. Full deck-navigation chevron strip across the top (10 tabs: Executive Summary highlighted through Roadmap Plan) sits above a 4-row, 2-3-column infographic condensing every deck section — competitor analysis, segmentation, research stats, two experiments, digital-channel plan, campaign lines, app features, and financial projections — into one dense mosaic. Pass-1 archetype call stands; coarse_sections replaced below with full zone-by-zone extraction since the original 7-entry list collapsed several visually and structurally distinct sub-zones into one label each.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show the slide''s place in the deck and preview all 10 section names.'
+    expected_content_type: '10 rectangular tabs in a row, each a short section name; current tab (Executive Summary) filled solid dark orange, others lighter tint'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Tab order fixes the deck''s narrative sequence: Executive Summary, Industry Analysis, Research Findings, Concept Testing-1, Digital Solutions, Brand Campaigns, Concept Testing-2, App Solutions, Solution Feasibility, Roadmap Plan — useful for classifying later pages by which tab is active.'
+  - section_id: sec-competitor-analysis
+    section_name: 'Competitor analysis column'
+    section_archetype: evidence-block
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band (left-third)'
+    section_purpose: 'Summarize which competitor brands were benchmarked and why.'
+    expected_content_type: 'plain bold heading + row of 4 competitor logos (Mangaldeep, Cycle, Zed Black, Phool) + dashed-border caption box explaining the comparison method'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Heading text is a plain topic label ("COMPETITOR ANALYSIS"), not a claim sentence — correctly kept out of key-message-banner.'
+  - section_id: sec-segmentation
+    section_name: 'Customer segmentation personas'
+    section_archetype: persona-card
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band (center-third)'
+    section_purpose: 'Introduce the three target-customer segments used throughout the deck.'
+    expected_content_type: '3 circular photo portraits, each with a bold segment name (Homemaker, Professionals, Religious) and a short need/motivation caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed at 3 segments — recurs as the deck''s standing persona set (watch for the same 3 photos/labels reappearing on later pages).'
+  - section_id: sec-primary-research
+    section_name: 'Primary research stat quad'
+    section_archetype: stat-cluster
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band (right-third)'
+    section_purpose: 'Establish the research base size behind the deck''s claims.'
+    expected_content_type: '4 items, each a black line icon above a bold orange numeral (200+, 4, 14, 57) and a small caption naming the research method'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Icon-above-numeral pairing without a ring/circle frame — a distinct variant from blk.stat-ring-badge.001 (see candidate_block_schemas); not linked because the ring anatomy is absent.'
+  - section_id: sec-experiment-1
+    section_name: 'Productivity experiment (proof of concept)'
+    section_archetype: evidence-block
+    parent_slide_archetype: executive-summary
+    relative_position: 'center-band (left-half)'
+    section_purpose: 'Summarize the design of the faculty dhoop-productivity experiment as supporting research evidence.'
+    expected_content_type: 'full-width dark-orange chip header ("Productivity Experiment on Faculty – Proof of Concept") + row of 4 icon+heading+caption items (Objective, Subjects, Hypothesis, Tests)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.icon-label-list.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Header is a solid-fill bar with bold white text — correctly a section-header-chip, distinct from the plain-text headings in row 1.'
+  - section_id: sec-experiment-2
+    section_name: 'QR code concept-card experiment'
+    section_archetype: evidence-block
+    parent_slide_archetype: executive-summary
+    relative_position: 'center-band (right-half)'
+    section_purpose: 'Show photographic proof of the in-market QR concept-card test and explain its method.'
+    expected_content_type: 'chip header + QR code image + shopkeeper-stall photo + concept-card mockup image + dashed-border caption box'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Photographic field evidence (not a rendered mockup) — keep distinct from product-mockup, which is reserved for UI/device-frame screens.'
+  - section_id: sec-digital-channel
+    section_name: 'Digital channel enhancement'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: executive-summary
+    relative_position: 'center-band (lower-left-half)'
+    section_purpose: 'List the digital-channel tactics recommended to enhance reach.'
+    expected_content_type: 'chip header + row of 4 colored icon+caption items (WhatsApp, SEM/megaphone, social content strategy, differential content)'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.icon-label-list.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Icons here are full-color (WhatsApp green, etc.) unlike the black line icons in sec-primary-research and sec-experiment-1 — a within-slide icon-style inconsistency worth flagging for family/token synthesis.'
+  - section_id: sec-social-campaigns
+    section_name: 'Proposed campaign taglines'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: executive-summary
+    relative_position: 'center-band (lower-right-half)'
+    section_purpose: 'State the two chosen campaign taglines as the recommended creative direction.'
+    expected_content_type: 'chip header + 2 numbered (circled) rows, each a bold red underlined Hindi/Hinglish tagline'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Circled numeral markers match the icon-label-list "numbered/badge" variant, but body content is a full tagline sentence, not a short label — kept as recommendation-panel since these ARE the chosen creative output, not an enumerated list of neutral items.'
+  - section_id: sec-app-recommendations
+    section_name: 'Mangaldeep app feature recommendations'
+    section_archetype: insight-card
+    parent_slide_archetype: executive-summary
+    relative_position: 'bottom-band (left-half)'
+    section_purpose: 'Preview the three recommended app features.'
+    expected_content_type: 'chip header + 3 parallel image+caption cards (astrology birth-chart, temple marketplace render, mandir design visual)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Images are conceptual/illustrative renders, not device-framed UI screenshots — kept as insight-card rather than product-mockup.'
+  - section_id: sec-financial-projections
+    section_name: 'Ad-campaign financial bridge'
+    section_archetype: evidence-block
+    parent_slide_archetype: executive-summary
+    relative_position: 'bottom-band (right-half)'
+    section_purpose: 'Walk the numbers from audience size to projected revenue for the ad campaign.'
+    expected_content_type: 'chip header + 3 dashed rounded-rect boxes (followers/subscribers -> views/conversion/avg. sale price -> total revenue) linked by chevron arrow connectors'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Considered blk.funnel-diagram.001 for this 3-stage sequence and rejected it: there is no trapezoid taper, the three boxes are equal-sized dashed rounded rectangles joined by chevron arrows (a linear bridge/process idiom), and the metrics change units stage-to-stage (followers -> views/conversion -> currency) rather than the same quantity narrowing — a content-fit mismatch with the funnel block''s tiered drop-off semantics.'
+  - section_id: sec-bottom-logo
+    section_name: 'Competition wordmark'
+    section_archetype: logo-strip
+    parent_slide_archetype: executive-summary
+    relative_position: 'bottom-right'
+    section_purpose: 'Deck-chrome brand mark, consistent with other pages.'
+    expected_content_type: 'small "interrobang" wordmark logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 10-tab nav chevron strip | row1 (3 cols): competitor logos+note / persona trio / research stat quad | row2 (2 cols, chip headers): faculty experiment icon row / QR experiment photos+note | row3 (2 cols, chip headers): digital-channel icon row / numbered campaign taglines | row4 (2 cols, chip headers): 3 app-feature cards / 3-stage financial bridge | bottom-right corner: competition wordmark'
+  reading_flow: 'top nav strip -> left-to-right across row 1 (competitors -> segments -> research stats) -> row 2 chip headers and content (experiment 1 left, experiment 2 right) -> row 3 (digital channels left, campaign lines right) -> row 4 (app features left, financial bridge right)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#B5451D', name: 'burnt/rust orange (nav tabs, chip header bars, dashed borders, accent numerals)' }
+    - { hex: '#CC2A1E', name: 'red (underlined campaign tagline text)' }
+    - { hex: '#FFFFFF', name: 'white content background' }
+    - { hex: '#000000', name: 'black body text and line icons' }
+  fonts:
+    - 'bold sans-serif all-caps for every heading level (nav tabs, plain topic labels, chip headers)'
+    - 'regular-weight sans-serif for body captions; bold for numerals and key figures'
+  spacing_rhythm: 'tight, gridded infographic layout — thin dotted/dashed rule lines separate every column and row, minimal margin given the very-dense classification'
+  icon_style: 'mixed within one slide: black line icons (research stats, experiment steps) alongside full-color flat icons (WhatsApp green, megaphone orange, chat bubbles) in the digital-channel row — a within-deck inconsistency to note for token synthesis'
+  chart_treatments: 'no axis-based charts; all quantitative content shown via stat numerals, icon+caption grids, or dashed-box process bridges'
+candidate_block_schemas:
+  - 'Icon-above-bold-numeral-above-caption stat unit (no ring/circle frame) — near-miss for blk.stat-ring-badge.001 but rejected for lack of ring anatomy; possibly a distinct "stat-icon-stack" variant worth tracking if it recurs.'
+  - '3-stage dashed-rounded-rect bridge with chevron-arrow connectors for a followers->views->revenue calculation — evaluated against blk.funnel-diagram.001 and rejected (see sec-financial-projections rules); flagging as a recurring "numeric bridge" pattern to watch for across the deck.'
+family_hints:
+  - 'Solid-fill chip headers with bold white all-caps text recur 6 times on this one slide alone (blk.section-header-chip.001) — strong deck-wide heading convention.'
+  - 'Dashed-border boxes used consistently for explanatory notes/evidence captions (blk.insight-card.001 dashed variant), distinct from the solid chip headers.'
+  - 'Circled numeral badges for short enumerated lists (campaign taglines) — consistent with icon-label-list''s optional numbering variant.'
+quality_flags:
+  - very-dense

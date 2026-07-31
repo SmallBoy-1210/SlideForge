@@ -1,0 +1,101 @@
+observation_id: obs.test8.p005
+source_id: src.test8
+page: 5
+slide_archetype: go-to-market
+classification:
+  confidence: 0.86
+  classified_by: haiku-pass1
+  rationale: Go-to-market strategy slide with dual focus on Retail Strategy (Phase 1-2 distribution channels across gyms, health apps, corporate offices, supermarkets, e-commerce, B2B collaboration, POS promotion) and Media Strategy (target personas, campaign taglines, print/broadcast/digital media timeline with pre-launch, launch, post-launch phases and specific tactics per persona segment). Shows channel mix and phased campaign approach. Visually verified.
+sections:
+  - section_id: sec-b2b-collaboration
+    section_name: "B2B collaboration channels"
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: "List the B2B partner channels (gyms, health apps, corporate offices) and their specific tactics for reaching consumers pre-retail."
+    expected_content_type: "3 icon-labeled columns, each with a channel-partner logo/icon and a short bulleted tactic list"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-phase-channel-mix
+    section_name: "Retail channel phased rollout"
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: "Show how modern-trade and e-commerce retail channels expand from Phase 1 to Phase 2."
+    expected_content_type: "2 labeled rows (Modern Trades, E-commerce) each listing Phase 1 vs Phase 2 channel-partner names, plus a POS-promotion tactic column"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-target-persona-taglines
+    section_name: "Target personas and campaign taglines"
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: left-third
+    section_purpose: "Pair each target audience segment with its matching campaign tagline and preferred media channel."
+    expected_content_type: "4 icon-labeled persona rows each paired with a dashed-box campaign tagline; grouped by which media (print/broadcast vs digital) targets them"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-campaign-timeline-family
+    section_name: "Family-care campaign timeline"
+    section_archetype: timeline-band
+    parent_slide_archetype: go-to-market
+    relative_position: center-right
+    section_purpose: "Sequence the 'Invest in your Family' campaign's media tactics across the launch window."
+    expected_content_type: "full-width tagline banner over a 3-point horizontal timeline (before/after/post launch) with icon-labeled tactic boxes"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-campaign-timeline-self
+    section_name: "Self-upgrade campaign timeline"
+    section_archetype: timeline-band
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-right
+    section_purpose: "Sequence the 'Upgrade your life' campaign's digital/social tactics across the launch window."
+    expected_content_type: "full-width tagline banner over a 3-point horizontal timeline (2-3wk before/1-2wk before/post launch) with icon-labeled tactic boxes"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-source-footnote
+    section_name: "Sources citation strip"
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-strip
+    section_purpose: "Disclose the reference sources for the media strategy."
+    expected_content_type: "small italic one-line citation list"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Two horizontal bands within a light-blue-bordered outer frame, separated by a dashed
+    sage-green rule. Band 1 "RETAIL STRATEGY": B2B-collaboration cards (left) + phased
+    channel-mix rows (right). Band 2 "MEDIA STRATEGY": persona/tagline list (left column) +
+    two stacked campaign timeline-bands (right column). Footer: source citation.
+  reading_flow: >-
+    Retail band establishes distribution partners and their phased expansion first; media band
+    then maps target personas to taglines and finally to two parallel timed campaign
+    sequences.
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#DCEBF9 light-blue content panels"
+    - "#1B4F91 navy timeline banners with white text"
+    - "#1A1A1A black body text"
+  font_tendencies: "Sans-serif; bold caps for zone headers ('RETAIL STRATEGY', 'MEDIA STRATEGY'); bold campaign taglines in dashed-outline boxes; regular body text."
+  spacing_rhythm: "Tight grid within dashed zone divider; timeline bands use evenly spaced circular waypoints."
+  icon_style: "Brand/partner logo marks (gym, health-app, e-commerce icons); social/media-channel icons (TV, newspaper, Facebook/Twitter/YouTube/Instagram)."
+  chart_treatments: "None - timelines are marker-and-connector bands, not axis charts."
+candidate_block_schemas:
+  - "icon-column-tactic-list: icon/logo header + short bulleted tactic list, repeated per partner-channel column"
+  - "phase-channel-row: channel-type icon label + Phase 1 items -> Phase 2 items, repeated per channel row"
+  - "persona-tagline-pair: persona icon + descriptor label beside a dashed-box campaign tagline, repeated per audience segment"
+  - "timeline-band-with-tagline-header: full-width tagline banner over a 3-point circular-waypoint timeline with icon-labeled tactic call-outs beneath each point"
+family_hints:
+  - "Same dashed-zone / light-blue-border infographic-poster family as p002/p003, here organized as 2 stacked strategy bands (retail, media) rather than 3."
+  - "Timeline-band-with-tagline-header block repeats twice on this single page (family/self campaigns) - a reusable paired-timeline pattern worth its own block schema."
+quality_flags: []

@@ -1,0 +1,85 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p001
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 1
+slide_archetype: title
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Deck opener: competition/event branding (WINZO BOSS S05 shield emblem), host institute logo, two presenter headshots with names, and an italicized case-topic line. No argument, evidence, or recommendation present. Confirmed against render.'
+sections:
+  - section_id: sec-logo-header
+    section_name: 'Institute + platform logo header'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: top-band
+    section_purpose: 'Brand the submission with the host institute (IIM Lucknow) and the case-sponsor platform (WINZO) identities.'
+    expected_content_type: 'two logo/wordmark images'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Institute logo is offset toward top-center-left (not a strict corner), sponsor wordmark sits in the true top-right corner — a minor variant on the corner-pair convention.'
+  - section_id: sec-event-emblem
+    section_name: 'BOSS S05 competition emblem'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: center
+    section_purpose: 'Establish the competition/event brand (WINZO Battle of Super Scholars S05, powered by GCOE) as the slide''s visual focal point.'
+    expected_content_type: 'shield/crest logo lockup with program co-brand line'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No data or argument attached; purely identity/tone-setting, consistent with hero-visual signals.'
+  - section_id: sec-case-title
+    section_name: 'Case topic line'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: center
+    section_purpose: 'Name the specific case topic under this submission (a topic label, not a claim sentence).'
+    expected_content_type: 'one-line italic headline: case number + topic'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Case number set in gold accent color, topic text in white italic — matches this deck''s title/divider/closer template (see split-band-bookend anatomy).'
+  - section_id: sec-team-photos
+    section_name: 'Presenter identity pair'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: bottom-band
+    section_purpose: 'Identify the two presenting team members by photo and name.'
+    expected_content_type: 'circular headshot + name label, one pair per presenter'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Photos present (not plain text) — this is persona-card, not team-attribution, which is reserved for portrait-less name/institution lines.'
+      - 'Fixed count of 2 in this deck, one per bottom corner.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-center-left: institute logo+wordmark | top-right corner: sponsor wordmark | center: shield emblem + program co-brand line | center-lower: italic case-topic text | bottom-left corner: presenter 1 photo+name | bottom-right corner: presenter 2 photo+name | bottom edge: thin gold/orange footer band'
+  reading_flow: 'top logos -> center emblem -> case-topic line -> bottom presenter photo pairs -> footer band'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'deep indigo/purple background, approx #2A1145'
+    - 'gold/amber accent, approx #E0A83B (case number, "Powered by" text, footer band)'
+    - 'white, primary text and logo linework'
+  fonts: 'bold sans-serif for wordmarks/case number; italic sans-serif for the case-topic phrase; bold sans for presenter names'
+  weight_contrast: 'high — bold display elements against a plain dark field, no body-text competition'
+  spacing_rhythm: 'generous vertical whitespace, three loose horizontal bands (logos / emblem / photos), all centered'
+  icon_style: 'none beyond the two institutional/program logo marks; no independent icon set on this slide'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Symmetric bottom-corner circular headshot + name-label pair, used as the deck''s presenter-identity device on bookend slides — not a strong match for any cataloged block; flagged as a possible small new pattern rather than forced into persona-card block treatment.'
+family_hints:
+  - 'Dark full-bleed purple background with gold/amber accent — likely the deck''s primary chrome palette; watch for recurrence on divider/closing slides.'
+  - 'Thin gold footer band at the canvas bottom edge appears to be persistent deck chrome (decorative only); attached to no independent section per the decorative-elements rule.'
+quality_flags: []

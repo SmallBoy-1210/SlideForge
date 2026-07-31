@@ -1,0 +1,146 @@
+observation_id: 'obs.strategy-bcg-redeisign.p002'
+source_id: 'src.strategy-bcg-redeisign'
+page: 2
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.94
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render p002.png. Systematic analysis of current situation:
+    "Problem statement assessment: Key issues faced by the LGBTQ+ population in India"
+    with four key challenge areas (discrimination, involuntary medical treatment, social/employment
+    discrimination, violence/harassment), each backed by statistics and research evidence,
+    plus a taskforce panel introduction. Clear diagnosis of root causes and barriers.'
+sections:
+- section_id: sec-title
+  section_name: 'Governing headline'
+  section_archetype: key-message-banner
+  parent_slide_archetype: 'diagnosis'
+  relative_position: top-band
+  section_purpose: 'State the slide''s governing finding: systemic issues faced by the
+    LGBTQ+ population in India.'
+  expected_content_type: 'two-line bold headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-headline-stats
+  section_name: 'Population/workforce stat badges'
+  section_archetype: stat-cluster
+  parent_slide_archetype: 'diagnosis'
+  relative_position: 'top-right'
+  section_purpose: 'Anchor the diagnosis in two scale-setting numbers: workforce participation
+    rate and total population size.'
+  expected_content_type: '2 stat badges: partial-ring numeral + pictogram-count numeral,
+    each with a short caption'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.stat-ring-badge.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-issue-evidence-grid
+  section_name: 'Four-column issue evidence grid'
+  section_archetype: evidence-block
+  parent_slide_archetype: 'diagnosis'
+  relative_position: 'center (full-width, 4-col row)'
+  section_purpose: 'Back the diagnosis with quantified evidence across four issue areas:
+    access discrimination, involuntary medical treatment, workplace/social discrimination,
+    and violence/harassment.'
+  expected_content_type: '4 parallel columns, each a pill heading + mix of bar charts,
+    ring/gauge stats, and icon+stat callouts'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  - blk.stat-ring-badge.001
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected from pass-1 framework-diagram-zone: the four columns are parallel evidence
+    clusters (bar/gauge charts + icon stats under a pill heading), not a labeled geometric
+    structure encoding relationships (no 2x2/funnel/pyramid/Venn/flywheel/tree present)
+    - evidence-block fits the taxonomy''s discriminator better (pass1-content-mismatch-corrected).'
+  - 'Each pill-shaped column heading is the same solid-fill bold-white-on-color chip
+    device as blk.section-header-chip.001; ring/gauge stats (55%, 35%, 52%, 44%) match
+    blk.stat-ring-badge.001; icon+figure groups (rows of person silhouettes, tools,
+    hands) match blk.icon-label-list.001.'
+- section_id: sec-initiatives-banner
+  section_name: 'Transition banner'
+  section_archetype: slide-title
+  parent_slide_archetype: 'diagnosis'
+  relative_position: 'bottom-band (full-width, above panel row)'
+  section_purpose: 'Label the transition into the proposed-initiatives task-force introduction.'
+  expected_content_type: 'short banner label with icon prefix'
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - '''Proposed Initiatives to Mitigate Challenges and Enhance LGBTQIA+ Integration''
+    is a topic-label banner (no claim clause), so classified as slide-title despite
+    mid-page placement; visually it is the same solid-fill chip device as the column
+    headings above.'
+- section_id: sec-panel-row
+  section_name: 'Taskforce panel row'
+  section_archetype: persona-card
+  parent_slide_archetype: 'diagnosis'
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Introduce the 6-member taskforce panel who will own the initiatives
+    and the 3-year plan horizon.'
+  expected_content_type: '6 circular headshot photos with name + ministry/role captions,
+    bookended by two bold numeral badges (6 / 3)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'The bookending ''6 Member Panel'' / ''3 Year Plan'' numerals function as small
+    embedded stat callouts rather than a separate section - no dedicated persona-card
+    block exists yet in the library; this is a strong repeatable candidate.'
+- section_id: sec-source-footnote
+  section_name: 'Source citation'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: 'diagnosis'
+  relative_position: 'bottom-left corner'
+  section_purpose: 'Cite the research sources behind the diagnosis.'
+  expected_content_type: 'tiny source citation line'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: two-line bold headline; top-right: two stat badges; thin full-width
+    rainbow gradient rule; center: four-column evidence grid under pill headings; full-width
+    dark-blue transition banner; bottom: 6-person panel row bookended by numeral badges;
+    bottom-left: tiny source line.'
+  reading_flow: 'Headline -> top-right stats -> left-to-right across the 4 evidence
+    columns -> transition banner -> panel row -> source line.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#1c4faa (bold blue headline and dark-blue banner)'
+  - '#f4e9c9 (pale-yellow pill column headers)'
+  - '#6b2fb3 (purple bar/hate-crime stats)'
+  - '#e02020 (red pictogram/bar accents)'
+  - '#2f7fd6 (blue gauge-chart accents)'
+  - '#ffffff (background)'
+  font_tendencies: 'Bold sans-serif headline and pill headings; regular sans-serif body
+    captions with bold inline emphasis on key figures.'
+  spacing_rhythm: 'Four evidence columns separated by thin dashed vertical rules; consistent
+    pill-header height; tight stat-to-caption pairing throughout.'
+  icon_style: 'Flat colored pictograms (wrench, tree, hand, scale-of-justice, person
+    silhouettes) paired directly with each stat - denotative, not decorative.'
+  chart_treatments: 'Mix of small partial-ring/gauge charts (percentage fills), a red/gray
+    comparative bar chart (literacy rate), and purple horizontal bar charts (bullying
+    stats) - no single dominant chart type; each stat gets its own compact chart form.'
+candidate_block_schemas:
+- 'Four-column parallel evidence cluster (pill heading + mixed icon/gauge/bar stats
+  per column) - a denser composite of existing blocks rather than one new block; corroborates
+  section-header-chip, stat-ring-badge, and icon-label-list co-occurring in a single
+  evidence-block zone.'
+family_hints:
+- 'Thin full-width rainbow gradient rule under the headline is a recurring deck-level
+  accent, also seen on p003 and p004 - likely this deck''s signature divider motif
+  (LGBTQ+ case theme).'
+- 'Bold blue + white + pale-pastel-pill palette is distinct from the others-renew-2
+  deck''s deep-green system, confirming these are separate design families.'
+quality_flags:
+- pass1-content-mismatch-corrected

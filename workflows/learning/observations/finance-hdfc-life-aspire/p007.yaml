@@ -1,0 +1,94 @@
+observation_id: obs.finance-hdfc-life-aspire.p007
+source_id: src.finance-hdfc-life-aspire
+page: 7
+slide_archetype: go-to-market
+classification:
+  confidence: 0.90
+  classified_by: sonnet-pass2
+  rationale: 'Visual check confirms pass-1: a textbook 7Ps marketing-mix framework occupies the left two-thirds, paired on the right with customer segmentation/targeting criteria and a Gen-Z-relevance-vs-digital-engagement positioning map against named competitors. This is channel/marketing strategy structure, matching go-to-market.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'GTM - HDFC Life header'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-left'
+    section_purpose: 'Labels the slide as the go-to-market analysis.'
+    expected_content_type: 'bold blue header text with HDFC Life logo top-right'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-marketing-mix-7ps
+    section_name: '7Ps marketing mix table'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'left two-thirds, full height'
+    section_purpose: 'Lays out HDFC Life''s go-to-market approach using the standard 7Ps consulting framework.'
+    expected_content_type: 'vertical ''MARKETING MIX'' side-label spanning 7 rows (Product/Price/Place/Promotion/People/Process/Physical Evidence), each row with an icon and 2-4 bold-lead-in bullets'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed 7 rows corresponding exactly to the 7Ps; row separators are thin horizontal rules, not individually bordered cards.'
+  - section_id: sec-segmentation
+    section_name: 'Segmentation criteria'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'right column, upper'
+    section_purpose: 'States the segmentation lenses used to define the target audience.'
+    expected_content_type: 'header bar + 4 icon-led bold-lead-in bullets (Geographic, Psychographic, Behavioral, Wealth)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-targeting
+    section_name: 'Targeting statement'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'right column, upper-mid, below segmentation'
+    section_purpose: 'States the primary and secondary target markets resulting from the segmentation.'
+    expected_content_type: 'header bar + 2 bold-lead-in lines (Primary Target Market, Secondary Target Market)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-positioning-map
+    section_name: 'Gen-Z relevance vs digital engagement map'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'right column, lower half'
+    section_purpose: 'Positions HDFC Life against named competitors on two strategic axes to identify a market gap.'
+    expected_content_type: '2x2 positioning map (axes: Digital Engagement, Gen-Z Relevance), 7 competitor logos placed by estimated position'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-need-gap-annotation
+    section_name: 'Need Gap callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: go-to-market
+    relative_position: 'overlapping sec-positioning-map, upper-right quadrant'
+    section_purpose: 'Flags the white-space opportunity (high digital engagement, high Gen-Z relevance, currently thin competitor coverage) directly on the map.'
+    expected_content_type: 'green rounded-rectangle callout box with a leader line pointing at the gap area near the Max Life logo'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title + logo; body split by a dashed vertical rule into a left ~65% area (vertical MARKETING MIX label + 7-row 7Ps table) and a right ~35% column (Segmentation box, Targeting box, positioning map with annotation beneath).'
+  reading_flow: 'Top-to-bottom down the 7Ps table on the left; in parallel, top-to-bottom on the right through segmentation -> targeting -> positioning map.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (banners, headings)'
+    - '#0D2E4E (dark blue segmentation/targeting header bars)'
+    - '#EDEDED (light gray table row banding)'
+    - '#6FBF73 (green need-gap callout)'
+  fonts: 'Sans-serif; bold italic row labels (Product, Price, Place...) down the left side of the 7Ps table; bold lead-ins within each bullet, consistent with the deck-wide convention.'
+  spacing: 'Left block uses a full-height vertical sidebar label plus evenly spaced horizontal row dividers; right column stacks three distinct boxes with consistent header-bar styling.'
+  icon_style: 'One flat icon per 7Ps row (laptop, cash, bank building, pencil, person, refresh-cycle, robotic-arm); simple line icons (India flag outline, lightbulb, person, money) for the 4 segmentation bullets.'
+  chart_treatment: '2x2 positioning map with logo placement in lieu of data points - a recurring consulting-framework chart type, distinct from the data-driven bar/line/donut charts elsewhere in the deck.'
+candidate_block_schemas:
+  - 'Vertical sidebar label + repeating row (icon + bullets) table - the 7Ps/marketing-mix block, a strong reusable framework-diagram-zone block schema.'
+  - '2x2 positioning map with competitor logos as data points and a green gap-callout annotation - reusable competitive-landscape/go-to-market block.'
+  - 'Header-bar-topped info box (Segmentation, Targeting) matching the same treatment used for quadrant panels on p2 and channel-strategy panels on p8-9.'
+family_hints:
+  - 'Green annotation-bubble/callout color reappears here (Need Gap) as it did on p4 (ULIP share) - reinforces green as this deck''s consistent ''positive/opportunity'' annotation color versus yellow for ''caution'' (seen on p2).'
+  - 'Header-bar-topped box treatment (dark-blue bar, white bold text, light body below) is now confirmed across p2, p5, p7 - a strong, deck-wide reusable component.'
+quality_flags: []

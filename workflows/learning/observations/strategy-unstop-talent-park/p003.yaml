@@ -1,0 +1,125 @@
+observation_id: obs.strategy-unstop-talent-park.p003
+source_id: src.strategy-unstop-talent-park
+page: 3
+slide_archetype: go-to-market
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.72
+  rationale: 'pass1-content-mismatch-corrected: pass-1 grouped this with p004-p008 as
+    uniform "implementation" at 0.82, but the render shows no phases/owners/Gantt-like
+    execution bands here — it is a channel-mix + campaign-creative + marketing-message
+    plan (LinkedIn/Email/Webinar/Partnerships/Conferences channels, a sample ad creative,
+    sample outreach messages) capped with a cost table. That is a closer taxonomy match
+    to go-to-market ("channel mixes, campaign phases") than to implementation ("phases,
+    owners, workstreams, Gantt-like bands") — this page has none of the latter. Compare
+    p004, which explicitly headers itself "Implementation Plan" and keeps a genuine
+    implementation reading. Reclassified; not a 50/50 hybrid so no escalation, but
+    flagging the correction per the pass-1 uniformity check.'
+  secondary_archetype: implementation
+sections:
+  - section_id: sec-title
+    section_name: Plan 1 topic label
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: Name which user-segment plan this slide covers.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; it is a bare plan-name topic label with no claim sentence, so slide-title.'
+  - section_id: sec-logo
+    section_name: Unstop Talent Park corner mark
+    section_archetype: logo-strip
+    parent_slide_archetype: go-to-market
+    relative_position: top-right
+    section_purpose: Persistent competition-brand identification.
+    expected_content_type: small logo image
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-approach-steps
+    section_name: Targeting approach sequence
+    section_archetype: implementation-step
+    parent_slide_archetype: go-to-market
+    relative_position: 'center (upper, full-width horizontal band)'
+    section_purpose: Lay out the sequence of tactics for reaching company HR buyers.
+    expected_content_type: 5 icon+text callouts alternating above/below a single connecting line with circular node markers
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'No dates or owners attached to steps — a tactic sequence, not a scheduled implementation timeline.'
+  - section_id: sec-sample-messages
+    section_name: Sample outreach messages
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-left
+    section_purpose: Illustrate the tone/content of outreach messaging to HR buyers.
+    expected_content_type: 3 speech-bubble text boxes
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-campaign-creative
+    section_name: Marketing plan creative mockup
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-center (below "Marketing Plan" header bar)'
+    section_purpose: Show a sample campaign creative/tagline as evidence of the marketing plan''s look and message.
+    expected_content_type: banner image with tagline text overlay
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+  - section_id: sec-channels
+    section_name: Marketing channels
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-center-right
+    section_purpose: Enumerate the outreach channels used in the plan.
+    expected_content_type: 5 channel logos/wordmarks (LinkedIn, Email, Live Webinar, Partnerships, Conferences)
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+  - section_id: sec-cost-table
+    section_name: Plan 1 cost breakdown
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: right-column
+    section_purpose: Quantify the plan''s cost across fixed, variable, one-time, additional, and recurring categories, ending in a total.
+    expected_content_type: categorized 2-column cost table with a highlighted total row
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Row-group labels (Fixed Costs / variable Costs / One-Time Investments / Additional Cost / Recurring Cost) are color-coded by category — a repeatable ledger-table idiom, no chart used.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top yellow title band with corner logo. Upper-center: horizontal 5-step tactic timeline. Lower-left: 3 sample-message bubbles. Lower-center: "Marketing Plan" header over a campaign creative image. Lower-center-right: channel logo cluster. Full-height right column: categorized cost table with total.'
+  reading_flow: 'Title, then left-to-right along the top timeline, then down into the marketing-plan block (messages -> creative -> channels), with the cost table read as a parallel right-column reference throughout.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#F5C518', name: 'gold title band and cost-table header row (deck-consistent)' }
+    - { hex: '#1F3A66', name: 'navy — sub-headers, connecting line, footer rule' }
+    - { hex: '#C0622A', name: 'burnt-orange bold lead-in phrases within body text' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+  fonts:
+    heading: 'sans-serif bold on gold/navy chip fills'
+    body: 'sans-serif regular; orange bold spans for key phrases inline (deck-consistent emphasis convention)'
+  spacing_rhythm: 'dense, dotted vertical rule separates cost table from body content'
+  icon_style: 'mixed: flat multicolor clipart icons for the tactic timeline, photographic/AI-generated imagery for the campaign creative'
+  chart_treatments: 'none; cost data presented as a table, not a chart'
+candidate_block_schemas:
+  - 'Horizontal single-line timeline with alternating above/below icon+text callouts and circular node markers, unlabeled by dates — recurs as this deck''s default "approach sequence" device (compare p004''s arrow-chained variant); not yet in the block library.'
+  - 'Categorized 2-column cost table with color-coded row-group labels and a gold total row — recurs across this deck''s plan slides; no existing block matches (colored-cell-gantt is time-phased, this is category-grouped).'
+family_hints:
+  - 'Consistent gold/navy/orange palette carried from title through content slides'
+  - 'Bold orange inline text used as the deck-wide emphasis convention within prose'
+  - 'AI-generated/stock photographic imagery mixed with flat iconography for creative mockups'
+quality_flags:
+  - pass1-content-mismatch-corrected

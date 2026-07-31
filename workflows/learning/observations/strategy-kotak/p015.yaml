@@ -1,0 +1,71 @@
+observation_id: obs.strategy-kotak.p015
+source_id: src.strategy-kotak
+page: 15
+slide_archetype: solution-overview
+classification:
+  confidence: 0.76
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Continues the DigiLife product walkthrough with a single KYC/profile-intake screen: ''Let us know you a little better'' identity prompt, a demographic option-selector table (Gender/Tobacco/Occupation/Education), and policy-parameter selectors (Life Cover, Cover till age, Premium Payment term) with a Submit button. No annotation callouts, no multi-frame sequence within the slide itself — reads as a continued concept-level product demonstration rather than an annotated wireframe walkthrough, so it stays solution-overview. Held near pass-1''s 0.75, nudged slightly for a clean, unambiguous render match. Note: unlike p014/p017, this screen carries no distinct slide-title zone — it is a pure mid-sequence continuation screen.'
+sections:
+  - section_id: sec-form-prompt
+    section_name: 'Identity/KYC intake prompt'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third'
+    section_purpose: 'Introduces the personal-details step of onboarding with a friendly prompt and identity-verification illustration.'
+    expected_content_type: '''Let us know you a little better'' headline in a solid plum box, ''Please provide your details'' subtitle, avatar + ID-card illustration'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules: []
+  - section_id: sec-demographic-selectors
+    section_name: 'Demographic option-selector table'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'center'
+    section_purpose: 'Captures underwriting-relevant demographic inputs as a multi-choice selector table.'
+    expected_content_type: '4-row selector table (Gender, Tobacco/Nicotine, Occupation, Education) with a highlighted ''20% discount'' tag'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Row headers visibly overlap their option-cell text (''Gende''/''Tobacco/Nicotine'' collide, ''Occupatio''/''Education'' collide) — same source-text-overlap defect seen deck-wide, not a design signal.'
+  - section_id: sec-policy-parameters
+    section_name: 'Policy-parameter selector panels'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third'
+    section_purpose: 'Lets the user configure the core policy parameters before submitting the application.'
+    expected_content_type: '3 stacked panels (Life Cover, Cover till age, Premium Payment term) each with a header label, value field, and dropdown caret, plus a ''Submit'' chevron button and a ''Limited Period Pricing'' callout'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - '''*Documents to be provided later'' note indicates this is a lightweight pre-qualification step, not final underwriting.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left-third: identity prompt + illustration | center: demographic selector table | right-third: policy-parameter panels + submit'
+  reading_flow: 'left prompt -> center demographic inputs -> right policy parameters -> submit'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#4A1942 (deep plum ''Let us know you a little better'' box fill)'
+    - '#5B2C82 (purple selector-table header cells)'
+    - '#E9E9E9 (light grey selector-table body fill)'
+    - '#2E8B57 (green ''20% discount'' highlight text)'
+    - '#E6D9F0 (pale lavender policy-parameter panel fill)'
+    - '#1F3B73 (navy ID-card illustration)'
+  fonts: 'regular sans-serif form labels; bold white text on the plum prompt box — same in-app type register as p014.'
+  spacing_rhythm: 'form-native spacing with visible header/body text collisions in the selector table (see quality_flags).'
+  icon_style: 'flat illustrated avatar-with-ID-card graphic (identity-verification theme); dropdown caret triangles on the policy-parameter panels; small megaphone icon beside the pricing callout.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Purple header-label + white value-field stacked panel with a dropdown caret (Life Cover / Cover till age / Premium Payment term) — a reusable form-field-card device, also echoed in the payment panel on p016; candidate for a dedicated ''form-field-card'' block if a third instance appears.'
+family_hints:
+  - 'Same product-UI register as p014 (plum/purple accents, in-app spacing); zoomed expansion of p009''s r1c2 profile-form quadrant.'
+quality_flags:
+  - dense
+  - source-text-overlap

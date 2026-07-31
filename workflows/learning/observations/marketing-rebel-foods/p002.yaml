@@ -1,0 +1,138 @@
+observation_id: 'obs.marketing-rebel-foods.p002'
+source_id: 'src.marketing-rebel-foods'
+page: 2
+slide_archetype: 'executive-summary'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Explicit ''Executive Summary'' title over a dense three-column layout (Problem Statement | Industry Context | Recommended Solutions) plus Secondary Insights & Fin. Analysis and Main Idea sub-panels. Render-verified — condensed multi-part argument summary matches the archetype exactly. Confirmed unchanged from pass-1.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Executive Summary title bar'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide as the deck''s executive summary'
+    expected_content_type: 'short topic kicker, white bold text on solid purple bar'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 labeled this zone key-message-banner; corrected because ''Executive Summary'' is a plain topic label, not a complete claim sentence — flagged pass1-content-mismatch-corrected. The italic sentence beneath it (sec-key-message) carries the actual so-what claim'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud header logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'top-right'
+    section_purpose: 'Recurring client-brand identification on every content slide'
+    expected_content_type: 'small dual-line logo lockup on a white rounded tile'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Identical placement and asset recur on p003-p007 — deck-wide header device'
+  - section_id: 'sec-key-message'
+    section_name: 'Executive summary so-what line'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'top-band'
+    section_purpose: 'State the slide''s single takeaway: a summary of industry context plus the proposed campus-penetration solution'
+    expected_content_type: 'one italic full-width sentence on white background, directly below the title bar'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Not on an accent background as the taxonomy''s typical signal suggests — sits on white body directly under the purple slide-title bar; still functions as the claim/so-what line and repeats in this position on every content slide in the deck'
+  - section_id: 'sec-problem-statement'
+    section_name: 'Problem Statement column'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'left-third, upper'
+    section_purpose: 'Frame the two core business questions the analysis answers'
+    expected_content_type: '2 bullet questions in a dashed-border box under a purple sub-header'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Content is framing questions rather than reasons/justifications; closest taxonomy fit is supporting-rationale since it grounds the slide''s claim'
+  - section_id: 'sec-campus-insight'
+    section_name: 'Tap-into-campuses insight'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'left-third, lower-upper'
+    section_purpose: 'Give the single-sentence strategic insight underlying the problem statement'
+    expected_content_type: 'person/code icon + 2-3 line caption, no border box'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-secondary-insights'
+    section_name: 'Secondary Insights & Fin. Analysis'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'left-third, bottom'
+    section_purpose: 'Back the recommendation with sourced financial and market figures'
+    expected_content_type: '4 bulleted stat/finding lines, each with a small camera/eye glyph, in individually dashed boxes'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules: []
+  - section_id: 'sec-industry-context'
+    section_name: 'Industry Context column'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'center-third, upper'
+    section_purpose: 'Summarize the D2C food-delivery market backdrop and the trends shaping it'
+    expected_content_type: 'one dashed-border context paragraph plus a 4-item numbered trends list'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-main-idea'
+    section_name: 'Main Idea panel'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'center-third, bottom'
+    section_purpose: 'State the chosen big-idea recommendation (one-stop platform positioning) and its supporting business-model rationale'
+    expected_content_type: 'bold/underlined headline + 4 bullets in a dashed box, plus two icon+caption support notes beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-recommended-solutions'
+    section_name: 'Recommended Solutions grid'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'executive-summary'
+    relative_position: 'right-third'
+    section_purpose: 'Preview the 6 concrete solution tracks detailed later in the deck'
+    expected_content_type: '2x3 grid of purple-headed mini-cards, each with a 1-2 sentence description'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 cards (College Parties, Daily Orders, College Fests, Student Engagement, Food Partners, Gamification); College Parties and Daily Orders are each expanded into their own later slide as ''Solutions (n/4)'''
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title bar + logo; below: italic key-message line; body: 3 equal columns (Problem Statement | Industry Context | Recommended Solutions), each split into stacked sub-boxes top-to-bottom, right column further split into a 2x3 card grid'
+  reading_flow: 'top-down through title and key-message line, then left-to-right across the 3 body columns, top-to-bottom within each column'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#4B3FA8 purple header bars and sub-headers'
+    - '#DCEBFB pale blue fill for dashed content boxes'
+    - '#39B54A green EatSure Cloud logo accent'
+    - '#87CEEB sky-blue full-bleed page border'
+    - '#FFFFFF white body background'
+  font_tendencies: 'Sans-serif throughout; bold white-on-purple sub-headers in caps, regular black body text, italic for the key-message line'
+  spacing_rhythm: 'Tight three-column grid with thin dashed borders separating nearly every content block; minimal margin between sub-boxes'
+  icon_style: 'Flat, colorful line-art icons (person, camera/eye glyphs, lightbulb-head figures, crosshair/target) used sparingly as one-per-block markers'
+  chart_treatments: 'n/a — no charts on this slide'
+candidate_block_schemas:
+  - 'Tri-column panel, each column split into stacked purple-header / dashed light-blue-fill sub-boxes'
+  - 'Icon + bulleted stat list, one glyph per line item'
+  - '2x3 grid of purple-headed mini solution cards'
+family_hints:
+  - 'Purple header-bar + white body + dashed light-blue content-box system recurs on every content slide (p002-p007) in this deck'
+  - 'Recurring EatSure Cloud logo tile top-right is a deck-wide header device'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

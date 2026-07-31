@@ -1,0 +1,104 @@
+observation_id: obs.strategy-avalon-suntzu.p016
+source_id: src.strategy-avalon-suntzu
+page: 16
+slide_archetype: implementation
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: '5-year implementation roadmap with discrete phases (Year 1-5), specific initiatives within each phase, and target KPIs. Signals: phases, workstreams, timeline bands, owner-level activities. Shows how the recommendation gets executed with specific sequencing and measurable outcomes.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the deck with "Growth Strategy" active; Avalon Consulting logo at the far right.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red, logo at the right end'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-timeline-band
+    section_name: 'Year 1-5 timeline band'
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: 'top-band, below nav'
+    section_purpose: 'Anchor each column of initiatives to a specific year across the 5-year growth roadmap.'
+    expected_content_type: '5-segment full-width red bar labeled YEAR 1 through YEAR 5 (Year 4/5 segments wider), with a rightward arrow beneath spanning the full timeline'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-year1-initiatives
+    section_name: 'Year 1 initiative group'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'column 1 of 4-5'
+    section_purpose: 'Detail Year 1''s initiatives: reducing manufacturing costs via localization and developing a value-based pricing strategy.'
+    expected_content_type: '2 stacked colored header chips (green, brown), each followed by 2-3 dashed-outline chevron/pentagon bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-year2-initiatives
+    section_name: 'Year 2 initiative group'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'column 2 of 4-5'
+    section_purpose: 'Detail Year 2''s initiatives: diversifying supply chain sources, strengthening R&D capabilities, and establishing strategic partnerships.'
+    expected_content_type: '3 stacked colored header chips (blue, red, purple), each followed by 2 dashed-outline chevron/pentagon bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-year3-initiatives
+    section_name: 'Year 3 initiative group'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'column 3 of 4-5'
+    section_purpose: 'Detail Year 3''s initiatives: expanding market presence into high-growth regions and focused marketing/brand expansion.'
+    expected_content_type: '2 stacked colored header chips (olive, navy), each followed by 2 dashed-outline chevron/pentagon bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-year4-5-initiatives
+    section_name: 'Year 4-5 initiative group'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'column 4, spanning under Year 4 and Year 5 timeline labels'
+    section_purpose: 'Detail the Year 4-5 initiative: investing in advanced technology (AI/ML diagnostics, smart remote-monitoring devices).'
+    expected_content_type: '1 grey header chip followed by 2 dashed-outline chevron/pentagon bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-target-kpis
+    section_name: 'Target KPIs panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'right edge, below the Year 4-5 initiative group'
+    section_purpose: 'Quantify the measurable outcomes the 5-year roadmap is expected to deliver, as 9 numbered KPI targets.'
+    expected_content_type: 'red panel headed "TARGET KPIS", 9 numbered (1-9) short KPI statements arranged in a 3x3 grid, each with an embedded percentage/count/time figure'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    section_specific_rules:
+      - 'Icon-less numbered variant of blk.icon-label-list.001 (bold numeral badge + short sentence, no icon glyph) - the block''s content_slots already anticipate "circled/badge numerals for step sequences", which this matches even though these are parallel KPIs rather than sequential steps.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip, then a 5-segment Year 1-5 timeline band with a directional arrow. Below: 4 columns of stacked, color-coded initiative header-chips with dashed-outline bullet descriptions (Year 1, 2, 3, and a wider Year 4-5 column), with a red "Target KPIs" panel occupying the lower-right area beneath the Year 4-5 column.'
+  reading_flow: 'Nav strip, timeline band left to right, then each year column read top-to-bottom, left column before right; the Target KPIs panel read last, top-to-bottom then left-to-right across its 3x3 grid.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red timeline band, nav-strip active tab, Target KPIs panel)'
+    - '#3F6E1E (green), #1F4E8C (blue), #8C6D1F (olive), #595959 (grey), #7A3E14 (brown), #5B2C82 (purple), #B03A2E (red) - one distinct hue per initiative header chip, no reuse across the slide'
+  font_tendencies: 'Bold white sans-serif on colored initiative header chips; regular colored-outline text inside dashed chevron bullets (text color matches its chip); bold white sans-serif "TARGET KPIS" heading; bold white numerals (1-9) with regular white sentence text in the KPI panel.'
+  spacing_rhythm: 'Uneven column widths (Year 4-5 column widest to host 2 zones); dashed chevron/pentagon-shaped bullet outlines repeated throughout; 3x3 even grid inside the Target KPIs panel.'
+  icon_style: 'No icons - numbered badges and color-coded chips carry all the visual differentiation.'
+  chart_treatments: 'No charts - purely timeline band, colored initiative chips, and a numbered KPI list.'
+candidate_block_schemas: []
+family_hints:
+  - 'Dashed chevron/pentagon-shaped bullet outline (arrow-notched rectangle) is a new bullet-container shape not seen in p9-p15''s dashed rectangular callouts - worth noting as a distinct in-deck bullet convention for phase-row content specifically.'
+  - 'One unique color per initiative (7 distinct hues, no repeats) contrasts with the disciplined 4-color segment palette used consistently on p9-p12 - implementation-phase content in this deck uses a much larger, less systematic color set than market-analysis content.'
+  - 'Numbered KPI panel (1-9, no icons) is the third numbered-list variant seen in this deck after the numbered segment cards on p9 and the numbered sub-segment rows on p10/p11, reinforcing numbering-as-enumeration as a deck-wide convention.'
+quality_flags: []

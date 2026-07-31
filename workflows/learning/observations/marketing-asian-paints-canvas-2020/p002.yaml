@@ -1,0 +1,153 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p002
+source_id: src.marketing-asian-paints-canvas-2020
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Market analysis slide diagnosing current situation and root causes. Contains market context, ''MARKET TREND'' analysis of COVID-19 impact on DIY search behavior, hypothesis about lockdown effects, Google Trends chart showing DIY decor decline, validation through primary research, and conclusion about market prioritization. Clear diagnostic framework, confirmed by render.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Market Overview title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-left
+    section_purpose: 'Names the slide''s topic.'
+    expected_content_type: 'Two-line two-tone (purple/orange) all-caps title ''MARKET OVERVIEW'''
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-premise
+    section_name: 'DIY market framing statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'States the DIY market''s current embryonic status in India, framing why the diagnosis matters.'
+    expected_content_type: 'Orange-bordered white paragraph box comparing India''s DIY share to developed markets'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-size-stat
+    section_name: 'Market size figure'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: top-right-of-premise
+    section_purpose: 'Anchors the diagnosis with the total addressable market figure.'
+    expected_content_type: 'Small purple/red box: label ''Market Size:'' + one large currency figure (~6800Cr)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-methodology
+    section_name: 'Research methodology box'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: top-right
+    section_purpose: 'Establishes the credibility of the analysis by listing the primary and secondary research conducted.'
+    expected_content_type: 'Bordered box with ''Primary Research'' and ''Secondary Research'' bullet sub-lists, a small building photo, and a circular ''DIY'' badge'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A small photo of an AP Homes store and a pink circular ''DIY'' wordmark badge are tucked under/beside this box as supporting decoration rather than separate sections.'
+  - section_id: sec-market-trend-band
+    section_name: 'Market trend narrative band'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Explains why DIY search interest spiked and is now falling, setting up the slide''s central tension.'
+    expected_content_type: 'Full-width solid-red band with a bold ''MARKET TREND'' header and a dense paragraph, one phrase underlined for emphasis'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-survey-stat-callout
+    section_name: 'Leisure-time survey callout'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: left-third
+    section_purpose: 'Surfaces a specific survey finding about consumer leisure time as supporting evidence.'
+    expected_content_type: 'Red rounded box leading with a bold ''Only 33%'' stat, followed by a second embedded ''40%'' figure in prose'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-macro-context-note
+    section_name: 'Macro-economic context note'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: left-third
+    section_purpose: 'Adds a macro-economic (income/GDP) explanation for the falling trend.'
+    expected_content_type: 'Purple rounded box, prose paragraph, no headline stat'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-search-trend-chart
+    section_name: 'Google Search Trends chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: center
+    section_purpose: 'Provides the primary data evidence for the diagnosed search-trend decline.'
+    expected_content_type: '2-series line chart (DIY Home Decor vs. DIY Wall Paint) spanning 2017-2020, light gridlines, bottom legend'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-trend-annotation
+    section_name: 'Trend-arrow annotation'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: center
+    section_purpose: 'Calls out the specific rise/fall segments of the chart the argument depends on.'
+    expected_content_type: '3 red hand-drawn-style arrows overlaid directly on the chart data'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Layered directly onto sec-search-trend-chart; not a standalone visual without the chart beneath it.'
+  - section_id: sec-insight-flow
+    section_name: 'Insight + hypothesis logic chain'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: center-lower
+    section_purpose: 'Chains the survey stat, the observed search-volume drop, and a hypothesis into one argument leading to the conclusion.'
+    expected_content_type: 'Orange ''Drop in DIY Decor search volume'' box + orange ''HYPOTHESIS'' box, connected to the flanking stat boxes via plus (+) glyphs and to the conclusion via a dashed arrow'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-validation-box
+    section_name: 'Primary research validation box'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-band
+    section_purpose: 'Backs the hypothesis with concrete primary-research percentages.'
+    expected_content_type: 'Black-bordered box titled ''VALIDATION THROUGH PRIMARY RESEARCH'' with 3 bold-stat bullet points'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-conclusion
+    section_name: 'Diagnosis conclusion'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-right
+    section_purpose: 'States the so-what: prioritize DIY Repair and Maintenance over Décor in the short run.'
+    expected_content_type: 'Green rounded box, bold ''CONCLUSION:'' lead-in, prose recommendation'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: two-tone title. Top-right: a small purple ''Market Size'' box beside a taller ''Methodology'' box (with a small building photo and a circular DIY badge tucked under it). Below the title row: a full-width red MARKET TREND band. Left column, mid-slide: a red stat-callout box stacked above a purple context-note box. Center: a Google Search Trends line chart with red arrow annotations. Center-lower: a horizontal chain of colored callout boxes (stat + drop-in-search + hypothesis) linked by plus/arrow glyphs, feeding toward a green conclusion box on the right. Bottom band: a black-bordered validation box spanning most of the width, overlapped at its right edge by the green conclusion box.'
+  reading_flow: 'Z-pattern: title -> market premise/methodology across the top -> down into the red trend band -> across the left stat/context boxes and center chart -> along the insight-flow chain into the bottom validation box and green conclusion.'
+  density: dense
+token_readings:
+  dominant_colors: ['#4B2E83 purple', '#F2994A orange', '#EB4C50 red/coral', '#1B9E6B green', '#FFFFFF background', '#000000 body text']
+  font_tendencies: 'Sans-serif throughout; bold all-caps section headers (MARKET TREND, HYPOTHESIS, CONCLUSION) in white on solid color fills; regular-weight body paragraphs in black on white or color fills.'
+  spacing_rhythm: 'Tightly packed grid of flat color-block callouts with thin gutters; a consulting-dense composition with almost no unused whitespace.'
+  icon_style: 'Small circular flat badge (''DIY'' text mark); plus (+) and arrow glyphs used as logic connectors rather than illustrative icons.'
+  chart_treatments: 'Single multi-series line chart (2 lines) on a light gridline background; red hand-drawn-style arrows are overlaid directly on the data to call out trend segments (an annotation layer, not native chart elements).'
+candidate_block_schemas:
+  - 'Flat rounded-rect color-block callout (bold header + body text; recurs in red/purple/orange/green fills across the slide)'
+  - 'Context -> hypothesis -> conclusion logic-flow strip connected by plus/arrow glyphs'
+  - 'Bordered black-outline validation/evidence box with bulleted stats'
+family_hints:
+  - 'Flat, saturated, shadow-free color-block callouts with rounded corners -- a distinct visual family from p001''s brush/paint-splash title treatment.'
+  - 'Plus/arrow connector glyphs are a recurring logic-flow device, reused later for the insight/engagement flow on p005.'
+  - 'A green box is reserved specifically for the slide''s concluding ''so-what'' statement.'
+quality_flags: []

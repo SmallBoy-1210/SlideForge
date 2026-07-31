@@ -1,0 +1,82 @@
+observation_id: obs.others-rb-global-challenge.p013
+source_id: src.others-rb-global-challenge
+page: 13
+slide_archetype: go-to-market
+classification:
+  primary: go-to-market
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1: completes the B2C activation narrative at the Purchase & Post-Purchase stage (where to sell, how to introduce/promote). No secondary archetype.'
+sections:
+- section_id: sec-title
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: top-band
+  section_purpose: 'Names the topic (B2C activation context); identical banner text/style to p011-p012.'
+  expected_content_type: 'short topic phrase'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this key-message-banner; it is the same plain topic label as p011/p012 with no claim sentence -- reclassified slide-title per defect (c).'
+- section_id: sec-journey-chevron
+  section_name: 'Consumer decision-journey chevron strip'
+  section_archetype: phase-row
+  parent_slide_archetype: go-to-market
+  relative_position: top-strip
+  section_purpose: 'Same 3-stage strip as p011/p012, now with Purchase & Post-Purchase highlighted -- anchors this slide to the third journey stage.'
+  expected_content_type: '3 chevron segments with stage names, one highlighted'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Third occurrence of this exact strip across pp011-013, each with a different active segment -- strong corroboration for treating it as a repeated content-stage indicator.'
+- section_id: sec-where
+  section_name: 'Where question box'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: left-upper-strip
+  section_purpose: 'States the retail channel and target segment for the purchase moment.'
+  expected_content_type: 'short paragraph'
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Black-outlined rounded-rect mini-header (''WHERE?'') paired with unboxed paragraph text -- same lightweight header device seen on p011 (User Touchpoints/Key Consumer Takeaway/Result).'
+- section_id: sec-how
+  section_name: 'How execution box (intro, SKU strategy, promotions)'
+  section_archetype: evidence-block
+  parent_slide_archetype: go-to-market
+  relative_position: left-lower-two-thirds
+  section_purpose: 'Details the concrete rollout mechanics -- product introduction method, SKU/refill strategy, and promotional activations -- as supporting evidence the plan is executable.'
+  expected_content_type: 'nested sub-boxes: bulleted rollout notes, SKU-strategy panel, promotions panel with real-world activation/POS photographs'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 split this into ''implementation-step'' (no numbered/ordered steps present -- it is bulleted rationale, not a step sequence) and ''product-mockup'' for the photos (rejected: product-mockup requires device/app UI frames per docs/section-archetype-taxonomy.md; these are real-world retail activation-booth and POS-display photographs, not UI mockups) -- consolidated into evidence-block.'
+  - '''SKU strategy'' and ''Promotions'' render as the same black-outlined rounded-rect mini-headers as sec-where -- third and fourth occurrence of this recurring header device in this deck, now a strong candidate for its own block schema.'
+  - 'Blue line-icon megaphone glyph labels the Promotions sub-box, consistent with the deck''s flat monochrome-blue icon style (p011 touchpoints icons).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title | top-strip: 3-stage chevron | left-upper: WHERE box | left-lower (large bordered zone): HOW box with SKU strategy + Promotions sub-panels and 3 activation/POS photo groups'
+  reading_flow: 'top-to-bottom: banner, chevron, WHERE, then HOW box read top-to-bottom and left-to-right across its photo groups'
+  density: dense
+token_readings:
+  dominant_colors: ['#C2136E (magenta banner)', '#4B2A6E (purple banner)', '#3E7BC4 (chevron blue, box border blue)', '#1F1F1F (body text)', '#FFFFFF (background)']
+  fonts: 'sans-serif throughout; bold caps for banner and mini-header boxes, regular weight body text'
+  spacing_rhythm: 'dense; single large blue-outlined rectangle contains all HOW content with two nested black-outlined mini-header sub-boxes'
+  icon_style: 'green circular Dettol brand mark as bullet glyph; single blue line-icon megaphone for Promotions'
+  chart_treatment: 'none -- photographs used as evidence rather than charts'
+  logo_treatment: 'rb swoosh logo top-right; Global Challenge 2020 footer lockup bottom-right, consistent with p011/p012'
+candidate_block_schemas:
+- 'Black-outlined rounded-rectangle mini-header (no fill) -- now 4 occurrences across p011 (User Touchpoints/Key Consumer Takeaway/Result) and p013 (WHERE?/HOW?/SKU strategy/Promotions). Recurrence is strong enough to warrant proposing as its own block once cross-checked against later pages; flagged for orchestrator/family-drafting attention.'
+family_hints:
+- 'Consistent magenta/purple banner + rb/Global-Challenge corner chrome, third occurrence.'
+- 'Real-world product photography (activation booths, POS displays) used as evidence rather than illustrative mockups -- distinguishes this deck''s evidence style from decks that use UI/device mockups.'
+quality_flags: []

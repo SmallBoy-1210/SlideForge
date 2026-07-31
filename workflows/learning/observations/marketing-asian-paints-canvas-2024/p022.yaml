@@ -1,0 +1,42 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p022
+source_id: src.marketing-asian-paints-canvas-2024
+page: 22
+slide_archetype: section-divider
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  rationale: '''Q&A with the Jury'' slide with minimal content, verified against the render as a sparse, centered, three-line stacked headline (Q&A / with the Jury / ?) on an otherwise empty canvas framed by red corner blocks. Matches the section-divider archetype signals exactly (large section-marking text, mostly empty canvas, accent-coloured framing, no argument/evidence/recommendation of its own). Confirmed on re-read; no change from the promoted classification.'
+  original_candidate_slug: candidate:qa-section-divider
+  pre_promotion_confidence: 0.35
+  promotion_note: 'Re-scored on promotion of this archetype (checkpoint-5). The original score measured the absence of a fitting archetype, not classifier uncertainty about the slide''s purpose.'
+sections:
+  - section_id: sec-title
+    section_name: 'Q&A divider headline'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: center
+    section_purpose: 'Marks the start of the jury Q&A segment as a deck-boundary divider.'
+    expected_content_type: '3-line stacked centered headline (Q&A / with the Jury / ?)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The rest of the canvas is empty white space bounded by a thin red frame; red corner gradient blocks (top-left, bottom-right) frame the composition but carry no independent content, so per the taxonomy''s decorative-elements rule they are not split into their own section.'
+      - 'Text is bold red sans-serif, vertically stacked and centered; the oversized standalone question mark visually doubles as an icon.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'diagonal red corner blocks (top-left, bottom-right) framing a centered stacked headline on an otherwise empty white canvas'
+  reading_flow: 'single center focal read, top-to-bottom through the three stacked lines'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#FF0000 / #CC0000 gradient (corner blocks and text)'
+    - '#FFFFFF (background)'
+  fonts: 'sans-serif, heavy/bold weight, all-caps for Q&A'
+  spacing_rhythm: 'large empty margins, generous line spacing between the three stacked text elements'
+  icon_style: 'none beyond the oversized punctuation mark'
+  chart_treatments: 'not applicable'
+candidate_block_schemas: []
+family_hints:
+  - 'Corner-block red gradient framing device distinct from the full-width banner used on all other slides in this batch, likely a dedicated divider-slide treatment'
+quality_flags: []

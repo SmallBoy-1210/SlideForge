@@ -1,0 +1,134 @@
+observation_id: obs.strategy-jsw-challenge.p002
+source_id: src.strategy-jsw-challenge
+page: 2
+slide_archetype: process
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: recommendation
+  rationale: 'Pass-1 called this market-sizing (0.82) on the strength of the "20% weighted
+    targeted demand" figure and segment-growth language, but the render shows no TAM/SAM/SOM
+    funnel, no concentric-circle demand diagram, and no source-footnote-strip (a required
+    signal for market-sizing) — the demand figure is one line inside step 2 of a larger
+    numbered sequence, not the slide''s organizing device. The slide is structured end-to-end
+    as three navy-banner numbered steps connected by black arrows (identify underserved
+    markets -> target segments & size demand -> targeted customer acquisition), culminating in
+    an "Integrated marketing strategy" chevron flow with a constraints box — textbook
+    arrows/step-sequence/input-output-logic signals for process. The closing strategy chevron
+    is itself an implied recommendation, kept as secondary_archetype.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Increase Segment Size (Question 2)'
+  section_archetype: slide-title
+  parent_slide_archetype: process
+  relative_position: top-band
+  section_purpose: 'State the question/goal being addressed ("Increase Segment Size") and its two constituent levers.'
+  expected_content_type: 'short topic phrase + arrow to a 2-item lever list; "Question 2" header chip'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - 'Reads as a topic label ("Increase Segment Size") plus a 2-item breakdown, not a complete so-what claim sentence — kept as slide-title rather than key-message-banner per the topic-label rule.'
+- section_id: sec-legend-underserved
+  section_name: 'Underserved-market legend'
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: process
+  relative_position: left
+  section_purpose: 'Define the checkmark/cross/dash symbols used in the adjacent underserved-markets matrix.'
+  expected_content_type: '3 symbol+label legend entries (checkmark, cross, neutral bar)'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules: []
+- section_id: sec-underserved-matrix
+  section_name: 'Identify underserved markets matrix'
+  section_archetype: evidence-block
+  parent_slide_archetype: process
+  relative_position: left
+  section_purpose: 'Show which consumer/industrial market segments are under-, over-, or neutrally served by each roofing-material supply line.'
+  expected_content_type: 'large row (supply materials) x column (market segments) matrix table with symbol markers'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - 'Navy "1. Identify underserved markets" header bar matches the section-header-chip grammar seen on p001''s "Question 1" band.'
+- section_id: sec-target-segments
+  section_name: 'Target segments and determine market demand'
+  section_archetype: evidence-block
+  parent_slide_archetype: process
+  relative_position: top-right
+  section_purpose: 'Quantify potential vs currently-served demand for chosen underserved segments and state the 3-year weighted growth target.'
+  expected_content_type: '5-column data table + one bolded/italic callout stat line (20% weighted target)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules: []
+- section_id: sec-customer-acquisition
+  section_name: 'Targeted segment - customer acquisition'
+  section_archetype: evidence-block
+  parent_slide_archetype: process
+  relative_position: center-right
+  section_purpose: 'Map the three chosen segments to their consumer preferences and underlying-driver scores (D1-D4), and state the resulting communication strategy.'
+  expected_content_type: 'table (segments x preferences x 4 driver columns) + adjacent legend + italic strategy-statement callout'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules: []
+- section_id: sec-legend-drivers
+  section_name: 'Driver-performance legend'
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: process
+  relative_position: right
+  section_purpose: 'Define the green/red dot markers used in the underlying-drivers table.'
+  expected_content_type: '2 symbol+label legend entries (green dot, red dot)'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules: []
+- section_id: sec-marketing-strategy
+  section_name: 'Integrated marketing strategy'
+  section_archetype: implementation-step
+  parent_slide_archetype: process
+  relative_position: bottom-band
+  section_purpose: 'Lay out the 3 sequential actions that execute the integrated marketing strategy, bounded by a stated budget constraint.'
+  expected_content_type: 'navy title chip + 3 chevron-shaped sequential step panels + 2-item constraint strip'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - 'The vertical black "Constraints" bar + budget cell reads as an assumption-note attached to this step sequence rather than a separate section, per the decorative/attached-element rule.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: "Increase Segment Size" title strip with Question-2 chip and 2-lever breakout | left column: legend + large underserved-markets matrix | right column (rows 2-3): target-segments demand table with weighted-target callout, arrow down to targeted-segment customer-acquisition table with driver-performance legend | bottom full-width band: Integrated marketing strategy chevron sequence + constraints strip | thick red frame border around entire canvas'
+  reading_flow: 'top title/goal band -> left matrix (step 1) -> arrow right into step 2 demand table -> arrow down into step 3 acquisition table -> bottom strategy chevron -> constraints'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#ED1C24 (JSW red outer frame)'
+  - '#1B3E8C (navy header/chip fills)'
+  - '#DCDCF0 (light lavender table-cell fills)'
+  - '#FFFFFF (background/table cells)'
+  - '#2E9E44 (green checkmark/dot)'
+  - '#D42027 (red cross/dot)'
+  font_tendencies: 'Sans-serif throughout; bold white text on navy header chips, bold black for table headers, regular black body, italic for callout/strategy sentences.'
+  spacing_rhythm: 'Very tight ruled-table grid, minimal padding, dense multi-table composition consistent with p001''s register.'
+  icon_style: 'Symbol-as-legend approach (checkmark/cross/dash; colored dot) rather than pictographic icons — denotative markers keyed to a legend box, no decorative glyphs.'
+  chart_treatments: 'No axis-based charts; all quantitative content carried in ruled tables with symbol/color-coded cells.'
+candidate_block_schemas:
+- 'Matrix-with-legend table: row x column grid of supply/demand categories with a separate legend box translating checkmark/cross/colored-dot symbols into meaning — recurs twice on this page (served-market matrix, driver-performance table) but has no existing block schema.'
+- 'Sequential chevron process strip: 3 white arrow/chevron-shaped panels connected left-to-right, each holding one imperative action sentence, under a navy title chip — distinct from blk.chevron-nav-strip.001 (deck-wayfinding) since this is in-content step sequencing, not navigation.'
+family_hints:
+- 'Same JSW red-frame / navy-chip / lavender-table system as p001 — confirms a stable per-deck family rather than a one-off page treatment.'
+- 'Navy section-header-chip reused 4 times on this single page (Question 2 band excluded) strengthens blk.section-header-chip.001 as this deck''s dominant zone-labeling device.'
+quality_flags:
+- 'pass1-content-mismatch-corrected'

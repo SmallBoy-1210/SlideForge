@@ -1,0 +1,135 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p002
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 2
+slide_archetype: market-sizing
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: clear TAM/SAM quantification (568Mn online gamers, 3.1Bn USD market size, 19.20 USD ARPU, 11.36% CAGR 2024-2027), category-wise revenue grid, two charts (stacked bar market size, pie market-share breakdown), and a competitive-landscape evidence band. Top-down market math with sourced figures throughout. Pass-1 rationale confirmed accurate.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding across 7 stages, with this slide sitting in the first (Industry & Product) stage'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A small red house-shaped page-number badge ("1") sits bottom-right as a companion element to this nav chrome, not a separate section'
+  - section_id: sec-zone-rail-labels
+    section_name: 'Vertical rotated zone-group labels'
+    section_archetype: slide-title
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-rail'
+    section_purpose: 'Label the two stacked content bands (Gaming Industry stats/charts above, Competitive Landscape evidence below) running the full left edge'
+    expected_content_type: 'rotated caps text on a solid purple rail, 2 labels stacked'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-stat-cluster
+    section_name: 'Market Trends stat cards'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-left'
+    section_purpose: 'Ground the market-sizing argument in four headline figures before detail'
+    expected_content_type: '4 stat cards, each icon + oversized numeral + short caption'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Rejected blk.stat-ring-badge.001: no ring/circle outline present here - each stat is a rectangular lavender card with a square icon tile beside the numeral, not a ring-framed number, so the link was not forced'
+  - section_id: sec-category-revenue
+    section_name: 'Category-wise revenue grid'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-center'
+    section_purpose: 'Break the total market size down by 4 named gaming categories with a dollar figure each'
+    expected_content_type: '2x2 grid of header-chip + value cells'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rejected blk.two-by-two-matrix.001: the 2x2 arrangement here is a space-efficient category/value grid with no axis lines, axis labels, or spatial-position argument - it is a compact table, not a positioning matrix, so it does not count as evidence for that block'
+  - section_id: sec-market-size-chart
+    section_name: 'Category-wise market size stacked bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'center-middle'
+    section_purpose: 'Show market size growth by category across FY2021-FY2028'
+    expected_content_type: 'stacked bar chart, 4 series legend at bottom'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-breakdown-pie
+    section_name: 'Preferred gaming categories pie chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-right'
+    section_purpose: 'Show the relative share of user preference across gaming categories'
+    expected_content_type: 'pie chart with 4 labeled, directly-annotated slices'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-growth-chart
+    section_name: 'Market size growth trend bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-right'
+    section_purpose: 'Show historical-to-projected market size growth FY2019-FY2028'
+    expected_content_type: 'single-series bar chart with value labels above bars'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-market-growth-rationale
+    section_name: 'Growth trend supporting bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-right-edge'
+    section_purpose: 'Explain why the growth chart matters in prose form'
+    expected_content_type: '2 short bullet sentences'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-competitor-cards
+    section_name: 'Competitive landscape profile columns'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-left'
+    section_purpose: 'Establish the competitive context (MPL, Skillz, Zupee) the market-sizing argument sits within'
+    expected_content_type: '3 parallel columns: logo + Founded/Business Model/USP/Valuation bullets'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Rejected blk.insight-card.001: columns are separated by hairline rules only, with no card border or fill - the bordered-card visual signature is absent, so the link was not forced'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 7-segment chevron nav + sponsor logo; left-rail: vertical purple band with 2 rotated zone labels; upper two-thirds split into 3 columns (stat-cluster cards / category-revenue grid + stacked bar chart / pie chart); lower third split into competitor evidence columns (left, ~2/3 width) and growth bar chart + rationale bullets (right, ~1/3 width)'
+  reading_flow: 'top chevron strip, then left rail anchors two stacked horizontal bands read left-to-right: stats to charts across the top band, competitor cards to growth chart across the bottom band'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#4b1f77 purple rail and rail accents', '#c9a227 gold chevron fill (inactive tabs)', '#5a1030 maroon header bars', '#efe6f7 light lavender stat/card backgrounds', '#c9a8e0 and #1c1440 pie-slice hues']
+  background_treatment: 'white canvas with a solid-color structural grid (purple rail, gold/maroon header bars) rather than a full-bleed texture'
+  font_tendencies: 'bold sans-serif white-on-dark for all header chips; oversized bold black numerals for stats; regular-weight sans black body text for bullets and competitor facts; small sans-serif chart labels'
+  spacing_rhythm: 'tight, hairline-divided grid with minimal padding - a dashboard-style dense layout, not a breathing-room layout'
+  icon_style: 'flat duotone pictograms (headset, controller, coin, trend-arrow) in the stat cluster, denotative not decorative'
+  chart_treatments: 'stacked bar chart with bottom legend; pie chart with direct outside-slice labels and percentages; single-series bar chart with value labels printed above each bar'
+candidate_block_schemas:
+  - 'small red house-shaped page-number badge, bottom-right corner'
+family_hints:
+  - 'vertical purple rail with rotated caps zone labels matches the section-header-chip "vertical color rails with rotated caps labels" variant documented from test2'
+  - 'gold/black chevron nav strip with one highlighted segment is a strong match for blk.chevron-nav-strip.001 and likely recurs across this deck - watch for it on subsequent pages'
+quality_flags: []

@@ -1,0 +1,91 @@
+observation_id: obs.strategy-kotak.p010
+source_id: src.strategy-kotak
+page: 10
+slide_archetype: roadmap
+classification:
+  confidence: 0.74
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: 'Verified against render. Left two-thirds is a product-lifecycle roadmap (Introduction/Growth/Maturity/Decline phases, each with a strategic focus and partner-logo set, plotted on an S-curve) — a genuine phased/horizon structure matching roadmap. Right side is a 3-year revenue/cost/profit financial table plus a bottom cost-driver chain for GenAI inference. Financial-projection is a real secondary given the full P&L table, but the phased roadmap dominates the canvas and title framing, so roadmap stays primary. Confidence held near pass-1''s 0.70, nudged to 0.74 after confirming the S-curve + phase structure is unambiguous.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Digital-first strategy claim line'
+    section_archetype: key-message-banner
+    parent_slide_archetype: roadmap
+    relative_position: 'top-band'
+    section_purpose: 'States the overall digital-first strategic direction this roadmap and its financials support.'
+    expected_content_type: 'one claim sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-lifecycle-roadmap
+    section_name: 'Product-lifecycle phase roadmap'
+    section_archetype: phase-row
+    parent_slide_archetype: roadmap
+    relative_position: 'left two-thirds (upper)'
+    section_purpose: 'Sequences the strategic focus and likely tech/analytics/BD partners across 4 lifecycle phases (Introduction, Growth, Maturity, Decline).'
+    expected_content_type: '4 colored column headers, each with a strategic-focus phrase and a row of partner logos'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-scurve-chart
+    section_name: 'Adoption S-curve'
+    section_archetype: chart-zone
+    parent_slide_archetype: roadmap
+    relative_position: 'left two-thirds (lower)'
+    section_purpose: 'Visualizes the classic product-lifecycle S-curve underneath the 4 phase columns, with a dashed tail suggesting a pivot/renewal at decline.'
+    expected_content_type: 'single S-shaped line chart with a dashed extension'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-financial-table
+    section_name: '3-year revenue/cost/profit projection'
+    section_archetype: evidence-block
+    parent_slide_archetype: roadmap
+    relative_position: 'right-third'
+    section_purpose: 'Backs the strategy with a detailed 3-year P&L breakdown (fixed/variable costs, commissions, net profit).'
+    expected_content_type: 'multi-row financial table, 3 year columns'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A genuine data table (not a chart) — kept as evidence-block, avoiding the corpus''s known table/chart-zone conflation defect.'
+  - section_id: sec-cost-driver-chain
+    section_name: 'GenAI cost-driver chain'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: roadmap
+    relative_position: 'bottom-strip'
+    section_purpose: 'Decomposes the cost of running the GenAI/RAG copilot into its multiplicative components (implementation, model cost, infra cost, data cost, user cost, consumption/inference cost).'
+    expected_content_type: 'row of icon+label boxes joined by + and x operators, ending in a cost/inference total'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A linear multiplicative cost-formula chain, not a root/branch issue tree — do not link blk.issue-tree.001.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: key message | left two-thirds: 4-phase roadmap over S-curve | right-third: 3-year financial table | bottom-strip: cost-driver chain'
+  reading_flow: 'top claim -> left phased roadmap + adoption curve -> right financial backing -> bottom cost-structure detail'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#3A1740 (deep purple — Introduction phase header)'
+    - '#8B1A2B (maroon — Growth phase header)'
+    - '#1B3A6B (navy — Maturity phase header)'
+    - '#6E6E6E (gray — Decline phase header)'
+    - '#F3D9EC (pale pink), #FBE1DC (pale peach), #DDE3EC (pale blue), #E6E6E6 (pale gray) — phase column body tints'
+    - '#000000 (financial table)'
+  fonts: 'consistent navy-bold-header system for the claim line; financial table uses small dense tabular numerals typical of a pasted Excel range.'
+  spacing_rhythm: 'tight; the financial table in particular shows visible row-merge/overflow issues (see quality_flags).'
+  icon_style: 'flat monochrome icons per phase (arrows, gear/atom cluster, lightbulb-gear, people) plus real partner-brand logos (AWS, Razorpay, ZS, Infosys, Crayon, UBS)'
+  chart_treatments: 'S-curve line chart; dense financial data table; icon-and-operator cost-formula chain'
+candidate_block_schemas:
+  - 'Multiplicative cost-driver formula chain (icon boxes joined by + / x operators feeding a total) — same device as p003''s attrition-driver chain; candidate for a dedicated ''cost-formula-chain'' block if a third instance appears.'
+family_hints:
+  - '4-phase colored-header roadmap with logo rows per phase is a distinct layout from the process-diagram and diagnosis-poster families seen earlier in this deck.'
+quality_flags:
+  - very-dense
+  - source-text-overlap

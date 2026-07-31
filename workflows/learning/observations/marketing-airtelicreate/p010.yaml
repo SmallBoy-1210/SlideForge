@@ -1,0 +1,172 @@
+observation_id: obs.marketing-airtelicreate.p010
+source_id: src.marketing-airtelicreate
+page: 10
+slide_archetype: financial-projection
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render at pass-2: agree with pass-1 call, no change. ''Financial
+    Feasibility'' section highlighted. A dashed icon-path walks through the campaign''s
+    unit economics (Objective budget -> Revenue per subscriber -> Churn & Average
+    Tenure -> Lifetime Value -> Break-even Conversions), followed by a marketing-budget
+    distribution table with channel-level rationale and a Strategic Insights column
+    closing on a boxed ''Bottom Line''. Multi-year-equivalent (6-year LTV) revenue/cost
+    math, budget allocation, and ROI framing -- textbook financial-projection.'
+  original_candidate_slug: candidate:campaign-tagline-strip
+sections:
+- section_id: sec-logo-airtel
+  section_name: Airtel corner logo
+  section_archetype: logo-strip
+  parent_slide_archetype: financial-projection
+  relative_position: top-band, far-left corner
+  section_purpose: Persistent brand identification chrome
+  expected_content_type: single company logo mark + wordmark
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-logo-competition
+  section_name: Campus and competition logo lockup
+  section_archetype: logo-strip
+  parent_slide_archetype: financial-projection
+  relative_position: top-band, far-right corner
+  section_purpose: Identify the host campus and case competition
+  expected_content_type: IIM Lucknow crest + iCreate 2025 lightbulb mark, side by
+    side
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-slide-title
+  section_name: Slide headline
+  section_archetype: slide-title
+  parent_slide_archetype: financial-projection
+  relative_position: top-band, center-left
+  section_purpose: 'State the slide''s claim: strategic budget allocation maximizes
+    ROI for youth postpaid growth'
+  expected_content_type: one bold black headline sentence
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-deck-nav
+  section_name: Deck section navigation strip
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: financial-projection
+  relative_position: nav-band, directly under the header
+  section_purpose: Show deck structure and highlight the final section (Financial
+    Feasibility)
+  expected_content_type: row of 8 chevron labels, current one filled dark maroon
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-value-chain-path
+  section_name: Unit-economics icon path
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: financial-projection
+  relative_position: body-top, full width band
+  section_purpose: Walk the audience through the ROI logic step by step, from budget
+    objective to break-even user count
+  expected_content_type: 5 icon-labeled stops (mountain-climber/objective, coin-stack/revenue,
+    bar-chart/churn-tenure, tree/LTV, gate/break-even) connected by a dashed path,
+    each stop paired with a small boxed stat callout (budget figures, ARPU math, churn/tenure
+    math, LTV total, break-even user counts)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Functions as a hybrid framework-diagram/stat-cluster: the dashed ''journey path''
+    plus custom pictograms is the organizing device, but each stop''s payload is a
+    stat-cluster-style number block.'
+- section_id: sec-budget-table
+  section_name: Marketing budget distribution table
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: financial-projection
+  relative_position: body-bottom-left
+  section_purpose: Show how the postpaid marketing budget is allocated across channels
+    and justify each allocation
+  expected_content_type: 4-row + total table with columns Channel/Stream, Allocation
+    (₹cr), % of Budget, and a Why rationale column
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-strategic-insights
+  section_name: Strategic insights and bottom line
+  section_archetype: executive-takeaway
+  parent_slide_archetype: financial-projection
+  relative_position: body-bottom-right
+  section_purpose: Translate the unit-economics math into a plain-language, decision-ready
+    conclusion
+  expected_content_type: 3 short insight statements in pale-pink boxes plus a grey
+    boxed 'Bottom Line' paragraph summarizing the required incremental users and campaign
+    feasibility
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-footer-tagline
+  section_name: Campaign hashtag footer band
+  section_archetype: candidate:tagline-strip
+  parent_slide_archetype: financial-projection
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent campaign-branding chrome closing every slide
+  expected_content_type: full-width red/maroon marbled-gradient band with a right-aligned
+    white hashtag (#BeLimitless)
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  _orig: {}
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: Airtel logo far-left, title left-center, campus/competition
+    logos far-right. nav-band: 8-chevron strip, ''Financial Feasibility'' filled dark
+    maroon. body-top: full-width dashed icon path with 5 labeled stat stops. body-bottom-left:
+    marketing-budget distribution table. body-bottom-right: strategic-insights column
+    with a boxed bottom-line conclusion. bottom-strip: red marbled #BeLimitless band.'
+  reading_flow: title and nav across the top, then left-to-right along the dashed
+    icon path (objective -> revenue -> churn/tenure -> LTV -> break-even), dropping
+    down to the budget table on the lower-left and the strategic-insights/bottom-line
+    column on the lower-right, which closes the argument.
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#ED1C24'
+    name: Airtel red
+    usage: logo mark, objective/LTV stat-box fills
+  - hex: '#7A2530'
+    name: deep maroon
+    usage: table header row, active nav chevron
+  - hex: '#FBE3DF'
+    name: pale pink
+    usage: table row fills, strategic-insight boxes, inactive nav chevrons
+  - hex: '#E6E6E6'
+    name: neutral grey
+    usage: churn/tenure note background, bottom-line conclusion box
+  - hex: '#231F20'
+    name: near-black charcoal
+    usage: body text, headline, icon line-art
+  typography:
+    family: sans-serif (consistent corporate sans used deck-wide)
+    weight_contrast: bold labels on each icon-path stop; bold red/black figures for
+      key numbers (₹1,562, ₹9,372, 0.15 million); plain-weight supporting math lines;
+      bold 'Bottom Line' lead-in
+    notes: currency figures consistently use the ₹ symbol with comma-separated thousands,
+      matching Indian financial-reporting convention seen elsewhere in the deck
+  spacing_rhythm: even horizontal spacing of the 5 icon-path stops across the full
+    slide width; two-column bottom band (table left, insights right) roughly evenly
+    split
+  icon_style: custom black line-art pictograms unique to this slide (mountain climber,
+    coin stack, bar chart, tree, gate/arch) -- distinct from the plain-arrow/person-silhouette
+    icon vocabulary used elsewhere in the deck
+  chart_treatments: no bar/line/pie chart; the dashed icon-path is a metaphorical
+    value-chain/journey device, and the budget breakdown is a plain data table rather
+    than a chart
+candidate_block_schemas:
+- Dashed icon-path with 5 labeled stat stops -- a distinctive step-by-step unit-economics
+  narrative device, likely unique to this financial-feasibility slide type.
+- Rationale-annotated allocation table (Channel/Allocation/%/Why), reusable wherever
+  a budget or resource split needs justification.
+- Grey-boxed 'Bottom Line' conclusion callout, closing a data-heavy argument in plain
+  language.
+family_hints:
+- The custom pictogram set on this slide (climber/coins/chart/tree/gate) is unique
+  to the deck and does not reuse the plain arrow/silhouette icon vocabulary from p006-009
+  -- worth flagging as a one-off icon family rather than a deck-wide token.
+- 'Corner-logo and #BeLimitless footer chrome match all preceding slides exactly.'
+quality_flags: []

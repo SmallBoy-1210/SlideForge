@@ -1,0 +1,158 @@
+observation_id: obs.strategy-sunpharma.p002
+source_id: src.strategy-sunpharma
+page: 2
+slide_archetype: executive-summary
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: full-width claim title ''Executive Summary
+    | How Sun Pharma''''s Bloom Redefines Healthcare Trust'', six dashed-border zones
+    (Problem Statement, Company Overview, Primary & Secondary Research Insights,
+    Our Core Idea, Financial Feasibility, Implementation Plan) condensing the whole
+    deck argument in one very dense grid. No disagreement with pass-1.'
+sections:
+- section_id: sec-title
+  section_name: 'Executive summary claim title'
+  section_archetype: key-message-banner
+  parent_slide_archetype: executive-summary
+  relative_position: 'top-band, full-width'
+  section_purpose: 'State the slide''s single takeaway: Bloom redefines healthcare trust for Sun Pharma.'
+  expected_content_type: 'kicker (''Executive Summary'') + one-sentence claim headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Two-tone treatment: neutral kicker in brown, claim clause in accent orange, both bold — a full sentence with a so-what, correctly a key-message-banner rather than a plain topic label.'
+- section_id: sec-problem-statement
+  section_name: 'Problem statement'
+  section_archetype: evidence-block
+  parent_slide_archetype: executive-summary
+  relative_position: 'left-column, upper'
+  section_purpose: 'Ground the exec summary in the market problem: trust gap, low health literacy, high doctor-patient ratio.'
+  expected_content_type: 'bulleted prose with bolded key terms and figures (32% adherence, 1:1500 ratio), sub-bulleted research approach list'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Header is a solid-fill orange bar with centered bold white text, matching the section-header-chip convention repeated across every zone on this slide.'
+- section_id: sec-company-overview
+  section_name: 'Company overview KPIs'
+  section_archetype: stat-cluster
+  parent_slide_archetype: executive-summary
+  relative_position: 'left-column, middle'
+  section_purpose: 'Establish Sun Pharma''s financial baseline (revenue, margins, ROE) as context.'
+  expected_content_type: 'icon + label + value rows: Revenue, Gross Margin, Net Profit Margin, ROE'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Each row pairs a small flat/duotone icon with a bold metric label and value, left-aligned, consistent vertical rhythm — the icon-label-list grammar applied to KPI data rather than category enumeration.'
+- section_id: sec-stat-trio
+  section_name: 'Headline R&D stat trio'
+  section_archetype: stat-cluster
+  parent_slide_archetype: executive-summary
+  relative_position: 'left-column, lower'
+  section_purpose: 'Show scale of R&D commitment as oversized headline figures.'
+  expected_content_type: '3 oversized numerals (6.2%, Rs.300+ Billion, 2,900+) each with a short caption'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'No ring/circle outline around the numerals (plain oversized bold text) — distinct from the ring-badge treatment used elsewhere in the corpus; blk.stat-ring-badge.001 rejected here for lack of a ring.'
+- section_id: sec-research-insights
+  section_name: 'Primary and secondary research insights'
+  section_archetype: evidence-block
+  parent_slide_archetype: executive-summary
+  relative_position: 'center-column, upper'
+  section_purpose: 'Back the core idea with cited research findings (sample sizes, regression fit, market sizing).'
+  expected_content_type: '5 icon + bold-lead-in + sentence rows in dashed-border pills, citing n=206, R2=0.78, market CAGR figures'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Reclassified from pass-1 ''insight-card'' to evidence-block: content is citation-style research data (n-sizes, R-squared, market CAGR) backing a claim, not self-contained parallel insight cards — corrected as pass1-content-mismatch-corrected.'
+  - 'Each row individually dashed-bordered, consistent icon size and left alignment — matches blk.icon-label-list.001 anatomy exactly.'
+- section_id: sec-core-idea
+  section_name: 'Our core idea (3 pillars)'
+  section_archetype: insight-card
+  parent_slide_archetype: executive-summary
+  relative_position: 'right-column, upper'
+  section_purpose: 'Preview the three-part solution concept (Bloom app, R&D shift, B2B partnerships) at headline level.'
+  expected_content_type: '3 numbered self-contained blocks, each with a bold heading and a short paragraph with inline-bold emphasis'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Reclassified from pass-1 ''supporting-rationale'' to insight-card: three parallel numbered blocks with bold headings and inline-bold body lines, matching insight-card anatomy (blk.insight-card.001) more closely than a reason list — corrected as pass1-content-mismatch-corrected. No border/card outline visible (borderless variant), so blk.insight-card.001 is a partial match only, not linked.'
+- section_id: sec-financial-chart
+  section_name: 'Financial feasibility donut'
+  section_archetype: chart-zone
+  parent_slide_archetype: executive-summary
+  relative_position: 'center-column, lower-left'
+  section_purpose: 'Show EBIT contribution split by business line (DTx, FMCH, HCP & Others, Product Expansion).'
+  expected_content_type: 'donut chart, 4 segments, center label ''EBIT'', percentage labels with color-coded legend'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.stat-ring-badge.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Matches the ''donut with center total callout'' variant explicitly noted on blk.stat-ring-badge.001 — center word ''EBIT'' functions as the ring badge''s value slot even though the ring itself carries proportional chart data rather than a single figure.'
+- section_id: sec-financial-text
+  section_name: 'Financial feasibility supporting figures'
+  section_archetype: evidence-block
+  parent_slide_archetype: executive-summary
+  relative_position: 'center-column, lower-right'
+  section_purpose: 'State the capex ask and projected 3-year return alongside the EBIT donut.'
+  expected_content_type: '2 bullet points with currency figures (Capex Rs.225 Cr; Rs.787 Cr revenue / Rs.232 Cr EBIT in 3 years)'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-implementation-plan
+  section_name: 'Implementation plan phases'
+  section_archetype: phase-row
+  parent_slide_archetype: executive-summary
+  relative_position: 'right-column, lower'
+  section_purpose: 'Sequence the rollout into short/medium/long-term phases.'
+  expected_content_type: '3 numbered teardrop/pin markers, each with a phase name and short description, over a faint arrow watermark'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Teardrop/map-pin-shaped numbered badges (1/2/3) increasing in fill saturation left-to-right — no geographic base map or legend present, so blk.pin-marker-map.001 is rejected as a match despite the pin shape; this is a phase-sequence marker, not a spatial device.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: full-width claim title; below, 3 dashed-border columns each split top/bottom — left: Problem Statement / Company Overview / stat trio; center: Primary & Secondary Research Insights / Financial Feasibility (donut + text); right: Our Core Idea / Implementation Plan (teardrop pins)'
+  reading_flow: 'title first, then left-to-right, top-to-bottom across the 3-column x 2-row grid'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#C1652C (header chip / accent orange)'
+  - '#F7DDC8 (light peach panel fills)'
+  - '#6B5642 (kicker/body ink)'
+  font_tendencies: 'bold sans-serif for headers and chip labels; regular sans-serif body with inline-bold emphasis on key figures; no serif'
+  spacing_rhythm: 'dashed-border rectangles delineate every zone; consistent thin-line dotted dividers between the 3 main columns'
+  icon_style: 'small flat/duotone multi-color icons (magnifier+book, person silhouette, gear+brain, document, compass) — denotative, one per research-insight and company-overview row'
+  chart_treatments: 'single donut chart with center text label and color-coded percentage segments; no axes elsewhere on this slide'
+candidate_block_schemas:
+- 'Teardrop/map-pin numbered phase markers (1/2/3) over a faint diagonal arrow watermark, used for a 3-phase implementation timeline — distinct from pin-marker-map (no geography/legend) and from chevron-nav-strip (no top-band wayfinding); not yet linkable to an existing block.'
+family_hints:
+- 'warm terracotta/peach palette consistent with p001'
+- 'dashed-border zone containers throughout a dense multi-column grid'
+- 'solid-fill orange header-chip bars label every zone (blk.section-header-chip.001), a strong recurring convention'
+- 'donut-with-center-label chart treatment reused for financial data'
+quality_flags:
+- pass1-content-mismatch-corrected

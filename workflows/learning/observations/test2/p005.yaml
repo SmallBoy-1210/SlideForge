@@ -1,0 +1,91 @@
+observation_id: obs.test2.p005
+source_id: src.test2
+page: 5
+slide_archetype: go-to-market
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: "Media plan with budget allocation (60/20/10% split), channel mix (display, social, video, Amazon), audience targeting strategy, creative approaches, and landing page CTAs. Confirmed against render: a phase-by-channel media plan matrix (Awareness/Consideration/Conversion rows x Channels/Targeting/Creatives/Landing-Page columns) with an explicit 60/20/10 budget split and geo split per phase -- textbook go-to-market structure."
+
+sections:
+  - section_id: sec-slide-title
+    section_name: "'Media Plan' label"
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-left
+    section_purpose: "Names the slide's content plainly, without an accompanying takeaway claim."
+    expected_content_type: "short bold black title, left-aligned, no banner"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Unlike other body slides in this deck, the title here is plain black text with no color treatment or centering -- a lighter-weight title style reserved for this planning-table slide."
+
+  - section_id: sec-phase-rail
+    section_name: "Awareness/Consideration/Conversion budget rail"
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: left-third
+    section_purpose: "Anchors the matrix rows to the 3 funnel phases and states each phase's budget share, date range, and geo split."
+    expected_content_type: "3 stacked colored rail cells (orange/blue/purple), each with phase name, date range, and budget % + geo-split text"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Same 3-phase funnel color coding (orange/blue/purple) as p006's funnel diagram, reinforcing a consistent phase palette across the deck."
+
+  - section_id: sec-plan-matrix
+    section_name: "Channels / Targeting / Creatives / Landing Page matrix"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: center
+    section_purpose: "Lays out the concrete tactical plan -- which channels, targeting logic, creative angles, and CTAs -- for each funnel phase."
+    expected_content_type: "4-column x 3-row matrix; each cell mixes channel/platform logos with bullet or prose detail"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Column headers are solid-fill colored boxes (orange/green/purple/blue) that don't match the row-phase colors, giving the matrix a 2-axis color system (columns = plan dimension, rail = funnel phase)."
+      - "Dashed horizontal rules separate the 3 phase rows within each column."
+
+  - section_id: sec-summary-note
+    section_name: "Equal-budget/optimize closing note"
+    section_archetype: next-step-callout
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-strip
+    section_purpose: "States the plan's starting assumption and signals it will be iterated based on performance data."
+    expected_content_type: "single-sentence rounded callout, bold key phrases"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Pale-green dashed-outline rounded rectangle spanning most of the slide width, bottom-anchored."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top-left: plain title. Left third: 3 stacked colored phase-rail cells. Center-right: 4-column x 3-row plan matrix aligned to the phase rail rows. Bottom: full-width pale-green closing note."
+  reading_flow: "title -> top-to-bottom down the phase rail -> left-to-right across the matrix columns for each phase row -> bottom closing note"
+  density: dense
+
+token_readings:
+  dominant_colors:
+    - "#F4A94C (orange Awareness phase)"
+    - "#5B9BD5 (blue Consideration phase)"
+    - "#8874C9 (purple Conversion phase)"
+    - "#70AD47 (green Targeting column header)"
+    - "#D9EAD3 (pale-green closing-note fill)"
+  fonts: "Plain bold black sans-serif title (no caps/color treatment, unlike other body slides); column headers in bold black/white on solid color fills; body cells in standard-weight sans-serif with bold spans for platform/tactic names."
+  spacing_rhythm: "Grid-aligned matrix with dashed row separators; phase-rail cells sized proportionally to budget weight (60/20/10 visually reflected in cell height)."
+  icon_style: "Brand platform logos (Google, Instagram, Facebook, YouTube, Amazon Advertising) used as literal channel icons within matrix cells, consistent with p003's channel treatment."
+  chart_treatments: "n/a (matrix/table, no charts)"
+
+candidate_block_schemas:
+  - "Colored phase-rail cell sized proportionally to its budget share (repeatable funnel-budget block)"
+  - "4-column tactical matrix row keyed to a funnel phase (repeatable go-to-market plan block)"
+  - "Pale rounded-rectangle closing/assumption note spanning full width"
+
+family_hints:
+  - "Same dense dashboard-infographic family as p002-p004 (flat color-coded headers, grid composition, brand-logo iconography)."
+  - "3-phase orange/blue/purple funnel color coding also appears on p006 -- likely a deck-wide funnel-phase palette convention worth capturing as a shared token."
+
+quality_flags: []

@@ -1,0 +1,68 @@
+observation_id: obs.strategy-ab-inbev.p013
+source_id: src.strategy-ab-inbev
+page: 13
+slide_archetype: appendix
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.98
+  rationale: 'Verified against render: explicitly labeled "APPENDIX (1/4): MARKETING COSTS ESTIMATION" with a dense 7-row backup table (medium, details, targeting approach, monthly cost formulae) and three total-cost summary callouts. Genuine dense backup detail, not a bare divider — `appendix` confirmed unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Identify this as backup page 1 of 4 and name its subject (marketing cost estimation).'
+    expected_content_type: 'short bold title text with page-of-set indicator'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: plain topic label with a (1/4) counter, no claim sentence — slide-title.'
+  - section_id: sec-marketing-cost-table
+    section_name: 'Marketing channel cost-estimation table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'left-five-sixths (full-height)'
+    section_purpose: 'Detail the monthly cost calculation for each marketing medium/channel, its targeting approach, and its cost formula.'
+    expected_content_type: 'table: 7 medium-category rows x 4 columns (medium, details, targeting approach, monthly cost formula)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Each row-group left cell is a mustard-yellow rounded box with a bold two-line label (category + tagline, e.g. "Google AdWords / Targeting customers") — a repeatable row-header micro-component distinct from the plain white/striped body cells.'
+      - 'Alternating peach/lavender row-group shading groups multi-line entries under one medium.'
+  - section_id: sec-total-cost-summary
+    section_name: 'Total cost summary callouts'
+    section_archetype: stat-cluster
+    parent_slide_archetype: appendix
+    relative_position: right-sixth
+    section_purpose: 'Roll up the detailed table into three headline totals: online, offline, and combined marketing cost.'
+    expected_content_type: '3 stacked dark maroon boxes, each a bold value + short label'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: red title bar; body left five-sixths: 7-row cost-breakdown table with mustard row-header cells; body right sixth: 3 stacked dark-maroon total-cost callout boxes'
+  reading_flow: 'top band, then top-to-bottom down the table rows, with the right-column totals read as a running summary alongside'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    title_red: '#C0272D'
+    row_header_mustard: '#F2A900'
+    table_header_black: '#1A1A1A'
+    header_text_gold: '#F2C744'
+    stripe_peach: '#F7DDC8'
+    stripe_lavender: '#D9D9F0'
+    callout_maroon: '#7A1F1F'
+  typography: 'Sans-serif; bold gold-on-black column headers; bold navy row-category labels; regular black body text; bold white text on maroon summary callouts.'
+  spacing_rhythm: 'Uniform 4-column table grid with row-group shading bands; 3 stacked callout boxes at fixed right-column width, generously spaced vertically.'
+  icon_style: 'None — pure table/callout page.'
+  chart_treatments: 'none — table and stat callouts only, no charts.'
+candidate_block_schemas:
+  - 'Mustard rounded-box row-header cell with a bold two-line (category + tagline) label, repeated 7x down the left column of the appendix table — a small recurring component worth tracking as a possible table-row-header block if it recurs on p014-p016.'
+family_hints:
+  - 'Same striped-row financial/cost table idiom flagged on p011 (bold header row, alternating tinted rows) reused here for a marketing-cost table — reinforces that this deck has one consistent "data table" family treatment across financials and appendix pages.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: top-band was tagged key-message-banner; corrected to slide-title (topic label with page counter, no claim sentence)'

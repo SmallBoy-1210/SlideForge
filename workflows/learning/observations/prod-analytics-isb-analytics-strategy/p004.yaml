@@ -1,0 +1,97 @@
+observation_id: 'obs.prod-analytics-isb-analytics-strategy.p004'
+source_id: 'src.prod-analytics-isb-analytics-strategy'
+page: 4
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.74
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'go-to-market'
+  rationale: 'Pass-1 scored this 0.68 (go-to-market primary / implementation secondary) and flagged it for resolution. Re-verified against render p004.png: the slide has three co-equal rows -- (1) a 5-stage chevron ''Referral Networks'' flow, (2) a two-panel ''Ensuring Scalability'' + ''Improving Accuracy'' block describing how the social-listening methodology is engineered to scale and stay accurate (tooling: Spark/Hadoop, AutoML, BioBERT, precision/recall monitoring -- operational/technical execution detail, not market channels), and (3) a 6-column ''Delivering the Impact'' block of engagement channels. Rows 1-2 are explicitly about how the previously-introduced solution gets executed and scaled (phases, tooling, monitoring), which matches implementation''s core signal (''how the recommendation gets executed... phases, workstreams'') more directly than go-to-market''s (market entry/channel mix, typically phase-row/framework-diagram-zone/stat-cluster). Row 3''s channel list is real go-to-market content but represents only the last third of the slide and is framed as the final execution phase, not the slide''s organizing purpose. Reclassifying primary to implementation with go-to-market as a clear secondary resolves the sub-0.70 flag without treating this as an unresolvable hybrid.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Title banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide''s three execution thrusts (networks, accuracy, impact) as a full-width banner headline.'
+    expected_content_type: 'italic bold headline on a solid navy full-width band'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same full-width navy banner treatment as pp002-003, confirming the deck-wide title convention.'
+  - section_id: 'sec-referral-network-flow'
+    section_name: 'Referral network mapping chevron'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-band, full width'
+    section_purpose: 'Sequences the five execution steps for mapping and activating physician referral networks.'
+    expected_content_type: 'icon + colour-coded chevron label + short paragraph, x5, chained left-to-right'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 5 (Map Physician Interactions, Identify Key Influencers, Track Referral Chains, Extract Affiliation Data, Strategic Engagement); each chevron is a distinct gradient colour (orange to magenta) rather than a single uniform colour, a stronger colour-coding treatment than deck A''s uniform-blue chevrons.'
+  - section_id: 'sec-scalability-methodology'
+    section_name: 'Scalability methodology panel'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'middle-band, left-half'
+    section_purpose: 'Explains how the social-listening methodology is engineered to scale technically (tooling, automation, known scaling challenges).'
+    expected_content_type: 'three labeled sub-paragraphs (Scalable Data Collection, Automating Analysis, Challenges in Scaling) with embedded tool logos (Apache Spark, Hadoop) and a small decorative 3D-block icon'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Embedded Spark/Hadoop logos are minor supporting elements attached to this section rather than a separate logo-strip, per the taxonomy rule that decorative/supporting marks attach to the nearest section.'
+  - section_id: 'sec-accuracy-methodology'
+    section_name: 'Accuracy improvement panel'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'middle-band, right-half'
+    section_purpose: 'Explains how model accuracy and bias are managed and monitored over time.'
+    expected_content_type: 'four labeled sub-paragraphs (Improving Accuracy in Medical Language, Reducing Bias, Continuous Model Training, Tracking Accuracy) with a decorative rainbow-arc progress graphic'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same supporting-rationale archetype as sec-scalability-methodology; the two panels form a matched pair (methodology / accuracy) under separate navy sub-headers within one visual row.'
+  - section_id: 'sec-delivering-impact'
+    section_name: 'Delivering the impact channel columns'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Lists six parallel engagement/delivery channels as the final execution phase, each with a strategy, method, and differentiator.'
+    expected_content_type: 'column header + Strategy/How/Unique-Edge sub-fields, x6'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 (Tailored Content, Influencer Engagement, Educational Content, Physician Referral Network, Gamified Learning Tools, Invite-Only ''Futures Lab''); structured as parallel alternative channels rather than sequential phases, so option-column fits better than phase-row despite the row''s execution framing.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: full-width navy title banner. Upper third: solid-bordered ''Referral Networks'' panel with a 5-stage colour-gradient chevron row. Middle third splits into two solid-bordered panels: left ''Ensuring the Scalability...'' (3 sub-paragraphs + tool logos + 3D icon), right ''Improving Accuracy'' (4 sub-paragraphs + rainbow-arc icon). Bottom third: solid-bordered ''Delivering the Impact'' panel with 6 equal-width light-blue-headed columns.'
+  reading_flow: 'top banner, then the 5-stage chevron row left-to-right, then the two middle panels left-to-right (scalability, then accuracy), then the six impact-delivery columns left-to-right at the bottom.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'navy #17335C (title banner, sub-panel headers)'
+    - 'gradient orange-to-magenta #E8792E to #A6247A (chevron row)'
+    - 'light blue #CFE2F3 (impact-column headers)'
+    - 'light gray #F2F2F2 (panel backgrounds)'
+    - 'multi-colour brand logos (Apache Spark orange/gray, Hadoop yellow) embedded in the scalability panel'
+  font_tendencies: 'bold italic for the title banner and panel sub-headers; bold sans-serif for chevron stage names and column headers; regular-weight sans-serif body text, with selective bold spans on key terms (a distinctive emphasis pattern also seen on p002).'
+  spacing_rhythm: 'three stacked full-width panels of roughly equal height, each internally organized as a row of equal-width sub-units (5 chevrons / 2 method panels / 6 impact columns) -- a clean tripartite vertical rhythm despite very-dense content.'
+  icon_style: 'circular solid-colour icon badges above each chevron stage (network graph, star, radiating nodes, ID card, phone); decorative but non-data-bearing rainbow-arc and 3D-block graphics in the middle panels.'
+  chart_treatment: 'not applicable -- no charts; the rainbow-arc and 3D-block graphics are decorative process icons, not plotted data.'
+candidate_block_schemas:
+  - 'colour-gradient chevron row: icon badge + gradient-fill chevron label + paragraph, chained left-to-right, each chevron a distinct hue along a gradient.'
+  - 'paired methodology panel: two side-by-side sub-headed panels (e.g., scalability / accuracy), each with several labeled paragraph blocks and an optional embedded tool logo or decorative icon.'
+  - 'Strategy/How/Unique-Edge option column: column header + three consistently labeled sub-fields, repeated across N parallel channel/option columns.'
+family_hints:
+  - 'Colour-gradient chevrons (vs. deck A''s uniform-blue chevrons) suggest this deck uses colour progression to signal process sequence rather than a single accent hue.'
+  - 'Bold-span emphasis within body paragraphs (key terms bolded inline) recurs from p002''s Objective/Problems text -- a consistent copy-editing convention for this deck.'
+  - 'Three-stacked-full-width-panel structure (vs. deck A''s multi-column dashed grid) is this deck''s preferred layout for very-dense implementation content.'
+quality_flags:
+  - 'dense-information'
+  - 'pass1-content-mismatch-corrected: primary/secondary archetype swapped from go-to-market/implementation to implementation/go-to-market on pass-2, resolving the sub-0.70 pass-1 flag (see classification.rationale for the full argument).'

@@ -1,0 +1,86 @@
+observation_id: obs.strategy-lodha.p014
+source_id: src.strategy-lodha
+page: 14
+slide_archetype: timeline
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Year 1 Content Calendar (2024-2025) showing a chronological timeline
+    of campaigns and activities mapped to months (OCT through SEP). Timeline displays
+    Important Days (marked in burgundy), Campaign Ideas, and Ongoing activities.
+    Clear date-based layout with month bands at bottom. Render-verified by Sonnet
+    pass-2: no disagreement -- this is a pure chronological calendar with no strategic
+    phasing or horizon structure, correctly timeline rather than roadmap.'
+sections:
+  - section_id: sec-title
+    section_name: 'Year 1 Content Calendar title'
+    section_archetype: slide-title
+    parent_slide_archetype: timeline
+    relative_position: 'top-left'
+    section_purpose: 'Name the calendar and its date range.'
+    expected_content_type: 'short title with year range'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: timeline
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with GTM STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-legend
+    section_name: 'Calendar legend'
+    section_archetype: candidate:legend-key
+    parent_slide_archetype: timeline
+    relative_position: 'top-right'
+    section_purpose: 'Explain the 3 color/style codes used for calendar entries.'
+    expected_content_type: '3 color-swatch + label pairs'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-main-timeline
+    section_name: 'Month-by-month campaign calendar'
+    section_archetype: timeline-band
+    parent_slide_archetype: timeline
+    relative_position: 'center (full-body)'
+    section_purpose: 'Place every named campaign, important day, and event on its month, with a one-line description each.'
+    expected_content_type: '12-month horizontal axis with ~24 dated entries above/below it, each a bold label + italic 1-line description'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Entries alternate above and below the day-ruler on the left margin, color-coded burgundy (important days) vs. gray (campaign ideas) vs. tan (ongoing).'
+  - section_id: sec-recurring-band
+    section_name: 'Weekly/Monthly recurring initiatives'
+    section_archetype: timeline-band
+    parent_slide_archetype: timeline
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Call out the always-on weekly and monthly programs that run underneath the dated campaign calendar.'
+    expected_content_type: '2 tan full-width bands, each one sentence'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip and title. A vertical day-of-month ruler (02-31) runs down the far left; a horizontal month axis (OCT-SEP) runs along the bottom. ~24 campaign/event entries are scattered across the canvas at their corresponding month position, color-coded by type. Two full-width tan bands at the very bottom call out weekly and monthly recurring programs. Legend in the top-right corner.'
+  reading_flow: 'Left-to-right across months (Oct through Sep), scanning entries at each column; recurring-program bands read last as a coda.'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#8B2E2E burgundy important-day labels', '#5A5A5A gray campaign-idea labels', '#D6CBB0 tan ongoing-activity band fill', '#1A1A1A charcoal axis labels']
+  fonts: 'Bold sans-serif for entry names; italic regular sans-serif for one-line descriptions -- consistent name/description pairing throughout.'
+  spacing_rhythm: 'Irregular scatter-plot placement of entries timed to their month column, not a even grid -- density varies noticeably by month.'
+  icon_style: 'None -- pure typographic timeline.'
+  chart_treatments: 'n/a (no charts; this is the timeline device itself)'
+candidate_block_schemas:
+  - 'Scatter-style content-calendar timeline (day-ruler + month-axis + color-coded floating entries) -- does not match any existing corpus block; candidate new "content-calendar-timeline" block if corroborated by other marketing decks.'
+family_hints: []
+quality_flags: []

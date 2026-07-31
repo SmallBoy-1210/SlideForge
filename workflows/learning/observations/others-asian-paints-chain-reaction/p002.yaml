@@ -1,0 +1,91 @@
+observation_id: 'obs.others-asian-paints-chain-reaction.p002'
+source_id: 'src.others-asian-paints-chain-reaction'
+page: 2
+slide_archetype: 'comparison'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'recommendation'
+  rationale: 'Primary purpose is side-by-side evaluation of Existing vs Proposed replenishment strategy. Secondary archetype is recommendation because the proposed model is advocated. Clear criterion-row structure with supporting rationale for each row, confirmed against the render.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-band (left-aligned)'
+    section_purpose: 'Names the topic: transformation of the replenishment strategy from the existing model to a proposed VMI-based model.'
+    expected_content_type: 'short all-caps title phrase'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-right corner'
+    section_purpose: 'Displays the sponsoring brand and competition identity, present on every page of the deck.'
+    expected_content_type: 'two-part logo lockup'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-replenishment-comparison-table'
+    section_name: 'Existing vs Proposed Criterion Table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'center (left two-thirds, 3-column row layout: criterion label, Existing, Proposed)'
+    section_purpose: 'Cuts across four supply-chain criteria (project delivery, replenishment rate, vendor managed inventory, stock balance run), contrasting current practice against the proposed VMI-based model.'
+    expected_content_type: '4 criterion-label cells each paired with an Existing paragraph and a Proposed paragraph'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Criterion labels sit in shaded blue cards down the left edge; Existing/Proposed columns are separated by a thin vertical rule under column headers.'
+      - 'Pass-1 read the Existing and Proposed columns as two separate option-column sections; re-examination shows a single criterion-row matrix with shared row labels on the left, which is the section_archetype correction recorded here.'
+  - section_id: 'sec-vmi-hierarchy-diagram'
+    section_name: 'Proposed VMI Distribution Hierarchy'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Visualizes the proposed VMI distribution hierarchy (Factory to Depot to two Distributors to Dealers) with a stock-balancing feedback loop between distributors.'
+    expected_content_type: 'labeled hierarchy boxes connected by thick directional arrows, plus a small illustrative stock-room photo/graphic'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Includes an illustrative graphic (warehouse worker, ''Excess stock'' tag) reinforcing the stock-balancing concept; this is decorative rather than data-bearing.'
+  - section_id: 'sec-source-footnote'
+    section_name: 'Source Footnote'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Cites the two sources used for the Existing-model figures.'
+    expected_content_type: 'single small plain source line'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Entirely omitted from the pass-1 coarse_sections; added during extraction.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title (left) plus logo (right) | body: left two-thirds is a 4-row Existing-vs-Proposed criterion matrix with a shaded label column; right third is the VMI hierarchy diagram plus stock-balancing loop plus illustration | bottom-strip: source footnote'
+  reading_flow: 'title, then left-to-right across each criterion row (label, Existing, Proposed) top-to-bottom, then the right-side hierarchy diagram top-to-bottom, then the footnote'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 background gradient'
+    - '#000000 body and headers'
+    - '#D9E1F2 light blue-lavender row-label cards'
+    - '#E2EFDA light green VMI diagram boxes'
+    - 'dark navy blue thick arrows in the hierarchy diagram'
+  fonts: 'bold black headers for column titles (Existing/Proposed) centered above a thin rule; body text dense paragraph fill within columns; row labels bold on blue cards'
+  spacing: 'tight paragraph text within columns; consistent card padding for row labels'
+  icon_style: 'none within the matrix; hierarchy diagram uses plain text boxes with arrows rather than icons; one photographic/illustrative graphic in the bottom-right of the diagram zone'
+  chart_treatments: 'no charts; comparison delivered via matrix table and a hierarchy/org-style diagram'
+candidate_block_schemas:
+  - 'shaded-label-column plus two-value-column comparison row (criterion card, Existing paragraph, Proposed paragraph), repeated 4x'
+  - 'vertical hierarchy diagram with fan-out arrows (1 node to 2 nodes to 4 nodes) plus a labeled feedback loop'
+family_hints:
+  - 'green-fill boxes used specifically for proposed/target-state diagram elements (also seen p004, p005 step chevrons)'
+  - 'light-blue shaded cards for row/criterion labels recur across tabular slides (also p001 problem boxes, p003)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

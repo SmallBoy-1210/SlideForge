@@ -1,0 +1,74 @@
+observation_id: obs.others-renew-2.p001
+source_id: src.others-renew-2
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render p001.png. Deck opener: full-bleed forest-green
+    background, ReNew corporate wordmark (top-left) plus ''Re-lead | 7.0'' competition
+    lockup with ''LEADERS OF TOMORROW'' kicker, team/institution attribution (''TEAM
+    ZODIAC, IIM LUCKNOW''), tagline (''Decarbonizing the future''), and a full-height
+    white-on-green eco-icon collage hero graphic. Sparse content, no argument or
+    data - textbook title archetype.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Brand/competition display title + tagline'
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: 'left-half, vertically centered'
+  section_purpose: 'Establish the deck''s competition identity, team, and thematic tagline before any content.'
+  expected_content_type: 'brand wordmark + competition name/version + short tagline sentence'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.split-band-bookend.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Two stacked logos (ReNew corporate + Re-lead 7.0 competition) function as one lockup, not an opposite-corner dual-logo pair - geometry does not match blk.dual-logo-header.001, so that block is not linked here.'
+- section_id: sec-team-attribution
+  section_name: 'Team and institution credit line'
+  section_archetype: team-attribution
+  parent_slide_archetype: title
+  relative_position: middle-left
+  section_purpose: 'Identify the presenting team and academic institution.'
+  expected_content_type: 'plain bold text: team name + institution name, no portraits'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'No portraits present - confirms team-attribution over persona-card per taxonomy distinction.'
+- section_id: sec-hero-visual
+  section_name: 'Decarbonization icon collage'
+  section_archetype: hero-visual
+  parent_slide_archetype: title
+  relative_position: right-half
+  section_purpose: 'Set a sustainability/decarbonization tone decoratively without carrying data.'
+  expected_content_type: 'large circular emblem (ReNew leaf mark) ringed by white silhouette pictograms: factory emissions, solar panel, wind turbine, houses, trees'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.split-band-bookend.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Identical hero graphic is reused verbatim on p012 (appendix divider), confirming the split-band-bookend "one master template, multiple bookend uses" pattern.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed forest-green canvas; left half stacked text (logos, team line, tagline); right half a large circular hero icon collage; thin lime-green footer band with page number.'
+  reading_flow: 'Top-to-bottom down the left column, then across to the hero graphic on the right.'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - full slide background)'
+  - '#8cc63f (lime-green accent - footer band, hero ring, tagline-adjacent text)'
+  - '#ffffff (white wordmarks, hero silhouette icons, rule line)'
+  font_tendencies: 'Bold sans-serif wordmark and headline lettering; lighter-weight sans for the tagline; no serif anywhere.'
+  spacing_rhythm: 'Generous whitespace typical of a bookend slide - no grid, no borders, single thin white rule beneath the tagline.'
+  icon_style: 'White silhouette pictogram collage (flat, single-color) arranged radially around a circular brand emblem.'
+  chart_treatments: 'None - decorative only.'
+candidate_block_schemas:
+- 'Two-tier logo lockup (corporate wordmark stacked above competition wordmark + kicker) distinct from the opposite-corner dual-logo convention seen elsewhere in the corpus.'
+family_hints:
+- 'Forest-green + lime-green two-tone brand palette carried through the whole deck (header bars use the dark green, footer/accent uses the lime green).'
+- 'Split-band-bookend template reused verbatim between title (p001) and appendix divider (p012) - only the display text changes, matching the block''s core replication rule.'
+quality_flags: []

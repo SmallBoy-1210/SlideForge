@@ -1,0 +1,87 @@
+observation_id: obs.test2.p011
+source_id: src.test2
+page: 11
+slide_archetype: appendix
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: "Appendix backup detail showing survey reach calculation (137.3M Facebook reach), respondent brand preferences with location preferences for air purifier placement. Confirmed against render, though the actual content differs from pass-1's coarse guess: it is 3 raw Facebook Ads Manager UI screenshots (campaign setup, targeting, audience-size gauge) annotated with a callout circling the reach figure, plus two word-cloud graphics below -- unpolished, tool-screenshot-driven backup evidence typical of an appendix page."
+
+sections:
+  - section_id: sec-appendix-tag
+    section_name: "'Appendix' section badge"
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: "Marks this slide's position within the deck's backup/appendix section; no separate slide-title accompanies it on this page."
+    expected_content_type: "small dashed-outline rounded rectangle, bold navy 'Appendix' label"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-platform-screenshots
+    section_name: "Facebook Ads Manager setup screenshots"
+    section_archetype: product-mockup
+    parent_slide_archetype: appendix
+    relative_position: top-two-thirds
+    section_purpose: "Documents, via literal tool screenshots, exactly how the audience/reach estimate was produced -- proving the methodology behind the 137M reach figure cited elsewhere in the deck."
+    expected_content_type: "3 side-by-side browser/app UI screenshots (campaign objective picker, campaign list, detailed-targeting + audience-definition panel)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Real UI chrome (Facebook Ads Manager navigation, buttons, form fields) is visible and unedited -- this is a screen-capture, not a stylized mockup frame."
+      - "A red circle + leader line annotation on the rightmost screenshot calls out the 'Potential reach: 137,300,000 people' gauge reading."
+
+  - section_id: sec-reach-stat
+    section_name: "137.3M Reach callout"
+    section_archetype: stat-cluster
+    parent_slide_archetype: appendix
+    relative_position: right-of-screenshots
+    section_purpose: "Restates the key reach figure in large legible type since it is illegible at screenshot scale."
+    expected_content_type: "single bold oversized number + label, plus a short explanatory sentence underneath the screenshot row"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Directly tied to the red annotation circle on the screenshot above it via a connecting leader line -- functions as an annotation-layer callout promoted to full stat-cluster size for legibility."
+
+  - section_id: sec-word-clouds
+    section_name: "Brand-usage and preferred-location word clouds"
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: bottom-band
+    section_purpose: "Visualizes open-text survey responses about competitor brands currently used and locations where an air purifier would be used beyond the home."
+    expected_content_type: "2 word-cloud graphics (teal-scale typography, size-weighted by frequency) each with a short caption sentence to its left"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Word size/weight encodes response frequency (e.g. 'philip'/'dyson' dominate the brand cloud, 'home'/'mall' dominate the location cloud) -- a non-standard chart type worth noting for chart_treatments."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top-left: Appendix badge (no title). Top two-thirds: 3 UI screenshots left-to-right + reach-callout text at right edge with annotation line. Bottom third: 2 word-cloud graphics with captions."
+  reading_flow: "appendix badge -> left-to-right across the 3 screenshots -> annotation circle/line to the 137.3M reach callout -> bottom-band word clouds"
+  density: moderate
+
+token_readings:
+  dominant_colors:
+    - "#1B3A6B (navy badge text)"
+    - "#FFFFFF/#F5F5F5 (screenshot UI chrome, deck-neutral)"
+    - "#CC0000 (red annotation circle/line)"
+    - "#1BADA6 (teal-scale word-cloud typography)"
+  fonts: "No deck display typography in the screenshots themselves (native UI font); deck's standard sans-serif used only for the caption sentences and reach-callout number."
+  spacing_rhythm: "Loose -- large screenshot images with generous surrounding whitespace, word clouds have significant empty space around the weighted words."
+  icon_style: "none beyond native tool UI icons within the screenshots (not deck-authored)."
+  chart_treatments: "Word-cloud (frequency-weighted typography) used as an alternative to a bar chart for open-text survey responses -- notable non-chart data visualization choice."
+
+candidate_block_schemas:
+  - "Dashed-outline 'Appendix' badge (recurs p008-p014)"
+  - "Raw tool-UI screenshot with red circle+leader-line annotation pointing at a key figure"
+  - "Frequency-weighted word-cloud graphic with adjacent caption sentence"
+
+family_hints:
+  - "A third appendix sub-family alongside the evidence-gallery (p008-p009) and raw-table (p010) styles: 'tool-screenshot-with-annotation' -- distinguishing appendix content types may be useful when synthesizing the appendix archetype's section-composition stats."
+
+quality_flags: []

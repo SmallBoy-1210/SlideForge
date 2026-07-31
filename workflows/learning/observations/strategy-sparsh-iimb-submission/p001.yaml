@@ -1,0 +1,86 @@
+observation_id: 'obs.strategy-sparsh-iimb-submission.p001'
+source_id: 'src.strategy-sparsh-iimb-submission'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render-verified: textbook deck opener. Large two-line display title ''Vista / SPARSH'' top-left over a translucent white card, team name ''Team Mavericks / IIM Lucknow'' plus four member names stacked center-right, a full-bleed pastel illustration of figures helping each other climb blocks behind the card, and a single IIM Lucknow crest bottom-right. Sparse content, no body argument. Pass-1 classification and confidence confirmed; rationale re-worded only to record render evidence directly (candidate diagram/hero-position details were not visible from text alone).'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Deck display title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left'
+    section_purpose: 'States the solution/case name (''Vista SPARSH'') as the deck''s opening display title.'
+    expected_content_type: 'display title text, 2 stacked words, large bold scale'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Title sits inside a translucent white card overlay, not directly on the illustration background.'
+      - 'Two-tone blue (bold, mid-saturation) matches the deck''s structural accent color seen again in other pages'' banners.'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Team and institution credit'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-right'
+    section_purpose: 'Identifies the presenting team, its business school, and the four named members — plain-text attribution, no portraits.'
+    expected_content_type: 'team name + institution line (bold) followed by a 4-line member-name list (regular weight)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Team/institution line is bolder and slightly larger than the member-name list beneath it; both are right-of-center, vertically stacked with a visible gap between them.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Collaborative-ascent illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'full-bleed (background, center-weighted, bleeding to bottom edge)'
+    section_purpose: 'Sets an inclusive/upliftment tone via a flat-style illustration of figures helping one another climb ascending blocks — thematically primes the disability-access case topic without carrying data.'
+    expected_content_type: 'flat-illustration graphic, no text, muted pastel palette'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Illustration bleeds full-width behind the white title/text card and is intentionally low-contrast so foreground text stays legible.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Institution logo mark'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-right'
+    section_purpose: 'Anchors institutional branding (IIM Lucknow crest) in the fixed corner position used for deck chrome.'
+    expected_content_type: 'single circular institution logo image'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Single-institution logo only — no sponsor/competition wordmark visible on this page, so blk.dual-logo-header.001 does not apply here.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title text over white card; center-right (upper): team/institution line; center-right (lower): member-name list; full-bleed background: pastel illustration; bottom-right corner: institution logo'
+  reading_flow: 'top-left title first, then eye moves right to team/member credits, illustration read last as ambient tone, logo noticed only on a second pass'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - 'approx #4472C4 (medium blue) — title text'
+    - 'approx #DCE6F5 (pale blue-lavender) — full-page background wash'
+    - 'approx #FFFFFF at reduced opacity — text-card overlay'
+    - 'approx #F0C9A0 / #6E8FC7 / #7FAD86 (tan/blue/green) — illustration figure and prop colors'
+  fonts:
+    - 'sans-serif throughout (Calibri/Lato-like)'
+    - 'title: bold, large scale, no serif contrast'
+    - 'body/credits: regular weight, notably smaller than title, high size contrast between the two'
+  spacing_rhythm: 'generous whitespace; left block and right block separated by a wide empty center gutter'
+  icon_style: 'none on this page (illustration is scene-style, not iconographic)'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Full-bleed pastel hero illustration + translucent title card + right-aligned credits block — matches the anatomy of blk.split-band-bookend.001 (full-bleed background, large display title, credits, logo lockup) closely enough to link, though the background here is a scene illustration rather than a color/photo band.'
+family_hints:
+  - 'Cool blue/lavender palette with soft pastel illustration — gentler, less saturated than typical bold corporate-deck title slides.'
+  - 'Single-institution branding (no visible sponsor/competition mark on this page) — check later pages for whether a competition logo appears elsewhere.'
+quality_flags: []

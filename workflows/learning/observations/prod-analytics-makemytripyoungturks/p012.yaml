@@ -1,0 +1,73 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p012
+source_id: src.prod-analytics-makemytripyoungturks
+page: 12
+slide_archetype: process
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: ''Appendix-2'' workflow flowchart showing the proposed map-based travel experience mechanism across Pre-Booking/Booking/Post-Booking stages, with boxes color-coded by component reusability (custom-built/reusable/existing) and a legend. Shows input-to-output system logic. Archetype confirmed, no change; title needed a section-label correction and a legend section was added (see quality_flags).'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix workflow topic label'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'Names the workflow diagram shown without asserting a claim'
+    expected_content_type: 'single-line topic headline (''Appendix-2: Workflow for the Proposed Map-Based Travel Experience'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from key-message-banner: a plain topic label naming the diagram, not a claim.'
+  - section_id: sec-stage-headers
+    section_name: 'Journey-stage pill headers'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: 'top of body, 3 dashed-outline pill headers'
+    section_purpose: 'Labels the 3 journey-stage groupings the flowchart is organized into'
+    expected_content_type: '3 dashed-border pill labels (Pre Booking-Smart Exploration / Booking-Visual Discovery & Easy Comparison / Post-Booking-Tailored Insights)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-workflow-diagram
+    section_name: 'End-to-end system workflow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'full-width body beneath the stage headers'
+    section_purpose: 'Diagrams the end-to-end system logic and component reuse across the proposed map-based travel experience, spanning pre/booking/post-booking stages with cross-stage links'
+    expected_content_type: 'grid of color-coded process boxes connected by directional arrows, organized in 3 loose columns with occasional cross-column links'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Treated as one cohesive diagram rather than 3 independent flows because cross-column arrows link booking-stage nodes to post-booking nodes (e.g. Vibe Zone Clusters to City Mapper View).'
+  - section_id: sec-legend
+    section_name: 'Component-type legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: process
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Defines the 3 fill-colors used across the flowchart boxes'
+    expected_content_type: '3-item color-swatch + label legend (Re-usable Component / Custom Built Component / Existing Component)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top: title bar; below it, 3 dashed-outline pill headers spanning the width (Pre Booking-Smart Exploration / Booking-Visual Discovery & Easy Comparison / Post-Booking-Tailored Insights); body: one continuous flowchart of color-coded process boxes and directional arrows organized in 3 loose columns beneath the matching headers, with occasional cross-column links; bottom-right: a 3-item color legend'
+  reading_flow: 'top-to-bottom within each column following arrow direction, left-to-right across columns, with occasional cross-links breaking strict linearity (e.g. booking-column nodes feeding the post-booking City Mapper View)'
+  density: dense
+token_readings:
+  dominant_colors: 'navy title bar; pale-green fill approx #D5E8D4 for re-usable boxes; pale-yellow fill approx #FFF2AE for custom-built boxes; pale-blue fill approx #D6E4F5 for existing boxes; black connector arrows and bold box-title text'
+  fonts: 'bold sans-serif box titles; regular sans-serif box description lines; bold dashed-border label pills'
+  spacing: 'tight grid of boxes with directional arrows, minimal whitespace'
+  icon_style: 'none (pure flowchart, no icons)'
+  chart_treatments: 'none — this is a flowchart, not a data chart'
+candidate_block_schemas:
+  - 'color-coded process box (title + description) connected by directional arrows, with a 3-color legend system (reusable/custom/existing)'
+  - 'dashed-outline pill stage-header spanning a grouped flowchart column'
+family_hints:
+  - '3-color component-provenance legend (reusable/custom/existing) is a distinctive engineering-handoff convention not seen elsewhere in this deck''s more business-facing slides'
+  - 'reuses the same Pre-Booking/Booking/Post-Booking 3-stage framing as p003/p004/p005 — confirms this journey structure as the deck''s central organizing motif'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: title ''Appendix-2: Workflow for the Proposed Map-Based Travel Experience'' is a plain topic label, not a claim — reclassified key-message-banner to slide-title'
+  - 'candidate-section-archetype-proposed: added candidate:legend-key for the color-swatch legend per current canonical guidance'

@@ -1,0 +1,108 @@
+observation_id: 'obs.others-rb-global-challenge.p002'
+source_id: 'src.others-rb-global-challenge'
+page: 2
+slide_archetype: 'problem-framing'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: presents the scale of the health/hygiene problem (disease outbreak frequency, COVID/H1N1 death tolls, infection statistics) as situational context, without a root-cause ''why'' analysis — matches problem-framing over diagnosis. Header ''THE SOCIAL ISSUE WE ARE ADDRESSING - 1/2'' is a plain topic label (with a part-counter, implying a paired p003 ''2/2''), not a claim sentence, which is why its section is re-classified below.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: The Social Issue We Are Addressing - 1/2'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic of this slide (and its counterpart) without asserting a claim.'
+    expected_content_type: 'short topic label + part counter (''1/2''), bold white on gradient bar'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Re-classified from pass-1''s key-message-banner to slide-title: the text ''The Social Issue We Are Addressing - 1/2'' is a plain topic label, not a complete claim sentence with a so-what — no verb/assertion, just a heading. flag: pass1-content-mismatch-corrected.'
+      - 'Full-width magenta-to-purple gradient bar with bold white text is the deck''s standard title-chip device, matching blk.section-header-chip.001''s bold-light-text-on-solid-fill grammar applied at title scale.'
+  - section_id: 'sec-evidence-collage'
+    section_name: 'Disease-outbreak image/data collage'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Grounds the problem claim with concrete visual evidence: outbreak imagery, an H1N1 case/death bar chart, and a COVID-19 state-mortality table.'
+    expected_content_type: 'two stock-image tiles (flu-season cartoon, COVID lockdown collage) + one bar chart image + one ranked data-table image, stacked/grouped'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'All four sub-elements are embedded screenshots/stock images (shutterstock watermark visible on the cartoon tiles; the bar chart and mortality table are flattened infographic screenshots, not native/editable charts) — an editable-output violation if replicated verbatim, worth flagging for generation guidance rather than treating as a native chart-zone.'
+  - section_id: 'sec-evidence-bullets-top'
+    section_name: 'Global outbreak statistics bullets'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'right-half (upper)'
+    section_purpose: 'States quantified facts about outbreak frequency, COVID mortality ranking, and H1N1 death toll to support the problem claim.'
+    expected_content_type: '3 arrow-bulleted sentences with bold inline figures'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-evidence-bullets-bottom'
+    section_name: 'India disease-burden bullets'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-left'
+    section_purpose: 'Adds further quantified facts (diarrhoea/TB daily deaths, viral infection share, outbreak spread rate) to broaden the evidence base.'
+    expected_content_type: '3 arrow-bulleted sentences with bold inline figures'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-takeaway-callout'
+    section_name: 'Hygiene/mitigation takeaway callout'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-right (boxed)'
+    section_purpose: 'Distills the evidence above into a single condensed conclusion — the slide''s so-what, delivered as a boxed callout rather than a top banner.'
+    expected_content_type: 'one bold centered sentence + a warning-triangle icon, inside a dashed rounded box'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reconsidered from pass-1''s risk-mitigation-box: the box states a general conclusion drawn from the evidence (''need for proper hygiene, control and mitigation''), not a risk paired with (or without) a specific mitigation for a plan/recommendation — no risk framing language. executive-takeaway (condensed, boxed, distinct-from-title conclusion) fits the purpose better; the dashed-border-card visual form is still blk.insight-card.001''s anatomy. flag: pass1-content-mismatch-corrected.'
+      - 'Dashed magenta border matches the corpus convention that dashed = emphasis/exception (blk.insight-card.001 visual_rules) — used here to mark the single most important statement on the slide.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, repeated identically across content slides.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Two brand anchors (logo top-right, competition-name text bottom-right) are treated as one logo-strip section per the taxonomy rule that decorative/branding elements attach to the nearest section rather than forming their own zone.'
+      - 'Not blk.dual-logo-header.001: only one logo image (rb) appears; the competition name is plain text, not a second logo mark.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | left-third upper: image/chart/table collage | right-half upper: 3-bullet outbreak stats | bottom-left: 3-bullet India stats | bottom-right (boxed): dashed takeaway callout | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title bar sets the topic, then eye moves to the left-image collage and right-side bullets in parallel (evidence), down to the second bullet cluster bottom-left, and finally to the dashed callout bottom-right which delivers the conclusion.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start, callout border/icon)' }
+    - { hex: '#4B2D72', name: 'deep purple (title-bar gradient end)' }
+    - { hex: '#3B4652', name: 'dark slate (footer rule, subtitle chip)' }
+    - { hex: '#FFFFFF', name: 'white canvas background' }
+    - { hex: '#111111', name: 'black body bullet text' }
+  font_tendencies: 'Bold sans-serif for the title bar (all caps); regular sans-serif body bullets with bold inline figures for emphasis; bold sans centered text inside the callout box — consistent sans-only system, no serif use (differs from src.strategy-rb''s serif banner treatment).'
+  spacing_rhythm: 'Loosely gridded two-column body (image/chart column left, bullet column right) with a secondary bullet row beneath and a boxed callout anchoring the bottom-right — moderate-to-dense but still organized into clear reading lanes.'
+  icon_style: 'Single flat magenta warning-triangle glyph with exclamation mark inside the callout box; no icons elsewhere on the slide (arrow bullet markers only).'
+  chart_treatments: 'Embedded screenshot infographics (orange/blue horizontal bar chart, ranked color-scale mortality table) rather than native editable charts — flattened images, not chart objects.'
+candidate_block_schemas:
+  - 'Dashed-border, icon-topped conclusion callout used to deliver a so-what statement outside the title zone — same anatomy as blk.insight-card.001 but functioning here as an executive-takeaway rather than a parallel-grid insight card (a single instance, not a repeated grid).'
+family_hints:
+  - 'Full-width magenta-to-purple gradient title bar with bold white all-caps text is this deck''s recurring header device — track for family clustering against src.strategy-rb''s circular-badge/banner system (same sponsor, visibly different template).'
+  - 'Sans-only typography system (no serif) distinguishes this deck''s family from src.strategy-rb.'
+quality_flags: []

@@ -1,0 +1,151 @@
+observation_id: obs.marketing-drl-ac-dc.p003
+source_id: src.marketing-drl-ac-dc
+page: 3
+slide_archetype: diagnosis
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.8
+  rationale: 'Pass-1''s "recommendation/diagnosis" hybrid and its coarse_sections (chart-zone, framework-diagram-zone, evidence-block, risk-mitigation-box in that layout) do not match this render at all: the actual page is "PORTFOLIO COMPOSITION" - a plain-label topic slide analyzing the current Primary/Specialty revenue split, current challenges, and the trade-offs of shifting mix, with no explicit recommendation statement or banner claim. Reclassified as diagnosis (as-is portfolio analysis, driver/challenge breakdown) on direct render evidence.'
+sections:
+- section_id: sec-brand-header
+  section_name: 'Sponsor + campaign logo strip'
+  section_archetype: logo-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band'
+  section_purpose: 'Brand the page with the sponsor logo and the deck''s own wordmark.'
+  expected_content_type: 'two logo/wordmark marks'
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-slide-title
+  section_name: 'Section topic label'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band, center'
+  section_purpose: 'Name the current deck section/topic ("Portfolio Composition"); it is a bare label, not a claim.'
+  expected_content_type: 'short topic label, all-caps'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Bare topic word, no complete claim - corrected from pass-1''s key-message-banner label.'
+- section_id: sec-nav-tabs
+  section_name: 'Deck section tab strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band, below header'
+  section_purpose: 'Show where this slide sits among the deck''s seven named sections.'
+  expected_content_type: '7 short section labels, one highlighted'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-segment-revenue-table
+  section_name: 'Primary/Specialty revenue table'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: 'left column, upper-third'
+  section_purpose: 'Quantify the current-vs-targeted revenue split between Primary and Specialty segments.'
+  expected_content_type: '3-row x 5-column data table (Primary/Specialty/Total)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-growth-scenario-chart
+  section_name: 'Growth-scenario comparison chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'left column, upper-middle'
+  section_purpose: 'Visualize how dependent FY30 growth is on the Specialty push versus a without-push counterfactual.'
+  expected_content_type: 'stacked bar chart, 3 bars x 2 series with in-bar value labels'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Two-tone purple series (lighter = Primary, darker = Specialty); values printed directly on bar segments; only a bare 0-2000 y-axis scale, no gridlines.'
+- section_id: sec-scenario-assumption
+  section_name: 'Counterfactual assumption note'
+  section_archetype: assumption-note
+  parent_slide_archetype: diagnosis
+  relative_position: 'left column, lower-middle'
+  section_purpose: 'State the modeling assumption behind the "without Specialty push" alternate scenario.'
+  expected_content_type: 'one short italic paragraph'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-portfolio-takeaway
+  section_name: 'Balanced-portfolio takeaway strip'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: diagnosis
+  relative_position: 'left column, bottom'
+  section_purpose: 'Give a localized bottom-line for the portfolio-mix analysis.'
+  expected_content_type: 'one bold short sentence on accent fill'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-current-challenges
+  section_name: 'Current challenges list'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: diagnosis
+  relative_position: 'center column, full height'
+  section_purpose: 'List the pressures/constraints facing the Primary-drug-heavy status quo.'
+  expected_content_type: 'icon + short paragraph, x3, mitigation-less variant'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-specialty-benefits
+  section_name: 'Benefits of pushing Specialty drugs'
+  section_archetype: insight-card
+  parent_slide_archetype: diagnosis
+  relative_position: 'right column, full height'
+  section_purpose: 'Build the rationale for shifting the portfolio mix toward Specialty drugs.'
+  expected_content_type: 'icon + short paragraph, x4, bold key phrases inline'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-tradeoffs-band
+  section_name: 'Trade-offs and considerations band'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom band, center-right span'
+  section_purpose: 'Surface the caveats/costs of the Specialty push before it is adopted.'
+  expected_content_type: 'icon + short paragraph, x3'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9 widescreen (3000x1688px render)'
+  zone_map: 'Top: logo (L) / plain title "PORTFOLIO COMPOSITION" (C) / wordmark (R); nav-tab strip below. Body 3 columns: left = revenue table + growth-scenario bar chart + assumption note + takeaway strip; center = "Current Challenges" bordered box; right = "Benefits of Pushing Specialty Drugs" bordered box. Full-width band along the bottom, spanning center+right, = "Trade Offs and Considerations".'
+  reading_flow: 'Left column read top-to-bottom (table -> chart -> assumption -> takeaway) in parallel with center (challenges) and right (benefits) columns, resolving in the bottom trade-offs band.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '~#5B3A9E purple table headers and panel borders'
+  - '~#FFFFFF white table body / canvas'
+  - '~#EC4899 pink icon accents on the "Current Challenges" items'
+  - '~#3CB878 green icon accents on the "Benefits" items'
+  - '~#E8A33D orange icon accents on the "Trade Offs" items'
+  font_tendencies: 'Bold sans for table headers/headline phrases; regular sans body text with inline bold emphasis on key figures.'
+  spacing_rhythm: 'Bordered rounded-rectangle panels with consistent padding; 3-column grid with roughly equal column widths.'
+  icon_style: 'Flat two-tone line icons, color-coded by column purpose: pink = challenge, green = benefit, orange = trade-off/consideration.'
+  chart_treatments: 'Simple stacked bar chart, 2 series, in-bar data labels, minimal axis, no gridlines.'
+candidate_block_schemas:
+- 'Financial summary table with purple header row and white body rows'
+- 'Stacked bar chart with in-bar value labels (no gridlines)'
+- 'Icon-labeled challenge/benefit/trade-off box, repeated 3-4x per column'
+- 'Dark-purple gradient callout strip for a short bottom-line statement'
+family_hints:
+- 'Icon accent color appears to be assigned per content column (pink=challenge, green=benefit, orange=trade-off) - worth checking whether this color-coding holds on other pages in the same deck.'
+- 'Same purple-header/white-body table styling as the Executive Summary page''s data elements.'
+quality_flags:
+- pass1-content-mismatch-corrected
+- archetype-reclassified

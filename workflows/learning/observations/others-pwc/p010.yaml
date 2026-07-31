@@ -1,0 +1,42 @@
+observation_id: 'obs.others-pwc.p010'
+source_id: 'src.others-pwc'
+page: 10
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: textbook deck-closer -- a single ''Thank you!'' message inside the deck''s standard red banner, on an otherwise empty white canvas, in the final page position. No recap, no CTA, no additional content. Matches conclusion archetype exactly; classification confirmed unchanged.'
+coarse_sections:
+  - 'center: key-message-banner'
+sections:
+  - section_id: 'sec-closing-message'
+    section_name: 'Thank-you closing statement'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center (vertically mid-page, left-aligned text)'
+    section_purpose: 'Closes the deck with a simple thank-you acknowledgement.'
+    expected_content_type: 'Short bold ''Thank you!'' phrase inside the deck''s standard red banner block'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reuses the same red banner block used for key-message-banner throughout the deck (component-level consistency); at the section-archetype level it functions as the closing executive-takeaway per conclusion-slide conventions.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Entirely white/blank canvas except a single red banner positioned roughly at vertical mid-page containing the bolded text.'
+  reading_flow: 'Single focal point: the centred red banner.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#C00000 (red banner, consistent with the deck''s recurring banner colour)'
+  fonts:
+    - 'Sans-serif, bold, white text on red -- same banner typography as every other slide in the deck'
+  spacing_rhythm: 'Large empty margins above and below the single banner; no other content competes for attention.'
+  icon_style: 'None.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Reused red banner block, here containing only a short closing phrase instead of a full headline -- confirms the banner is a standalone, content-agnostic component across the deck.'
+family_hints:
+  - 'Extreme sparsity plus the recurring red banner strongly ties this slide to the same design family as all prior pages in this deck.'
+quality_flags: []

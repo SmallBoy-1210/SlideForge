@@ -1,0 +1,68 @@
+observation_id: obs.prod-analytics-salesforce-round3.p015
+source_id: src.prod-analytics-salesforce-round3
+page: 15
+slide_archetype: kpi-dashboard
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: ''KPIs & Success Metrics'' / ''How to measure success and impact'' header over three parallel columns (FOR PATIENTS, FOR HOSPITALS, OTHER METRICS), each with 4 stacked metric rows (a directional trend chevron icon + bold metric name + one-line definition/rationale). One metric (Patient Readmission Rate) is highlighted with a gold border and star badge as the headline KPI. Clean match to kpi-dashboard''s discriminating signal (grid of metrics with targets/definitions, grouped by stakeholder). No disagreement with pass-1''s slide-level call; confidence and classified_by left unchanged. Sections below consolidate pass-1''s three separate stat-cluster entries into one repeated section, since all three columns share identical structure and purpose.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'KPIs & Success Metrics title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: kpi-dashboard
+    relative_position: top-band
+    section_purpose: 'States the slide topic and frames the three-column grid as the measurement plan for success and impact'
+    expected_content_type: 'short bold title + one-sentence descriptive subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-kpi-columns
+    section_name: 'Patient / Hospital / Other metric columns'
+    section_archetype: stat-cluster
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'full-width, 3-column row'
+    section_purpose: 'Groups the success metrics by stakeholder audience so each can see the KPIs most relevant to them'
+    expected_content_type: 'navy header bar naming the stakeholder group, over 4 stacked rows of trend-chevron icon + bold metric name + one-line definition'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Consolidated from pass-1''s three separate ''stat-cluster'' entries (left/center/right) into one repeated section, since all three columns are structurally and purposefully identical'
+      - '4 metric rows per column observed; one metric (Patient Readmission Rate, top row of the FOR PATIENTS column) is singled out with a gold border and star icon as the headline/priority KPI'
+      - 'Trend chevrons are colour-coded (green = desired direction of improvement, pink/red = metric to reduce), independent of up/down arrow direction -- e.g. a downward-pointing green chevron on ''High Readmission Rate Penalty'' signals the metric should fall'
+  - section_id: sec-deck-nav
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: kpi-dashboard
+    relative_position: footer-strip
+    section_purpose: 'Shows the slide''s position within the deck''s narrative structure (Key Metrics tab active)'
+    expected_content_type: 'row of section-name chevrons with the current section highlighted, plus a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This strip has one additional leading tab (''Solution'') not present on pages 9-14''s deck-nav strips -- the same 10 downstream tabs recur, but the visible tab count/scroll window has shifted; noted as a minor deck-nav inconsistency rather than a content error'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; body: 3 equal-width columns each with a navy header bar and 4 stacked metric rows on alternating light-blue/white row fills; footer-strip: deck-navigation chevrons'
+  reading_flow: 'top-to-bottom then left-to-right across the 3 columns, top-to-bottom through each column''s 4 metric rows'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B9BE0 cyan slide-title'
+    - '#0A2A5E navy column-header bars'
+    - '#CFE4F7 and #FFFFFF alternating row fills'
+    - '#D4A93B gold highlight border + star on the priority metric'
+    - '#7FBF6B green and #E38EA0 pink/red trend chevrons'
+  font_tendency: 'sans-serif; bold uppercase navy column headers, bold black metric names, regular black one-line definitions'
+  spacing_rhythm: 'strict 3-column grid, 4 evenly-sized rows per column with alternating background shading for scan-ability'
+  icon_style: 'simple double-chevron trend arrows in flat green/pink, plus one gold star badge -- the most minimal icon usage of the pages reviewed in this batch'
+  chart_treatment: 'no chart; metrics are presented as plain text with directional trend iconography rather than plotted values'
+candidate_block_schemas:
+  - 'trend-metric row: double-chevron up/down icon (colour-coded to desired direction) + bold metric name + one-line definition, stacked in an alternating-shaded column'
+  - 'priority-metric callout: gold border + star badge overlay on an otherwise-standard metric row to mark it as the headline KPI'
+family_hints:
+  - 'panel-header-bar convention (navy bar, bold white centered/uppercase text) again used for the 3 column headers, consistent with p010-p014'
+  - 'alternating row-shading pattern is new in this batch but is a common consulting-deck convention worth tracking for recurrence in other kpi-dashboard slides across the corpus'
+quality_flags: []

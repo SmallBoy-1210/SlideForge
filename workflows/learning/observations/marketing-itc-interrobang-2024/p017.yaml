@@ -1,0 +1,104 @@
+observation_id: obs.marketing-itc-interrobang-2024.p017
+source_id: src.marketing-itc-interrobang-2024
+page: 17
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from solution-overview, consistent with p013-p016. Two phone frames (home screen with ''Design Your Mandir'' entry point; AR temple-scanning capture screen) with orange callout boxes explaining the entry point and the scan/upload behavior. Same screen-by-screen wireframe walkthrough pattern.'
+sections:
+  - section_id: sec-title
+    section_name: 'Screen name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band'
+    section_purpose: 'Name the feature documented on this slide (topic label, not a claim).'
+    expected_content_type: 'short screen-name heading, e.g. ''TEMPLE SCREEN'''
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold white text on full-width solid-orange band, identical chrome to the rest of the run.'
+  - section_id: sec-mockup-left
+    section_name: 'Home screen (Design Your Mandir entry point)'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column'
+    section_purpose: 'Show the home screen and the bottom-nav ''Design Your Mandir'' entry point into the AR temple-design flow.'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''HOME SCREEN - DESIGN YOUR MANDIR''; identical base home-screen screenshot to p015, only the emphasized nav tab differs (''Design Your Mandir'' here vs. ''Book Tickets'' in p015), confirming this is one reused screenshot asset annotated differently per feature slide.'
+  - section_id: sec-annotation-left
+    section_name: 'Home screen callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column (below frame)'
+    section_purpose: 'Point out the Design Your Mandir bottom-nav entry point.'
+    expected_content_type: '1 orange-bordered callout box with arrow leader line, 1 sentence'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+  - section_id: sec-mockup-right
+    section_name: 'Temple scan screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column'
+    section_purpose: 'Show the AR/camera capture screen for scanning a physical temple/mandir image, with a fallback to gallery/WhatsApp upload.'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''SCAN YOUR TEMPLE SCREEN''; scan viewport is orange-outlined (not red) — the emphasis color reverts to the standard chrome orange here rather than the red single-element box seen on p014-p016.'
+  - section_id: sec-annotation-right
+    section_name: 'Temple scan callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column (left-side overlay)'
+    section_purpose: 'Explain the live-scan viewport and the alternate gallery/WhatsApp upload option.'
+    expected_content_type: '2 orange-bordered rectangular callout boxes with arrow leader lines, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer, identical across the wireframe run.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (orange, screen-name title) / left-column (phone mockup + 1 callout) / center gutter (vertical dashed rule + ''WIREFRAMES'' word, decorative) / right-column (phone mockup + 2 callouts, orange-boxed scan viewport) / bottom-strip (footer logo band)'
+  reading_flow: 'top title -> left mockup (entry point) -> center divider -> right mockup (scan capability)'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'chrome orange (top band, callout borders, scan-viewport outline)' }
+    - { hex: '#000000', name: 'heading/body black text' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+  font_tendencies: 'Bold sans-serif headings/captions consistent with the run.'
+  spacing_rhythm: 'Left column matches the established two-column grid; right column has substantial unused lower whitespace below the scan graphic — content-light relative to earlier right-columns in this run.'
+  icon_style: 'Small gallery/image glyph is in-app iconography; deck-level icon vocabulary unchanged (home glyph, top-right).'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Home-screen mockup screenshot is reused verbatim across p015/p017 with only the emphasized bottom-nav tab changed — confirms a single base asset annotated per-feature rather than redrawn per slide.'
+quality_flags: []

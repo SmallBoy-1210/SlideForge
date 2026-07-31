@@ -1,0 +1,75 @@
+observation_id: obs.test2.p012
+source_id: src.test2
+page: 12
+slide_archetype: appendix
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: "Appendix questionnaire cover page with 'SURVEY QUESTIONNAIRE - I' label; low visual density with minimal design care typical of appendix material. Confirmed against render: an embedded two-page facsimile of the survey instrument (a Qualtrics-style export) -- left panel shows the survey's cover/flow metadata, right panel shows Q1-Q4 -- pasted in essentially unstyled, the clearest possible appendix signal in this deck."
+
+sections:
+  - section_id: sec-appendix-tag
+    section_name: "'Appendix' section badge"
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: "Marks this slide's position within the deck's backup/appendix section."
+    expected_content_type: "small dashed-outline rounded rectangle, bold navy 'Appendix' label"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-slide-title
+    section_name: "'Survey Questionnaire - I' headline"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Labels this as part I of a multi-page survey-instrument exhibit."
+    expected_content_type: "bold centered navy caps title, thin full-width rule beneath it"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Identical title styling to the competitive-snapshot titles (p008/p009), but here followed by a plain horizontal rule instead of a colored key-message banner -- lighter-weight header for pure-backup content."
+
+  - section_id: sec-questionnaire-spread
+    section_name: "Survey instrument page-spread facsimile"
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: "Provides an unedited, literal record of the primary-research survey instrument as backup evidence for the primary-research claims made earlier in the deck (p002)."
+    expected_content_type: "2 side-by-side scanned/exported document pages: left = survey cover + flow metadata + page footer; right = Q1 (open text), Q2 (single-select age bracket), Q3 (0-10 slider), Q4 (yes/no + conditional text)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "A solid black vertical bar between the two pages mimics an open-book/page-spread divider."
+      - "Each page carries its own 'Page X of 6' footer, preserving the original document's pagination rather than the deck's own slide numbering."
+      - "No deck styling (colors, icons, fonts) applied to the pasted content -- native export/scan appearance retained verbatim."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top-left: Appendix badge. Top-center: title + rule. Center: 2-page document spread with a dark divider bar, left-aligned within the canvas (right portion of slide left empty)."
+  reading_flow: "appendix badge -> title -> left document page -> divider -> right document page (Q1-Q4)"
+  density: moderate
+
+token_readings:
+  dominant_colors:
+    - "#1B3A6B (navy badge/title text)"
+    - "#000000 (page-spread divider bar)"
+    - "#FFFFFF (document page background)"
+    - "#F4F4F4 (deck canvas background outside the document pages)"
+  fonts: "Deck's navy bold caps title font at top; document body reverts entirely to the source survey tool's own default sans-serif (Arial-like), unstyled by the deck."
+  spacing_rhythm: "Large unused canvas margin to the right of the document spread -- document pages are left-aligned rather than centered, an unpolished appendix trait."
+  icon_style: "none"
+  chart_treatments: "n/a (form fields: text line, radio buttons, slider)"
+
+candidate_block_schemas:
+  - "Dashed-outline 'Appendix' badge (recurs p008-p014)"
+  - "Title + thin rule header (lighter-weight variant of the banner header used on p008/p009)"
+  - "Two-page document facsimile with black spine divider and native page-footer numbering (repeats on p013/p014)"
+
+family_hints:
+  - "Raw-document-scan appendix sub-family, distinct from the evidence-gallery (p008-p009), plain-table (p010), and screenshot-annotation (p011) sub-families -- confirms the appendix archetype spans at least 4 distinct visual treatments in this deck."
+
+quality_flags: []

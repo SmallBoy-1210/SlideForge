@@ -1,0 +1,125 @@
+observation_id: obs.test3.p003
+source_id: src.test3
+page: 3
+slide_archetype: implementation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: Execution slide - distribution network diagram (Mfg to CDC to Transit Location to Depot/TDP) with per-cluster inventory and replenishment strategy callouts at each node; chevron progress bands top and bottom mark the covered workstreams
+sections:
+  - section_id: sec-title-dual
+    section_name: Two-part strategy heading
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: Name the two strategy topics the slide covers (inventory management and replenishment/supply)
+    expected_content_type: two icon+label headings ("Inventory Management Strategy", "Replenishment/Supply Strategy") separated by a center icon, over a full-width rule line
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-nav-chevron-top
+    section_name: Case-phase chevron nav (upper)
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: r2c1
+    section_purpose: Show the slide begins at the Distribution Network Design phase
+    expected_content_type: 3 chevron labels, "Distribution Network Design" filled gold
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - Same 3-label chevron component as p002; here the 2nd stage is active
+  - section_id: sec-network-diagram
+    section_name: Distribution network diagram
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: center
+    section_purpose: Show the physical distribution network nodes and flow (Mfg -> Centralized DC -> Transit Location -> Depot/TDP)
+    expected_content_type: labeled facility icons connected by directional truck-icon arrows
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-annotation-left
+    section_name: Left-side node strategy callouts
+    section_archetype: annotation-layer
+    parent_slide_archetype: implementation
+    relative_position: left-third
+    section_purpose: Explain the inventory/push-pull strategy rules attached to the CDC, Depot and TL-to-DP legs of the network
+    expected_content_type: stacked color-tabbed text boxes, each listing per-cluster (K1-K4) strategy rules, positioned beside their diagram node
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - Vertical color tab (pink/blue) identifies which node/leg each box annotates
+  - section_id: sec-annotation-right
+    section_name: Right-side node strategy callouts
+    section_archetype: annotation-layer
+    parent_slide_archetype: implementation
+    relative_position: right-third
+    section_purpose: Explain the inventory strategy rules attached to the Centralized DC, Transit Location and TDP nodes
+    expected_content_type: stacked color-tabbed text boxes, each listing per-cluster (K1/K3) strategy rules, positioned beside their diagram node
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - Vertical color tab (red/blue) identifies which node/leg each box annotates
+  - section_id: sec-replenishment-summary
+    section_name: Replenishment cadence summary
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: Summarize the replenishment cadence/trigger rule chosen for each cluster, tying the diagram together
+    expected_content_type: single dashed-border full-width line listing K1-K4 replenishment rules
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-nav-chevron-bottom
+    section_name: Case-phase chevron nav (lower)
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: Show the slide also reaches into the Replenishment/supply-strategy phase
+    expected_content_type: 3 chevron labels, "Replenishment/supply strategy" filled gold
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - Second instance of the same chevron component with a different active stage than sec-nav-chevron-top — slide bridges two case phases
+  - section_id: sec-logo-strip
+    section_name: Header logo lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: r1c3
+    section_purpose: Recurring brand/case identification
+    expected_content_type: small dual-logo lockup
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: dual title | r2c1: chevron nav (stage 2 active) | center: distribution network diagram | left-third & right-third: color-tabbed node-annotation boxes surrounding the diagram | bottom-strip: dashed replenishment summary line, then a second chevron nav (stage 3 active)"
+  reading_flow: "Top-down through title and nav, then radially outward from the center diagram to its surrounding annotation boxes, ending at the bottom summary and second nav"
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - "#E91E63 pink/magenta (Depot tab labels)"
+    - "#D0202B red/crimson (Centralize DC / TDP tabs, borders)"
+    - "#1E88A6 teal-blue (CDC/TL transition boxes)"
+    - "#F0B90B gold (active chevron)"
+    - "black text on white"
+  font_tendencies: Sans-serif; bold vertical tab labels, small regular body text throughout due to density
+  spacing_rhythm: Very tight; annotation boxes nearly touching with minimal margin
+  icon_style: Flat black line icons for facilities (factory, warehouse, depot house), small truck icons on connector arrows; colored vertical tab labels function as node-type micro-icons
+  chart_treatments: none — pure diagram, no charts
+candidate_block_schemas:
+  - "Vertical color-tab label + adjoining bordered text box (node annotation), tab color coding node type"
+  - "Node-to-node arrow connector with a small truck icon indicating flow direction"
+  - "3-stage chevron nav band reused verbatim with only the active stage's fill changing"
+family_hints:
+  - "Chevron nav identical to p002's, confirming a deck-wide recurring navigation block"
+  - "Pink/red/teal vertical tab-label system is unique to this slide's diagram annotations but draws on the deck's established palette"
+quality_flags: []

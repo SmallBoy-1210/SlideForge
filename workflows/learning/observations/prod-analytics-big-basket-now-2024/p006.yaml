@@ -1,0 +1,83 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p006
+source_id: src.prod-analytics-big-basket-now-2024
+page: 6
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.92
+  classified_by: sonnet-pass2
+  rationale: 'Render-verified: three iPhone-style mockup frames in a row, each captioned
+    with a feature-flow label ("Gamification - My Rewards in My Account", "Gamification
+    - Reward Points Earned", "Gamification - Earning extra reward points") and
+    annotated with red leader-line callout boxes pointing at specific on-screen
+    elements. This is the canonical ui-wireframe signature (screen-by-screen
+    walkthrough, feature names attached to screens rather than to an argument)
+    rather than solution-overview (no concept-level pitch here) or process
+    (the arrows point from callouts to UI elements, not between process steps).'
+  original_candidate_slug: candidate:ui-wireframe-prototype
+  pre_promotion_confidence: 0.65
+  promotion_note: Re-scored on promotion of this archetype (checkpoint-5). The original
+    score measured the absence of a fitting archetype, not classifier uncertainty
+    about the slide's purpose.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Version 1 (Wireframes)'
+  section_archetype: slide-title
+  parent_slide_archetype: ui-wireframe
+  relative_position: 'top-band, centered'
+  section_purpose: 'Names the slide as the first wireframe version set.'
+  expected_content_type: 'short topic/version headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 recorded this as key-message-banner; the text is a bare version/topic label, not a takeaway sentence, so it is re-classified slide-title.'
+  - 'Small bb now logo badge sits top-left corner; decorative, attached to this title zone rather than forming its own section.'
+- section_id: sec-mockup-flow
+  section_name: 'Three-screen Gamification mockup row'
+  section_archetype: product-mockup
+  parent_slide_archetype: ui-wireframe
+  relative_position: 'center row, three-across'
+  section_purpose: 'Displays three sequential app screens implementing the Gamification reward-points feature.'
+  expected_content_type: 'phone-bezel mockup frame with live-looking UI screenshot content, one per screen state'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Each mockup has its own bordered caption label directly above the phone frame naming the specific screen/feature shown.'
+  - 'Phone chrome is a consistent LG-style bezel with a green bb now status bar across all mockups in the deck.'
+- section_id: sec-annotation-layer
+  section_name: 'Screen-element explanation callouts'
+  section_archetype: annotation-layer
+  parent_slide_archetype: ui-wireframe
+  relative_position: 'beneath each mockup'
+  section_purpose: 'Explains, via a leader line from a specific UI element to a boxed caption, what that screen element does or means.'
+  expected_content_type: 'one boxed 1-2 sentence caption per mockup, connected to the mockup by a red leader line'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'One-to-one mapping in this instance: exactly one callout per mockup (3 callouts for 3 mockups).'
+  - 'Leader line always originates from the specific UI row/element being explained, not from the phone frame generally.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: '3-column row of phone mockups beneath a title band, each column topped by its own caption label and followed by its own annotation callout box.'
+  reading_flow: 'Title, then left-to-right across the three mockup columns; within each column, top (caption) -> phone screen -> bottom (annotation, read via the red leader line).'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#2C2C2C dark phone bezel'
+  - '#8DAE52 green in-app status bar / header'
+  - '#8B1E1E red leader-line accent'
+  - '#F5F6F1 near-white canvas background'
+  font_tendencies: 'Bold rounded sans for caption labels and title; smaller regular sans mimicking real app UI type inside the mockups.'
+  spacing_rhythm: 'Three mockups evenly spaced in equal columns; caption boxes and annotation boxes aligned to the same vertical rhythm across all three columns.'
+  icon_style: 'None distinct beyond in-app UI icons (rewards, cart) rendered inside the mockup screenshots themselves.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Phone-bezel mockup frame with bb-now-branded green status bar and screen content.'
+- 'Red leader-line callout connecting a UI element to a bordered explanatory text box.'
+family_hints:
+- 'Identical mockup + leader-line-callout block reused verbatim on p007 — strong signal these two pages share a family/template.'
+- 'Callout box border style matches the insight-card border style on p002, suggesting one shared "bordered box" block family across the deck.'
+quality_flags:
+- 'pass1-content-mismatch-corrected'

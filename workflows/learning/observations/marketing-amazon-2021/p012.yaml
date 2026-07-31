@@ -1,0 +1,89 @@
+observation_id: obs.marketing-amazon-2021.p012
+source_id: src.marketing-amazon-2021
+page: 12
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: '"Appendix" page titled "SURVEY QUESTIONNAIRE - I" (the title''s second line is visually clipped by the header rule beneath it, so only "SURVEY" reads cleanly at a glance). Left panel is a screenshot of the survey-tool overview screen (title "Understanding the Air Purifier Requirements", a "Survey Flow" block listing 14 questions, and a page-break marker); right panel is a screenshot of the live questionnaire, questions Q1-Q4 (name entry, age bracket, indoor-air-quality rating slider, current purifier ownership). Research-instrument backup detail consistent with the appendix archetype. Corrected from pass-1''s rationale, which described the header only as a "SURVEY" section without noting the fuller "SURVEY QUESTIONNAIRE - I" title or the two distinct screenshot panels.'
+sections:
+  - section_id: sec-appendix-badge
+    section_name: 'Appendix badge tag'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-left'
+    section_purpose: 'Self-identifying kicker tag that marks this slide as appendix backup material, matching the badge used on other appendix pages in this deck.'
+    expected_content_type: 'single-word badge text (''Appendix'')'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rounded rectangle with a dashed navy border and bold navy display type, fixed to the top-left corner, identical to p010''s badge.'
+  - section_id: sec-page-title
+    section_name: 'Survey Questionnaire - I title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-center'
+    section_purpose: 'Main heading identifying this page as the first installment of the survey-questionnaire backup run.'
+    expected_content_type: 'two-line display heading (''SURVEY'' / ''QUESTIONNAIRE - I'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'The title''s second line is clipped by the black horizontal rule that separates the header band from the body -- only the very top sliver of "QUESTIONNAIRE - I" is visible, indicating a likely text-box-overflow rendering issue in the source deck.'
+      - 'Roman numeral increments across the run (I, II, III on p012-p014).'
+  - section_id: sec-survey-flow-panel
+    section_name: 'Survey-flow overview screenshot'
+    section_archetype: 'candidate:survey-instrument-panel'
+    parent_slide_archetype: appendix
+    relative_position: 'left-half'
+    section_purpose: 'Reproduces a screenshot of the survey-authoring tool''s overview screen as evidence of how the research instrument was structured, rather than presenting the questions themselves.'
+    expected_content_type: 'screenshot image of a survey-tool overview page: title line, "Survey Flow" heading, one shaded block reading "Default Question Block (14 Questions)", and a page-break marker'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Retains the source document''s own footer (''Page 1 of 6'').'
+      - 'Reproduced at much lower information density than its neighbor panel -- mostly whitespace with a few short text lines.'
+      - 'No existing canonical section archetype fits this cleanly; flagged as a candidate pending orchestrator review (see also sec-survey-questions-panel below and the equivalent panels on p013/p014).'
+  - section_id: sec-survey-questions-panel
+    section_name: 'Live questionnaire screenshot (Q1-Q4)'
+    section_archetype: 'candidate:survey-instrument-panel'
+    parent_slide_archetype: appendix
+    relative_position: 'right-half'
+    section_purpose: 'Reproduces a screenshot of the actual live questionnaire screen so a reviewer can see the exact question wording and response format used in the research.'
+    expected_content_type: 'screenshot image with form fields: Q1 free-text name entry, Q2 age-bracket radio list, Q3 a 0-10 indoor-air-quality rating slider, Q4 purifier-ownership radio choice with a conditional text field'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Separated from the left panel by a solid black vertical divider bar.'
+      - 'Retains the source document''s own footer (''Page 2 of 6''); question numbering continues sequentially across the page pair.'
+      - 'Same candidate-archetype flag as sec-survey-flow-panel; recurring across p012-p014.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: appendix badge; top-center: two-line page title (second line clipped by the header rule); full-width black horizontal rule beneath the header band; body split into two vertical screenshot panels by a solid black divider bar -- left: survey-flow overview screenshot, right: live questionnaire screenshot (Q1-Q4)'
+  reading_flow: 'badge, then title, then left panel top-to-bottom, then right panel top-to-bottom -- mirrors reading two facing pages of a printed document'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - 'light-gray outer canvas framing the screenshots (approx #F2F3F5)'
+    - 'white document-page backgrounds inside each screenshot (approx #FFFFFF)'
+    - 'navy badge/title text (approx #1F2A5E)'
+    - 'black divider rule and vertical bar'
+  font_tendencies: 'Deck-native bold sans-serif for the badge and title; the embedded screenshots use a different, plainer sans-serif (the survey tool''s own default typeface) for questions and answer options -- a visible seam between deck typography and reproduced-document typography.'
+  spacing_rhythm: 'Generous whitespace in the left (overview) panel versus evenly spaced question blocks separated by dashed horizontal rules in the right panel.'
+  icon_style: 'none from the deck itself; the screenshot contains the survey tool''s own native form widgets (radio buttons, a horizontal rating slider) rather than deck-authored icons.'
+  chart_treatments: 'Q3 uses a horizontal 0-10 rating-scale slider widget (not a chart) reproduced inside the screenshot.'
+candidate_block_schemas:
+  - 'Twin document-page screenshot layout: two full-height screenshots side by side, separated by a solid black vertical divider bar, each keeping its own original page-number footer.'
+  - 'Survey question block: numbered question stem plus a response widget (radio list, checkbox list, free-text field, or rating slider), separated from neighboring questions by dashed horizontal rules.'
+family_hints:
+  - 'Reuses the same appendix badge and clipped two-line title header pattern seen on p010.'
+  - 'Screenshots are inserted at native resolution and typography rather than restyled to match deck fonts -- a recurring appendix-page trait worth tracking as its own family signal.'
+  - 'Black divider bar plus dual page-footer device appears likely to recur across the full 3-page survey-questionnaire run (p012-p014).'
+quality_flags:
+  - dense-layout
+  - title-text-clipped-by-divider-rule
+  - sections-uncertain
+  - pass1-content-mismatch-corrected

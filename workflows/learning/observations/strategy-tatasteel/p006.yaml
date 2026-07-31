@@ -1,0 +1,147 @@
+observation_id: obs.strategy-tatasteel.p006
+source_id: src.strategy-tatasteel
+page: 6
+slide_archetype: solution-overview
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: go-to-market
+  rationale: 'Confirmed pass-1''s primary/secondary pairing, with an added note: this slide actually carries THREE co-equal purposes, not two — the top value-chain diagram + 4 capability cards are solution-overview (the ''big idea'' pillar structure, largest visual share); the ''Go-To-Market Strategy'' table + phased timeline is go-to-market; and the ''Risk & Mitigation'' 3x3 impact/probability grid is a full risk-mitigation instance in its own right, not a minor footnote. Kept solution-overview primary (largest, topmost, title-aligned) and go-to-market secondary per schema''s single-secondary limit, but flagging the risk-mitigation component as a genuine third purpose the schema cannot fully capture — orchestrator may want to note this at synthesis time rather than treat it as resolved into a clean binary hybrid.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress; 5th tab (''Business Model Innovation'') active, content-consistent.'
+    expected_content_type: '6-segment chevron strip, 1 active'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-legend
+    section_name: 'Present Model / Intervention legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-left'
+    section_purpose: 'Distinguish existing value-chain steps from Tata Steel''s proposed interventions.'
+    expected_content_type: '2 dot-color + label pairs'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-value-chain-flow
+    section_name: 'Business Model Innovation value chain'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'Show the proposed end-to-end manufacturing value chain, branching into Giga-Casting vs WAAM paths, with cost/yield stats at each stage and numbered links to the capability cards below.'
+    expected_content_type: 'boxes connected by arrows (Raw Material Sourcing -> Component Mfg -> [Giga-Casting/WAAM] -> Assembly -> Logistics/Sales/Marketing), stat callouts, 4 numbered circle markers'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Numbered circles (1-4) on this diagram map directly to the 4 capability cards below — a cross-reference device, not a repeat of the same section archetype.'
+  - section_id: sec-capability-cards
+    section_name: 'Four capability-deployment cards'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'upper-middle (full-width row)'
+    section_purpose: 'Detail the 4 concrete capability moves (Deploy Tech Capability, Mfg AM-Specific Products, Integrate WAAM Output, BMW Additive Mfg Campus precedent) that operationalize the value chain above.'
+    expected_content_type: 'numbered header chip + 2 icon+caption pairs per card, x4'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.icon-label-list.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '4 fixed cards, each pairing 1-2 flat-color icons with a bold caption and an italic supporting note — matches blk.icon-label-list.001''s icon+label anatomy nested inside blk.insight-card.001''s header-chip card shell.'
+  - section_id: sec-gtm-segments
+    section_name: 'Go-To-Market segment table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-left-third (upper)'
+    section_purpose: 'Compare justification, example players, and WAAM value proposition across 3 target-customer segments.'
+    expected_content_type: '3-row x 3-column table (EV OEM / Tier-1 Suppliers / Defense-HMV)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-gtm-timeline
+    section_name: 'Go-to-market maturity timeline'
+    section_archetype: timeline-band
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-left-third (lower)'
+    section_purpose: 'Sequence the go-to-market maturity milestones from prototype (2025-26) to sustainable AM launch (2036+).'
+    expected_content_type: '4 dated milestone points on a horizontal axis'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-talent-partnerships
+    section_name: 'Talent & Partnerships grid'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-center-third'
+    section_purpose: 'Map workforce skill areas and partner categories to named institutions/companies.'
+    expected_content_type: '2 vertically-railed rows (WORKFORCE, PARTNERS) x 3 category columns, each with logos + short descriptors'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vertical rotated rail labels (''WORKFORCE'', ''PARTNERS'') repeat the same block variant already linked on p002 and p005.'
+  - section_id: sec-risk-matrix
+    section_name: 'Risk & Mitigation impact/probability grid'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-right-third'
+    section_purpose: 'Prioritize named risks by impact and likelihood, and identify the single key risk.'
+    expected_content_type: '3x3 color-coded grid (Impact: High/Medium/Low rows x descriptive cells) + a Key Risk x Probability row'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Considered blk.two-by-two-matrix.001 for this grid — a genuine near-miss, NOT linked: the block is defined as a strict 4-quadrant (2-level-per-axis) grid, while this is a 3-level-per-axis, 9-cell impact x probability matrix with row/column headers rather than quadrant-level conceptual labels. Same 2-axis-positioning concept, different cardinality — recorded as corpus evidence for a possible future N x N matrix generalization rather than forced into the existing 2x2 definition.'
+  - section_id: sec-sources
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite the BMW recycling reference underlying the circular-economy claim.'
+    expected_content_type: 'single hyperlinked source label'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+quality_flags: ['sections-uncertain']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Chevron nav top. Upper third: value-chain flow diagram with legend and stat callouts. Upper-middle: 4 numbered capability cards in a row. Bottom third: 3 side-by-side panels — Go-To-Market Strategy (table + timeline), Talent & Partnerships (2x3 grid), Risk & Mitigation (3x3 matrix). Source line at the very bottom.'
+  reading_flow: 'Nav -> value chain (left-to-right) -> capability cards (left-to-right, numbered) -> bottom panels (left-to-right: GTM -> Talent -> Risk).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (purple header bars)'
+    - '#C9A6E8 (lavender table fills)'
+    - '#F4A0A0 / #FCE38A / #B7E4A0 (risk-matrix red/yellow/green cells)'
+    - '#2E9E4F (green numbered-circle markers)'
+  fonts: 'Bold sans-serif headers on solid-purple bars; regular sans body text; italic sub-captions inside capability cards, consistent with earlier pages.'
+  spacing_rhythm: 'Dashed-border sub-panels throughout; tight 3-column bottom band typical of this deck''s dense infographic pages.'
+  icon_style: 'Full-color flat icons in the capability cards (magnifying glass, syringe, gear-box, geometric solid, robot arm, checkmark/cross) and the Talent/Partnerships logos — same full-color-icon register noted on p003, not the monochrome-purple style of p002.'
+  chart_treatments: 'No true charts; one color-coded grid (risk matrix) functions as the closest thing to a data visualization here.'
+candidate_block_schemas:
+  - 'Branching value-chain flow with cost/yield stat callouts and a present-vs-intervention legend, cross-referenced by numbered circles to a card row below.'
+  - '3x3 impact x probability risk matrix with color-coded cells and a dedicated Key Risk row — near-miss evidence for a generalized N x N positioning-matrix block (see sec-risk-matrix rejection note).'
+family_hints:
+  - 'Full-color flat icon register recurs here (as on p003''s comparison table), suggesting this deck mixes monochrome-purple pictograms (p002) and full-color flat icons (p003, p006) by content type rather than a single consistent icon family — worth checking at synthesis time.'

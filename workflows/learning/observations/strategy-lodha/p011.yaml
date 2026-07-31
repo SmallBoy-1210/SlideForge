@@ -1,0 +1,99 @@
+observation_id: obs.strategy-lodha.p011
+source_id: src.strategy-lodha
+page: 11
+slide_archetype: go-to-market
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Distribution/Go-to-market strategy continuation slide with headline:
+    "NRIs Favor Online & Expo Channels, Retirees Trust Traditional Marketing & Senior-Focused
+    Events." Shows sales channels by customer type for NRI & Investors and Retirees
+    segments, each with reference case studies. Channel focus callouts at bottom.
+    Render-verified by Sonnet pass-2: no disagreement; structurally identical to p10.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'GTM headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width, below nav)'
+    section_purpose: 'State which channel each customer segment favors.'
+    expected_content_type: 'one-sentence claim with the two segment names highlighted in color'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Segment names ("NRIs", "Retirees") colored inline, matching each column below.'
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with DISTRIBUTION STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-segment-left
+    section_name: 'NRI & Investors channel column'
+    section_archetype: option-column
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-half'
+    section_purpose: 'Detail the 3 recommended channels for the NRI/investor segment.'
+    expected_content_type: 'intro paragraph + 3 dashed channel cards, each icon/logo + "MUST HAVE" tag + description'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001, blk.icon-label-list.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-segment-right
+    section_name: 'Retirees channel column'
+    section_archetype: option-column
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-half'
+    section_purpose: 'Detail the 2 recommended channels for the retiree segment, each with named reference case studies.'
+    expected_content_type: 'intro paragraph + 2 dashed channel cards with "MUST HAVE" tags, case-study names, and description'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Includes named external reference case studies (Godrej, Tata Housing, Columbia Pacific, Ashiana) inline within the cards -- a citation-like device not seen in the p10 mirror.'
+  - section_id: sec-channel-focus-left
+    section_name: 'Channel focus (NRI & Investors)'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-left'
+    section_purpose: 'Give 3 tactical guidance statements for executing the NRI/investor channel strategy.'
+    expected_content_type: '3 rounded-pill bullet statements'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-channel-focus-right
+    section_name: 'Channel focus (Retirees)'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-right'
+    section_purpose: 'Give 3 tactical guidance statements for executing the retiree channel strategy.'
+    expected_content_type: '3 rounded-pill bullet statements'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Identical structure to p10: top nav strip, centered headline, vertical divider splitting the slide into NRI & Investors (left) and Retirees (right) columns, each with intro paragraph, "How to reach them?" subheader, dashed channel cards, and a bottom "Channel focus" pill list.'
+  reading_flow: 'Headline first, then left column top-to-bottom, then right column top-to-bottom.'
+  density: dense
+token_readings:
+  dominant_colors: ['#A9822E gold dashed card borders', '#D6CBB0 tan "Channel focus" pill fill', '#7FBF8F green "MUST HAVE" badge', '#1A1A1A charcoal text']
+  fonts: 'Bold sans-serif headline and subheaders; regular sans-serif card body text.'
+  spacing_rhythm: 'Strict left/right mirror symmetry with a thin vertical rule divider, identical to p10.'
+  icon_style: 'Flat full-color illustration icons plus real third-party brand/event logos (IREX Mumbai, Embassy, Puravankara, Square Yards).'
+  chart_treatments: 'n/a (no charts on this page)'
+candidate_block_schemas: []
+family_hints:
+  - 'Second occurrence (with p10) of the mirrored two-column option-column + vertical-divider template -- confirms this as the deck''s standard GTM/channel-strategy layout, not a one-off.'
+quality_flags: []

@@ -1,0 +1,95 @@
+observation_id: 'obs.others-rb-global-challenge.p009'
+source_id: 'src.others-rb-global-challenge'
+page: 9
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: right half explicitly frames launch synergies across a 4P-like structure (Target Segment, Production, Marketing, Distribution) for launching under the existing Dettol brand — a textbook go-to-market signal. Left half (usage steps + product-fit rationale) is supporting content, not a competing archetype. Confidence held at pass-1''s 0.88, trimmed marginally since the left half''s step sequence has an implementation-step flavor that a stricter reading might weight differently.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: Dettol ProtecDoor - The Synergies'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic without asserting a claim.'
+    expected_content_type: 'topic label, bold white on gradient bar'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-usage-steps'
+    section_name: 'Three-step usage sequence'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Shows how simply the product integrates into an existing daily action, supporting the adoption-ease argument for launch.'
+    expected_content_type: 'product render + 3 numbered steps (Open door / Push and Collect / Rub and enter) connected by bold arrows'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Not blk.chevron-nav-strip.001: this is argument content (product-use walkthrough) rather than deck wayfinding, so despite the sequential-arrow grammar it is not linked to the navigation block.'
+      - 'Candidate for a new ''numbered arrow step sequence'' block if this pattern recurs — distinct from blk.icon-label-list.001 (numbered items here are full action steps, not icon+label enumerations) and from the persona-journey chevron lanes on p005 (no persona/legend framing here).'
+  - section_id: 'sec-why-rationale'
+    section_name: 'Product-fit rationale box (Intuitive Use / Easy Installation)'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-third (lower, bordered box with a rotated ''WHY?'' side label)'
+    section_purpose: 'Explains why the product fits naturally into user behavior, reinforcing the adoption-ease case for launch.'
+    expected_content_type: 'one bordered box containing 2 icon+heading+sentence groups (Intuitive Use; Easy Installation)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'A single bordered card containing 2 internal icon+heading+text groups, rather than 2 separate parallel cards — a compressed variant of blk.insight-card.001''s usual parallel-grid deployment; still counted as evidence for the block given the shared icon+heading+body anatomy.'
+      - 'Rotated ''WHY?'' side label functions as a zone caption rather than its own content and is folded into this section rather than treated as a separate zone.'
+  - section_id: 'sec-brand-synergy-reasons'
+    section_name: 'Why-launch-under-Dettol synergy list'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'right-half'
+    section_purpose: 'Justifies launching the product under the existing Dettol brand across four functional dimensions.'
+    expected_content_type: '''WHY LAUNCH UNDER DETTOL?'' sub-heading + Dettol/ProtecDoor brand lockup + 4 rows, each: icon + category label (Target Segment, Production, Marketing, Distribution) + adjacent bordered explanation-sentence box'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'The icon+category-label pairing (left) matches blk.icon-label-list.001''s anatomy directly; the adjacent full-sentence explanation boxes are an additional paired element beyond that block''s ''short label'' content-slot constraint (labels here are full justifications, not ≤6-word tags) — linked for the icon+label part, with the explanation-box extension noted as a candidate refinement.'
+      - '4P-like structure (segment/production/marketing/distribution) is a strong go-to-market discriminating signal per the taxonomy.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, identical position and content to p002-p008.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | left-third: product render + 3-step usage sequence, then a bordered ''WHY?'' rationale box below | vertical divider line | right-half: ''WHY LAUNCH UNDER DETTOL?'' heading + brand lockup + 4 icon-labeled synergy rows | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title sets the topic; eye reads the left column top-to-bottom (product use steps, then behavioral-fit rationale), then crosses the divider to the right column, reading the brand lockup and the four synergy rows top-to-bottom (segment → production → marketing → distribution).'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start)' }
+    - { hex: '#4B2D72', name: 'deep purple (title-bar gradient end)' }
+    - { hex: '#2E5C8A', name: 'steel-blue (bordered-box outlines, right-column icons)' }
+    - { hex: '#4E9A51', name: 'Dettol green (product render + brand lockup accent)' }
+    - { hex: '#3B4652', name: 'dark slate (footer rule)' }
+  font_tendencies: 'Bold sans all-caps for step labels and category labels; bold colored sans for sub-headings (''INTUITIVE USE'', ''EASY INSTALLATION'' in blue); regular sans for explanatory sentences with bold inline emphasis — consistent with the deck-wide system.'
+  spacing_rhythm: 'Two-column split by a thin vertical rule, each column internally stacked (steps-then-rationale on the left, heading-then-4-rows on the right) — a clear left/right argument division.'
+  icon_style: 'Solid-fill light-blue pictogram icons (people group, factory-with-person, gear-person-coin cluster, delivery truck) for the right column — a fourth distinct icon family in this deck (alongside p004''s full-color buildings, p005''s black line-art, p006''s mixed set); left-column icons (water droplets, hand-wave, door) are a fifth, thin blue-line style.'
+  chart_treatments: 'None — no charts on this slide.'
+candidate_block_schemas:
+  - 'Numbered arrow-connected step sequence (Step 1/2/3 with bold sequential arrows, product render alongside) as a compact how-to-use device — distinct from blk.chevron-nav-strip.001 (navigation) and from the persona-journey lanes on p005; candidate new block if recurring.'
+  - 'Icon+category-label paired with an adjacent full-sentence explanation box, repeated as parallel rows — an extension of blk.icon-label-list.001 worth formalizing if seen again (label ceiling would need to raise past ≤6 words for the paired box).'
+family_hints:
+  - 'At least five distinct icon styles now observed across 5 pages of this single deck (p004 full-color buildings, p005 black line-art + colored domain icons, p006 mixed line icons, p008 no icons, p009 two more blue-toned families) — icon sourcing in this deck reads as assembled from multiple stock packs rather than one custom family; important for token confidence at the family level.'
+quality_flags: []

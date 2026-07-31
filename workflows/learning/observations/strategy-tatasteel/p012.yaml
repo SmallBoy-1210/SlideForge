@@ -1,0 +1,56 @@
+observation_id: obs.strategy-tatasteel.p012
+source_id: src.strategy-tatasteel
+page: 12
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  secondary_archetype: risk-mitigation
+  rationale: 'Reclassified (swapped primary/secondary vs. pass-1), for the same deck-internal-consistency reason as p011: this page carries the identical ''ANNEXURES'' backup-section title, clipped-title defect, and plain no-chrome register as p008-p011, so appendix is primary per the canonical appendix ruling, with the page''s specific content pattern as secondary. Content is unambiguously risk-mitigation: 10 named risk categories, each with description, impact, likelihood, mitigation strategy, and a success-metric/KPI — a textbook paired risk-mitigation-box table, kept as secondary_archetype.'
+sections:
+  - section_id: sec-title
+    section_name: 'ANNEXURES title band'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Mark this page as backup/annex material.'
+    expected_content_type: 'all-caps title bar, no subtitle this time'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same recurring top-edge title-clipping defect as p008-p011.'
+  - section_id: sec-risk-table
+    section_name: 'Comprehensive risk register'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: appendix
+    relative_position: 'center (full-width table, spans nearly the entire canvas)'
+    section_purpose: 'Enumerate 10 risk categories with description, impact, likelihood, mitigation strategy, and success metric.'
+    expected_content_type: '10-row x 6-column table'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Likelihood is a plain text label per row (High/Medium/Low or a range), not a plotted impact x likelihood grid — considered and rejected blk.two-by-two-matrix.001 for the same reason as p006''s risk matrix: this is a list-form table, not a 2-axis spatial grid, so no link, consistent with rejecting it here too.'
+quality_flags: ['layout-defect-title-clipped', 'pass1-content-mismatch-corrected']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top purple title band (clipped), no subtitle. Single dense native table occupying nearly the full remaining canvas, 10 rows with alternating lavender/white shading.'
+  reading_flow: 'Title -> table top-to-bottom, risk category by risk category.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (title bar)'
+    - '#E8D4F5 (alternating lavender rows)'
+    - '#FFFFFF (page background, alternating rows)'
+    - '#000000 (body text, bold key terms inline)'
+  fonts: 'Bold sans-serif for risk-category labels and column headers; regular sans body with inline bold emphasis on named mitigations/entities.'
+  spacing_rhythm: 'Same alternating-row native table convention as p010/p011, now filling nearly the full canvas due to 10 rows.'
+  icon_style: 'None.'
+  chart_treatments: 'None — pure table; no risk-impact/likelihood grid despite this being risk-mitigation content (contrast p006''s genuine 3x3 grid in the main body).'
+candidate_block_schemas: []
+family_hints:
+  - 'Fifth consecutive appendix page (p008-p012) in the plain-white, no-chrome, no-nav register — the appendix family is now well-evidenced (5/13 pages in this single deck) as a distinct design register from the main-body purple/lavender infographic family.'
+  - 'This deck represents risk content two different ways depending on section: a true 3x3 color-coded grid in the main body (p006) vs. a plain list-table in the appendix (p012) — same underlying content type, two different visual treatments, useful evidence for family-level variation.'

@@ -1,0 +1,59 @@
+observation_id: obs.others-redefine.p001
+source_id: src.others-redefine
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (2026-07-26, sonnet-pass2 re-check, no disagreement). Textbook title slide: deck/product name (REDEFINE) + tagline, team name, and three team-member persona cards with photos -- sparse body argument, clear deck-opener signals.'
+sections:
+  - section_id: sec-hero-visual
+    section_name: 'Sustainability icon-collage banner'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Set a sustainability/clean-energy tone behind the deck brand before any argument begins'
+    expected_content_type: 'full-width flat-illustration collage of sustainability icons (wind turbines, solar panels, hydrogen, factory, trees, mountains, water)'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Illustration is a continuous flat-vector skyline/landscape scene, not photographic -- same icon set reappears on p010 (conclusion) as a smaller bottom-strip decoration, bookending the deck.']
+  - section_id: sec-slide-title
+    section_name: 'Deck brand + team name'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-center (overlaid on hero band)'
+    section_purpose: 'Name the solution brand and the presenting team'
+    expected_content_type: 'wordmark logo + tagline + team name line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['''REDEFINE'' wordmark in bold red/black with a hashtag tagline (''#ShapingThePowerOfTomorrow'') beneath it, then ''TEAM CNP, IIM LUCKNOW'' in smaller red/black caps -- centered within the hero illustration band, not a separate zone.']
+  - section_id: sec-team-personas
+    section_name: 'Team member cards'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-band (full-width, 3-column row)'
+    section_purpose: 'Introduce the three presenting team members with credentials'
+    expected_content_type: 'circular photo + name (first 2 letters colored) + degree + college + work experience, repeated 3x'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 3 cards, evenly spaced across the bottom band; each has a circular cropped portrait photo, bold name with the first two letters in red, then 2-3 lines of plain credential text (degree, college, work experience) -- no card border/fill, photo + text float directly on white.']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top ~55% is a full-width flat-illustration band with the brand wordmark and team name centered on it; bottom ~45% is a 3-column row of circular team photos with credential text beneath each'
+  reading_flow: 'top-down: illustration sets tone, wordmark/tagline/team name next, then left-to-right across the three persona cards'
+  density: moderate
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1E7FB8 (illustration blue -- water/sky/tech icons)', '#5A8F3C (illustration green -- trees/leaf icons)', '#E2231A (red brand accent, wordmark + name initials)', '#1A1A1A (black text)']
+  fonts: 'sans-serif throughout; bold heavy weight for the wordmark, medium-bold for team name/persona names, regular weight for credential lines -- moderate weight contrast'
+  spacing_rhythm: 'even 3-column grid for persona cards with generous horizontal gutters; illustration band has no text-safe margin issues'
+  icon_style: 'flat, 2-3 color, geometric/rounded vector icon-illustration style (distinct from the deck''s later line-icon style used from p002 onward)'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - 'circular-photo persona card: portrait + two-tone initials name + stacked credential lines, no border/fill'
+  - 'full-width flat-illustration hero band used as a brand backdrop, reused in miniature on the closing slide'
+family_hints:
+  - 'flat vector sustainability-icon illustration style with blue/green/red palette, distinct from the icon family used in the deck''s body slides (p002-p009), suggesting the title/closing slides use a separate template layer'
+quality_flags: []

@@ -1,0 +1,84 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p058
+source_id: src.finance-exchequer-iima-netmeds
+page: 58
+slide_archetype: competitive-landscape
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.8
+  rationale: 'Render of p058.png does NOT match the stored record: it shows a dense
+    ''E-PHARMACY COMPETITOR ANALYSIS'' comparison matrix (netmeds.com / PharmEasy
+    / 1mg logos as column headers, a ''Parameter'' row-label column, and one populated
+    criterion row on ''Time, Scope, and Size ambitions'' comparing each competitor''s
+    growth model and size ambitions) — not a sparse section-divider. The deck-nav
+    breadcrumb still highlights ''Competitor Analysis'' (not ''Recommendations''),
+    consistent with this being competitor-comparison content, not a divider into
+    the Recommendations section.'
+  secondary_archetype: comparison
+  note: 'Corrected from section-divider (pass-1/prior record) to competitive-landscape
+    after re-checking the render. The true section-divider content (''RECOMMENDATIONS''
+    on an otherwise blank canvas) is what actually appears in p059.png, and the MECE
+    ERRC recommendation content the prior p059 record described actually appears
+    in p060.png — the three records'' rationales were shifted by one page relative
+    to their renders. Corrected here and in p059/p060.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck section breadcrumb'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: top-band
+    section_purpose: 'Shows progress through the deck''s 7 major sections, highlighting ''Competitor Analysis''.'
+    expected_content_type: '7-item horizontal chevron breadcrumb + tri-color progress bar beneath'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Competitor analysis title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: competitive-landscape
+    relative_position: top-band
+    section_purpose: 'Names the slide''s topic.'
+    expected_content_type: 'Short title text (''E-PHARMACY COMPETITOR ANALYSIS'') on a full-width solid teal drop-shadowed banner'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-competitor-header-row
+    section_name: 'Competitor logo header row'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: competitive-landscape
+    relative_position: upper-body
+    section_purpose: 'Labels each comparison column with the competing company''s logo.'
+    expected_content_type: '3 competitor logos (netmeds.com, PharmEasy, 1mg) as column headers beside a ''Parameter'' row-label header cell'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Left header cell (''Parameter'') is filled with the deck''s light-cyan label-chip color; logo cells sit on plain white.'
+  - section_id: sec-criterion-ambitions
+    section_name: 'Time/Scope/Size ambitions comparison row'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: competitive-landscape
+    relative_position: center-band
+    section_purpose: 'Compares each competitor''s growth model and expansion ambitions.'
+    expected_content_type: 'Bold question label cell + 3 parallel paragraph-text cells (one per competitor) describing growth model and size ambitions'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Row label cell has light-cyan fill and bold text, matching the header-chip family used elsewhere in the deck.'
+      - 'Only one criterion row is populated; roughly two-thirds of the canvas below is left blank, suggesting either a single-criterion focus or an unfinished template with room for more rows.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav breadcrumb + logo; below: title banner; upper-third: single comparison-matrix row (logo headers + one criterion row); lower two-thirds: blank white canvas'
+  reading_flow: 'top-down through nav/title, then left-to-right across the 3 competitor columns of the single populated row'
+  density: sparse
+token_readings:
+  dominant_colors: ['#1E8F8A (title banner teal)', '#DCF3F1 (row-label light-cyan fill)', '#00A99D (netmeds logo teal)', '#59B94A (PharmEasy green)', '#F04E45 (1mg red)', '#FFFFFF background']
+  font_tendencies: 'Same sans-serif family as prior pages; row-label bold, body paragraph text regular ~18-20pt'
+  spacing_rhythm: 'Generous — populated content confined to the top third, leaving very large unused whitespace below'
+  icon_style: 'Competitor brand logos only; no custom icon set'
+  chart_treatments: 'none on this page'
+candidate_block_schemas:
+  - 'Light-cyan bold-label header chip reused again as the comparison row''s criterion-label cell (same block family as p023/p024 sub-headers)'
+family_hints:
+  - 'Logo-as-column-header comparison matrix is a distinct, reusable competitive-landscape block not seen on p023/p024'
+quality_flags: ['pass1-content-mismatch-corrected']

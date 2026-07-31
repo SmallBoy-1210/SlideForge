@@ -1,0 +1,158 @@
+observation_id: obs.strategy-natwest-2022.p005
+source_id: src.strategy-natwest-2022
+page: 5
+slide_archetype: go-to-market
+classification:
+  primary: go-to-market
+  confidence: 0.78
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Title ''MARKETING STRATEGY'' with intro prose
+    on omni-channel customer experience mapping, a 4-phase journey chevron (Awareness
+    / Evaluation / Purchase / Post-Purchase), and a detailed touchpoint-by-touchpoint
+    channel-mix diagram (SEO, content marketing, digital advertising, social media,
+    mobile marketing, CRO, marketing automation) matches go-to-market''s defining
+    signals (channel mixes, campaign phases) well. Pass-1 rationale was accurate.
+    Confidence nudged down slightly from 0.80 to 0.78: several content cells in
+    the touchpoint diagram still read literal placeholder text (''abc''), which
+    weakens confidence that the full intended argument is legible from this render
+    -- flagged in quality_flags, not escalated, since the archetype match itself
+    is unaffected by the unfinished cells.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Slide title: MARKETING STRATEGY'
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: top-band, full-width
+  section_purpose: Name the topic of channel/touchpoint strategy covered below.
+  expected_content_type: short bold headline
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same blush band + top-right dashed-diagonal decoration as p002-p004 -- deck-wide
+    title chrome confirmed on 5 consecutive pages.'
+- section_id: sec-intro-context
+  section_name: Framing paragraph
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: upper-band, full-width, below title
+  section_purpose: Explain why an omni-channel touchpoint map matters and how to
+    read the diagram below.
+  expected_content_type: 3-line prose paragraph
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Plain black text on white, no chip/icon prefix -- distinct register from the
+    Objective/Recommendation chip rows on p002; reads as scene-setting prose rather
+    than a boxed claim, so kept as supporting-rationale rather than key-message-banner.'
+- section_id: sec-journey-phase-row
+  section_name: Customer journey phase chevron
+  section_archetype: phase-row
+  parent_slide_archetype: go-to-market
+  relative_position: upper-middle, full-width
+  section_purpose: Segment the customer journey into named phases that structure
+    the touchpoint diagram below.
+  expected_content_type: 5-segment chevron/tab strip (axis label + 4 phase names)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Leftmost segment (''Customer Journey'') is an axis label, not a phase, followed
+    by 4 true phases (Awareness, Evaluation, Purchase, Post-Purchase) in a connected
+    chevron/arrow bar pointing right.'
+  - 'Visually resembles blk.chevron-nav-strip.001''s chevron shape but purpose differs
+    (in-slide process phases, not deck-level wayfinding) -- not linked to that block;
+    see candidate_block_schemas.'
+- section_id: sec-touchpoint-diagram
+  section_name: Digital marketing touchpoint flow
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: go-to-market
+  relative_position: center, full-width, largest bordered region
+  section_purpose: Map specific marketing channels to each touchpoint along the
+    customer journey, bookended by analytics tracking at start and end.
+  expected_content_type: sinuous wave/ribbon path with 6 icon roundels (touchpoints),
+    each flanked by 2 hexagon channel labels above and below, bookended by Start/End
+    hexagon nodes with descriptive captions
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Start and End hexagon nodes both read ''Digital Marketing Analytics'' with
+    green ''START'' / orange ''END'' tags and a supporting caption paragraph --
+    frames the flow as a closed-loop, analytics-bookended process.'
+  - 'Diagonal torn-ribbon labels read ''Touchpoint 2'' through ''Touchpoint 6''
+    across the icon roundels -- appears to be a stock diagram asset (dashed-edge
+    ribbon clip art), likely intentional sequence numbering rather than an error.'
+  - 'UNRESOLVED CONTENT ISSUE: several fields still read literal placeholder text
+    (''abc'') -- the vertical light-pink boxes under Awareness/Evaluation/Purchase
+    and several sub-labels beneath the wave icons were never replaced with real
+    copy. Flagged in quality_flags as unfinished-placeholder-content; treat this
+    section''s full layout intent (not its literal text) as the learning signal.'
+  - 'Grey annotation box top-left (''Every touchpoint is an opportunity to move
+    the prospect/customer further down the customer buying journey'') is an annotation-layer
+    note attached to this section, not a separate zone.'
+  - 'Wave/ribbon path with icon roundels is a different flow grammar from p002''s
+    straight-line circular-badge customer journey -- two distinct journey-diagram
+    styles coexist in this deck; see family_hints.'
+- section_id: sec-footer
+  section_name: Footer logo and page number
+  section_archetype: logo-strip
+  parent_slide_archetype: go-to-market
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent deck branding and pagination.
+  expected_content_type: small logo + page number badge
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Identical footer chrome to p002-p004.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band (pink): slide title; upper band: framing paragraph; upper-middle:
+    5-segment phase chevron; center (bordered box, largest zone): wave-path touchpoint
+    diagram with Start/End hexagon bookends and per-phase channel hexagons; bottom
+    strip: purple footer bar.'
+  reading_flow: 'title -> framing paragraph -> phase chevron (sets the 4-phase
+    structure) -> touchpoint wave diagram left-to-right (Start -> Awareness ->
+    Evaluation -> Purchase -> Post-Purchase -> End) -> footer.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'deep purple #4B2E5B (chevron segments, hexagon nodes, footer)'
+  - 'mid mauve #8B6FA8 (phase chevron alternating segments)'
+  - 'blush pink #FCE9E9 (title band, vertical phase-background boxes, page-number
+    chip)'
+  - 'light lavender #C9BEDD (channel hexagon fills)'
+  - 'green #4C9A2A (START label) / orange #D2691E (END label) -- one-off semantic
+    color use not seen elsewhere in the deck so far'
+  font_tendencies: 'Bold sans-serif title and chevron/hexagon labels; regular sans-serif
+    body paragraph and channel labels; bold colored caps for START/END.'
+  spacing_rhythm: 'Even horizontal rhythm across 6 touchpoint stops; vertical hexagon
+    pairs stacked with consistent gaps above/below the wave.'
+  icon_style: 'Mixed icon register: flat black glyphs inside white circular roundels
+    on the wave path (magnifying glass, ad/funnel truck, camera, document, phone,
+    gift/kiosk); plain text-only hexagons (no icon glyphs) for channel labels --
+    a departure from the icon+label pairing rule seen elsewhere in the deck.'
+  chart_treatments: 'None; this is a diagram, not a chart.'
+candidate_block_schemas:
+- 'Sinuous wave-path touchpoint diagram: a curved ribbon path with N icon roundels
+  and paired above/below hexagon channel labels, bookended by named Start/End nodes.
+  Distinct from p002''s straight-line circular-badge journey (different path geometry,
+  different node shape) -- likely evidence of a different template/clip-art source
+  used for this slide specifically. Not a match for any existing block; watch for
+  repetition before proposing a new block ID.'
+- 'Plain-text hexagon channel label (no icon): a repeatable small unit, but too
+  thin (one slide) to propose a block yet.'
+family_hints:
+- 'Two incompatible customer-journey diagram grammars appear in this deck (p002:
+  straight axis + filled-circle icon badges; p005: curved wave + icon roundels +
+  hexagon channel tags) -- suggests slides were assembled from more than one template
+  source. Worth surfacing to the orchestrator if this deck is used to ground a
+  ''customer journey'' block, since the two are not visually reconcilable as one
+  family trait.'
+- 'Blush/purple palette and title-band chrome remain consistent even though the
+  diagram grammar below it is not -- palette-level consistency is stronger than
+  diagram-level consistency in this deck.'
+quality_flags:
+- unfinished-placeholder-content

@@ -1,0 +1,109 @@
+observation_id: obs.others-renew-2.p013
+source_id: src.others-renew-2
+page: 13
+slide_archetype: financial-projection
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Verified against render p013.png. Titled ''Financial Analysis'' with subtitle
+    ''Value creation for clients''. Contains an assumptions/cost-reduction table, a
+    large sensitivity data matrix, and a 10-year savings/cost/PV table - presents client-side
+    financial impact of CEMS adoption. Matches financial-projection cleanly.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: financial-projection
+  relative_position: top-band
+  section_purpose: 'Name the slide as the financial analysis of client value creation.'
+  expected_content_type: 'bold header chip label + italic descriptive subtitle'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Subtitle ''Value creation for clients'' is a topic phrase, not a claim sentence,
+    so it stays folded into slide-title rather than being read as key-message-banner.'
+- section_id: sec-assumptions-cost-table
+  section_name: 'Assumptions and cost-reduction table'
+  section_archetype: assumption-note
+  parent_slide_archetype: financial-projection
+  relative_position: 'left-third'
+  section_purpose: 'State the explicit cost/emission-reduction assumptions and roll
+    them into a total cost-savings figure.'
+  expected_content_type: 'two-part table: input-assumption rows + cost-reduction rows
+    ending in a highlighted total'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - '''Assumptions'' and ''Cost Reduction'' sub-headers are solid dark-green chip
+    bars inside one continuous bordered table, not two separate tables.'
+- section_id: sec-sensitivity-matrix
+  section_name: 'Electricity/emissions sensitivity matrix'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'center (cols 2-6, upper two-thirds)'
+  section_purpose: 'Show the 8x7 sensitivity of annual cost savings to the reduction-in-electricity
+    and reduction-in-emissions assumptions, resolving to one average-savings figure.'
+  expected_content_type: 'data matrix table with row/column headers and a highlighted
+    summary band'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 chart-zone: this is a row/column data table (percentages
+    x currency values), not an axes/bar/line/pie chart (pass1-content-mismatch-corrected).'
+- section_id: sec-tenyear-table
+  section_name: '10-year savings/cost/PV table'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'bottom-strip (full-width, 10-col row)'
+  section_purpose: 'Project savings, cost, and net benefit over a 10-year horizon and
+    total the present value.'
+  expected_content_type: '10-column year-by-year financial table with a highlighted
+    PV-total cell'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 stat-cluster: this is a full data table across 10 year-columns,
+    not a small cluster of oversized standalone numerals (pass1-content-mismatch-corrected).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top title band with company logo; left third: stacked Assumptions/Cost-Reduction
+    table; center-right: large 8x7 sensitivity matrix with a highlighted average-savings
+    footer band; full-width bottom strip: 10-year savings/cost/PV table with a highlighted
+    PV-total cell.'
+  reading_flow: 'Title -> left assumptions/cost-reduction table -> sensitivity matrix
+    (center) -> ten-year table (bottom).'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep green header/chip bars)'
+  - '#dbead2 (pale green table body fills)'
+  - '#8cc63f (light green accent band, page footer)'
+  - '#ffffff (white background and alternating rows)'
+  font_tendencies: 'Bold sans-serif chip headers and table headers; regular sans-serif
+    numeric/table body; italic script-leaning font for the subtitle line.'
+  spacing_rhythm: 'Dense but ruled table grids; consistent header-bar height across
+    all three tables; thin green footer rule at page bottom.'
+  icon_style: 'None - purely tabular/typographic.'
+  chart_treatments: 'No native charts; all quantitative content is presented as ruled
+    data tables, consistent with the deck''s table-first convention (see p011).'
+candidate_block_schemas:
+- 'Stacked assumptions-and-rollup table: dark-green chip sub-headers dividing one
+  bordered table into an inputs block and a resulting-total block, ending in a highlighted
+  total row - a financial-table pattern distinct from blk.colored-cell-gantt.001 (which
+  shades cells by phase, not by highlighting a single total); worth a dedicated block
+  if corroborated elsewhere.'
+family_hints:
+- 'Same deep-green/lime-green chip-and-table system as p011 and p014 - this deck leans
+  on native tables (never charts) for all quantitative content.'
+quality_flags:
+- pass1-content-mismatch-corrected

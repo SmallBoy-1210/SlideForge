@@ -1,0 +1,147 @@
+observation_id: obs.marketing-p-g-peakathon.p005
+source_id: src.marketing-p-g-peakathon
+page: 5
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Detailed recommendation for ''Salon Partnerships'' initiative. Key benefits stated (strengthened relationships, increased adoption, enhanced brand visibility). Numbered execution sections: customer trigger identification, partnership formalization and stylist training, salon switch challenge launch, and financial estimates. Includes challenges and solutions matrix at bottom. Render-verified 2026-07-26 by sonnet-pass2 extraction; slide-archetype agreed, no change.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Initiative name title'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Names the initiative being detailed on this slide.'
+    expected_content_type: 'short bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 merged this with the subtitle sentence under key-message-banner; split because ''Salon Partnerships'' is a bare topic label, not a claim.'
+  - section_id: sec-key-message
+    section_name: 'Initiative one-line description'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'States the initiative''s value proposition as a full descriptive claim sentence.'
+    expected_content_type: 'one-sentence bold-highlighted description'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-benefits-panel
+    section_name: 'Benefits checklist banner'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: upper-band
+    section_purpose: 'States the recommended initiative''s key benefits.'
+    expected_content_type: 'icon + 3 short check-marked outcome phrases'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-purchase-trigger-chart
+    section_name: 'Customer purchase-trigger bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: left-upper
+    section_purpose: 'Ranks the factors that trigger a salon customer''s purchase decision, motivating the initiative.'
+    expected_content_type: 'single-series horizontal bar chart, 0-100% axis'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-salon-table
+    section_name: 'Target salon-chain table'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: left-lower
+    section_purpose: 'Lists candidate salon chains with outlet counts and price points to size the partnership opportunity.'
+    expected_content_type: '3-column table (salon name / # of outlets / avg. service price)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-partnership-training
+    section_name: 'Step 2: Formalize partnerships and train stylists'
+    section_archetype: implementation-step
+    parent_slide_archetype: recommendation
+    relative_position: center
+    section_purpose: 'Details how salon contracts and stylist training will be executed.'
+    expected_content_type: 'photo + bullets + dashed-border benchmark callout with a second photo'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Dashed-border callout cites an external benchmark (L''Oreal salon partnership, +12% sales) with a Kerastase in-salon display photo.'
+  - section_id: sec-switch-challenge
+    section_name: 'Step 3: Salon switch challenge and expansion'
+    section_archetype: implementation-step
+    parent_slide_archetype: recommendation
+    relative_position: right-upper
+    section_purpose: 'Details the influencer-driven challenge launch and Tier-2 expansion plan.'
+    expected_content_type: 'bullets'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-financial-donut
+    section_name: 'Step 4: Financial estimates'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: right-lower
+    section_purpose: 'Breaks down the initiative''s total initial investment by cost category.'
+    expected_content_type: 'donut/ring chart with a bold central total figure and radiating category labels'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-challenges-solutions
+    section_name: 'Step 5: Challenges and solutions row'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: recommendation
+    relative_position: bottom-band
+    section_purpose: 'Pairs each partnership risk with its mitigation across parallel columns.'
+    expected_content_type: 'icon + challenge label (row 1) paired with a solution sentence (row 2), per column'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 4 paired columns: Stylist Buy-in, Customer Scepticism, Price Sensitivity, Supply Chain, each headed by a small line icon (comb, star rating, price tag, box).'
+  - section_id: sec-source-footnote
+    section_name: 'Source citation line'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: bottom-strip
+    section_purpose: 'Cites the external sources used to justify the recommendation.'
+    expected_content_type: 'tiny hyperlinked text line'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header + descriptive sentence | full-width benefits banner | body: 3-column numbered row (1 bar chart + table left, 2 photo+bullets+citation center, 3 bullets right) | bottom: numbered 2-column row (4 donut chart right, plus 5 challenges/solutions 4-column row spanning full width) | footer: source line'
+  reading_flow: 'top-down through header/benefits, left-to-right across the numbered 1-3 row, then across the 4-5 row, finishing at the footnote'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#14284f navy (bars, headers)'
+    - '#f2a900 gold/orange (number badges)'
+    - '#e8e8e8 light gray (header bands)'
+    - '#4472c4 monochrome blue (donut chart segments)'
+  fonts: 'sans-serif; bold navy section headers'
+  spacing_rhythm: 'tight 3-column modular grid matching the deck''s numbered-execution-section template'
+  icon_style: 'small navy line icons in the challenges row (comb, star rating, price tag, box); no gold accents on the bar chart here (uniform navy bars)'
+  chart_treatments: 'single-series navy horizontal bar chart; one donut/ring chart with bold central total figure and leader-line category labels'
+candidate_block_schemas:
+  - 'horizontal-ranked-bar-chart: single-series navy bars against a 0-100% axis, used for ranked survey-response charts'
+  - 'ring-budget-chart: donut chart with a bold central total figure and radiating leader-line category labels'
+  - 'challenge-solution-quad: repeating column pairing a line icon + challenge label with a solution sentence beneath, aligned under a shared Challenges/Solutions row label'
+family_hints:
+  - 'challenge-solution-quad block reused with a varying column count (4 here vs 3 on the campaign slide) — same visual template, flexible column count'
+  - 'ring/donut chart with a central total figure recurs for financial-estimate zones across initiative slides'
+  - 'dashed-border external-benchmark citation box appears again in this deck, always adjacent to the second numbered step'
+quality_flags:
+  - pass1-content-mismatch-corrected

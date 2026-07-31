@@ -1,0 +1,208 @@
+source_id: src.marketing-p-g-peakathon
+deck_token_record_id: tokens.marketing-p-g-peakathon
+deck_label: "P&G PEAKathon National Finalist — Team Peak Performers / IIM Lucknow (Herbal Essences '2x users' growth case)"
+pages_total: 10
+pages_sampled: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+sampling_note: >
+  Full-deck coverage (all 10 pages read). Title/team-intro (p1), four dense strategy-initiative
+  pages (Pop-up Hair Care Cafés p3, #PeakHair Campaign p4, Salon Partnerships p5, Naturals Aisle
+  & Vending Machine p6), the deck's chart-heaviest page (Consumer Insights, p8), an appendix
+  divider (p7), a research-methodology page (p9), and the closing "Thank You!" divider (p10).
+
+watermark_note: >
+  IMPORTANT CROSS-CHECK FINDING (not called out for this source in the task brief, but
+  independently confirmed here and already flagged in the prior per-slide extraction pass,
+  see workflows/learning/observations/marketing-p-g-peakathon/p001.yaml section
+  sec-hero-photo): every one of the 10 sampled pages carries the same faint diagonal
+  "Crack Tank" wordmark seen on marketing-colgate-transcend-2025, rendered here in a slightly
+  more saturated pale periwinkle-blue, crossing the full page at roughly 30-45 degrees. Like
+  the Colgate source, this deck's manifest already shows quality_flags: [watermark-stripped]
+  (the text-operator watermark was removed), yet the mark still survives because it is baked
+  into the page as a raster/image layer. It is excluded entirely from every color/palette
+  reading below on every page, including the two sparse divider pages (p7, p10) where the
+  watermark is the single most visually prominent element on an otherwise near-blank page. This
+  is worth flagging back to the orchestrator: the "surviving raster watermark" defect described
+  for Colgate in the task brief is not unique to that source and should probably be checked
+  across the rest of this Compendium sub-corpus rather than treated as a one-off.
+
+color_system:
+  primary:
+    hex_approx: "#0D2748"
+    name: "navy blue"
+    usage: >
+      Bold page titles centered in every header (p2-p6, p8); the 3-block name-strip footer and
+      title band on the title slide (p1); default table-header and single-series bar/donut
+      color across every chart in the deck; body-text emphasis and section-divider text (p7,
+      p10 "Appendix"/"Thank You!").
+    seen_on: [1, 2, 3, 4, 5, 6, 8, 9, 10]
+  secondary:
+    hex_approx: "#F2B90C"
+    name: "gold / amber"
+    usage: >
+      Thin horizontal rule beneath the header on every interior content page; the italicized
+      "PEAK" in the PEAKathon competition wordmark; numbered circular step-badges (1-5) that
+      key every panel on the initiative pages (p3-p6); and — most distinctively — a
+      "highlight the standout data point" role inside comparative bar charts (e.g. the tallest
+      "Product trial" bar on p5, the "Herbal Essences" bar picked out in gold against navy
+      competitor bars on p8's brand-awareness chart, alternating gold/navy series across the
+      Trendsetters vs. Nurturers purchase-trigger charts on p8).
+    seen_on: [1, 2, 3, 4, 5, 6, 8]
+  accent_colors:
+    - { hex_approx: "muted sage green", name: "Herbal Essences brand green", usage: "confined almost entirely to the small Herbal Essences leaf-ring logo, fixed top-left on every interior page — the brand's own green identity is NOT carried into the deck's working chrome (titles, banners, chart defaults all stay navy/gold), only into imagined product-concept renders (green vending-machine mockup p6, green shelf-tag/'naturals aisle' imagery p6, green pop-up cafe backdrop p3)", seen_on: [1, 2, 3, 6] }
+    - { hex_approx: "mixed", name: "light gray banner fill", usage: "flat gray horizontal bands used as the container for the '3-checkmark takeaway' row and each numbered panel's sub-header strip — a structural neutral, not a brand hue", seen_on: [2, 3, 4, 5, 6] }
+  background_strategy: >
+    Two-mode split: the title slide (p1) uses a full-bleed dark, desaturated photographic
+    background (blurred office interior) with a white top logo-strip and a gray title band
+    layered over it; every interior content page (p2-p6, p8, p9) is plain white; the two
+    divider pages (p7 "Appendix", p10 "Thank You!") are also plain white but nearly bare —
+    just a navy heading, a thin navy rule, and the PEAKathon logo bottom-right — a much sparser
+    treatment than the title slide, so the deck's cover and closer do not visually mirror each
+    other (closer pattern seen elsewhere in this corpus).
+  accent_usage_pattern: >
+    Gold is applied with real discipline as a "this is the answer / this is us" signal inside
+    comparative bar charts, while proportion charts (pie/donut cost breakdowns on p3, p4, p5,
+    p6) deliberately stay monochromatic navy-family shades with no gold wedge — i.e. gold marks
+    *comparison-winners*, not *largest-shares*, a distinction maintained consistently across at
+    least 4 chart instances (p5, p8 x3). This is a materially more disciplined accent rule than
+    "accent = whatever looks nice."
+  competition_vs_team_brand_split: >
+    This deck is a clean example of full company-brand adoption at the logo/lockup level (P&G
+    blue-oval logo, Herbal Essences green leaf logo, and the PEAKathon gold-mountain event mark
+    all appear as fixed header/footer chrome on every page) but only a partial adoption at the
+    working-palette level: the deck's actual title/banner/chart color system is a generic
+    navy+gold corporate scheme, not Herbal Essences' own green identity — green shows up only
+    inside imagined product-concept mockups and the small brand logo. This split (brand logos
+    present everywhere, but brand hue not driving the template) should be treated as
+    partial family-override material: the logo lockups are P&G/Herbal-Essences/PEAKathon-
+    specific, but the navy+gold template chrome underneath reads as a reusable generic choice
+    the team made independently of the analyzed brand's actual colors.
+
+typography:
+  family_guess: >
+    Generic corporate sans (Arial/Calibri-class) throughout; bold navy for titles and numerals,
+    regular black/navy for body copy, italic for strap-lines and sourced-claim boxes.
+  weight_size_hierarchy: >
+    Bold navy centered page title (largest element on every interior page) > a full-width
+    italic black strap-line directly beneath the title stating the page's value proposition
+    (e.g. p3: "An immersive, tech-driven experience for personalized hair care solutions via AR
+    consultations, product samples, & expert guidance in a nature-inspired setting") > bold
+    navy numbered-panel sub-headers on gray bands > regular black body bullets, with bold-inline
+    spans flagging key phrases/numbers.
+  action_title_style: >
+    Page titles are short topic/initiative labels ("Pop-up Hair Care Cafés", "#PeakHair
+    Campaign", "Salon Partnerships", "Naturals Aisle and Vending Machine", "Consumer Insights"),
+    not so-what sentences; the persuasive "so-what" is consistently pushed into the italic
+    strap-line sentence directly under the title rather than into the title itself — a stable,
+    repeated two-part title convention across every initiative page (p3-p6).
+  label_style: >
+    Bold navy caps/mixed-case for panel sub-headers on gray bands; gold circular numerals for
+    panel sequencing; bold-inline black spans for key terms within bullets and table cells.
+  text_density: >
+    Very high — every initiative page (p3-p6) packs 5 numbered sub-panels (rationale checklist,
+    3-4 content panels, a financial-estimate chart, and a Challenges/Solutions row) onto one
+    slide; p8 (Consumer Insights) is especially dense, tiling 8+ small charts on a single page.
+  seen_on: [1, 2, 3, 4, 5, 6, 8, 9]
+
+spacing_structure:
+  margin_discipline: >
+    Consistent slim outer margins; the header lockup (Herbal Essences logo left / title center
+    / P&G logo right) plus the gold rule beneath it sit at an identical fixed position on every
+    interior content page.
+  grid_tendency: >
+    A highly repeatable panel grid: a 3-checkmark "objectives" band directly under the header,
+    then a numbered 1-5 sequence of gray-banner panels (typically arranged in a loose 3-column
+    layout with panel 4="Financial estimates" and panel 5="Challenges/Solutions" as fixed
+    late-sequence slots) — this exact skeleton recurs on p3, p4, p5, and p6 with only the
+    panel count/content varying.
+  alignment_rigor: >
+    High within the numbered-panel system — gray bands, gold badges, and chart placements align
+    to consistent column positions; p8's dense multi-chart tiling is the one page where spacing
+    gets noticeably tighter and less breathing room is available between chart clusters.
+  whitespace_character: >
+    Low on interior content pages (dense multi-panel dashboards); the two divider pages (p7,
+    p10) are the deck's only genuinely sparse pages, each almost entirely blank white space
+    apart from a heading, a rule, and a corner logo.
+  wayfinding: >
+    A mountain-with-flag "objective" icon repeats in the same position on every initiative page
+    (p3-p6) directly under the header, functioning as a section-type marker; gold numbered
+    circular badges (1-5) key each panel to its role in a fixed sequence, reused identically
+    across pages rather than being page-specific.
+  seen_on: [1, 2, 3, 4, 5, 6, 8, 9, 10]
+
+iconography:
+  style: >
+    Mostly flat monochrome-navy line icons (mountain-flag "objective" marker, comb, star-
+    rating, price tag, shipping box for the Challenges row on p5) plus a small set of official
+    third-party social-platform logos used at native color (Facebook blue, Instagram gradient,
+    YouTube red) for the "Channels" callout on p4.
+  source_guess: >
+    Generic downloaded flat-icon library (Flaticon/Icons8-class) for the monochrome navy icons;
+    official brand-logo artwork for the social-platform marks — not a single custom-drawn set.
+  usage_pattern: >
+    Icons pair 1:1 with specific Challenges/Solutions row items and with the repeated
+    "objective" band; gold numbered circles are the deck's dominant recurring wayfinding device,
+    used far more heavily than pictorial icons.
+  inconsistencies:
+    - "Icon color is not uniform: most icons stay flat navy line-art, but the p4 'Channels' row switches to full-color official social-platform logos with no attempt to recolor them to the navy/gold system."
+  seen_on: [2, 3, 4, 5, 6, 8]
+
+chart_treatment:
+  chart_types_seen:
+    - "pie/donut 'financial estimates' breakdown charts, monochrome navy-family wedge shades, no gold (p3 rent/design/AR-tech cost split; p4 campaign-spend pie; p5 'Total Initial Investment' donut; p6 two donuts for Natural-Aisle and Vending-Machine cost splits) — the single most repeated chart type in the deck, appearing on 4 of 4 sampled initiative pages"
+    - "horizontal bar chart, single-series navy with one gold highlight bar (p5, customer purchase-trigger ranking: Reviews/Product trial/Discounts/Product package)"
+    - "grouped/paired navy-vs-gold bar charts (p8, Consumer Insights): brand-awareness ranking, Trendsetters-vs-Nurturers purchase-trigger comparisons (x2), campaign-channel effectiveness rating (x1) — gold consistently marks either 'us' (Herbal Essences) or the top-ranked item in each chart"
+    - "small inset reference line chart in native Excel-ish styling, embedded inside a dashed-border 'market precedent' callout box (p4: an Olaplex stock-price chart citing its influencer-driven IPO) — borrowed/illustrative reference material, not this deck's own data"
+    - "no perception-map/bubble-scatter chart and no Gantt/timeline-bar chart observed in the sampled pages (contrast with the other two decks sampled alongside this one)"
+  labeling_style: >
+    Direct percentage labels on every pie/donut wedge; bar charts label the axis in percent
+    with no in-bar value labels (values read off the axis); the deck leans on wedge/bar
+    proportion itself as the primary communication device rather than large standalone
+    restated numerals.
+  color_usage_in_data: >
+    Strict two-tier rule: proportion/breakdown charts (pie, donut) stay strictly within a
+    navy-family tonal gradient (light-to-dark blue wedges) with no gold anywhere; comparison
+    charts (bar) use gold specifically to flag the standout/winning/own-brand series against a
+    navy field for everything else. This is a real, consistently-applied semantic rule, not
+    ad hoc per-chart styling.
+  annotation_habits: >
+    A distinctive recurring device: dashed-border "real-world precedent" callout boxes citing
+    an external brand's outcome as supporting evidence, each paired with a small chart or photo
+    (p3: Olay's AI Skin Advisor tool; p4: Olaplex's influencer-driven growth/IPO with a stock
+    chart; p5: L'Oréal's salon-partnership sales lift). This recurs three times across the four
+    sampled initiative pages and functions as the deck's signature "borrowed proof point"
+    annotation style — third-party brand references embedded as supporting evidence rather than
+    the deck's own data, and excluded from this deck's own color/data-palette readings.
+  seen_on: [3, 4, 5, 6, 8]
+
+consistency_score: 0.88
+consistency_rationale: >
+  Very strong repeating template across the four sampled initiative pages (p3-p6) and the
+  chart-heavy Consumer Insights page (p8): identical header lockup, gold rule, 3-checkmark
+  objective band, numbered 1-5 gray-panel sequence, and a genuinely disciplined two-tier
+  chart-color rule (navy-only for proportion charts, gold-highlight for comparison charts)
+  applied consistently rather than chosen per-page. Deductions for: (a) the title slide (p1)
+  and the two divider pages (p7, p10) do not share a matching bookend treatment — the title
+  slide is an elaborate photographic composition while the closer is a nearly bare navy-on-
+  white divider, the same "elaborate cover / sparse closer" mismatch seen in sibling decks
+  elsewhere in this corpus; (b) icon color is not fully unified (flat navy line icons mixed
+  with full-color third-party social logos on p4); (c) the Herbal Essences brand's own green
+  identity is confined to a corner logo and never drives the working template, which is an
+  internally consistent choice but means "brand adoption" here is partial (logo-only), not
+  systemic like the Colgate deck sampled alongside this one.
+
+character_sketch: >
+  A polished, template-driven strategy deck built around a repeatable numbered-panel skeleton
+  (objective checklist -> 1-5 gray panels -> financial-estimate chart -> Challenges/Solutions
+  row) applied near-identically across every initiative page, with a genuinely disciplined
+  navy/gold chart-color rule that reserves gold strictly for "the winning/own-brand data point"
+  and never lets it bleed into proportion charts. Pie/donut cost-breakdown charts are the
+  deck's single most repeated chart type, appearing on every initiative page sampled. A
+  distinctive "real-world precedent" callout box (dashed border, small chart or photo, citing
+  Olay/Olaplex/L'Oréal outcomes as supporting evidence) recurs three times. Institution/brand-
+  specific material: P&G, Herbal Essences, and PEAKathon logo lockups are fixed chrome on every
+  page, but the actual navy+gold working palette is generic template material the team chose
+  independently of Herbal Essences' own green brand identity — a partial rather than full brand
+  adoption, worth distinguishing from the Colgate deck's total palette takeover. A faint
+  diagonal "Crack Tank" watermark, baked into the page raster exactly as documented for the
+  Colgate source, survives on every sampled page here too — a finding not called out in the
+  task brief for this source and worth flagging upstream.

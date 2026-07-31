@@ -1,0 +1,142 @@
+observation_id: 'obs.prod-analytics-salesforce-round1.p002'
+source_id: 'src.prod-analytics-salesforce-round1'
+page: 2
+slide_archetype: 'problem-framing'
+classification:
+  confidence: 0.88
+  classified_by: 'haiku-pass1'
+  rationale: 'Establishes healthcare problem context with: top statement box reframing the case problem (lack of transparency, long wait times, ineffective care); middle section with market statistics ($3.6T+ annual spend, 20% GDP, 3.6M access issues); dual research-insight columns (primary: survey-based behavioral findings; secondary: digital tool usage patterns); bottom pain-point-theme cluster. Dense problem statement and contextual framing before solutions. Clear alignment to problem-framing archetype with market/research evidence. Re-verified against render p002.png -- content and archetype confirmed, no change.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title and subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide topic and frames the analytical scope via a one-line descriptive subtitle.'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-problem-context'
+    section_name: 'Overview of the problem statement'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'upper-band'
+    section_purpose: 'Frames, in prose, why the current healthcare experience is broken and poses the open question the rest of the deck answers.'
+    expected_content_type: 'single dashed-border paragraph of 2-3 sentences on a labeled navy header band'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 coarse label was key-message-banner; corrected on verification -- the text is a discursive framing paragraph ending in an open question (''So what can we do to change it?''), not a single declarative so-what claim, so supporting-rationale fits the taxonomy better.'
+  - section_id: 'sec-market-stats'
+    section_name: 'US healthcare industry stat ribbon'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'upper-band'
+    section_purpose: 'Quantifies the scale of the US healthcare problem via six headline figures.'
+    expected_content_type: '6 big-number + caption cells in a single labeled ribbon, preceded by a left-hand category label cell'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 stat cells; numerals rendered oversized in cyan against a white cell background.'
+  - section_id: 'sec-primary-research'
+    section_name: 'Primary research insights'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'left-half, middle-band'
+    section_purpose: 'Backs the problem framing with first-party survey findings and methodology transparency.'
+    expected_content_type: '3 highlighted percentage findings + a small methodology box (respondent/interview counts) + an audience demographic breakdown'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 folded this and the causes-of-readmission chart under two separate framework-diagram-zone labels; re-split here because this sub-panel is survey/methodology evidence, not a structural diagram.'
+  - section_id: 'sec-causes-chart'
+    section_name: 'Causes of readmission after treatment'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'left-half, lower-middle-band'
+    section_purpose: 'Breaks down the causes of hospital readmission into five weighted categories.'
+    expected_content_type: 'dumbbell/lollipop chart, 5 rows, two percentage endpoints and a cause label per row'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 coarse label was framework-diagram-zone; corrected -- this is an actual data chart (dumbbell/two-point comparison per row), which the section taxonomy explicitly routes to chart-zone regardless of chart type.'
+  - section_id: 'sec-secondary-research'
+    section_name: 'Patient digital tool usage insight cards'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'right-half, middle-band'
+    section_purpose: 'Summarizes secondary-research findings on patient digital-tool usage as parallel insight cards.'
+    expected_content_type: 'icon badge + bold micro-header + 1-2 line caption, repeated'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 5 cards (Importance, Simplification, Portal Usage, Tool Variety, Patient Interests). Pass-1 coarse label was framework-diagram-zone; corrected to insight-card because the content is five independent icon+caption findings, not a structural diagram.'
+  - section_id: 'sec-pain-point-themes'
+    section_name: 'Pain point theme tags'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'left-half, bottom-band'
+    section_purpose: 'Surfaces recurring patient pain-point themes distilled from the research as a mitigation-less challenge list.'
+    expected_content_type: '6 solid-fill pill tags, 2 columns x 3 rows, short phrase each'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Uses the risk-mitigation-box archetype''s mitigation-less challenge-list variant (2026-07-15 broadening) -- these are bare pain-point labels with no paired mitigation on this slide.'
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section tracker'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Shows the slide''s position within the deck''s four-part narrative arc.'
+    expected_content_type: '4 phase labels + connecting line + circular page-number badge, current phase filled'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Tab 1 (''Market Overview'') is filled/highlighted on this page; the same 4-tab strip recurs on pp003-005 with a different tab highlighted each time.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-right-corner'
+    section_purpose: 'Credits the case sponsor on every content slide.'
+    expected_content_type: '1 logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + subtitle (full width); below title: full-width dashed banner ''Overview of the Problem Statement''; below that: full-width 6-cell stat ribbon under a left-hand category label; body splits into a left ~55% ''Primary Research Insights'' column (sub-stats, methodology box, audience overview, and a dumbbell chart) and a right ~45% ''Secondary Research Insights'' column (5 icon+caption cards); below the left column: a 6-pill ''Pain Point Themes'' grid; bottom-strip: 4-tab deck-navigation tracker with circular page number ''01''.'
+  reading_flow: 'top-down through title, framing paragraph, and stat ribbon; then the left column top-to-bottom (primary research, then causes chart, then pain-point themes) before the right column (secondary research insight cards); the bottom nav strip is read last.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'cyan #00A8E8 (stat numerals, chart accents)'
+    - 'navy #0A2A5E (header bands, dashed-frame labels)'
+    - 'light-blue tint #EAF6FD (card fills)'
+    - 'white #FFFFFF background'
+  font_tendencies: 'sans-serif throughout; bold white-on-navy micro-headers for every sub-panel label; big bold cyan numerals for stat callouts; regular-weight body captions.'
+  spacing_rhythm: 'dense grid with small gutters; dashed-border zoning wraps every major and most minor content clusters, a strong deck-level signature.'
+  icon_style: 'flat circular line icons in blue-outline circles, used both as step markers in the dumbbell chart and as badges in the insight cards.'
+  chart_treatment: 'dumbbell/lollipop chart connecting two percentage endpoints per row with small icon markers at each end and a thin connecting line, used for the ''Causes of Readmission'' breakdown instead of bars or a pie.'
+candidate_block_schemas:
+  - 'stat-ribbon block: labeled header cell on the left + N uniform stat cells (big cyan number + caption) filling the rest of a full-width strip.'
+  - 'icon-badge insight card: circular icon badge + bold micro-header + 1-2 line caption, repeated in a vertical or grid list.'
+  - 'pain-point pill: solid-fill rounded-rectangle tag holding a short phrase, repeated in a 2-column x 3-row grid.'
+  - 'deck-nav phase tracker: horizontal row of dashed-outline phase labels connected by a thin line, current phase filled solid, with a circular page-number badge at the right end.'
+family_hints:
+  - 'Dashed black border used to frame every major content zone -- a strong deck-level signature, layered on top of p001''s cleaner but same-palette style.'
+  - 'Navy-fill header bands with white bold text label every sub-panel (''Overview of the Problem Statement'', ''Overall description...'', ''Primary Research'').'
+  - 'Cyan (~#00A8E8) is reserved specifically for numeral emphasis, never for body text.'
+quality_flags:
+  - 'very-dense'
+  - 'pass1-content-mismatch-corrected: top banner reclassified from key-message-banner to supporting-rationale (discursive framing paragraph, not a single so-what claim); two right/left research sub-panels re-split out of a shared framework-diagram-zone label into evidence-block, chart-zone, and insight-card per their actual content.'

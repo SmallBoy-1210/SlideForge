@@ -1,0 +1,90 @@
+observation_id: obs.strategy-avalon-suntzu.p012
+source_id: src.strategy-avalon-suntzu
+page: 12
+slide_archetype: diagnosis
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: market-sizing
+  rationale: 'Verified against render. Under "KEY SEGMENTS ANALYSIS" nav tab. Four-panel quadrant slide: top-left is a nested-ellipse challenge decomposition ("Challenges across multiple dimensions" -> Industry/Ecosystem/Macro Environment -> concrete pain points); top-right is a waterfall bridging domestic sales to a USD 50B 2025 opportunity; bottom-left and bottom-right are variable-width mekko charts comparing import and export levels across the four segments. Kept diagnosis as primary (the challenges panel sets the thematic frame and occupies top-left prime position) but this is a genuine near-even hybrid with market-sizing (3 of 4 panels are quantified market/opportunity data) - flagged as such rather than forced to a single label.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Key Segments Analysis" active; Avalon Consulting logo at the far right.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red, logo at the right end'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-challenges-diagram
+    section_name: 'Multi-dimension challenges decomposition'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-left quadrant'
+    section_purpose: 'Decompose industry challenges into three scope levels - Medical Devices Industry, Medical Devices Ecosystem, Macro Environment - each with concrete underlying pain points.'
+    expected_content_type: '3 nested/concentric ellipse category nodes (implicit root = the panel title), each linked by a dashed leader line down to a 3-item colored bullet list'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.issue-tree.001
+    section_specific_rules:
+      - 'Variant construction of blk.issue-tree.001: concentric-ellipse nodes instead of rectangles, straight dashed leader lines instead of elbow connectors, and an implicit root (the panel title) rather than an explicit root box. Decomposition logic still matches exactly: 1 implicit root -> 3 branches -> 3 sub-branches each.'
+      - 'Second corpus occurrence for this block after the textbook root+3-branch tree on p8 of this same deck - worth folding the nested-ellipse variant into the block''s variants list on synthesis.'
+  - section_id: sec-waterfall-chart
+    section_name: 'Industry size waterfall to 2025'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right quadrant'
+    section_purpose: 'Bridge from current domestic sales through incremental growth drivers to the total 2025 industry opportunity.'
+    expected_content_type: '4-bar waterfall/bridge chart (Domestic growth, Sales from local innovation, Manufacturing domestic/exports, cumulative 2025 total) in solid navy blue with connector step-lines'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-imports-chart
+    section_name: 'Import level across segments'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-left quadrant'
+    section_purpose: 'Compare import dependency (% imported vs. domestically produced) across the four segments, with each segment column sized by its overall market share.'
+    expected_content_type: 'variable-width two-row mekko/marimekko chart, column widths proportional to each segment''s % of the overall market, cells labeled with import/domestic percentages'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-exports-chart
+    section_name: 'Export level across segments'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right quadrant'
+    section_purpose: 'Compare export vs. domestic-consumption split across the four segments, alongside each segment''s % contribution to overall exports.'
+    expected_content_type: 'small vertical 4-cell contribution-share bar beside a variable-width two-row export/domestic mekko chart, with a 4-color segment legend beneath'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip. Below, a 2x2 quadrant grid divided by dashed rules: top-left challenges diagram, top-right waterfall chart, bottom-left imports mekko chart, bottom-right exports mekko chart.'
+  reading_flow: 'Nav strip, then top-left to top-right, then bottom-left to bottom-right - standard Z-pattern across four independent panels.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red header chips, nav-strip active tab, outer-ring emphasis)'
+    - '#8B3A1E-to-#C0272D brown-to-red gradient (nested-ellipse challenge nodes)'
+    - 'pastel yellow/blue/green (per-category bullet-list backgrounds)'
+    - '#1F4E96 navy (waterfall bars)'
+    - 'red/salmon/dark-red/pink (mekko chart segment colors - Consumables, Diagnostic Imaging, Instruments, Patient Aids)'
+  font_tendencies: 'Bold white sans-serif on red panel-header chips; bold white labels on ellipse nodes; regular sans-serif bullet text; bold black percentage labels inside chart cells; italic small tech-tier captions under the imports chart segment names.'
+  spacing_rhythm: 'Even 2x2 quadrant grid with dashed divider rules; dashed vertical leader lines from ellipse nodes to bullet lists; consistent red-chip header banding across all 4 panels.'
+  icon_style: 'No icons on this slide - purely diagrammatic/chart content.'
+  chart_treatments: 'Waterfall/bridge chart with connector step-lines (no per-bar connector labels beyond top value); two variable-width mekko/marimekko charts with proportional column widths and in-cell percentage labels - a chart type not seen on p9-p11''s uniform-width stacked bars.'
+candidate_block_schemas:
+  - 'Variable-width mekko/marimekko chart (column width = segment market share, stacked rows = sub-split %) - not yet in the block library; appears twice on this slide (imports + exports panels) and may recur elsewhere in this deck''s Key Segments Analysis section.'
+family_hints:
+  - 'Segment color-coding in the bottom mekko charts (red=Consumables, salmon=Diagnostic Imaging, dark-red=Instruments, pink=Patient Aids) does NOT match the brown/orange chart-stack colors used for the same four segments on p9-p11 - an in-deck color-remapping inconsistency worth flagging for token/family synthesis.'
+  - 'Nested-ellipse challenge diagram is a second, structurally faithful (if visually distinct) occurrence of the issue-tree decomposition pattern within this single deck - useful corroboration for a block that began with zero corpus evidence.'
+quality_flags:
+  - 'hybrid-slide-diagnosis-market-sizing'

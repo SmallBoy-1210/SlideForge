@@ -1,0 +1,56 @@
+observation_id: obs.test8.p020
+source_id: src.test8
+page: 20
+slide_archetype: appendix
+classification:
+  confidence: 0.93
+  classified_by: haiku-pass1
+  rationale: "Appendix slide \"Sample Advertisement Poster\" containing creative advertisement material supporting media strategy. Yellow background with bold headline \"SUPER DELICIOUS WAYS TO SNACK HEALTHY\" (red and black text). Three benefit statement boxes in colored bands: \"100% WHOLEGRAIN OATS WITH QUINOA\", \"REAL VEGETABLES HIGH PROTEIN\", \"DESI CHATPATE MASALAS HIGH FIBRE\". Product images showing 3 Saffola Super Oats package varieties. Footer \"WITH COMPLETE PROTEIN SOURCE\". Dense backup creative asset providing visual reference for proposed advertising. Reduced design care typical of appendix. Visually verified."
+sections:
+  - section_id: sec-slide-title
+    section_name: "Sample Advertisement Poster title"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Label the backup asset as a sample print/poster advertisement reference."
+    expected_content_type: "short centered bold title"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-ad-poster-visual
+    section_name: "Advertisement poster creative"
+    section_archetype: hero-visual
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: "Give the reader a concrete visual reference for the proposed print advertisement creative and packaging."
+    expected_content_type: "single static poster image: bold headline, 3 colored benefit-tag bands, 3 product packshots, footer claim line"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Shown as a single flattened creative asset image, not decomposed into editable sub-elements."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top-band: centered bold title. Center: a single large yellow-background poster image
+    with headline text, 3 stacked red/gold benefit-tag bands, 3 product package photos, and
+    a footer claim line.
+  reading_flow: "Title labels the asset; within the poster image itself, headline reads first, then the 3 benefit tags, then the product packshots, closing on the footer claim."
+  density: sparse
+token_readings:
+  dominant_colors:
+    - "#FFFFFF outer background"
+    - "#A9C9E8 light-blue outer border"
+    - "#FDE64C yellow poster background"
+    - "#D32F2F red benefit-tag bands"
+    - "#F4C430 gold benefit-tag bands"
+    - "#1A1A1A black headline text"
+  font_tendencies: "Sans-serif; bold black/red condensed display headline; bold caps benefit-tag text."
+  spacing_rhythm: "Single centered creative asset with moderate surrounding whitespace, reduced design elaboration typical of appendix."
+  icon_style: "None beyond the product packshot photography itself."
+  chart_treatments: "None on this slide."
+candidate_block_schemas:
+  - "flattened-creative-asset: single static poster/ad image inserted as-is for reference, title-labeled above"
+family_hints:
+  - "Single-asset-plus-title appendix sub-family, same pattern as p008 (video-ad mockup) - both present external creative assets as reference images rather than decomposed editable layouts."
+quality_flags: []

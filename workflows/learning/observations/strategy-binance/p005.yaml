@@ -1,0 +1,82 @@
+observation_id: obs.strategy-binance.p005
+source_id: src.strategy-binance
+page: 5
+slide_archetype: customer-persona
+classification:
+  confidence: 0.70
+  classified_by: haiku-pass1
+  secondary_archetype: go-to-market
+  rationale: 'Primary focus is three user personas (Traditionalist, Explorers, Digital Natives) with detailed characteristics. Extends to show differentiation strategy tailored for each segment. Hybrid: primary is persona profiling and segmentation; secondary is go-to-market (market penetration strategy for segments). Verified against render: genuinely a 50/50 hybrid (personas occupy the top half, a full market-penetration strategy diagram occupies the bottom half) - confidence of 0.70 with a flagged hybrid stands; not escalating further since it clears the 0.70 usable threshold, but the split is close enough that orchestrator review of the archetype boundary would be reasonable.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band'
+    section_purpose: 'Names the segmentation/penetration topic.'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-personas
+    section_name: 'Three user-segment persona columns'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band (3-column row)'
+    section_purpose: 'Profiles the three target user segments with a quote, key features, tech familiarity, and 3 tailored educational strategies each.'
+    expected_content_type: 'chip header (persona name + role + icon) + italic quote + 2 attribute lines + 3 numbered strategy rows, repeated 3x'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Richer than the typical corpus persona-card (no photo/avatar, uses a role icon instead); the 3 numbered strategy rows per persona match blk.icon-label-list.001''s circled-numeral step-sequence variant.'
+  - section_id: sec-objectives
+    section_name: 'Strategy objectives list'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-left-third'
+    section_purpose: 'States the three underlying goals the differentiation strategy serves.'
+    expected_content_type: '3 stacked labeled boxes, one short goal phrase each'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-quadrant-strategy
+    section_name: 'Differentiation-through-hybrid-innovation quadrant'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom (center-right, spanning)'
+    section_purpose: 'Lays out four complementary strategy themes around a central positioning statement.'
+    expected_content_type: 'full-width green header banner + central hub graphic + 4 icon+bullet quadrant boxes (Localisation Strategies / Product Differentiation / Trust Building Initiatives / Strategic Partnership)'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.two-by-two-matrix.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Conceptual (label-per-quadrant) variant of blk.two-by-two-matrix.001: no literal axis lines/poles, but 4 equal quadrant boxes arranged around a central connecting graphic, each carrying one thematic label + short description - matches the block''s conceptual anatomy closely.'
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the viewer within the deck; ''Market Penetration'' is active.'
+    expected_content_type: '6 tab segments, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; upper half: 3 persona columns (Traditionalist / Explorers / Digital Natives); mid band: green ''Strategy: Differentiation Through Hybrid Innovation'' banner; lower half: objectives list (left) + 2x2 quadrant strategy grid around a central hub graphic (right, spanning); bottom-strip: 6-tab chevron nav, ''Market Penetration'' active.'
+  reading_flow: 'title -> personas left-to-right -> strategy banner -> objectives list -> quadrant grid clockwise from top-left -> nav strip'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#F0B90B (gold persona chip headers + active nav tab)', '#D7EFD9 (pale mint strategy banner + strategy rows)', '#CFE2F3 (pale blue objectives boxes)', '#EDEDED (pale gray quadrant boxes)', '#000000 (body text)']
+  fonts: 'sans-serif; bold persona-name headers, italic persona quotes, regular attribute/body text'
+  spacing_rhythm: 'strict 3-column grid for personas; symmetric 2x2 quadrant grid below, both tightly packed'
+  icon_style: 'flat cartoon-style persona icons (shopkeeper, graduate, tech employee) plus small line icons in the quadrant boxes (pin, phone, handshake, chess piece)'
+  chart_treatments: 'none - the quadrant zone is a framework diagram, not a data chart'
+candidate_block_schemas: []
+family_hints:
+  - 'Second corpus link for blk.two-by-two-matrix.001''s conceptual variant (previously zero corpus evidence) - central-hub-graphic-with-4-quadrants construction, distinct from a literal axis-labeled plot.'
+quality_flags: ['pass1-content-mismatch-corrected']

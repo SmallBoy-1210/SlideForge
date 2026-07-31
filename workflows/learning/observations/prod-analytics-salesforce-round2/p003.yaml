@@ -1,0 +1,115 @@
+observation_id: 'obs.prod-analytics-salesforce-round2.p003'
+source_id: 'src.prod-analytics-salesforce-round2'
+page: 3
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.93
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: title explicitly states ''User Personas: Primary and Secondary Personas''. Two full persona cards (Andrew/primary, Emma/secondary) with photo, phase, demographics, current/future state and interventions, plus paired job-story statements and a concluding rationale banner explaining the persona choice.'
+sections:
+  - section_id: 'sec-header'
+    section_name: 'Title + one-line takeaway subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide''s topic and its framing subtitle.'
+    expected_content_type: 'bold azure headline + one-line black subtitle sentence + thin gradient accent rule beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Single Salesforce cloud logo docks top-right of this zone.'
+  - section_id: 'sec-persona-primary'
+    section_name: 'Primary persona profile (Andrew)'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Profile the primary target user with phase, demographics, current state, future state, and interventions.'
+    expected_content_type: 'photo + name + phase label + 3 bulleted subsections (current state, future state, interventions)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Solid light-blue fill with a red border marks this as the chosen/primary persona -- same red-outline convention used elsewhere in the deck to flag the ''chosen'' element.'
+  - section_id: 'sec-persona-secondary'
+    section_name: 'Secondary persona profile (Emma)'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'right-half (upper)'
+    section_purpose: 'Profile the secondary target user with the same structure as the primary persona.'
+    expected_content_type: 'photo + name + phase label + 3 bulleted subsections (current state, future state, interventions)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Pale gray fill with a black dotted border visually demotes this persona relative to the red-solid-bordered primary.'
+  - section_id: 'sec-job-story-primary'
+    section_name: 'Andrew job-story statement'
+    section_archetype: 'candidate:job-story-statement'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-left'
+    section_purpose: 'Express the primary persona''s need in first-person ''When I am / I want / So that I can'' form, tied to a named theme icon.'
+    expected_content_type: 'small icon+label box (''Post-Discharge Confidence'') + adjacent 3-line job-story sentence in a bordered card'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Red border matches the primary persona card''s border color for visual linkage.'
+      - 'Not a verbatim customer quote (no attribution to a real speaker) and not a duplicate persona-card -- flagged as a new candidate pattern rather than forced into an existing archetype; see report to orchestrator.'
+  - section_id: 'sec-job-story-secondary'
+    section_name: 'Emma job-story statement'
+    section_archetype: 'candidate:job-story-statement'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-right'
+    section_purpose: 'Express the secondary persona''s need in the same first-person job-story form, tied to a named theme icon (''Ongoing-Health Support'').'
+    expected_content_type: 'small icon+label box + adjacent 3-line job-story sentence in a bordered card'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Black solid border matches the secondary persona card''s styling.'
+  - section_id: 'sec-rationale-banner'
+    section_name: 'Why Andrew was chosen'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-strip (full-width, above the nav strip)'
+    section_purpose: 'State the concluding rationale for prioritizing Andrew as the primary persona.'
+    expected_content_type: 'single bold sentence, white text on a full-width dark-navy bar'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 coarse label called this ''supporting-rationale''; corrected here to executive-takeaway because it is a concluding bottom-line claim on an emphasized full-width bar, not an explanatory reasons list.'
+  - section_id: 'sec-nav'
+    section_name: 'Deck progress breadcrumb'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Show where this slide sits within the deck''s 9-part structure.'
+    expected_content_type: '9 chevron labels with the current stage highlighted + a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header. upper-half: two side-by-side persona cards (Andrew left/red-bordered, Emma right/dotted-black-bordered). lower band: two job-story cards paired with small icon-label boxes, one beneath each persona. bottom-strip: dark-navy rationale banner. footer: nav strip.'
+  reading_flow: 'header, then left persona card, then right persona card, then their respective job-story statements below, then the rationale banner, then footer nav.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'primary persona fill: pale blue, approx #CFE8FB, border red approx #E03C31'
+    - 'secondary persona fill: pale gray approx #F2F2F2, border black dotted'
+    - 'sub-panel headers: dark navy/purple, approx #202340'
+    - 'rationale banner: dark navy gradient, approx #0B2E5C, white text'
+  font_tendencies: 'Sans-serif throughout; bold caps sub-headers on colored bars; regular black body bullets; bold white sentence on the closing banner.'
+  spacing_rhythm: 'Generous internal padding within both persona boxes; tighter stacked rows within bullet subsections.'
+  icon_style: 'Simple flat icons in colored circular badges (document icon, clock icon) labeling the two job-story themes.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'persona-profile-card: photo + name + phase tag + bulleted current/future state + interventions list, color-coded border (red solid = primary/chosen, black dotted = secondary/supporting)'
+  - 'job-story-statement: icon-label micro-box + adjacent ''When I am.../I want.../So that I can...'' sentence card'
+  - 'conclusion-banner: full-width dark-navy bar with a single bold white sentence'
+family_hints:
+  - 'Color-coded border convention (solid red = primary/hero element, dotted black = secondary/supporting) used to encode persona hierarchy -- likely reused wherever this deck ranks options.'
+  - 'Dark navy full-bleed banners used both for header accent rules and for concluding takeaways.'
+quality_flags: []

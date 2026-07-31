@@ -1,0 +1,91 @@
+observation_id: 'obs.prod-analytics-salesforce-round1.p005'
+source_id: 'src.prod-analytics-salesforce-round1'
+page: 5
+slide_archetype: 'kpi-dashboard'
+classification:
+  confidence: 0.78
+  classified_by: 'haiku-pass1'
+  rationale: 'Metrics panel presenting success KPIs organized into four operational categories: Hospital and Provider Operations (No-show Rate, Appointment Slot Utilization, Time to Clinician Response, Average Time to Reschedule); Patient Experience (Patient Engagement with Virtual Care, First Contact Resolution, Billing Dispute, Cost Estimation Accuracy); HealthCloud Platform Metrics (Customer Retention, Platform Utilization, Competitive Differentiation); Business Metrics (Scalability, Market Adaptability, Competitive Pricing). Each KPI includes a headline metric and description. Bottom section lists 8 numbered references. Primary is kpi-dashboard for metrics tracking. Re-verified against render p005.png -- content and archetype confirmed, no change.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title and subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide topic and frames the scope via a one-line subtitle.'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-kpi-columns'
+    section_name: 'Success-metric category columns'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'upper-band, full width, 4 equal columns'
+    section_purpose: 'Reports the headline success metric and 2-3 supporting metrics for each of four operational categories.'
+    expected_content_type: 'headline metric + range/percentage embedded in a short prose blurb on a solid-colour band, plus 2-3 bullet sub-metrics below, closed by a category-name footer band'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 4 columns (Hospital and Provider Operations, Patient Experience, HealthCloud Platform Metrics, Business Metrics); each headline figure is a bolded percentage/range inside a sentence rather than an isolated big numeral, a lighter-weight stat-cluster variant than the 6-cell ribbon on p002.'
+  - section_id: 'sec-references'
+    section_name: 'Reference list'
+    section_archetype: 'reference-list'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'bottom-band'
+    section_purpose: 'Cites the 8 external sources (McKinsey, NRC Health, Athenahealth, PwC, etc.) used to justify the KPI targets throughout the deck.'
+    expected_content_type: '8 numbered hyperlinked URLs, single column'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is the promoted reference-list archetype (substantial numbered body-zone citation list), not source-footnote-strip -- it occupies a full horizontal band of real content, not tiny bottom-edge text.'
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section tracker'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Shows the slide''s position within the deck''s four-part narrative arc -- final slide.'
+    expected_content_type: '4 phase labels + connecting line + circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Tab 4 (''KPIs & References'') filled/highlighted here, page badge ''04''.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'kpi-dashboard'
+    relative_position: 'top-right-corner'
+    section_purpose: 'Credits the case sponsor.'
+    expected_content_type: '1 logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + subtitle. Upper ~65%: 4 equal-width columns, each a solid-colour headline-metric band over a grey ''OTHER METRICS'' bullet box over a solid-colour category-name footer band. Lower ~25%: full-width ''References'' list, 8 numbered lines. Bottom-strip: 4-tab deck-navigation tracker with page badge ''04''.'
+  reading_flow: 'top title, then left-to-right across the 4 KPI columns (each read top-to-bottom: headline metric, then other metrics, then category label), then down to the reference list, then the bottom nav strip.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'brand blue #1AA5E0 (headline-metric and category-footer bands)'
+    - 'light-gray #EDEDED (''OTHER METRICS'' body box)'
+    - 'white #FFFFFF background'
+    - 'dark navy #0A2A5E (References heading, hyperlink-blue underlined URLs)'
+  font_tendencies: 'sans-serif throughout; bold white text on blue bands for headline metrics and category names; bold black sub-metric labels within the gray box followed by regular-weight description; underlined blue hyperlink style for the reference URLs.'
+  spacing_rhythm: 'even 4-column grid with thin dashed-line column dividers; references list uses tight single-line spacing, numbered, no wrapping decoration.'
+  icon_style: 'no icons on this page -- purely text-and-band based, a departure from the icon-heavy treatment on pp002-004.'
+  chart_treatment: 'not applicable -- no charts; all metrics are reported as prose/percentages, not plotted.'
+candidate_block_schemas:
+  - 'KPI category column: solid-colour headline-metric band (bolded % embedded in a sentence) + gray bulleted sub-metrics box + solid-colour category-name footer band, repeated x4.'
+  - 'numbered reference list: sequential numbered hyperlinked URLs, one per line, no annotation.'
+family_hints:
+  - 'Same brand-blue-on-navy palette as the rest of the deck, but this page drops icons entirely -- suggests the deck''s ''closing/reference'' pages favor a plainer, text-forward treatment versus the icon-dense body pages.'
+  - 'Deck-navigation tracker and sponsor logo corner confirmed as fixed furniture across all 4 content pages (pp002-005) of this deck, always in the same bottom-strip / top-right-corner positions.'
+  - 'reference-list block here is visually simpler (plain numbered URLs) than the citation styling seen in other corpus decks -- worth comparing at synthesis time.'
+quality_flags:
+  - 'dense'

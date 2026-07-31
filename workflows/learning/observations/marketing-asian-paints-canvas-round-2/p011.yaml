@@ -1,0 +1,114 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p011'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 11
+slide_archetype: 'appendix'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against the render: title reads "Analysis of Home Depot (Appendix)", and the body is a 2x2 grid of four pasted third-party (Statista) bar-chart screenshots -- customer-satisfaction rankings, e-commerce market-share, historical net-sales trend, and leading e-commerce website visits -- each retaining its own native chart typography, axis labels, and small gray Source/Additional-Information footnote rather than being redesigned into the deck''s house style. A small blue star marks Home Depot''s data point in each panel. This matches the appendix signals directly: explicit "(Appendix)" label, very high information density, and visibly reduced design care (screenshots rather than restyled charts) relative to the deck''s core-argument slides. Confidence raised slightly from pass-1''s 0.80 given how cleanly all three signals line up with no competing archetype.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-left'
+    section_purpose: 'Identifies the slide as backup competitive analysis of Home Depot and flags it as appendix material.'
+    expected_content_type: 'bold purple single-line heading, "(Appendix)" suffix'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo'
+    section_name: 'Competition logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-right corner'
+    section_purpose: 'Persistent competition/brand identification carried onto backup slides.'
+    expected_content_type: 'Asian Paints "Canvas 2022" competition logo lockup'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-chart-satisfaction'
+    section_name: 'Customer satisfaction ranking chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-left quadrant'
+    section_purpose: 'Benchmarks Home Depot against rival home-improvement chains on a customer-satisfaction score.'
+    expected_content_type: 'horizontal bar chart, five chains ranked, source footnote beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Native Statista chart styling and typography, not the deck''s house font.'
+  - section_id: 'sec-chart-marketshare'
+    section_name: 'E-commerce market-share chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-right quadrant'
+    section_purpose: 'Positions Home Depot''s e-commerce share against Amazon and other major retailers.'
+    expected_content_type: 'horizontal bar chart, fourteen companies ranked by percentage share, source footnote beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Native Statista chart styling and typography, not the deck''s house font.'
+  - section_id: 'sec-chart-salestrend'
+    section_name: 'Historical net-sales trend chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'bottom-left quadrant'
+    section_purpose: 'Shows Home Depot''s own multi-year global net-sales growth as standalone trend evidence.'
+    expected_content_type: 'vertical bar chart, 2007-2021, data labels above each bar, source footnote beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Unlike the other three panels this chart is single-entity (no competitor comparison); the star here marks the chart itself rather than one bar among several.'
+  - section_id: 'sec-chart-visits'
+    section_name: 'Leading e-commerce websites by visits chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'bottom-right quadrant'
+    section_purpose: 'Benchmarks Home Depot''s web traffic against Amazon and other e-commerce sites.'
+    expected_content_type: 'horizontal bar chart, nine sites ranked by monthly visits in millions, source footnote beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Native Statista chart styling and typography, not the deck''s house font.'
+  - section_id: 'sec-star-annotations'
+    section_name: 'Home Depot highlight stars'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'left margin of each of the four chart panels'
+    section_purpose: 'Draws the reader''s eye to Home Depot''s specific data point within each comparative chart, tying the four independent charts into one Home-Depot-focused narrative.'
+    expected_content_type: 'single flat blue five-point star per panel'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Appears once per chart panel (four times total); the only visual device shared identically across all four otherwise-independent screenshots.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top-left: bold purple slide title "Analysis of Home Depot (Appendix)". Top-right corner: Asian Paints "Canvas 2022" competition logo. Body: 2x2 grid of four orange-thin-bordered chart panels, each a pasted Statista chart screenshot with its own sub-title, axis labels, and small gray Source/Additional-Information footnote row -- top-left: customer-satisfaction bar chart; top-right: e-commerce market-share bar chart; bottom-left: historical net-sales bar chart (2007-2021); bottom-right: leading e-commerce websites by monthly-visits bar chart. A small blue five-point star sits beside or below the Home Depot data point in each panel. A thin purple decorative wave runs along the bottom edge of the canvas.'
+  reading_flow: 'Title first, then left-to-right and top-to-bottom across the four self-contained chart panels.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#6B2FBF purple (title text, decorative bottom wave)'
+    - '#F5A623 orange (panel border outlines)'
+    - '#2E75B6 blue (bar-chart fills, star annotation markers)'
+    - '#FFFFFF white (background)'
+    - '#808080 gray (native chart captions/source footnotes, axis labels)'
+  font_tendencies: 'Bold sans-serif purple slide title; embedded chart panels retain their own native Statista chart typography (small serif/sans mix, gray captions) rather than the deck''s house font -- a visible "pasted screenshot" seam.'
+  spacing_rhythm: 'Even 2x2 grid with consistent gutter and orange border padding around each chart panel.'
+  icon_style: 'Single flat blue five-point star used as a comparison-callout marker, repeated once per panel; no other iconography.'
+  chart_treatments: 'Four distinct horizontal/vertical bar charts, each a third-party (Statista) screenshot with native axis labels, data labels, and source footnote; none were redesigned into the deck''s house chart style.'
+candidate_block_schemas:
+  - 'Orange-bordered rectangular frame containing a pasted third-party chart screenshot with its own caption plus Source/Additional-Information footnote row.'
+  - 'Blue five-point star used as a lightweight annotation marker to flag a subject company''s data point within a comparative chart.'
+family_hints:
+  - 'Native (non-house-styled) chart screenshots inside a uniform orange-border frame is a distinct "appendix dashboard" visual register; this page''s plain-white background contrasts with the pink full-bleed background used on the sibling appendix page p012 and with the solid-orange-banner titling used on the non-appendix p009 (all render-verified this batch), suggesting the deck varies appendix backgrounds by topic rather than using one fixed appendix palette.'
+  - 'Purple decorative bottom-edge wave recurs as a page-corner ornament across appendix pages in this deck (also present on p012).'
+quality_flags: []

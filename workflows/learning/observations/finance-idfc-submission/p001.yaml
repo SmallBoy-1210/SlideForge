@@ -1,0 +1,71 @@
+observation_id: obs.finance-idfc-submission.p001
+source_id: src.finance-idfc-submission
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title slide with case challenge name ''FAME - Case Challenge'', A2B offering subtitle, team attribution, and IDFC logo. Sparse layout signals deck opener.'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'IDFC FIRST Bank logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-right corner'
+    section_purpose: 'Establish sponsoring-brand identity on the case-challenge cover slide'
+    expected_content_type: 'single company logo lockup in a bordered box'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Logo sits in a small bordered maroon-outline box, distinct from the decorative left accent panel'
+      - 'Positioned top-right, away from the title stack to avoid competing with it'
+  - section_id: sec-slide-title
+    section_name: 'Case-challenge title and offering name'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center, upper-to-mid canvas'
+    section_purpose: 'State the competition name, then the proposed offering name and a one-line thematic tagline'
+    expected_content_type: 'stacked title lines: small serif kicker, large bold serif offering name, italic gray tagline'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Three-tier hierarchy: thin serif kicker ("FAME - Case Challenge") > bold serif headline (offering name) > italic gray tagline prefixed with a single bullet dot'
+      - 'Left-aligned flush with the red accent block''s right edge, with a large empty right margin'
+  - section_id: sec-team-attribution
+    section_name: 'Team and member names'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-band'
+    section_purpose: 'Credit the submitting team, its institution, and individual members'
+    expected_content_type: 'bold team+institution line followed by a lighter-weight member-name line, separated from the title by a horizontal rule'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A thin horizontal rule separates the title block from the attribution block'
+      - 'Team name + institution rendered bold red sans-serif; individual member names rendered in a lighter-weight red sans-serif directly below'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left: full-height-adjacent red accent panel (~13% width, spans roughly the top two-thirds only) as a decorative frame | top-right: bordered logo lockup | center: three-tier title stack (kicker / headline / tagline) beginning about 10% down from the top | bottom: horizontal rule then two-line team-attribution block'
+  reading_flow: 'top-right logo registers brand first, eye then moves to the center title stack (kicker to headline to tagline), finally drops to the bottom attribution block'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#A6192E (deep maroon-red, brand primary)'
+    - '#FFFFFF (background)'
+    - '#808080 (gray tagline text, approx)'
+  font_tendencies: 'Serif display face (Georgia/Times-like) for the kicker and headline, both in red; italic serif for the gray tagline; bold sans-serif (Arial-like) for the team-attribution and member-name lines'
+  spacing_rhythm: 'Generous top and bottom whitespace with all content concentrated in the upper half of the canvas; a wide effective left margin is created by the red accent panel'
+  icon_style: 'none beyond the vendor logo mark'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'left decorative color-block accent panel (non-text, brand-identity marker, top-anchored, partial height)'
+  - 'stacked kicker + bold headline + italic tagline title group'
+  - 'rule-divided team-attribution footer (bold team/institution line + lighter member-name line)'
+family_hints:
+  - 'maroon/red plus white two-color brand palette carried through from the corner logo'
+  - 'serif display typography paired with sans-serif attribution text'
+  - 'left vertical accent block used as a title-slide signature motif'
+quality_flags: []

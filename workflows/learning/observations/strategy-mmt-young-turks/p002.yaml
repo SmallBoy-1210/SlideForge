@@ -1,0 +1,92 @@
+observation_id: 'obs.strategy-mmt-young-turks.p002'
+source_id: 'src.strategy-mmt-young-turks'
+page: 2
+slide_archetype: 'competitive-landscape'
+classification:
+  confidence: 0.84
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: "COMPETITIVE LANDSCAPE" feature-comparison table scores MakeMyTrip against Airbnb, Booking.com and Expedia across 7 parameters (market cap, AA-related homepage features, price match, ratings, filters) with check/cross marks — the clear primary signal. "INDUSTRY ATTRACTIVENESS" stat badges (market size, lucrative age group/region, CAGR) support market-sizing as context but do not dominate. Bottom half (customer AA-preference occasions, MMT booking apprehensions) is supporting evidence, not the main argument. Pass-1 classification and confidence confirmed.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section tab strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Orient the audience within the deck''s 5 major sections, highlighting the current one'
+    expected_content_type: '5 rectangular tab segments (Industry Analysis, Customer Journey, Partners'' Journey, Strategic Solution, Feasibility Checks); active tab filled solid red, inactive tabs peach-tinted'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    section_specific_rules:
+      - 'Rectangular tab variant (not chevron-arrow shaped) — matches the "6-tab rounded rectangle strip" family variant already noted for blk.chevron-nav-strip.001 (test5), here as plain-edged rectangles.'
+  - section_id: 'sec-competitive-landscape-table'
+    section_name: 'Competitor feature comparison table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'left ~70%, upper-mid band'
+    section_purpose: 'Score MakeMyTrip against 3 named competitors across concrete alternate-accommodation features'
+    expected_content_type: '7-row x 4-column table (rows: Market Capitalization, Checkbox for flight+AA bookings, Explicit AA mention, Price Match, AA booking page cross-sell, Recent ratings, Basic filters; columns: MakeMyTrip/Airbnb/Booking.com/Expedia logos) with percentage figures and check/cross marks'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-industry-attractiveness-stats'
+    section_name: 'Industry attractiveness stat badges'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'right ~30%, upper-mid band'
+    section_purpose: 'Quantify overall market attractiveness alongside the competitive comparison'
+    expected_content_type: '2x2 grid of icon+headline+figure badges: Indian Online Travel Market ($17.4bn), Most Lucrative Age Group (22-31 Years), Most Lucrative Region (Asia Pacific), CAGR 2024-2029 (10.5%)'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-aa-preference-reasons'
+    section_name: 'Alternate-accommodation preference occasions'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'bottom-left band (2x3 grid)'
+    section_purpose: 'Enumerate the customer occasions/motivations that drive preference for alternate accommodation over hotels'
+    expected_content_type: '6 icon+caption cards (celebratory events/family travel, group travel to off-beat locations, college-friend group holidays, workcations x2 variants, cost-driven preference), 2 rows x 3 columns'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.insight-card.001']
+  - section_id: 'sec-mmt-apprehensions'
+    section_name: 'Apprehensions on booking via MMT'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'competitive-landscape'
+    relative_position: 'bottom-right band (2x3 grid)'
+    section_purpose: 'Surface customer and supplier hesitations around booking alternate accommodation through MakeMyTrip, without pairing each to an explicit mitigation'
+    expected_content_type: '6 icon+caption cards (want direct owner interaction, no partial advance payment, ambiguity from photo-only listings, no in-app negotiation, lack of personalized/pet-friendly filters, preference to disintermediate and book directly), 2 rows x 3 columns'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.insight-card.001']
+    section_specific_rules:
+      - 'Mitigation-less variant of risk-mitigation-box (bare caveats/challenges list) per the 2026-07-15 broadened definition; visually identical card format to sec-aa-preference-reasons.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: 5-tab nav strip | upper-left: Competitive Landscape feature table | upper-right: Industry Attractiveness 2x2 stat badges | lower-left: "When do customers prefer AA?" 2x3 icon-card grid | lower-right: "Apprehensions on booking via MMT" 2x3 icon-card grid'
+  reading_flow: 'top nav -> competitive table left-to-right, row by row -> industry attractiveness badges -> lower-left preference cards -> lower-right apprehension cards'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C41E24', name: 'deep red', usage: 'section header bars, active nav tab, table header row' }
+    - { hex: '#F0A986', name: 'salmon/peach', usage: 'alternating table rows, inactive nav tabs, stat-badge and card backgrounds' }
+    - { hex: '#FBDDC9', name: 'pale cream-peach', usage: 'secondary alternating rows and card backgrounds' }
+    - { hex: '#2E8B57', name: 'green', usage: 'checkmarks in the comparison table' }
+    - { hex: '#000000', name: 'black', usage: 'body text, icons, cross marks' }
+  typography:
+    family: 'sans-serif throughout, bold headers'
+    weight_contrast: 'high — bold all-caps section headers vs. regular-weight table and card body text'
+  spacing_rhythm: 'tightly packed grid rhythm across all four zones; consistent row heights within the comparison table and card grids'
+  icon_style: 'simple flat black silhouette icons (people, globe, briefcase, house, dog+cat, handshake) paired 1:1 with captions; green check / red cross glyphs used as the table''s binary indicator'
+  chart_treatments: 'no charts — all data is presented as a scored table or icon+caption card grids'
+candidate_block_schemas:
+  - 'competitor feature-scoring table: parameter rows x competitor-logo columns, cells holding percentages or check/cross marks'
+  - '2x3 icon+caption reason grid, salmon/cream alternating card backgrounds, used identically for both preference-occasion and apprehension content'
+family_hints:
+  - 'red/salmon/cream palette with bold all-caps section headers is this deck''s distinct chrome, unlike the purple/lavender system seen in strategy-accenture-b-school-challenge-2023'
+  - 'the same insight-card grid treatment is reused verbatim for two different section purposes (positive preference reasons vs. negative apprehensions) purely by re-coloring is not even needed — same salmon/cream cards serve both, suggesting this deck treats the card grid as a general-purpose enumeration device rather than one tied to a single archetype'
+quality_flags:
+  - 'very-dense'

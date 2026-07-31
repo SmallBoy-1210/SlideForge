@@ -1,0 +1,153 @@
+observation_id: obs.prod-analytics-salesforce-round3.p010
+source_id: src.prod-analytics-salesforce-round3
+page: 10
+slide_archetype: solution-overview
+classification:
+  confidence: 0.55
+  classified_by: sonnet-pass2
+  secondary_archetype: candidate:trust-compliance-architecture
+  rationale: 'Render shows ''Compliance and Trust'' / ''How to tackle different regulatory
+    requirements while safeguarding customer data''. Left column: an ''Agent Trust
+    & Guardrails'' header over two side-by-side feature cards (Einstein Trust Layer,
+    Atlas Reasoning Engine -- icon+heading+bullets, NOT a relational diagram), then
+    a ''Regulations & Compliance'' header over one HIPAA card citing specific audit/consent
+    obligations. Right column: a single continuous 8-node serpentine process diagram
+    (''Audit Trail Architecture'') showing the request/response path end to end. There
+    is no risk matrix and no explicit risk-to-mitigation pairing anywhere on the slide
+    -- the discriminating signal for risk-mitigation (repeated risk-mitigation-box
+    units) is absent. ''risk-mitigation'' is kept only as the closest existing taxonomy
+    label given the title''s explicit framing around regulatory/data risk; the slide
+    reads more naturally as a platform trust-and-compliance architecture overview
+    (feature cards + regulatory citation + audit process flow) that no current archetype
+    captures cleanly. Escalating as a true hybrid / candidate-archetype question rather
+    than deciding it.'
+  escalation_reason: Confidence below 0.70 and no clean single-archetype fit; proposing
+    candidate:trust-compliance-architecture for orchestrator consideration. Also note
+    pass-1's original rationale swapped section positions (it stated the right side
+    held Audit Trail Architecture AND HIPAA together; HIPAA is actually on the left,
+    bottom panel, and the right column contains only the audit-trail diagram) -- corrected
+    here.
+sections:
+- section_id: sec-slide-title
+  section_name: Compliance and Trust title + subtitle
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: States the slide topic and frames the two-column content as addressing
+    regulatory risk and data safeguarding
+  expected_content_type: short bold title + one-sentence descriptive subtitle
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-trust-guardrails
+  section_name: Agent Trust & Guardrails feature pair
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: left-half, upper
+  section_purpose: Describes two named platform safety/trust features that underpin
+    the AI agent
+  expected_content_type: icon + heading + 2-3 bullet description, two side-by-side
+    cards under a shared header bar
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected from pass-1''s ''framework-diagram-zone'' label: these are two parallel
+    feature cards with no relational/geometric structure between them'
+- section_id: sec-regulatory-requirements
+  section_name: HIPAA regulatory requirement card
+  section_archetype: evidence-block
+  parent_slide_archetype: solution-overview
+  relative_position: left-half, lower
+  section_purpose: Cites the specific regulatory standard governing the product and
+    the concrete obligations it imposes
+  expected_content_type: compliance-badge icon + heading + 3 sourced bullet requirements
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1''s ''supporting-rationale'' label: this cites an external
+    regulatory source rather than arguing a claim, and pass-1''s rationale mistakenly
+    located it on the right side of the slide -- it is the bottom-left panel'
+- section_id: sec-audit-trail-flow
+  section_name: Audit Trail Architecture process diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: right-half, full height
+  section_purpose: Depicts the end-to-end request/response path proving where and
+    how data is protected, masked, and logged at each hop
+  expected_content_type: single continuous serpentine 8-node diagram, each node an
+    icon + heading + short description, alternating sides of a curved connector band
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Corrected from pass-1's split 'top-right'/'bottom-right' duplicate framework-diagram-zone
+    entries -- this is one continuous diagram, not two separate zones
+  - '8 fixed nodes observed: Secure Data Retrieval, CRM sends prompt, Dynamic Grounding,
+    Data Masking, AI Model generates Response, Prompt Defense, Toxicity Detection,
+    Data Demasking, Response sent back / Audit Trail entry created (final two nodes
+    share the return arrow)'
+- section_id: sec-deck-nav
+  section_name: Deck section chevron strip
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: solution-overview
+  relative_position: footer-strip
+  section_purpose: Shows the slide's position within the deck's narrative structure
+    (Compliance tab active)
+  expected_content_type: row of section-name chevrons with the current section highlighted,
+    plus a circular page-number badge
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title + logo; body split by a vertical dotted rule into
+    left-half (two stacked panels: trust-guardrails pair over regulatory-requirements
+    card) and right-half (single tall audit-trail diagram panel); footer-strip: deck-navigation
+    chevrons'
+  reading_flow: 'top-to-bottom then left-to-right: title, then left column top-to-bottom
+    (trust cards, then HIPAA card), then right column top-to-bottom along the serpentine
+    diagram'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1B9BE0 cyan slide-title'
+  - '#0A2A5E navy panel-header bars'
+  - '#CFE4F7 light-blue card fill'
+  - '#3B5578 slate-blue serpentine connector band on the right'
+  - '#FFFFFF canvas background'
+  font_tendency: sans-serif; bold white-on-navy panel headers, bold black card headings,
+    regular black body bullets
+  spacing_rhythm: two roughly equal-width columns separated by a dotted vertical rule;
+    audit-trail diagram uses tight, even vertical spacing between its 8 alternating-side
+    nodes
+  icon_style: mixed -- flat white line icons on circular navy/slate badges for the
+    8 audit-trail steps; small colour illustrative icons (brain/chip, plush mascot
+    face) and one official HIPAA compliance badge/logo image for the left-column cards
+  chart_treatment: no chart; the right panel is a labelled process-flow diagram (curved
+    serpentine connector), not axis-based data
+candidate_block_schemas:
+- 'panel header bar: full-width dark-navy rectangle with centered bold white label,
+  used to title every sub-panel on this slide'
+- 'icon-heading-bullets card: light-blue bordered card with a small icon, bold heading,
+  and 2-3 bullet lines -- reused for both the trust-guardrails pair and the HIPAA
+  card'
+- 'serpentine step diagram: alternating left/right icon nodes connected by a single
+  curved band, each node captioned with a bold label + short description'
+family_hints:
+- dark-navy panel-header-bar convention (seen here for Agent Trust & Guardrails /
+  Regulations & Compliance / Audit Trail Architecture) recurs on other business-content
+  slides in this deck (e.g. p012, p013) as the standard way to title a sub-panel
+- 'icon style is not from one consistent icon family: some nodes/cards use flat monoline
+  glyphs, others use fuller-colour illustrative icons or an official compliance logo
+  -- worth flagging for token-library consistency review'
+quality_flags:
+- pass1-content-mismatch-corrected
+- 'orchestrator-resolved-2026-07-30: slide_archetype risk-mitigation -> solution-overview.
+  risk-mitigation requires a risk paired with its mitigation; this page carries mitigations
+  with no co-located risk statement - protective product features (Einstein Trust
+  Layer, Atlas Reasoning Engine) plus a HIPAA obligations card and an audit-trail
+  flow. That is a solution being described, not a risk being managed. candidate:trust-compliance-architecture
+  recorded as secondary; single occurrence, not promoted.'
+secondary_archetype: candidate:trust-compliance-architecture

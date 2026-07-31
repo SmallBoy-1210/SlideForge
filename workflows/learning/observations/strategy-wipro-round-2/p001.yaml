@@ -1,0 +1,81 @@
+observation_id: 'obs.strategy-wipro-round-2.p001'
+source_id: 'src.strategy-wipro-round-2'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook deck opener: competition name (B-PRO 2.0), institution and team name (Lucknow Nawabs | IIM Lucknow), team member list, large display text, hero image, sparse content, minimal body argument.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Competition title and tagline'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left'
+    section_purpose: 'Names the competition (''B-PRO 2.0'') and its one-line description (''Wipro''s exclusive business innovation challenge'').'
+    expected_content_type: 'large bold gold title + white subtitle line'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-team-attribution'
+    section_name: 'Team and institution credit'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-left'
+    section_purpose: 'Identifies the presenting team (Lucknow Nawabs), its business school (IIM Lucknow), and 3 named members.'
+    expected_content_type: 'bold team/institution line + regular-weight member-name line'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-hero-visual'
+    section_name: 'Success-moment photograph'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'right two-thirds (full-bleed, circular-masked edge)'
+    section_purpose: 'Sets an energetic, aspirational tone via a photo of a professional celebrating a win at her laptop.'
+    expected_content_type: 'full-bleed photograph with a curved mask edge and decorative bokeh-circle overlays'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Curved (not straight) split boundary between the solid purple panel and the photo — a distinct split-band-bookend variant from the sparsh deck''s illustration-behind-card treatment.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Wipro logo mark'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Brands the slide with the sponsoring company''s logo.'
+    expected_content_type: 'single wordmark + dotted-circle icon, white on purple'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Single-sponsor branding only (no institution crest visible on this page) — the inverse pairing of the sparsh deck''s single-institution title slide.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left ~40% (solid purple panel): title, tagline, team attribution; right ~60%: full-bleed photo with curved mask, decorative bokeh circles at the seam; top-right corner: Wipro logo'
+  reading_flow: 'top-left title first, then tagline, then team credit below, photo read as ambient tone/energy on the right, logo noticed on a secondary pass'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - 'approx #4B2E6E (deep purple) — left panel background'
+    - 'approx #FFC72C (gold/yellow) — title text'
+    - 'approx #FFFFFF — subtitle and credit text'
+    - 'approx #FF5C39 / #E8175D (orange-red) — decorative bokeh circle accents'
+  fonts:
+    - 'sans-serif throughout'
+    - 'large bold condensed caps for the title (heaviest weight on the page)'
+    - 'regular-weight tagline; bold team/institution line; regular member-name line'
+  spacing_rhythm: 'left panel text stacked with generous line spacing; photo occupies remaining canvas edge-to-edge'
+  icon_style: 'none — photographic hero, no pictogram icons'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Solid-color panel + full-bleed photo with a curved seam and bokeh-circle accents — a distinctly more corporate/photographic title treatment than the sparsh deck''s flat illustration.'
+quality_flags: []

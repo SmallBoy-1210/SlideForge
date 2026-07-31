@@ -1,0 +1,86 @@
+observation_id: obs.strategy-ey-quest.p015
+source_id: src.strategy-ey-quest
+page: 15
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Dense financial backup detail slide. Comprehensive 6-year multi-year financial projection tables with detailed year-by-year costs, revenue sources, profit calculations, and cumulative profit tracking. Breakeven calculation shown at bottom (Breakeven at 5.22 Years). Signals: very high density, specialized financial detail, reduced design care, backup material. Continuation of financial appendix from page 14.'
+  sonnet_pass2_verification: 'Confirmed against render (2026-07-27): three stacked full-width tables (6-year Costs, 6-year Revenue Source, Profit/Cum Profit summary) plus a small breakeven calculation table reading "Breakeven: 5.22 Yrs" — content and continuation-from-p014 framing both check out. No slide-archetype disagreement; only the coarse_sections labels below needed correction.'
+sections:
+  - section_id: sec-deck-header-band
+    section_name: 'Deck wordmark + sponsor logo header band'
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Persistent deck chrome; no page-specific title text is present on this slide.'
+    expected_content_type: '"Quest EY" wordmark (top-left) + "EY Parthenon" logo (top-right), separated by a thin full-width rule line'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'Identical chrome to p013/p014''s header band.'
+  - section_id: sec-cost-table-multiyear
+    section_name: '6-year cost projection table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (below header)'
+    section_purpose: 'Extend the Y1 cost breakdown on p014 into a full 6-year (Y1-Y6) cost projection per category.'
+    expected_content_type: 'bordered table: 8 cost-category rows x 6 year columns + a highlighted "Total Estimate" row'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    section_specific_rules:
+      - 'CORRECTED from pass-1 coarse label "stat-cluster" (top): this is a dense 6-column data table, not oversized-numeral stat badges — reclassified evidence-block.'
+  - section_id: sec-revenue-table-multiyear
+    section_name: '6-year revenue projection table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'center'
+    section_purpose: 'Extend the Y1 revenue-source breakdown on p014 into a full 6-year (Y1-Y6) revenue projection per source.'
+    expected_content_type: 'bordered table: 6 revenue-source rows x 6 year columns + a highlighted "Total Primary Revenue" row'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    section_specific_rules:
+      - 'CORRECTED from pass-1 coarse label "stat-cluster" (middle): table, not a stat cluster — reclassified evidence-block, same reasoning as sec-cost-table-multiyear.'
+  - section_id: sec-profit-breakeven-table
+    section_name: 'Profit summary + breakeven calculation'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-strip'
+    section_purpose: 'Derive year-by-year and cumulative profit from the cost and revenue tables above, then resolve to the single breakeven-year figure that backs the "Breakeven Achieved at Year 5.22" callout on p010.'
+    expected_content_type: 'a Year/Total-Est.-Profit/Cum-Profit table (6 year columns, Cum Profit row highlighted yellow) followed immediately by a narrower 3-row calculation table ending in "Breakeven: 5.22 Yrs"'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    section_specific_rules:
+      - 'CORRECTED from pass-1 coarse label "stat-cluster" (bottom): both the profit table and the breakeven sub-table are bordered data tables, not stat badges — reclassified evidence-block.'
+      - 'This is the arithmetic backup for p010''s headline breakeven callout — treat as the page''s focal element (visual_priority 1) even though it is the smallest table, since it delivers the payoff figure the rest of the page builds toward.'
+      - 'Yellow "Cum Profit" row highlight is a color not used anywhere on p014 — the only new accent introduced across the two-page appendix pair.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: persistent deck header; below it, three full-width tables stacked top-to-bottom with blank gaps between them: 6-year Costs table (ending Total Estimate row), 6-year Revenue Source table (ending Total Primary Revenue row), and a Year/Total-Est.-Profit/Cum-Profit summary table (Cum Profit row highlighted yellow) with a narrower breakeven calculation table beneath it reading "Breakeven: 5.22 Yrs".'
+  reading_flow: 'top-to-bottom vertical scan: header chrome -> 6-year cost table -> 6-year revenue table -> profit/cum-profit summary -> breakeven calculation, building an accumulating arithmetic argument toward the final breakeven figure.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#1C75BC (table header rows, total rows, and the "Breakeven" label cell)'
+    - '#FFFF00 (yellow "Cum Profit" highlight row — new accent vs. p014)'
+    - '#000000 (data-row text)'
+  fonts: 'sans-serif throughout; bold white-on-blue table headers/total rows; bold black-on-yellow Cum Profit row; regular-weight numeric data cells — consistent with p014.'
+  spacing_rhythm: 'three stacked full-width tables separated by blank gaps, narrowing to a small 2-column calculation table at the very bottom; very tight row height typical of 6-column numeric appendix tables.'
+  icon_style: 'none observed.'
+  chart_treatments: 'none — this page is pure tabular arithmetic, no chart objects (contrast with p014''s waterfall/trend charts).'
+candidate_block_schemas: []
+family_hints:
+  - 'Directly continues p014''s blue-header/blue-total-row table convention across three more stacked tables; the yellow Cum Profit row is the one new highlight color introduced in this appendix pair, foreshadowing the breakeven figure already headlined on p010.'
+quality_flags:
+  - 'very-dense'
+  - 'scan-heavy'
+  - 'pass1-content-mismatch-corrected'

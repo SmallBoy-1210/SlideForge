@@ -1,0 +1,108 @@
+observation_id: 'obs.others-pwc.p005'
+source_id: 'src.others-pwc'
+page: 5
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.82
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: parallel structure to p004. Red banner pitches AI''s real-time demand-matching capability; left ''Key Insights'' block frames the value proposition for real-time data; right ''Domain in Focus: Energy Efficiency'' scopes the domain with a radar chart and descriptive text; bottom row of 5 connected case-study nodes (Winnow, ReCircled, Packsize, Muir AI/Carbon Chain, Upwing Analytics) proves the value. Classification confirmed unchanged.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'top-left: evidence-block'
+  - 'top-right: framework-diagram-zone'
+  - 'bottom: stat-cluster'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Solution-pitch headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States AI''s role in matching demand with real-time data sets.'
+    expected_content_type: 'Single-line bold claim on red background'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-key-insights'
+    section_name: 'Key insights for real-time demand abilities'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-column (upper)'
+    section_purpose: 'Explains 3 reasons real-time AI data helps (Scope 3 reduction, granular energy insight, automation efficiency).'
+    expected_content_type: '1 header + 3 stacked bold-lead-in text boxes'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-case-studies'
+    section_name: 'AI value-addition case studies'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-column (lower)'
+    section_purpose: 'Proves the domain claim with 5 named-company case studies.'
+    expected_content_type: '1 header + 5 connected hexagon/circle icon nodes, each numbered with a heading, icon, and short company example'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Same ribbon block as p004 but with 5 nodes instead of 4 -- confirms repeated-variable count.'
+  - section_id: 'sec-radar-chart'
+    section_name: 'Domain evolution radar chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (upper)'
+    section_purpose: 'Plots the domain (Energy Efficiency) on 5 evaluation axes.'
+    expected_content_type: 'Pentagon radar/spider chart, 0-10 scale, single data polygon'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-domain-description'
+    section_name: 'Domain description paragraph'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (middle)'
+    section_purpose: 'Describes the energy-efficiency domain and AI''s role in it.'
+    expected_content_type: 'Grey box, 1 justified paragraph'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-metric-table'
+    section_name: 'Domain metrics of interest'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (lower)'
+    section_purpose: 'Summarises quick facts about the domain research scope.'
+    expected_content_type: '2-column x 3-row table: Companies Analysed, Average Investment, Reference example'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-footnote'
+    section_name: 'Metric disclosure footnote'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Discloses that investment figures only reflect companies with disclosed data.'
+    expected_content_type: 'Small italic asterisked note'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Identical template to p004: full-width red banner; left column insights block over case-study ribbon; right column radar chart + description + metric table + footnote, vertical rule divider.'
+  reading_flow: 'Banner -> left insights -> right domain scoping -> left case-study proof row.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#C00000 (red banner)'
+    - '#4472C4 (blue section headers)'
+    - '#EDEDED (grey insight/description boxes)'
+    - 'orange-to-purple/magenta gradient across the 5 hexagon case-study nodes'
+  fonts:
+    - 'Sans-serif; bold lead-in phrases, regular continuing body text'
+  spacing_rhythm: 'Same rhythm as p004; 5 evenly spaced hexagon nodes instead of 4 circles.'
+  icon_style: 'Flat white line icons inside hexagon outlines (varies per case study theme: sorting, emissions, cost).'
+  chart_treatments: 'Radar/spider chart identical structure to p004, different data polygon.'
+candidate_block_schemas:
+  - 'Same ''Domain in Focus'' right-rail block as p004, content swapped for Energy Efficiency.'
+  - 'Hexagon-node case-study ribbon variant of the p004 circle-node ribbon (5 repeats).'
+family_hints:
+  - 'Confirms the pp.4-7 template family: identical structural blocks, domain-specific text/icons/chart data swapped each page.'
+quality_flags: []

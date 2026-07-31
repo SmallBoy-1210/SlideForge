@@ -1,0 +1,71 @@
+observation_id: 'obs.strategy-sparsh-iimb-submission.p006'
+source_id: 'src.strategy-sparsh-iimb-submission'
+page: 6
+slide_archetype: 'comparison'
+classification:
+  confidence: 0.72
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render-verified as a comparison slide (matches pass-1''s archetype call), but pass-1''s rationale overstated the grid regularity: it described ''five disability categories... each column represents one option'' with matching sub-sections. The render actually shows a 5-segment category header row (Physical, Sensory, Cognitive, Psychiatric, Health-related) sitting ABOVE a body organized into only 3 wide columns (Accessibility/Engaging Platform/Scalability; Therapy Rehabilitation/Reinventing Transformation/Summer Camps; Capacity Building/Quality/Enhanced Collaboration), each stacking 3 dashed-border cards. The 3 body-column boundaries do not align with the 5 header-banner boundaries — the header row and body grid use different column counts. Kept as comparison (the intent — evaluating solution approaches across categories — is unmistakable) but confidence reduced and quality_flags set because the header-to-body mapping genuinely resists clean 1:1 section labeling.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section chevron strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-band'
+    section_purpose: 'Shows the six deck sections as chevron tabs for orientation.'
+    expected_content_type: '6 chevron tab labels, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-category-headers'
+    section_name: 'Disability category header row'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'Names the 5 disability categories (Physical, Sensory, Cognitive, Psychiatric, Health-related) the solution set is evaluated against.'
+    expected_content_type: '5 equal-width navy banners, one bold all-caps label each'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'These 5 banner boundaries do not line up with the 3 body-column dividers beneath — this row functions more as a thematic backdrop than a literal 5-column grid header. Treat header count and body-column count as independent facts when learning this pattern.'
+  - section_id: 'sec-option-columns'
+    section_name: 'Solution-approach columns'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'center (3 columns spanning the full body)'
+    section_purpose: 'Presents 3 parallel solution-approach columns, each stacking 3 labeled cards covering infrastructure/accessibility, engagement/transformation, and scale/collaboration facets of that approach.'
+    expected_content_type: '3 columns x 3 stacked cards = 9 total; each card: light-blue header label + dashed-border white body with 3-4 bullets'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Card body text is denser and less consistently bulleted than typical insight-card usage elsewhere in this deck (the last two cards in column 3 use flowing paragraph text instead of bullets).'
+      - 'Column 1 header labels (Accessibility, Engaging Platform, Scalability) foreground remote/digital delivery; column 2 (Therapy Rehabilitation, Reinventing Transformation, Summer Camps) foreground therapy/skill-building; column 3 (Capacity Building, Quality, Enhanced Collaboration) foreground resourcing and quality control — three distinct solution lenses rather than three disability categories.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; below it: 5-segment category header row; body: 3 columns x 3 stacked dashed-border cards'
+  reading_flow: 'top chevron, then left-to-right across the 5 category headers, then top-to-bottom within each of the 3 body columns, moving left to right column-by-column'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #1F3864 (dark navy) — category header banners'
+    - 'approx #B4C6E7 (light blue) — card sub-headers'
+    - 'approx #FFFFFF — card bodies with thin blue dashed borders'
+    - 'black body text throughout'
+  fonts:
+    - 'sans-serif throughout'
+    - 'bold white all-caps on navy for category headers'
+    - 'bold black centered text for card sub-headers'
+    - 'regular-weight bulleted/paragraph body text'
+  spacing_rhythm: 'uniform card heights within a column but tight line-spacing given bullet density; thin vertical dashed rules separate the 3 body columns'
+  icon_style: 'none — text-only cards on this page'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Light-blue-header + white-dashed-border card matches the insight-card convention used throughout this deck (p002, p003) but stacked 3-deep per column here rather than in a flat row.'
+quality_flags: ['sections-uncertain', 'pass1-content-mismatch-corrected']

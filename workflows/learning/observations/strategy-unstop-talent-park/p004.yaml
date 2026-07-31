@@ -1,0 +1,131 @@
+observation_id: obs.strategy-unstop-talent-park.p004
+source_id: src.strategy-unstop-talent-park
+page: 4
+slide_archetype: implementation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.80
+  rationale: 'Render-verified: unlike p003 (reclassified to go-to-market), this slide
+    carries an explicit "Implementation Plan" header over a genuine 5-step execution
+    sequence, plus a distinct "Marketing Plan" sub-plan and cost table. Primary purpose
+    is execution of Plan 2''s outreach mechanics, so implementation is the correct
+    primary read; keeping pass-1''s archetype and confidence but updating classified_by
+    since I independently re-verified against the render rather than accepting it
+    unread.'
+  secondary_archetype: go-to-market
+sections:
+  - section_id: sec-title
+    section_name: Plan 2 topic label
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: Name which user-segment plan this slide covers.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: Unstop Talent Park corner mark
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: top-right
+    section_purpose: Persistent competition-brand identification.
+    expected_content_type: small logo image
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-scope-rationale
+    section_name: Targeting scope justification
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: 'top (below title, full-width 3-column row)'
+    section_purpose: Justify why Tier 2/3 colleges are the right target before detailing execution.
+    expected_content_type: 3 numbered columns, each a large colored numeral + 2-3 lines with bold color-coded key phrases
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Left edge carries a vertical navy "Scope" label rail — the rotated-caps-label variant of the section-header-chip block.'
+  - section_id: sec-implementation-steps
+    section_name: Implementation plan sequence
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: 'center (full-width horizontal band)'
+    section_purpose: Lay out the ordered execution steps for penetrating Tier 2/3 colleges.
+    expected_content_type: 5 circular icon badges chained by arrow connectors, each with a bold-highlighted caption line below
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Distinct construction from p003''s dotted-line timeline: here steps are icon-in-circle badges explicitly chained by arrow connectors, confirming this deck varies its step-sequence device page to page rather than reusing one template.'
+  - section_id: sec-success-story
+    section_name: Student success story creative
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: bottom-left
+    section_purpose: Provide a testimonial-style creative as proof-of-concept for the marketing approach.
+    expected_content_type: poster-style image with headline text
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-marketing-steps
+    section_name: Marketing plan action list
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: bottom-center-left
+    section_purpose: Sequence the specific marketing actions (ambassador program, billboards, sponsorships, success-story sharing) feeding the billboard creative.
+    expected_content_type: 4 stacked chevron/arrow-connected text boxes
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Red pointer-line annotations connect two of these steps directly to specific elements of the billboard creative to its right — an annotation-layer relationship layered onto this section rather than a separate zone.'
+  - section_id: sec-billboard-creative
+    section_name: Billboard sample advertisement
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: bottom-center-right
+    section_purpose: Show a mockup of the billboard advertisement referenced by the marketing action list.
+    expected_content_type: photographic billboard mockup with ad copy overlay
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-cost-table
+    section_name: Plan 2 estimated cost
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: right-column
+    section_purpose: Quantify the annual cost of Plan 2''s implementation, ending in a total.
+    expected_content_type: simple 2-column item/cost table with a highlighted total row
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Flat item-list format here (7 line items, no category grouping), unlike p003''s category-grouped cost table — same purpose, different table shape from slide to slide.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top yellow title band with corner logo. Below: full-width 3-column scope-justification row with a vertical "Scope" label rail on its left edge. Center: 5-icon arrow-chained implementation sequence. Lower-left: success-story poster. Lower-center: 4-step marketing action list with pointer-line annotations into a billboard creative. Right column: dashed-border estimated-cost table with total.'
+  reading_flow: 'Title, then scope justification left-to-right, then the implementation sequence left-to-right, then down into the marketing plan (action list -> annotated billboard), with the cost table read as a parallel right-column reference.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#F5C518', name: 'gold title band and cost-table header (deck-consistent)' }
+    - { hex: '#1F3A66', name: 'navy sub-header bars and vertical Scope rail' }
+    - { hex: '#C0622A', name: 'burnt-orange chevron/arrow list boxes and bold emphasis text' }
+    - { hex: '#D6202C', name: 'red pointer-line annotations' }
+  fonts:
+    heading: 'sans-serif bold on gold/navy fills'
+    body: 'sans-serif regular with color-coded bold spans (red/teal/green numerals paired with matching bold phrases in the scope row)'
+  spacing_rhythm: 'dense; dashed border delineates the cost-table zone from body content'
+  icon_style: 'flat multicolor clipart/duotone icons in circular badges for the implementation sequence; photographic mockup for the billboard'
+  chart_treatments: 'none; cost data as a table'
+candidate_block_schemas:
+  - 'Circular icon badge + arrow-connector step chain (implementation sequence) — a second, visually distinct step-sequence device from p003''s dotted timeline; both recur in this deck and should be tracked as family variants of implementation-step, not merged into one block.'
+  - 'Vertical rotated-label rail ("Scope") on the left edge of a rationale row — a section-header-chip variant matching the "vertical color rails with rotated caps labels" pattern already noted in the block''s variants list.'
+family_hints:
+  - 'Gold/navy/orange palette continues from p001-p003'
+  - 'Color-coded bold text pairing numerals to key phrases (red/teal/green) as an emphasis convention distinct from p002-p003''s single-orange emphasis'
+  - 'Red pointer-line annotation arrows used to connect a list item to a creative mockup'
+quality_flags: []

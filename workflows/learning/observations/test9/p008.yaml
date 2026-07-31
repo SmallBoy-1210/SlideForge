@@ -1,0 +1,110 @@
+observation_id: obs.test9.p008
+source_id: src.test9
+page: 8
+slide_archetype: implementation
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: '"Execution Plan for IDEA 3: Virtual Makeup" - same execution template as pages 4 and 6 with phased roadmap band, UAT insights, AB-testing steps, and MVP/update stages.'
+sections:
+  - section_id: sec-slide-title
+    section_name: Execution Plan for IDEA 3 title
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: Names the execution-plan slide for IDEA 3.
+    expected_content_type: short title phrase
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain black centered title; pink \"Category: Cosmetics\" tag attaches at left; thin orange rule below."
+  - section_id: sec-roadmap-band
+    section_name: Feature-to-MVP roadmap timeline
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: upper-band
+    section_purpose: Sequences the build phases (Feature Development, Alpha Testing, UAT, AB Testing, MVP) with durations and the target market window.
+    expected_content_type: horizontal arrow-chained phase labels with duration captions, triangle milestone markers, dashed buffer zone, italic market-window note
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Pink circular \"Roadmap\" anchor label at the left edge; market window is timed around Valentine's Day, distinct seasonal framing per idea."
+  - section_id: sec-uat-column
+    section_name: User Acceptance Testing insights column
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: left-third
+    section_purpose: Backs the plan with primary-research evidence from prototype testing (click-through %, value-add %, adoption bar, impact-assessment stats).
+    expected_content_type: purple header bar + labeled metric rows with circled percentage figures and one horizontal progress bar
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Pink vertical side-label (\"Prototype Testing - Primary Insights\") anchors the column."
+  - section_id: sec-abtesting-column
+    section_name: AB Testing methodology steps
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: center
+    section_purpose: Details the statistical test plan validating the AR virtual-makeup feature before MVP.
+    expected_content_type: purple header bar + 4 numbered "Step n" sub-blocks with icon-led bullet detail
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Exactly 4 internal steps (Analyse Data, Hypothesis Formation, Experiment construction and execution, Interpret Results); includes an assumption parenthetical on the results math."
+  - section_id: sec-mvp-column
+    section_name: MVP & Update release stages
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: right-third
+    section_purpose: Lists what ships in the initial MVP and the first update patch.
+    expected_content_type: purple header bar + pink vertical stage tabs (MVP, UPDATE 1) each with icon+feature bullets
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Only 2 stages here (vs 3 on p4/p6) — confirms this column's stage count is genuinely variable across the family, not fixed."
+  - section_id: sec-footnote
+    section_name: Research sample-size footnote
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: Discloses sample sizes behind the UAT statistics.
+    expected_content_type: 'tiny footnote text ("1: 54 prototype testers, 2: 16 Qualitative Interviews")'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >
+    top-band: plain title + category tag, then a full-width roadmap timeline band.
+    Below: three columns of equal width - UAT evidence (left), AB-testing steps
+    (center), MVP/update stages (right) - each under its own purple header bar.
+    bottom-right corner: tiny footnote.
+  reading_flow: "title -> roadmap band left-to-right -> three columns read left-to-right (UAT evidence, then AB-testing method, then MVP/update output) -> footnote."
+  density: dense
+token_readings:
+  dominant_colors:
+    - hex: "#5B2C8C"
+      name: deep purple (column header bars, roadmap line, connector arrows)
+    - hex: "#EC1279"
+      name: myntra pink (roadmap anchor circle, category tag, stat-circle figures, vertical stage tabs)
+    - hex: "#FFFFFF"
+      name: white canvas
+    - hex: "#1A1A1A"
+      name: near-black body text
+  font_tendencies: "Sans-serif; bold white text on purple header bars and pink circles; italic used for the market-window sentence; identical typographic system to p4/p6."
+  spacing_rhythm: "Three-column grid with equal gutters below a full-width timeline band, identical rhythm to p4/p6; the shorter (2-stage) MVP column leaves more whitespace at its base."
+  icon_style: "Small flat colorful icons pace the AB-testing steps and MVP bullets (face/makeup icon, palette, Amazon logo, people, trophy)."
+  chart_treatments: "Roadmap is the same custom horizontal arrow/triangle-milestone timeline as p4/p6; one horizontal fill-bar rates \"Feature Adaptability\" (here: medium)."
+candidate_block_schemas:
+  - "Full-width roadmap timeline block (shared with p4/p6)."
+  - "Three-column execution-plan template (shared with p4/p6)."
+  - "Pink vertical stage-tab list, here only 2 stages (MVP, Update 1) — supports repeated-variable, not repeated-fixed, as the correct repeat_behavior for this block across the family."
+family_hints:
+  - "Execution-plan family confirmed a third time (p4, p6, p8): fixed template, only content, durations, and MVP-stage count/labels vary — a strong, reliable candidate for a synthesized family + block schema."
+quality_flags: []

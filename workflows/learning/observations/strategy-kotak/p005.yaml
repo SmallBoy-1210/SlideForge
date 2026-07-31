@@ -1,0 +1,145 @@
+observation_id: obs.strategy-kotak.p005
+source_id: src.strategy-kotak
+page: 5
+slide_archetype: solution-overview
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Title ''Holistic Content Strategy and Hyper-personalisation
+    drives product discovery'' pitches the content/personalization approach for the
+    Awareness/Exploration stages: ATL media-channel list, a hyper-personalized suggestion-generation
+    flow, a cookies/consent flow, and a central ''Data Sources'' hub diagram. This
+    is squarely a big-idea solution pitch with supporting mechanism diagrams, not
+    a plan with owners/dates — solution-overview confirmed at pass-1''s 0.75.'
+sections:
+- section_id: sec-key-message
+  section_name: Content-strategy claim line
+  section_archetype: key-message-banner
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: Names the content-strategy/hyper-personalization idea this slide
+    details.
+  expected_content_type: one claim sentence
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-chevron-nav
+  section_name: Customer-journey stage nav
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: solution-overview
+  relative_position: 'top-band (qualifier: below key message)'
+  section_purpose: Same 4-stage journey nav as p004/p006/p007.
+  expected_content_type: 4-segment chevron strip
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  section_specific_rules:
+  - Same active-index uncertainty as p004 due to source text overlap.
+- section_id: sec-channel-list
+  section_name: ATL media channel list
+  section_archetype: evidence-block
+  parent_slide_archetype: solution-overview
+  relative_position: left-third
+  section_purpose: Enumerates the content channels (TV, radio, billboard, print, YouTube,
+    social, learning platforms) and what each communicates.
+  expected_content_type: icon/logo + channel name + 1-2 line messaging note, 7 rows
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  section_specific_rules:
+  - Mixes real third-party brand logos (YouTube, Instagram, Facebook, Coursera) with
+    generic flat icons in the same list — a deliberate content-channel identification
+    device, not decoration.
+  section_archetype_original: icon-label-list
+- section_id: sec-personalization-flow
+  section_name: Hyper-personalized suggestion flow
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: center-left
+  section_purpose: Shows how wearable/user/aggregator data feeds an engine that outputs
+    a ranked main + 2 alternate suggestions.
+  expected_content_type: data-source icons -> hub node -> ranked suggestion boxes
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-cookies-flow
+  section_name: Consent/cookies personalization flow
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: center-right
+  section_purpose: Explains how cookie-consent tiers (necessary/optional, anonymous/specific)
+    feed the hyper-personalized form and portal experience.
+  expected_content_type: 'branching flow: cookies -> 2x2 consent categories -> personalized-portal
+    outcome box'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - The necessary/optional x anonymous/specific split is a 2-level binary branch,
+    not a plotted or conceptual 2x2 positioning grid (no two independent axes with
+    pole labels) — do not link blk.two-by-two-matrix.001.
+- section_id: sec-data-sources-hub
+  section_name: Data sources hub diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-strip
+  section_purpose: Categorizes the 4 data inputs (wearables, user-provided, aggregators,
+    secondary sources) around a central 'Data Sources' hub label.
+  expected_content_type: central circle label + 4 surrounding category boxes with
+    example data points
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Structurally a 4-category hub-and-spoke radial layout, not a 2-axis matrix — no
+    axis-end pole labels are present, so blk.two-by-two-matrix.001 is not linked despite
+    the superficially quadrant-like arrangement; flagged for orchestrator as a near-miss
+    worth a future 'radial-category-hub' block.
+- section_id: sec-cac-note
+  section_name: CAC-reduction footnote
+  section_archetype: annotation-layer
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-left
+  section_purpose: Adds a small italic callout about monetization opportunities reducing
+    CAC via YouTube/learning platforms.
+  expected_content_type: one italic sentence with icon
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: key message + chevron nav | left-third: channel list | center:
+    personalization flow + cookies flow | bottom-strip: data-sources hub + CAC footnote'
+  reading_flow: top claim -> left channel enumeration -> center personalization mechanisms
+    -> bottom data-source taxonomy
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#1B3A6B (navy)'
+  - '#C21F26 (red — ATL section header, CAC coin icon)'
+  - '#D9D9D9 (light gray panel fills)'
+  - '#FFFFFF'
+  fonts: consistent navy-bold-header system; body copy noticeably smaller here than
+    p004 given even higher content density.
+  spacing_rhythm: tight; multiple independent diagram modules share the canvas with
+    minimal separation
+  icon_style: real third-party brand logos (YouTube/Instagram/Facebook/Coursera) mixed
+    with flat monochrome glyphs — the most brand-logo-heavy page in the deck so far
+  chart_treatments: none (all diagrams here are flow/hub, not chart types)
+candidate_block_schemas:
+- Central-hub 4-category radial diagram (Data Sources) — near-miss for the engineered
+  2x2-matrix block; worth flagging to orchestrator as a distinct 'radial category
+  hub' pattern if corroborated elsewhere.
+family_hints:
+- Same process-diagram visual family as p004 (navy/red flowchart nodes on white).
+quality_flags:
+- very-dense
+- source-text-overlap
+- sections-uncertain

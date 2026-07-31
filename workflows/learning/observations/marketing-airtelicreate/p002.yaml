@@ -1,0 +1,131 @@
+observation_id: obs.marketing-airtelicreate.p002
+source_id: src.marketing-airtelicreate
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Deck navigation tabs show section position. "Problem Statement – Postpaid Paradox" restates case problem with situational context. "Why the 22-30 bracket is lucrative?" box provides diagnosis rationale. "Right to Win for OrbiTel" framework outlines competitive positioning pillars. Signals analysis of current situation and root causes, not pure problem statement.'
+sections:
+  - section_id: sec-brand-logo
+    section_name: 'Airtel brand logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-left'
+    section_purpose: 'Persistent brand identification'
+    expected_content_type: 'single wordmark/logo image'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-partner-logos
+    section_name: 'Campus and competition logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right'
+    section_purpose: 'Identify the host campus (IIM Lucknow) and case competition (iCREATE 2025)'
+    expected_content_type: 'two logo marks side by side'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-slide-title
+    section_name: 'Slide headline'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, left of the logos'
+    section_purpose: 'State the slide''s "so-what" argument as a bold action-title ("Winning the 22-30 Segment: From Underrepresentation to Growth Engine for Postpaid")'
+    expected_content_type: 'one bold black headline sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Styled as a plain top-band headline (not a colored banner) despite functioning as a consulting action-title.'
+  - section_id: sec-deck-nav
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'nav-band, directly under the header'
+    section_purpose: 'Show the deck''s eight-part structure and highlight the current section ("Problem Understanding")'
+    expected_content_type: 'row of 8 chevron labels, current one filled dark maroon, others pale pink'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Chevron strip: Problem Understanding, Industry Trends, Consumer Insights, Customer Segmentation, Customer Targeting, Marketing Plan, Ancillary Ideas/Perks, Financial Feasibility.'
+  - section_id: sec-key-message-banner
+    section_name: 'Problem statement banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-top-band, full width'
+    section_purpose: 'State the explicit, quantified problem statement the whole deck answers'
+    expected_content_type: 'labeled dark banner ("Problem Statement – Postpaid Paradox") plus one bold claim sentence with a target metric (6% to 12% in two years)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dark charcoal/near-black banner fill with a dotted border box beneath holding the claim sentence.'
+  - section_id: sec-evidence-block
+    section_name: 'Current-state evidence stack'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-left-third'
+    section_purpose: 'Ground the problem statement in facts about current postpaid penetration, ARPU, and churn'
+    expected_content_type: '4 grey rounded-rectangle bullet boxes, each with a bolded key figure and supporting sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each box bolds the key phrase (e.g. "50%+ postpaid RMS") within an otherwise regular-weight sentence.'
+  - section_id: sec-insight-card
+    section_name: 'Why-lucrative rationale cluster'
+    section_archetype: insight-card
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-center-right'
+    section_purpose: 'Explain why the 22-30 age bracket is an attractive target'
+    expected_content_type: '5 maroon-shaded tiles of varying width, each a short reason phrase, inside a dotted-border cluster with its own header banner'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-framework-diagram-zone
+    section_name: 'Right to Win pillars'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-bottom, left two-thirds'
+    section_purpose: 'Lay out OrbiTel''s four competitive-advantage pillars underpinning the strategy'
+    expected_content_type: 'horizontal rose banner label ("Right to Win for OrbiTel") with 4 hanging callout boxes (Market Leadership & Trust, Network & Coverage Edge, Channel Infrastructure, Digital Ecosystem) connected to a spine by drop-lines, each with 1-2 supporting sentences'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-core-idea-panel
+    section_name: 'Core idea preview panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: diagnosis
+    relative_position: 'body-bottom-right'
+    section_purpose: 'Foreshadow the eventual recommendation (educate + build trust + position as aspirational) before it is developed later in the deck'
+    expected_content_type: 'pink boxed "CORE IDEA" label with two short paragraphs'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Not a defining feature of the diagnosis archetype in general - present here as this slide''s bonus foreshadowing content.'
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: logo (L), title (L-center), partner logos (R). Nav-band: 8-chevron strip. Body-top: full-width dark key-message banner. Body-mid: left-third evidence-block stack beside center-right insight-card cluster (dotted border). Body-bottom: Right-to-Win pillar row (left ~70% width) beside a pink Core Idea panel (right ~30% width). Bottom edge: red wave footer with hashtag (not separately sectioned).'
+  reading_flow: 'Top logos/title -> nav strip -> dark problem-statement banner -> left evidence stack read top-down alongside right lucrative-bracket tiles -> bottom Right-to-Win pillars left-to-right -> Core Idea panel far right.'
+  density: dense
+token_readings:
+  dominant_colors: 'Dark charcoal/near-black banner #333333, maroon tile #6B2026, blush pink #F5DEDC panel fills, light grey evidence box #E7E7E7, rose-red pillar header #B85358, Airtel red accents #ED1C24'
+  font_tendencies: 'Sans-serif; bold key phrases inline within otherwise regular sentences; section header labels in bold white-on-dark caps.'
+  spacing_rhythm: 'Rounded-corner boxes with consistent gutters; dotted borders used to demarcate logical clusters without full containers.'
+  icon_style: 'No icons on this page - purely box/text driven.'
+  chart_treatments: 'None; relationships shown via labeled boxes and drop-line connectors rather than charts.'
+candidate_block_schemas:
+  - 'Dark full-width dotted-bordered claim banner (key-message-banner) stating a quantified problem statement.'
+  - 'Grey rounded-rect stacked bullet list (evidence-block) - each bullet bolds a key phrase then continues in regular weight.'
+  - 'Maroon-tile insight cluster with varying tile widths inside a dotted border (insight-card grid).'
+  - 'Framework pillar row: banner label + hanging callout boxes connected by vertical drop-lines from a horizontal spine.'
+family_hints:
+  - 'Grey/charcoal claim banners are used for the slide''s core statement, visually distinct from the red brand accent.'
+  - 'Dotted-border boxes group related sub-content without full containers.'
+  - 'Pillar-with-drop-line diagram style recurs for right-to-win/framework arguments.'
+  - 'Deck-navigation chevron strip anchors every content slide observed (absent only on title/appendix pages).'

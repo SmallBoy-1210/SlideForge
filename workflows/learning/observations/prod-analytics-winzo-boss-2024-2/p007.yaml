@@ -1,0 +1,90 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p007
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 7
+slide_archetype: recommendation
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Rebuilt from the actual render for this filename (previously the record here duplicated content that belongs to render p006.png two positions earlier in the shift chain - confirmed via the chevron, which highlights "Solution Brief" here vs. "Prioritization" on the true p006). Content: for each of 4 named personas, a dotted-arrow chain maps pain points -> the high-level problem they represent -> the prioritized feature that solves it -> the resulting business value. This is a direct payoff of the RICE-prioritised features from the true p006, stated as the recommended fix for each persona with expected impact - a clean recommendation fit.'
+  escalation_reason: 'None for the archetype call itself, but noting the disagreement below for orchestrator visibility.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding; "Solution Brief" tab now highlighted'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-question-banner
+    section_name: 'Framing question banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band, below nav'
+    section_purpose: 'State the slide''s organizing question as a full-width claim/frame before the mapping detail'
+    expected_content_type: 'one bold question sentence on a solid purple full-width band'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - '"Which Feature Satisfies Which Persona?" is a complete framing sentence (a question, not a bare topic word), earning key-message-banner over slide-title'
+  - section_id: sec-persona-identity
+    section_name: 'Persona photo + name column'
+    section_archetype: persona-card
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column'
+    section_purpose: 'Identify which of the 4 named personas each row''s reasoning chain belongs to'
+    expected_content_type: 'circular photo + persona nickname, one per row'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-pain-point-diagnosis
+    section_name: 'Pain point to problem mapping'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'center-left columns'
+    section_purpose: 'Explain why each persona needs a fix, tracing their specific pain points up to a named high-level problem category'
+    expected_content_type: '2 linked pill-box columns per row (pain points, then problem category), connected by dotted arrows'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-feature-recommendation
+    section_name: 'Prioritized feature and business value'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'right columns'
+    section_purpose: 'State the chosen feature for each persona/problem and the business value it generates - the slide''s payoff'
+    expected_content_type: '2 linked pill-box columns per row (feature name, then value statement), connected by dotted arrows'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Feature names here are exactly the 5 RICE-selected features from the true p006 (Clubbing of Game Cards, Stepwise User Assistance, Paying for In-Game Items, Dynamic Difficulty & Duration, Update game portfolio), confirming the deck''s prioritization-to-recommendation thread'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; full-width question banner; below, 5 dark header chips (User Persona / Associated Pain Points / Solves what high level problem? / Prioritized feature / Business Value Generated) label 5 columns; 4 horizontal rows (one per persona) run left-to-right across those columns, linked by dotted arrows'
+  reading_flow: 'top nav, question banner, then each persona row read left-to-right: photo -> pain points -> problem -> feature -> value; rows read top-to-bottom'
+  density: dense
+token_readings:
+  dominant_colors: ['#5c2d91 purple question banner (consistent deck structural hue)', '#c9a227 gold and #1a1a1a black column-header chips', '#ede4f7 lavender rounded pill boxes for pain points/problems/features/values']
+  background_treatment: 'white canvas with generous vertical whitespace between the 4 persona rows, unlike the very-dense grids on p002/p003/p005/p006'
+  font_tendencies: 'bold sans-serif white-on-purple for the question banner; bold white-on-dark for column headers; bold black for pill-box text; bold black persona nicknames beneath photos'
+  spacing_rhythm: 'generous row spacing, consistent column alignment across all 4 rows - the most breathing-room-friendly layout seen in this deck so far'
+  icon_style: 'none beyond the 4 circular persona photo crops (each with a different colored ring/background treatment)'
+  chart_treatments: 'not applicable - no charts, only a dotted-arrow relationship diagram'
+candidate_block_schemas:
+  - 'dotted-arrow flow connector chaining 4-5 pill boxes left-to-right per row, repeated across 4 parallel rows - a distinct relationship-mapping device not matching any existing block'
+family_hints:
+  - 'lavender pill-box fill (#ede4f7) and gold/black header-chip convention recur again, reinforcing them as this deck''s dominant structural chrome'
+  - 'circular persona photo treatment matches p001''s team-photo style (same crop/ring convention), suggesting one deck-wide photo-avatar convention regardless of context (team vs. persona)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'page-shift-corrected'

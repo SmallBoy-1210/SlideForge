@@ -1,0 +1,56 @@
+observation_id: obs.strategy-tatasteel.p011
+source_id: src.strategy-tatasteel
+page: 11
+slide_archetype: appendix
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: roadmap
+  rationale: 'Reclassified (swapped primary/secondary vs. pass-1): render shows the same ''ANNEXURES'' backup-section title/placement/plain-white register as p008-p010 (reduced design care, no chevron nav) — per the canonical section-divider/appendix ruling, a page carrying dense backup material under an ''ANNEXURES'' header is appendix, with its content-specific pattern as secondary. Pass-1 made appendix primary on p008-p010 but flipped to content-specific-primary (roadmap) here, an inconsistency within the same annex run; corrected for deck-internal consistency. The content itself is unambiguously a phased roadmap (4 named phases, Year 1-2 through Year 7+, with objectives/actions/metrics per phase) — kept as secondary_archetype since the schema allows only one. Dropped pass-1''s tertiary ''implementation'' note (execution-level Key Actions detail) — folded into the roadmap secondary''s rationale rather than a third archetype the schema cannot hold. FLAG FOR ORCHESTRATOR: p008-p012''s appendix-vs-content-archetype primary/secondary assignment needs a synthesis-time rule (see quality_flags on this and sibling pages).'
+sections:
+  - section_id: sec-title
+    section_name: 'ANNEXURES title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Mark this page as backup material and name its content (phased go-to-market roadmap).'
+    expected_content_type: 'all-caps title bar + centered subtitle line'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same recurring top-edge title-clipping defect as p008-p010.'
+  - section_id: sec-roadmap-table
+    section_name: 'Phased GTM Roadmap table'
+    section_archetype: phase-row
+    parent_slide_archetype: appendix
+    relative_position: 'center (full-width table)'
+    section_purpose: 'Sequence go-to-market execution into 4 named phases across a 2025-2035+ horizon, each with objective, key actions, and success metrics.'
+    expected_content_type: '4-row x 5-column table (Phase, Timeline, Objective, Key Actions, Success Metrics)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '4 fixed phases (Prototype & Partnership / Pilot Production / Industrialization / Global Expansion), each row alternating lavender/white shading for readability only — not a per-phase color code.'
+      - 'Considered blk.colored-cell-gantt.001 but rejected: that block shades contiguous cell runs across time-period COLUMNS for schedule visualization; here time appears as a single ''Timeline'' text column per phase-ROW, and shading alternates for row legibility rather than encoding phase duration — a plain phase table, not a Gantt substitute.'
+quality_flags: ['layout-defect-title-clipped', 'pass1-content-mismatch-corrected']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top purple title band (clipped), centered subtitle below, single full-width native table spanning the upper two-thirds of the canvas; lower third empty white space.'
+  reading_flow: 'Title -> subtitle -> table top-to-bottom, phase by phase.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (title bar)'
+    - '#E8D4F5 (alternating lavender rows)'
+    - '#FFFFFF (page background, alternating rows)'
+    - '#000000 (body text, bold key terms inline)'
+  fonts: 'Bold sans-serif for phase names/column headers; regular sans body with inline bold emphasis on named entities (BMW, Tata Motors, WAAM3D) within Key Actions.'
+  spacing_rhythm: 'Plain native table, generous row height, alternating shading; matches p010''s table register exactly.'
+  icon_style: 'None.'
+  chart_treatments: 'None — pure table, no Gantt/timeline graphic despite the ''roadmap'' content.'
+candidate_block_schemas: []
+family_hints:
+  - 'Fourth consecutive appendix page (p008-p011) in the identical plain-white, no-chrome register; also the second table-based ''plan-over-time'' page (after p007''s all-table financial-projection) reinforcing this deck''s native-table-over-diagram bias even for roadmap content.'

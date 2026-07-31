@@ -1,0 +1,97 @@
+observation_id: obs.strategy-unstop-talent-park.p006
+source_id: src.strategy-unstop-talent-park
+page: 6
+slide_archetype: implementation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  rationale: 'Continuation of Plan 3 with engagement mechanics: targeted notifications,
+    content recommendations, and personalization engine implementation. Shows execution
+    path for salary insights feature and verification processes.'
+sections:
+  - section_id: sec-title
+    section_name: Plan 3 topic label (continued)
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: Carry the Plan 3 topic label across its second slide.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; identical bare topic label repeated from p005, so slide-title.'
+  - section_id: sec-logo
+    section_name: Unstop Talent Park corner mark
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: top-right
+    section_purpose: Persistent competition-brand identification.
+    expected_content_type: small logo image
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-personalization-timeline
+    section_name: Personalization mechanism timeline
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: 'center (upper, left two-thirds, full-width band)'
+    section_purpose: Explain the mechanism behind targeted notifications and content recommendations, step by step.
+    expected_content_type: dotted horizontal line with 5 node markers, alternating icon+text callouts connected by diagonal dotted arrows, tag icons bookending the row
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Third distinct step-timeline construction in this deck (solid-line/circle-node in p003, arrow-chained icon badges in p004, zigzag dotted-diagonal-arrow in p006) — confirms the deck varies its sequence device per slide rather than reusing one template.'
+  - section_id: sec-notification-examples
+    section_name: Sample push-notification gallery
+    section_archetype: product-mockup
+    parent_slide_archetype: implementation
+    relative_position: 'bottom (left two-thirds, full-width row)'
+    section_purpose: Show concrete examples of the four notification types the personalization engine would send.
+    expected_content_type: 4 parallel phone-frame screenshots, each a different notification type with a color-coded label
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    section_specific_rules:
+      - 'Parallel-gallery variant, not a chained flow: no connector arrows between the 4 phones, unlike p005''s sequential chatbot flow — same block, different (non-sequential) deployment.'
+  - section_id: sec-salary-insights
+    section_name: Salary Insights feature pitch
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: right-column
+    section_purpose: Introduce and sequence the build-out of a new "Salary Insights" feature as a Plan 3 add-on.
+    expected_content_type: mini feature title + chip sub-header + 4 dashed-border boxes chained by yellow down-arrows, each with bold orange keyword phrases
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Vertical arrow-chained dashed-box list — the same construction family as p004''s marketing action-list (chevron boxes + arrows), reused here for a different content type (feature build steps vs. marketing tactics).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top yellow title band with corner logo. Left two-thirds: zigzag personalization-mechanism timeline over a 4-phone notification-example gallery. Right column, divided by a vertical rule: "Unstop Salary Insights" mini-pitch with a chip sub-header and 4 downward-arrow-chained dashed boxes.'
+  reading_flow: 'Title, then left-to-right and top-to-bottom through the personalization timeline, down into the notification gallery, then the right column read top-to-bottom as a self-contained feature pitch.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#F5C518', name: 'gold title band, tag icons, and salary-insights down-arrows' }
+    - { hex: '#1F3A66', name: 'navy timeline nodes and bold body text' }
+    - { hex: '#D6202C', name: 'red dotted connector arrows in the timeline' }
+    - { hex: '#C0622A', name: 'burnt-orange bold keyword phrases (deck-consistent emphasis)' }
+  fonts:
+    heading: 'sans-serif bold on gold fills and colored notification labels (green/red/navy/orange per notification type)'
+    body: 'sans-serif regular with bold color-coded emphasis spans'
+  spacing_rhythm: 'dense; vertical rule separates the two macro-columns'
+  icon_style: 'flat multicolor clipart icons (tag, hand-with-checklist, robot-analyst, pie-chart people) plus realistic phone-bezel device frames for the notification gallery'
+  chart_treatments: 'none; a pie-chart icon appears only as decorative pictogram, not a data chart'
+candidate_block_schemas:
+  - 'Confirmed second occurrence of blk.product-mockup-flow.001 in this deck, this time as a non-chained parallel gallery rather than a sequential flow — useful evidence that the block should explicitly support both deployments.'
+  - 'Vertical down-arrow-chained dashed-box list recurs across p004 and p006 with different content — likely a deck-level implementation-step variant worth tracking as its own family pattern.'
+family_hints:
+  - 'Gold/navy/orange palette and bold-color-coded emphasis convention continue unbroken from p001-p005'
+  - 'Tag-icon bookends used to open/close a timeline row (seen only here so far)'
+quality_flags: []

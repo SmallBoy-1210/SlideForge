@@ -1,0 +1,122 @@
+observation_id: obs.marketing-asian-paints-canvas-2018.p003
+source_id: src.marketing-asian-paints-canvas-2018
+page: 3
+slide_archetype: recommendation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render: key-message banner states the imperative recommendation (''Separate brands in short term for brand building; realize consolidation synergies in long term''), with two side-by-side recommendation panels detailing the short-term (BeautifulHomes brand-building) and long-term (single-entity consolidation) actions, a synergy flywheel diagram, partner logos, and a supporting revenue-growth chart. Pass-1 rationale matches the render; no changes made.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck Section Navigation Strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Show where this slide sits within the deck''s 5-part flow'
+    expected_content_type: '5 chevron-shaped labels in sequence, current section highlighted'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '''Market Insights'' still shown highlighted white on this slide, consistent with the nav strip repeating identically across the early part of the deck'
+  - section_id: sec-key-message
+    section_name: 'Key Message Banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top, below nav strip'
+    section_purpose: 'State the chosen recommendation in one imperative sentence'
+    expected_content_type: 'One bold black sentence, left-aligned, no container fill'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-recommendation-short-term
+    section_name: 'Short-Term Recommendation Panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: left-half
+    section_purpose: 'Detail the short-term (1-2 year) recommended action of building the BeautifulHomes brand independently'
+    expected_content_type: 'Bordered panel with a title bar, 3 dashed-outline callout tags, and 2 sub-sections (Content Marketing, Affiliate Marketing) each with a bullet list, plus a lower Building Capabilities sub-panel'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Callout tags rendered as dashed rounded-rectangle boxes stating the guiding principle above each sub-section'
+      - 'BeautifulHomes.com logo centered as a divider between the Content Marketing and Affiliate Marketing bullet columns'
+      - 'A second logo (asianpaints) anchors the lower Building Capabilities sub-panel in the same layout pattern'
+  - section_id: sec-recommendation-long-term
+    section_name: 'Long-Term Recommendation Panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'right-half, upper'
+    section_purpose: 'Detail the long-term (>2 year) recommended action of consolidating into a single Asian Paints entity to capture synergies'
+    expected_content_type: 'Bordered panel with a title bar, 2 dashed-outline callout tags, an embedded synergy diagram, and a bullet list under ''One stop shop'''
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same dashed-callout-tag treatment as the short-term panel, establishing a paired visual language across the two recommendation options'
+  - section_id: sec-synergy-diagram
+    section_name: 'Consolidation Synergy Flywheel'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-half, center (nested in the long-term panel)'
+    section_purpose: 'Visualize how the four capability areas feed into a single-entity synergy model'
+    expected_content_type: 'Circular flywheel diagram: center node (Synergies) + 3 orbiting category nodes (Decor categories, Consultancy, Service Integration) connected by a ring, flanked by BeautifulHomes.com and asianpaints logos and a puzzle-piece icon'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Center node visually dominant (larger, filled dark teal) versus the 3 lighter-teal orbiting nodes'
+  - section_id: sec-partnerships
+    section_name: 'Partnerships Logo Strip'
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-center-left'
+    section_purpose: 'Show new partner brands supporting the long-term consolidated strategy'
+    expected_content_type: '4 partner logos (Pepperfry, Godrej Interio, Bombay Dyeing, Kohler, Jaquar) inside a dashed-border rounded box, plus one italic annotation line'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dashed teal rounded-rectangle border distinct from the solid borders used on the recommendation panels'
+      - 'Italic annotation names a concrete example (''Idus Furniture Store - Kirti Nagar'') tying the partnership to a segment (''Capturing Traditionalists'')'
+  - section_id: sec-revenue-chart
+    section_name: 'Ecommerce + Home Decor Revenue Chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: bottom-right
+    section_purpose: 'Provide supporting quantitative evidence (revenue growth) for the recommended strategy'
+    expected_content_type: '3-year single-series vertical bar chart (2019-2021) with data labels above each bar'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bars colored solid mid-blue, y-axis gridlines visible, values labeled directly on/above bars'
+      - 'Small footnote below the chart notes the full revenue model is attached separately (in Excel)'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | below-nav: key-message sentence | left-half: short-term recommendation panel (content/affiliate marketing + building capabilities) | right-half upper: long-term recommendation panel with synergy flywheel | bottom-center-left: partnerships logo strip | bottom-right: revenue bar chart'
+  reading_flow: 'Nav strip -> key message -> left panel top-to-bottom -> right panel top-to-bottom (synergy diagram, then one-stop-shop bullets) -> partnerships and revenue chart along the bottom as supporting evidence'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B4B66 (dark navy panel headers)'
+    - '#1B7A6E (dark teal synergy-diagram center node)'
+    - '#8FD8C8 (lighter teal orbiting nodes)'
+    - '#BFDCEE (light-blue accent fill on callout tags)'
+    - '#2E86C1 (chart bar fill, mid-blue)'
+  font_tendency: 'Sans-serif throughout; bold for panel titles and bullet lead terms, regular weight for supporting detail'
+  weight_contrast: 'Moderate-to-high — bold callout tags and panel headers stand out against dense regular-weight bullet text'
+  spacing_rhythm: 'Tightly packed grid of bordered sub-panels within each half; consistent header-bar + bullet-list rhythm repeated across sub-sections'
+  icon_style: 'Brand logos used in place of generic icons (BeautifulHomes.com, asianpaints, partner logos); one puzzle-piece line icon in the synergy diagram'
+  chart_treatments: 'Single-series vertical bar chart with direct value labels, no legend needed (one series)'
+candidate_block_schemas:
+  - 'dashed-callout-tag: small dashed rounded-rectangle stating a guiding principle, placed above a bulleted sub-section'
+  - 'navy-header bullet sub-panel: dark header bar + white bullet-list body, repeated 4x within the two recommendation panels'
+  - 'orbiting-node flywheel diagram: center node + N satellite nodes connected by a ring, used to depict synergy/consolidation logic'
+family_hints:
+  - 'Same navy-header-white-body panel convention as p002, confirming a deck-wide container block'
+  - 'Dashed-border rounded box reused for both callout tags (small) and the partnerships logo strip (large) — likely one parametrized block, not two'
+  - 'Consulting-blue + teal palette consistent with p001/p002, gold/red reserved for emphasis elsewhere in the deck'
+quality_flags: []

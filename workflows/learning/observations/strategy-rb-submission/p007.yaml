@@ -1,0 +1,79 @@
+observation_id: 'obs.strategy-rb-submission.p007'
+source_id: 'src.strategy-rb-submission'
+page: 7
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook deck closer with "THANK YOU" message and deck branding (competition, theme, logos). Decorative hero elements, minimal content, closing signal. Verified against render: confirmed — this is the identical bookend template from p001 (same lightbulb illustration, same overlapping-circle "GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose" cluster, same reckitt logo) with the team/member-name banners of p001 replaced by a single "THANK YOU" banner. One master template reused for title and closer.'
+coarse_sections:
+  - 'bottom-left: executive-takeaway'
+  - 'top-right: logo-strip'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'Reckitt sponsor logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: top-right
+    section_purpose: 'Brand the deck closer with the competition sponsor''s corporate wordmark.'
+    expected_content_type: 'single wordmark logo'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-hero-visual
+    section_name: 'Geometric lightbulb illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: left-third
+    section_purpose: 'Carry the deck''s innovation/ideas visual motif through to the closing slide for bookend continuity; carries no data.'
+    expected_content_type: 'low-poly/wireframe lightbulb graphic with scattered geometric particles, magenta line-art on light background; a second smaller wireframe fragment bleeds off the bottom-left edge'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-reprised-title
+    section_name: 'Reprised competition name and theme'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: center-right
+    section_purpose: 'Reprise the opening bookend''s competition/theme identity for closing visual continuity, now secondary to the thank-you message.'
+    expected_content_type: 'two-line display headline ("GLOBAL CHALLENGE 2022" + "Entrepreneurs with Purpose") set inside the same large white accent-circle motif as p001'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-thank-you
+    section_name: 'Thank-you closing message'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: bottom-left
+    section_purpose: 'Close the deck with a valediction, standing in for a recap/CTA on this bookend-template closer.'
+    expected_content_type: 'single large bold serif "THANK YOU" on a solid-pink banner'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Occupies the exact banner slot used for the team-name banner in p001''s title slide — direct evidence that this deck reuses one bookend master template across title and closer beats, per blk.split-band-bookend.001''s documented replication rule.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Identical composition to p001: top-right reckitt logo; left-third decorative lightbulb illustration; center-right overlapping pink/purple/yellow circle cluster with reprised "GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose" title; bottom-left pink "THANK YOU" banner in place of p001''s team/member-name banners.'
+  reading_flow: 'Large center accent-circle draws the eye first (unchanged compositional focal point from p001), then "THANK YOU" as the closing message, logo and illustration read as peripheral continuity branding.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'magenta/pink brand accent (banner, illustration, large circle), approx #D5007F'
+    - 'purple accent circle, approx #5B2A86'
+    - 'yellow accent circle, approx #F2C500'
+    - 'light blue-gray gradient background, approx #C9D3DC'
+    - 'dark slate-blue tagline box fill, approx #3B4652'
+  font_tendencies: 'Bold serif for "THANK YOU", identical register to p001''s banner text; display headline font unchanged from p001.'
+  spacing_rhythm: 'Identical asymmetric illustration-driven composition to p001 — confirms one shared master layout.'
+  icon_style: 'Same thin white line-icons (brain/idea gauge, plant-in-coin, megaphone) as p001, unchanged.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Direct, page-level corroboration of blk.split-band-bookend.001''s replication rule: p001 (title) and p007 (closer) are the same master template with only the banner text/count changed — strong same-source, same-family evidence pair.'
+  - 'Sponsor-brand-driven magenta/pink palette carries unchanged from title to closer, reinforcing it as a deck-wide (not slide-specific) family token.'
+quality_flags: []

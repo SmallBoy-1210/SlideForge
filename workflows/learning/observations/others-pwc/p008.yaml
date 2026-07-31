@@ -1,0 +1,86 @@
+observation_id: 'obs.others-pwc.p008'
+source_id: 'src.others-pwc'
+page: 8
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'process'
+  rationale: 'Verified against render: red banner frames the slide as illustrating PwC''s client-engagement impact. A 4-phase chevron journey (PRE-ONBOARD -> ON-BOARDING -> COLLABORATION -> TARGET ACHIEVEMENT) with per-phase detail boxes shows how the engagement is executed over time -- matches implementation''s phased-execution signal. The bottom decision-logic diagram (Firm -> customisation/maturity requirements -> PwC expertise -> partner selection) explains a selection mechanism, supporting process as secondary. Purpose is how PwC executes engagements, not which option to pick -- classification confirmed unchanged.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'upper-middle: phase-row'
+  - 'middle: workstream-lane'
+  - 'middle-right: option-column'
+  - 'bottom: recommendation-panel'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Client-journey headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Frames the slide as illustrating PwC''s value creation across a sample client journey.'
+    expected_content_type: 'Single-line bold claim on red background'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-phase-row'
+    section_name: 'Four-phase client journey'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-half (below banner, full-width)'
+    section_purpose: 'Sequences the engagement into 4 named phases connected by a dashed timeline.'
+    expected_content_type: '4 chevron labels (PRE-ONBOARD, ON-BOARDING, COLLABORATION, TARGET ACHIEVEMENT) in a light-to-dark blue-grey gradient, linked by a dashed arrow line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-phase-detail'
+    section_name: 'Per-phase detail columns'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'middle (below phase-row, 4 columns)'
+    section_purpose: 'Details what happens in each phase (client decision criteria, PwC expertise/domain-matrix, best-fit matching, progress to next target).'
+    expected_content_type: '4 columns, each a dark-green header + green-tinted body (bullet list in cols 1/3/4; a 3x3 domain/capability mini-table in col 2)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Column 2 (ON-BOARDING) embeds a small 3x3 ''target domains'' grid with 3 highlighted (green) cells -- treat as a nested sub-component of this section rather than a separate top-level zone.'
+  - section_id: 'sec-decision-logic-diagram'
+    section_name: 'Partner-selection decision logic'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-third (full-width)'
+    section_purpose: 'Explains the logic PwC uses to match a firm''s requirement (customised vs. well-tested) to a partner maturity score.'
+    expected_content_type: '''Firm'' box branching into 2 requirement boxes, both routed through a central ''PwC expertise'' ellipse to 2 outcome boxes'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: originally labelled recommendation-panel; this is a generic two-branch decision-logic diagram (mechanism), not a single boxed recommended action -- re-labelled framework-diagram-zone.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Full-width red banner top. Upper-middle: 4-chevron phase timeline connected by a dashed arrow. Middle: 4 aligned columns of phase detail beneath each chevron, separated by thin vertical dotted rules. Bottom third: a peach/orange decision-logic diagram (Firm -> 2 requirement boxes -> central ellipse -> 2 outcome boxes) with blue connector arrows.'
+  reading_flow: 'Banner -> phase chevrons left-to-right -> down into each phase''s detail column -> down again into the bottom decision-logic diagram.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#C00000 (red banner)'
+    - 'grey-to-navy gradient chevrons (#D9D9D9 -> #8496B0 -> #44546A -> #1F3864, approx.)'
+    - '#375623 (dark green phase-detail headers)'
+    - '#E2EFDA (light green phase-detail body fills)'
+    - '#92D050 (bright green highlighted mini-table cells)'
+    - '#F8CBAD (peach decision-logic boxes)'
+    - '#C55A11 (brown ''PwC expertise'' ellipse)'
+  fonts:
+    - 'Sans-serif; bold white chevron labels; bold white phase-detail headers; regular black bullet/body text'
+  spacing_rhythm: 'Even 4-column grid for phases; consistent box heights; bottom diagram uses generous whitespace with directional arrows.'
+  icon_style: 'No icons; relies on chevron shapes, colour gradients, and connector arrows.'
+  chart_treatments: 'None (all diagrammatic, no plotted charts).'
+candidate_block_schemas:
+  - 'Gradient chevron phase-timeline block (N phases, light-to-dark colour progression, dashed connector line).'
+  - 'Two-branch decision-logic diagram block (source box -> N requirement branches -> central hub -> N outcome boxes).'
+family_hints:
+  - 'Continues the red-banner block family; introduces a distinct green/peach colour-coding used only on this implementation-styled slide, differing from the blue/grey coding used on diagnosis and solution-overview slides.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

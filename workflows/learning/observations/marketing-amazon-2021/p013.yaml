@@ -1,0 +1,87 @@
+observation_id: obs.marketing-amazon-2021.p013
+source_id: src.marketing-amazon-2021
+page: 13
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: '"Appendix" page titled "SURVEY QUESTIONNAIRE - II" (second line again clipped by the header rule). Left panel: Q5 (airborne-particle concern matrix -- viruses/dander/dust/ozone/pollen rated not/somewhat/very concerned) and Q6 (checklist of locations where a purifier would be used). Right panel: Q7 (yes/maybe/no on whether indoor-air-quality problems contribute to sickness), Q8 (purchase-likelihood matrix for self versus as a gift), and Q9 (drag-to-rank list of five purifier features). Continuing backup detail for the survey instrument. Corrected from pass-1''s rationale, which cited "questions Q5-Q8" and a "platform comparison" topic -- the actual range on this page is Q5-Q9, and platform comparison does not appear until p014 (Q13/Q14).'
+sections:
+  - section_id: sec-appendix-badge
+    section_name: 'Appendix badge tag'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-left'
+    section_purpose: 'Self-identifying kicker tag that marks this slide as appendix backup material, matching the badge used on other appendix pages in this deck.'
+    expected_content_type: 'single-word badge text (''Appendix'')'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rounded rectangle with a dashed navy border and bold navy display type, fixed to the top-left corner, identical to p010/p012.'
+  - section_id: sec-page-title
+    section_name: 'Survey Questionnaire - II title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-center'
+    section_purpose: 'Main heading identifying this page as the second installment of the survey-questionnaire backup run.'
+    expected_content_type: 'two-line display heading (''SURVEY QUESTIONNAIRE'' / ''II'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'The title''s second line ("II") is clipped by the black horizontal rule beneath the header, the same overflow pattern seen on p012.'
+  - section_id: sec-survey-questions-panel-left
+    section_name: 'Live questionnaire screenshot (Q5-Q6)'
+    section_archetype: 'candidate:survey-instrument-panel'
+    parent_slide_archetype: appendix
+    relative_position: 'left-half'
+    section_purpose: 'Reproduces the live questionnaire screen covering airborne-particle concerns and preferred purifier-use locations.'
+    expected_content_type: 'screenshot image: Q5 a 5-row x 3-column radio matrix (concern level per particle type), Q6 a 6-item location checklist with an ''other, please specify'' free-text option'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Retains the source document''s own footer (''Page 3 of 6'').'
+      - 'Denser than the equivalent left panel on p012 -- both questions on this page are full response grids, not an overview screen.'
+      - 'Same candidate-archetype flag as the p012 panels; no existing canonical section archetype fits this cleanly.'
+  - section_id: sec-survey-questions-panel-right
+    section_name: 'Live questionnaire screenshot (Q7-Q9)'
+    section_archetype: 'candidate:survey-instrument-panel'
+    parent_slide_archetype: appendix
+    relative_position: 'right-half'
+    section_purpose: 'Reproduces the live questionnaire screen covering health-concern perception, purchase likelihood, and feature ranking.'
+    expected_content_type: 'screenshot image: Q7 a 3-option radio choice, Q8 a 2-row x 3-column radio matrix (likelihood for self vs. gift), Q9 a five-item drag-to-rank list with blank ranking lines'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Separated from the left panel by a solid black vertical divider bar.'
+      - 'Retains the source document''s own footer (''Page 4 of 6'').'
+      - 'Same candidate-archetype flag as sec-survey-questions-panel-left; recurring across p012-p014.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: appendix badge; top-center: two-line page title (second line clipped by the header rule); full-width black horizontal rule beneath the header band; body split into two vertical screenshot panels by a solid black divider bar -- left: Q5-Q6 screenshot, right: Q7-Q9 screenshot'
+  reading_flow: 'badge, then title, then left panel top-to-bottom (Q5 then Q6), then right panel top-to-bottom (Q7, Q8, Q9)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'light-gray outer canvas framing the screenshots (approx #F2F3F5)'
+    - 'white document-page backgrounds inside each screenshot (approx #FFFFFF)'
+    - 'navy badge/title text (approx #1F2A5E)'
+    - 'black divider rule and vertical bar'
+  font_tendencies: 'Same seam as p012: bold deck-native sans-serif for badge and title, plainer survey-tool sans-serif for embedded question text and answer options.'
+  spacing_rhythm: 'Dashed horizontal rules separate each question block in both panels; matrix questions (Q5, Q8) use tight row spacing with aligned radio-button columns; the ranking question (Q9) uses looser line spacing with blank underscores.'
+  icon_style: 'none from the deck itself; screenshots use the survey tool''s native radio-button and checkbox widgets.'
+  chart_treatments: 'none -- both panels are form-style question grids, not charts.'
+candidate_block_schemas:
+  - 'Matrix/grid question block: row labels down the left, radio-button columns for a small ordinal scale (e.g., Not concerned / Somewhat concerned / Very concerned), shared by Q5 and Q8.'
+  - 'Ranked-list question block: a fixed list of feature labels each paired with a blank ranking line (Q9).'
+family_hints:
+  - 'Continues the twin-screenshot-plus-black-divider layout established on p012, now with both panels at full question density.'
+  - 'Screenshots again retain their own native footer pagination (''Page 3 of 6'', ''Page 4 of 6'') rather than the deck''s own page numbering.'
+quality_flags:
+  - dense-layout
+  - title-text-clipped-by-divider-rule
+  - sections-uncertain
+  - pass1-content-mismatch-corrected

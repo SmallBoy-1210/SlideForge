@@ -1,0 +1,103 @@
+observation_id: 'obs.finance-sud-life.p003'
+source_id: 'src.finance-sud-life'
+page: 3
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  rationale: 'Confirmed on render (no disagreement). Red headline states the Bloom Index value proposition directly, then the slide is structured as: a 3-pillar (Everyday Wellness / Verified Wellness / Claims & eKYC Ecosystem) gap-analysis grid comparing current offerings vs. gaps vs. Bloom Index features (numbered 1-6); a two-sided "Gamified Everyday Wellness" / "Verified Wellness" feature-parity-vs-differentiation panel flanking a centered Bloom Index hub graphic; and a right-hand "From Complex Claims to Seamless Care" current-vs-future journey comparison table. All of this explains and justifies the solution''s structure and value-adds rather than phasing or implementing it, confirming solution-overview over process. Confidence retained from pass-1; "sections-uncertain" flag lifted after full section extraction.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Bloom Index value-proposition headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band'
+    section_purpose: 'State the slide''s single takeaway — Bloom Index closes the core gaps in today''s insurance wellness apps'
+    expected_content_type: 'two-line bold red claim sentence with color-highlighted key phrases, small SUD Life logo top-right'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-gap-analysis-grid'
+    section_name: 'Wellness ecosystem gap-analysis grid'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'upper-band (full-width)'
+    section_purpose: 'Show, pillar by pillar, how current market offerings fall short and how Bloom Index features close each gap'
+    expected_content_type: '3 red-headed pillar columns (Everyday Wellness, Verified Wellness, Claims & eKYC Ecosystem), each split into 2 numbered sub-columns (1-6), crossed with 3 rows: Current offerings, Gaps, Features'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Numbered circle badges (1-6) sit above each sub-column as an index device tying the grid to the panels below'
+      - 'Each pillar cell nests named-competitor evidence (e.g. "AB Activ Health", "Max Life Fit") inside the Current-offerings row'
+  - section_id: 'sec-gamified-wellness-cluster'
+    section_name: 'Gamified Everyday Wellness feature cluster'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-left'
+    section_purpose: 'Detail the everyday-engagement half of Bloom Index, split into features already at parity with competitors and features that differentiate it'
+    expected_content_type: 'icon + bold-lead + short description cards in two labeled sub-groups ("Features of Parity" x2, "Features of Differentiation" x4/5) inside a dashed border'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-bloom-index-hub'
+    section_name: 'Bloom Index brand hub'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-center'
+    section_purpose: 'Anchor the two flanking feature clusters to the single named product and show its composition split'
+    expected_content_type: 'centered flower graphic + product name + one-line definition, plus 3 short highlight strips (e.g. gamified vs. verified weighting, existing-policyholder access, data-enrichment note)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-verified-wellness-cluster'
+    section_name: 'Verified Wellness feature cluster'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-center-right'
+    section_purpose: 'Detail the clinically-verified half of Bloom Index, split into parity and differentiating features'
+    expected_content_type: 'icon + bold-lead + short description cards in two labeled sub-groups ("Features of Parity" x2, "Features of Differentiation" x4) inside a dashed border'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-claims-journey-table'
+    section_name: 'Current-to-future claims journey comparison'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-right'
+    section_purpose: 'Show how the claims/servicing experience improves stage by stage once Bloom Index and eKYC are in place'
+    expected_content_type: '5 row labels (Onboarding/eKYC, Everyday Use, Claim Intimation, Claim Processing, Settlement/Aftercare) crossed with 3 columns (Current Journey, Future Journey, Realistic Gains), with a downward red arrow spanning the rows'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'The spanning arrow and "The Journey Continues" side label frame this as a single continuous process rather than 5 independent comparisons'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: red key-message headline | upper-band: 3-pillar x 3-row gap-analysis grid (Everyday Wellness | Verified Wellness | Claims & eKYC Ecosystem) | bottom-band, 4-col: gamified-wellness feature cluster (left) | Bloom Index hub graphic (center-left) | verified-wellness feature cluster (center-right) | current-to-future claims journey table (right, with vertical arrow)'
+  reading_flow: 'headline -> gap-analysis grid left-to-right across pillars, top-to-bottom through current/gaps/features -> bottom band left-to-right through gamified cluster, Bloom Index hub, verified cluster -> claims journey table read top-to-bottom'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C0392B', name: 'dark red', usage: 'key-message headline, pillar header bars, Bloom Index panel header, numbered circle badges' }
+    - { hex: '#4472C4', name: 'medium blue', usage: 'full-width "Addressing Gaps" banner, claims-journey column headers' }
+    - { hex: '#D9E4F5', name: 'pale blue', usage: 'current-offerings and gaps table-cell fills' }
+    - { hex: '#F6DDD3', name: 'pale peach', usage: 'flower graphic and Bloom Index highlight-strip fills' }
+    - { hex: '#1B2A4A', name: 'navy', usage: 'body text, claims-journey row labels, directional arrow' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'high — bold red headline and pillar headers vs. very small (~7-8pt) body captions across dozens of boxed cells'
+  spacing_rhythm: 'tight modular grid of boxed panels with thin colored borders and minimal whitespace; among the densest slides in this deck alongside p002'
+  icon_style: 'simple flat line icons (people, hands, shield, heart, leaf) inside the feature-differentiation cards, consistent with the icon set on p002'
+  chart_treatments: 'none — all content is tabular/grid-based rather than charted'
+candidate_block_schemas:
+  - 'gap-analysis pillar cell: bold-colored header bar + stacked Current-offerings/Gaps/Features rows under a numbered circle badge'
+  - 'features-of-parity/differentiation insight-card: icon + bold lead phrase + short description, arranged in a 2-column grid inside a dashed border'
+  - 'hub-and-spoke solution panel: centered brand graphic + product name + short highlight strips, flanked by two feature clusters'
+  - 'before/after journey comparison row: row label + Current/Future/Realistic-Gains 3-cell comparison, connected by a single arrow spanning all rows'
+family_hints:
+  - 'red/navy dense-analysis palette and boxed-panel-with-thin-border treatment matches p002''s evidence-heavy design family'
+  - 'circled numeral badges (1-6) reused as a pillar/step index device, echoing p002''s circled-percentage stat treatment'
+  - 'dashed-border callouts continue as the deck''s signature way to mark synthesized insight vs. raw fact'
+quality_flags:
+  - 'very-dense'

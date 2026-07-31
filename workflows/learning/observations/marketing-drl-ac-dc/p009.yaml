@@ -1,0 +1,92 @@
+observation_id: obs.marketing-drl-ac-dc.p009
+source_id: src.marketing-drl-ac-dc
+page: 9
+slide_archetype: 'risk-mitigation'
+classification:
+  classified_by: 'haiku-pass1'
+  confidence: 0.93
+  rationale: 'Three risk callouts (over-investing in Direct model, distributor/outsourcing reliance, expansion risk), each paired with a corresponding mitigation statement, arranged around a small central legend hub -- direct match to the risk-mitigation-box signal set (paired risk/mitigation units).'
+
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide topic label'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'risk-mitigation'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide''s topic ("Risk Management") for orientation; a plain label, not a so-what claim.'
+    expected_content_type: 'short all-caps title text, flanked by house logo (left) and campaign wordmark (right)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 labeled this key-message-banner; the text "RISK MANAGEMENT" is a plain topic label with no claim/sentence structure -- reclassified slide-title per known defect pattern.'
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'risk-mitigation'
+    relative_position: 'top-band'
+    section_purpose: 'Shows the slide''s position among the deck''s seven named sections, with "Risk Management" highlighted.'
+    expected_content_type: 'row of 7 short section-name labels, one filled dark to indicate current section'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Identical strip/position to pp8 and p10, confirming it is fixed deck furniture, not slide-specific content.'
+      - 'Not present in pass-1 coarse_sections -- added during extraction.'
+  - section_id: 'sec-legend-hub'
+    section_name: 'Risk/mitigation color-key hub'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: 'risk-mitigation'
+    relative_position: 'center'
+    section_purpose: 'Small overlapping-circle hub labeling the two callout colors used around it ("Risks to Proposed Plans" in lavender, "Mitigation Measures" in green) -- functions as a legend, not a data diagram.'
+    expected_content_type: 'two overlapping soft circles with short category labels, no data or relationships encoded beyond the two-color key'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Flagged for orchestrator: candidate:legend-key per current guidance -- distinguish from framework-diagram-zone since it encodes only a color legend, not a structured relationship (no Venn overlap logic, no flow).'
+  - section_id: 'sec-risk-mitigation-cluster'
+    section_name: 'Risk and mitigation callout cluster'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'risk-mitigation'
+    relative_position: 'center'
+    section_purpose: 'Presents three risks to the proposed strategy, each paired with its mitigation, as freeform torn-paper callout shapes scattered around the central legend hub.'
+    expected_content_type: '3 numbered risk callouts (lavender, bold red risk title + description) each paired with a green mitigation callout (description only, no title)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Numbered badges 1-3 mark each risk callout; its paired mitigation callout sits adjacent without its own number.'
+      - 'Risk callouts use a bold red heading line; mitigation callouts have no heading, description text only -- consistent color/typography differentiation (lavender+red vs. green+black).'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: house logo; top-center: topic title "Risk Management"; top-right: campaign wordmark; full-width band beneath: 7-tab nav strip with "Risk Management" tab highlighted; center canvas: small overlapping-circle legend hub in the middle, surrounded by 3 lavender risk callouts (numbered 1-3) each paired with an adjacent green mitigation callout, all rendered as irregular torn-paper-edge blobs scattered in a loose ring.'
+  reading_flow: 'top-to-bottom for title/nav, then roughly clockwise from the numbered risk callout at top (1) through right (2) to bottom (3), reading each risk blob then its adjacent mitigation blob.'
+  density: 'moderate'
+
+token_readings:
+  dominant_colors:
+    - 'lavender/light-purple risk callouts, approx #D9C9EE'
+    - 'soft green mitigation callouts, approx #C7E8CE'
+    - 'bold red risk-title text, approx #E53935'
+    - 'violet-purple nav strip, approx #6A4FCF, matching pp8/10'
+  fonts:
+    - 'sans-serif throughout'
+    - 'bold red uppercase for risk callout headings; regular black body text for descriptions'
+    - 'bold black for legend hub labels'
+  spacing_rhythm: 'loosely scattered, non-grid layout -- callouts overlap slightly at edges rather than aligning to a strict grid, giving an organic "sticky note" feel'
+  icon_style: 'no icons in the central cluster; torn/rough-edge paper texture is the main decorative device'
+  chart_treatments: 'none -- no charts, only text callouts and a simple two-circle legend'
+
+candidate_block_schemas:
+  - 'torn-paper-risk-callout: irregular blob shape, bold red heading + black body text, numbered badge -- repeats 3x'
+  - 'torn-paper-mitigation-callout: irregular blob shape, green fill, body text only, paired 1:1 with a risk callout -- repeats 3x'
+  - 'two-circle-legend-hub: small overlapping soft circles with short category labels, central anchor point for a scattered cluster'
+
+family_hints:
+  - 'Torn-paper/sticker callout shapes are a distinct decorative treatment not seen on pp8/10/12/13 -- likely a family variant specific to this risk-cluster block, worth tracking separately from the deck''s dominant rounded-rectangle card style.'
+  - 'Nav strip and title-band styling match pp8 and p10 exactly, confirming a shared template chrome across content slides.'
+
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

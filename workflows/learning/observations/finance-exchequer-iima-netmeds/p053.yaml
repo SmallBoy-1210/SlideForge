@@ -1,0 +1,90 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p053
+source_id: src.finance-exchequer-iima-netmeds
+page: 53
+slide_archetype: section-divider
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  note: 'Section divider marking transition to Competitor Analysis section; minimal
+    content, only title'
+  pre_promotion_confidence: 0.4
+  promotion_note: 'Re-scored on promotion of this archetype (checkpoint-5). The
+    original score measured the absence of a fitting archetype, not classifier uncertainty
+    about the slide''s purpose.'
+  rationale: 'Confirmed via render: mostly empty white canvas, oversized teal ''COMPETITOR
+    ANALYSIS'' title, no argument/evidence/recommendation content - a clean, unambiguous
+    match to the promoted section-divider signals. Agree with pass-1.'
+sections:
+- section_id: sec-deck-nav
+  section_name: 'Tri-color progress bar (no chevron breadcrumb)'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: section-divider
+  relative_position: top-band
+  section_purpose: 'Shows overall deck progress via the same 3-segment color bar
+    used on content slides, but without the chevron section-name breadcrumb row.'
+  expected_content_type: 'plain 3-segment tri-color bar + small corner logo'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Divider slides drop the chevron breadcrumb text row that content slides carry
+    above this bar.'
+- section_id: sec-slide-title
+  section_name: '''Competitor Analysis'' divider title'
+  section_archetype: slide-title
+  parent_slide_archetype: section-divider
+  relative_position: center-left
+  section_purpose: 'States the name of the deck section the reader is about to enter;
+    carries no argument of its own.'
+  expected_content_type: 'single oversized word/short phrase in the brand accent
+    color'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'An unlabelled full-width teal decorative bar sits below the title near the
+    bottom edge; treated as a decorative extension of this section rather than
+    its own section per taxonomy convention.'
+- section_id: sec-logo-strip
+  section_name: 'Netmeds corner logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: section-divider
+  relative_position: top-right
+  section_purpose: 'Brand identification, consistent placement across every slide
+    in the deck.'
+  expected_content_type: 'single company logo mark'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: tri-color progress bar (no breadcrumb text) + netmeds logo top-right;
+    large empty white canvas; left-aligned oversized teal title text roughly vertically
+    centered-low; full-width solid teal decorative bar (no text) anchored near the
+    bottom edge.'
+  reading_flow: 'single focal point - the eye goes straight to the oversized title
+    text; no secondary content to scan.'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#2CA6A0 (teal title text and decorative bottom bar)'
+  - '#1E9C98/#A9E0DA/#3FAE49 (tri-color progress bar segments, same palette as content
+    slides)'
+  font_tendencies: 'sans-serif, notably larger and lighter-weight display type than
+    any slide-title elsewhere in the deck.'
+  spacing_rhythm: 'very generous - roughly 70% of the canvas is empty white space.'
+  icon_style: 'none beyond the corner logo'
+  chart_treatments: 'not applicable'
+candidate_block_schemas:
+- 'section-divider-title-band: oversized single/short-phrase title in the brand
+  accent color, left-aligned in the vertical-center-low zone of an otherwise empty
+  canvas, paired with an unlabelled full-width decorative color bar beneath it'
+family_hints:
+- 'divider slides drop the chevron breadcrumb text row but keep the tri-color progress
+  bar and logo, distinguishing them from content slides at a glance'
+- 'teal title color matches the content-slide banner color, reinforcing brand consistency
+  between dividers and body slides'
+- 'identical structural treatment to p059 (the ''Recommendations'' divider) in this
+  same deck'
+quality_flags: []

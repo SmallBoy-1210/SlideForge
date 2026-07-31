@@ -1,0 +1,115 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p012
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 12
+slide_archetype: implementation
+classification:
+  archetype: implementation
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: 3 numbered phase rows (Off-Premise / On-Premise /
+    Remaining Set employees) each bundle several concrete communication tactics, plus a 4th
+    ''Special Mention'' bonus tactic — a textbook phase-row-driven implementation plan segmented
+    by employee group rather than by time. Pass-1 archetype and confidence confirmed; corrected
+    section-level structure, which undercounted the tactic items and missed the grouping label
+    and special-mention row.'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: implementation
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Communication'' highlighted as current section.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-title-chip
+  section_name: 'Slide topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: 'top-band'
+  section_purpose: 'Name the slide''s topic (the proposed communication strategy) before the detail.'
+  expected_content_type: 'short noun-phrase topic label on a green pill'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-program-label
+  section_name: 'Flexi-Perks Connect program label'
+  section_archetype: annotation-layer
+  parent_slide_archetype: implementation
+  relative_position: 'left margin (vertical, full-height of the 3 phase rows)'
+  section_purpose: 'Name the overall initiative (''Flexi-Perks Connect'') that bundles the 3 employee-group tactics into one program.'
+  expected_content_type: 'vertical yellow pill label with bracket connector lines to each phase row'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Rotated vertical pill matches the same section-header-chip variant seen on p003''s ''POLICY IMPLEMENTATION & FEEDBACK'' label — a recurring family device for scoping a multi-part zone.'
+- section_id: sec-employee-group-phase-rows
+  section_name: 'Employee-group communication tactics'
+  section_archetype: phase-row
+  parent_slide_archetype: implementation
+  relative_position: 'center (stacked, full-width)'
+  section_purpose: 'Segment the communication strategy into 3 tactical bundles by employee group (off-premise/field, on-premise/office, remaining), each with named, described initiatives.'
+  expected_content_type: '3 numbered chevron-header bands (01/02/03), each a teal panel holding 3-4 icon + bold-title + description items'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.icon-label-list.001', 'blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected pass-1''s single ''left: phase-row'' entry, which undercounted content — each numbered band actually contains 3-4 distinct named tactics (e.g. row 01 alone has Total Rewards Champions, Rewards Beacon, Mystery Boxes, Sales Tournament), not one item per row.'
+  - 'Numbered chevron headers (01/02/03) match blk.section-header-chip.001''s arrow-shaped variant, same device as p008''s numbered policy cards.'
+  - 'Circular blue icon badges (icon centered in a solid circle) are a distinct icon-presentation style from this deck''s plain flat icons elsewhere (p007, p011) — flagged in family_hints.'
+- section_id: sec-special-mention-row
+  section_name: 'Special mention: interactive haptic notifications'
+  section_archetype: phase-row
+  parent_slide_archetype: implementation
+  relative_position: 'bottom-band (full-width)'
+  section_purpose: 'Add one bonus, accessibility-focused tactic (a haptic-feedback wearable) outside the 3 main employee-group buckets.'
+  expected_content_type: 'chevron header ''04 SPECIAL MENTION'' + cream band with a red sub-heading and 2-line description'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Distinct cream fill and red heading color (vs. teal/gold for rows 01-03) marks this as a bonus/aside rather than a core bucket, despite sharing the same numbered-chevron-header construction.'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality and source line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: implementation
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Explain the segmentation logic (4 buckets by nature of work) and its basis in employee feedback.'
+  expected_content_type: '''Flipkart Confidential'' + methodology footnote + small logo'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; green topic pill header; vertical ''Flexi-Perks Connect'' program label bracketing 3 stacked numbered phase-row bands (each holding 3-4 icon+title+description tactic items); a 4th ''Special Mention'' band below in a different color; footer strip.'
+  reading_flow: 'Nav strip -> topic header -> program label (side reference) -> phase rows 01-03 top-to-bottom, each read left-to-right across its tactic items -> special mention row -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#128F87', name: 'teal phase-row panel fill' }
+  - { hex: '#FFCB05', name: 'gold tactic-name headings and program-label pill' }
+  - { hex: '#1E3A8A', name: 'dark blue numbered chevron headers' }
+  - { hex: '#FDF6D8', name: 'cream special-mention band' }
+  font_tendencies: 'Bold italic gold sans-serif for tactic names within teal bands; bold white sans-serif for chevron headers; regular white body text for descriptions — italic reserved for the tactic name specifically, a slight variant of this deck''s usual explanatory-text-is-italic convention.'
+  spacing_rhythm: 'Three near-identical teal bands stacked with equal internal padding; item count per band varies (4/3/3) but icon+title+description column widths stay consistent within each band.'
+  icon_style: 'Icon-in-filled-circle badges (white/colored glyph centered in a solid blue circle) — a more formalized icon presentation than the plain flat icons used on p007/p009/p011.'
+  chart_treatments: 'None — no charts; one real QR code image used as functional content (Project IncentiLink item), not a chart.'
+candidate_block_schemas: []
+family_hints:
+- 'Icon-in-circle badge presentation (this slide) vs. plain flat icon (p007, p009, p011) suggests at least two icon-treatment sub-families coexist within this single deck — worth capturing as a family variable rather than assuming one icon system per deck.'
+- 'Second appearance of the numbered-chevron-header device from p008, now confirmed as a recurring pattern rather than a one-off — increases confidence it is a genuine family convention worth a dedicated block schema.'
+quality_flags:
+- pass1-content-mismatch-corrected

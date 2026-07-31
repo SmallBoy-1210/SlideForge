@@ -1,0 +1,117 @@
+observation_id: obs.strategy-jsw-challenge.p003
+source_id: src.strategy-jsw-challenge
+page: 3
+slide_archetype: recommendation
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  secondary_archetype: diagnosis
+  rationale: 'Render-verified: title chip "Question 3" + "Strategy" banner leads into a
+    "1. Current" analysis row (demand-side and supply-side driver/action items — a genuine
+    driver analysis, hence secondary_archetype diagnosis), a 3-option brand-strategy wheel
+    (Brand Extension / Line Extension / Brand Stretching), and a "2. Future" row (opportunities/
+    threats tracked through to a boxed "Competitive Scenario" recommendation: maintain
+    competitive parity, provide better value than competitors). The boxed Competitive Scenario
+    statement is the slide''s actual recommended stance/expected-impact close, matching
+    recommendation''s required recommendation-panel + supporting-rationale composition;
+    pass-1''s original rationale was directionally correct but did not distinguish the
+    current-state driver analysis from the closing recommendation, corrected here.'
+sections:
+- section_id: sec-question-title
+  section_name: 'Question 3: Strategy'
+  section_archetype: slide-title
+  parent_slide_archetype: recommendation
+  relative_position: top-band
+  section_purpose: 'Announce the question being answered and the single-word topic ("Strategy").'
+  expected_content_type: 'small red "Question 3" chip + full-width bold "Strategy" banner'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules: []
+- section_id: sec-demand-side
+  section_name: 'Current - Demand side'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: recommendation
+  relative_position: left-third
+  section_purpose: 'List the demand-side analysis actions underpinning the current strategic assessment (customer preferences, perception, competitor advantages, export opportunity, partnerships).'
+  expected_content_type: '5 bordered action-item boxes in a row + "Across all customer segments" double-headed arrow caption'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - 'The salmon "1. Current" banner is a section-header-chip labeling both this row and sec-supply-side beneath it — attached here per the shared-header convention, not duplicated as its own section.'
+- section_id: sec-supply-side
+  section_name: 'Current - Supply side'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: recommendation
+  relative_position: left-third
+  section_purpose: 'List the supply-side analysis actions underpinning the current strategic assessment (key resources, strategic partnerships, minimum efficient scale, supply-chain risk).'
+  expected_content_type: '4 bordered action-item boxes in a row'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules: []
+- section_id: sec-strategy-wheel
+  section_name: 'Brand growth-strategy wheel'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: recommendation
+  relative_position: right-third
+  section_purpose: 'Frame the three brand-growth strategy options under consideration (Brand Extension, Line Extension, Brand Stretching/Vertical Extension) as a closed set of related moves.'
+  expected_content_type: '3-segment circular diagram, one wedge per option, connected by curved outer arrows'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.flywheel-diagram.001
+  section_specific_rules:
+  - 'Anatomy matches blk.flywheel-diagram.001 closely (N curved-arrow segments in a closed circle, label per segment) but with two deviations worth flagging: all three wedges share one solid red fill rather than one categorical hue per segment, and the labels sit inside each wedge rather than anchored outside the arc. Content is also three parallel/alternative options rather than a self-reinforcing repeating cycle. Linked as corroborating evidence given the strong structural match, with these caveats noted for the block''s confidence re-evaluation.'
+- section_id: sec-future-tracking
+  section_name: 'Future - opportunities and threats tracking'
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: bottom-left
+  section_purpose: 'Show how tracked opportunities and threats feed into environment/preference-change analysis via named prioritization matrices.'
+  expected_content_type: 'Opportunities/Threats stacked boxes -> "Tracking" arrow -> two "Based upon"/"Through" bulleted boxes referencing an Opportunity Attractiveness Matrix and Threat Seriousness Matrix'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - 'The salmon "2. Future - Long Term and Short Term" banner is the section-header-chip for this row and sec-competitive-scenario together.'
+- section_id: sec-competitive-scenario
+  section_name: 'Competitive Scenario'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: bottom-right
+  section_purpose: 'State the recommended competitive stance the strategy should ultimately deliver.'
+  expected_content_type: 'italic label + 2 bolded outcome statements (maintain competitive parity; provide better value than competitors)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: Question-3 chip + Strategy banner | row 1 (salmon "1. Current" header): left/center demand-side 5-box row with segment-spanning arrow, right circular 3-option strategy wheel | row 2: supply-side 4-box row (still under Current header, wheel continues at right) | bottom (salmon "2. Future" header): left opportunities/threats boxes -> tracking arrow -> based-upon/through boxes, right Competitive Scenario recommendation box | thin navy frame border around entire canvas'
+  reading_flow: 'top title -> left demand/supply current-state rows read left-to-right -> right strategy wheel -> bottom-left opportunities/threats tracked left-to-right -> bottom-right competitive-scenario conclusion'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#ED1C24 (JSW red — title banner, wheel wedge fill, box borders)'
+  - '#F4989C (salmon sub-header bands for "Current"/"Future")'
+  - '#A8B4C8 (grey-blue curved connector arrows in the strategy wheel)'
+  - '#FFFFFF (box fills/background)'
+  - '#1B3A6B (navy outer frame border)'
+  font_tendencies: 'Sans-serif throughout; bold black for box headlines and banner text (white on red/salmon fills), regular black for sub-bullets, italic for connective captions ("Across all customer segments", "Tracking").'
+  spacing_rhythm: 'Dense grid of equal-width bordered boxes in two rows, consistent thin red rules; slightly less crowded than p001/p002 but still low white-space.'
+  icon_style: 'No icon glyphs; bullet points and bold lead-in phrases substitute for iconography.'
+  chart_treatments: 'No axis charts; the one graphic device is the circular 3-segment strategy wheel, otherwise all content is boxed text.'
+candidate_block_schemas:
+- '3-wedge circular options wheel with curved connecting arrows — see linked_block_schema_ids caveats on sec-strategy-wheel; kept as a flywheel-diagram occurrence with noted deviations rather than a wholly new candidate.'
+family_hints:
+- 'Same red/navy/salmon system and box-grid grammar as p001-p002, with section-header-chip reused for both "Current"/"Future" row labels and the Question banner — same deck family throughout.'
+quality_flags: []

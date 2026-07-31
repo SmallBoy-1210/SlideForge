@@ -1,0 +1,92 @@
+observation_id: 'obs.others-pwc.p001'
+source_id: 'src.others-pwc'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: textbook title slide -- deck opener with explicit title (''Use of AI for Progressing Sustainability''), author attribution (Parth Khandar, Harsh Misra, IIM-Lucknow), PwC mentor names, sparse content, large display title, hero photographic image of AI/technology, and a 17-tile UN SDG icon grid signalling the sustainability domain. No argument or data yet. Matches title archetype exactly; confidence and rationale confirmed, no changes to classification.'
+coarse_sections:
+  - 'top-left: accent-bar'
+  - 'center: slide-title'
+  - 'middle-right: hero-visual'
+  - 'bottom-left: team-attribution'
+  - 'right-side: logo-strip'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Deck title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-column (upper, cols 1-4)'
+    section_purpose: 'States the whitepaper/deck title.'
+    expected_content_type: 'Large multi-line display headline (3 lines)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Short orange accent bar sits directly above the title as a decorative lead-in; it is not a separate section, it attaches to slide-title.'
+      - 'Thin horizontal rule separates title block from the attribution block beneath it.'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Authors and mentor attribution'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-column (lower, cols 1-4)'
+    section_purpose: 'Credits the whitepaper authors and PwC mentors -- no portraits, plain text only.'
+    expected_content_type: 'Small label (''A whitepaper prepared by-''), 2 bulleted author names, mentor label, bolded mentor name line'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Distinguish from persona-card: no photos present, plain bold text lines only.'
+  - section_id: 'sec-hero-photo'
+    section_name: 'AI technology hero image'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'right-column (upper, full-bleed to edge)'
+    section_purpose: 'Sets a technology/AI tone for the whitepaper; decorative, no data.'
+    expected_content_type: 'Photographic image (hands on laptop) overlaid with line-art AI/robot iconography and an ''Ai'' chip graphic'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Image is masked by a white diagonal swoosh/curve that also separates it from the left text column -- recurring family cue.'
+  - section_id: 'sec-sdg-icon-grid'
+    section_name: 'UN Sustainable Development Goals icon grid'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'right-column (lower, full-bleed to edge)'
+    section_purpose: 'Signals the sustainability domain scope via the canonical UN SDG iconography; thematic, not a data or brand-logo element.'
+    expected_content_type: 'Grid of coloured square tiles (5 columns x 3 rows, 17 total incl. blanks), each a numbered SDG pictogram'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Hero-visual definition explicitly covers icon collages; do not mistake this for logo-strip -- these are UN SDG pictograms, not company/partner logos.'
+      - 'Tile colours are the fixed, externally-defined UN SDG palette, not a deck-specific token.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Left ~45% width: white background, orange accent bar + 3-line title upper-half, thin rule, then whitepaper/author/mentor attribution lower-half. Right ~55% width: photographic AI hero image (upper ~55% of height) sitting above a 5x3 UN SDG icon tile grid (lower ~45%), both bleeding to the right and bottom edges; a white diagonal curve masks the boundary between the left text column and the right image column.'
+  reading_flow: 'Orange accent bar -> title -> attribution block (top-to-bottom on the left), then eye moves right to the hero image and down into the SDG grid (roughly Z-pattern).'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#ED7D31 (orange accent bar, approx.)'
+    - '#1A1A1A (title/body text, near-black)'
+    - 'multi-colour UN SDG tile palette (fixed external palette, e.g. #E5243B red, #DDA63A gold, #4C9F38 green)'
+  fonts:
+    - 'Sans-serif throughout (Calibri/Arial-like)'
+    - 'Title: large, regular weight, dark, 3-line wrap'
+    - 'Author/mentor names: small, bold; body label text: small, regular'
+  spacing_rhythm: 'Generous left margin and vertical whitespace around the title block; hero image and SDG grid bleed edge-to-edge on the right with no margin.'
+  icon_style: 'Photographic hero image overlaid with thin white line-art tech icons (robot head, gear, chip); SDG grid uses flat, solid-fill pictograms on coloured tiles.'
+  chart_treatments: 'None on this slide.'
+candidate_block_schemas:
+  - 'Diagonal white swoosh image mask separating a text column from a full-bleed photo column (recurs as a title-slide device).'
+  - '5x3 coloured icon tile grid block (fixed external SDG iconography), usable as a generic ''cause/domain icon wall'' block.'
+  - 'Orange accent bar + headline block (short colour rule directly above display title).'
+family_hints:
+  - 'PwC red/orange brand accent on an otherwise white canvas.'
+  - 'Clean corporate sans-serif with minimal ornamentation; photography + iconography combined for tone-setting rather than data.'
+  - 'Diagonal curve masking is a distinctive structural signature worth tracking across this deck''s other slides.'
+quality_flags: []

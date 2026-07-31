@@ -1,0 +1,89 @@
+observation_id: obs.marketing-airtelicreate.p001
+source_id: src.marketing-airtelicreate
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook deck opener with case title "The Postpaid Paradox: Our Solution", team credentials (Team Name M.A.C Pack, Campus IIM Lucknow, three named members), Airtel and CREATE 2025 logos, sparse content, and large display text. Hero visual (3D cube and wireframe hand) supports title-slide purpose.'
+sections:
+  - section_id: sec-brand-logo
+    section_name: 'Airtel brand logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-left'
+    section_purpose: 'Identify the presenting brand at the deck opener'
+    expected_content_type: 'single wordmark/logo image (airtel)'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Logo is full color (red swirl mark + red wordmark), placed against the white canvas half.'
+  - section_id: sec-competition-logo
+    section_name: 'iCREATE 2025 competition logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-right'
+    section_purpose: 'Identify the case-competition host and year'
+    expected_content_type: 'single competition wordmark/logo image (iCREATE 2025, lightbulb glyph)'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-title
+    section_name: 'Case title and solution framing'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center-left, vertically mid-canvas'
+    section_purpose: 'State the case title and signal that the deck presents the team''s proposed solution'
+    expected_content_type: 'one bold headline sentence ("The Postpaid Paradox: Our Solution")'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Large bold black sans-serif, left-aligned, sits directly above the team-attribution block.'
+  - section_id: sec-team-attribution
+    section_name: 'Team credentials block'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'below title, center-left'
+    section_purpose: 'Credit the presenting team, campus, and individual members'
+    expected_content_type: 'labeled key:value lines - Team Name, Campus, Team Members (3 names with program IDs)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold black label ("Team Name:", "Campus:", "Team Members:") followed by regular-weight value on the same or following lines.'
+  - section_id: sec-hero-visual
+    section_name: 'Innovation-motif hero graphic'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'center-right, spanning mid-to-lower canvas'
+    section_purpose: 'Set an innovation/technology tone via a decorative illustration; carries no data or claim'
+    expected_content_type: 'illustrative 3D graphic - a Rubik''s cube with tech-motif icon facets (chip, brain, network, AI bulb) rising from a wireframe hand, set against a full-bleed red wave shape'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single largest and most colorful visual mass on the canvas; anchors the bottom-right two-thirds of the slide.'
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: airtel logo. Top-right: iCREATE 2025 logo. Center-left (roughly 5-45% width, 40-70% height): title + team-attribution text block on white background. Center-right (45-100% width): hero cube-and-hand illustration over a diagonal full-bleed red wave that also forms the bottom band. Bottom-right corner: "#BeLimitless" hashtag in white on the red wave.'
+  reading_flow: 'Top corners (logos) -> center-left text block (title, then team credentials) -> center-right hero graphic -> bottom-right hashtag tagline on the red wave.'
+  density: sparse
+token_readings:
+  dominant_colors: 'Airtel red #ED1C24 (wave/logo accent), near-black #1A1A1A (title/body text), white #FFFFFF (background), dark charcoal-navy #2B2E36 (alternating cube facets)'
+  font_tendencies: 'Sans-serif throughout; bold weight for title and attribute labels, regular weight for names/values - a two-tier bold/regular contrast rather than a distinct display face.'
+  spacing_rhythm: 'Generous whitespace on the left half; text block left-aligned with tight single-line spacing between team-member rows.'
+  icon_style: 'Flat white/red duotone line icons embedded inside the cube facets (chip, grid, brain, bulb) - decorative rather than data-bearing.'
+  chart_treatments: 'None on this page.'
+  decorative_footer: 'Full-bleed diagonal red wave shape with white bold "#BeLimitless" hashtag bottom-right - establishes the footer treatment reused on every subsequent page of the deck.'
+candidate_block_schemas:
+  - 'Hero 3D cube-and-hand illustration used only on the title slide (deck-specific asset, not a reusable content block).'
+  - 'Labeled key:value team-attribution list - bold label + plain value per line (Team Name / Campus / Team Members).'
+  - 'Full-bleed diagonal red wave shape anchoring the bottom-right of the canvas, reused as a thin footer band on every subsequent page observed.'
+family_hints:
+  - 'Red/white/charcoal Airtel palette established here recurs deck-wide.'
+  - 'Bold sans-serif, left-aligned title convention.'
+  - 'Wireframe/3D tech iconography signals an innovation-forward brand voice distinct from the flat, text-driven body slides that follow.'
+  - '"#BeLimitless" hashtag tagline bottom-right on a red band persists on all pages observed in this batch (p1-p12).'

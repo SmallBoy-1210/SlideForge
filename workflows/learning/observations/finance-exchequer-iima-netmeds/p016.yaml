@@ -1,0 +1,69 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p016
+source_id: src.finance-exchequer-iima-netmeds
+page: 16
+slide_archetype: section-divider
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  rationale: 'Section boundary page: large title ''NETWORK STRUCTURE'' in teal, mostly
+    empty canvas, full-width solid-colour band beneath it. Marks the start of the
+    Network Structure part of the deck without carrying any argument of its own —
+    a clean, textbook match for the now-canonical section-divider archetype. Confirmed
+    unchanged on sonnet-pass2 review.'
+  pre_promotion_confidence: 0.65
+  promotion_note: 'Re-scored on promotion of this archetype (checkpoint-5). The original
+    score measured the absence of a fitting archetype, not classifier uncertainty
+    about the slide''s purpose.'
+coarse_sections:
+- 'title: slide-title'
+- 'bottom-band: candidate:divider-visual'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: section-divider
+  relative_position: top-band
+  section_purpose: 'Shows the deck-flow position even on a divider slide, plus the brand mark.'
+  expected_content_type: '7 chevron labels + tri-colour underline + logo badge'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-title
+  section_name: 'Section name'
+  section_archetype: slide-title
+  parent_slide_archetype: section-divider
+  relative_position: center-left, lower-middle third
+  section_purpose: 'States the name of the deck section that follows (''Network Structure'').'
+  expected_content_type: 'single short all-caps phrase in large teal type'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-divider-band
+  section_name: 'Accent divider band'
+  section_archetype: 'candidate:divider-accent-band'
+  parent_slide_archetype: section-divider
+  relative_position: bottom-band
+  section_purpose: 'Provides a large solid-colour visual mass beneath the section title purely to mark the boundary; carries no text or data.'
+  expected_content_type: 'solid teal fill rectangle spanning near-full width, no text'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: thin nav strip + tri-colour underline + logo; large empty white middle; left-aligned section title roughly vertically centered; bottom ~20% of canvas filled by a solid teal band.'
+  reading_flow: 'top (context) then straight to the centred title; bottom band read as a closing visual beat, not text'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - 'title text teal: approx #2CAFA6'
+  - 'bottom accent band: solid teal approx #2C9C93'
+  - 'canvas: white'
+  font_tendencies: 'large sans-serif, same family as body/title-banner text elsewhere in deck, no bold weight contrast needed since it stands alone'
+  spacing_rhythm: 'wide, deliberate negative space above and around the title; band is flush to slide edges left/right/bottom'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'divider-slide block: nav strip (optional) + large left-aligned section title + full-width solid-colour bottom band, no body content'
+family_hints:
+- 'identical composition to p21 (''Company overview'' divider) — confirms a repeatable divider-slide family within this deck'
+quality_flags: []

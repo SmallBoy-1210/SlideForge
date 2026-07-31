@@ -1,0 +1,152 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p007
+source_id: src.finance-bikajifoods-stockpitch
+page: 7
+slide_archetype: financial-projection
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Valuation (1/2) slide with explicit financial projection signals. Multiple valuation frameworks present (Football Field, WACC Calculation, Reverse DCF, Sensitivity Analysis). Shows terminal value computation, discount rate assumptions, EBITDA projection. Clear financial-projection archetype.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title and editorial subhead'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide as part 1 of 2 of the valuation section and state its headline conclusion.'
+    expected_content_type: 'bold header ("Valuation (1/2)") plus italic subhead sentence stating the upside conclusion'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-right'
+    section_purpose: 'Carry the company brand mark on every content slide for identity reinforcement.'
+    expected_content_type: 'single oval brand logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-football-field-chart
+    section_name: 'Football field valuation range chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'left-panel, top'
+    section_purpose: 'Triangulate a target price range across 5 valuation methods against the current market price and stated target.'
+    expected_content_type: 'floating-bar (football field) chart, 5 methods, with horizontal CMP and target reference lines'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-target-basis-note
+    section_name: 'Valuation methodology and intrinsic value note'
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: 'left-panel, bottom'
+    section_purpose: 'Disclose the weighting scheme behind the target price and narrate the DCF-implied per-share range.'
+    expected_content_type: 'italic paragraph stating method weights (1:7:1:1) and a bolded price range'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-wacc-calc
+    section_name: 'WACC calculation panel'
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: 'center-panel, top-left'
+    section_purpose: 'Show the discount-rate build-up (cost of equity and cost of debt inputs) feeding the DCF.'
+    expected_content_type: 'gold-banner mini-table of 8 labeled inputs with inline source callouts (e.g. "Aswath Damodaran")'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-reverse-dcf
+    section_name: 'Reverse DCF panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'center-panel, top-right'
+    section_purpose: 'Back out the implied 10-year EBITDA CAGR consistent with the current enterprise value.'
+    expected_content_type: 'gold-banner mini-table of 6 rows (current EV, WACC, exit multiple, equivalent EV, implied EBITDA, implied CAGR)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-assumptions
+    section_name: 'Revenue assumptions panel'
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: 'center-panel, bottom-left'
+    section_purpose: 'Disclose the top-line assumptions (capacity utilisation, realisation growth, store additions) driving the model.'
+    expected_content_type: 'red-banner heading over 3 bold-highlighted bullet assumptions'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-cost-assumptions
+    section_name: 'Cost assumptions panel'
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: 'center-panel, bottom-right'
+    section_purpose: 'Disclose the cost-side assumptions (COGS normalisation, other expenses, asset life) driving the model.'
+    expected_content_type: 'red-banner heading over 3 bold-highlighted bullet assumptions'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-sensitivity-table
+    section_name: 'Sensitivity analysis heat-map'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'right-panel, top'
+    section_purpose: 'Show how the implied value per share moves with WACC and exit-multiple assumptions, with the base case highlighted.'
+    expected_content_type: '5x5 heat-map style data-table matrix with the base-case cell shaded darkest'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-dcf-summary-table
+    section_name: 'DCF summary table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'right-panel, bottom'
+    section_purpose: 'Roll the DCF inputs up into a final enterprise-value-to-per-share bridge.'
+    expected_content_type: 'gold-banner 9-row summary table ending in value-per-share and current-price rows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-chevron-connectors
+    section_name: 'Panel-to-panel flow connectors'
+    section_archetype: annotation-layer
+    parent_slide_archetype: financial-projection
+    relative_position: 'on the two vertical panel dividers'
+    section_purpose: 'Visually cue the reader to move left-to-right across the three valuation panels.'
+    expected_content_type: 'red circular chevron glyphs on each panel divider'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Appears 3 times on this slide (one per sub-block boundary within the center and right panels).'
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orient the reader within the deck''s 6-part structure and show the current page number.'
+    expected_content_type: 'row of 6 section labels with the current one filled gold, plus a page number at the right edge'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: title left, logo right / three vertical outer panels ("Football Field", "WACC, Assumptions, Reverse DCF", "Sensitivity Analysis" + "DCF Summary"), the center panel itself quartered into WACC/Reverse-DCF (top) and Revenue/Cost assumptions (bottom), chevron connectors on both dividers / bottom deck-navigation strip'
+  reading_flow: 'title first, then left panel top-to-bottom (chart, then methodology note), then center panel in reading order (WACC, Reverse DCF, Revenue assumptions, Cost assumptions), then right panel top-to-bottom (sensitivity, DCF summary), ending on the nav strip'
+  density: very-dense
+token_readings:
+  dominant_colors: 'brand red #E31E24 (banner headers, floating bars, base-case sensitivity shading), gold #D4A017 (WACC/Reverse-DCF/DCF-summary banners), light grey #F2F2F2 (footnote box), white background, peach/salmon heat-map gradient in the sensitivity table'
+  fonts: 'bold red/gold italic-caps banner headers; regular sans numeric tables; bold red inline emphasis on key assumption phrases; small italic source citations beside each WACC input'
+  spacing_rhythm: 'three panels of roughly equal width; center panel''s 4 sub-blocks are tightly stacked with minimal padding to fit 3 full frameworks on one slide'
+  icon_style: 'red circular chevron connector, orange right-arrow bullets in the assumption lists (distinct from the green check-marks used on p004/p005)'
+  chart_treatments: 'football-field floating-bar chart with dashed CMP/target reference lines and inline value labels; 5x5 sensitivity matrix with graduated red/peach cell shading (heat-map), no chart axes'
+candidate_block_schemas:
+  - 'football-field-chart: horizontal floating bars per valuation method with CMP/target reference lines and a labeled TGT/CMP callout'
+  - 'wacc-input-table: labeled input rows each with an inline source citation to the right'
+  - 'sensitivity-heatmap: NxN matrix with graduated cell shading and a highlighted base-case cell'
+  - 'circular-chevron-connector: red circle with white ">" glyph marking panel-to-panel flow'
+family_hints:
+  - 'this slide packs 3 distinct valuation sub-frameworks into one canvas - the highest density observed in the deck so far'
+  - 'orange arrow bullets here differ from the green check-marks on p004/p005, suggesting bullet-glyph choice may vary by content type (assumptions vs. interpretive rationale) rather than by family'
+  - 'gold banner reserved for quantitative/tabular panels (WACC, Reverse DCF, DCF Summary) versus red banner for narrative/assumption panels - a possible sub-family signal'
+quality_flags: []

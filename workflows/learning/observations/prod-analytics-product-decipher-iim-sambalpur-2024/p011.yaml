@@ -1,0 +1,95 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p011
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 11
+slide_archetype: conclusion
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: team-intro
+  rationale: 'Verified against render (sonnet-pass2): deck-closing ''THANK YOU!'' over a blurred hand-with-phone stock photo (top half), and a bottom band reusing p001''s exact dark-teal building-texture + diagonal-ribbon graphic (mirrored left/right), captioned ''Team ProdEnthusiasts'' with 3 circular team-member photos and names (Shravani Shah, Viraj Sancheti, Yash Jain). Confirms blk.split-band-bookend.001''s defining trait: the same template instance serves both the title (p001) and closer (p011) beats of one deck. Confidence raised slightly from pass-1''s 0.80 given this direct bookend-reuse confirmation; primary=conclusion (closing/thank-you), secondary=team-intro (credentialed team credits) both hold.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Thank You closing message'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'top-half (centered)'
+    section_purpose: 'Deliver the deck''s final valediction/sign-off line.'
+    expected_content_type: 'large bold exclamatory title, 2 words'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-hero-visual-top
+    section_name: 'Blurred stock-photo hero (top half)'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'top-half (full-width)'
+    section_purpose: 'Provide a warm, on-topic (mobile shopping) decorative backdrop for the closing message.'
+    expected_content_type: 'blurred stock photograph (hand holding phone), full-bleed'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Distinct image from p001''s architecture photo — only the bottom band''s graphic is reused verbatim, not this top photo.'
+  - section_id: sec-team-attribution
+    section_name: 'Team name caption'
+    section_archetype: team-attribution
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-half (upper-center)'
+    section_purpose: 'Label the team-credit block below with the team name, echoing p001''s title-slide credit.'
+    expected_content_type: 'plain regular-weight text, 1 line'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-persona-cards
+    section_name: 'Three team-member photo credits'
+    section_archetype: persona-card
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-half (center, 3-across row)'
+    section_purpose: 'Credit the 3 individual team members by name and face, satisfying competition attribution requirements.'
+    expected_content_type: 'circular portrait photo + name below, x3'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Portraits present (real photos, not icons) — distinguishes this from team-attribution per taxonomy (team-attribution = no portraits; with portraits it is persona-card).'
+      - 'No role/title/college text beyond the name — a minimal persona-card variant compared to p004''s fully-detailed persona rows.'
+  - section_id: sec-bottom-hero-band
+    section_name: 'Reused dark-teal building-texture band'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-half (full-width background)'
+    section_purpose: 'Bookend the deck by reusing the title slide''s exact background graphic, signaling closure via visual symmetry.'
+    expected_content_type: 'dark-teal duotone architecture photo + diagonal teal ribbon shapes (mirrored left and right) + scatter-dot texture'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical asset to p001''s hero-visual background, but mirrored/duplicated on both left and right edges here (p001 used it once, single-sided) — direct evidence for blk.split-band-bookend.001''s "one master reused across bookend beats" rule.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top half: full-bleed blurred stock photo with large white ''THANK YOU!'' title centered. Bottom half: dark-teal building-texture band with mirrored diagonal ribbon shapes at both edges and a scatter-dot texture; centered team name caption above a row of 3 circular team-member photos with names below.'
+  reading_flow: 'Top title first, then down to team name, then left-to-right across the 3 team-member photo credits.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#0B3A40', name: 'dark teal (bottom band, matches p001 exactly)' }
+    - { hex: '#FFFFFF', name: 'white (title, captions, name labels)' }
+    - { hex: '#1E8A82', name: 'accent teal (diagonal ribbon shapes)' }
+  fonts:
+    heading: 'bold white sans-serif, all caps, large scale (largest text in the deck)'
+    body: 'regular-weight sans-serif for team name and member names'
+    weight_contrast: 'high (bold huge title vs. regular smaller captions)'
+  spacing_rhythm: 'generous top-half negative space around the title; even 3-across spacing for team photos in the bottom band'
+  icon_style: 'none — real photography only (stock photo + team headshots), no icon glyphs on this slide'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms blk.split-band-bookend.001 for this source: the exact dark-teal building-texture + ribbon graphic from p001 (title) reappears here (closer), corroborating the corpus-wide "one master template, reused across bookend beats" rule with a second linked occurrence.'
+  - 'Only slide in this batch with real photography and no custom icon set — bookend slides (p001, p011) are the deck''s sole register for stock photography; all body slides (p002-p009) use flat icon sets instead.'
+quality_flags: []

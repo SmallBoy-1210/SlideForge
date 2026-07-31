@@ -1,0 +1,133 @@
+observation_id: obs.strategy-sunpharma.p014
+source_id: src.strategy-sunpharma
+page: 14
+slide_archetype: appendix
+classification:
+  confidence: 0.91
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: ''Appendix 3 | Primary Research Datasets''
+    label, 4 native charts (2 bar, 2 donut) presenting raw survey results, plus a
+    link to the underlying form data. Dense backup research material with reduced
+    design care (plain charts, no icons/cards); no disagreement with pass-1 on slide
+    archetype. Pass-1''s slide-title label was already correctly typed (no verb/claim), no correction needed there.'
+sections:
+- section_id: sec-title
+  section_name: 'Appendix label and dataset topic'
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: 'top-band, full-width'
+  section_purpose: 'Mark this as backup material and name the primary research dataset showcase.'
+  expected_content_type: '''Appendix 3'' kicker + noun-phrase title (no verb/claim)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-chart-age-group
+  section_name: 'Users by Age Group bar chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: appendix
+  relative_position: 'left-column, upper'
+  section_purpose: 'Show respondent count distribution across 4 age bands.'
+  expected_content_type: 'vertical bar chart, 4 categories (18-25, 26-35, 36-50, 51+), single ''Total'' series'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Categories are labeled directly on the x-axis; the single-series ''Total'' legend is decorative/trivial here and not treated as its own legend-key section.'
+- section_id: sec-chart-trust-scores
+  section_name: 'Avg Trust Scores bar chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: appendix
+  relative_position: 'left-column, lower'
+  section_purpose: 'Compare average trust scores across 4 information-source categories.'
+  expected_content_type: 'vertical bar chart, 4 bars (Doctors, Apps, Brands, Pharmacists), x-axis labeled only ''Total'''
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-legend-trust-scores
+  section_name: 'Trust Scores category legend'
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: appendix
+  relative_position: 'left-column, lower, right of the trust-scores chart'
+  section_purpose: 'Map bar color to information-source category, since the x-axis itself only reads ''Total''.'
+  expected_content_type: '4-item color-swatch + label legend (Doctors, Apps, Brands, Pharmacists)'
+  visual_priority: 4
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Essential, not decorative: without this legend the bar categories in sec-chart-trust-scores would be unreadable.'
+- section_id: sec-chart-preventive-checkups
+  section_name: 'Preventive Checkups donut'
+  section_archetype: chart-zone
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, upper-left'
+  section_purpose: 'Show the split of preventive-checkup frequency among respondents.'
+  expected_content_type: 'donut chart, 3 segments (32%/34%/34%), no center label'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'No center total/label inside the ring (empty center) — distinct from the donut-with-center-label variant seen on p002/p003; blk.stat-ring-badge.001 rejected as a match here for that reason.'
+- section_id: sec-legend-preventive-checkups
+  section_name: 'Preventive Checkups legend'
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, upper-right'
+  section_purpose: 'Map donut segment color to preventive-checkup frequency category.'
+  expected_content_type: '3-item color-swatch + label legend (Occasionally, Only when unwell, Regularly)'
+  visual_priority: 4
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-chart-first-step
+  section_name: 'First Step when Unwell donut'
+  section_archetype: chart-zone
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, lower-left'
+  section_purpose: 'Show the split of respondents'' first action when feeling unwell.'
+  expected_content_type: 'donut chart, 4 segments (34%/34%/32%/0%), no center label'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'One segment reads 0% (Self-medicate) yet is still drawn as a colored arc — a labeling/data quirk worth flagging rather than silently smoothing over.'
+- section_id: sec-legend-first-step
+  section_name: 'First Step when Unwell legend'
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: appendix
+  relative_position: 'right-column, lower-right'
+  section_purpose: 'Map donut segment color to first-action category.'
+  expected_content_type: '4-item color-swatch + label legend (Doctor, Online search, Pharmacist, Self-medicate)'
+  visual_priority: 4
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-form-data-link
+  section_name: 'Form data source link'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: appendix
+  relative_position: 'center, between the two chart columns'
+  section_purpose: 'Point to the underlying raw survey/form data behind these charts.'
+  expected_content_type: 'bold underlined hyperlink text: ''Form Data Link'''
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Styled larger/bolder than a typical tiny bottom-edge footnote, but functionally it is a single outward-pointing data-source citation, not a multi-item bibliography (rules out reference-list) and not an internal deck cross-reference (rules out annex-reference-tag).'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: appendix label; left column: 2 stacked bar charts (Users by Age Group, Avg Trust Scores) with a legend beside the second; center: ''Form Data Link''; right column: 2 stacked donut charts (Preventive Checkups, First Step when Unwell), each with its own legend'
+  reading_flow: 'title, then left column top-to-bottom, then right column top-to-bottom, with the central link read incidentally'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#E8722E / #C1652C / #E8A87C / #F2C9A8 (orange-to-peach sequential palette for chart series/segments)'
+  - '#2E6B7A (teal-blue underlined hyperlink text)'
+  font_tendencies: 'bold sans-serif appendix label; plain regular sans-serif chart titles, axis labels, and legends — no accent-color body text, consistent with the appendix register'
+  spacing_rhythm: '2x2 grid of charts with generous whitespace; legends right-aligned beside their chart'
+  icon_style: 'none — consistent with the icon-free appendix register seen on p012'
+  chart_treatments: 'native bar and donut charts with a sequential orange-to-peach palette; no center-label donuts on this page (contrast with p002/p003)'
+candidate_block_schemas: []
+family_hints:
+- 'sequential orange-to-peach chart palette is the same family hue used for header chips throughout the deck'
+- 'appendix register again drops icons and cards entirely (third consecutive appendix page to do so)'
+- 'candidate:legend-key sections are essential (not decorative) whenever axis/segment labels are omitted in favor of a side legend'
+quality_flags: []

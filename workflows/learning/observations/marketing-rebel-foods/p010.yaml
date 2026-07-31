@@ -1,0 +1,166 @@
+observation_id: 'obs.marketing-rebel-foods.p010'
+source_id: 'src.marketing-rebel-foods'
+page: 10
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.78
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'recommendation'
+  rationale: 'Genuine disagreement with pass-1''s "recommendation" call. The p010.png render is the explicit 4th installment of a 4-part "Solution (n/4)" mini-series -- its title reads "Regular Engagement sessions - Solution (4/4)", directly continuing p009''s "Solution (3/4)" (already classified go-to-market and left unchanged). The slide enumerates six campus recruiting/marketing channels (career-fair-to-recruiter funnel, leadership-talk sessions, case competitions, food trucks, engagement games, competition types) rather than stating one chosen recommended action with rationale + impact -- that channel-mix signal matches go-to-market more closely than the generic recommendation archetype, and keeps this record consistent with the adjacent p009 slide in the same numbered sequence. recommendation is recorded as secondary since each cell still reads as a discrete recommended tactic.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Solution 4/4 title band'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band'
+    section_purpose: 'States the specific sub-topic of this solution slide -- regular campus engagement sessions -- and its position (4/4) in the solution sequence.'
+    expected_content_type: 'left-aligned bold single-line title with a "(n/4)" sequence suffix'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'White bold sans-serif text on a solid purple full-bleed band, matching p009''s title band treatment exactly.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud brand lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent brand identification (EatSure Cloud) repeated on every content slide of the deck.'
+    expected_content_type: 'EatSure "Cloud" wordmark logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Sits inside the same purple title band as the headline, right-aligned.'
+  - section_id: 'sec-key-message'
+    section_name: 'So-what claim beneath the title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'upper-band'
+    section_purpose: 'States the single takeaway -- Rebel Foods can become a prominent recruiter via campus engagement -- distinct from the plain topic label above it.'
+    expected_content_type: 'italic full-sentence claim spanning the slide width'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same family treatment as p009''s italic subtitle line.'
+  - section_id: 'sec-recruiter-funnel'
+    section_name: 'Become a Key Recruiter cell'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'r1c1'
+    section_purpose: 'Shows the recruitment funnel logic: career fairs lead to attractive offers lead to becoming a key campus recruiter.'
+    expected_content_type: 'purple header bar + 3 arrow-linked labeled boxes with adjacent one-line descriptions'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Boxes are color-coded (cyan, purple, magenta) and connected by light gray chevron arrows, encoding a strict top-to-bottom sequence rather than parallel items.'
+  - section_id: 'sec-leadership-talks-loop'
+    section_name: 'Campus Engagement Sessions cell'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'r1c2'
+    section_purpose: 'Explains how leadership talks build a deeper brand connection with students.'
+    expected_content_type: 'purple header bar + interlocking circular-arrow icon + 2 bold sub-headings with descriptions'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Icon is a decorative looping-arrow motif (cyan/purple/magenta), not a data visualization.'
+  - section_id: 'sec-case-competitions-diagram'
+    section_name: 'Case Competitions cell'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'r1c3'
+    section_purpose: 'Frames case competitions as a way to build brand awareness and surface fresh ideas from students.'
+    expected_content_type: 'purple header bar + center pie-wedge icon + 3 labeled pill callouts (Awareness, Real Problems, Ideas) with descriptions'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The center pie-wedge graphic carries no data values or legend -- it is a decorative 3-part icon, not a chart-zone; do not conflate with the deck''s real data charts.'
+  - section_id: 'sec-value-icons'
+    section_name: 'Why to go for EatSure-Rebel Foods cell'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'r1c4'
+    section_purpose: 'Lists four platform-level value propositions (sustainable packaging, personalized AI recommendations, one-stop platform, flexible payment options) that reinforce the case for EatSure-Rebel Foods.'
+    expected_content_type: '2x2 grid of line icon + 1-2 line caption'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Icons are simple purple outline glyphs (globe, laptop, lightbulb-head, coin stack) with the caption doubling as the only heading -- no separate title line per item.'
+  - section_id: 'sec-food-trucks-list'
+    section_name: 'Food Trucks on Campus cell'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'r2c1'
+    section_purpose: 'Lists food-truck-related engagement tactics: food trucks, live food stalls, and DIY food prep on campus.'
+    expected_content_type: 'purple header bar + 3 stacked label+description pairs in dotted-border boxes'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same label+dotted-box anatomy as p009''s tactic rows, but without photographs -- text-only variant.'
+  - section_id: 'sec-games-diagram'
+    section_name: 'Engagement Activities Like Games cell'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'r2c2'
+    section_purpose: 'Explains two gamified engagement mechanics (Spin the Wheel, Hit the Target) used during leadership talks.'
+    expected_content_type: 'purple header bar + interlocking 3-gear icon + 2 bold sub-headings with descriptions'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Gear icon (cyan/purple/magenta) is decorative, echoing the circular-arrow icon in r1c2 -- both use the icon-plus-2-labeled-items anatomy.'
+  - section_id: 'sec-competitions-cards'
+    section_name: 'Different Competitions cell'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'r2c3'
+    section_purpose: 'Presents three named student competition formats (Brand Ambassador Challenge, Food Trivia Quiz, Sustainability Hackathon).'
+    expected_content_type: '3 side-by-side solid-color cards, each with a bold heading and 1-2 line description'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each card is a different solid fill (purple, magenta, cyan) rather than the dotted-border convention used elsewhere on this slide.'
+  - section_id: 'sec-brand-showcase'
+    section_name: 'Advertise USP of Rebel Foods Brands cell'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'r2c4'
+    section_purpose: 'Showcases four Rebel Foods sub-brands (Faasos, Behrouz, Oven Story, Mandarin Oak) with a one-line positioning tagline each.'
+    expected_content_type: '2x2 grid of brand logo + bold 1-2 line tagline'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Brand logos substitute for icons in an otherwise standard insight-card anatomy -- compare to the icon-fronted r1c4 cell.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: purple bar with left-aligned title and right-aligned logo; below it: italic subtitle line; body: a 3-column by 2-row grid of 6 purple-headed cells separated by dashed green hairlines -- row 1: recruiter funnel diagram, leadership-talks loop diagram, case-competitions pie-icon diagram; row 2: food-trucks stacked list, engagement-games gear-icon diagram, three-card competitions row; small page-number "10" bottom-right corner.'
+  reading_flow: 'Top-down for the title/subtitle, then left-to-right and top-to-bottom across the 3x2 grid, reading each cell''s purple header first, then its internal diagram or list.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'header bars solid purple approx #453E90 with white bold text'
+    - 'decorative icons in cyan approx #29ABE2, purple approx #4B3F91, and magenta approx #93368F'
+    - 'body background white; dashed hairline dividers dark green approx #1B4D2E'
+  font_tendencies: 'Sans-serif throughout; bold uppercase cell headers on purple bars, bold small-caps pill labels within diagrams, regular weight for descriptive body text.'
+  spacing_rhythm: 'Strict grid alignment with uniform cell widths per column and uniform header-bar height; dashed hairlines maintain even gutters between cells.'
+  icon_style: 'Flat, single-hue geometric icons (interlocking circular arrows, interlocking gears, pie wedges) in the cyan/purple/magenta palette -- decorative process icons, not literal photography (contrast with p009''s real photographs).'
+  chart_treatments: 'The pie-wedge graphic in the Case Competitions cell is illustrative only (no data values, arbitrary color wedges) -- not a real chart-zone.'
+candidate_block_schemas:
+  - '3x2 grid of solution-pillar cells, each with a purple full-width header bar and free-form content below (arrow-linked process chain, icon-plus-2-labels diagram, stacked label+description list, or 3-card row)'
+  - 'vertical 3-step arrow-linked process chain used inside a grid cell'
+  - '3 side-by-side solid-color small cards (heading + 1-line description) used inside a grid cell'
+family_hints:
+  - 'Same purple header-bar + pale-content convention as p009, extended into a 6-cell grid rather than 5 stacked rows.'
+  - 'Decorative geometric icons (gears, looping arrows, pie wedges) replace the real photographs used on p009 -- an icon-vs-photo family split worth tracking within this deck.'
+  - 'Dashed green hairline rules used as both grid dividers here and as box borders on p009 -- a recurring divider treatment across the deck.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

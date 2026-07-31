@@ -1,0 +1,94 @@
+observation_id: obs.strategy-ashok-leyland.p003
+source_id: src.strategy-ashok-leyland
+page: 3
+slide_archetype: research-methodology
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  secondary_archetype: diagnosis
+  rationale: 'Hybrid confirmed via render, not escalated (confidence >= 0.70 with secondary recorded). Left half is a genuine research-methodology zone: 4 expert-interview cards (Rohit Kr. Jha, Sunidhi Agarwal, Vineet Mahajan, Priyanshu Gupta) each with role + direct quote, converging via orange connector lines into a ''COMPLETE SOLUTION'' truck icon. Right half is a diagnosis-flavoured market-driver analysis: 5 numbered driver cards (competition, demand, incentives, corporate pressure, untapped market) feeding a ''requirement of reaching at the end mile'' conclusion, plus an existing-product/competitive-landscape strip (Ambulances / Treatment vans / Diagnostic Clinic) ending in ''A vast Opportunity!''. Primary purpose is presenting the research process that built the product concept, so research-methodology leads; diagnosis captures the market-gap analysis half.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: research-methodology
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (building the product concept idea)'
+    expected_content_type: 'centered bold white heading on dark navy bar'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck-phase chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: research-methodology
+    relative_position: 'top-band, below title'
+    section_purpose: 'Show where this slide sits among the deck''s 6 case phases, with Market Research highlighted'
+    expected_content_type: '6-segment chevron strip, one segment active (green)'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Active-segment fill is green; inactive segments blue; this strip is present on every content slide of this deck (p003-p014)']
+  - section_id: sec-subtitle-claim
+    section_name: 'Section-scope claim line'
+    section_archetype: key-message-banner
+    parent_slide_archetype: research-methodology
+    relative_position: 'below nav strip, full width'
+    section_purpose: 'State the specific research activity this slide covers'
+    expected_content_type: 'short colored-emphasis sentence: ''Primary market Research & Need-Gap Analysis'''
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-expert-interviews
+    section_name: 'Expert interview panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'left half'
+    section_purpose: 'Ground the product concept in named expert testimony'
+    expected_content_type: '4 persona cards (photo + name + role + italic quote), repeated'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['4 fixed experts; orange annotation lines connect quotes to a converging ''complete solution'' conclusion icon']
+  - section_id: sec-market-drivers
+    section_name: 'Numbered market driver cards'
+    section_archetype: evidence-block
+    parent_slide_archetype: research-methodology
+    relative_position: 'right-upper'
+    section_purpose: 'Justify market timing with 5 external drivers'
+    expected_content_type: '5 numbered cards, short label each, arrows to a bolded conclusion sentence'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-competitive-strip
+    section_name: 'Existing product / competitive landscape strip'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: research-methodology
+    relative_position: 'right-lower'
+    section_purpose: 'Show adjacent existing solutions (ambulances, treatment vans, diagnostic clinics) to frame the white-space opportunity'
+    expected_content_type: '3 labeled product photos + concluding opportunity statement'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Reclassified from a legend-key candidate is not quite right either — this is a labeled reference-image row (photo + caption x3), evaluate against evidence-block on next pass if repeated elsewhere']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + 6-tab chevron nav; sub-header: research claim line; left half: 4 expert-interview cards converging on a solution icon; right half: 5 numbered market-driver cards over a 3-image competitive-landscape strip'
+  reading_flow: 'top-down then left-to-right split: title -> nav -> claim -> (left) experts -> (right) drivers -> competitive strip'
+  density: dense
+token_readings:
+  dominant_colors: ['dark navy title bar (~#0B1F4D)', 'blue/green chevron nav (~#1B6FC9 inactive, ~#39B54A active)', 'light-gray persona card fills (~#EDEDED)', 'orange connector lines and numerals (~#F0821E)', 'teal ''existing product'' banner (~#3FB88A)']
+  fonts: 'Bold serif/small-caps for title; sans-serif body throughout; italic for direct quotes'
+  spacing_rhythm: 'Four evenly-spaced persona cards left, five evenly-spaced driver cards right — strict grid alignment'
+  icon_style: 'flat corporate stock icons mixed with photographic vehicle references'
+  chart_treatments: 'none on this page'
+candidate_block_schemas:
+  - 'Expert-quote persona card: circular photo + name/role + italic direct quote, deployed in a row of 4, converging via connector lines to a concluding icon'
+  - 'Numbered driver-card row with orange circled numerals feeding a bolded conclusion sentence'
+family_hints:
+  - 'Orange is used consistently as the connective/annotation color (arrows, numerals, dashed rules) distinct from the blue/green nav chrome'
+  - 'chevron nav strip confirmed present from this page forward through p014'
+quality_flags: []

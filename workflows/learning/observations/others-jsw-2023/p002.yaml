@@ -1,0 +1,118 @@
+observation_id: obs.others-jsw-2023.p002
+source_id: src.others-jsw-2023
+page: 2
+slide_archetype: recommendation
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: diagnosis
+  rationale: 'Verified against render. Confirms pass-1''s primary/secondary split: left column (ISSUE/TARGET/ENABLER vertical band) is diagnostic scaffolding, right column''s maroon ''Our Digital Solution'' banner is the actual imperative recommendation (sustainability dashboard). Confidence nudged down slightly from 0.78 to 0.75 versus pass-1: the slide genuinely balances diagnosis and recommendation almost evenly (roughly half the canvas each), so the hybrid signal is stronger than pass-1''s coarse read suggested, though still above the 0.70 escalation line.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Full-slide takeaway banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the slide''s single takeaway: harnessing enablers to fight emissions via an integrated dashboard'
+    expected_content_type: 'one- to two-line bold claim sentence with an inline yellow-underline accent rule'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Bold black sans-serif sentence spanning full width, underlined by a thin yellow-gold rule -- this rule + bold-sentence pattern recurs as the title treatment on every JSW body slide in this deck (p002-p004).']
+  - section_id: sec-issue
+    section_name: 'Issue band (left column, top)'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Ground the recommendation in the emissions problem: per-ton CO2 figures, EU carbon-tax exposure, cost structure'
+    expected_content_type: 'sourced stat callouts + a highlighted regulatory-risk box + short bullet list'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A brown vertical arrow rail down the far-left edge, labelled ISSUE / TARGET / ENABLER, visually chains this section to sec-target and sec-enabler below it as one sequential left-column spine -- read the three as a connected progression, not independent blocks.'
+      - 'Contains an orange highlight strip (''CBAM Carbon Tax by EU on Steel Import'') functioning as an embedded sub-callout.'
+  - section_id: sec-target
+    section_name: 'Target band (left column, middle)'
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third (middle)'
+    section_purpose: 'State the three quantified sustainability targets the recommendation is designed to hit'
+    expected_content_type: '3 oversized numerals/labels, each with an icon and small caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed at 3 items: Net Zero by 2070 (Ministry of Steel), 42% reduction by 2030 (JSW Group target), 50% by 2047 (India''s scrap usage target) -- each paired with a small flat-color icon above the number.']
+  - section_id: sec-enabler
+    section_name: 'Enabler band (left column, bottom)'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third (lower)'
+    section_purpose: 'List the levers the recommendation relies on to hit the stated targets'
+    expected_content_type: 'icon + 1-2 word label, repeated in a row'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed at 4 items: Resource efficiency, Green Hydrogen, Scrap Usage, Extensive Monitoring -- each a small flat icon over a bold caption, no card border (borderless insight-card variant).']
+  - section_id: sec-solution-header
+    section_name: 'Digital solution statement'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'right-two-thirds (upper band)'
+    section_purpose: 'State the recommended solution explicitly: an integrated sustainability dashboard covering carbon offsetting, scrap monitoring, and CCUS'
+    expected_content_type: 'bold label + one-sentence description on a dark accent-filled banner'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Dark maroon full-width fill with white text and a vertical dark tab on the left edge -- the only heavily-filled accent banner on the slide, marking this as the focal recommendation.']
+  - section_id: sec-value-chain-diagram
+    section_name: 'Dashboard data-flow diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-two-thirds (center)'
+    section_purpose: 'Show how the dashboard tracks material and data flow across the value chain (raw material -> plant -> customer, plus scrap and carbon-offset loops)'
+    expected_content_type: 'node-and-arrow diagram with flat icons at each node'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['5 nodes (Raw Material, Integrated Steel Plant, Customers, Scrap Usage, Carbon Offsetting & Capture) connected by labelled two-way arrows (truck/rail/ship, internal+external flows).']
+  - section_id: sec-emissions-scope
+    section_name: 'Scope 1/2/3 monitoring row'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right-two-thirds (below diagram)'
+    section_purpose: 'Define the three emissions-monitoring scopes the dashboard covers, on a grey banded strip'
+    expected_content_type: '3-column definition row on a light-grey band, dark header bar above it'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 3 columns (Scope 1/2/3), each a bold label + 1-sentence definition; sits directly under a full-width dark ''EMISSIONS MONITORING ACROSS THE VALUE-CHAIN'' header bar.']
+  - section_id: sec-solution-details
+    section_name: 'Supporting feature detail'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-two-thirds (bottom band)'
+    section_purpose: 'Elaborate the dashboard''s specific capabilities: carbon offsetting/capture, scrap usage tracking, Gen-AI recommendations, reporting visibility'
+    expected_content_type: '2x2 grid of bold-heading + bullet-list boxes'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['4 sub-blocks in a loose 2x2 grid: two bullet-list columns (Carbon Offsetting & Capture; Scrap Usage) above two icon-labelled boxes (Gen-AI Based Recommendations; Improved Visibility & Reporting).']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band key-message banner full-width; below it a two-column body split roughly 30/70 -- left column is a 3-row vertical stack (ISSUE/TARGET/ENABLER) chained by a brown arrow rail; right column stacks a solution banner, a process diagram, a 3-column scope row, and a bottom detail grid'
+  reading_flow: 'banner first, then left column top-to-bottom (issue -> target -> enabler) establishing the case, then right column top-to-bottom (solution statement -> how it works -> monitoring scopes -> feature detail)'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#7A2E22 (dark maroon accent banner/borders)', '#D96A2B (orange text/highlights)', '#F6D9C4 (light peach fill for callout boxes)', '#000000 (black header bars)']
+  fonts: 'sans-serif throughout; bold black key-message sentence at top, bold orange/maroon numerals for stats, black bold labels on white/peach card fills -- moderate weight contrast, no serif use'
+  spacing_rhythm: 'tight -- thin-rule bordered boxes packed edge-to-edge with minimal gutters; this is the densest slide observed in the deck'
+  icon_style: 'small flat 2-3 color line-and-fill icons (CO2 cloud, factory, tree, gear-loop) consistent with p003-p004; no photographic icons'
+  chart_treatment: 'no true chart/axis elements on this page -- all quantification is via stat callouts, not plotted charts'
+candidate_block_schemas:
+  - 'vertical labelled-band rail (ISSUE/TARGET/ENABLER with connecting arrow) chaining three stacked content rows into one narrative spine'
+  - '3-stat row with icon-above-number-above-caption, fixed count'
+  - 'dark accent-banner ''statement of the solution'' header block, reused pattern likely to recur across this deck''s recommendation slides'
+family_hints:
+  - 'thin maroon/rust rule-bordered boxes on white, orange numerals, black header bars with white text -- consistent JSW brand system'
+quality_flags: ['sections-uncertain']

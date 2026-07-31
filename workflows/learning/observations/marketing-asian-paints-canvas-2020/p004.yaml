@@ -1,0 +1,133 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p004
+source_id: src.marketing-asian-paints-canvas-2020
+page: 4
+slide_archetype: recommendation
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: implementation
+  rationale: 'Titled ''SHORT TERM STRATEGY''. Presents strategic decisions about product portfolio (DIY Repair & Maintenance vs DIY Decor), channel approach (campaign to promote DIY, app upgrading), and product/tool/supply recommendations. Includes both strategic rationale (Key Consumer Insights, Strategic Decisions) and tactical implementation details (product lists, tool specs, user concerns), confirmed by render -- a genuine left/right hybrid split by a dashed divider.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Short Term Strategy title'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: top-left
+    section_purpose: 'Names the slide''s topic.'
+    expected_content_type: 'Two-tone all-caps title ''SHORT TERM STRATEGY'''
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-insights-decisions
+    section_name: 'Insights-to-decisions flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: top-left
+    section_purpose: 'Links observed consumer insights to the resulting strategic decisions via a connecting arrow.'
+    expected_content_type: 'Two side-by-side bordered boxes: numbered ''Key Consumer Insights'' list (1-4) -> arrow -> dash-bulleted ''Strategic decisions'' list'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-product-portfolio
+    section_name: 'Product portfolio panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: left-half-lower
+    section_purpose: 'Lays out the concrete product/tool catalog backing the DIY Repair & Maintenance vs. DIY Decor decision.'
+    expected_content_type: 'Full-width blue ''Products'' header over two columns (Repair & Maintenance list; Decor list + lifestyle photo), plus a ''Major Repair Asks'' thought-cloud, a ''Tools & Supplies'' list + photo, an ''Ancillaries'' list + ''User concern'' cloud, a ''Sustainable products'' box, and a green ''Essentials Tool Kit'' tag'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Internally organized as several labeled sub-lists rather than a single paragraph; treated as one zone because it shares one ''Products'' header and one bounded region.'
+  - section_id: sec-implementation-banner
+    section_name: 'Implementation banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: top-right
+    section_purpose: 'Titles the right-hand panel detailing how the strategic decisions get executed.'
+    expected_content_type: 'Full-width solid-purple bar, single word ''Implementation'''
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-campaign-recommendation
+    section_name: 'Promote-DIY campaign initiative'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: right-half-upper
+    section_purpose: 'States the recommendation to run a campaign promoting DIY in Repair, with a cross-reference to its detail slide.'
+    expected_content_type: 'Purple oval label (''Campaign to promote DIY in Repair'') linked to a bordered rationale box, including a ''Refer slide #7'' hyperlink cross-reference'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-app-upgrade-recommendation
+    section_name: 'App upgrade initiative'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: right-half-upper
+    section_purpose: 'States the recommendation to upgrade the ''Colour With Asian Paints'' app to support DIY.'
+    expected_content_type: 'Purple oval label linked to a bordered bullet list of app-upgrade features'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-app-feature-tree
+    section_name: 'DIY-in-App feature tree'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: right-half-center
+    section_purpose: 'Breaks the app-upgrade recommendation into its 3 concrete feature pillars.'
+    expected_content_type: 'Red ''DIY In App'' root box branching via thin connector lines into 3 orange child boxes (Product Purchases, Forum for Collaboration, Support)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-product-purchases-detail
+    section_name: 'Product Purchases step detail'
+    section_archetype: implementation-step
+    parent_slide_archetype: recommendation
+    relative_position: right-half-lower
+    section_purpose: 'Details the first app feature pillar with rationale and a field-research quote.'
+    expected_content_type: 'Numbered green ''1'' tag + ''Product Purchases'' label + 2 bullets + italicized bold field-survey quote'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-smart-suggestions
+    section_name: 'Smart Suggestions detail'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: bottom-right
+    section_purpose: 'Explains the AI-driven personalization mechanic supporting Product Purchases.'
+    expected_content_type: 'Blue-headed bordered box, 3 bullet points'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-end-to-end-solution
+    section_name: 'End-to-end product solution detail'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: bottom-right
+    section_purpose: 'Explains the bundled end-to-end product solution concept with a worked example.'
+    expected_content_type: 'Blue-headed bordered box, bullets plus a highlighted process chain (Clean surface > Primer > Putty > Paint > Clean spills)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'A vertical dashed divider splits the canvas into a left half (strategy) and right half (implementation), each further subdivided. Left half, top: title + a two-box insights->decisions flow with a connecting arrow. Left half, lower: a ''Products'' panel with two columns, a brown ''Major Repair Asks'' thought-cloud, a ''Tools & Supplies'' list + photo, an ''Ancillaries'' list + yellow ''User concern'' cloud, a blue ''Sustainable products'' box, and a green ''Essentials Tool Kit'' tag along the bottom edge. Right half, top: a full-width ''Implementation'' banner; below it, two purple ovals (campaign, app-upgrade) each linked to a bordered rationale box. Center-right: a red ''DIY In App'' node branching into 3 orange feature boxes. Lower-right: a numbered green ''Product Purchases'' tag with detail bullets/quote, plus two blue-headed boxes (''Smart Suggestions'', ''End-to-end product solution'').'
+  reading_flow: 'Two independent top-to-bottom columns either side of the dashed divider: left reads insights -> decisions -> product catalog; right reads implementation banner -> two initiative ovals -> app feature tree -> numbered feature details.'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#1F5FA8 blue (header bars)', '#5B2A83 purple (initiative ovals, Implementation banner)', '#E94B4B red/pink (DIY In App box)', '#F2994A orange (feature boxes)', '#1B9E6B green (tags)', '#8B5A2B brown (thought-cloud)', '#F2C94C yellow (thought-cloud)']
+  font_tendencies: 'Sans-serif; bold white headers on solid-color bars/ovals; plain black body bullets; occasional bold-red inline emphasis on italicized field-quote text.'
+  spacing_rhythm: 'Left half is list-dense with minimal spacing between catalog items; right half uses more whitespace around the branching tree and ovals.'
+  icon_style: 'Thought-cloud/speech-bubble shapes used as callout containers rather than icons; small lifestyle/product photos embedded inline; no dedicated icon set.'
+  chart_treatments: 'none (tree/branch diagram only, no data charts)'
+candidate_block_schemas:
+  - 'Insight-to-decision two-box flow with a single connecting arrow'
+  - 'Root-and-branch feature tree (single top node branching into 3 child boxes via thin connector lines)'
+  - 'Numbered colored circular tag prefixing a titled initiative box, reused for sequential feature call-outs'
+  - 'Thought-cloud callout shape for a secondary aside/concern note'
+family_hints:
+  - 'Purple-oval initiative labels paired with a bordered white rationale box form a recurring recommendation-panel treatment, also seen on p006''s CONTEXT/ACTION boxes.'
+  - 'Numbered green circular tags mark sequential steps, consistent with the ''2''/''3'' tags on p005 -- likely the same step-numbering system spanning pp4-5.'
+  - 'A dashed vertical divider is used to cleanly split a slide into two independent panels -- a recurring device in this deck.'
+quality_flags: []

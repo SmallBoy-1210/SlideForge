@@ -1,0 +1,106 @@
+observation_id: obs.strategy-renew-relead-8-0.p017
+source_id: src.strategy-renew-relead-8-0
+page: 17
+slide_archetype: appendix
+classification:
+  confidence: 0.7
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Disagrees with pass-1 (solution-overview, 0.85). Render shows a
+    third-party technical diagram (Hysata electrolyser cell, complete with the
+    vendor''s own callout numbering and a pasted-in "95%" stat box) plus a generic
+    stock photograph of an offshore wind farm, both wrapped in plain black italic
+    text with zero deck chrome (no green header, no logo, no chip). This is the
+    same reduced-design-care register as p016 and sits inside the appendix section
+    opened by the p015 divider - reference/feasibility backup rather than the
+    deck''s own designed solution pitch. Content still clearly names and explains a
+    specific technology, which keeps solution-overview as a legitimate secondary
+    read.'
+  escalation_reason: 'Same register-vs-content tension as p016: reduced-design-care
+    and post-divider position argue for appendix, while the content (naming and
+    diagramming a specific proposed technology) argues for solution-overview.
+    Flagging alongside p016 as one policy question for the orchestrator rather than
+    two independent judgment calls.'
+coarse_sections: []
+sections:
+  - section_id: sec-title
+    section_name: 'Offshore farm with Hydrogen Electrolyser heading'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-right
+    section_purpose: 'Names the technical topic this backup page explains.'
+    expected_content_type: 'bold headline, 1 line'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain black bold text, no color, no background chip - unlike this deck''s green slide-title/key-message-banner treatments elsewhere.'
+  - section_id: sec-rationale-text
+    section_name: 'Hydrogen transport rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: appendix
+    relative_position: top-right (below sec-title)
+    section_purpose: 'Explains why converting offshore wind electricity to hydrogen for pipeline transport beats undersea cabling.'
+    expected_content_type: 'italic paragraph, 5-6 sentences'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-electrolyser-diagram
+    section_name: 'Hysata electrolyser cell diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: left-half
+    section_purpose: 'Explains the electrolysis mechanism step-by-step as third-party technical evidence for feasibility.'
+    expected_content_type: 'numbered circular cutaway diagram (5 steps) + embedded efficiency stat callout'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vendor-native diagram pasted in wholesale (Hysata''s own callout style, numbering, and green/grey palette) - not redrawn in the deck''s own visual system, a strong appendix/backup-material signal.'
+  - section_id: sec-vendor-evidence
+    section_name: 'Hysata company description'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: bottom-left
+    section_purpose: 'Attributes and credentials the diagram''s source company as supporting evidence for the technology''s feasibility.'
+    expected_content_type: 'italic paragraph, 3-4 sentences'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-hero-photo
+    section_name: 'Offshore wind farm stock photo'
+    section_archetype: hero-visual
+    parent_slide_archetype: appendix
+    relative_position: bottom-right
+    section_purpose: 'Illustrates the offshore wind + hydrogen platform concept decoratively; no data or labels.'
+    expected_content_type: 'stock photograph, bordered rectangle'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left column: bordered technical diagram (top), italic company-description paragraph (bottom). right column: bold heading + italic rationale paragraph (top), bordered stock photograph (bottom).'
+  reading_flow: 'two independent left/right stacks, each top-to-bottom; no single argument thread ties them together'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#000000', name: 'plain black text (no deck chrome color)', approx: true }
+    - { hex: '#2E9E4F', name: 'vendor green (Hysata diagram cell fill, imported not house style)', approx: true }
+    - { hex: '#FFFFFF', name: 'white canvas', approx: true }
+  font_tendencies: 'plain sans-serif, bold heading + italic body paragraphs - no deck-standard chip/banner treatment present'
+  spacing_rhythm: 'two loose bordered-box stacks with generous but unstructured whitespace between them'
+  icon_style: 'vendor-native icons inside the imported diagram only (wind turbine, solar panel pictograms); none in the deck''s own style elsewhere on the page'
+  chart_treatments: 'none (the diagram is a labeled process cutaway, not a chart)'
+candidate_block_schemas: []
+family_hints:
+  - 'second consecutive appendix-register page with zero deck chrome and imported third-party visual material (see p016) - reinforces that this deck''s appendix section drops its house style entirely rather than applying a lighter variant of it'
+quality_flags:
+  - sections-uncertain

@@ -1,0 +1,67 @@
+observation_id: obs.finance-exchequer-iima-pharmeasy.p006
+source_id: src.finance-exchequer-iima-pharmeasy
+page: 6
+slide_archetype: reference-list
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: '''References'' and ''Thank You'' slide. Left side shows closing ''Thank You'' message with decorative building imagery. Right side contains bulleted list of numbered source citations (Frost, ST, KPMG, Issuu, Redseer, LSW, India Infoline) with full source attribution. This is the promoted reference-list archetype - main body is bibliography/source directory. Signals closing but distinct from conclusion archetype (which includes CTA/summary).'
+sections:
+  - section_id: sec-closing-title
+    section_name: 'Thank You closing title'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: 'left-half'
+    section_purpose: 'Signals the end of the presentation before the source list.'
+    expected_content_type: 'large bold red display text: ''Thank You'''
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-hero-visual
+    section_name: 'Hand-and-coin / skyline illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: reference-list
+    relative_position: 'center-full-bleed'
+    section_purpose: 'Bookends the deck-opening hero illustration for a consistent open/close visual identity; carries no data.'
+    expected_content_type: 'flat illustration: hand holding a dollar-coin (faint, upper-right of the reference list) and building silhouettes (bottom, spanning both halves)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical illustration set and cream/tan tonal treatment as p1, reused verbatim - strongest same-family signal in this deck.'
+  - section_id: sec-reference-list
+    section_name: 'References citation list'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'right-half'
+    section_purpose: 'Documents the external sources cited for market and competitor data throughout the deck.'
+    expected_content_type: '''References'' heading followed by a checkmark-bulleted list of citations, each ending in a bold source-abbreviation tag'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - '7 citations present; count is content-driven, not fixed.'
+      - 'A vertical dashed red rule separates this zone from the Thank You title on the left.'
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left half: ''Thank You'' title over a building-silhouette decorative background; vertical dashed red divider at center; right half: ''References'' heading + 7-item checkmarked citation list, with a faint dollar/hand watermark graphic behind the top of the list'
+  reading_flow: 'Left-to-right: the Thank You close-out message is read first, then the References list top-to-bottom.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#F5E6D3 (cream background, matches p1)'
+    - '#E8262F (red ''Thank You'' and ''References'' headings)'
+    - '#000000 (citation body text)'
+    - '#EAD9BE (tan building silhouettes, low-contrast)'
+  fonts: 'Sans-serif; large bold red display text for both headings; regular black text for citations with a bold source-abbreviation tag at the end of each line.'
+  spacing: 'Generous left margin for the title; citation list items evenly spaced with a consistent checkmark-bullet indent.'
+  icon_style: 'Green/black checkmark bullets for citations; the same flat hand/coin/building illustration set from p1 reused as background texture.'
+  chart_treatment: 'None on this slide.'
+candidate_block_schemas:
+  - 'Checkmark-bulleted citation row: source description text ending in a bold source-abbreviation tag.'
+  - 'Large display closing-title text over a decorative hero background, mirroring the opening title treatment.'
+family_hints:
+  - 'Closing slide mirrors the title slide''s hero-illustration and cream/red palette almost exactly - a clear open/close bookend pairing (p1 and p6).'
+  - 'Same building-silhouette and hand/coin watermark motif reused verbatim from p1.'
+  - 'Reference-list content sits in the right half only, leaving the left half for brand/closing imagery rather than a dense bibliography layout.'

@@ -1,0 +1,155 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p005
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 5
+slide_archetype: process
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: comparison
+  rationale: 'Confirms pass-1''s primary/secondary split. Render shows a 5-stage chevron journey (Need/Awareness -> Information Search -> Evaluation -> Purchase -> Advocacy) as the organizing spine, with two customer-type rows and a touchpoints row running beneath it across the same stages, plus a loyalty-loop diagram called out on the right. The chevron-driven stage sequence is the dominant structural device (process), while the two-customer-type rows add a comparison dimension without a matrix/scoring device -- runner-up status confirmed. Corrected pass-1''s section labels: the two customer rows and touchpoints row are swimlanes across a shared time axis (workstream-lane), not option-columns (which would imply independently-scoped alternative options rather than parallel tracks through one shared journey).'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck progress chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits in the deck''s fixed narrative flow and highlights the current section.'
+    expected_content_type: '5 fixed chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape) with the current one highlighted'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '''Insights'' remains gold-highlighted, consistent with p002-p004.'
+  - section_id: sec-logo
+    section_name: 'Brand and competition logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: process
+    relative_position: 'top-right'
+    section_purpose: 'Persistent brand/competition identification in the deck''s fixed corner slot.'
+    expected_content_type: 'stacked logo images: company brand mark + competition/edition wordmark'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Asian Paints logo above a red ''CANVAS 2020'' wordmark badge, top-right corner, consistent placement across the deck.'
+  - section_id: sec-slide-title
+    section_name: 'Consumer decision journey title'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-left, below nav'
+    section_purpose: 'States the slide''s exact subject: the DIY home-décor consumer decision journey and the touchpoints that need addressing.'
+    expected_content_type: 'single bold red left-aligned title line'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rendered in solid red bold sans, larger than any other body text but smaller than the nav chevrons -- a plain title rather than a full-width banner.'
+  - section_id: sec-phase-row
+    section_name: 'Five-stage journey chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: 'upper-middle band, full width'
+    section_purpose: 'Establishes the fixed sequence of decision-journey stages that every row and column beneath it is organized against.'
+    expected_content_type: '5 sequential chevron labels: Need/Awareness, Information Search, Evaluation, Purchase, Advocacy'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each chevron is a distinct flat color (orange, gold, gray, blue, green) that is then reused as the fill color for that stage''s column in every row beneath it, functioning as a color-coded axis key.'
+  - section_id: sec-diy-enthusiast-lane
+    section_name: 'DIY Enthusiast journey lane'
+    section_archetype: workstream-lane
+    parent_slide_archetype: process
+    relative_position: 'middle band, row 1'
+    section_purpose: 'Describes how the DIY-enthusiast customer type behaves at each stage of the shared journey.'
+    expected_content_type: 'left row-label + 5 stage cells with 2-4 bullets or a short phrase per cell, cell fill matching the phase-row color above'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Purchase-stage cell collapses to a single bold centered phrase (''Prefers online purchase'') instead of a bullet list, breaking the row''s otherwise-uniform bullet format for emphasis.'
+  - section_id: sec-covid-customer-lane
+    section_name: 'COVID Inspired Customer journey lane'
+    section_archetype: workstream-lane
+    parent_slide_archetype: process
+    relative_position: 'middle band, row 2'
+    section_purpose: 'Describes how the second, COVID-motivated customer type behaves at each stage of the same shared journey, enabling stage-by-stage comparison against the enthusiast lane.'
+    expected_content_type: 'left row-label + 5 stage cells with 2-4 bullets or a short phrase per cell, cell fill matching the phase-row color above'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold inline terms (''Online'', ''Offline'') are used mid-bullet to flag channel choice explicitly, a formatting device not used in the enthusiast lane above it.'
+  - section_id: sec-touchpoints-lane
+    section_name: 'Touch points and motivators lane'
+    section_archetype: workstream-lane
+    parent_slide_archetype: process
+    relative_position: 'bottom band, full width'
+    section_purpose: 'Maps concrete marketing/retail touchpoints and motivators onto each journey stage to make the framework actionable.'
+    expected_content_type: 'left row-label + 5 stage cells, each containing 1-4 small icons (ads, social platforms, store, app, support) with short labels'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Vertical dashed rules extend down from the phase-row boundaries through this lane, visually confirming stage-column alignment across all three lanes.'
+      - 'Icon sets differ in count per stage (2 icons for Need/Awareness vs. 5 for Information Search), so the lane is icon-dense rather than uniform.'
+  - section_id: sec-loyalty-loop
+    section_name: 'Loyalty loop diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'far-right, upper-middle'
+    section_purpose: 'Visualizes that Advocacy feeds back into repeat purchase, closing the journey into a loop for the enthusiast segment.'
+    expected_content_type: 'circular arrow icon + bold ''Loyalty loop'' label'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Navy circular arrow forms a closed loop shape distinct from the linear chevron row, signaling cyclical rather than sequential logic.'
+  - section_id: sec-loyalty-note
+    section_name: 'Loyalty loop supporting note'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: process
+    relative_position: 'far-right, lower band'
+    section_purpose: 'Explains why the DIY Enthusiast segment specifically drives the repeat-purchase loyalty loop.'
+    expected_content_type: 'short paragraph in a dashed-border callout box, connected upward to the loop diagram by a small arrow'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dashed brown/orange border box, echoing the same dashed-callout convention used for the market-stat box on p013.'
+  - section_id: sec-source-footnote
+    section_name: 'Research methodology and source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: process
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Discloses the underlying research basis for the journey-mapping claims above.'
+    expected_content_type: 'single italic blue line naming reports, survey n-size, interview counts, and FGD composition'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Verbatim-identical footnote text to p002-p004.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band: chevron nav plus logo, then a plain red title line. Below: a 5-column phase-row chevron strip spans full width, with 3 stacked lanes beneath it (DIY Enthusiast, COVID Inspired Customer, Touch Points/Motivators), each with a left row-label and 5 color-matched stage cells separated by vertical dashed guides. A loyalty-loop diagram and its supporting note occupy a narrow far-right column spanning the two customer-type lanes. Source footnote spans the bottom edge.'
+  reading_flow: 'Top nav -> title -> phase-row chevrons left to right -> down through the three lanes stage by stage -> loyalty loop and its note on the far right -> bottom source footnote.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'orange (approx #E8752C) -- Need/Awareness stage column'
+    - 'gold (approx #F2B705) -- Information Search stage column'
+    - 'gray (approx #A6A6A6) -- Evaluation stage column'
+    - 'blue (approx #4472C4) -- Purchase stage column'
+    - 'green (approx #6FAE4A) -- Advocacy stage column'
+    - 'navy (approx #16215C) -- loyalty-loop circular arrow'
+  font_tendencies: 'Sans-serif throughout; bold red slide title; bold white text on the phase-row chevrons; bold centered phrase for the one collapsed Purchase-stage cell; regular weight bullets elsewhere; bold black for the ''Loyalty loop'' label.'
+  spacing_rhythm: 'Strict column alignment maintained via vertical dashed guides from the phase-row down through all three lanes; row labels are set in a shared gray sidebar column on the far left.'
+  icon_style: 'Small flat single-color/brand-color icons (TV, phone, SEO magnifier, social-platform logos, emoji-style face groups, storefront, app, paint-roller, support-team figure) densely populate the touchpoints lane -- a mixed icon+platform-logo style rather than a single uniform icon set.'
+  chart_treatment: 'No axis-based chart; the loyalty loop is a decorative circular-arrow diagram, not a plotted data series.'
+candidate_block_schemas:
+  - 'Phase-row-driven swimlane block: a colored stage-chevron header row with 2+ lanes beneath it, each lane a left label plus per-stage cells inheriting the header''s color coding.'
+  - 'Dashed-border supporting-note callout connected by a small arrow to a diagram above it.'
+family_hints:
+  - 'Color-coded phase-row-to-lane-cell inheritance (each stage''s chevron color reused as that stage''s cell fill in every lane) is a strong, reusable structural signature for any journey/process slide in this deck.'
+  - 'Dashed brown/orange callout-box convention recurs here and on p013, reinforcing it as this deck''s standard treatment for a secondary supporting note or stat.'
+quality_flags: []

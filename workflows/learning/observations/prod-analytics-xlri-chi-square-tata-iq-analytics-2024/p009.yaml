@@ -1,0 +1,129 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p009
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 9
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Portfolio risk analysis examining total exposure and average loss for Freddie Mac mortgages stratified by credit score bands. Approach section shows 4-step methodology (join data, filter, calculate percentiles, group by score bands). Credit Score Band Creation section shows calculation code/pseudocode. Data selection Alteryx pipeline displayed. Total Exposure line chart shows exposure variation across credit score bands (B1-B10). Analysis section explains exposure patterns. Average Loss Analysis chart shows loss variation across bands with findings about highest loss in range 716-732. Signals: portfolio segmentation analysis, risk-return pattern investigation, stratified financial metrics.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem 6 title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the exposure/loss-by-credit-band problem under investigation (topic label, not a claim).'
+    expected_content_type: 'single-line bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered method (join origination/performance data, filter for March 2019, calculate percentile thresholds, group and average by band) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: corrected from "framework-diagram-zone" to phase-row, consistent with p002-p008.'
+  - section_id: sec-credit-band-code
+    section_name: 'Credit score band creation code'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'r2c1'
+    section_purpose: 'Show the exact percentile-threshold calculation and nested np.where band-assignment logic used to create the 10 credit score bands.'
+    expected_content_type: 'Jupyter code + output cells, monospace font'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-data-selection-pipeline
+    section_name: 'Data selection Alteryx pipeline'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'r2c2'
+    section_purpose: 'Show the join/filter workflow combining Q1 2019 origination and performance files, as methodological proof.'
+    expected_content_type: 'node-and-connector ETL canvas screenshot with a bold caption heading'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this "framework-diagram-zone"; corrected to evidence-block, consistent with the recurring Alteryx-screenshot treatment on earlier pages.'
+  - section_id: sec-avg-loss-analysis-findings
+    section_name: 'Average Loss Analysis bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (full-height)'
+    section_purpose: 'Explain the loss pattern across credit score bands and connect it back to the exposure findings.'
+    expected_content_type: '3-bullet list, 2-3 sentences each, in a tall right-hand column'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected (position only): pass-1 labeled this simply "right", which collided with the Average Loss chart entry below — this column runs the full height of the lower half, distinct from and to the right of the Average Loss chart.'
+  - section_id: sec-total-exposure-chart
+    section_name: 'Total exposure by credit score band'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'r3c1 (left of 4)'
+    section_purpose: 'Visualize total exposure (current actual UPB) across the 10 credit score bands.'
+    expected_content_type: 'single line chart, x-axis bands B1-B10, y-axis 150000-205000'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-exposure-analysis-findings
+    section_name: 'Total exposure analysis bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'r3c2 (center-left of 4)'
+    section_purpose: 'Explain how the total-exposure chart was read and flag the highest-UPB band (716-732).'
+    expected_content_type: '2-bullet list, 1-2 sentences each, in a narrow pale-green column'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-avg-loss-chart
+    section_name: 'Average loss by credit score band'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'r3c3 (center-right of 4)'
+    section_purpose: 'Visualize average loss across the 10 credit score bands, showing the same shape family as the exposure chart.'
+    expected_content_type: 'single line chart, x-axis bands B1-B10, y-axis 0 to -90000 (loss as negative value)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected (position only): pass-1 labeled this "right: chart-zone", but it sits center-right of a 4-column bottom row, distinct from and to the left of the Average Loss Analysis text column.'
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: '3-column upper row (Credit Score Band Creation code | Data selection pipeline | Average Loss Analysis bullets start); 4-column lower row (Total Exposure chart | exposure Analysis bullets | Average Loss chart | Average Loss Analysis bullets continues) — right column runs full height'
+  reading_flow: 'title -> approach chevrons -> band-creation code + pipeline (upper row) -> exposure chart + its analysis (lower-left) -> loss chart (lower-center-right) -> loss-analysis bullets (right column, read alongside both charts)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons, chart lines)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, analysis bullet boxes)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+  fonts:
+    - 'Bold green sans-serif for headings, consistent with earlier pages'
+    - 'Regular dark-grey/black sans-serif for bullets/chart text; monospace for the Jupyter code cell'
+  spacing_rhythm: 'Denser grid than earlier pages — 3 vertical rules creating up to 4 columns in the lower row, tightest layout in the deck so far'
+  icon_style: 'Alteryx tool icons (book/browse/join glyphs) appear only inside the pipeline screenshot'
+  chart_treatments: 'Two single-hue green line charts sharing the same B1-B10 categorical x-axis, one on a positive UPB scale and one on a negative loss scale — deliberately paired for visual comparison'
+candidate_block_schemas: []
+family_hints:
+  - 'Fifth page (after p002/p003/p006/p008) with an Alteryx pipeline screenshot under a bold green caption — now clearly the deck''s single most consistent recurring block.'
+  - 'This page is the densest grid in the deck so far (up to 4 columns in one row) — suggests density scales with the number of parallel metrics being compared, a useful family-synthesis note.'

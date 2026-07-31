@@ -1,0 +1,153 @@
+observation_id: obs.marketing-amazon-2021.p005
+source_id: src.marketing-amazon-2021
+page: 5
+slide_archetype: go-to-market
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Media plan slide showing channel mix (Google, Instagram, Facebook, YouTube,
+    Amazon Advertising) with three campaign phases (Awareness 60%, Consideration 20%,
+    Conversion 10%). Displays targeting strategy, creatives, and landing-page CTAs.
+    Confirmed against render: a clean 3-row by 4-column matrix (Channels / Targeting
+    / Creatives / Landing Page columns, each with its own solid pastel header box)
+    sits beside a left-hand phase rail of 3 stacked colored blocks giving budget percent,
+    date range, and city split per phase; a dashed green summary note spans the bottom
+    edge. No overlapping-text defects on this slide.'
+sections:
+- section_id: sec-title
+  section_name: Media Plan title
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: top-left
+  section_purpose: Labels the slide as the deck's media/channel plan.
+  expected_content_type: two-word bold title, stacked
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-phase-column
+  section_name: Awareness / Consideration / Conversion budget rail
+  section_archetype: phase-row
+  parent_slide_archetype: go-to-market
+  relative_position: left-band
+  section_purpose: Anchors the whole media plan to the three funnel phases and states
+    budget share, flight dates, and city split for each.
+  expected_content_type: 3 stacked colored blocks (orange, blue, purple), each with
+    a budget percent, date range, and 3-city split
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Same 3-phase vocabulary and approximate color coding as p004's phase band and
+    p006's funnel stages.
+- section_id: sec-channels-col
+  section_name: Channels column
+  section_archetype: evidence-block
+  parent_slide_archetype: go-to-market
+  relative_position: center-left column
+  section_purpose: Shows which media channels are active in each phase.
+  expected_content_type: literal brand logos (Google, Display and Video 360, Instagram,
+    Facebook, YouTube, Amazon Advertising) grouped per phase row
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Channel set narrows from 5 logos in Awareness to 3 in Consideration to 2 in Conversion,
+    visually reinforcing the funnel narrowing.
+- section_id: sec-targeting-col
+  section_name: Targeting column
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: center column
+  section_purpose: Explains the audience-targeting approach used within each phase.
+  expected_content_type: bulleted targeting tactics (custom/contextual audience, pincode
+    targeting, in-market/retargeting/lookalike pools), bold on key terms
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Conversion-phase cell contains only a single 'Retargeting' bullet, visibly sparser
+    than the other two rows.
+- section_id: sec-creatives-col
+  section_name: Creatives column
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: center-right column
+  section_purpose: Describes the creative concept/format used to message each phase.
+  expected_content_type: bulleted creative themes (category awareness, myth-busting,
+    unboxing/review videos, limited offers and comparison blogs), bold on key terms
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-landing-col
+  section_name: Landing Page column
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: right column
+  section_purpose: States the call-to-action and destination page for each phase.
+  expected_content_type: short CTA description (Know More CTA to brand page; Buy now/Add
+    to cart CTA to Amazon product page)
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-footer-note
+  section_name: Equal-budget optimization note
+  section_archetype: next-step-callout
+  parent_slide_archetype: go-to-market
+  relative_position: bottom-strip
+  section_purpose: States the starting budget-allocation rule and signals the optimization
+    approach going forward.
+  expected_content_type: single bold sentence in a dashed rounded box
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: ''Media Plan'' title. Left rail: 3 stacked colored phase blocks
+    (Awareness orange, Consideration blue, Conversion purple), each with budget percent,
+    date range, city split. To the right: a 4-column table (Channels orange-headed,
+    Targeting green-headed, Creatives purple-headed, Landing Page blue-headed) with
+    one row per phase, dashed horizontal dividers between rows. Bottom: full-width
+    dashed green note box.'
+  reading_flow: title -> top-to-bottom down the phase rail (Awareness, then Consideration,
+    then Conversion) -> left-to-right across each row's 4 columns -> bottom summary
+    note
+  density: moderate
+token_readings:
+  dominant_colors:
+  - hex: '#F4A94E'
+    name: orange (Awareness phase block, Channels column header)
+  - hex: '#6FB2E0'
+    name: light blue (Consideration phase block)
+  - hex: '#8E7CC3'
+    name: purple (Conversion phase block, Creatives column header)
+  - hex: '#8FBF7A'
+    name: green (Targeting column header)
+  - hex: '#7EB6D9'
+    name: light blue (Landing Page column header)
+  font_tendencies: Bold black column-header captions on solid pastel-fill boxes; body
+    bullets in regular weight with selective bold on numbers and key phrases ('60%
+    Budget', 'In-Market Audience'); brand wordmarks/logos used literally for channel
+    identification rather than abstract icons.
+  spacing_rhythm: Consistent column widths maintained across all 3 phase rows; dashed
+    horizontal rules separate the rows; generous internal cell padding throughout.
+  icon_style: Literal brand logos (Google, Instagram, Facebook, YouTube, Amazon Advertising,
+    Display and Video 360) used as channel markers; no abstract icon set.
+  chart_treatments: None -- text and logo table only, no charts.
+candidate_block_schemas:
+- Colored header-box column label (solid pastel fill, bold black caption) reused per
+  attribute column.
+- 'Phase-rail block: colored rectangle stacking budget percent, date range, and city
+  split, repeated per funnel phase.'
+- Dashed-border footer summary note box.
+family_hints:
+- Same Awareness/Consideration/Conversion 3-phase spine (with matching orange/blue/purple
+  coding) as p004's phase band and p006's funnel, confirming a deck-wide phase color
+  code.
+- Clean, non-overlapping grid layout -- part of the same 'clean template' family as
+  p004, contrasting with the overlap-artifact family seen on p002 and p003.
+quality_flags:
+- duplicate-of:obs.test2.p005

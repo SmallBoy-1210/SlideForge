@@ -1,0 +1,73 @@
+observation_id: obs.strategy-renew-relead-8-0.p022
+source_id: src.strategy-renew-relead-8-0
+page: 22
+slide_archetype: appendix
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  rationale: 'Disagrees with pass-1 (comparison, 0.65, proposed
+    candidate:jv-negotiation-framework). Render shows a copyrighted third-party
+    diagram ("(c) Ankura. All Rights Reserved" printed at the bottom-left) - a 9-piece
+    jigsaw framework of JV-agreement terms, zoomed into a sample due-diligence
+    question bank for its top 3 terms. There is no side-by-side option evaluation,
+    scoring, or criterion matrix anywhere on the page, so comparison''s
+    discriminating signals are genuinely absent - this reads as reference/backup
+    material (a licensed consulting framework kept for detail-on-demand) rather
+    than a comparison slide, which resolves pass-1''s low-confidence hybrid rather
+    than confirming it. No title/key-message text of any kind is present, consistent
+    with the reduced-design-care register running through this whole appendix
+    section since p015.'
+  escalation_reason: 'sec-key-questions below proposes a new candidate archetype
+    (candidate:due-diligence-checklist) with no existing canonical fit - flagged
+    per escalation ladder for orchestrator taxonomy review, not decided here.'
+coarse_sections: []
+sections:
+  - section_id: sec-jv-framework-diagram
+    section_name: 'Major Terms in a JV Agreement (jigsaw)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: left-half
+    section_purpose: 'Presents the 9 interlocking terms that compose a complete joint-venture agreement as reference material.'
+    expected_content_type: '3x3 interlocking jigsaw-piece grid, each piece labeled with one JV term; top row highlighted to match the zoomed callout'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'blk.two-by-two-matrix.001 considered and rejected: this is a 3x3 categorical/component checklist (9 named parts of one whole), not a 2-axis spatial plot - there are no axis labels and no positioning argument, so the 2x2 matrix''s defining anatomy does not apply.'
+      - 'Third-party copyrighted diagram (Ankura) - treat its teal/dark-green puzzle-piece styling as borrowed reference material, not this deck''s own chrome.'
+  - section_id: sec-key-questions
+    section_name: 'Key Questions (Sample)'
+    section_archetype: candidate:due-diligence-checklist
+    parent_slide_archetype: appendix
+    relative_position: right-half
+    section_purpose: 'Elaborates the top 3 jigsaw terms into concrete open due-diligence questions a negotiating team would need to answer.'
+    expected_content_type: 'dark header bar + 3 stacked category rows, each a bold category label and 2-3 numbered open questions'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'No canonical section archetype cleanly fits an open-question checklist (not facts/evidence, not prose rationale, not a criterion-scored row) - proposed as a new candidate for orchestrator review rather than forced into evidence-block.'
+      - 'A dashed diagonal line connects this table back to the jigsaw''s top row - an intentional zoom-in/annotation connector, not a scan artifact (correcting pass-1''s "scan-artifact-dashed-divider" quality flag).'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left half: grey-backed panel containing the 3x3 jigsaw framework diagram, with a copyright line beneath. right half: dark-header callout table with 3 stacked question categories, connected to the jigsaw''s top row by a dashed zoom-in line.'
+  reading_flow: 'left diagram first (whole framework), then right table (zoomed detail on 3 of the 9 terms) via the dashed connector'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B4D3E', name: 'dark teal-green (jigsaw top row, table header bar)', approx: true }
+    - { hex: '#5B9E8B', name: 'mid teal-green (jigsaw remaining 6 pieces)', approx: true }
+    - { hex: '#F2F2F2', name: 'light grey panel background', approx: true }
+    - { hex: '#000000', name: 'plain black question text', approx: true }
+  font_tendencies: 'bold white sans-serif labels on the jigsaw pieces; bold dark-green category labels + plain black numbered questions in the table - a foreign but internally consistent (Ankura-native) typographic system'
+  spacing_rhythm: 'jigsaw grid is evenly gridded 3x3; question table uses generous line spacing between numbered items'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'no deck chrome at all (no title, no logo, no green section-header-chip) and an explicit external copyright notice - the clearest single piece of evidence in this range that appendix pages are assembled from outside reference material page-by-page'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1''s "scan-artifact-dashed-divider" flag was a misread of an intentional zoom-in connector line'
+  - sections-uncertain

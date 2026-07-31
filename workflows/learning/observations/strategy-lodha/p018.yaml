@@ -1,0 +1,79 @@
+observation_id: obs.strategy-lodha.p018
+source_id: src.strategy-lodha
+page: 18
+slide_archetype: financial-projection
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.85
+  rationale: 'Render-verified: nav strip, then two stacked gold-header tables -- "P&L FOR TOTAL OFFERINGS" (units, cost/unit, total cost, revenue/unit, total revenue, total profit per offering type plus a Total column, with a bold cr-rounded totals sub-row) and "Yearly distribution of costs, sales and cash flow" (construction-cost %, sales-volume %, collections and net cashflow across Year-1..Year-4). Matches financial-projection (aggregated unit economics plus a cash-flow build). Three pass-1 defects corrected: the "P&L FOR TOTAL OFFERINGS" banner is a topic label, not a claim sentence, so re-tagged slide-title rather than key-message-banner; the top stat-cluster label is folded into that table''s own evidence-block rather than split out, since the bold cr row is just a highlighted row inside the same table, not a separate numeral cluster; and the bottom "timeline-band" label is corrected to evidence-block, since Year-1..Year-4 are plain table columns with no timeline graphic (chevrons/axis/markers).'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with P&L & PRICING STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-title
+    section_name: 'P&L for total offerings title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (full-width, below nav)'
+    section_purpose: 'Name the zone as the consolidated, deal-level P&L.'
+    expected_content_type: 'short gold-banner topic label'
+    visual_priority: 3
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-unit-econ-table
+    section_name: 'Consolidated unit-economics table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'upper-half (full-width)'
+    section_purpose: 'Aggregate units, cost, revenue and profit per offering type into deal-level totals (370 units, ~Rs149.5 cr total profit).'
+    expected_content_type: '6-row x 5-column table (4 offering types + Total column)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bottom ''cr''-rounded profit figures (25.6 cr / 60.9 cr / 18.9 cr / 44 cr / 149.5 cr) are set in a larger bold weight as a highlighted sub-row within the same table, functioning as a stat callout without breaking out into its own section.'
+  - section_id: sec-yearly-table
+    section_name: 'Yearly cost/sales/cashflow phasing table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'lower-half (full-width)'
+    section_purpose: 'Show the 4-year phasing of construction cost, sales volume, collections and resulting net cashflow.'
+    expected_content_type: 'gold-header table, 5 rows x 4 year-columns (Year-1..Year-4)'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Negative net-cashflow values in Year-1/Year-2 are shown with a leading minus sign in plain black text -- no red/negative color-coding used anywhere in this deck''s financial tables.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip; full-width gold title banner for the consolidated P&L; a unit-economics table (4 offering columns + Total) with a bold cr-totals highlight row; a second gold-header banner "Yearly distribution of costs, sales and cash flow"; and a Year-1..Year-4 phasing table beneath it.'
+  reading_flow: 'Nav strip, title, top table left-to-right per offering column then down to the cr-totals row, second banner, then the yearly phasing table read left to right across the four years.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#A9822E gold title/section banners'
+    - '#D8CBA3 tan header-row tint'
+    - '#FFFFFF white table body background'
+    - '#1A1A1A charcoal numeral and negative-value text'
+  fonts: 'Bold sans-serif gold-banner titles; bold sans-serif column/row headers; regular sans-serif body figures; bold weight reserved for the cr-totals highlight row.'
+  spacing_rhythm: 'Two table blocks stacked with a full-width banner separating them; consistent row height and column alignment within each table.'
+  icon_style: 'None.'
+  chart_treatments: 'n/a -- both zones are native tables, no chart objects or axes.'
+candidate_block_schemas: []
+family_hints:
+  - 'Same gold-banner/tan-header table grammar as p016-p017 -- consistent P&L section family.'
+  - 'No red/green color-coding for negative or positive financial values anywhere in this deck -- a corpus-relevant absence worth noting for token synthesis.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

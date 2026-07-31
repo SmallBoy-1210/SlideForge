@@ -1,0 +1,73 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p004
+source_id: src.prod-analytics-makemytripyoungturks
+page: 4
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: detailed user-journey pain-point analysis across Pre-Booking, Booking, and Post-Booking lifecycle lanes, with red-coded friction stages and green-coded smooth stages. Core diagnostic slide, no argument or recommendation yet. Pass-1 archetype confirmed, no change; several section labels corrected (see quality_flags).'
+sections:
+  - section_id: sec-title
+    section_name: 'Journey pain-point topic label'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'Names the analysis shown without asserting a claim or conclusion'
+    expected_content_type: 'single-line topic headline (''Identifying Pain Points Across the Traveller User Journey'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from key-message-banner: the headline is a descriptive gerund-phrase topic label with no benefit/claim, not a ''so-what'' statement.'
+  - section_id: sec-journey-flow
+    section_name: 'Three-lane journey chevron flow'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'full-width body, 3 stacked horizontal lanes'
+    section_purpose: 'Maps the traveler journey into Pre-Booking/Booking/Post-Booking phases via a sequential chevron flow, color-coded by sentiment'
+    expected_content_type: '3 rows of connected chevron/arrow blocks, each row opening with a circular stage-icon badge on the far left'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-painpoint-annotations
+    section_name: 'Pain-point callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: 'directly beneath each red (pain-point) chevron block'
+    section_purpose: 'Attaches specific friction descriptions and an emotional-state tag to each pain-point stage'
+    expected_content_type: '2-3 short problem statements plus a one-word emotion pill per stage (e.g. ''Disconnected'', ''Frustrated'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-legend
+    section_name: 'Stage-color legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Explains the green/red color coding used across the journey lanes'
+    expected_content_type: '2-line color-swatch + label legend (positive stage / pain-point stage)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top-band: navy title bar; body: 3 horizontal swimlanes stacked top-to-bottom (Pre Booking / Booking / Post Booking), each opening with a circular stage-icon badge on the far left, followed by a left-to-right sequence of arrow/chevron stage blocks color-coded red (pain) or green (smooth), each chevron followed by 1-3 red/gray annotation callouts with an emotion-tag pill; bottom-right: a small color legend'
+  reading_flow: 'top-to-bottom through the 3 lanes, and within each lane left-to-right along the chevron sequence, dropping down briefly to read each stage''s annotation callouts before continuing right'
+  density: dense
+token_readings:
+  dominant_colors: 'navy title bar approx #13234F; red/pink chevron fill for pain stages approx #F4B6C2 with outline approx #D6336C; green chevron fill for positive stages approx #D5E8D4 with outline approx #4C9F4C; light-gray annotation callout boxes approx #EFEFEF; pink pill tags for emotions approx #F2A9C7'
+  fonts: 'bold sans-serif chevron labels; regular sans-serif small annotation text'
+  spacing: 'consistent chevron sizing with small connecting arrows between stages'
+  icon_style: 'circular outline badge icons with simple line-art per journey stage (map/pin, hotel/star, walking figure with suitcase)'
+  chart_treatments: 'none; this is a flow/process diagram rather than a plotted chart'
+candidate_block_schemas:
+  - 'stage-circle + sequential chevron-arrow lane, repeated x3 lanes'
+  - 'pain-point callout stack: gray statement box + colored emotion pill, repeated beneath each chevron'
+  - '2-item swatch legend (square + label)'
+family_hints:
+  - 'red/green chevron color-coding for pain vs. positive stages is a distinctive diagnosis-slide convention in this deck'
+  - 'circular icon badge as journey-lane label recurs wherever a 3-stage Pre/Booking/Post structure appears (p003, p004, p005, p012 all reuse this framing)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: top banner was labeled key-message-banner but the headline is a plain descriptive topic label with no claim — reclassified slide-title'
+  - 'pass1-content-mismatch-corrected: pass-1 ''left-side: implementation-step'' and ''center-detail: risk-mitigation-box'' coarse labels did not match rendered content (the circular stage badges belong to the framework-diagram-zone lane, and the red/gray callouts are annotation-layer, not implementation steps or risk/mitigation boxes) — corrected'
+  - 'candidate-section-archetype-proposed: added candidate:legend-key for the color-swatch legend per current canonical guidance'

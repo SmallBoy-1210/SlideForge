@@ -1,0 +1,111 @@
+observation_id: obs.test6.p002
+source_id: src.test6
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  secondary_archetype: process
+  rationale: Names and pitches the product (Adjusted Premium Plans, Fit4Sure app, two plan variants) with consumer-insight rationale on the left; right two-thirds is a boxes-and-arrows flow explaining how the Premium Score is computed
+sections:
+  - section_id: sec-slide-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Name the proposed product concept before the supporting detail
+    expected_content_type: "Small badge icon + bold navy headline"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Small badge icon precedes the title text"
+      - "Thin horizontal arrow-tipped rule runs from the title to the right edge, terminating near the annex-link"
+  - section_id: sec-annex-tag
+    section_name: Annex Cross-Reference Link
+    section_archetype: "annex-reference-tag"
+    parent_slide_archetype: solution-overview
+    relative_position: top-right corner
+    section_purpose: Point the reader to a related backup/appendix slide for supporting detail
+    expected_content_type: "Short italic underlined red hyperlink-style phrase ('Assessing Target Group')"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Recurs verbatim in position/style on other main-body slides (p003, p004) with different link text each time"
+      - "Does not fit deck-navigation-tab (no multi-item strip, no progress markers) — proposing as its own candidate section archetype; flagged for orchestrator review"
+  - section_id: sec-consumer-insights
+    section_name: Consumer Insights Card
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: left-third (upper)
+    section_purpose: Justify the product's design choices with consumer-preference reasoning
+    expected_content_type: "Red-header card title + 4 icon-led bullet statements"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Dashed navy border, rounded corners"
+      - "Solid red pill header spans the card width"
+      - "Each bullet paired with a small white line-icon on the left"
+  - section_id: sec-two-plans
+    section_name: Two Plans Available Card
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: left-third (lower)
+    section_purpose: State the two purchasable plan variants derived from the concept
+    expected_content_type: "Red-header card title + numbered 2-item list"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Same dashed-border/red-pill-header treatment as sec-consumer-insights"
+      - "Numbered list instead of icon bullets"
+  - section_id: sec-premium-score-claim
+    section_name: Premium Score Claim Banner
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: right two-thirds (top)
+    section_purpose: State the mechanism's core so-what (premium adjusts via a Premium Score) before detailing how
+    expected_content_type: "One to two sentence claim with bolded key terms"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Solid red fill, white text, small icon at left"
+      - "Spans the width of the right-hand zone only, not the full slide"
+  - section_id: sec-mechanism-flow
+    section_name: Premium Score Mechanism Flow
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: center-right
+    section_purpose: Explain how the Premium Score / Premium Value is computed from fitness and medical inputs
+    expected_content_type: "Chain of connected rounded-rectangle process boxes with arrow connectors, ending in a formula box"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "White-fill/navy-border boxes for process steps; navy-fill/white-text boxes for the two intermediate 'ML model will calculate...' outputs"
+      - "Flow branches from one red banner into two parallel input paths, reconverges, and terminates left in the premium formula box"
+      - "Arrows are simple straight connectors, not chevrons"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: icon + navy slide title, arrow-rule, italic red annex-link top-right | left-third: two stacked dashed-border navy cards (Consumer Insights upper, Two Plans Available lower) | right two-thirds: red claim banner at top feeding a boxes-and-arrows mechanism flow that terminates in a formula box"
+  reading_flow: "Top-band title first, then left column top-to-bottom (insights, then plans) in parallel with the right-side flow read top-to-bottom following arrows from the red claim banner down to the premium formula box"
+  density: dense
+token_readings:
+  dominant_colors: ["#16305C (navy)", "#E8262E (red)", "#FFFFFF (white)", "#F2F2F2 (light gray box fill)"]
+  font_tendency: "Sans-serif; bold for headers/keywords, regular weight for body sentences"
+  weight_contrast: "Moderate — bold keywords embedded within regular-weight sentences"
+  spacing_rhythm: "Dashed-border cards with consistent internal padding; diagram boxes tightly packed with uniform arrow gaps"
+  icon_style: "Flat white line-icons on solid red rounded badges, ~16-20px, one per bullet/card header"
+  chart_treatments: "n/a (diagram, not chart)"
+candidate_block_schemas:
+  - "dashed-border-red-header-card: rounded dashed-navy-border box with a solid red pill title bar, holds icon-bullets or numbered lists — reused for Consumer Insights and Two Plans Available"
+  - "process-flow-chain: connected rounded-rectangle boxes with directional arrows, alternating white/navy fill to distinguish input vs. computed-output steps"
+  - "icon-badge-bullet: small white line-icon in a solid red rounded square, paired with one bold-keyword sentence"
+family_hints:
+  - "Red-pill-header dashed-card pattern repeats on p003 (Go to Market strategy cards) — likely a shared block schema across this deck's branded family"
+  - "Annex-cross-reference-tag styling (italic red, top-right) repeats on p003 and p004"
+quality_flags:
+  - "candidate-section-archetype-proposed"

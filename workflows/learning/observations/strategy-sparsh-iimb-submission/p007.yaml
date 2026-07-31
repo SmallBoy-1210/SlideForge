@@ -1,0 +1,135 @@
+observation_id: 'obs.strategy-sparsh-iimb-submission.p007'
+source_id: 'src.strategy-sparsh-iimb-submission'
+page: 7
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.62
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'solution-overview'
+  escalation_reason: 'Pass-1 did not flag this page as a hybrid (0.85, diagnosis only), but render review finds a near-50/50 split much like the flagged p003: the left column (petal problem-statement diagram + ~30 Million stat + 11%-employed donut) and the top-right ''Need for a Therapy'' evidence box are diagnosis, but the bottom-right ''Solution:'' banner plus its 3 solution-component boxes (Awareness, Collaboration, Volunteer-Candidate Mapping) and a ''Reasons it might fail'' risk box occupy roughly the other half of the canvas by area. Adding secondary_archetype and lowering confidence below the 0.70 solid threshold; flagging for orchestrator rather than deciding whether this and p003 reflect a recurring per-topic diagnosis+solution template in this deck.'
+  rationale: 'Problem analysis for therapy follow-up gap: header ''Need for a Therapy and its Importance'' announces theme. Left petal-cluster diagram shows a problem statement, focus areas, and key challenges. Large statistic ''~30 Million'' with a donut chart (11% employed) quantifies the population. Right side lists importance points, then an explicit ''Solution:'' banner introduces 3 solution components and a paired list of reasons the plan might fail.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section chevron strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'Shows the six deck sections as chevron tabs for orientation.'
+    expected_content_type: '6 chevron tab labels, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-petal-diagram'
+    section_name: 'Problem statement / focus areas / key challenges petals'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Groups the therapy-follow-up problem into a problem statement, 2 focus areas, and a key challenge as a 4-petal cluster diagram.'
+    expected_content_type: '4 black petal shapes each with a short text passage, 3 external labels (Problem Statement, Focus Areas, Key Challenges) grouping them'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Only 3 labels cover 4 petals (one petal is unlabeled/shared) — a bespoke non-canonical shape, not a 2x2/pyramid/tree/funnel/flywheel; no parametric block matches.'
+  - section_id: 'sec-stat-population'
+    section_name: 'Overall disabled candidates figure'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-third (lower)'
+    section_purpose: 'States the scale of the affected population in India.'
+    expected_content_type: 'label + oversized numeral (~30 Million)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-employment-donut'
+    section_name: 'Employment-rate donut'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-left'
+    section_purpose: 'Shows that only 11% of the disabled population is employed, with a caption explaining the barriers.'
+    expected_content_type: 'donut/ring chart with centered bold percentage + adjacent explanatory caption'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.stat-ring-badge.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Matches the ''donut with center total callout'' variant already on file for blk.stat-ring-badge.001 — second piece of evidence for that variant.'
+  - section_id: 'sec-need-for-therapy'
+    section_name: 'Need for a Therapy and its Importance'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right'
+    section_purpose: 'Lists the reasons regular therapy and follow-up matter — mental health, caretaker attitude/education, social support, mobility and sensory gains.'
+    expected_content_type: 'banner heading + 6-line bulleted list'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-solution-banner'
+    section_name: 'Solution thesis banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-right'
+    section_purpose: 'States the 3-part solution thesis (parent awareness, local-body collaboration, 3rd-party volunteers) as a single claim sentence spanning the width of the solution zone.'
+    expected_content_type: 'one bold sentence on a navy banner'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Genuine claim sentence (not a bare topic word), correctly key-message-banner rather than slide-title.'
+  - section_id: 'sec-solution-components'
+    section_name: 'Awareness / Collaboration / Volunteer-Mapping components'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-right (2x2 grid, 3 of 4 cells)'
+    section_purpose: 'Details the 3 solution components: parent-awareness campaigns, collaboration with local NGOs/bodies, and volunteer-candidate mapping with incentive structure.'
+    expected_content_type: '3 bordered boxes, bold heading + 3-4 bullets each'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+  - section_id: 'sec-failure-risks'
+    section_name: 'Reasons it might fail'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-right (4th cell of the 2x2 grid)'
+    section_purpose: 'Flags execution risks to the solution (ground-level tracking, volunteer motivation, parent time, volunteer supply, comfort with outsiders) without paired mitigations.'
+    expected_content_type: 'bordered box, 5-6 short risk statements, no mitigation column'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Caveat-only variant of risk-mitigation-box (no paired mitigation text), same as the definition''s explicit allowance.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; left-third: petal diagram over population stat and employment donut; top-right: Need for Therapy evidence box; bottom-right: Solution banner over a 2x2 grid (3 solution-component boxes + 1 risk box)'
+  reading_flow: 'top chevron, then left petal diagram top-to-bottom into the stats beneath it, in parallel top-right evidence box, then down into the solution banner and across its 2x2 grid ending at the risk box'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #1F3864 (dark navy) — banners'
+    - 'approx #000000 with white text — petal shapes'
+    - 'approx #2E75B6 / #9DC3E6 (blue tones) — petal accent circles, donut fill'
+    - 'approx #D9D9D9 (light grey) — Need-for-Therapy and solution-component box fills'
+  fonts:
+    - 'sans-serif throughout'
+    - 'bold white on navy for banners'
+    - 'bold black petal captions; bold colored sub-headers (blue) for the 4 solution/risk boxes'
+    - 'oversized bold numerals for the ~30 Million stat and the 11% donut center'
+  spacing_rhythm: 'left column loosely spaced around the petal cluster; right column densely packed bullet lists'
+  icon_style: 'none — no pictogram icons on this page'
+  chart_treatments: 'single donut/ring chart with a bold centered percentage and side caption — no axis charts'
+candidate_block_schemas:
+  - '4-petal asymmetric cluster diagram (problem/focus/challenge grouping) — bespoke, not matching any existing parametric block.'
+family_hints:
+  - 'Explicit ''Solution:'' claim-sentence banner (key-message-banner) reused as a mid-slide organizing device, same grammar as p005''s tagline banner.'
+quality_flags: ['pass1-content-mismatch-corrected']

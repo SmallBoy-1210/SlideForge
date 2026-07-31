@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "slideforge/section-entry.schema.json",
+  "title": "Section Archetype Entry",
+  "description": "One section entry inside a design spec or observation record (PRD §15 / FR-4A).",
+  "type": "object",
+  "required": [
+    "section_id", "section_name", "section_archetype", "parent_slide_archetype",
+    "relative_position", "section_purpose", "expected_content_type", "visual_priority",
+    "required_or_optional", "repeat_behavior"
+  ],
+  "properties": {
+    "section_id": { "type": "string", "pattern": "^sec-[a-z0-9-]+$", "description": "Unique within the parent spec/record, e.g. sec-key-message" },
+    "section_name": { "type": "string" },
+    "section_archetype": { "type": "string", "pattern": "^(candidate:)?[a-z0-9-]+$", "description": "ID from docs/section-archetype-taxonomy.md, or candidate:<slug>" },
+    "parent_slide_archetype": { "type": "string", "pattern": "^(candidate:)?[a-z0-9-]+$" },
+    "relative_position": { "type": "string", "description": "Grid-zone notation: 'top-band', 'left-third', 'center', 'bottom-strip', 'r1c1', etc." },
+    "section_purpose": { "type": "string" },
+    "expected_content_type": { "type": "string", "description": "e.g. 'headline text', '3-5 stat values', 'bar chart', 'icon + 2-line caption'" },
+    "visual_priority": { "type": "integer", "minimum": 1, "maximum": 5, "description": "1 = dominant focal element, 5 = peripheral" },
+    "linked_block_schema_ids": { "type": "array", "items": { "type": "string", "pattern": "^blk\\.[a-z0-9-]+\\.[0-9]{3}$" } },
+    "required_or_optional": { "type": "string", "enum": ["required", "optional"] },
+    "repeat_behavior": { "type": "string", "enum": ["unique", "repeated-fixed", "repeated-variable"], "description": "repeated-fixed = fixed count (e.g. always 3 columns); repeated-variable = count flexes with content" },
+    "section_specific_rules": { "type": "array", "items": { "type": "string" } }
+  }
+}

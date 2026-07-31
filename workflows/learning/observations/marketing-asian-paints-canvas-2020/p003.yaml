@@ -1,0 +1,95 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p003
+source_id: src.marketing-asian-paints-canvas-2020
+page: 3
+slide_archetype: customer-persona
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Four detailed customer personas (Varun, Priyanka, Disha, Akshay) with photos/avatars, ages, personality traits, and motivations. Below shows customer journey stages through repair/decor needs. Explicit persona-card structure with demographic callouts and behavioral needs, confirmed by render.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Customer Personas title'
+    section_archetype: slide-title
+    parent_slide_archetype: customer-persona
+    relative_position: top-left
+    section_purpose: 'Names the slide''s topic.'
+    expected_content_type: 'Two-tone all-caps title ''CUSTOMER PERSONAS'''
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The second title line (''PERSONAS'') is partially obscured by the overlapping orange persona card beneath it -- a template z-order glitch, not an intentional crop.'
+  - section_id: sec-persona-cards
+    section_name: 'Persona card grid'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: top-half
+    section_purpose: 'Introduces the 4 target-customer personas with demographics, traits, and motivations.'
+    expected_content_type: 'Colored rounded-rect card per persona: circular cartoon avatar + name/age header + 2 bullet traits'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '4 cards in a 2x2 grid, each in a distinct accent color (orange/olive/purple/blue) with no other meaning attached to the color choice.'
+  - section_id: sec-customer-journey
+    section_name: 'Customer journey flow'
+    section_archetype: phase-row
+    parent_slide_archetype: customer-persona
+    relative_position: bottom-half
+    section_purpose: 'Maps the 4-stage journey personas move through, from identifying a need to completing the DIY task.'
+    expected_content_type: '4 numbered stage boxes (Identifying Damage/Getting Inspired -> Solution Hunt -> Stock Up -> DIY) connected by gray chevron arrows, each paired with a callout stat card and a bold ''INSIGHTS:'' caption'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Two parallel entry chevrons on the left (''a) Repair & maintenance'', ''b) Décor'') both feed into stage 1 before the sequence becomes linear.'
+      - 'Each stage after the first carries a numbered circular badge (2, 3, 4) in its top-right corner.'
+  - section_id: sec-touchpoint-note
+    section_name: 'Touch-point aside'
+    section_archetype: insight-card
+    parent_slide_archetype: customer-persona
+    relative_position: right-third
+    section_purpose: 'Flags that Asian Paints has 4 distinct value-add touchpoints across the journey.'
+    expected_content_type: 'Small black-bordered box, 3-line prose'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-manager-quote
+    section_name: 'AP Homes manager quote'
+    section_archetype: quote-block
+    parent_slide_archetype: customer-persona
+    relative_position: right-third
+    section_purpose: 'Adds a verbatim field-research voice to corroborate the journey insights.'
+    expected_content_type: 'Italic quote flanked by large decorative quotation marks, attributed ''- AP homes Manager'''
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-habit-callout
+    section_name: 'Habit-formation callout'
+    section_archetype: insight-card
+    parent_slide_archetype: customer-persona
+    relative_position: bottom-right
+    section_purpose: 'Distills the journey analysis into a single actionable principle.'
+    expected_content_type: 'Green circular badge, short bold phrase (''Break the inertia & create a habit.'')'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top half: a 2x2 grid of colored persona cards (avatar + name/age header + 2 bullets each). Bottom half: a left-to-right customer-journey flow, with two entry chevrons on the far left feeding a 4-stage numbered sequence (red then orange boxes) linked by gray arrows, each stage paired with a white insight card. Far right of the journey: a bordered touchpoint note, an italic attributed quote, and a green circular habit callout stacked vertically.'
+  reading_flow: 'Top-down: persona grid first (loosely left-right, top-bottom), then the journey flow reads left-to-right across the bottom half, ending at the right-column quote/callout stack.'
+  density: dense
+token_readings:
+  dominant_colors: ['#E8792E orange (Varun card)', '#8A7B1E olive/mustard (Priyanka card)', '#5B2A6E purple (Disha card)', '#4A90D9 blue (Akshay card)', '#E94B4B red (journey stage-1 boxes)', '#F2994A orange (journey stages 2-4)', '#1B9E6B green (habit callout)']
+  font_tendencies: 'Sans-serif throughout; bold white all-caps names/stage labels on solid color fills; regular black body/insight text on white.'
+  spacing_rhythm: 'Persona cards are evenly gridded with narrow gutters; the journey flow has looser, uneven spacing, including the overlapping title-text glitch at the top.'
+  icon_style: 'Flat cartoon-illustration avatar portraits (diverse ages/genders) for personas; gray chevron/arrow glyphs and numbered circular badges (1-4) for the journey; large decorative quotation-mark glyphs for the quote block.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Persona card: colored rounded-rect, circular cartoon avatar top-left, bold name+age header, 2 bullet traits -- repeats 4x in 4 accent colors'
+  - 'Numbered journey-stage box (colored rect + numbered badge) paired with an adjacent white insight card and bold ''INSIGHTS:'' label'
+family_hints:
+  - 'Cartoon-illustration avatars (flat, diverse) match a consumer-research aesthetic, distinct from photographic persona treatments in other decks.'
+  - 'Numbered circular badges (1-4) are a sequence-marking device, distinct from p002''s plus/arrow logic connectors.'
+  - 'Recurring title-text-obscured-by-content layering glitch (title partly hidden behind the first card), also seen on p005 and p008 -- likely a shared template issue rather than a deliberate design choice.'
+quality_flags: []

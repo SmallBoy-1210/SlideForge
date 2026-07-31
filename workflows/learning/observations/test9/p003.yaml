@@ -1,0 +1,76 @@
+observation_id: obs.test9.p003
+source_id: src.test9
+page: 3
+slide_archetype: process
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  secondary_archetype: solution-overview
+  rationale: '"Customer decision making journey" walks a labeled step sequence (home screen, landing page, recommendations, gifting) through app mockups with arrows; it also serves to showcase the proposed feature.'
+sections:
+  - section_id: sec-slide-title
+    section_name: Customer decision making journey title
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: Names the mechanism being explained (the E-Wardrobe customer decision journey through the app).
+    expected_content_type: short title phrase
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain black centered/left title text (no purple pill here); pink \"Category: Fashion and accessories\" tag attaches at the left; thin orange rule spans below."
+  - section_id: sec-app-flow-top
+    section_name: App-flow mockups, row 1 (discovery)
+    section_archetype: product-mockup
+    parent_slide_archetype: process
+    relative_position: center-upper
+    section_purpose: Walks the entry sequence of the E-Wardrobe feature (home screen entry point, landing page, on-scroll state, product recommendations) via real phone-screen mockups.
+    expected_content_type: phone-frame UI screenshot with status bar chrome, connected by pink arrows
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "~4 phone mockups left-to-right, each capped by a purple vertical stage-label tab (HOME SCREEN, LANDING PAGE, ON SCROLL, PRODUCT RECOMMENDATION); red dashed circle annotation highlights the entry icon on the first screen."
+  - section_id: sec-app-flow-bottom
+    section_name: App-flow mockups, row 2 (personalization branches)
+    section_archetype: product-mockup
+    parent_slide_archetype: process
+    relative_position: center-lower
+    section_purpose: Shows the downstream branches of the journey (size recommendation, gifting, personalized product/occasion recommendations) that follow from row 1.
+    expected_content_type: phone-frame UI screenshot with status bar chrome, connected by pink arrows
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "~5 phone mockups, each capped by a purple vertical stage-label tab (SIZE RECOMMENDATION, GIFTING, PRODUCT RECOMMENDATION, SIZE RECOMMENDATION, OCCASION RECOMMENDATION); a vertical dotted divider separates a branch reached via the \"OR\" entry path from the main flow; small italic captions sit beneath several screens."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >
+    top-band: plain title + category tag. Center is entirely occupied by two
+    horizontal rows of phone-frame mockups (~4 top, ~5 bottom) linked by pink
+    arrows and capped with purple vertical stage-label tabs; no side columns.
+  reading_flow: "title -> row 1 left-to-right (home screen through product recommendation) -> drops into row 2, read left-to-right across its two branches (size/gifting path and product/occasion path)."
+  density: moderate
+token_readings:
+  dominant_colors:
+    - hex: "#5B2C8C"
+      name: deep purple (vertical stage-label tabs, arrows between screens)
+    - hex: "#EC1279"
+      name: myntra pink (category tag, in-app UI accents)
+    - hex: "#FFFFFF"
+      name: white canvas and phone-screen backgrounds
+    - hex: "#1A1A1A"
+      name: near-black title/caption text
+  font_tendencies: "Sans-serif; plain (non-pill) black title distinct from other pages in the deck; small italic captions under mockups; bold uppercase white text on the purple stage tabs."
+  spacing_rhythm: "Evenly spaced phone frames in two clean rows; purple tabs act as consistent vertical rhythm markers between/above each screen."
+  icon_style: "Real in-app UI iconography reproduced inside the mockups (search, wishlist, cart, nav icons); no standalone decorative icon set on this slide."
+  chart_treatments: "No charts; flow is communicated purely through arrow-connected screenshots."
+candidate_block_schemas:
+  - "Phone-frame UI mockup block: device silhouette + status bar chrome + app screenshot, used as the atomic repeatable unit."
+  - "Purple vertical stage-label tab positioned above/beside a mockup, naming the flow stage it represents."
+  - "Pink horizontal arrow connector chaining sequential mockups into a flow."
+family_hints:
+  - "Screen-flow template reused on pp3, 5, 7: rows of phone mockups chained by pink arrows with purple vertical stage labels — same block, different feature content."
+  - "Only slide in the deck so far with a plain (non-pill) black title, suggesting a 'walkthrough' sub-family distinct from the pitch/execution pill-banner sub-family."
+quality_flags: []

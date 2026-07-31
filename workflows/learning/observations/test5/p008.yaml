@@ -1,0 +1,93 @@
+observation_id: obs.test5.p008
+source_id: src.test5
+page: 8
+slide_archetype: recommendation
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  rationale: 'Scenario 1 detailed results with hub-customer demand satisfaction (37.2%), detailed cost breakdown (81.4 Cr total via multi-ring pie chart), capacity analysis, and mill-converter mapping; supports chosen scenario with concrete metrics and cost structure; visually verified: key-message-banner at top, left-third shows demand satisfaction pie chart (stat-cluster), center shows detailed cost breakdown pie chart (chart-zone), right-third lists detailed cost component breakdown (evidence-block)'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: Orients the audience within the deck flow, highlighting "Scenario Analysis" as the active section.
+    expected_content_type: 6-tab horizontal strip; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-hubs-customers-flow
+    section_name: Hubs-to-customers demand share
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: left-top
+    section_purpose: Quantifies the share of demand Hubs satisfy directly and its transport cost.
+    expected_content_type: Small donut chart (37.2%) + a bolded cost callout line
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-network-leg-costs
+    section_name: Network leg cost notes
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: left-column (below hubs-customers)
+    section_purpose: Documents cost and behavior notes for the Hubs-Hubs, Converter-Hubs, and WHs-Customers legs.
+    expected_content_type: 3 stacked labeled text blocks, each with a bolded cost figure and short explanation
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-capacity-cost-breakdown
+    section_name: Scenario 1 total cost breakdown
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: center
+    section_purpose: Shows the full cost composition (fixed/variable capacity + all transportation legs) for Scenario 1.
+    expected_content_type: Multi-ring donut chart with a center total-cost label (81.4 crores)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-mills-converters-table
+    section_name: Mill capacity utilization table
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: right-top
+    section_purpose: Details how mill production capacity feeds the converter network under this scenario.
+    expected_content_type: 9-row data table (Mill / Capacity Used / 13-month Capacity) + 2 bullets
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-hubs-wh-flow
+    section_name: Hubs-to-WH movement note
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: right-bottom
+    section_purpose: Notes which hubs move goods onward to WHs and the associated cost.
+    expected_content_type: Short text block with a bolded cost/percentage figure
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip | left column: hubs-customers donut + 3 leg-cost notes | center: total-cost donut chart | right column: mill capacity table + hubs-to-WH note'
+  reading_flow: 'nav strip, then left column top-to-bottom, then center donut, then right column top-to-bottom'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0176B magenta pill header ("Scenario 1 - Results")'
+    - '#12235A navy blue dominant donut-chart ring color'
+    - '#8E1B48 maroon fixed-cost donut segment'
+    - '#F2A900 gold accent in the mill capacity table header'
+  font_family_body: 'plain sans-serif; bold spans for cost/percentage figures'
+  font_family_display: 'bold sans-serif pill header, consistent with other pages'
+  weight_contrast: 'high — bold figures scattered throughout dense body text'
+  spacing_rhythm: 'three-column dense grid with thin blue arrow rules separating column groups; no dashed pill-quadrant motif on this page'
+  icon_style: 'rupee-symbol glyphs prefix cost callouts; no illustrative icons'
+  chart_treatment: 'two multi-ring donut charts (small demand-share + large total-cost); flat data table with alternating row shading'
+candidate_block_schemas:
+  - 'Multi-ring donut with center total-cost label (recurs pp2,6,8,9,11)'
+  - 'Alternating-row data table (Mill / Capacity Used / 13-month Capacity) with header shading'
+  - 'Rupee-symbol-prefixed bold cost callout line'
+family_hints:
+  - 'Drops the pill-header/dashed-arrow quadrant motif seen on pp2-3/6-7 in favor of a plain 3-column results layout — a denser "results/appendix-like" sub-treatment within the same pink-border/nav-tab chassis'
+quality_flags: []

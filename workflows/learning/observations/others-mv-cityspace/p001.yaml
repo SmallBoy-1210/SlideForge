@@ -1,0 +1,86 @@
+observation_id: 'obs.others-mv-cityspace.p001'
+source_id: 'src.others-mv-cityspace'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.93
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'team-intro'
+  rationale: 'Title slide with competition name (CITYSCAPE, LUCKNOW DEVELOPMENT CHALLENGE), hero cityscape illustration. Also features team introduction (three team member names and photos at bottom), satisfying both title and team-intro purposes. Primary purpose is deck opener.'
+sections:
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor and institute logo strip'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-band (both corners)'
+    section_purpose: 'Identify the hosting/sponsoring organizations (MV entity, Lucknow Development Authority ''presents'' credit, IIM Lucknow)'
+    expected_content_type: '3 institutional logos/crests'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Left corner: MV crest logo'
+      - 'Center-top, small: Lucknow Development Authority ''presents'' wordmark'
+      - 'Right corner: IIM Lucknow globe crest'
+  - section_id: 'sec-hero-title'
+    section_name: 'CITYSCAPE hero title graphic'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center (upper two-thirds)'
+    section_purpose: 'Announce the competition/deck name as an illustrated 3D wordmark over a city skyline'
+    expected_content_type: 'stylized 3D building-block title art plus a subtitle caption'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Title rendered as a 3D isometric building/signage illustration rather than typeset text'
+      - 'Subtitle ''LUCKNOW DEVELOPMENT CHALLENGE'' set in a dark navy footer strip beneath the 3D art'
+      - 'Faint oversized ghosted ''CITYSCAPE'' wordmark repeats behind the skyline silhouette as a texture layer'
+  - section_id: 'sec-hero-skyline'
+    section_name: 'Decorative skyline silhouette'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'center (background layer)'
+    section_purpose: 'Establish an urban/city theme behind the title art'
+    expected_content_type: 'flat skyline silhouette illustration with clouds'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-credits'
+    section_name: 'Team name and member headshots'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-band'
+    section_purpose: 'Introduce the presenting team by name, institute affiliation, and headshot'
+    expected_content_type: '3 circular headshot photos each with a first-name caption, under a 2-line team/institute heading'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Team name ''Team Supernova Squad'' and ''IIM Lucknow'' set as two centered heading lines above the row'
+      - 'Photos are circular-cropped headshots, evenly spaced, first names only as captions'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top: sky-blue-to-teal gradient banner spanning full width with logos in both corners and the 3D CITYSCAPE title art centered; a dark navy footer strip beneath it carries the ''LUCKNOW DEVELOPMENT CHALLENGE'' subtitle; the bottom ~40% of the canvas is a dark purple-to-violet gradient field holding the team-name heading and a centered row of 3 circular headshots'
+  reading_flow: 'Center hero art first (largest, most saturated), then down to the team-name heading and headshot row at the bottom'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#BEE3EE (pale sky blue, top gradient start)'
+    - '#1B3A4B (deep teal, top gradient end)'
+    - '#3A1352 (deep purple, bottom gradient start)'
+    - '#120A24 (near-black violet, bottom gradient end / canvas edge)'
+    - '#FFFFFF (title/caption text)'
+  font_tendencies: 'Rounded bold sans-serif for the team-name heading and headshot captions (captions italicized); the main title itself is illustrated 3D lettering, not a live font'
+  spacing_rhythm: 'Symmetric, centered composition; generous even margins around the 3-headshot row'
+  icon_style: 'Photographic circular headshots plus one 3D-rendered isometric city illustration; institutional logos are full-color crest/emblem marks'
+  chart_treatments: 'None on this slide'
+candidate_block_schemas:
+  - '3D isometric hero title illustration with skyline silhouette backdrop (title-slide-only asset)'
+  - 'Circular headshot + first-name caption, repeated in a centered row (persona-card)'
+family_hints:
+  - 'Two-tone vertical canvas split: light gradient hero band over dark gradient credits band'
+  - 'Purple/violet established as the deck accent color even on the title slide'
+  - 'Institutional crest logos flank the hero art rather than sitting in a single strip'
+quality_flags:
+  - 'hybrid-confirmed: title (deck opener) primary with team-intro secondary — pass-1 call verified against render, no change'

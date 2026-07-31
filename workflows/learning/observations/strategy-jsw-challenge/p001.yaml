@@ -1,0 +1,123 @@
+observation_id: obs.strategy-jsw-challenge.p001
+source_id: src.strategy-jsw-challenge
+page: 1
+slide_archetype: research-methodology
+classification:
+  confidence: 0.74
+  classified_by: sonnet-pass2
+  secondary_archetype: process
+  rationale: 'Pass-1 called this a title slide (0.78) with research-methodology as secondary
+    — reversed. The render shows a dense, fully-argued analytical canvas (very-dense body
+    filling ~85% of the canvas with a 3-stage framework, nested segmentation diagram, and
+    four supporting research tables), not a sparse deck-opener; the logo, deck/case name,
+    and team-credentials box are compressed into a header strip while the body carries the
+    real content. That body is centered on how the team gathered and weighted evidence to
+    answer ''Question 1'' (explicit Secondary Research / Primary Research columns, exploratory
+    research, stratified random sampling, consumer and distributor surveys), which is the
+    defining signal of research-methodology. The vertical 3-step red chevron rail (Identifying
+    segments -> identifying drivers -> evolution of drivers) is a real process/mechanism
+    signal too, kept as secondary_archetype rather than discarded.'
+  escalation_reason: 'Confidence lands just below the 0.70 hybrid-escalation line only in
+    spirit, not number (0.74 >= 0.70), but the primary/secondary split is close enough (roughly
+    55/45) that the orchestrator should confirm research-methodology over process is the right
+    call before this record feeds synthesis — flagging for review rather than deciding
+    unilaterally.'
+sections:
+- section_id: sec-logo-strip
+  section_name: 'JSW Steel logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: research-methodology
+  relative_position: top-left
+  section_purpose: 'Brand the submission with the client/case-sponsor identity.'
+  expected_content_type: 'single company logo image'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Single logo only in this deck — no second/sponsor mark, so blk.dual-logo-header.001 anatomy (two logos, opposite corners) is not a match; withheld rather than forced.'
+- section_id: sec-slide-title
+  section_name: 'Case title and team name'
+  section_archetype: slide-title
+  parent_slide_archetype: research-methodology
+  relative_position: top-left
+  section_purpose: 'Identify the competition/case ("THE JSW CHALLENGE") and the submitting team ("Team Solaris").'
+  expected_content_type: 'kicker line + subtitle text'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-team-attribution
+  section_name: 'Team Information box'
+  section_archetype: candidate:team-info-table
+  parent_slide_archetype: research-methodology
+  relative_position: top-right
+  section_purpose: 'List team member names and MBA credentials for the submission.'
+  expected_content_type: '3-row, 2-column bordered table: name + degree/institution'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'No portraits present, so this is text-only team attribution rather than persona-card; proposed as candidate:team-info-table because the tabular name+degree layout does not match the freer team-attribution prose signal in the taxonomy closely enough to be certain — flagging for orchestrator review rather than asserting the canonical label.'
+- section_id: sec-framework-diagram
+  section_name: 'Question 1 segmentation framework'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: research-methodology
+  relative_position: center-top
+  section_purpose: 'Lay out the nested approach used to identify and understand product/market segments for Question 1.'
+  expected_content_type: 'red header chip ("Question 1") + concentric/nested-square segmentation diagram with 6 labeled criteria + secondary/primary research summary box + product- and market-segment lists'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - 'The "Question 1" red band functions as a section-header-chip labeling this framework zone, not as its own key-message-banner — it is a topic label, not a claim sentence, so it stays attached here per the decorative-element rule.'
+  - 'The nested/concentric-square segmentation diagram (6 criteria rings) does not match any of the five parametric diagram blocks (not a funnel, pyramid, 2x2, issue tree, or flywheel) — recorded only as a candidate_block_schema, not linked.'
+- section_id: sec-evidence-drivers
+  section_name: 'Determining drivers and degree of effect'
+  section_archetype: evidence-block
+  parent_slide_archetype: research-methodology
+  relative_position: center
+  section_purpose: 'Show the supply-side/demand-side secondary research and primary research methods used to identify and weight consumer-preference drivers.'
+  expected_content_type: 'bordered comparison table: Secondary Research vs Primary Research columns, each with Supply/Demand Side rows'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-evolution-drivers
+  section_name: 'Evolution of drivers'
+  section_archetype: evidence-block
+  parent_slide_archetype: research-methodology
+  relative_position: bottom
+  section_purpose: 'Explain how underlying drivers change over short vs. long term and list the factors expected to affect them.'
+  expected_content_type: 'arrow diagram (short-term/long-term) feeding a 6-item factors table'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: logo + case/team title | top-right: team-information table | full-width red divider band ("Question 1") | body (3 stacked rows, left rail of red vertical step-chevrons shared across all rows): row1 = nested segmentation diagram + product/market segment boxes, row2 = secondary/primary research driver table, row3 = short/long-term arrow + factors-affecting-drivers table | thin navy frame border around entire canvas'
+  reading_flow: 'top-left logo/title -> top-right team info -> left red step-rail read top-to-bottom (3 stages) with each stage''s supporting detail read left-to-right'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#ED1C24 (JSW red — chevron rail, header chip, accent bands)'
+  - '#FBDADA (light pink tint fills for body panels)'
+  - '#1B3A6B (navy outer frame border)'
+  - '#FFFFFF (background/panel fill)'
+  - '#000000 (body text, thin box rules)'
+  font_tendencies: 'Sans-serif throughout (Arial/Calibri-class); bold for headings and labels, regular weight for supporting text; no serif use observed.'
+  spacing_rhythm: 'Very tight — thin-ruled boxes packed edge-to-edge with minimal internal padding; almost no unused canvas space, consistent with very-dense case-submission pages.'
+  icon_style: 'No icon glyphs used; nested diagram relies on labeled leader lines and bracket connectors instead of pictograms.'
+  chart_treatments: 'No charts present — all quantitative/structural content is carried by tables and the nested-square framework diagram, not axis-based charts.'
+candidate_block_schemas:
+- 'Concentric/nested-square segmentation diagram: 5-6 shrinking square rings with leader-line labels bracketed on the right (Geographical location, Income levels, Purpose, Seasonal considerations, Preferences and tastes, Frequency of use) — no existing block schema matches this shape.'
+- 'Vertical 3-stage step-chevron rail: red arrow-shaped blocks stacked top-to-bottom on the left edge, each labeling one framework stage and spanning the full row height next to that stage''s supporting detail — distinct from the horizontal blk.chevron-nav-strip.001 (deck-level top nav); no vertical equivalent exists yet in the library.'
+- 'Bordered team-information table: header label + N rows of name/credential pairs in a plain-ruled box, no photos or icons.'
+family_hints:
+- 'JSW red + navy + light-pink-tint palette with thin black box rules reads as a corporate/client-branded case-submission family distinct from the university-branded decks (crimson/purple chip families) seen elsewhere in the corpus.'
+- 'All-caps deck/case name paired with a lighter subtitle team name in the header is the same title-zone grammar as other case-competition openers, even though here it sits beside dense body content rather than on its own sparse page.'
+quality_flags:
+- 'pass1-content-mismatch-corrected'
+- 'sections-uncertain'

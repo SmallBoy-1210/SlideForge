@@ -1,0 +1,111 @@
+observation_id: obs.strategy-tatasteel.p004
+source_id: src.strategy-tatasteel
+page: 4
+slide_archetype: market-sizing
+classification:
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified (disagreement with pass-1''s secondary): render shows demand quantification throughout — India EV production/registrations, steel content per vehicle, material-mix shift stats, and two full scenario chains (Conservative/Aggressive) each with Assumption -> 2030 Result -> Probability. No competitor mapping, positioning grid, feature table, or named-rival comparison appears anywhere on the slide, so pass-1''s competitive-landscape secondary does not hold — dropped. This is single-archetype market-sizing with an unusually rich assumption/scenario apparatus (matches the taxonomy''s assumption-note (O) typical section directly).'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress across the 6 named sections.'
+    expected_content_type: '6-segment chevron strip, 1 active'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Active segment is the 4th (''Use-Case Mapping''), but the slide''s actual content (EV production stats, material-mix shift, scenario projections) reads as market-sizing/India-EV-landscape material, not use-case mapping — a nav-highlight/content mismatch in the source deck itself, flagged for orchestrator awareness rather than corrected (we record what the render shows).'
+  - section_id: sec-india-ev-production
+    section_name: 'Annual EV production/registrations (India)'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-two-thirds (upper)'
+    section_purpose: 'Quantify India''s EV production/registration volumes and per-vehicle steel content.'
+    expected_content_type: 'icon + stat pairs (unit counts, kg, %) plus a supporting paragraph'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Each stat is paired with a denotative icon (car, scooter, welder figure) — matches blk.icon-label-list.001''s icon+short-label anatomy, here used for stats rather than plain categories.'
+  - section_id: sec-material-mix-flow
+    section_name: 'How EVs change material mix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'center-third'
+    section_purpose: 'Trace the causal chain from BEV adoption to aluminium displacement of steel.'
+    expected_content_type: 'vertical icon+caption chain (3 steps) + supporting evidence bullets'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vertical variant of the icon+label chain (car -> aluminium ore -> component icon), each with its own caption — consistent link to blk.icon-label-list.001.'
+  - section_id: sec-scenario-projections
+    section_name: 'Scenario projections to 2030 (Conservative / Aggressive)'
+    section_archetype: assumption-note
+    parent_slide_archetype: market-sizing
+    relative_position: 'right-third + bottom-strip'
+    section_purpose: 'State explicit assumptions behind two named scenarios and their projected steel-mass displacement outcomes with probability.'
+    expected_content_type: 'Assumption bullets -> 2030 Result stat -> Probability label, chained by arrows, x2 scenarios'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '2 fixed scenario chains (Conservative vertical, Aggressive horizontal at the bottom) — same Assumption->Result->Probability grammar in both orientations.'
+      - 'No existing corpus block matches this assumption->result->probability arrow chain; recorded as a candidate_block_schema below.'
+  - section_id: sec-global-bev-context
+    section_name: 'Global BEV context'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-two-thirds (lower)'
+    section_purpose: 'Contextualize India figures against global EV stock/growth and imply non-trivial steel displacement globally.'
+    expected_content_type: 'icon + 2 stats, arrow-chained to 2 implication statements'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-sources
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite team analysis and official SIAM/PIB figures.'
+    expected_content_type: 'small plain-text source label'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+quality_flags: ['pass1-content-mismatch-corrected']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Chevron nav top. Below, 3 vertical bands on a solid lavender background: left/center-left = India EV production stats + material-mix flow + global BEV context (stacked); center-right = ''How EVs change material mix''; far-right = ''Scenario projections to 2030'' (Conservative). Bottom full-width band = ''Aggressive'' scenario chain. Thin source line at the very bottom. A diagonal rule crosses the lower-right, visually separating the scenario panel from the bottom band.'
+  reading_flow: 'Nav -> top-left production stats -> rightward to material-mix flow -> scenario panel (Conservative, top-to-bottom) -> down to Global BEV row -> bottom Aggressive scenario chain (left-to-right) -> sources.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#A855D8 (solid lavender-purple full-slide background)'
+    - '#5B2C8C (darker purple header bars/arrows)'
+    - '#FFFFFF (dashed-box fills, text)'
+    - '#3D1152 (dark purple bold-stat text)'
+  fonts: 'Bold sans-serif for headline stats and section headers; regular sans for body/assumption bullets; consistent with p002/p003.'
+  spacing_rhythm: 'Dashed-border sub-boxes nested inside solid-color panels; big block arrows as connectors between stat/assumption stages.'
+  icon_style: 'White silhouette icons on the lavender field (car, scooter, welder, EV-plug car, ore cart, battery cells) — denotative, each paired with a caption.'
+  chart_treatments: 'No charts — pure stat/text panels and arrow-chain diagrams.'
+candidate_block_schemas:
+  - 'Assumption -> 2030 Result -> Probability vertical/horizontal arrow chain, used twice (once per named scenario) — no existing corpus block_id matches this scenario-chain grammar.'
+  - 'Icon+stat sequential chain connected by large block arrows (not tapering trapezoids) for cause-effect narratives.'
+family_hints:
+  - 'Full-bleed solid lavender background (distinct from the white-panel-on-purple-header treatment of p002/p003) — same deck, different sub-family register for this scenario-heavy slide.'
+  - 'Nav-tab active state does not match slide content topic — a deck-authoring inconsistency, not a render/extraction artifact; flagged for orchestrator awareness.'

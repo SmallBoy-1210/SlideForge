@@ -1,0 +1,104 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p009
+source_id: src.finance-bikajifoods-stockpitch
+page: 9
+slide_archetype: risk-mitigation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: '"Investment Risks" slide with a risk matrix on the left (likelihood vs. impact grid), business risks with severity indicators, competition/macro risks, and detailed risk narrative. Clear risk-assessment structure with risk cells mapped to numbered risk cards. Archetype is risk-mitigation despite the lack of explicit paired mitigation statements, matching the taxonomy''s broadened definition covering caveat/challenge lists without mitigation.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title and editorial subhead'
+    section_archetype: slide-title
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide topic and state its editorial angle in one italic line.'
+    expected_content_type: 'bold header ("Investment Risks") plus italic subhead sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'top-right'
+    section_purpose: 'Carry the company brand mark on every content slide for identity reinforcement.'
+    expected_content_type: 'single oval brand logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-risk-matrix
+    section_name: 'Probability-impact risk matrix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'left-column, top'
+    section_purpose: 'Plot every identified risk on a probability-by-impact grid to communicate relative severity at a glance.'
+    expected_content_type: '3x5 colored grid with risk-code labels (BR1, BR2, BR3, CR1, CR2, MR1) placed in their severity cells'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-risk-summary-legend
+    section_name: 'Risk category legend'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'left-column, bottom'
+    section_purpose: 'Define what each risk code stands for, grouped by risk category.'
+    expected_content_type: 'categorized list (Business, Competition, Macroeconomic, Valuation) with a code and short label per risk'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-business-risk-panel
+    section_name: 'Business risk cards'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'center-column'
+    section_purpose: 'Detail each business risk with supporting data and narrative explanation.'
+    expected_content_type: '3 numbered risk cards (BR1 crude-oil price chart, BR2 segmental revenue-forecast chart, BR3 general-trade dependency donut), each paired with an explanatory paragraph'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each card uses a circular red numbered badge (BR1/BR2/BR3) as its identifier, matching the codes in the risk matrix and legend.'
+  - section_id: sec-competition-macro-risk-panel
+    section_name: 'Competition and macro risk cards'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'right-column'
+    section_purpose: 'Detail each competition and macroeconomic risk with supporting data and narrative explanation.'
+    expected_content_type: '3 numbered risk cards (CR1 competitor-share pie, CR2 industry-attractiveness/competitive-strength 3x3 matrix, MR1 healthy-snacking market bar chart), each paired with an explanatory paragraph'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each card uses a circular red numbered badge (CR1/CR2/MR1) as its identifier, matching the codes in the risk matrix and legend.'
+      - 'CR2''s matrix is itself a small framework diagram (3x3 build/invest grid) nested inside a risk card.'
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orient the reader within the deck''s 6-part structure and show the current page number.'
+    expected_content_type: 'row of 6 section labels with the current one filled gold, plus a page number at the right edge'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: title left, logo right / left column: risk matrix over risk-summary legend / center column: 3 stacked numbered business-risk cards / right column: 3 stacked numbered competition/macro-risk cards / bottom deck-navigation strip'
+  reading_flow: 'title first, then left column top-to-bottom (matrix, then legend), then center column top-to-bottom through BR1-BR3, then right column top-to-bottom through CR1/CR2/MR1, ending on the nav strip'
+  density: very-dense
+token_readings:
+  dominant_colors: 'gold #D4A017 (banner headers, active nav tab), risk-matrix cell colors ranging dark red (highest severity) through medium-red, peach, yellow, orange, to light green (lowest severity), red circular risk-code badges, white background'
+  fonts: 'bold gold-on-white or white-on-gold banner headers; bold red risk-code labels inside numbered badges; regular sans narrative paragraphs with bold red emphasis spans'
+  spacing_rhythm: 'risk matrix cells are square and evenly gridded; risk cards are separated by thin dashed horizontal rules within each column'
+  icon_style: 'circular numbered badges (BR1, BR2, BR3, CR1, CR2, MR1) in solid red with white text, used as the primary organizing icon device on this slide'
+  chart_treatments: 'small-multiple mix within risk cards: a line chart, a stacked-bar forecast, a donut, a pie, a 3x3 colored matrix, and a bar chart, each sized to fit its card rather than standardized'
+candidate_block_schemas:
+  - 'numbered-risk-card: circular red code badge + small chart/diagram + explanatory paragraph, repeated 3x per column, 6x total'
+  - 'probability-impact-matrix: NxM colored severity grid with risk codes placed in cells'
+  - 'risk-code-legend: categorized list mapping each risk code to its category and short label'
+family_hints:
+  - 'circular numbered badge device (BR1 etc.) is a distinctive identifier pattern not seen on other slides in this batch - likely specific to risk-mitigation slides'
+  - 'this is the only slide where chart types vary card-to-card rather than following one consistent chart template, since each card visualizes a different kind of risk evidence'
+  - 'gold banner headers here match the tabular/quantitative gold-banner convention noted on p006/p007'
+quality_flags: []

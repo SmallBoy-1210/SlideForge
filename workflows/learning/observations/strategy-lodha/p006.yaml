@@ -1,0 +1,89 @@
+observation_id: obs.strategy-lodha.p006
+source_id: src.strategy-lodha
+page: 6
+slide_archetype: customer-persona
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.9
+  rationale: 'Target Customer Profiling slide with four distinct customer personas:
+    Affluent Individuals & Families (HNWIs/UHNWIs), Young Professionals & Entrepreneurs,
+    Investors (NRIs/local), Retirees. Each persona includes demographics, motivations,
+    and profile icons. Includes location-based segmentation (South Mumbai, Eastern
+    Suburbs, Non-Local, Outskirts, Navi Mumbai) and product-type segmentation (Second
+    Homes, Luxury Villas, Mid-range Vilaments, Plots/Land). Render-verified by Sonnet
+    pass-2: no disagreement, though personas use flat icon illustrations, not photos.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with CUSTOMER STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-personas
+    section_name: 'Target Customer Profiling (4 personas)'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band (2x2 grid)'
+    section_purpose: 'Profile each of the four target buyer segments by motivation and demographic.'
+    expected_content_type: 'flat-icon avatar + persona name + 2-3 sentence description, x4'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Personas use flat vector-icon avatars rather than photographs -- distinct from the photo-based persona treatment on p1''s team-intro row.'
+  - section_id: sec-segmentation-flow
+    section_name: 'Customer Segmentation (by location)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-left half'
+    section_purpose: 'Map named buyer-origin locations to the product types they are most interested in.'
+    expected_content_type: '5 source labels -> 4 destination labels via dashed many-to-many connector lines'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same dashed many-to-many flow grammar as p4''s Customer Presence diagram -- likely a recurring deck-specific device.'
+  - section_id: sec-segmentation-product
+    section_name: 'Customer Segmentation (by product type)'
+    section_archetype: evidence-block
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-right half'
+    section_purpose: 'Describe each product type (Second Homes, Luxury Villas, Mid-range Villaments, Plots/Land) and why buyers choose it.'
+    expected_content_type: '4 rows, each a product photo + label + 1-sentence description'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-footnote
+    section_name: 'Assumptions footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'State the comparability assumption used for the Manor reference location.'
+    expected_content_type: 'one-line italic/bold assumption note'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip, then a bold gold Target Customer Profiling header bar. Below it, a 2x2 grid of persona blocks (icon + name + description) alternating left/right columns. Bottom half splits into two vertical-label side-bars: left "Buyers are coming from which city?" feeding a 5-to-4 dashed flow diagram into product types; right "What are buyers interested in?" with 4 product-type rows (image + label + description). Footnote at the very bottom.'
+  reading_flow: 'Header -> top persona grid (left-to-right, top-to-bottom) -> bottom flow diagram left-to-right into the product-type descriptions.'
+  density: dense
+token_readings:
+  dominant_colors: ['#A9822E gold header bar and vertical rail labels', '#1A1A1A charcoal text', '#2E3A6E navy dashed flow line', '#E8A33D orange dashed flow line', '#3FA66B green dashed flow line']
+  fonts: 'Bold sans-serif for persona names and header bar; regular sans-serif for descriptions.'
+  spacing_rhythm: 'Even 2x2 persona grid up top; two vertical gray label rails bracket the bottom flow diagram.'
+  icon_style: 'Flat full-color vector illustrations (person + accessory props) for each persona -- consistent icon family across all 4.'
+  chart_treatments: 'Dashed many-to-many flow lines, color-coded per source (not a bar/line/pie chart).'
+candidate_block_schemas:
+  - 'Second occurrence (with p4) of the dashed many-to-many flow diagram -- growing evidence for a candidate new block.'
+family_hints:
+  - 'Flat-icon persona avatars (not photos) match the icon style used for Target Segments on p12 -- likely the same icon set/family.'
+quality_flags: []

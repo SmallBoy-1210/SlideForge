@@ -1,0 +1,87 @@
+observation_id: obs.strategy-tatasteel.p002
+source_id: src.strategy-tatasteel
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: research-methodology
+  rationale: 'Genuine hybrid, resolved rather than escalated (primary >= 0.70 with secondary recorded per rubric). Right panel (''Key Insights & Synthesis'') states 4 numbered analytical findings about market dynamics with so-what captions — this is situational analysis/issue exploration, i.e. diagnosis. Left panel (''Primary Research N=12'') is pure methodology evidence: named, credentialed interviewees grouped by stakeholder category with org logos. Changed secondary from pass-1''s problem-framing to research-methodology: this slide does not restate/reframe the case problem (no context echo) — it documents who was interviewed and what they said, which is the taxonomy''s explicit research-methodology signal (survey/interview n-sizes, framework of approach), a closer fit than problem-framing.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress across 6 named sections with the current one highlighted.'
+    expected_content_type: '6-segment chevron strip, 1 active'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '6 fixed segments (''Primary Research & Insights'', ''Market & Tech Dynamics'', ''India''s EV Landscape'', ''Use-Case Mapping'', ''Business Model Innovation'', ''Financials''); active segment (1st) shown in lighter lavender tint vs. solid purple for the rest — matches blk.chevron-nav-strip.001''s active-highlight rule exactly.'
+  - section_id: sec-primary-research
+    section_name: 'Primary Research (N=12) evidence panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half'
+    section_purpose: 'Ground the analysis in named, credentialed primary-research interviews grouped by stakeholder type.'
+    expected_content_type: 'header + 3 category groups (Academia / Corporate Research / Corporate Operations), each with headshot + name + org logo + 2-3 bullet findings'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - '5 interviewee mini-profiles across 3 category groups; each includes a circular headshot, name + affiliation, an org/university logo, and 2-3 bulleted findings — a persona-card variant repurposed as sourced evidence rather than team introduction.'
+      - 'Vertical rotated purple rail labels (''Academia'', ''Corporate Research'', ''Corporate Operations'') group the profiles — matches blk.section-header-chip.001''s ''vertical color rails with rotated caps labels'' variant.'
+  - section_id: sec-key-insights
+    section_name: 'Key Insights & Synthesis'
+    section_archetype: insight-card
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-half'
+    section_purpose: 'Synthesize the research into 4 numbered analytical takeaways with a so-what sentence each.'
+    expected_content_type: 'numbered header bar + icon-arrow pictogram sequence + 1-2 line takeaway sentence, x4'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Each card: numbered solid-purple header chip + claim, a 3-icon/2-arrow pictogram row, and a supporting sentence beneath — matches blk.insight-card.001''s ''header chip + icon + body lines'' anatomy.'
+      - 'Considered blk.icon-label-list.001 for the icon-arrow rows but rejected: icons here have no individual text labels (a single caption covers the whole 3-icon sequence as a visual metaphor for a transition), whereas icon-label-list requires an icon+label pair per item.'
+  - section_id: sec-sources
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite the external market-research and consulting reports underlying the slide.'
+    expected_content_type: 'small hyperlinked source labels'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+quality_flags: ['pass1-content-mismatch-corrected']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width chevron nav strip at top. Below, two roughly equal vertical panels separated by a thin rule: left = ''Primary Research (N=12)'' evidence panel with 3 category-labeled sub-groups; right = ''Key Insights & Synthesis'' with 4 stacked numbered insight rows. Thin source footnote across the very bottom.'
+  reading_flow: 'Nav strip -> left panel top-to-bottom (Academia -> Corporate Research -> Corporate Operations) -> right panel top-to-bottom (insights 1-4) -> footnote.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (deep purple panel headers/rails)'
+    - '#9B59D0 (lighter lavender active-nav tint)'
+    - '#FFFFFF (panel background)'
+    - '#2E1A47 (darkest purple, numbered chips)'
+  fonts: 'Bold sans-serif for headers/chip labels, regular sans body text; interviewee names bolded inline within bullet text.'
+  spacing_rhythm: 'Dashed-border boxes with consistent internal padding around each research category and each insight row; thin solid dividers between stacked interviewee entries.'
+  icon_style: 'Flat solid-purple pictogram icons (robot arm, factory, flask, handshake) used as a conceptual visual-metaphor sequence rather than per-item labels.'
+  chart_treatments: 'None — no charts, only pictogram sequences.'
+candidate_block_schemas:
+  - 'Interviewee mini-profile: circular headshot + name/affiliation + org logo + bullet findings, grouped under a rotated vertical category rail label.'
+  - 'Icon-arrow metaphor row: 3 pictograms connected by 2 arrow glyphs, captioned by one sentence below (not per-icon labels).'
+family_hints:
+  - 'Deep purple + white palette with dashed-border cards and solid numbered chips — consistent with the section-header-chip / insight-card corpus grammar, distinct family accent (purple vs. other decks'' navy/crimson/gold).'
+  - 'Vertical rotated rail labels for category grouping reinforce the blk.section-header-chip.001 ''vertical color rails'' variant link above.'

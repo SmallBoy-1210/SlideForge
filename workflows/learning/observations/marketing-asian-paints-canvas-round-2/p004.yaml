@@ -1,0 +1,64 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p004'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 4
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.72
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'process'
+  rationale: 'Confirmed pass-1''s customer-persona call but lowered confidence and added a secondary_archetype because this is a genuine hybrid: the top ~60% of the slide is a 4-stage x 2-channel (offline/digital) customer-journey matrix (a process/mechanism artifact), while the bottom ~35% is 4 fully named, photographed persona cards (Varun, Priyanka, Tanya, Akshay) with ages, traits, and decision-making styles — a clean, canonical customer-persona signal. The slide title (''Customer Journeys — Offline and Digital'') actually points at the journey-matrix as primary per the title/key-message tie-break rule, but no existing slide archetype cleanly covers a channel x moment journey-map, so customer-persona (matching the strongest canonical signal present) is kept as primary with process recorded as secondary for the journey-matrix content.'
+sections:
+  - section_id: 'sec-title-banner'
+    section_name: 'Customer Journeys title banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Identifies the slide topic as offline and digital customer journeys.'
+    expected_content_type: 'banner headline text'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-journey-matrix'
+    section_name: 'Offline/digital journey-stage matrix'
+    section_archetype: 'candidate:journey-stage-matrix'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'upper-band, full-width, 2 rows x 4 columns'
+    section_purpose: 'Maps customer behaviors at each purchase-decision moment (need ideas, evaluate fit, assess value, buy) separately for the offline and digital channels.'
+    expected_content_type: '2x4 grid of cells, each with 1-3 short bullets and an icon'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Flagged as a new candidate section archetype (candidate:journey-stage-matrix) for orchestrator review — no existing archetype covers a channel-by-moment customer-journey grid; closest neighbors (comparison-criterion-row, timeline-band) are both a poor structural fit.'
+      - 'Rows = channel (offline/digital); columns = sequential decision moments; do not confuse with comparison-criterion-row (options vs criteria), which this is not.'
+  - section_id: 'sec-persona-cards'
+    section_name: 'Customer persona card grid'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-band, 2x2 grid'
+    section_purpose: 'Profiles 4 representative customer segments with demographics and decision-making style to ground the journey matrix in real personas.'
+    expected_content_type: 'circular photo avatar, bold name and age, 3 trait bullets with the last one bolded as a decision-style label'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each card uses a distinct accent color band (orange, gold, purple, blue) per persona — a strong recurring block for family clustering.'
+layout:
+  canvas_aspect: '16:9 widescreen (~1.78:1)'
+  zone_map: 'top: orange full-width banner title; below banner: header row of 5 columns (''Moments'' label + 4 stage headers); body: 2x4 grid (rows = Offline/Digital Journey, orange label cells on the left; columns = stage content, gray-fill cells with icon + bullet text); bottom: 4 persona cards in a 2x2 grid, each a distinct colored band with avatar, name/age, and 3 trait bullets'
+  reading_flow: 'banner title, left-to-right across the 4 stage headers, down each column reading offline then digital row, then to the persona-card grid top-left to bottom-right'
+  density: 'very-dense'
+token_readings:
+  dominant_colors: 'orange banner/header (approx #F5A623); light gray content cells (approx #E6E6E6); persona bands in orange, gold/olive, deep purple, and blue; white persona-card text; black body text'
+  fonts: 'sans-serif throughout; bold header labels; regular body cell text; bold name and bolded decision-style phrase in persona cards'
+  spacing_rhythm: 'tight, uniform grid cells; consistent icon-left/text-right micro-layout inside matrix cells; persona cards use generous internal padding by comparison'
+  icon_style: 'flat, colorful clipart-style icons per journey-stage cell (storefront, salesperson, armchair, star rating, thumbs-up, price tag, delivery truck, scale, return box, handshake, mobile payment) — visibly mixed stock-icon sourcing, inconsistent line weights'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - '2-row x 4-column journey-stage matrix cell (icon + short bullet, gray fill) — repeatable block'
+  - 'colored-band persona card: photo avatar + name/age + 3 bullets with a bolded trait, repeated 4x'
+family_hints:
+  - 'Gray-fill data-table cells contrasted against orange header bands is a distinct table treatment worth its own block schema.'
+  - 'Per-persona accent color-coding (each persona a different color) suggests the persona-card block schema should carry a ''color slot'' parameter rather than a fixed palette.'
+quality_flags:
+  - 'candidate-section-archetype-proposed:journey-stage-matrix'

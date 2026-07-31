@@ -1,0 +1,155 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p003
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 3
+slide_archetype: problem-framing
+classification:
+  confidence: 0.55
+  classified_by: sonnet-pass2
+  secondary_archetype: research-methodology
+  rationale: 'Disagree with pass-1''s solution-overview call after checking the render against the deck-navigation chevron: this page sits under the "Industry & Product" stage (same highlighted tab as p002), one stage before "Pain Points" and two before "Proposed Solutions" - so it cannot be pitching a team solution yet. Content is entirely situational/background: "About WinZo" company stats, an explainer of WinZo''s existing World War gameplay mechanic, a "Primary Research" methodology + findings section (interview + focus-group insights, several already phrased as pain points), an existing-UX/UI feature walkthrough, and an existing rewards-structure explainer. This is context-setting about the current product, matching problem-framing (''situational data without diagnosis''), with research-methodology as a strong secondary given the explicit methodology framing and n-counts. No claim is made that any of this is the team''s proposed idea.'
+  escalation_reason: 'Genuine hybrid at low confidence (0.55, below the 0.70 usable threshold) with a primary-archetype disagreement against pass-1 (solution-overview to problem-framing) - flagging for orchestrator per escalation ladder rather than deciding the taxonomy question unilaterally.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding across 7 stages; same "Industry & Product" tab highlighted as p002, confirming this slide precedes Pain Points/Proposed Solutions'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-about-winzo-stats
+    section_name: 'About WinZo stat cards'
+    section_archetype: stat-cluster
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-left'
+    section_purpose: 'Establish WinZo''s scale (users, revenue, valuation) as background before discussing its product and research'
+    expected_content_type: 'app icon + 3 stat cards, each oversized numeral + icon'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Rejected blk.stat-ring-badge.001: cards are solid rectangular orange fills with numeral above icon, no ring/circle outline, same non-match reasoning as p002'
+  - section_id: sec-gameplay-mechanism
+    section_name: 'World War gameplay mechanism list'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'mid-left'
+    section_purpose: 'Document how the existing World War game mode works as background fact, not proposed design'
+    expected_content_type: '3x2 grid of icon + heading + 1-line description'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-research-label
+    section_name: 'Primary Research zone banner'
+    section_archetype: slide-title
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-center-right'
+    section_purpose: 'Label the research zone as a topic heading, not a claim'
+    expected_content_type: 'short topic phrase on a solid purple banner'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - '"Primary Research" is a plain topic label, not a complete claim sentence, so it is tagged slide-title rather than key-message-banner per taxonomy guidance'
+  - section_id: sec-research-existing-users
+    section_name: 'Existing-user interview findings'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'center-left-of-research-zone'
+    section_purpose: 'Report methodology and findings from an interview with an existing user (YouTuber)'
+    expected_content_type: 'header chip + prose paragraph + "Key Insights" subheading + 3 short insight chips + named source attribution'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rejected blk.insight-card.001 for the insight chips: each is a single 1-4 word fragment with no heading+body-line composition and no visible border, unlike the block''s required 2-5 fragment body - not forced'
+      - 'Channel name + subscriber count reads as an inline cited source (research-methodology signal), similar in function to source-footnote-strip but positioned inline rather than at the page edge'
+  - section_id: sec-research-focus-group
+    section_name: 'Focus-group discussion findings'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'center-right-of-research-zone'
+    section_purpose: 'Report methodology and findings from a focus-group session with newly acquired users'
+    expected_content_type: 'header chip + prose paragraph + "Key Insights" subheading + 6 short insight chips (2x3 grid) + session photo'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rejected blk.insight-card.001, same reasoning as sec-research-existing-users'
+  - section_id: sec-uiux-keymessage
+    section_name: 'UX/UI engagement claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-left-band'
+    section_purpose: 'State the single takeaway that fast-paced short matches drive engagement, framing the mockup evidence beneath it'
+    expected_content_type: 'one bold complete-sentence claim'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This is a genuine claim sentence ("Fast-paced short duration matches drive user engagement"), correctly distinct from the plain topic labels elsewhere on this slide'
+  - section_id: sec-product-mockups
+    section_name: 'App screen evidence row'
+    section_archetype: product-mockup
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-left, spanning ~two-thirds width'
+    section_purpose: 'Show existing app screens as evidence for the UX/UI claim above'
+    expected_content_type: '5 phone-frame UI screenshots with a bold caption sentence beneath each'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Callouts are proximity-based captions below each frame rather than pointer-line annotations, consistent with the test7 variant of this block'
+  - section_id: sec-rewards-label
+    section_name: 'Rewards/Incentives Structure banner'
+    section_archetype: slide-title
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-right'
+    section_purpose: 'Label the rewards zone as a topic heading, not a claim'
+    expected_content_type: 'short bold topic phrase, no chip fill'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-rewards-structure
+    section_name: 'Rewards structure explainer'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-right'
+    section_purpose: 'Document the existing rewards mechanics (team-based earnings, daily spin bonus) as background product facts'
+    expected_content_type: '2 subheading + paragraph pairs, each with a small reward-badge image'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav (shared with p002); upper-left: About WinZo stats; mid-left: gameplay mechanism icon grid; upper-right ~55% width: Primary Research zone split into two evidence columns with a session photo; bottom strip split into UX/UI claim + 5-screen mockup row (left ~2/3) and Rewards/Incentives explainer (right ~1/3)'
+  reading_flow: 'top nav, then left column top-to-bottom (stats -> gameplay mechanics), in parallel with right column (Primary Research two-panel findings), then bottom band left-to-right (UX claim + mockups, then rewards structure)'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#e8a565 orange stat-card fill', '#5c2d91 purple Primary Research banner', '#1a1a1a and #c9a227 black/gold research sub-headers', '#efe6f7 lavender insight chips (same hue family as p002)']
+  background_treatment: 'white canvas, structural color blocking via header chips and card fills, thin dashed vertical dividers separating the four quadrant zones'
+  font_tendencies: 'bold sans-serif for all headers and chip labels; bold black for stat numerals and the UX claim sentence; regular sans body text for prose and gameplay descriptions'
+  spacing_rhythm: 'very tight, minimal margins, dashed rule lines used as zone separators instead of whitespace'
+  icon_style: 'flat black line-icons for the gameplay-mechanism grid (handshake, fee ticket, branching arrows, org chart, team-select cursors, speedometer) - a different icon register from p002''s colorful duotone stat icons, worth watching across the deck for family consistency'
+  chart_treatments: 'none on this page - all quantitative content is card numerals or in-app screenshot data, not standalone charts'
+candidate_block_schemas:
+  - 'single-phrase lavender insight chip (1-4 words, no heading/body structure) used for both research-findings panels - a lighter-weight cousin of blk.insight-card.001, not yet a distinct named block'
+family_hints:
+  - 'two distinct icon styles present in one deck (colorful duotone in p002 stats vs. flat black line-icons here) - flag for family clustering to see which is the dominant treatment'
+  - 'chevron nav strip confirmed recurring verbatim from p002, strengthening blk.chevron-nav-strip.001 evidence'
+quality_flags:
+  - 'hybrid-escalate-to-orchestrator'
+  - 'pass1-content-mismatch-corrected'

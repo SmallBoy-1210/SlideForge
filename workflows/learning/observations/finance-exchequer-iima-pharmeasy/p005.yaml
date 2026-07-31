@@ -1,0 +1,92 @@
+observation_id: obs.finance-exchequer-iima-pharmeasy.p005
+source_id: src.finance-exchequer-iima-pharmeasy
+page: 5
+slide_archetype: comparison
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: '''Competition & Substitutes'' slide comparing retail vs e-pharmacy chains and competitive landscape. Top section shows comparison of retail and e-pharmacy models on multiple criteria (profit margins, drug quality, inventory, documentation, challenges). Bottom section shows competitive landscape grid with 6 e-pharmacy players (TATA 1mg, Apollo, Medlife, Netmeds, PharmEasy, MedPlus) and detailed metrics table. Clear comparison archetype with both model comparison and competitor benchmarking.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-stage analysis nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: comparison
+    relative_position: 'top-band'
+    section_purpose: 'Marks progress to the final ''Competition & Substitutes'' stage of the deck''s evaluation flow.'
+    expected_content_type: 'five chevron labels, fifth (last) tab active'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-slide-title
+    section_name: 'Slide banner title'
+    section_archetype: slide-title
+    parent_slide_archetype: comparison
+    relative_position: 'sub-header band, full-width'
+    section_purpose: 'Names this slide''s specific comparison within the broader Competition & Substitutes stage.'
+    expected_content_type: 'full-width solid-red banner: ''Retail Vs. E-Pharmacy Chains'''
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-model-comparison
+    section_name: 'Retail vs E-Pharma criterion matrix'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: 'upper-half, full-width'
+    section_purpose: 'Contrasts the retail and e-pharmacy business models across five operational criteria.'
+    expected_content_type: '2-row (Retail / E-Pharma) x 5-column (Profit Margins, Counterfeit/Poor Quality Drugs, Inventory Management, Documentation/Tracking, Challenges) table of short descriptive cells'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Row labels (RETAIL, E-PHARMA) sit rotated at the left margin; dashed borders separate the 5 criterion columns.'
+  - section_id: sec-competitor-criterion-labels
+    section_name: 'Competitor metric row labels'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: 'lower-half, left column'
+    section_purpose: 'Names the five benchmarking metrics applied to every competitor below.'
+    expected_content_type: '5 stacked row labels: Year of Inception, Holding Company, # of Physical Stores, City Presence, Revenue in 2021 (INR cr)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A ''Competitive Landscape'' label box in a dashed border anchors the top of this column, aligned with the competitor logo row.'
+  - section_id: sec-competitor-columns
+    section_name: 'Per-competitor metrics column'
+    section_archetype: option-column
+    parent_slide_archetype: comparison
+    relative_position: 'lower-half, center-to-right, spanning 6 columns'
+    section_purpose: 'Benchmarks each e-pharmacy competitor side-by-side on the same five metrics.'
+    expected_content_type: 'brand-colored logo tile + name label, then 5 stacked red-filled metric-value cells'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed count of 6 columns: TATA 1mg, Apollo Pharmacy, Medlife, Netmeds, PharmEasy, MedPlus.'
+      - 'Logo tiles use each brand''s own color (salmon, navy, orange, teal, teal-green, dark red) - the deck''s only multi-hue moment.'
+      - 'Missing data shown as a dash (''-'') rather than left blank, e.g. store counts for online-only players.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav chevrons (last tab active); sub-header: full-width red ''Retail Vs. E-Pharmacy Chains'' banner; upper-half: 2-row x 5-column Retail/E-Pharma criterion table with dashed cell borders; lower-half: ''Competitive Landscape'' label + 6 brand-colored logo tiles with a 5-row metrics table beneath'
+  reading_flow: 'Top nav, then banner, then the upper comparison table left-to-right per criterion, then the lower competitor table left-to-right per company and top-to-bottom per metric.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#ED1C33 (red banner, dark-red metric-value cells)'
+    - '#000000 (labels)'
+    - 'brand-specific logo-tile colors: salmon, navy, orange, teal, teal-green, dark red'
+  fonts: 'Sans-serif; bold black row/column labels; bold white numerals set inside red-filled metric cells; regular weight for descriptive comparison-cell text.'
+  spacing: 'Clean uniform grid alignment; consistent column widths and cell padding across both tables.'
+  icon_style: 'No icons used on this slide - a departure from the icon-heavy treatment of pp2-4, relying purely on color-coded logos and tabular text.'
+  chart_treatment: 'None; purely tabular data, no charts.'
+candidate_block_schemas:
+  - '2-option criterion comparison table (Retail vs E-Pharma) with dashed cell borders.'
+  - 'Brand-color logo tile + name label used as a competitor column header (repeats x6).'
+  - 'Red-filled metric-value cell with bold white text (repeats across competitor columns x5 rows).'
+family_hints:
+  - 'Reuses p2''s option-column/criterion-row matrix pattern for competitor benchmarking - a strong recurring structural block across this deck.'
+  - 'Brand-colored logo tiles introduce the deck''s only multi-hue palette moment amid an otherwise red/black/white system.'
+  - 'Dashed thin borders remain the consistent cell-separator motif across pp2, 4 and 5.'
+quality_flags:
+  - 'dense'

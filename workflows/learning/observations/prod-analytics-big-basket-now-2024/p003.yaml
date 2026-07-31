@@ -1,0 +1,117 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p003
+source_id: src.prod-analytics-big-basket-now-2024
+page: 3
+slide_archetype: customer-persona
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: diagnosis
+  rationale: 'Hybrid slide: primary purpose is customer-persona introduction (four
+    detailed personas with demographics, characteristics). Secondary element is diagnosis
+    via customer journey mapping showing five scenarios and associated pain points.
+    Persona cards are the dominant visual and communicative focus. Render-verified:
+    the four persona cards occupy the widest single band and the prioritized persona
+    (Pranav) is emphasized with a red box, confirming persona introduction as primary;
+    the journey/pain-point zone below is real diagnosis content (named issues per
+    scenario) rather than decoration, supporting the secondary archetype and the
+    sub-0.70-adjacent confidence.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'User Personas'
+  section_archetype: slide-title
+  parent_slide_archetype: customer-persona
+  relative_position: 'top-band, centered'
+  section_purpose: 'Names the slide topic.'
+  expected_content_type: 'short topic headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Small bb now logo badge sits top-left corner; decorative, attached to this title zone rather than forming its own section.'
+- section_id: sec-persona-cards
+  section_name: 'Four named user personas'
+  section_archetype: persona-card
+  parent_slide_archetype: customer-persona
+  relative_position: 'upper band, four-across'
+  section_purpose: 'Introduces four target-user segments with age/occupation/marital-status and bulleted behavioral characteristics.'
+  expected_content_type: 'flat-illustration circular avatar + name + 3-5 attribute lines + 3-5 characteristic bullets, per persona'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'One persona (Pranav) is boxed in a red rectangle to mark it as the prioritized/focus persona driving the rest of the slide.'
+  - 'Avatar art style is a flat, multi-color line illustration inside a circular badge, themed to the persona''s lifestyle (books/devices for the student, briefcase/laptop for the professional, etc.).'
+- section_id: sec-prioritization-rationale
+  section_name: 'Reasons to prioritize band'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: customer-persona
+  relative_position: 'thin full-width band beneath the persona row'
+  section_purpose: 'Gives three short reasons the boxed persona (Pranav) should be prioritized.'
+  expected_content_type: 'icon + one-line reason, 3 instances in a row, with a left-hand tab label'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 labeled this framework-diagram-zone; on render inspection there is no diagram/geometry here, just three icon+text reason callouts in a row.'
+  - 'One of the three reasons embeds a market-size statistic ("12.76 million customers"), so this band also carries light evidence alongside pure rationale.'
+- section_id: sec-customer-journey
+  section_name: 'Five customer-journey scenarios'
+  section_archetype: implementation-step
+  parent_slide_archetype: customer-persona
+  relative_position: 'lower-left, roughly 70% width'
+  section_purpose: 'Walks through five pain-point scenarios as five-step chevron flows, one scenario per row.'
+  expected_content_type: 'scenario heading (with issue tag) + 5-step chevron sequence describing the user''s actions'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Each scenario heading names the underlying issue in colored parenthetical text (e.g. "Listing issue"), which is echoed in the paired pain-point column to its right.'
+- section_id: sec-pain-points
+  section_name: 'Pain points per scenario'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: customer-persona
+  relative_position: 'lower-right column, roughly 30% width'
+  section_purpose: 'Lists the specific pain points surfaced by each journey scenario, with no paired mitigation on this slide.'
+  expected_content_type: 'bulleted list of 2-3 pain points, one block per scenario row'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Mitigation-less variant of risk-mitigation-box: bullets describe caveats/pain points only, with no proposed fix shown on this slide.'
+- section_id: sec-annex-tag
+  section_name: 'Appendix cross-reference footnote'
+  section_archetype: annex-reference-tag
+  parent_slide_archetype: customer-persona
+  relative_position: 'bottom-left corner'
+  section_purpose: 'Points the reader to backup market-sizing detail held in the appendix.'
+  expected_content_type: 'single small italic line: "* See appendix for detailed market sizing"'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Not captured in the pass-1 coarse section list; added during Sonnet render extraction.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: '3-band vertical stack: top persona row (4 across), thin reasons-to-prioritize band, then a 2-column lower zone (customer-journey table left ~70%, pain-points column right ~30%).'
+  reading_flow: 'Title, then left-to-right across the four persona cards (eye drawn first to the red-boxed Pranav card), then the reasons band, then top-to-bottom down the five journey rows (each read left-to-right through its chevron flow) with the paired pain-point bullets read to the right of each row.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#2F5233 dark-green headline/body text'
+  - '#8DAE52 olive-green chevron/band fill'
+  - '#C0392B red highlight border (prioritized persona)'
+  - '#F5F6F1 near-white background'
+  font_tendencies: 'Same bold rounded sans for headings; smaller regular-weight sans for bullet body text throughout the dense lower half.'
+  spacing_rhythm: 'Persona row is evenly spaced in 4 equal columns; journey rows are tightly stacked with minimal vertical gap given the density of content.'
+  icon_style: 'Multi-color flat line-illustration avatars for personas; small flat icons (target, network, bar-chart) in the reasons band.'
+  chart_treatments: 'None — chevron flows and box outlines carry the sequencing instead of charts.'
+candidate_block_schemas:
+- 'Persona card: circular multi-color line-illustration avatar + name/demographic header + bullet list.'
+- 'Chevron-arrow flow of 5 sequential step boxes describing a journey.'
+- 'Red-bordered callout box used to flag a single "focus" item within a repeated set (reused for the scored rows on p005).'
+family_hints:
+- 'Red rectangle border = deck-wide convention for "this is the one to focus on" (recurs on p005''s scoring table).'
+- 'Chevron/arrow step flows recur across the deck (p003 journeys, p008 implementation phases) — likely a shared block family across process-like sections.'
+quality_flags:
+- 'hybrid-slide'
+- 'pass1-content-mismatch-corrected'

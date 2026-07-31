@@ -1,0 +1,141 @@
+observation_id: obs.finance-exchequer-iima-pharmeasy.p003
+source_id: src.finance-exchequer-iima-pharmeasy
+page: 3
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  secondary_archetype: solution-overview
+  rationale: '''Investment Decision'' section clearly states PharmEasy as company picked for investment. Rationale paragraph explains why (e-pharmacy sector growth 3X). Super-App Overview shows product mockup. Major Acquisitions lists strategic transactions. Primary purpose is recommendation (choice of investment). Secondary solution-overview describes the platform and strategy.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-stage analysis nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band'
+    section_purpose: 'Marks progress to the ''Selection Rationale'' stage of the deck''s evaluation flow.'
+    expected_content_type: 'five chevron labels, second tab active'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-recommendation-panel
+    section_name: 'Investment Decision statement'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'left-top'
+    section_purpose: 'States the chosen investment target as the slide''s core decision.'
+    expected_content_type: 'boxed statement: ''Company Picked for Investment - PharmEasy'' with company logo, gray banner treatment'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-supporting-rationale
+    section_name: 'Investment rationale text'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-middle'
+    section_purpose: 'Explains why PharmEasy was chosen over the alternative evaluated in the SWOT (Wellness Forever).'
+    expected_content_type: 'prose paragraph plus a 3-point bulleted comparison list, with bold/italic red emphasis phrases'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-framework-diagram
+    section_name: 'Factors influencing investment choice'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-bottom'
+    section_purpose: 'Encodes the four converging rationale factors (Industry, Growth Potential, Application, Brand) as a funnel feeding one concluding box.'
+    expected_content_type: 'four labeled red trapezoid/arrow shapes plus one destination text box'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-assumption-note
+    section_name: 'Brand-licensing clarifier'
+    section_archetype: assumption-note
+    parent_slide_archetype: recommendation
+    relative_position: 'left-bottom corner'
+    section_purpose: 'Clarifies the corporate/licensing structure behind the PharmEasy brand so the numbers above are read correctly.'
+    expected_content_type: 'small icon + 2-3 line explanatory caption'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-product-mockup
+    section_name: 'Super-App Overview screens'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: 'center-top'
+    section_purpose: 'Shows the breadth of the PharmEasy app''s feature set as evidence for the solution-overview secondary purpose.'
+    expected_content_type: '3 phone-frame screenshots (Online Pharmacy, Chronic Patient Health Plans, eDiagnostics) each with an adjacent 3-4 line feature callout list'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed count of 3 phone frames, each annotated by a short bullet list rather than pointer-line callouts.'
+  - section_id: sec-evidence-acquisitions
+    section_name: 'Major Acquisitions list'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right-top'
+    section_purpose: 'Backs the investment rationale with a factual M&A history showing consolidation and scale.'
+    expected_content_type: 'checkmarked list of 4 acquisitions, each with bold company name + year + rationale phrase'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-stat-cluster
+    section_name: 'Current Statistics'
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-band, left-to-center'
+    section_purpose: 'Quantifies PharmEasy''s current scale to support the investment case.'
+    expected_content_type: '5 icon + bold-number + caption units (GMV, revenue, active pharmacies, e-consultations, digital prescriptions)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed count of 5 stats, each with a distinct black line icon (trend line, rupee symbol, pharmacy building, consult-bubble, clipboard).'
+  - section_id: sec-insight-callout
+    section_name: 'Unicorn/funding highlight'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-band, right-of-center'
+    section_purpose: 'Calls out a single standout fact (unicorn status, funding round and valuation) as validation of the investment.'
+    expected_content_type: 'italic bold statement inside a pink dashed-border box, preceded by a short ''Fullstack presence'' supporting sentence'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-evidence-customer-sat
+    section_name: 'Customer Satisfaction box'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Provides retention/loyalty data points reinforcing the quality of the investment target''s customer base.'
+    expected_content_type: 'boxed heading + 3 checkmarked stat-backed bullets'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav chevrons; three top panels each under a red capsule header - left: Investment Decision (recommendation + rationale + framework diagram + assumption note), center: Super-App Overview (3 phone mockups), right: Major Acquisitions (checklist); bottom band: Current Statistics (5 stat units) spanning left-center, with a Fullstack/unicorn callout and Customer Satisfaction box occupying the bottom-right'
+  reading_flow: 'Top nav, then the three top panels read left-to-right and top-to-bottom within each, then the bottom statistics band left-to-right, finishing on the bottom-right callouts.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#ED1C33 (red capsule headers, bold emphasis text)'
+    - '#000000 (body text)'
+    - '#F4B8B0 (pink dashed-border highlight box)'
+  fonts: 'Sans-serif; bold red capsule headers; bold red or italic phrases used inline within body paragraphs for emphasis; large bold red numerals for stats.'
+  spacing: 'Panels packed edge-to-edge with thin rounded black borders; internal padding tight given the density.'
+  icon_style: 'Monochrome black line icons paired with each stat and acquisition bullet (trend line, rupee, pharmacy building, consult bubble, clipboard, checkmark) - consistent with the p2 icon language.'
+  chart_treatment: 'No charts; icons and numerals only. Phone mockups show internal app UI, not charts.'
+candidate_block_schemas:
+  - 'Red-capsule-header rounded-rectangle panel used to segment the slide into named sub-panels (recurs across analysis slides).'
+  - 'Icon + bold-number + caption stat unit (repeats in stat-cluster rows).'
+  - 'Phone-frame mockup with adjacent bullet callout list.'
+  - 'Checkmarked bullet with bold keyword + gray descriptive text.'
+  - 'Dashed-border highlight box for a single standout fact.'
+family_hints:
+  - 'Recurring red-capsule-header panel chrome used to segment dense slides - same device likely appears on pp4-5.'
+  - 'Consistent red/black/white palette with red bold used for inline emphasis words within body text.'
+  - 'Line-icon + stat pairing style matches p2''s SWOT icon language, suggesting one shared icon system across the deck.'
+quality_flags:
+  - 'dense'

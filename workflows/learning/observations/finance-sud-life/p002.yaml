@@ -1,0 +1,120 @@
+observation_id: 'obs.finance-sud-life.p002'
+source_id: 'src.finance-sud-life'
+page: 2
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'research-methodology'
+  rationale: 'Confirmed on render (no disagreement). Headline is a repositioning claim ("Repositioning You Matter: Solving fragmentation...") naming the product before detail — solution-overview''s core signal. Body is dominated by primary-research quotes/stats and secondary competitive/global-benchmark evidence, which is why research-methodology remains recorded as secondary_archetype; the customer-segmentation matrix and current-to-future value-proposition panel (with phone mockup) at the bottom keep the slide anchored to the repositioning idea rather than to research methodology alone. Confidence and both archetypes retained from pass-1.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Repositioning headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band'
+    section_purpose: 'State the slide''s single takeaway — repositioning "You Matter" beyond step-counts toward real insurance value'
+    expected_content_type: 'two-line bold red claim sentence, small SUD Life logo top-right'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-primary-research'
+    section_name: 'Primary research column'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Ground the repositioning in first-hand customer voice and survey statistics'
+    expected_content_type: '3 icon + verbatim-quote bubbles (urban professional, semi-urban parent, Tier-2 SME employee) stacked above 3 circled-percentage stat callouts (52%/58%/62%) with lead sentences'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Quotes and stats share one red-headed "PRIMARY RESEARCH" column but are visually distinct sub-blocks (speech-bubble quotes vs. circled-numeral stats)'
+  - section_id: 'sec-local-competitive-analysis'
+    section_name: 'Local competitive analysis'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center (upper-middle)'
+    section_purpose: 'Show gaps in existing Indian insurer wellness offerings that the repositioning addresses'
+    expected_content_type: '3 boxed competitor rows (Aditya Birla Health, ICICI Lombard, HDFC ERGO) each with bolded name + description, plus a dashed-border gap-summary callout beneath'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-global-benchmarking'
+    section_name: 'Global benchmarking evidence'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Show international precedents (Discovery Vitality, AIA Vitality, Ping An Good Doctor) that validate the wellness-super-app direction'
+    expected_content_type: '3 boxed benchmark rows with bolded company name + description, plus a dashed-border insight callout beneath'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-device-adoption-chart'
+    section_name: 'Health tracking device/app adoption chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-third (mid, beneath global benchmarking)'
+    section_purpose: 'Quantify which wearable/tracking categories dominate today, informing which signals Bloom Index should ingest'
+    expected_content_type: 'small color-coded donut/ring chart (smartwatches/fitness bands/chest straps/smart clothing) with a 4-line supporting stat list'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-context-insight-pair'
+    section_name: 'Regulatory and trust context callouts'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center (mid-band, full-width row)'
+    section_purpose: 'Add two contextual tailwinds (regulation, consumer trust) that support the repositioning'
+    expected_content_type: '2 icon + heading + short-paragraph cards ("Regulatory tailwind (IRDAI)", "Trust Is The Hinge")'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-customer-segmentation'
+    section_name: 'Customer segmentation matrix'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-left'
+    section_purpose: 'Segment customers by health-awareness x insurance-awareness to prioritize which persona the repositioning should target first'
+    expected_content_type: '2x2 quadrant grid, each cell a "Want + Tap" playbook, with P1/P2 priority labels and connecting arrows between quadrants'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-value-prop-evolution'
+    section_name: 'Value proposition evolution panel'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-right'
+    section_purpose: 'Show the before/after transformation of how "You Matter" is perceived, from reactive step-tracker to preventive family ecosystem'
+    expected_content_type: '"Current Perception" bullet list -> arrow -> "Future Perception" italic statement, with an embedded phone-app screenshot and a small Reactive-to-Preventive icon pair beneath'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: red key-message headline + small logo | upper band, 3-col: primary research (left-third) | local competitive analysis (center) | global benchmarking + device-adoption donut (right-third) | mid-band, full-width: 2 regulatory/trust insight cards | bottom-band, 2-col: customer segmentation 2x2 matrix (left) | value-proposition evolution panel with phone mockup (right)'
+  reading_flow: 'headline -> primary research column -> local then global secondary research -> regulatory/trust insight pair -> customer segmentation matrix -> value proposition evolution'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C0392B', name: 'dark red', usage: 'section header bars, key-message headline text, quote-bubble and stat-circle outlines' }
+    - { hex: '#E8846B', name: 'lighter salmon', usage: 'sub-header bars ("LOCAL COMPETITIVE ANALYSIS", "GLOBAL BENCHMARKING") and dashed insight-callout borders' }
+    - { hex: '#D9E4F5', name: 'pale blue', usage: 'competitor and benchmark info-box fills' }
+    - { hex: '#1B2A4A', name: 'navy', usage: 'segmentation-matrix borders, P1/P2 labels, body text' }
+    - { hex: '#F4C7B8', name: 'pale peach', usage: 'alternating customer-segmentation quadrant fills' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'high — bold red headline vs. very small (~8-9pt) body captions across many boxed panels'
+  spacing_rhythm: 'tight modular grid of boxed panels with thin colored borders and minimal whitespace; the densest slide observed in this deck'
+  icon_style: 'simple flat line icons (person silhouette, globe, handshake, shield-check, traffic light) accompanying quote and context callouts'
+  chart_treatments: 'single small donut/ring chart with color-coded segments and percentage labels, legend-less (labels sit directly beside slices in adjoining callouts)'
+candidate_block_schemas:
+  - 'red-header research-column card: bold red title bar + stacked sub-content (quote bubbles or boxed facts) beneath, reused identically for the primary/secondary research columns'
+  - 'circled-numeral stat callout: bold percentage inside a black-outlined circle + adjoining bold-lead sentence, reused 3x'
+  - 'dashed-border gap/insight callout: dashed rectangle holding 1-2 bolded takeaway bullets, distinguishing synthesized insight from raw evidence'
+  - '2x2 segmentation quadrant: bordered quadrant grid with P1/P2 corner labels and a "Want + Tap" bulleted playbook per cell'
+family_hints:
+  - 'red/navy corporate palette variant (distinct from the blue/orange title-slide palette) used specifically on dense analysis slides'
+  - 'heavy reliance on boxed, color-headered mini-panels to organize very dense content, with almost no breathing whitespace'
+  - 'circled-numeral big-stat treatment reused across multiple pages of this deck as the signature way to surface survey statistics'
+quality_flags: []

@@ -1,0 +1,84 @@
+observation_id: obs.test4.p012
+source_id: src.test4
+page: 12
+slide_archetype: appendix
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: Dense backup detail slide with FAQ format (Q&A pairs addressing campaign strategy, research methodology, targeting rationale); provides supporting justification without core narrative function, typical of appendix content
+sections:
+  - section_id: sec-faq-banner
+    section_name: '"FAQs" section banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band, full-width
+    section_purpose: Labels the slide's topic as a short section heading
+    expected_content_type: "full-width yellow banner labeled 'FAQs'"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-faq-column-left
+    section_name: FAQ column (left)
+    section_archetype: supporting-rationale
+    parent_slide_archetype: appendix
+    relative_position: left-half
+    section_purpose: Answers anticipated judge questions about targeting and research
+    expected_content_type: "bold question + answer paragraph with inline numbered citation links, stacked"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "3 Q&A pairs stacked in this column, no borders/boxes — plain text formatting"
+
+  - section_id: sec-faq-column-right
+    section_name: FAQ column (right)
+    section_archetype: supporting-rationale
+    parent_slide_archetype: appendix
+    relative_position: right-half
+    section_purpose: Answers anticipated judge questions about campaign rationale
+    expected_content_type: "bold question + answer paragraph with inline numbered citation links, stacked"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "3 Q&A pairs stacked in this column, matching the left column's plain-text formatting"
+
+  - section_id: sec-footer-branding
+    section_name: Deck footer lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: bottom-strip
+    section_purpose: Persistent deck branding
+    expected_content_type: "WIRED + Power-of-1 logo lockup on an orange bar"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top-band: FAQs banner; body split into two equal-width columns of stacked Q&A pairs; bottom strip: footer logos only, no footnote text"
+  reading_flow: "top-down within the left column, then top-down within the right column"
+  density: dense
+
+token_readings:
+  dominant_colors:
+    - "#FFFFFF white background"
+    - "#FFC220 yellow banner"
+    - "black/navy body text"
+    - "blue citation-link text"
+    - "#F2662A orange footer strip"
+  font_tendencies: "Bold question lines; regular answer paragraphs; small blue hyperlink-style citation markers in brackets"
+  spacing_rhythm: "Generous line spacing between Q&A blocks compared to the tables elsewhere in the deck; no borders/boxes used — a formatting outlier"
+  icon_style: "None — pure typographic slide"
+  chart_treatments: "none"
+
+candidate_block_schemas:
+  - "Q&A pair: bold question line + answer paragraph with inline bracketed citation links"
+
+family_hints:
+  - "Only slide in this batch with no bordered boxes/tables at all — a plain-text 'reference appendix' treatment distinct from the boxed data-table appendix style on p8"
+  - "Inline bracketed citation links ([1], [2], [22]) are a footnoting convention worth capturing at the shared-tokens level"
+
+quality_flags:
+  - "text-heavy"

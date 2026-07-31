@@ -1,0 +1,97 @@
+observation_id: obs.strategy-sunpharma.p009
+source_id: src.strategy-sunpharma
+page: 9
+slide_archetype: financial-projection
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: full 3-year investment breakdown table,
+    a payout waterfall chart, a financial feasibility P&L bridge table, and 5 headline
+    financial-ratio badges (OPM, payback, ROCE, IRR, capex/revenue). Squarely financial-projection;
+    no disagreement with pass-1 on slide archetype.'
+sections:
+- section_id: sec-title
+  section_name: 'Financial feasibility topic title'
+  section_archetype: slide-title
+  parent_slide_archetype: financial-projection
+  relative_position: 'top-band, full-width'
+  section_purpose: 'Name the slide''s subject: Bloom''s financial feasibility.'
+  expected_content_type: 'two gerund/noun-phrase clauses (no finite verb/claim)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: neither ''Building a Profitable Health Ecosystem'' nor ''Financial Feasibility of the Bloom'' contains a finite verb asserting a claim — both are topic labels, flagged pass1-content-mismatch-corrected.'
+- section_id: sec-investment-table
+  section_name: 'Investment breakdown table'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'left-column, upper (majority of left half)'
+  section_purpose: 'Itemize the 3-year capex investment by component.'
+  expected_content_type: '12-row x 5-column table (Component, Description, Year 1/2/3, Total), alternating pastel row bands, bolded total row'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Reclassified from pass-1 ''stat-cluster'' to evidence-block: this is a dense multi-column data table, not oversized numerals with captions — corrected as pass1-content-mismatch-corrected.'
+- section_id: sec-financial-ratio-badges
+  section_name: 'Headline financial ratio badges'
+  section_archetype: stat-cluster
+  parent_slide_archetype: financial-projection
+  relative_position: 'left-column, bottom band'
+  section_purpose: 'Present the 5 headline financial ratios that argue for feasibility.'
+  expected_content_type: '5 circular-icon badges (OPM ~30%, Payback ~2.8 yrs, ROCE ~38%, IRR ~20-22%, Capex/revenue ~0.16x) each with a bordered caption box beneath'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.stat-ring-badge.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Row of 5 parallel ring/donut-icon badges with bold headline values and short captions — a strong, direct match to blk.stat-ring-badge.001''s anatomy and its ''rows/clusters of 2-5 parallel badges'' visual rule.'
+  - 'Reclassified from pass-1 ''assumption-note'': no assumption/disclaimer text is present here — these are reported result ratios, not stated assumptions.'
+- section_id: sec-waterfall-chart
+  section_name: 'Payout waterfall structure'
+  section_archetype: chart-zone
+  parent_slide_archetype: financial-projection
+  relative_position: 'right-column, upper'
+  section_purpose: 'Bridge net cash position across Year 1-3 by category (DTx, FMCH, HCP & Others, Product exp, Capex).'
+  expected_content_type: 'waterfall/bridge chart with floating bars, connector dashed lines, and stacked category bars per year'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Classic waterfall/bridge construction (floating bars linked by dashed step lines) — the chart_pattern to record for this zone is ''waterfall,'' distinct from the donut/bar treatments used elsewhere in the deck.'
+- section_id: sec-feasibility-table
+  section_name: 'Financial feasibility P&L bridge table'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'right-column, lower'
+  section_purpose: 'Detail revenue by segment, operating profit, capex, and payback across 3 years.'
+  expected_content_type: '9-row x 5-column table (Particulars, Y1, Y2, Y3, Total) with red/yellow/green heat-colored net-position cells and a bolded payback-period row'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Net of Op. Profit / Cumulative Amount rows use red-yellow-green heat coloring, the same risk-matrix-style convention seen on p003''s persona table.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: topic title; left column: investment breakdown table (upper), 5 financial-ratio badges (lower); right column: payout waterfall chart (upper), feasibility P&L bridge table (lower)'
+  reading_flow: 'title, then left column top-to-bottom, then right column top-to-bottom'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#C1652C (header chip / accent orange, waterfall bar fills)'
+  - '#E9F0DD (pale green alternating table rows)'
+  - '#E64C3C / #F5D76E / #7CB342 (red/yellow/green heat-coded net-position cells)'
+  font_tendencies: 'bold sans-serif headers/chips; regular sans-serif table body with bold inline emphasis (algorithm design, UX, etc.); bold badge headline values'
+  spacing_rhythm: 'dense ruled tables with alternating row bands; evenly spaced row of 5 stat-ring badges'
+  icon_style: 'circular ring/donut icon badges (pie-percent, clock+money, money bag, IRR ring, CAPEX medallion) — the densest ring-icon use in the deck so far'
+  chart_treatments: 'waterfall/bridge chart (new chart type on this page) alongside the recurring color-coded financial tables'
+candidate_block_schemas: []
+family_hints:
+- 'terracotta/peach palette and header-chip convention continue from p001-p008'
+- 'red/yellow/green heat-map cell coloring recurs from p003''s persona table, now applied to financial net-position figures'
+- 'stat-ring-badge row (5 badges) is the strongest, most textbook occurrence of that block in this deck'
+quality_flags:
+- pass1-content-mismatch-corrected

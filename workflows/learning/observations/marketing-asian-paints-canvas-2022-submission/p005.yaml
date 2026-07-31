@@ -1,0 +1,92 @@
+observation_id: obs.marketing-asian-paints-canvas-2022-submission.p005
+source_id: src.marketing-asian-paints-canvas-2022-submission
+page: 5
+slide_archetype: appendix
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: title reads ''Analysis of Home Depot (Appendix)''. Body is a 2x2 grid of four imported (Statista-style) bar charts: leading home-improvement chains by customer satisfaction (2022), market share of leading retail e-commerce companies (June 2022), global net sales of Home Depot 2007-2021, and leading e-commerce websites by monthly visits (June 2021). Each chart carries its own ''Source'' and ''Additional Information'' footnote line, and a recurring blue star icon flags ''The Home Depot'' row/bar in every chart. High visual density with reduced native-deck styling (charts use their own imported fonts/gridlines) -- matches appendix (dense backup detail, reduced design care) rather than a native financial-projection or kpi-dashboard slide. Pass-1 rationale confirmed accurate.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix analysis title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-left'
+    section_purpose: 'Labels the slide as backup analysis of the named competitor (Home Depot).'
+    expected_content_type: 'short bold title phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold purple sans-serif, unbordered, matching the p004 title treatment (deck''s plain-appendix title style).'
+  - section_id: sec-chart-satisfaction
+    section_name: 'Customer satisfaction ranking chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'top-left quadrant'
+    section_purpose: 'Benchmarks Home Depot''s customer satisfaction score against competing home-improvement chains and the industry average.'
+    expected_content_type: 'horizontal bar chart, 5 bars, ranked'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A blue star icon sits beside the ''The Home Depot'' bar to flag it as the subject of comparison.'
+      - 'Chart carries its own small ''Source'' / ''Additional Information'' footnote line beneath it.'
+  - section_id: sec-chart-marketshare
+    section_name: 'E-commerce market share chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'top-right quadrant'
+    section_purpose: 'Shows Home Depot''s share of U.S. retail e-commerce sales relative to larger players (Amazon, Walmart, etc.).'
+    expected_content_type: 'horizontal bar chart, 14 ranked bars with percentage labels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A blue star icon flags the ''The Home Depot'' bar partway down the ranked list.'
+      - 'Chart carries its own ''Source'' / ''Additional Information'' footnote line beneath it.'
+  - section_id: sec-chart-netsales
+    section_name: 'Global net sales trend chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-left quadrant'
+    section_purpose: 'Shows Home Depot''s revenue growth trajectory from 2007 to 2021 as time-series evidence.'
+    expected_content_type: 'vertical bar chart, 15 years, value labels above each bar'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A blue star icon sits below the x-axis rather than beside a single bar, since every bar in this chart is Home Depot data.'
+      - 'Chart carries its own ''Source'' / ''Additional Information'' footnote line beneath it.'
+  - section_id: sec-chart-webvisits
+    section_name: 'Leading e-commerce websites by traffic chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-right quadrant'
+    section_purpose: 'Positions Home Depot''s web traffic against other major e-commerce sites.'
+    expected_content_type: 'horizontal bar chart, 9 ranked bars with visit-count labels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A blue star icon flags the ''Home Depot'' bar (4th ranked) in this chart.'
+      - 'Chart carries its own ''Sources'' / ''Additional Information'' footnote line beneath it.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: title; top-right: logo. Body: 2x2 grid of bordered chart panels separated by narrow gutters, each panel containing a chart title, chart body, and a small source/additional-information footnote line. Bottom edge: thin decorative purple wave band.'
+  reading_flow: 'Title, then a Z-pattern across the 2x2 grid: top-left chart, top-right chart, bottom-left chart, bottom-right chart; the recurring blue-star annotation lets a reader cross-check the same entity (Home Depot) across all four panels.'
+  density: very-dense
+token_readings:
+  dominant_colors: 'white background, bold purple title text (approx #6B2FA0), standard chart-blue bars in all four panels (approx #4C7FDB, a Statista-default blue), thin gray chart borders/gridlines, small dark-gray source-caption text, blue five-point star annotation icon (approx #2E5FAE)'
+  font_tendencies: 'bold purple sans-serif for the slide title (matches deck-native font); each imported chart uses its own smaller generic sans-serif for titles/axis labels/captions, visibly different from the deck''s native font -- a tell that these are externally-sourced chart images rather than native deck charts'
+  spacing_rhythm: 'even 2x2 grid with consistent gutters; each chart panel is self-contained with its own footnote, no shared axis or legend across panels'
+  icon_style: 'single recurring blue star icon used as a cross-panel annotation to flag the same benchmarked entity (Home Depot) in every chart; no other icons present'
+  chart_treatments: 'three ranked horizontal bar charts plus one vertical time-series bar chart; all four appear to be imported chart images (Statista-style) rather than native deck-styled charts, given the distinct font and gridline treatment'
+candidate_block_schemas:
+  - '2x2 chart-grid panel block: chart title + chart body (bar chart) + bottom source caption + bottom additional-information caption, repeated 4x'
+  - 'cross-chart highlight-star annotation marking the same benchmarked entity (Home Depot) across multiple independent charts'
+family_hints:
+  - 'imported/externally-sourced chart images contrast with the deck''s native orange/purple palette seen on pp.1-4, marking a distinct visual register reserved for appendix/backup evidence'
+  - 'recurring blue star is a ''this is our subject'' annotation motif distinct from the deck''s own icon set (thin white line-icons on p001, checkmark/chevron/gauge icons on p003)'
+  - 'consistent 2x2 quad-chart grid is a reusable appendix-evidence layout, likely repeatable for other competitor-analysis appendix slides in this deck'
+quality_flags: []

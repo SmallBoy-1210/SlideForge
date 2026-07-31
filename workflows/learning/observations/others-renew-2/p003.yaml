@@ -1,0 +1,109 @@
+observation_id: obs.others-renew-2.p003
+source_id: src.others-renew-2
+page: 3
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render p003.png. Titled ''Renewable Energy Industry
+    Context'' with a claim-bearing so-what subtitle (''Currently, several corporations
+    are actively transitioning...''), presenting as-is situational data (adoption
+    stats, PESTLE-style drivers, sustainability value) without yet proposing ReNew''s
+    solution - matches diagnosis.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + so-what claim line'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'State the finding that corporations are actively decarbonizing.'
+  expected_content_type: 'bold header label + one full-sentence claim'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Confirmed as key-message-banner (not slide-title-only): ''Currently, several corporations are actively transitioning from carbon emitting practices to sustainable options'' is a complete subject+verb claim sentence.'
+- section_id: sec-adoption-initiatives
+  section_name: 'Adoption of decarbonization initiatives'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-left (spans ~2/3 width)'
+  section_purpose: 'Give sourced global figures on renewable-energy adoption and technology trends.'
+  expected_content_type: '2x3 grid of sourced stat/fact tiles'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-corporate-examples
+  section_name: 'Corporate examples'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: top-right
+  section_purpose: 'Name real companies already adopting renewable/decarbonization commitments as proof points.'
+  expected_content_type: 'two stacked fact paragraphs'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-drivers-decarbonization
+  section_name: 'PESTLE drivers of decarbonization'
+  section_archetype: insight-card
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-left (spans ~2/3 width)'
+  section_purpose: 'Break down the political/economic/social/technology/legal drivers behind the trend.'
+  expected_content_type: '5-column parallel card grid (Political, Economic, Social, Technology, Legal), each with 2 labeled sub-bullets'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected from pass-1 framework-diagram-zone: this is 5 parallel labeled category cards (PESTLE), not a geometric relationship diagram - closer to a repeated insight-card grid (pass1-content-mismatch-corrected).'
+- section_id: sec-value-sustainability
+  section_name: 'Value with sustainability cycle'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-right
+  section_purpose: 'Show the self-reinforcing Growth-Returns-Risk-Managing cycle and its business value.'
+  expected_content_type: '3-node curved-arrow cycle diagram (gear icons) + 3 labeled value callouts'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.flywheel-diagram.001
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1: pass-1 appears to have swapped the framework-diagram-zone and evidence-block labels between this zone and the PESTLE grid (pass1-content-mismatch-corrected) - this is the genuine geometric/cyclical diagram on the slide.'
+  - 'Three interlocking gear icons (Growth/Returns/Risk Managing) linked by curved arrows in a closed loop is a genuine reinforcing-cycle depiction, matching blk.flywheel-diagram.001''s anatomy even though rendered as gears rather than arc segments.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title band; row1 = Adoption-initiatives (left, wide) + Corporate-Examples (right, narrow); row2 = PESTLE Drivers grid (left, wide) + Value-with-sustainability cycle (right, narrow).'
+  reading_flow: 'Title -> left-to-right across row 1 -> left-to-right across row 2.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - header chips, title bar)'
+  - '#dbead2 (pale green fill)'
+  - '#cfe2f5 (pale blue fill)'
+  - '#fbe2d4 (pale peach fill)'
+  - '#ffffff (page background)'
+  font_tendencies: 'Bold sans-serif chip headers, regular sans body, italic sans so-what line, inline bold for figures.'
+  spacing_rhythm: 'Dense modular grid, dashed green borders on every card, tight but consistent padding.'
+  icon_style: 'Black monoline icons for bullet substitution; multi-tone flat gear icons (green gradient) for the cycle diagram.'
+  chart_treatments: 'None - no axes/bar/line/pie data charts; all figures are text stats inside cards.'
+candidate_block_schemas: []
+family_hints:
+- 'Gear-and-curved-arrow cycle motif (Growth/Returns/Risk Managing) reused again later in this same deck on p007 (twice) - a deck-level recurring device worth tracking as flywheel-diagram evidence.'
+- 'PESTLE-style 5-column driver grid is a variant of the insight-card pattern, not a distinct framework diagram - useful for family/section-library disambiguation.'
+quality_flags:
+- pass1-content-mismatch-corrected

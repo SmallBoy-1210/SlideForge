@@ -1,0 +1,74 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p033
+source_id: src.finance-exchequer-iima-netmeds
+page: 33
+slide_archetype: diagnosis
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  rationale: 'Agrees with pass-1''s diagnosis classification (evaluating the business model against Christensen''s disruptive-innovation framework to reach a diagnostic conclusion). Revises pass-1''s section label from comparison-criterion-row to evidence-block: the table scores a single entity (Netmeds) against five fixed theoretical criteria rather than comparing multiple options side by side, so it functions as supporting evidence for the concluding claim rather than a true option-vs-option comparison matrix.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: comparison-criterion-row'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Christensen Model).'
+    expected_content_type: 'short title-case headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-framework-eval-table
+    section_name: 'Christensen framework evaluation table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: center
+    section_purpose: 'Evaluate Netmeds against five criteria of Christensen''s disruptive-innovation theory, supplying the evidence behind the slide''s concluding claim.'
+    expected_content_type: '5-row x 3-column table (Parameter, pass/fail icon, Rationale text)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Middle column uses a thin-line hand-drawn-style check mark or X glyph (not a colored icon) in place of a numeric score, functioning as the single-entity variant of a comparison-criterion-row.'
+      - 'Dark teal header row (Parameter, blank, Rationale) matches the deck''s standard table header treatment.'
+  - section_id: sec-conclusion-line
+    section_name: 'Bottom-line verdict'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-left
+    section_purpose: 'State the slide''s bottom-line answer to the framework question, distinct from and below the evaluation table.'
+    expected_content_type: 'short question plus a bolded one-word colored answer ("Is this a Disruptive Innovation?  NO")'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain text, no border or box; the answer word is bold and set in the brand teal accent color for emphasis.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | center: 5-row x 3-column evaluation table | bottom-left: unboxed one-line verdict statement | remaining space: empty'
+  reading_flow: 'Title, then top-to-bottom through the 5 evaluation rows (parameter -> icon -> rationale), then down to the bottom-left verdict line.'
+  density: moderate
+token_readings:
+  dominant_colors: 'Dark teal header row (~#1B7F7A) with white text, alternating light-grey/white row zebra fill, black body text, teal bold accent on the verdict word.'
+  font_tendencies: 'Sans-serif; header bold white; parameter labels bold black; rationale text regular weight black; verdict line larger and bolder for the answer word only.'
+  spacing_rhythm: 'Generous row height with vertically centered icon column; ample white space below the table before the verdict line and beneath it.'
+  icon_style: 'Thin single-stroke line icons (check mark, X) with no fill and no color — a distinct treatment from the deck''s flat colored icons (e.g. p036).'
+  chart_treatments: 'Not applicable — text/icon table, no data chart.'
+candidate_block_schemas:
+  - 'Framework-criteria evaluation table: row label + centered thin-line check/cross icon + rationale text; single-entity variant of a comparison-criterion-row.'
+  - 'Bottom-line conclusion strip: plain question text plus a bold colored one-word verdict, no border or box.'
+family_hints:
+  - 'Thin-line unfilled check/cross icons are unique to this slide in the batch, distinct from the flat-color icon set used on p036.'
+  - 'The unboxed bottom-line verdict statement is a lighter-weight executive-takeaway treatment than the boxed/bannered takeaways seen elsewhere in the corpus.'

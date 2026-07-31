@@ -1,0 +1,154 @@
+observation_id: obs.finance-hdfc-life-aspire.p004
+source_id: src.finance-hdfc-life-aspire
+page: 4
+slide_archetype: market-sizing
+classification:
+  confidence: 0.89
+  classified_by: sonnet-pass2
+  rationale: 'Visual check confirms pass-1: three headline financial figures (AUM/NBP/GPW) anchor the slide, surrounded by distribution/channel/regulatory charts that quantify and contextualize the size of the opportunity rather than argue a root cause or recommend an action. Fits market-sizing over financial-projection because figures are current-state industry size, not multi-year forecasts.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Investment opportunity header'
+    section_archetype: slide-title
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-left'
+    section_purpose: 'States the slide''s framing as an investment-opportunity view of life insurance.'
+    expected_content_type: 'bold blue header text with HDFC Life logo top-right'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stat-cluster
+    section_name: 'Industry AUM/NBP/GPW figures'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band, left ~50%'
+    section_purpose: 'Anchors the market-sizing argument with the three headline currency figures.'
+    expected_content_type: '3 large bold currency figures (₹67,474 Billion / ₹3.78 Trillion / ₹8.33 Trillion), each captioned (AUM/NBP/GPW)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-aum-donut
+    section_name: 'AUM Distribution donut'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'left column, upper-mid'
+    section_purpose: 'Shows LIC versus private-player split of industry AUM.'
+    expected_content_type: 'two-segment donut chart (76%/24%) with a legend'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-ape-mix-chart
+    section_name: 'Private Players'' Individual APE Mix'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'left column, upper-mid, right of the donut'
+    section_purpose: 'Tracks how private insurers'' product mix (Par/Non-Par/ULIP/Protection) has shifted FY2021-FY2024.'
+    expected_content_type: '4-year 100% stacked bar chart, 4 segments per bar, percentage labels on every segment'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-ulip-annotation
+    section_name: 'ULIP share callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: market-sizing
+    relative_position: 'overlapping sec-ape-mix-chart, left edge'
+    section_purpose: 'Calls attention to the largest, most strategically relevant segment on the stacked bar chart.'
+    expected_content_type: 'green speech-bubble box, bold text (''ULIP share is highest'') pointing at the ULIP segment'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-nbp-split-chart
+    section_name: 'Individual NBP Split (Distribution)'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-right'
+    section_purpose: 'Shows how new business premium is split across distribution channels over 5 years.'
+    expected_content_type: '5-year (FY2020-FY2024) 100% stacked bar chart, 5 channel segments, all percentages labeled, legend beneath'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-distribution-channels-diagram
+    section_name: 'Channel breakdown cards'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'right column, mid-band'
+    section_purpose: 'Explains the role and relative maturity of each distribution channel behind the NBP split chart above.'
+    expected_content_type: '4 step-shaped ascending blocks (Agents/Banks/Corporate Agents-NBFCs/Direct-Digital Sales), each with an icon and a short descriptive caption box beneath'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-sum-assured-chart
+    section_name: 'Sum assured as % of GDP'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-left'
+    section_purpose: 'Benchmarks India''s protection depth against other major economies to size the remaining gap/opportunity.'
+    expected_content_type: 'vertical bar chart, 5 countries, value labels above each bar, India lowest and highlighted green'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-side-notes
+    section_name: 'Ranking and penetration notes'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-center, beside the GDP chart'
+    section_purpose: 'Interprets the GDP chart with two sourced factual bullets.'
+    expected_content_type: 'dashed-border box, 2 bullets on India''s rank and 3% GDP penetration figure'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-par-ulip-takeaway
+    section_name: 'PAR/ULIP trend banner'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: market-sizing
+    relative_position: 'left column, between the AUM charts and the GDP chart'
+    section_purpose: 'States the one-line conclusion to draw from the AUM/APE-mix charts above it.'
+    expected_content_type: 'full-width dark-blue banner, bold white text (''Share of PAR has been decreasing & ULIP Increasing'')'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-regulatory-notes
+    section_name: 'Discount rate and regulatory developments'
+    section_archetype: assumption-note
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-right'
+    section_purpose: 'Records the regulatory assumption (discount rate basis) and its expected downstream impact on valuation metrics.'
+    expected_content_type: 'dashed-border box containing a labeled ''Discount Rate: G-Sec + 50 bps'' tile plus 2 bullets on SSV and its impact on VNB margin/embedded value'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-source-footnote
+    section_name: 'ICRA source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-left edge'
+    section_purpose: 'Attributes the slide''s data to its source report.'
+    expected_content_type: 'small italic text: ''Source(s): ICRA Indian Life Insurance Industry Report (November 2024)'''
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + logo; left column stacked: 3-stat cluster, AUM donut + APE-mix chart side by side, PAR/ULIP takeaway banner, GDP bar chart + side notes; right column stacked: NBP-split stacked bar chart, 4-step channel diagram, regulatory/discount-rate box; source footnote bottom-left.'
+  reading_flow: 'Top-down within the left column (stats -> AUM/APE charts -> takeaway banner -> GDP chart), in parallel top-down within the right column (NBP chart -> channel diagram -> regulatory notes).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (headline figures, chart blue)'
+    - '#0D2E4E (dark-blue takeaway banner)'
+    - '#8FC1E3 / #C7E0F0 (light-blue stacked-bar segments)'
+    - '#6FBF73 (green India-highlight bar, green annotation bubble)'
+    - '#000000 (body/labels)'
+  fonts: 'Sans-serif; very large bold blue currency figures; bold white text on the dark takeaway banner; small regular labels densely packed on every chart segment.'
+  spacing: 'Two-column layout divided by a thin dotted vertical rule; charts are packed with minimal padding, typical of a dense finance-benchmarking slide.'
+  icon_style: 'A handful of flat icons (globe/wifi for Direct-Digital, bank building, coin-in-hand) mark the channel-breakdown diagram; otherwise icon-free, chart-dominant.'
+  chart_treatment: 'Donut chart, two 100%-stacked bar charts (fully data-labeled), one vertical benchmarking bar chart, and a stepped ascending-block diagram - the most chart-dense slide observed so far in this deck.'
+candidate_block_schemas:
+  - '100%-stacked bar chart with every segment percentage labeled inline (recurs at least twice on this slide alone).'
+  - 'Green rounded speech-bubble annotation pointing at a specific chart segment (also seen on p2 in yellow).'
+  - 'Ascending step-block diagram for channel/tier progression, each step paired with an icon + caption box.'
+  - 'Dark-blue full-width banner used as a mid-slide executive-takeaway divider between chart groups.'
+family_hints:
+  - 'Green annotation-bubble color differs from p2''s yellow bubble - may indicate no fixed annotation-color convention, or a distinction between ''positive'' (green) and ''cautionary'' (yellow) callouts worth checking against more slides.'
+  - 'Recurring dashed-border rounded-rectangle grouping box (regulatory notes, side notes) matches the same treatment seen on p2''s outer container.'
+quality_flags: []

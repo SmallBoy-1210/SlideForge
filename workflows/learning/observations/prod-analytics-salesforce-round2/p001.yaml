@@ -1,0 +1,87 @@
+observation_id: 'obs.prod-analytics-salesforce-round2.p001'
+source_id: 'src.prod-analytics-salesforce-round2'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: textbook title slide with competition name (''Futureforce Case Challenge Round 2''), team name (''Team Prodwizz''), institution (''IIM Lucknow''), three team-member portrait cards, sponsor/institution logo lockup, and a large decorative brand mascot. Sparse content, no body argument, large display text.'
+sections:
+  - section_id: 'sec-logo-lockup'
+    section_name: 'Sponsor/institution logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Identify the competition''s host institution and sponsoring company.'
+    expected_content_type: '2 logos (IIM Lucknow crest, Salesforce wordmark) separated by a thin vertical rule'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Consistent brand-mark placement expected to recur (in reduced single-logo form) on all following content pages.'
+  - section_id: 'sec-title'
+    section_name: 'Competition and round title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left'
+    section_purpose: 'State the deck''s occasion: competition name and round.'
+    expected_content_type: '2-line large bold display headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-name'
+    section_name: 'Team and institution attribution'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-left'
+    section_purpose: 'Name the competing team and its academic institution.'
+    expected_content_type: 'team name (large bold) + institution name (smaller caps), 2 lines, no portraits attached to this text block'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-photos'
+    section_name: 'Team member portrait row'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-left (upper-third of bottom band)'
+    section_purpose: 'Credential the three team members by face and name.'
+    expected_content_type: 'photo + bold name caption, repeated 3x in a row'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Photos share a rounded-corner brick-textured frame treatment.'
+  - section_id: 'sec-hero-mascot'
+    section_name: 'Brand mascot hero illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'right-third'
+    section_purpose: 'Set a healthcare/agent-assistant tone via the Salesforce Astro mascot dressed as a doctor; purely decorative, carries no data.'
+    expected_content_type: 'large illustrated mascot on a purple circular backdrop with a small heart-pulse badge icon'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: logo lockup. top-left/upper-center: 2-line title. center-left: team name + institution. bottom-left third: 3 team-member photo cards with name captions. right half: large Astro-mascot hero illustration on a purple circle backdrop, small badge icon near its head. No footer nav strip (this precedes the deck''s breadcrumb, which starts on page 2).'
+  reading_flow: 'top-left title down to team name down to team photos; hero visual anchors the right side independently of the text reading path.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - 'background: #FFFFFF (white)'
+    - 'headline: bright azure blue, approx #17A5E6'
+    - 'team name / institution: dark navy, approx #001B4D'
+    - 'mascot backdrop circle: purple, approx #6B3FA0'
+    - 'photo frames: terracotta brick texture, approx #B5573A'
+  font_tendencies: 'Bold rounded sans-serif for headline and team name (heavier weight than body decks elsewhere); smaller bold sans-serif caption under each photo; no serif usage observed.'
+  spacing_rhythm: 'Generous whitespace, large left margin, elements loosely grouped rather than gridded tightly.'
+  icon_style: 'One illustrated mascot character plus one small flat circular badge icon (heart-pulse); no line-icon system yet visible on this page.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'portrait-card: rounded-corner brick-textured photo frame + bold name caption below, repeated 3x in a row'
+  - 'brand-lockup: two logos separated by a thin vertical divider line, docked top-right'
+family_hints:
+  - 'Bright azure headline paired with dark navy secondary text is the deck''s core brand-color pairing.'
+  - 'Generous negative-space title layout with a right-anchored hero mascot.'
+  - 'Brick-pattern rounded photo frames used specifically for team-credential portraits.'
+quality_flags: []

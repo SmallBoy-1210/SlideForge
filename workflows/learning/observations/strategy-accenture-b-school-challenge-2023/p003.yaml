@@ -1,0 +1,142 @@
+observation_id: 'obs.strategy-accenture-b-school-challenge-2023.p003'
+source_id: 'src.strategy-accenture-b-school-challenge-2023'
+page: 3
+slide_archetype: 'roadmap'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: slide is structured around a vertical YEAR 1-2 / YEAR 3-4 / YEAR 5 phase axis on the left margin, with "Existing Markets" and "Emerging Markets" columns carrying different charts and initiatives per phase. Confirms pass-1''s roadmap classification. Notably, the Year 1-2/3-4 boundary is overlaid with an Ansoff-style 2x2 growth matrix (Market Penetration / Market Development / Product Development / Product Diversification) crossing market type against product action — a framework-diagram-zone embedded inside the roadmap rather than a standalone slide.'
+sections:
+  - section_id: 'sec-nav-strip'
+    section_name: 'Deck section chevron nav'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Orient the audience within the deck, highlighting "Five Year Strategic Roadmap" as the current section'
+    expected_content_type: '5 chevron segments, active segment lighter-tinted'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  - section_id: 'sec-phase-year-bands'
+    section_name: 'Year-phase axis labels'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'left margin (vertical, full-height)'
+    section_purpose: 'Segment the whole slide into three sequential time horizons that everything else is organized under'
+    expected_content_type: 'rotated text labels "YEAR 1-2", "YEAR 3-4", "YEAR 5" marking horizontal bands'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-ansoff-matrix'
+    section_name: 'Market/product growth matrix'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'center, spanning Year 1-2/3-4 rows across both columns'
+    section_purpose: 'Frame the growth strategy as an Ansoff-style matrix crossing market type (existing vs. emerging) against product action (penetration/development/diversification)'
+    expected_content_type: '4 purple quadrant-label boxes (Market Penetration, Market Development, Product Development, Product Diversification) with a horizontal dashed double-arrow (existing<->emerging markets) and a vertical dashed double-arrow (global PE exports) crossing at the center'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.two-by-two-matrix.001']
+    section_specific_rules:
+      - 'First corpus-grounded occurrence for the engineered two-by-two-matrix block: an Ansoff growth matrix overlaid directly onto a roadmap timeline (conceptual, label-per-quadrant variant, no plotted points) rather than presented as its own standalone slide.'
+  - section_id: 'sec-trade-flow-network'
+    section_name: 'Regional PE export flow diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'left-of-center, Year 1-2 row'
+    section_purpose: 'Show net polymer export/import flows between world regions'
+    expected_content_type: '7 region-name node boxes (North America, Europe, North-East Asia, Middle East, Indian Subcontinent, South America, Africa, South-East Asia) connected by dashed directional arrows, each annotated with a signed volume figure'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-existing-market-charts'
+    section_name: 'Existing-markets chart cluster'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'left column'
+    section_purpose: 'Provide the quantitative evidence for existing-market performance across all three year phases'
+    expected_content_type: '3 charts: US PP & PE exports grouped bar chart (Year 1-2), US business jet arrivals/departures bar chart (Year 3-4), US annual electricity generation capacity line chart (Year 3-4)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-emerging-market-charts'
+    section_name: 'Emerging-markets chart cluster'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'right column'
+    section_purpose: 'Provide the quantitative evidence for emerging-market opportunity across all three year phases'
+    expected_content_type: '3 charts: Asia PE incremental demand stacked bar chart (Year 1-2), India PE self-sufficiency rate/import combo chart (Year 1-2), India sector-wise GDP sunburst chart (Year 3-4)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-year12-initiative-icons'
+    section_name: 'Year 1-2 initiative icon rows'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'Year 1-2 row, beneath the charts in both columns'
+    section_purpose: 'Name the concrete initiatives behind each market''s Year 1-2 strategy and state the expected outcome'
+    expected_content_type: '6 icon+short-label items (Efficiency Optimisation, Infrastructure Upgrades w/ Gen AI, Diversify Exports; Market Research and Analysis, Strategic Partnerships, Infrastructure and SC Development) plus one bolded "Outcome:" sentence per column'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+  - section_id: 'sec-year34-product-suggestions'
+    section_name: 'Year 3-4 suggested products and GDP context'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'Year 3-4 row, beneath the charts in both columns'
+    section_purpose: 'List concrete product lines suggested for existing vs. emerging markets and supporting GDP-context bullet points'
+    expected_content_type: 'icon+label lines for product suggestions (Insulations & Bushings, Solar Panel Encaps., Interior Components; Devices, Soil Conditioners, Drug Delivery System) plus 3 bulleted GDP/market-size stats (Agri Sector ~17% GDP, Healthcare ~$400B at ~8% CAGR, Product Localization & Customization)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+  - section_id: 'sec-year5-pillars'
+    section_name: 'Year 5 strategic pillars'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'bottom band (full-width, 3 columns)'
+    section_purpose: 'State the long-term strategic pillars the roadmap converges on by Year 5'
+    expected_content_type: '3 paired boxes: bold purple pillar heading (Consolidation & Market Leadership, Continuous Innovation, Sustainability) each beside a grey description box (Scale Up/Strengthen competitive advantage; Foster Culture/Collaboration; Use Renewable Energy/Waste Minimization) with an icon per pillar'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-source-footer'
+    section_name: 'Source citation and copyright footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite data sources and carry deck copyright/page-number chrome'
+    expected_content_type: 'small text "*Source: U.S. Energy Info. Admin.", hyperlinked "Bglco.com insights", copyright line, page number "3"'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: chevron nav | left margin: Year 1-2/3-4/5 phase labels | center: Ansoff 2x2 growth-matrix overlay with dashed cross-axes | left column: Existing Markets charts + trade-flow network + initiative icons + product suggestions | right column: Emerging Markets charts + initiative icons + GDP bullets | bottom band: 3 Year-5 strategic pillar boxes | footer: source citation + copyright + page number'
+  reading_flow: 'top nav -> left-margin phase labels top-to-bottom -> left/right columns read in parallel per phase row -> center Ansoff matrix as the hinge between Year1-2 and Year3-4 -> bottom Year-5 pillar row -> footer'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#3B0764', name: 'deep purple', usage: 'section header bars, pillar heading boxes, chart accent bars' }
+    - { hex: '#B39DDB', name: 'light lavender', usage: 'inactive nav segments, quadrant boxes, secondary bar-chart series' }
+    - { hex: '#E8935B', name: 'orange', usage: 'outer ring of the sector-wise GDP sunburst chart' }
+    - { hex: '#5B9BD5', name: 'blue', usage: 'agriculture/mining segments of the GDP sunburst chart' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'panel backgrounds' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate — bold purple pillar/quadrant headings vs. small regular chart labels and footnote text'
+  spacing_rhythm: 'extremely tight; charts, icon rows and text share bands with almost no margin, consistent with the deck''s very-dense dashboard register'
+  icon_style: 'flat colorful pictograms (bar-chart+star, factory, globe+pin, medical shield, handshake, gear-globe, recycle leaf, lightbulb, podium) each paired 1:1 with a short label'
+  chart_treatments: 'grouped bar charts, stacked bar charts, line charts, a combo bar+line chart (self-sufficiency), a multi-ring sunburst chart, and a dashed-arrow node network diagram — the widest chart-type variety seen in this deck so far'
+candidate_block_schemas:
+  - 'regional trade-flow network: node labels connected by dashed directional arrows annotated with signed volume figures'
+  - 'pillar+description pair: bold heading box directly beside a grey elaboration box, with a supporting icon, repeated 3x in a bottom band'
+family_hints:
+  - 'this slide reuses the exact chevron nav strip from p002 with the next segment active — corroborates blk.chevron-nav-strip.001 as persistent deck chrome'
+  - 'the Ansoff-matrix overlay is the first genuine corpus occurrence of a labeled 2x2 quadrant structure in this batch, directly relevant to blk.two-by-two-matrix.001''s zero-evidence status'
+  - 'deep-purple/lavender chrome and flat colorful icon pictograms carry over identically from p002, confirming a deck-wide (not slide-specific) token system'
+quality_flags:
+  - 'very-dense'

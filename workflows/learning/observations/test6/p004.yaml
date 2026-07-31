@@ -1,0 +1,118 @@
+observation_id: obs.test6.p004
+source_id: src.test6
+page: 4
+slide_archetype: financial-projection
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: Cost table (left), 10-year NPV cash-flow bar chart with three-scenario NPV table (center), explicit assumptions panel with WACC and conversion rates (right) — textbook financial projection
+sections:
+  - section_id: sec-slide-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: top-band
+    section_purpose: Name the slide's topic (financial feasibility) before the supporting model detail
+    expected_content_type: "Small badge icon + bold navy headline"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Same icon + arrow-rule treatment as p002/p003"
+  - section_id: sec-annex-tag
+    section_name: Annex Cross-Reference Link
+    section_archetype: "annex-reference-tag"
+    parent_slide_archetype: financial-projection
+    relative_position: top-right corner
+    section_purpose: Point the reader to the backup slide containing the detailed financial calculations
+    expected_content_type: "Short italic underlined red hyperlink-style phrase ('Financial Calculations')"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Identical styling/position to the annex-link on p002 and p003, different link text"
+  - section_id: sec-cost-table
+    section_name: Estimated Costs Table
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: left-third
+    section_purpose: Itemize the cost inputs feeding the financial model
+    expected_content_type: "Red-header card with a 2-column line-item table (7 cost items plus variable/collaborator subtotal and grand-total rows)"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Dashed-border card matches the p002/p003 pattern but content is tabular here, not bullets"
+      - "Total rows bolded and ruled off from line items"
+  - section_id: sec-npv-chart
+    section_name: Forecasted NPV of Cash Flows Chart
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: center
+    section_purpose: Show the projected cash-flow trajectory over the 10-year forecast horizon
+    expected_content_type: "Grouped/paired bar chart, navy = inflow PV, red = outflow PV, 10 year categories"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Dual-color paired bars per year, values grow in both directions over time"
+      - "Chart sits directly beneath its red-pill card header; no dashed border around the chart plot itself"
+  - section_id: sec-scenario-table
+    section_name: Scenario NPV Table
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: center (below chart)
+    section_purpose: Quantify the NPV outcome under three named scenarios
+    expected_content_type: "3-row x 3-col table (Pessimistic/Base/Optimistic x Cash Inflow/Outflow/NPV), navy header row"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Solid navy header row, white body with light row banding"
+      - "Paired with a speech-bubble callout annotation directly beneath, pointing at the 'Initial Adjusted Premium' takeaway"
+  - section_id: sec-assumptions
+    section_name: Data and Estimates Used Card
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: right-third
+    section_purpose: Make explicit the estimates/assumptions underlying the cost and revenue model
+    expected_content_type: "Numbered list of 5 assumption statements with bolded key figures (WACC, conversion rates, IRDAI reference)"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Dashed-border card, red-pill header 'Data and Estimates Used'"
+      - "Small gradient-bar 'premium comparison' legend nested beneath the list, visually part of this card"
+  - section_id: sec-takeaway-callout
+    section_name: Bottom-Line Speech-Bubble Callout
+    section_archetype: executive-takeaway
+    parent_slide_archetype: financial-projection
+    relative_position: bottom-strip / center
+    section_purpose: State the bottom-line implication of the financial model in plain language
+    expected_content_type: "Single-sentence speech-bubble annotation"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Rendered as a comic-style speech bubble pointing up at the scenario table, not a boxed banner like other slides' takeaways"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: icon + navy title 'Financial Feasibility', arrow-rule, red annex-link | left-third: red-header 'Estimated Costs' card with a cost-line-item table | center: red-header 'Forecasted NPV of Cash Flows' card with a grouped bar chart above a 3-scenario table, speech-bubble annotation below | right-third: dashed-border 'Data and Estimates Used' card with a numbered assumptions list and a gradient-bar premium-comparison legend"
+  reading_flow: "Top-band title, then left-to-right across the 3 zones (costs -> chart+scenario table -> assumptions), with the annotated speech-bubble takeaway anchoring attention at bottom-center last"
+  density: very-dense
+token_readings:
+  dominant_colors: ["#16305C (navy)", "#E8262E (red)", "#FFFFFF (white)", "light-gray row banding"]
+  font_tendency: "Sans-serif; bold headers/totals, regular body and table text"
+  weight_contrast: "Moderate-high — bold used consistently for headers and total rows"
+  spacing_rhythm: "3 card zones of comparable width, tables with alternating row banding, consistent card padding"
+  icon_style: "Flat white line-icons on solid red rounded badges, matching p002/p003"
+  chart_treatments: "Paired bar chart, brand-consistent navy/red color coding (inflow/outflow) rather than default charting-tool colors"
+candidate_block_schemas:
+  - "red-pill-header data-table card (cost table / scenario table variant of the dashed-border-red-header-card)"
+  - "paired-bar cash-flow chart (navy inflow / red outflow)"
+  - "speech-bubble takeaway annotation"
+family_hints:
+  - "Chart color-coding (navy=inflow, red=outflow) matches the deck's brand palette rather than default charting-tool colors — distinguishes this slide's family from the plain native-chart appendix pages later in the deck (p009-p011)"
+  - "Third and final confirmed instance of the dashed-border-red-header-card block in the branded front-matter family"
+quality_flags:
+  - "candidate-section-archetype-proposed"

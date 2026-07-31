@@ -1,0 +1,69 @@
+observation_id: obs.others-renew.p005
+source_id: src.others-renew
+page: 5
+slide_archetype: comparison
+classification:
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render p005.png (nav: Internationalization active, printed page "4"). This is the content pass-1 originally filed as p004.yaml (one-page-late shift, see p003.yaml note). Single dominant "Identifies Geographies to Expand (Using CAGE framework)" table scoring 4 countries (Vietnam, Kenya, South Africa, Brazil) against the 4 CAGE dimensions (Cultural, Administrative/Political, Geographic, Economic), with Vietnam marked via a green checkmark badge as the top pick. No other content on the slide. Textbook comparison archetype -- confirmed, minor confidence increase from pass-1''s 0.90 held near that level given the near-total dominance of the single matrix.'
+coarse_sections:
+  - 'top: deck-navigation-tab'
+  - 'center: comparison-criterion-row'
+  - 'center: option-column'
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: comparison
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "Internationalization" as the active stage.'
+    expected_content_type: '7-segment chevron strip (fixed root + 6 phases) + brand wordmark'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+  - section_id: sec-cage-matrix
+    section_name: 'CAGE framework comparison table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: center
+    section_purpose: 'Scores all 4 candidate expansion countries against the 4 CAGE distance dimensions to justify the country shortlist, with Vietnam flagged as selected.'
+    expected_content_type: '5-column x 4-row native table: Country column (row labels) x Cultural/Administrative/Geographic/Economic columns, each cell a 1-2 sentence assessment'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Countries are the row labels and CAGE dimensions are the column headers -- the transposed orientation of the archetype''s typical "criterion rows on the left" signal, but functions identically as a full options x criteria comparison matrix'
+      - 'Row 1 (Vietnam) carries a green circular checkmark badge beside its row number, marking it as the selected/leading option -- a light annotation-layer cue nested inside this section rather than broken out separately'
+  - section_id: sec-source-footnote
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: comparison
+    relative_position: bottom-strip
+    section_purpose: 'Cites external sources for the CAGE assessment.'
+    expected_content_type: 'tiny URL text, 2 citations'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); full-width dashed-bordered single table body dominating the canvas; footer source strip'
+  reading_flow: 'top nav, then top-to-bottom down the 4 country rows, left-to-right across the 4 CAGE columns within each row'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'pale mint alternating row fill, approx #DCEBD3'
+    - 'white alternating row fill'
+    - 'black text'
+    - 'green checkmark badge accent'
+  typography: 'bold sans column headers on dark-green chip band; regular sans cell text; bold sans for country names'
+  spacing_rhythm: 'single generously-sized table filling nearly the whole canvas, framed by one dashed border -- sparsest zone-count page in the batch so far'
+  icon_style: 'single green circular checkmark badge, otherwise no icons'
+  chart_treatment: 'none (pure table)'
+candidate_block_schemas:
+  - 'native comparison table with row-selection checkmark badge annotating the winning option'
+family_hints:
+  - 'dashed-border single-zone framing, continuing the deck-wide chunking convention even at n=1 zone'
+  - 'dark-green header chip reused as the table''s title band'
+quality_flags: [pass1-content-mismatch-corrected]

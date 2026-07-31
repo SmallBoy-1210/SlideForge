@@ -1,0 +1,94 @@
+observation_id: 'obs.others-rb-global-challenge.p004'
+source_id: 'src.others-rb-global-challenge'
+page: 4
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: identifies WHERE the previously-established surface-transmission risk concentrates (hospitals, schools, offices) with quantified per-category evidence, then draws a causal conclusion (poor hand hygiene exacerbates the risk) — a genuine ''why/where'' analysis, matching diagnosis over plain problem-framing.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: The Problem'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic of this slide without asserting a claim.'
+    expected_content_type: 'two-word topic label, bold white on gradient bar'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Re-classified from pass-1''s key-message-banner to slide-title: ''The Problem'' is a bare topic label with no claim — the actual claim sentence sits in the rounded box directly below (see sec-key-message). flag: pass1-content-mismatch-corrected.'
+  - section_id: 'sec-key-message'
+    section_name: 'Public-places hotspot claim'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'upper-body (full-width, boxed, directly under title)'
+    section_purpose: 'States the slide''s single so-what: surface-transmission risk concentrates in public-place contact areas.'
+    expected_content_type: 'one full sentence with a bolded/colored keyword emphasis (''PUBLIC PLACES''), inside a rounded pink-outline banner'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Re-classified from pass-1''s evidence-block to key-message-banner: this box carries the actual claim sentence (''Major hotspots ... are common contact areas in PUBLIC PLACES''), spans the width, and sits in the header position pass-1 mistakenly assigned to the plain topic label above it — the two zones'' archetypes were effectively swapped in pass-1. flag: pass1-content-mismatch-corrected.'
+  - section_id: 'sec-stat-clusters'
+    section_name: 'Hospitals / Schools / Offices stat trio'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center (3-column row, below an intro sentence)'
+    section_purpose: 'Quantifies the disease-transmission burden separately for three public-place categories to substantiate the key message.'
+    expected_content_type: 'intro sentence + 3 parallel columns, each: building icon + category label + bordered box of 2-3 bold figure/caption pairs'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'blk.icon-label-list.001 covers the icon+category-label header row (3 items, consistent icon size/alignment); the bordered figure/caption list beneath each header is a distinct nested pattern (bold short value + descriptive sentence, 2-3 per box) not yet matched to an existing block — see candidate_block_schemas.'
+      - 'Column count is fixed at 3 in this instance but would flex with the number of hotspot categories identified, hence repeated-fixed here rather than a hard corpus rule.'
+  - section_id: 'sec-takeaway-callout'
+    section_name: 'Hand-hygiene exacerbation takeaway callout'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom (full-width, boxed)'
+    section_purpose: 'Distills the three-category evidence into a single condensed conclusion about the root behavioral driver (poor hand hygiene).'
+    expected_content_type: 'one bold sentence with inline bold emphasis + a warning-triangle icon, inside a dashed rounded box'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Reconsidered from pass-1''s risk-mitigation-box to executive-takeaway, same reasoning as p002/p003: a general conclusion drawn from evidence, not a risk-to-a-plan paired with a mitigation. Confirms this deck''s recurring per-slide dashed-callout takeaway component (now seen on p002, p003, p004) — same warning-triangle icon as p002. flag: pass1-content-mismatch-corrected.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, identical position and content to p002/p003.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | upper-body (boxed): key-message claim | mid-body: intro sentence + 3-column icon/stat clusters (Hospitals, Schools, Offices) | bottom (dashed box): takeaway callout | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title names the topic, the rounded key-message box states the claim immediately below it, the eye then scans left-to-right across the three stat columns for supporting figures, and finally lands on the dashed takeaway callout at the bottom for the conclusion.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start, key-message box outline, callout border/icon)' }
+    - { hex: '#4B2D72', name: 'deep purple (title-bar gradient end)' }
+    - { hex: '#2E5C8A', name: 'steel-blue (stat-box outlines, building icon fills)' }
+    - { hex: '#3B4652', name: 'dark slate (footer rule, subtitle chip)' }
+  font_tendencies: 'Bold sans all-caps for the title bar and category labels (Hospitals/Schools/Offices); regular sans for the key-message and intro sentences with bold/colored inline emphasis; bold sans figures paired with regular-weight captions in the stat boxes — consistent sans-only system across the deck so far.'
+  spacing_rhythm: 'Strict 3-column grid for the stat clusters (equal width, aligned box edges), bookended by full-width boxed banners above (key message) and below (takeaway) — a clear vertical hierarchy: banner / grid / banner.'
+  icon_style: 'Small flat multi-color building icons (blue hospital with red cross flag, blue school with red flag, grey office tower with green trees) — fuller color palette per icon than p002/p003''s single-tone glyphs, but still denotative labels for each category, not decoration.'
+  chart_treatments: 'None — figures presented as bold inline text values, not charted.'
+candidate_block_schemas:
+  - 'Bordered figure/caption list box (bold short value + descriptive sentence, 2-3 rows) nested beneath an icon+label header, repeated across 3 parallel columns — distinct from blk.stat-ring-badge.001 (no ring/circle framing, plain bordered rectangle instead) and from blk.insight-card.001 (data-led rows rather than prose bullets); candidate for a new corpus block if it recurs.'
+family_hints:
+  - 'Confirms the per-slide dashed-callout takeaway device (warning-triangle icon here, matching p002 exactly) is a stable repeating component across this deck''s problem/diagnosis slides.'
+  - 'Full-color flat building icon set (vs. p003''s muted gradient hand-shield icon) suggests icon sourcing is mixed/stock rather than a single custom icon family — worth noting for token consistency review.'
+quality_flags: []

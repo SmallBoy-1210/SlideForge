@@ -1,0 +1,129 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p002'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 2
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Industry analysis slide providing situational context for the breakfast cereals market. Combines ABC Ltd company profile, market sizing data (CAGR 9%, Bn INR progression), and industry drivers/opportunities. Clear "why this matters" foundation for the case argument.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Category and claim title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'State the category under analysis and the single take-away about it.'
+    expected_content_type: 'two-tone bold headline: category keyword + claim sentence'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bold blue keyword, then a pipe divider, then a black regular-weight claim clause.'
+      - 'Thin gradient rule (dark-to-light blue) underlines the title band.'
+  - section_id: 'sec-company-overview'
+    section_name: 'ABC Ltd overview stat panel'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-column'
+    section_purpose: 'Ground the analysis in the sponsoring company''s current scale and product footprint.'
+    expected_content_type: 'icon + label + value rows (Revenue, margin, reach, distribution) plus a small icon grid of product categories'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Boxed panel with a dark teal header bar ("Overview - ABC Ltd").'
+      - 'Four icon+label+value rows stacked vertically, then a 2x2 icon grid for product portfolio below a divider line.'
+  - section_id: 'sec-market-chart'
+    section_name: 'Breakfast cereals market size chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-column, upper'
+    section_purpose: 'Quantify market size growth to justify category attractiveness.'
+    expected_content_type: 'two-bar column chart (FY23 vs FY28E) with a CAGR badge'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Oval "CAGR 9%" badge floats above a dashed growth-trend line connecting the two bar tops.'
+  - section_id: 'sec-key-players'
+    section_name: 'Key players logo grid'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-column, lower-left'
+    section_purpose: 'Show the competitive set operating in this market.'
+    expected_content_type: '2x3 grid of brand logos'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Pale-blue rounded header label ("Key players") over a plain logo grid.'
+  - section_id: 'sec-attractiveness-ratings'
+    section_name: 'Market attractiveness ratings'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-column, lower-right'
+    section_purpose: 'Summarize a qualitative judgment on market attractiveness across three dimensions.'
+    expected_content_type: 'three labeled Low-to-High slider/gauge rows'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each row is a horizontal gray track with a filled circular marker positioned along a Low-High scale.'
+  - section_id: 'sec-growth-drivers'
+    section_name: 'Industry growth drivers panel'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-column, left of two'
+    section_purpose: 'Explain the structural drivers making the category grow.'
+    expected_content_type: 'icon + bold heading + bullet list'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Dashed-border, pale-fill rounded rectangle; icon-in-circle at top-left of the heading.'
+      - 'Pairs with sec-opportunities as a 2-across parallel grid.'
+  - section_id: 'sec-opportunities'
+    section_name: 'Opportunities for ABC Ltd panel'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'right-column, right of two'
+    section_purpose: 'Translate industry drivers into concrete opportunities for the sponsoring company.'
+    expected_content_type: 'icon + bold heading + bullet list'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same dashed pale-blue card treatment as sec-growth-drivers.'
+  - section_id: 'sec-footnote'
+    section_name: 'Source citation strip'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite the data sources for the market and consumer figures.'
+    expected_content_type: 'small gray citation text'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top: two-tone kicker title bar with gradient underline. Left column (~20% width): boxed "Overview - ABC Ltd" panel with icon+stat rows and a product-portfolio icon grid below. Center column (~45%): teal header bar "Breakfast Cereals" over a bar chart with a CAGR badge, with a key-players logo grid and attractiveness slider ratings side by side beneath it. Right two columns (~35%): two dashed-border insight panels ("Industry growth drivers", "Opportunities for ABC Ltd"), each icon-headed with a bullet list. Footer strip: source citation.'
+  reading_flow: 'Left-to-right across the three-column band under the title, top-to-bottom within each column.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#1B4F72 dark navy/teal (headers, bar chart, title kicker)'
+    - '#5DADE2 light blue (accent underline gradient, slider marker)'
+    - '#D6EAF8 pale blue (dashed insight-card fill)'
+  fonts: 'Bold sans-serif for headers and the title kicker; regular sans-serif body text with bold inline emphasis inside bullets.'
+  spacing_rhythm: 'Tight three/four-column grid with vertical whitespace gutters; dashed-border boxes create secondary grouping within the right-hand columns.'
+  icon_style: 'Flat duotone line icons (navy outline, light-blue fill accents) paired with each stat/insight heading.'
+  chart_treatments: 'Simple two-bar column chart with a dashed growth-trend line and an oval CAGR badge; horizontal Low-to-High slider/gauge bars for qualitative ratings.'
+candidate_block_schemas:
+  - 'Icon+label+value stat row, repeated vertically in a boxed panel (icon, bold label, value).'
+  - 'Dashed-border insight panel: icon-in-circle + bold heading + bullet list, repeats as a 2-across grid.'
+  - 'Low-to-High slider/gauge rating row with a filled circular marker position.'
+family_hints:
+  - 'Teal header bars with white bold text are used throughout the deck to divide sub-panels within a slide.'
+  - 'The circular/pill Low-High rating marker recurs on p3 and p5 as the "Untapped potential"/"Acquisition Potential" scale.'
+quality_flags: []

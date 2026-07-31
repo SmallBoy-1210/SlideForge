@@ -1,0 +1,97 @@
+observation_id: 'obs.marketing-colgate-transcend-2025.p007'
+source_id: 'src.marketing-colgate-transcend-2025'
+page: 7
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  rationale: 'Marketing strategy and channel mix slide. Top section: brand promise quote. Left side: Marketing Funnel (ToFu/MoFu/BoFu) with awareness/consideration/action tactics. Center: Analyzing ATL Strategies with four channels (Television, Digital Advertising, Print Media, Outdoor Advertising) broken into WHAT/HOW/WHY columns with reach/impact/confidence/effort metrics. Lower section: Analyzing BTL strategies with 6 tactical approaches. Barriers Addressed. Clear go-to-market strategy focus.'
+sections:
+  - section_id: 'sec-nav'
+    section_name: 'Deck chapter navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-chapter chevron strip with ''Communication'' highlighted.'
+    expected_content_type: 'row of 8 arrow-shaped tab labels, one highlighted'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same fixed 8-tab set as every other content slide in this deck; only the active tab changes.'
+  - section_id: 'sec-quote'
+    section_name: 'Brand promise quote callout'
+    section_archetype: 'quote-block'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band, below nav, full-width'
+    section_purpose: 'Open the communication strategy with Colgate''s premium brand-promise statement as the guiding voice for all channel tactics below.'
+    expected_content_type: 'one italicized quotation with embedded bold keyword phrases, in a dashed-outline box'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-funnel'
+    section_name: 'Marketing funnel (ToFu/MoFu/BoFu)'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-column'
+    section_purpose: 'Frame the communication plan around the standard awareness-consideration-action funnel.'
+    expected_content_type: 'a 3-tier inverted-triangle funnel graphic (ToFu/MoFu/BoFu), each paired with a stage label and 3 supporting tactic bullets'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Funnel segments are shaded in graduated red tones from dark (ToFu) to light (BoFu).'
+  - section_id: 'sec-atl-table'
+    section_name: 'ATL strategy WHAT/HOW/WHY/KPI table'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'center-right-column, upper-mid-body'
+    section_purpose: 'Break down each above-the-line channel (TV, digital, print, outdoor) into what it is, how it runs, why it is chosen, and how it is measured.'
+    expected_content_type: '4-row by 4-column table (one row per channel) with a small flat icon per channel row'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 4 channel rows (Television, Digital Advertising, Print Media, Outdoor Advertising), each icon-labeled and formatted identically across the WHAT/HOW/WHY/KPI columns.'
+  - section_id: 'sec-btl-matrix'
+    section_name: 'BTL strategy RICE-style scoring matrix'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'bottom-left-band, spans roughly 80pct of width'
+    section_purpose: 'Score six below-the-line tactics against Reach/Impact/Confidence/Effort so the team can justify prioritization (RICE score).'
+    expected_content_type: '6 tactic rows by 5 criterion columns, each cell a thumbs-up/sideways/down icon plus a short phrase'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Uses a traffic-light-style thumb icon (green up, yellow sideways, red down) per cell rather than numeric scores.'
+  - section_id: 'sec-barriers'
+    section_name: 'Barriers addressed callout'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'bottom-right-band, narrow column'
+    section_purpose: 'List the consumer barriers the communication plan is designed to overcome, closing with a supporting quote.'
+    expected_content_type: '4 short bullet phrases plus one italic supporting quote'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is the mitigation-less variant of risk-mitigation-box: a bulleted list of barriers/challenges with no paired mitigation column; the mitigations live implicitly in the ATL/BTL tactics above.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; row-2: full-width quote callout; body-left: Marketing Funnel (ToFu/MoFu/BoFu inverted-triangle stack plus captions); body-center-right: Analyzing ATL Strategies table (icon plus WHAT/HOW/WHY/KPI columns by 4 channel rows); lower band: Analyzing BTL strategies matrix (6 tactic rows by 5 criteria columns with thumb icons) on the left roughly 80pct width, Barriers Addressed list on the right roughly 20pct width'
+  reading_flow: 'top-down: nav, then quote, then the funnel (left) and ATL table (right) read side by side, then the BTL matrix and barriers read across the bottom band'
+  density: 'very-dense'
+token_readings:
+  dominant_colors: 'Same deck red/white/pink palette; graduated red shades used within the funnel graphic'
+  font_tendencies: 'Consistent bold red-header-white-text convention; small regular sans-serif inside the dense tables; italic for the quote and barriers callout'
+  spacing_rhythm: 'Dense multi-row/column tables with thin dashed dividers; least whitespace of the batch'
+  icon_style: 'Small flat two-tone icons for ATL channels (TV, digital ad monitor, newspaper, billboard) and traffic-light thumb icons for BTL scoring, the most icon-heavy slide in the batch'
+  chart_treatments: 'Graduated-shade inverted-triangle funnel chart with no axes or numeric scale, purely a qualitative stage diagram'
+candidate_block_schemas:
+  - 'channel-breakdown-table: icon plus channel-name row expanded across WHAT/HOW/WHY/KPI (or similar) columns, repeated per channel'
+  - 'rice-score-matrix: tactic-name rows scored via colored thumb icons across Reach/Impact/Confidence/Effort(/Score) columns'
+family_hints:
+  - 'Traffic-light thumb-icon scoring is a distinct token from the rest of the deck''s style, the first appearance of an icon-as-rating convention'
+  - 'Graduated-shade funnel diagram reuses the deck''s red palette from dark to light'
+quality_flags: []

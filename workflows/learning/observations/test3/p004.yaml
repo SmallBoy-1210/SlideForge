@@ -1,0 +1,79 @@
+observation_id: obs.test3.p004
+source_id: src.test3
+page: 4
+slide_archetype: appendix
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: Explicit "Appendix" title with very high density backup detail - two full-width segment-scoring tables, K-means iteration matrices, cluster assignment table, cluster scatter visual, and embedded Excel worksheet icon; reduced design care
+sections:
+  - section_id: sec-title
+    section_name: Appendix label
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: Label the slide as backup/appendix content
+    expected_content_type: single bold word, "Appendix"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-scoring-tables
+    section_name: Segment scoring tables
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: Present the full qualitative-then-quantitative segment scoring matrix underlying the clustering inputs
+    expected_content_type: two stacked pasted-Excel tables (9 rows x 10 metric columns), first qualitative labels then numeric 0-10 scores
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - Outlier scores highlighted in red text within the numeric table
+  - section_id: sec-iteration-tables
+    section_name: K-means iteration backup
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: bottom-strip
+    section_purpose: Show the raw K-means distance-iteration math and resulting cluster assignment as backup calculation
+    expected_content_type: "3 small side-by-side tables: iteration 1 distances, iteration 2 distances, final K1-K4 cluster assignment list"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-cluster-chart
+    section_name: Cluster scatter visualization
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: r3c3
+    section_purpose: Visualize the resulting K-means clusters as a bubble/scatter plot for a sanity-check view
+    expected_content_type: 3D-style bubble scatter chart, 4 color-coded cluster groups with a small legend
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - Small Excel-worksheet embed icon + caption sits at this zone's edge, marking a linked source workbook rather than carrying its own data
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: 'Appendix' title, left; logo lockup, right | center: two stacked full-width scoring tables | bottom-strip left ~60%: 3 small iteration/assignment tables | bottom-strip right: cluster scatter chart + Excel-embed icon"
+  reading_flow: "Top-down, left-to-right within each table row; scoring tables first, then the smaller iteration tables and chart at the bottom"
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - "#D9D9D9 alternating gray table row shading"
+    - "#4472C4 blue table header row"
+    - "#FF0000 red highlighted outlier digits"
+    - "purple gradient cluster-chart background"
+    - "black default text, white background"
+  font_tendencies: Small sans-serif (Office/Calibri-style) throughout; no bold hierarchy beyond header rows — pasted-spreadsheet aesthetic distinct from the custom-designed slides
+  spacing_rhythm: Very tight, dense spreadsheet-style grid with minimal margin
+  icon_style: Default Office green Excel icon for the worksheet embed; no custom icon system on this slide, contrasting with p001-p003
+  chart_treatments: 3D-look bubble/scatter cluster plot on a purple gradient background with a small K2/K3/K4 legend box
+candidate_block_schemas:
+  - "Pasted-Excel data table with alternating gray row shading and filter-arrow column headers"
+  - "Small side-by-side distance-matrix table trio for algorithm backup math"
+  - "Embedded-file icon + caption marking a linked source workbook"
+family_hints:
+  - "Appendix drops the custom purple/red icon system for raw pasted-Excel styling — a 'reduced design care' signal distinguishing appendix from the branded body slides"
+  - "Corner dashed motif and logo lockup persist even on this backup slide, maintaining minimal brand consistency deck-wide"
+quality_flags: []

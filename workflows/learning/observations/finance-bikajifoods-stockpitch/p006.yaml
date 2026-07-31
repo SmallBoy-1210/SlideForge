@@ -1,0 +1,109 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p006
+source_id: src.finance-bikajifoods-stockpitch
+page: 6
+slide_archetype: diagnosis
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: 'Pass-1 scored this 0.65 (below the usable threshold) on the concern that FY2026E/FY2027E columns pull it toward financial-projection. Having read the render directly: the slide''s two most visually weighted boxed elements are the Piotroski F-Score and Beneish M-Score panels, both explicitly framed as health/quality checks on the company''s current financial state ("suggests average-to-good financial strength", "signals healthy and transparent earnings quality") rather than forecasts. The forward columns are a normal continuation of an existing ratio table, not the slide''s focal claim. This reads as a solid diagnosis of current financial health with a financial-projection undertone, clearing the 0.70 bar.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title and editorial subhead'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide topic and state its editorial angle in one italic line.'
+    expected_content_type: 'bold header ("Financial Analysis") plus italic subhead sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right'
+    section_purpose: 'Carry the company brand mark on every content slide for identity reinforcement.'
+    expected_content_type: 'single oval brand logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-ratio-analysis-table
+    section_name: 'Ratio analysis table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, top'
+    section_purpose: 'Lay out the full set of financial ratios (growth, margins, returns, turnover, working-capital days) across 5 fiscal years as the slide''s primary evidentiary base.'
+    expected_content_type: 'dense multi-row table, 5 year columns (3 actual, 2 estimated, with the estimate columns visually highlighted)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-dupont-table
+    section_name: 'DuPont analysis table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, bottom'
+    section_purpose: 'Decompose return on equity into its margin, turnover, and leverage drivers.'
+    expected_content_type: 'small 4-row table (net profit margin, asset turnover, financial leverage, ROE) across the same 5 years'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-npm-chart
+    section_name: 'Revenue and net margin chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, top'
+    section_purpose: 'Visualize the revenue growth trajectory alongside net profit margin trend.'
+    expected_content_type: 'combo bar-plus-line chart, dual y-axis, 4 years'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-piotroski-score
+    section_name: 'Piotroski F-Score panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, middle'
+    section_purpose: 'Cite a specific forensic financial-strength score and interpret what it implies about current health.'
+    expected_content_type: 'gold banner heading over a short italic narrative paragraph citing one score value'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-beneish-score
+    section_name: 'Beneish M-Score panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, bottom'
+    section_purpose: 'Cite a specific forensic earnings-manipulation score and interpret what it implies about earnings quality.'
+    expected_content_type: 'gold banner heading over a short italic narrative paragraph citing one score value and its threshold'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orient the reader within the deck''s 6-part structure and show the current page number.'
+    expected_content_type: 'row of 6 section labels with the current one filled gold, plus a page number at the right edge'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: title left, logo right / left column: large ratio-analysis table over a smaller DuPont table / right column: revenue+NPM chart, then Piotroski panel, then Beneish panel, stacked / bottom deck-navigation strip'
+  reading_flow: 'title first, then left column top-to-bottom through both tables, then right column top-to-bottom through chart and the two score panels, ending on the nav strip'
+  density: very-dense
+token_readings:
+  dominant_colors: 'brand red #E31E24 (table header row, revenue bars, key metric row highlight), gold #D4A017 (DuPont/score panel banners, estimate-column header fill), light grey zebra-striping in the ratio table, white background'
+  fonts: 'bold red banner and dark table-header text; regular sans numeric table cells; bold red highlighting on the "Net Profit Margin" row and the FY2026E column header; italic sans narrative paragraphs in the score panels'
+  spacing_rhythm: 'ratio table uses tight row spacing with thin horizontal rules grouping related ratios (growth/margins, returns, turnover, working-capital days); score panels have generous padding around short paragraphs'
+  icon_style: 'none - this slide is entirely tabular/textual with one chart, no icon glyphs'
+  chart_treatments: 'combo bar-plus-line chart with dual y-axis (revenue in Rs cr on the left, NPM % on the right), red bars, gold line, bold value implicit via axis gridlines (only chart on the slide to use gridlines)'
+candidate_block_schemas:
+  - 'multi-year-ratio-table: dense financial ratio table with grouped row bands and a visually distinguished estimate-year column'
+  - 'forensic-score-panel: gold banner + short italic interpretive paragraph citing one named financial-quality score'
+family_hints:
+  - 'estimate-year columns are consistently highlighted (red/gold header fill) wherever forward years appear in a table across this deck'
+  - 'this is the only slide in the batch whose chart uses visible axis gridlines'
+  - 'gold banner + italic narrative panel is a distinct sub-pattern from the red-banner + bullet-list panels used elsewhere'
+quality_flags: []

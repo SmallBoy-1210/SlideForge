@@ -1,0 +1,98 @@
+observation_id: obs.strategy-kotak.p016
+source_id: src.strategy-kotak
+page: 16
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.73
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Reclassified from pass-1''s solution-overview (0.75). Verified against render: beyond the product-comparison cards (Term/ULIP1/ULIP2), payment panel, benefits list, and testimonials that continue the p014/p015 pattern, this screen carries a genuine pointer-line callout — a ''Pop up window'' label box connected by a thin leader line to a ''Money Back'' tag on the product card, explaining that specific UI feature. This is the exact ui-wireframe discriminating signal named in the taxonomy (''callout labels pointing at UI elements... feature names attached to screens rather than to arguments''), independently corroborating the same pattern already used to classify p009 primary ui-wireframe. Kept solution-overview as secondary because the slide is still fundamentally the concept-level product pitch continuing from p014/p015, with the annotation as one small addition rather than the slide''s whole organizing device. Confidence set at 0.73 — clears the 0.70 threshold but the annotation is a single small callout rather than p009''s more thorough 4-screen sequence, so held lower than that page.'
+sections:
+  - section_id: sec-product-cards
+    section_name: 'Term/ULIP1/ULIP2 product comparison cards'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left two-thirds (upper)'
+    section_purpose: 'Lets the user compare and select among three product variants with sum-insured and premium figures.'
+    expected_content_type: '3 parallel cards (Term, ULIP1, ULIP2), each with grey header bar, SI value, tenure, and monthly premium'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Zoomed/expanded version of p009''s r2c1 product/payment quadrant.'
+  - section_id: sec-money-back-callout
+    section_name: '''Money Back'' feature annotation'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-right (qualifier: overlay near product cards)'
+    section_purpose: 'Explains a specific in-app feature (premium-refund mechanics) by pointing a leader line from an explanatory popup box to the UI element that triggers it.'
+    expected_content_type: 'label box (''Pop up window'') + purple-header explanatory panel + thin pointer line + target tag (''Money Back'') + ''I Understand'' button'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This pointer-line-plus-label callout is the direct evidentiary basis for this slide''s primary-archetype reclassification to ui-wireframe — matches the taxonomy''s ''callout labels pointing at UI elements'' signal exactly, distinct from the deck''s other annotation-layer use on p011 (tag row with no leader lines).'
+  - section_id: sec-payment-panel
+    section_name: 'Payment / QR-pay panel'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-third'
+    section_purpose: 'Shows the checkout mechanism: scan-to-pay QR code and card-details entry form.'
+    expected_content_type: 'QR code block (''Scan to Pay''), card-number/expiry/name fields, ''Payment Portal'' label'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules: []
+  - section_id: sec-key-benefits
+    section_name: 'Key benefits / special rates list'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-left'
+    section_purpose: 'Reinforces the purchase decision with 3 quantified/qualified benefit statements.'
+    expected_content_type: 'icon + short label, 3 items (20% cheaper for women, early-stage cancer covered, instant payments up to 2L on claim)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    section_specific_rules: []
+  - section_id: sec-testimonials
+    section_name: 'Existing-customer testimonials'
+    section_archetype: quote-block
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-right'
+    section_purpose: 'Provides social proof for the purchase decision via two customer quotes.'
+    expected_content_type: '2 cards, each a grey circle avatar + italic quote + name/age attribution'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Testimonial body copy is literal placeholder lorem-ipsum text (''Neque porro quisquam...'') and attribution names (''Quisqua, Age 34'', ''Dolorsitamet, Age 34'') are clearly stand-in — not finalized content; do not treat as evidence for real customer-voice phrasing.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left two-thirds (upper): product comparison cards | top-right overlay: Money Back callout | right-third: payment panel | bottom-left: key benefits | bottom-right: testimonials'
+  reading_flow: 'product cards -> Money Back annotation -> payment panel -> key benefits -> testimonials'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#D9D9D9 (grey product-card header bars: Term/ULIP1/ULIP2)'
+    - '#4B2E83 (purple ''What is Money Back'' popup header)'
+    - '#CFEFC0 (pale green ''Money Back'' tag background)'
+    - '#4A1942 (deep plum ''Pay'' chevron button, matching p015''s accent)'
+    - '#BFBFBF (grey payment-panel background)'
+    - '#1B3A6B (navy key-benefit icons)'
+  fonts: 'consistent in-app sans-serif; bold black card headers; italic body text in testimonial bubbles.'
+  spacing_rhythm: 'very tight — popup overlay, payment form, and testimonial cards compete for the same visual band; several header/value pairs overlap (see quality_flags).'
+  icon_style: 'flat navy icons for benefits (percent-discount badge, ribbon/cancer-awareness icon, hands-with-coin icon); QR code block; grey circle placeholder avatars for testimonials.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Pointer-line popup annotation (label box + thin leader line + target tag) explaining an in-app feature — the defining ui-wireframe signal on this page; distinct from the deck''s other annotation-layer use (p011''s tag row, which has no leader lines).'
+  - 'Two-column testimonial mini-card (grey circle avatar + italic quote + name/age attribution) — no existing block matches; candidate for a dedicated ''testimonial-card'' block if corroborated elsewhere.'
+family_hints:
+  - 'Same product-UI register as p014/p015; zoomed expansion of p009''s r2c1 product/payment quadrant, now revealing the ''Money Back'' popup not visible at thumbnail scale — exactly as p009''s own section_specific_rules anticipated.'
+quality_flags:
+  - very-dense
+  - source-text-overlap
+  - incomplete-placeholder-content
+  - reclassified-from-pass1

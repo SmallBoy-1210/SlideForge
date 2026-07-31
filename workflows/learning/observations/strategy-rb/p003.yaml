@@ -1,0 +1,134 @@
+observation_id: 'obs.strategy-rb.p003'
+source_id: 'src.strategy-rb'
+page: 3
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified. Right half explicitly pitches two named product extensions (''Our Proposition- Handwash Tablets by Dettol'', ''Our Proposition- Herbal Handwashes by Dettol'') each with 3 pillar features, matching solution-overview''s big-idea-before-detail pattern; the left-half current-portfolio diagram is the justifying context, not the slide''s primary purpose.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Two-extensions claim banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States the slide''s takeaway: two product extensions are proposed, one along portfolio width and one along length.'
+    expected_content_type: 'full claim sentence, bold, on solid accent-color band'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same green/yellow banner treatment and position as p002 — deck-wide key-message-banner convention.'
+  - section_id: 'sec-portfolio-width-row'
+    section_name: 'Current portfolio width diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Shows the existing Dettol handwash product-type lineup as the ''width'' axis, with a visible gap (question-mark icon) motivating the width extension.'
+    expected_content_type: 'Dettol logo + row of 3 product photos in dashed boxes + 1 question-mark gap icon, spanned by a horizontal double-arrow, with a rotated orange tab label'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Vertical rotated ''Portfolio Width'' tab (orange solid fill, white bold rotated text) matches the ''vertical color rails with rotated caps labels'' variant of blk.section-header-chip.001 explicitly.'
+      - 'Rejected blk.two-by-two-matrix.001: this is a single width-axis row of product types, not two crossed axes forming 4 quadrants with pole labels — no quadrant structure present.'
+  - section_id: 'sec-portfolio-length-checklist'
+    section_name: 'Current portfolio length checklist'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-half (lower)'
+    section_purpose: 'Enumerates existing line-extension variants per product type as the ''length'' axis, reinforcing the gap the recommendation will fill.'
+    expected_content_type: 'checkbox list of variant names in 3 columns, spanned by a vertical double-arrow, with a rotated orange tab label'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Column item counts vary (5/3/1) — variable-length checklist, not a fixed grid.'
+  - section_id: 'sec-portfolio-opportunity-banner'
+    section_name: 'Opportunity bridge statement'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-left (lower third)'
+    section_purpose: 'Condenses the left-column diagnosis into one bottom-line bridge sentence before pivoting to the propositions on the right.'
+    expected_content_type: 'single bold sentence on a solid rounded-pill green banner'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-proposition-width'
+    section_name: 'Proposition — Handwash Tablets'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-half (upper)'
+    section_purpose: 'Names and justifies the width-extension product with 3 pillar benefits.'
+    expected_content_type: 'product photo + dashed-outline header (''Our Proposition- Handwash Tablets by Dettol'') + 3 dashed-bordered bullet lines with bold italic lead-in terms'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001', 'blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'The solid orange ''Portfolio Width'' label above this card is the blk.section-header-chip.001 match; the dashed ''Our Proposition-'' sub-header is a distinct lighter dashed treatment (consistent with p002''s dashed-vs-solid header distinction) and is not counted as a second chip match.'
+      - 'Green connector arrow visually derives this card from sec-portfolio-width-row — pairs diagnosis with proposition, same rhetorical move as p002''s ''Segments/Features to Focus'' arrows.'
+  - section_id: 'sec-proposition-length'
+    section_name: 'Proposition — Herbal Handwashes'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-half (lower)'
+    section_purpose: 'Names and justifies the length-extension product with 3 pillar benefits.'
+    expected_content_type: 'product photo + dashed-outline header (''Our Proposition- Herbal Handwashes by Dettol'') + 3 dashed-bordered bullet lines with bold italic lead-in terms'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001', 'blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Structurally identical to sec-proposition-width — the pair forms one repeated 2-instance insight-card group.'
+  - section_id: 'sec-deck-footer-band'
+    section_name: 'Team/institution/competition footer strip'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Persistent deck chrome identifying the team, institution, and competition.'
+    expected_content_type: '''TEAM LUCKNOW NAWABS'' text + ''IIM Lucknow'' navy box (left) + ''GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose'' lockup (right)'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Verbatim identical to p002''s footer, same position/scale — confirms this is fixed deck chrome, not slide-specific content.'
+  - section_id: 'sec-logo-strip-header'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent sponsor branding (Reckitt).'
+    expected_content_type: 'single sponsor wordmark/logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: key-message banner + Reckitt logo top-right | left-half upper: current-portfolio width row (product photos + gap icon) | left-half lower: portfolio-length checklist + green opportunity banner | vertical dashed divider | right-half upper: Portfolio Width chip + Handwash Tablets proposition card | right-half lower: Portfolio Length chip + Herbal Handwashes proposition card | bottom-strip: team/institution/competition footer'
+  reading_flow: 'Top banner claim, then left column top-to-bottom (current width row, then length checklist, then green opportunity banner), then green arrows carry the eye right to the two proposition cards read top-to-bottom.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#2CA050', name: 'bright green (banner fill, current-portfolio branding, opportunity pill)' }
+    - { hex: '#FFF200', name: 'bright yellow (headline text)' }
+    - { hex: '#F07F1B', name: 'orange (solid header chips + dashed card borders/headers)' }
+    - { hex: '#1F4E9C', name: 'blue (bold italic lead-in terms inside proposition bullets)' }
+  font_tendencies: 'Serif deck-wide (headline, chips, body). Bold italic serif used specifically for bullet lead-in terms (''Portable:'', ''Skin friendly:'') — an emphasis convention distinct from p002''s plain bold numerals.'
+  spacing_rhythm: 'Vertical dashed green divider splits diagnosis (left) from proposition (right), same structural device as p002''s vertical dashed divider.'
+  icon_style: 'Hand-drawn cartoon speech-bubble question-mark icons (black outline, yellow fill, red question mark) mark an unfilled portfolio gap — a doodle-style icon distinct from p002''s flat line icons and p001''s thin line icons; real product photography used in place of icons/mockups elsewhere on this slide.'
+  chart_treatments: 'None — no charts; product photography and directional arrows carry the argument instead of data visualization.'
+candidate_block_schemas:
+  - 'Product-photo-based portfolio width/length diagram: rotated solid-chip axis tabs + dashed-box product row + checklist column + double-headed arrows, all pointing toward a diagnosis-to-proposition arrow-link — a bespoke framework-diagram-zone implementation built from real product images rather than icons or shapes.'
+  - '''Diagnosis-tab arrow-linked-to-proposition-card'' rhetorical pairing recurs identically in structure to p002''s ''Segments/Features to Focus'' arrow-link — worth tracking as a deck-level (possibly family-level) recurring composition pattern across slides, not just within one.'
+family_hints:
+  - 'Same green/yellow/orange palette as p002, reinforcing a deck-wide (not slide-specific) accent system.'
+  - 'Bold-italic serif lead-in terms inside bullet lists is a new typographic convention not seen on p001/p002 — track whether it recurs.'
+  - 'Icon style is inconsistent slide-to-slide (pink line p001, black line p002, cartoon doodle p003) — a notable family-cohesion signal (or lack thereof) worth flagging at synthesis.'
+quality_flags: []

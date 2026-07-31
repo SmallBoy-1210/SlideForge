@@ -1,0 +1,109 @@
+observation_id: obs.strategy-vodafone-2020.p001
+source_id: src.strategy-vodafone-2020
+page: 1
+slide_archetype: team-intro
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.92
+  rationale: Clear team-intro slide showing four team members from IIM Lucknow with
+    photos, names, credentials/colleges, and personal quotes about business principles.
+    Deck opener establishing team and framing mindset.
+  original_candidate_slug: candidate:event-tagline
+sections:
+- section_id: sec-title
+  section_name: Team name and institution
+  section_archetype: slide-title
+  parent_slide_archetype: team-intro
+  relative_position: top-band
+  section_purpose: Identify the presenting team and its academic affiliation.
+  expected_content_type: team name + institution/year headline text
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-vois-logo
+  section_name: VOIS sponsor wordmark
+  section_archetype: logo-strip
+  parent_slide_archetype: team-intro
+  relative_position: top-right
+  section_purpose: Identify the case sponsor (Vodafone Intelligent Solutions).
+  expected_content_type: small wordmark
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-hero-visual
+  section_name: Team collaboration illustration
+  section_archetype: hero-visual
+  parent_slide_archetype: team-intro
+  relative_position: center
+  section_purpose: Set a tech/strategy tone via thematic illustration rather than
+    carry data.
+  expected_content_type: full-height illustration of figures around a glowing globe
+    hologram, with sponsor wordmark inset at the base
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-persona-cards
+  section_name: Team member credential cards
+  section_archetype: persona-card
+  parent_slide_archetype: team-intro
+  relative_position: four corners (top-left, bottom-left, top-right, bottom-right)
+  section_purpose: Introduce each team member with a personal philosophy/quote.
+  expected_content_type: photo + name + italicized personal-principle quote, 4 instances
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each card is joined to a specific figure inside the center hero illustration by
+    a thin pointer line — an annotation-layer relationship layered onto the persona
+    cards and hero visual rather than a separate zone.
+- section_id: sec-event-tagline
+  section_name: Competition event tagline
+  section_archetype: candidate:tagline-strip
+  parent_slide_archetype: team-intro
+  relative_position: bottom-band
+  section_purpose: Name the competition round/theme the submission is for.
+  expected_content_type: event name + italic theme line ("VANTAGE 2020 — Reimagine
+    the Future")
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Does not cleanly fit an existing section archetype: not logo-strip (no logo image),
+    not team-attribution (names the event, not the team). Proposing candidate:event-tagline
+    for orchestrator review rather than forcing a fit.'
+  _orig: {}
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-red background. Top-band title centered, sponsor wordmark
+    top-right corner. Center: large hero illustration in a white-bordered frame. Four
+    persona cards at the outer corners, each pointer-lined to a figure in the illustration.
+    Bottom-band: competition tagline.'
+  reading_flow: Title first, then the center hero illustration, then outward to each
+    persona card following its pointer line, ending at the bottom tagline.
+  density: moderate
+token_readings:
+  dominant_colors:
+  - hex: '#7A0C0C'
+    name: deep maroon/red full-bleed background
+  - hex: '#F5E1B8'
+    name: cream/tan quote-card fill
+  - hex: '#FFFFFF'
+    name: white title text and hero-frame border
+  fonts:
+    heading: sans-serif bold, large scale (title)
+    body: sans-serif bold for names, italic serif-leaning sans for quotes
+  spacing_rhythm: symmetric 4-corner layout around a dominant center frame
+  icon_style: flat illustrated 3D-style figures and a glowing wireframe-globe hologram
+    motif (stock-illustration style, not the deck's own icon set)
+  chart_treatments: none
+candidate_block_schemas:
+- Photo + name + italicized-quote card in a cream box, pointer-lined to a matching
+  figure in a central illustration — no existing block matches this persona-card treatment;
+  worth tracking if it recurs.
+family_hints:
+- Deep maroon/red brand field (institutional VOIS red, distinct from the Unstop deck's
+  navy/gold)
+- Pointer-line annotation connecting peripheral cards to a central illustration —
+  same structural idea as the unstop deck's red leader-line roadmap (p009) but applied
+  to identity rather than schedule
+quality_flags: []

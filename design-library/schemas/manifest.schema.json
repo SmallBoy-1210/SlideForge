@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "slideforge/manifest.schema.json",
+  "title": "Source Manifest",
+  "description": "One manifest per source file, produced during ingestion (Stage 3).",
+  "type": "object",
+  "required": ["source_id", "original_path", "file_type", "source_class", "status"],
+  "properties": {
+    "source_id": { "type": "string", "pattern": "^src\\.[a-z0-9-]+$", "description": "src.<company>-<event-or-round>, e.g. src.kotak-national-finale" },
+    "original_path": { "type": "string", "description": "Path to the untouched original file, relative to repo root" },
+    "converted_path": { "type": "string", "description": "Path to PPTX→PDF conversion if applicable (under source-materials/converted/)" },
+    "learning_path": { "type": "string", "description": "The file the learning pipeline reads: the de-watermarked or converted copy where one exists, else the original. Renders and extraction resolve from this." },
+    "domain": { "type": "string", "description": "Functional domain folder of the source corpus (Finance, Marketing, Others, Prod Analytics, Strategy). Descriptive only; NOT competition rank, which is never recorded." },
+    "file_type": { "type": "string", "enum": ["pptx", "pdf", "image"] },
+    "source_class": {
+      "type": "string",
+      "enum": ["solution-deck", "brand-exemplar", "mixed", "unknown"],
+      "description": "solution-deck = student/team competition submission; brand-exemplar = company-authored (problem statements etc.)"
+    },
+    "company": { "type": "string" },
+    "competition": { "type": "string" },
+    "page_count": { "type": "integer", "minimum": 0 },
+    "size_bytes": { "type": "integer", "minimum": 0 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "status": { "type": "string", "enum": ["ready", "excluded", "needs-conversion", "duplicate-suspect"] },
+    "quality_flags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "e.g. 'zero-byte', 'scan-heavy', 'low-resolution', 'duplicate-of:src.x'"
+    },
+    "learning_priority": { "type": "string", "enum": ["high", "normal", "low"] },
+    "notes": { "type": "string" }
+  }
+}

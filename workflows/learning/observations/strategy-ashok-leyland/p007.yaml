@@ -1,0 +1,120 @@
+observation_id: obs.strategy-ashok-leyland.p007
+source_id: src.strategy-ashok-leyland
+page: 7
+slide_archetype: market-sizing
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Render-confirmed: continuation of ''TOTAL POTENTIAL MARKET SIZE'' with the ''INTERNATIONAL MARKET SIZE'' toggle active. A genuine 3-tier tapering funnel (8 billion world population -> 3.4 billion rural -> 60% with limited health access) sits left, feeding 3 target-market cards (Australia/Africa/South-East Asia globes+maps with rural-access % and per-year unit estimates). Bottom-left is a comparison TABLE (''Similar Solutions'': Australia''s Royal Flying Doctor Service and Africa''s AMREF Flying Doctors vs. ''Our Value Propositions'') — pass-1 mislabeled this ''chart-zone''; it is a table, corrected to comparison-criterion-row. Bottom-right: strategic-advantage icon row and a projections callout stack.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (total potential market size, international)'
+    expected_content_type: 'centered bold white heading on dark navy bar'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck-phase chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band, below title'
+    section_purpose: 'Show deck phase position (Market Size active)'
+    expected_content_type: '6-segment chevron strip, one active'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-scope-toggle
+    section_name: 'Domestic vs. international scope banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: market-sizing
+    relative_position: 'below nav strip'
+    section_purpose: 'Indicate this slide covers the international portion of the market-sizing exercise'
+    expected_content_type: 'two arrow-shaped banners, international side highlighted'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-population-funnel
+    section_name: 'World-to-target population funnel'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third'
+    section_purpose: 'Narrow world population down to the addressable rural, limited-health-access segment'
+    expected_content_type: '3-tier tapering funnel, one figure per tier'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.funnel-diagram.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Solid single-hue-per-tier funnel matches blk.funnel-diagram.001 construction exactly — second corpus occurrence beyond the block''s original single-source evidence']
+  - section_id: sec-target-market-cards
+    section_name: 'International target-market cards'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: 'center-right'
+    section_purpose: 'Present rural-access % and per-unit demand estimate for 3 candidate countries/regions'
+    expected_content_type: 'globe/map image + % stat + per-year unit range, x3'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-comparison-table
+    section_name: 'Similar-solutions comparison table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-left'
+    section_purpose: 'Compare existing mobile-healthcare providers against Ashok Leyland''s value proposition'
+    expected_content_type: '3-column x 2-row table: Players / Current Services / Our Value Propositions'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-strategic-advantage-icons
+    section_name: 'Strategic-advantage icon row'
+    section_archetype: insight-card
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-center'
+    section_purpose: 'List Ashok Leyland''s strategic advantages entering these markets'
+    expected_content_type: '4 icon+label items in a dashed-border container'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-projections-stack
+    section_name: 'Projection stat callouts'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-right'
+    section_purpose: 'Summarize projected unit count, average price, and total market value'
+    expected_content_type: '3 stacked callout rows with bolded figures'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-footer
+    section_name: 'Team + institution + sponsor footer band'
+    section_archetype: team-attribution
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome crediting team and sponsor'
+    expected_content_type: 'team name + members + institution + sponsor logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + nav + scope banner; left-third: population funnel; center-right: 3 target-market cards; bottom-left: comparison table; bottom-center: advantage icons; bottom-right: projection stack; footer strip'
+  reading_flow: 'top-down, then left funnel feeds rightward into target-market cards, then down into the 3 bottom-row sub-panels'
+  density: dense
+token_readings:
+  dominant_colors: ['orange/blue/green funnel tiers (~#D97B3F, ~#3B6FB5, ~#4B8F3A)', 'purple highlighted country regions on maps (~#7C5FA8)', 'sky-blue section header pills (~#2196C9)', 'navy comparison-table header row (~#0B1F4D)']
+  fonts: 'Bold serif title; sans-serif body; bold serif small-caps for ''Australia/Africa/South-East Asia'' country labels'
+  spacing_rhythm: '3-column even split for target-market cards; bottom row split into 3 roughly equal panels'
+  icon_style: 'flat rounded icons (network/brand/lightbulb/handshake) for strategic advantages; photographic globe/map renders for geography'
+  chart_treatments: 'no native charts on this page — funnel and stacks are shape-based, not chart-object based'
+candidate_block_schemas: []
+family_hints:
+  - 'Sky-blue rounded-rect header pills (''Similar Solutions'' / ''AL''''s Strategic Advantage'' / ''Projections'') are the same section-header-chip device seen elsewhere in the deck, just a different hue'
+quality_flags: ['pass1-content-mismatch-corrected']

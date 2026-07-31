@@ -1,0 +1,130 @@
+observation_id: obs.strategy-lodha.p002
+source_id: src.strategy-lodha
+page: 2
+slide_archetype: problem-framing
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.6
+  secondary_archetype: diagnosis
+  rationale: 'Pass-1 classified this page as agenda based solely on the persistent
+    chevron nav strip at the top (deck chrome present on every content page, active
+    segment reading PROJECT OVERVIEW), not on this page''s own body content. Render-verified:
+    the six panels underneath -- Location and Land Size, Development Strategy &
+    Objective (an Ansoff-style 2x2 growth matrix), Competition from surrounding locations
+    (regional map), Potential Business Models & Imp Metrics, Analysing Consumer behavior
+    (a second 2x2 matrix), and Sustainability and ESG -- restate case context and
+    background rather than list the deck''s own numbered section structure (which
+    is what agenda requires). Reclassified primary archetype to problem-framing.
+    Secondary set to diagnosis because several panels (competition, consumer-behavior
+    matrix) are already analytical, foreshadowing the dedicated diagnosis page (p3,
+    Opp. Assessment tab). Confidence held at 0.60 because the slide genuinely mixes
+    six distinct content modes with no single unifying claim.'
+  escalation_reason: 'Confidence 0.60 (below 0.70 threshold) on a six-panel hybrid
+    page with no unifying key-message claim; also a reclassification away from pass-1''s
+    agenda (chrome-as-content confusion) -- orchestrator should confirm the problem-framing/diagnosis
+    split.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress across 10 named sections with the current one highlighted.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical strip repeats on every content page (p2-p18); dropped on the title (p1) and closing (p19) slides.'
+  - section_id: sec-location
+    section_name: 'Location and Land Size'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'r1c1 (top-left third)'
+    section_purpose: 'Establish the site''s physical context: acreage, proximity to Mumbai, and adjacency to an existing township.'
+    expected_content_type: '4 bullet facts'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-dev-strategy
+    section_name: 'Development Strategy & Objective'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'r1c2 (top-center third)'
+    section_purpose: 'Position the new Villament product using an Ansoff-style existing/new market x product growth matrix.'
+    expected_content_type: '2x2 matrix, 4 quadrant labels, one quadrant circled as the chosen strategy'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.two-by-two-matrix.001, blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Conceptual (label-per-quadrant) variant; the target quadrant (''Villament'' under Product Development) is circled in gold as an emphasis device.'
+  - section_id: sec-competition
+    section_name: 'Competition from surrounding locations'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'r1c3 (top-right third)'
+    section_purpose: 'Show where the proposed site sits relative to competing luxury/second-home destinations.'
+    expected_content_type: 'regional map with 3-4 highlighted competitor locations + one callout arrow'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.pin-marker-map.001, blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Markers here are colored highlight boxes (Karjat, Lonavala, Alibaug) plus one red pin + arrow callout, not plain dots -- a light variant of the pin-marker-map anatomy, still serving the same purpose.'
+  - section_id: sec-business-models
+    section_name: 'Potential Business Models & Imp Metrics'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'r2c1 (bottom-left third)'
+    section_purpose: 'Lay out the plots-vs-villas business-model options considered and the profitability/market-share targets used to judge them.'
+    expected_content_type: 'nested bullet list of options + 2 target metrics'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-consumer-behavior
+    section_name: 'Analysing Consumer behavior'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'r2c2 (bottom-center third)'
+    section_purpose: 'Classify the Villament purchase decision on a buying-behavior 2x2 (involvement x perceived brand difference).'
+    expected_content_type: '2x2 matrix, 4 quadrant labels, one quadrant circled'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.two-by-two-matrix.001, blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Second 2x2 matrix on the same slide as sec-dev-strategy -- both use the identical gold-circle-around-the-answer emphasis device.'
+  - section_id: sec-sustainability
+    section_name: 'Sustainability and ESG'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'r2c3 (bottom-right third)'
+    section_purpose: 'Flag the ESG angles (UN SDG 9 and 11) relevant to the development.'
+    expected_content_type: '2 SDG icon badges + supporting bullet text'
+    visual_priority: 3
+    linked_block_schema_ids: [blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: full-width gold-and-cream chevron nav strip (10 tabs, PROJECT OVERVIEW active). Below, a 2-row x 3-col grid of six dashed-border gold-header panels: row1 = Location and Land Size (left), Development Strategy & Objective incl. Ansoff matrix (center), Competition from surrounding locations incl. regional map (right); row2 = Potential Business Models & Imp Metrics (left), Analysing Consumer behavior incl. 2x2 matrix (center), Sustainability and ESG incl. SDG icons (right). Thin gold rule + page number at the very bottom.'
+  reading_flow: 'Nav strip read first for orientation, then left-to-right, top-to-bottom across the 2x3 panel grid.'
+  density: dense
+token_readings:
+  dominant_colors: ['#A9822E gold header bars', '#FFFFFF panel fill', '#1A1A1A charcoal text', '#A9822E dashed panel borders']
+  fonts: 'Bold sans-serif caps on the gold header chips; regular sans-serif body bullets; bold inline emphasis for key facts.'
+  spacing_rhythm: 'Rigid 2x3 grid of equal-height dashed panels with consistent internal padding.'
+  icon_style: 'Mostly text-only panels; two small flat-color UN-SDG-style icon badges (orange #9 industry/innovation, orange #11 cities) in the Sustainability panel only.'
+  chart_treatments: 'One native 2x2 axis-labeled matrix (Ansoff-style) and one regional road/political map with highlighted-box + pin/arrow callouts; no bar/line/pie charts on this page.'
+candidate_block_schemas:
+  - 'Dashed-border, gold-header-chip content panel repeated 6x in a fixed grid -- the deck''s standard body-content container (see linked insight-card + section-header-chip).'
+family_hints:
+  - 'Gold-circle-around-the-answer highlight device reused across both 2x2 matrices on this page -- a strong family signal for how this deck marks "the chosen option" inside a framework diagram.'
+quality_flags: [pass1-content-mismatch-corrected, sections-uncertain]

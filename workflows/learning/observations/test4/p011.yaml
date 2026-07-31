@@ -1,0 +1,84 @@
+observation_id: obs.test4.p011
+source_id: src.test4
+page: 11
+slide_archetype: process
+classification:
+  confidence: 0.87
+  classified_by: haiku-pass1
+  rationale: "Step-by-step mobile interface flow for Flipkart Friends feature; shows sequential app screens with arrows connecting progression: visibility button → interaction options → add friends → share screen & shop together, demonstrating input→output logic"
+sections:
+  - section_id: sec-flow-title-banner
+    section_name: Interface walkthrough title banner
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: top-band, full-width
+    section_purpose: Names the interface/feature being walked through
+    expected_content_type: "yellow full-width banner headline"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-app-screen-steps
+    section_name: App screenshot step sequence
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: center, full-width row
+    section_purpose: Walks the viewer through the feature's UI step by step
+    expected_content_type: "phone-mockup screenshot + 1-2 line caption below, in a left-to-right sequence"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 5 screens in the sequence, connected by bold blue right-pointing chevron arrows"
+      - "Red rectangle callout boxes highlight the specific UI element each step introduces"
+
+  - section_id: sec-flow-annotation
+    section_name: UI callout highlights
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: center, overlaid on the screenshots
+    section_purpose: Directs attention to the exact UI control relevant to each step
+    expected_content_type: "red rectangle highlight box per screenshot"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+
+  - section_id: sec-footer-branding
+    section_name: Deck footer lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: process
+    relative_position: bottom-strip
+    section_purpose: Persistent deck branding
+    expected_content_type: "WIRED + Power-of-1 logo lockup on an orange bar"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top-band: title banner; center full-width row: 5 phone mockups evenly spaced left-to-right with captions beneath and connecting arrows; large empty margin below before the footer"
+  reading_flow: "strict left-to-right across the 5 screens, matching the app's actual click path"
+  density: moderate
+
+token_readings:
+  dominant_colors:
+    - "#FFFFFF white background"
+    - "#FFC220 yellow banner"
+    - "black phone-frame bezels"
+    - "red highlight boxes"
+    - "blue connector arrows"
+    - "#F2662A orange footer strip"
+  font_tendencies: "Bold caps banner text; regular caption text centered under each phone"
+  spacing_rhythm: "Even 5-column grid, generous vertical whitespace above/below the phone row"
+  icon_style: "Realistic phone-frame mockups (rounded bezel, notch), red rectangle UI callouts, solid blue chevron arrows (same token as pp4, 10)"
+  chart_treatments: "none"
+
+candidate_block_schemas:
+  - "Phone-mockup + caption + connecting chevron arrow, chained left-to-right to depict a user flow (same pattern as p4's mockups but now sequenced)"
+  - "Red rectangle UI-callout highlight overlaid on a screenshot"
+
+family_hints:
+  - "Confirms product-mockup + chevron-arrow as a deck-wide connective block (pp4, 10, 11)"
+  - "Visually the least dense content slide after title/closer/divider — process/UI-flow slides in this deck favor whitespace over the data-dense table treatment"
+
+quality_flags: []

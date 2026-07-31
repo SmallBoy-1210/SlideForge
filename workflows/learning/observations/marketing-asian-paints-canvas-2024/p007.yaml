@@ -1,0 +1,94 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2024.p007'
+source_id: 'src.marketing-asian-paints-canvas-2024'
+page: 7
+slide_archetype: 'process'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'roadmap'
+  rationale: 'Pass-1''s roadmap label was based on the phase-chevron band and phase-row-like structure, but roadmap per taxonomy denotes strategic sequencing over horizons (Horizon 1/2/3, company rollout stages), whereas this slide maps the customer''s own purchase journey and mechanism through parallel digital/physical swimlanes with connector lines - a closer match to process (''arrows/chevrons, step sequences, input-to-output logic''). Reclassified primary to process; retained roadmap as secondary_archetype since the chevron stage-band and lifecycle-loop strip do carry phase-row/timeline-band signals consistent with a roadmap reading.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Phygital journey roadmap banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Names the slide as a map of the customer''s combined physical-plus-digital (''phygital'') purchase journey.'
+    expected_content_type: 'short bold italic headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-phase-chevrons'
+    section_name: 'Purchase-funnel stage chevrons'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'process'
+    relative_position: 'band directly below the title banner, full width'
+    section_purpose: 'Segments the customer journey into five sequential purchase-funnel stages that structure the two lanes below.'
+    expected_content_type: '5 chevron-shaped stage labels (Awareness & Information Search, Entering Painting Cycle, Consideration, Intention to Purchase, Purchase)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Chevrons alternate maroon/gold/maroon/gold/maroon fill, giving a visual rhythm rather than color-coding meaning.'
+      - 'Each stage column below inherits its width from the chevron above it.'
+  - section_id: 'sec-digital-lane'
+    section_name: 'Digital touchpoint swimlane'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'process'
+    relative_position: 'upper lane, spanning the five stage columns'
+    section_purpose: 'Traces the sequence of digital touchpoints (app, website, kiosk, expert chat) a customer moves through in each funnel stage.'
+    expected_content_type: 'row of connected circular icon nodes with short captions above/below, one cluster per stage column'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Icon nodes are connected by thin lines within a stage and left disconnected between stages, implying continuity within but not across stages.'
+      - 'Converges with the physical lane at the final ''Purchase'' stage via ''Locate Dealer''/''AP Home Service'' nodes.'
+  - section_id: 'sec-physical-lane'
+    section_name: 'Physical touchpoint swimlane'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'process'
+    relative_position: 'lower lane, spanning the five stage columns, directly beneath the digital lane'
+    section_purpose: 'Traces the parallel sequence of physical/offline touchpoints (contractor recommendation, in-store sampler, dealer visit) mirroring the digital lane above.'
+    expected_content_type: 'row of connected circular icon nodes with short captions, one cluster per stage column'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Visually mirrors the digital lane''s node-and-line styling to reinforce that both are equally weighted paths, not primary/secondary.'
+      - 'Converges with the digital lane at ''Buy Offline'' in the final stage.'
+  - section_id: 'sec-lifecycle-strip'
+    section_name: 'Phygital lifecycle recap strip'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom band, full width'
+    section_purpose: 'Recaps the entire journey as a simplified six-stage lifecycle loop (Inspire, Explore, Research, Select, Purchase, User), summarizing the detailed lanes above in plain language.'
+    expected_content_type: '6 uniform rounded-rectangle labels connected left-to-right by arrows'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Simpler and more uniform in styling than the chevron band above, functioning as a summary strip rather than a detailed stage map.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: full-width red title banner; below it: 5-stage chevron header band; main body: two stacked swimlanes (Digital above, Physical below) each with a narrow left-hand lane-label column; bottom: 6-box lifecycle recap strip'
+  reading_flow: 'left-to-right across the chevron band, then left-to-right through the digital lane, then left-to-right through the mirrored physical lane, then left-to-right across the bottom recap strip.'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'red-orange banner (approx #F0391A); alternating maroon (approx #8B1E1E) and gold (approx #D4A017) chevron fills'
+  accent_colors: 'purple vertical lane-label text (approx #6B2C91); solid coral-red rounded boxes (approx #F45B5B) in the bottom lifecycle strip'
+  font_tendencies: 'bold italic white banner headline; bold black chevron-stage labels; bold white text on lifecycle boxes'
+  spacing_rhythm: 'five evenly-divided stage columns; nodes within a stage tightly grouped, more whitespace between stage columns than within them'
+  icon_style: 'uniform flat monoline white icon on a solid blue circle (approx #3F6FBF) - a single-color icon treatment distinct from the multi-color icon set seen on pages 2-4'
+  chart_treatment: 'not applicable - node-and-line swimlane diagram rather than a conventional chart'
+candidate_block_schemas:
+  - 'swimlane-icon-sequence: horizontal lane with a left-hand label, containing clusters of connected circular icon nodes with captions, one cluster per journey stage'
+  - 'chevron-stage-band: five alternating-color chevron shapes carrying stage names, spanning the slide width'
+  - 'step-loop-footer-strip: uniform rounded-rectangle boxes linked by simple arrows, summarizing a longer process in a single recap row'
+family_hints:
+  - 'red banner header convention continues from pages 2-6.'
+  - 'monoline blue-circle icon set introduced here differs from the multi-color flat icon set on pages 2-4 and the cartoon-avatar style on page 6 - at least three icon sub-families now observed in this deck, worth flagging for family/token clustering.'
+  - 'purple accent color for lane/axis labels continues the deck-wide purple convention seen on pages 2-6.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected - top banner (''PHYGITAL JOURNEY ROADMAP'') is a plain topic label, not a claim sentence, so relabeled from key-message-banner to slide-title.'
+  - 'reclassified from roadmap (pass-1) to process - see classification.rationale.'

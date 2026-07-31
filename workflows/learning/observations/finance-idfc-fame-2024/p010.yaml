@@ -1,0 +1,86 @@
+observation_id: obs.finance-idfc-fame-2024.p010
+source_id: src.finance-idfc-fame-2024
+page: 10
+slide_archetype: conclusion
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: '"THANK YOU" closing slide with team credentials and photos. Deck closer signaling final position with call to action (implicit in thank you). Matches conclusion archetype.'
+sections:
+  - section_id: sec-hero-background
+    section_name: 'Full-bleed hero photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'full-canvas (background)'
+    section_purpose: 'Set an evocative, motion/journey tone ("driving forward") behind the closing message'
+    expected_content_type: 'full-bleed photo of a car driving through a light-streaked tunnel, motion-blurred, warm-to-cool gradient'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-title-thankyou
+    section_name: 'Thank you title block'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: center
+    section_purpose: 'Close the deck with the competition name and a direct thank-you'
+    expected_content_type: 'large bold serif/slab display text ''FAME 4.0'' over bold red ''THANK YOU'', center-aligned on a translucent light band'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-team-name
+    section_name: 'Team and institution name'
+    section_archetype: team-attribution
+    parent_slide_archetype: conclusion
+    relative_position: 'center (below title)'
+    section_purpose: 'Attribute the submission to the presenting team and institution'
+    expected_content_type: 'white bold text: ''Team Reinvention Crew'' / ''IIM Lucknow'''
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-team-photos
+    section_name: 'Team member portrait row'
+    section_archetype: persona-card
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-band'
+    section_purpose: 'Introduce the three team members with photo and credentials'
+    expected_content_type: 'rounded-square portrait photo + name + 2-line internship/education caption, repeated 3x evenly spaced'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-bank-logo
+    section_name: 'Sponsor bank logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top-right corner'
+    section_purpose: 'Reiterate the competition-hosting brand'
+    expected_content_type: 'IDFC FIRST Bank logo on a maroon tile'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    full-canvas background: photographic tunnel/motion-blur hero image
+    top-right: IDFC FIRST Bank logo tile
+    center: "FAME 4.0" / "THANK YOU" title block over a translucent band
+    center (below title): "Team Reinvention Crew" / "IIM Lucknow" attribution text
+    bottom-band: 3 team-member portrait cards with name + internship/education captions
+  reading_flow: 'title block (FAME 4.0 / THANK YOU) -> team/institution line -> left-to-right across the 3 portrait cards -> bank logo (peripheral)'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#1B4F72', name: 'cool blue-teal', usage: 'tunnel motion-blur background' }
+    - { hex: '#8C1D2B', name: 'deep maroon/red', usage: 'IDFC FIRST Bank logo tile, "THANK YOU" text' }
+    - { hex: '#1A1A1A', name: 'near-black', usage: '"FAME 4.0" display title' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'team names/captions, translucent title band' }
+  font_tendencies: 'large bold serif/slab-style display face for "FAME 4.0" -- the only serif usage observed in this deck so far; bold sans-serif red for "THANK YOU"; plain white sans-serif for team names and role captions'
+  spacing_rhythm: 'vertically stacked, center-aligned title block over a full-bleed photo, with 3 evenly spaced portrait cards along the bottom edge'
+  icon_style: 'none -- photographic portraits rather than icons'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'rounded-square portrait card + name + 2-line role/affiliation caption, repeated 3x across the bottom edge'
+  - 'full-bleed photographic hero background behind a centered display-type title block'
+family_hints:
+  - 'this is the only page observed (p001-p014) using a serif/slab display face and a full-bleed photographic background -- a distinct closing-slide treatment versus the flat maroon/white house style used everywhere else in the deck'
+  - 'the portrait-card style (rounded square, name + role caption) is a new persona-card variant not seen on the Big-Idea or appendix pages; compare against any team-intro slide earlier in the deck for family clustering'
+quality_flags: []

@@ -1,0 +1,81 @@
+observation_id: obs.strategy-lucknownawabs-iimlucknow-cr22-2.p004
+source_id: src.strategy-lucknownawabs-iimlucknow-cr22-2
+page: 4
+slide_archetype: appendix
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Render-verified against the section-divider vs. appendix boundary rule: this
+    page is NOT a bare "Appendix" card — it carries real dense backup content (a bulleted
+    source/reference list with live hyperlinks and a primary-research summary, plus a field
+    photograph documenting a dealer-store visit), so appendix is correctly kept over
+    section-divider. Pass-1''s confidence and primary label stand; one section-level
+    correction made below (a factual field photo mislabeled hero-visual in the coarse pass).'
+sections:
+- section_id: sec-title
+  section_name: 'Appendix'
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: top-left
+  section_purpose: 'Label this page as backup/appendix material.'
+  expected_content_type: 'single bold word "Appendix"'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-logo
+  section_name: 'Chain Reaction competition logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: appendix
+  relative_position: top-right
+  section_purpose: 'Carry deck-chrome branding onto the backup page.'
+  expected_content_type: 'small fused Asian Paints + Chain Reaction wordmark'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Single-corner recurring lockup, not an opposite-corner pair, so blk.dual-logo-header.001 is not a fit; withheld rather than forced.'
+- section_id: sec-reference-list
+  section_name: 'Sources and primary research summary'
+  section_archetype: reference-list
+  parent_slide_archetype: appendix
+  relative_position: top-band
+  section_purpose: 'List the secondary sources (URLs, annual report) and summarize the primary research conducted (dealer visit, household surveys, painter interactions).'
+  expected_content_type: '6-item bulleted list mixing hyperlinked citations and a 3-line primary-research summary, inside a thin bordered box'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'One bullet ("Loop") is bolded in red rather than the standard black/blue — a one-off emphasis highlight, not a separate annotation-layer section.'
+- section_id: sec-field-photo
+  section_name: 'Field research photograph'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: bottom-right
+  section_purpose: 'Provide photographic evidence that the primary research (dealer-store visit) actually took place.'
+  expected_content_type: 'single photograph of two people at a paint-dealer counter'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this zone hero-visual (decorative/tone-setting), but the photo is factual documentation directly supporting the adjacent "Primary Research Source" bullet, not decoration — corrected to evidence-block.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: "Appendix" title | top-right: competition logo | body: thin tan-bordered box containing a full-width bulleted reference/primary-research list (upper ~45% of the box) with a field-research photograph placed bottom-right of the same box | bottom-left and bottom-right corners: small decorative network-mesh triangle motifs (same asset family as p001''s hero illustration)'
+  reading_flow: 'top-left title -> bulleted list read top-to-bottom -> photograph as supporting evidence bottom-right'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#1A1A1A (black title/body text)'
+  - '#1155CC (blue hyperlink text)'
+  - '#FF0000 (single red-highlighted bullet, "Loop")'
+  - '#D9822B (tan/orange thin border box)'
+  font_tendencies: 'Sans-serif throughout; bold for the "Appendix" title, regular weight (underlined, blue) for hyperlinked citations, regular black for plain-text sources and the primary-research summary.'
+  spacing_rhythm: 'Moderate — a single left-aligned bullet list with generous line spacing inside a bordered box, noticeably less dense than the JSW-Challenge deck''s registers; large unused canvas area beneath the list.'
+  icon_style: 'No icon glyphs; bullets are plain dots, one manually recolored red for emphasis.'
+  chart_treatments: 'None — no charts; the only non-text element is a documentary photograph.'
+candidate_block_schemas: []
+family_hints:
+- 'Same fused Asian Paints/Chain Reaction logo lockup and multicolor network-mesh decorative motif recur from p001 as fixed deck chrome, now scaled down into corner/footer placements on a content page — consistent single-deck family.'
+quality_flags: []

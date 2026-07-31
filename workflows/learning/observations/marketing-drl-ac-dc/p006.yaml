@@ -1,0 +1,142 @@
+observation_id: obs.marketing-drl-ac-dc.p006
+source_id: src.marketing-drl-ac-dc
+page: 6
+slide_archetype: market-sizing
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.74
+  secondary_archetype: recommendation
+  rationale: 'Pass-1 labeled this "go-to-market" (0.8) with sections top:key-message-banner / center-left:chart-zone / center:framework-diagram-zone / right:stat-cluster. None of those match: the actual page ("MARKET ENTRY STRATEGY") has no chart or framework diagram, only an expansion-gap table, a genuine full-width key-message banner ("Expansion is critical"), a numbered methodology list, a status checklist, and a stat-cluster of countries-needed. The dominant signal is bottom-up demand/expansion-gap quantification (revenue gap in $mn, countries needed, CAGR math) - a closer match to market-sizing than go-to-market (no channel-mix content on this page). Recommendation retained as secondary because the banner functions as an implicit call to action ("expansion is critical").'
+sections:
+- section_id: sec-brand-header
+  section_name: 'Sponsor + campaign logo strip'
+  section_archetype: logo-strip
+  parent_slide_archetype: market-sizing
+  relative_position: 'top-band'
+  section_purpose: 'Brand the page with the sponsor logo and the deck''s own wordmark.'
+  expected_content_type: 'two logo/wordmark marks'
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-slide-title
+  section_name: 'Section topic label'
+  section_archetype: slide-title
+  parent_slide_archetype: market-sizing
+  relative_position: 'top-band, center'
+  section_purpose: 'Name the current deck section/topic ("Market Entry Strategy"); it is a bare label, not a claim.'
+  expected_content_type: 'short topic label, all-caps'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Bare topic word, no complete claim - corrected from pass-1''s key-message-banner label. The real key-message-banner on this page is the mid-page accent arrow band (see sec-expansion-critical-banner).'
+- section_id: sec-nav-tabs
+  section_name: 'Deck section tab strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: market-sizing
+  relative_position: 'top-band, below header'
+  section_purpose: 'Show where this slide sits among the deck''s seven named sections.'
+  expected_content_type: '7 short section labels, one highlighted'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-expansion-gap-table
+  section_name: 'CAGR / expansion-gap table'
+  section_archetype: evidence-block
+  parent_slide_archetype: market-sizing
+  relative_position: 'left column (~70% width), upper-third'
+  section_purpose: 'Quantify the revenue shortfall against FY30 targets per bucket if growth stays organic-only.'
+  expected_content_type: '3-row x 7-column data table with 2 flagged cells'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Pink cell-fill marks the Medium and Small buckets, the two with a nonzero expansion gap - the same flagged-value convention as p004''s highlighted Mid row.'
+- section_id: sec-cagr-assumption-note
+  section_name: 'CAGR sourcing footnote'
+  section_archetype: assumption-note
+  parent_slide_archetype: market-sizing
+  relative_position: 'left column, just below the table'
+  section_purpose: 'Disclose the CAGR sourcing/assumption basis behind the projected-revenue column.'
+  expected_content_type: 'two short italic footnote lines'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-expansion-critical-banner
+  section_name: 'Expansion-is-critical claim band'
+  section_archetype: key-message-banner
+  parent_slide_archetype: market-sizing
+  relative_position: 'mid-page, full-width band'
+  section_purpose: 'State the slide''s single so-what claim: organic growth alone will not meet FY30 targets, so expansion is required.'
+  expected_content_type: 'one full sentence claim on a dark accent arrow-shaped fill'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'This is a genuine key-message-banner (complete claim, accent full-width arrow shape) - distinct from the plain-label title at the very top of the page; do not conflate the two.'
+- section_id: sec-growth-methodology-steps
+  section_name: 'Organic-growth calculation method'
+  section_archetype: implementation-step
+  parent_slide_archetype: market-sizing
+  relative_position: 'bottom row, left third'
+  section_purpose: 'Document the calculation method behind the organic-growth projections used elsewhere in the deck.'
+  expected_content_type: 'numbered list, 5 short steps'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-performance-status
+  section_name: 'Performance-against-targets checklist'
+  section_archetype: evidence-block
+  parent_slide_archetype: market-sizing
+  relative_position: 'bottom row, center third'
+  section_purpose: 'Show at a glance which buckets are on track versus falling short of the FY30 target.'
+  expected_content_type: 'icon + bucket label + short verdict, x3'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-expansion-need-stats
+  section_name: 'Countries-needed stat panel'
+  section_archetype: stat-cluster
+  parent_slide_archetype: market-sizing
+  relative_position: 'bottom row, right third'
+  section_purpose: 'Quantify exactly how much new-country expansion is needed to close the revenue gap.'
+  expected_content_type: '2 paired stat lines (countries x $mn) + 1 headline total stat'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen (3000x1688px render)'
+  zone_map: 'Top: logo (L) / plain title "MARKET ENTRY STRATEGY" (C) / wordmark (R); nav-tab strip below. Left-upper: CAGR/expansion-gap table plus an assumption footnote. Full-width accent arrow band mid-page carrying the key message. Bottom row of 3 boxes: methodology steps (left), performance-status checklist (center), expansion-need stat panel (right).'
+  reading_flow: 'Top table establishes the gap numbers; the accent arrow band delivers the single takeaway; the bottom row then unpacks method -> status-check -> quantified expansion need, left to right.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '~#5B3A9E purple table header / title text'
+  - '~#4B2E83 dark-purple accent arrow band carrying the key-message text'
+  - '~#F8D2DE light-pink flagged gap cells'
+  - '~#3CB878 green checkmark icon ("Exceeds FY30 targets")'
+  - '~#E0553D red/orange warning-triangle icon ("Falls short of target")'
+  font_tendencies: 'Bold white sans on the dark accent band for the key message; bold sans table headers; regular sans body/verdict text.'
+  spacing_rhythm: 'Table + footnote stacked at top, full-bleed accent band as a mid-page divider, 3 even bottom boxes - a clear top/middle/bottom tri-band composition distinct from the 3-column layouts on earlier pages.'
+  icon_style: 'Small circled/pill capsule icons (decorative, top-right) plus status check/warning icons and purple country-silhouette icons in the bottom row.'
+  chart_treatments: 'None - all quantitative content is presented as tables or discrete stat lines, no charts.'
+candidate_block_schemas:
+- 'Full-width accent arrow-shaped key-message band'
+- 'Gap-highlighted financial table (pink cells marking nonzero values)'
+- 'Numbered methodology step list (1-5)'
+- 'Icon + verdict status row, repeated 3x (Big/Medium/Small)'
+- 'Paired count x $ stat line, repeated, plus a bold headline total stat'
+family_hints:
+- 'This is the first page in the batch with a genuine full-width key-message-banner as a distinct element separate from the plain-label title - confirms the deck does use real banners, just not at the very top.'
+- 'Flagged-cell (light-pink) convention for gap/shortfall values recurs from p004.'
+quality_flags:
+- pass1-content-mismatch-corrected
+- archetype-reclassified

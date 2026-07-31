@@ -1,0 +1,158 @@
+observation_id: obs.marketing-amazon-2021.p003
+source_id: src.marketing-amazon-2021
+page: 3
+slide_archetype: customer-persona
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Clear customer-persona archetype with three detailed segments (Young
+    Parents/Elders, NRI Consumers/Migrants, Premier Consumer). Each shows persona
+    description, triggers, and demographic framing. Charts showing media/platform
+    distribution support the segmentation. Confirmed against render: three dashed-outline
+    persona cards side by side, each capped by a photo strip and a navy lightning-bolt
+    ''Triggers'' icon, plus a bottom band of 4-5 dashed insight cards on digital channels/platforms
+    and two stacked donut/bar charts (channel-of-communication, purchase-channel split)
+    at the right margin. The title (''CONSUMER SEGMENTS AND [COMMUNICATION]'') is
+    partially obscured by the photo-strip row placed above it, and the first persona
+    card''s heading (''YOUNG PARENTS/TO-BE PARENTS AND ELDERS'') visually overlaps
+    its own opening bullet text -- both are z-order/authoring artifacts, not content
+    changes, so the classification and rationale otherwise stand as pass-1 recorded
+    them.'
+sections:
+- section_id: sec-title-band
+  section_name: Consumer segments and communication title
+  section_archetype: slide-title
+  parent_slide_archetype: customer-persona
+  relative_position: top-band
+  section_purpose: 'Names the slide''s dual content: consumer segmentation and the
+    digital channels used to reach each segment.'
+  expected_content_type: two-line bold title, second line partially covered by the
+    photo-strip row above it
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Second title line ('...COMMUNICATION') is placed behind the persona photo-strip
+    images (z-order overlap) rather than being fully visible -- a layout defect, not
+    intentional cropping.
+- section_id: sec-persona-cards
+  section_name: Three consumer-segment persona cards
+  section_archetype: persona-card
+  parent_slide_archetype: customer-persona
+  relative_position: center-band, 3 columns
+  section_purpose: Profiles the three target consumer segments the campaign addresses,
+    each with needs and purchase triggers.
+  expected_content_type: photo strip + underline-highlighted segment name + need bullets
+    + lightning-bolt 'Triggers' sub-list, x3
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Fixed count of 3: Young Parents/To-Be Parents and Elders; NRI Consumers and Migrants;
+    Premier Consumer Segment.'
+  - Card 1 heading text ('...AND ELDERS') overlaps the first bullet line beneath it
+    -- an authoring/rendering artifact local to this card.
+  - Each card ends with a 'Triggers' sub-list introduced by a navy circular lightning-bolt
+    icon.
+- section_id: sec-channel-charts
+  section_name: Channel-of-communication donut and bar chart
+  section_archetype: chart-zone
+  parent_slide_archetype: customer-persona
+  relative_position: top-right
+  section_purpose: Quantifies which media channels (Facebook/Instagram/YouTube, and
+    TV/newspaper/social/magazine) reach these segments.
+  expected_content_type: donut chart (3-way platform split) stacked above a horizontal
+    bar chart (5-channel response counts)
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Both charts share the right-margin column and are read top-to-bottom as one evidence
+    unit.
+- section_id: sec-purchase-channel-chart
+  section_name: Purchase-platform donut chart
+  section_archetype: chart-zone
+  parent_slide_archetype: customer-persona
+  relative_position: right-margin, below sec-channel-charts
+  section_purpose: Shows where these segments prefer to research/purchase online (Amazon
+    dominant at 65.2%).
+  expected_content_type: single donut chart, 3-way split (Flipkart, Google, Amazon)
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-digital-channel-cards
+  section_name: Digital channels and platforms card row
+  section_archetype: insight-card
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-band
+  section_purpose: Summarizes usage statistics per digital channel (social, display/mobile,
+    video/OTT, Amazon Advertising) plus a headline primary-research callout, connecting
+    the personas above to the media plan that follows on p005.
+  expected_content_type: icon/logo + heading + 2-4 stat bullets per card, x4, plus
+    one yellow highlight stat card
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - Uses literal brand app icons (Instagram, Facebook, YouTube play button, Amazon
+    Advertising wordmark) in place of abstract iconography.
+  - Introduced by a 'Digital Channels and Platforms' sub-header banner whose own duplicate/faint
+    text ('...and Platforms') is a further instance of this slide's repeated overlapping-text
+    pattern.
+  - 'Reclassified from pass-1''s coarse ''framework-diagram-zone'' label to insight-card:
+    the row is parallel icon+stat cards, not a diagram encoding relationships between
+    elements.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: overlapping two-line title behind a row of 3 photo strips.
+    Center-band: 3 dashed-outline persona cards side by side, each capped by its photo
+    strip and a lightning-bolt ''Triggers'' icon. Right margin: 2 stacked donut/bar
+    charts (channel-of-communication, then purchase-channel split). Bottom band: 4-5
+    dashed insight cards (Social Media, Display and Mobile, Video Marketing, Amazon
+    Advertising, plus a yellow research-stat card) under a ''Digital Channels and
+    Platforms'' sub-header.'
+  reading_flow: top title -> left-to-right across the 3 persona cards -> right-side
+    chart column top-down -> bottom-band cards left-to-right
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#FCE9B0'
+    name: pale-yellow highlight band behind card headings
+  - hex: '#2B3A55'
+    name: navy lightning-bolt icon circle
+  - hex: '#E8743B'
+    name: orange donut segment
+  - hex: '#3B6EA8'
+    name: blue donut/bar segment
+  font_tendencies: Bold headings sit on a yellow marker-style highlight box; body
+    bullets in regular sans with bold used to flag key phrases (e.g. 'understand the
+    need but do not consider'); underlines used as a secondary emphasis device on
+    sub-headers.
+  spacing_rhythm: Dashed rounded-rectangle card borders with generous internal padding;
+    consistent card widths across the persona row; bottom-band cards are shallower
+    and narrower than the persona cards above them.
+  icon_style: Navy circular badge with a yellow lightning bolt marks each persona's
+    'Triggers' sub-list; literal brand app icons used in the bottom band instead of
+    abstract icons.
+  chart_treatments: Two donut charts with outside slice-percent labels; one horizontal
+    bar chart (channel response counts).
+candidate_block_schemas:
+- 'Dashed rounded-rectangle persona card: photo strip + underline/highlight heading
+  + need bullets + lightning-bolt ''Triggers'' sub-list.'
+- Yellow marker-style text highlight behind card headings/keywords.
+- Icon-plus-stat insight card using real brand logos (Instagram/Facebook/YouTube/Amazon)
+  as the icon element.
+family_hints:
+- Dashed-border card style recurs for both persona cards and the bottom insight-card
+  row -- a deck-wide container convention distinct from the solid teal-gradient cards
+  seen on p002.
+- Yellow highlight-marker heading treatment echoes the yellow callout boxes on p002
+  and p006, suggesting a shared 'callout/highlight' token across the deck.
+- Second occurrence (after p002) of overlapping/colliding text boxes in this deck,
+  both times inside dense multi-chart slides -- a recurring authoring-quality pattern
+  worth flagging at the deck level.
+quality_flags:
+- dense-layout
+- overlapping-text-artifact
+- duplicate-of:obs.test2.p003

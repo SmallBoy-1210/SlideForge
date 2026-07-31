@@ -1,0 +1,76 @@
+observation_id: 'obs.marketing-amazon-2021.p009'
+source_id: 'src.marketing-amazon-2021'
+page: 9
+slide_archetype: 'appendix'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Continuation of appendix material with ''COMPETITION SNAPSHOT - HEAVY SPENDS IN Q4 WITH USE OF CELEBRITIES BY KEY BRANDS''. Dense grid of competitive advertising from multiple air-purifier brands with celebrity endorsements. Appendix-level backup detail. Confirmed against render: an underlined ''Appendix'' kicker top-left, a centered ''COMPETITION SNAPSHOT'' title, a full-width teal takeaway banner, and roughly 10 real competitor ad screenshots (Philips, Blueair x2, LG PuriCare, Panasonic, Aeroguard, Kent, Sharp, Eureka Forbes, plus two social-post screenshots) tiled edge-to-edge at irregular sizes with no separate logo-strip zone -- the pass-1 coarse label ''bottom: logo-strip'' is corrected here since the brand logos appear only embedded within the ad screenshots, not as a standalone strip.'
+sections:
+  - section_id: 'sec-title-band'
+    section_name: 'Appendix kicker and Competition Snapshot title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-band'
+    section_purpose: 'Marks this slide as backup material and names its specific topic (competitor advertising activity).'
+    expected_content_type: 'small underlined ''Appendix'' kicker top-left plus a bold centered title'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Kicker and title are combined into one section since they function together as the slide''s header.'
+
+  - section_id: 'sec-takeaway-banner'
+    section_name: 'Heavy spends in Q4 takeaway banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-band, below title'
+    section_purpose: 'States the single so-what of the evidence grid below: competitors are spending heavily in Q4 and leaning on celebrity endorsement.'
+    expected_content_type: 'full-width solid teal banner, bold white uppercase sentence'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+
+  - section_id: 'sec-ad-grid'
+    section_name: 'Competitor advertisement collage'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'full-canvas body'
+    section_purpose: 'Provides raw visual proof of competitor advertising intensity and creative tactics as backup evidence.'
+    expected_content_type: 'approximately 10 real competitor ad/social-post screenshots at irregular sizes, tiled edge-to-edge'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Screenshots substitute for a formal source citation -- an evidence-by-collage pattern also seen on p002.'
+      - 'No fixed grid: tile sizes and counts vary by available competitor material, unlike the strict grids on p004/p005.'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: ''Appendix'' kicker label. Top-center: ''COMPETITION SNAPSHOT'' title. Full-width teal banner beneath it stating the slide''s takeaway. Remaining canvas: a dense, uneven grid/collage of roughly 10 real competitor ad screenshots (print ads, product-hero shots, social posts) at varying sizes, resembling a mood-board/evidence wall.'
+  reading_flow: 'kicker -> title -> banner takeaway -> scan the ad collage left-to-right, top-to-bottom (no strict grid alignment)'
+  density: 'dense'
+
+token_readings:
+  dominant_colors:
+    - hex: '#4A8B93'
+      name: 'teal takeaway banner'
+    - hex: '#1B2A4A'
+      name: 'navy title text'
+    - hex: '#FFFFFF'
+      name: 'white canvas background'
+  font_tendencies: 'Bold navy sans-serif title; bold white uppercase banner text; underlined kicker label; otherwise no native body copy -- all remaining text belongs to the embedded competitor screenshots.'
+  spacing_rhythm: 'Thin white gutters between collage tiles of irregular/inconsistent sizes -- looser and less structured than the rest of the deck''s tables and grids.'
+  icon_style: 'None native to this slide -- all imagery is verbatim competitor ad screenshots, which carry their own embedded brand logos/iconography.'
+  chart_treatments: 'n/a'
+
+candidate_block_schemas:
+  - 'Irregular evidence-wall collage: variable-size competitor ad screenshots tiled edge-to-edge without a fixed grid.'
+  - 'Teal full-width takeaway banner directly beneath the slide title.'
+
+family_hints:
+  - 'Only sampled slide using a literal screenshot collage as its entire body -- appendix/backup content in this deck trades the dashed-card system (p003) for raw evidence dumps.'
+  - 'Teal banner color here is close to, but not identical to, the teal used in p002''s rail-label gradient -- possibly the same brand-teal token applied at different tints across the deck.'
+
+quality_flags: []

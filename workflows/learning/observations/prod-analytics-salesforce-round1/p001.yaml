@@ -1,0 +1,78 @@
+observation_id: 'obs.prod-analytics-salesforce-round1.p001'
+source_id: 'src.prod-analytics-salesforce-round1'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook competition title slide: large display text ''Futureforce Case Challenge'', team name ''Team Prodwizz'' prominently displayed, three team member names listed (Aditya Bhatnagar, Bhoomika Yadav, Kshitij Bhardwaj), institution/competition logos top-right (IIM Lucknow, Salesforce), decorative illustration on right (animated mascot character). Sparse content, strong visual branding, matches title archetype perfectly. Re-verified against render p001.png on pass-2 -- classification and rationale both hold, no changes needed.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Competition name kicker'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-band-left'
+    section_purpose: 'Names the competition the deck is submitted for.'
+    expected_content_type: 'short bold headline text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rendered in large bold brand-blue sans-serif, left-aligned, well above vertical center; no subtitle beneath it on this slide.'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Team name and member list'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-left'
+    section_purpose: 'States the presenting team''s name, its three members, and home institution as plain text with no portraits.'
+    expected_content_type: 'team-name heading + 3-line member name list + institution tag'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Team name is bold navy, larger than the member names; the institution tag (''IIM LUCKNOW'') sits isolated at the bottom-left corner of the canvas, but is the same team-attribution unit by purpose despite the visual gap from the member list above it.'
+      - 'No portraits anywhere in this section -- confirms team-attribution over persona-card per taxonomy rule.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Sponsor mascot illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'right-half'
+    section_purpose: 'Sets a friendly, healthcare-themed tone via a Salesforce mascot character dressed as a clinician; carries no data or argument.'
+    expected_content_type: 'large decorative illustration'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo-strip'
+    section_name: 'Institution and sponsor logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right-corner'
+    section_purpose: 'Credits the host institution (IIM Lucknow) and case sponsor (Salesforce) via a paired logo lockup.'
+    expected_content_type: '2 logos separated by a vertical rule'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: kicker title; center-left: team name + member list; bottom-left corner: institution tag; right-half: hero mascot illustration; top-right corner: dual logo lockup. A large empty middle-left field gives the slide its sparse, title-slide feel.'
+  reading_flow: 'top-left title, down to team name and member list, then right to the hero illustration; the institution tag and logos are peripheral fixed points read last.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - 'brand blue #1B8FEA (title text)'
+    - 'navy #0B2E59 (team name / member text)'
+    - 'white #FFFFFF background'
+    - 'accent purple #7A4FA3 (mascot backdrop circle)'
+  font_tendencies: 'sans-serif throughout; bold weight for the title and team name, regular weight for member names and institution tag; no serif use anywhere on this page.'
+  spacing_rhythm: 'generous whitespace, left-aligned text column with a wide left margin, consistent vertical gaps between title, team name, and member list.'
+  icon_style: 'none besides the mascot illustration and the two vector logos.'
+  chart_treatment: 'not applicable -- no chart on this slide.'
+candidate_block_schemas:
+  - 'title-card block: kicker title + team-name heading + stacked member-name list + institution tag, paired with a right-aligned hero illustration and a top-right dual-logo lockup separated by a vertical rule.'
+family_hints:
+  - 'Salesforce brand blue (~#1B8FEA) paired with navy body text recurs as the deck''s primary palette.'
+  - 'Playful branded mascot hero illustration signals a sponsor-branded case-competition family rather than a generic consulting template.'
+  - 'Dual-logo lockup with a vertical divider rule is a candidate recurring header device -- watch for repetition on later pages of this deck.'
+quality_flags: []

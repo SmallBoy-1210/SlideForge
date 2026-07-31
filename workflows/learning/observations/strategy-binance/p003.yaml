@@ -1,0 +1,84 @@
+observation_id: obs.strategy-binance.p003
+source_id: src.strategy-binance
+page: 3
+slide_archetype: solution-overview
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Describes an education-focused pillar of the proposed solution. Shows adoption ladder framework, educational strategies, and partner ecosystem. Signals match solution-overview (introducing a named solution pillar) rather than standalone recommendation. Verified against render: confirmed, no change.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band'
+    section_purpose: 'Names this pillar of the solution (education).'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-why-education
+    section_name: 'Why education is critical - 3 reason cards'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (upper half)'
+    section_purpose: 'Justifies investing in education as a pillar, each card grounding a reason in a stat.'
+    expected_content_type: 'numbered yellow section banner (''1'') + icon + heading + 2 bullet lines, repeated 3x'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Circled numeral badge (''1'') labels this whole zone - matches the corpus''s ''circled/shield numeral badges for step sequences'' convention (blk.icon-label-list.001), applied here to a section-level rather than item-level number.'
+  - section_id: sec-adoption-pyramid
+    section_name: 'Adoption ladder pyramid'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (lower half)'
+    section_purpose: 'Shows the foundational-to-aspirational progression of user education, each tier paired with concrete tactics.'
+    expected_content_type: '3-tier pyramid (Crypto Clarity base -> Learn & Earn -> Future Force apex) with an arrow + action-list beside each tier'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.pyramid-diagram.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine corpus instance of blk.pyramid-diagram.001: base tier ''Crypto Clarity (Awareness)'' is foundational, apex tier ''Future Force (Empowerment)'' is the aspirational end-state, exactly matching the block''s fixed tier-order rule.'
+      - 'Composite construction beyond the base block: each tier also connects via an arrow to a green action-list box (3 bullet tactics) - a pyramid+companion-list pattern worth noting for family/synthesis review.'
+  - section_id: sec-partnership-strip
+    section_name: 'Partnership ecosystem logos'
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-band'
+    section_purpose: 'Evidences a breadth of real partners across 4 categories to support feasibility.'
+    expected_content_type: '4 labeled logo clusters (Education Partners / Business & Industry / Tech & Media / Grassroots) around a central ''Partnership Ecosystem'' chip'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the viewer within the deck; ''User Education'' is active.'
+    expected_content_type: '6 tab segments, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; numbered band ''1'' ''Why Education is critical?'' with 3 pink reason cards; numbered band ''2'' ''The Adoption Ladder'' with a 3-tier pyramid + arrow-linked action lists; bottom-band: 4-category partner logo strip around a central chip; bottom-strip: 6-tab chevron nav, ''User Education'' active.'
+  reading_flow: 'title -> numbered band 1 (3 cards left-to-right) -> numbered band 2 (pyramid bottom-to-top, each tier''s arrow to its action list) -> partner logos -> nav strip'
+  density: dense
+token_readings:
+  dominant_colors: ['#F0B90B (gold pyramid fill + section banners + active nav tab)', '#F7DEDE (pale pink reason-card fills)', '#DDF2E3 (pale mint action-list fills)', '#000000 (body text)']
+  fonts: 'sans-serif; bold section-banner headings, regular card body, italic tier descriptions beside the pyramid'
+  spacing_rhythm: 'two clearly divided numbered bands stacked vertically; even 3-column card grid in band 1'
+  icon_style: 'flat pictogram icons (confused person, two speech-bubble people, person with raised arms) sized consistently within each pyramid tier and reason card'
+  chart_treatments: 'none - the pyramid is a geometric framework diagram, not a data chart'
+candidate_block_schemas:
+  - 'pyramid tier + arrow + companion action-list box, repeated per tier - richer composite than the base pyramid-diagram anatomy'
+family_hints:
+  - 'circled numeral section banners (''1'', ''2'') recur as the deck''s standard device for sequencing sub-sections within a slide (also seen on p004, p006).'
+  - 'first corpus occurrence linking blk.pyramid-diagram.001 (previously zero corpus evidence, engineered-only) - a clean, textbook match.'
+quality_flags: ['pass1-content-mismatch-corrected']

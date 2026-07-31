@@ -1,0 +1,100 @@
+observation_id: obs.prod-analytics-winzo-boss-2024.p003
+source_id: src.prod-analytics-winzo-boss-2024
+page: 3
+slide_archetype: customer-persona
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Clear persona archetype: User Segmentation taxonomy on left; four named personas (Casual Gamer Varun, Competitive Player Tina, Strategic Gamer Harsh, Gaming Enthusiast Riya) with photo, pain point callouts, and behavioral descriptors. Customer Journey Mapping at bottom showing user progression through six stages.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band'
+    section_purpose: 'Orient the reader within the deck''s 5-part structure and mark this slide as the "User Pain Points" beat.'
+    expected_content_type: '5 chevron segments with short section-name labels, one highlighted as active'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical strip to p002 with the active segment advanced one position ("User Pain Points" now darker maroon) — confirms the strip persists and updates per blk.chevron-nav-strip.001''s replication rule.'
+  - section_id: sec-user-segmentation-tree
+    section_name: 'Type of WinZo Players segmentation tree'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: 'left-third'
+    section_purpose: 'Decompose the player base into segmentation dimensions and their sub-categories before introducing individual personas.'
+    expected_content_type: 'root label + 3 first-level branches (Age, Behavioral, Psychographic) + 2-3 sub-branch leaves each, connected by thin dashed elbow/angled lines'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.issue-tree.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine root-branch-subbranch decomposition tree: root "Type of WinZo Players" -> 3 branches (Age/Behavioral/Psychographic, each on a gold header-chip tile) -> 2-3 leaf sub-branches per branch (e.g. Young Adults/Adults; Casual/Regular/Competitive; Explorative/Achievement Oriented/Social), joined by thin dashed connector lines — a segmentation taxonomy rather than a root-cause issue tree, but structurally identical to blk.issue-tree.001''s anatomy (root + branch_count children + one sub-branch level).'
+      - 'Zone header "User Segmentation" is a bold-white-on-purple bar spanning only this left column, matching blk.section-header-chip.001''s grammar.'
+  - section_id: sec-user-personas
+    section_name: 'Four user persona cards'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'right two-thirds'
+    section_purpose: 'Profile four distinct player types with a defining quote, pain point, and motivations to ground later solution recommendations.'
+    expected_content_type: 'illustrated avatar + speech-bubble quote + bold name + labeled Pain Point line + labeled Motivation bullet list, x4 in a row'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each card sits on a lavender fill panel with no visible hard border, structurally overlapping blk.insight-card.001''s grid-of-parallel-cards rule (deployed 4-wide, equal size, aligned edges) even without a drawn border.'
+      - 'Speech-bubble quote per persona is a tightly bound sub-element (not a standalone quote-block) — attribution is implicit via proximity to the named avatar directly below.'
+      - 'Gold vertical side-labels ("Pain Point" / "Motivation") act as row headers cutting across all 4 cards, echoing a comparison-criterion-row grammar layered onto the persona-card grid.'
+      - 'Zone header "User Personas" is the same purple section-header-chip bar as the segmentation column, spanning the right two-thirds.'
+  - section_id: sec-customer-journey-map
+    section_name: 'Customer journey mapping grid'
+    section_archetype: phase-row
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-strip (full-width, 6-col row)'
+    section_purpose: 'Trace the player''s journey across 6 stages and 4 attribute dimensions to surface where pain points occur.'
+    expected_content_type: '6 chevron-labeled stage columns (Discovery -> Post-Game Engagement) x 4 attribute rows (User Goal, User Action, User Emotion, PainPoints); icon or emoji per cell'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Stage headers are dark-chevron tiles (black fading to mustard-gold left to right) rather than the nav strip''s maroon/gold — a second, independent chevron treatment on the same slide.'
+      - 'User Emotion row uses stylized 3D emoji-style icons per cell instead of text — the only row on the grid using icons as the primary content rather than as decoration.'
+      - 'Small route/pin illustration (magnifying-glass-to-pin path icon) sits at the row-label column''s left edge as a decorative anchor for "Customer Journey Mapping" — attached to this section, not a standalone element.'
+      - 'No cell shading/color-run pattern (unlike blk.colored-cell-gantt.001) — row labels are shaded solid black-to-gold instead, so not linked to that block.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 5-segment chevron nav (active "User Pain Points") + WINZO logo right | below nav: two-column body split by a vertical divider — left third: "User Segmentation" purple header bar over a root-branch-subbranch tree; right two-thirds: "User Personas" purple header bar over 4 persona cards with avatar, quote bubble, name, Pain Point, Motivation | full-width "Customer Journey Mapping" purple header bar | bottom band: 6-column chevron-headed journey grid x 4 attribute rows | bottom-right corner: small red house-shaped page-number badge ("2")'
+  reading_flow: 'Nav strip first, then left-to-right across the segmentation-tree/personas split, then down and across the full-width journey-mapping grid stage by stage.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2E83', name: 'purple section-header-chip fill' }
+    - { hex: '#7A1F3A', name: 'maroon active-nav-chevron fill' }
+    - { hex: '#C99A2E', name: 'mustard-gold branch tiles and journey-stage chevrons' }
+    - { hex: '#EDE0F5', name: 'lavender persona-card panel fill' }
+    - { hex: '#1A1A1A', name: 'near-black journey-grid row-label fill' }
+  font_tendencies: 'Bold white sans-serif on all purple/gold header chips; a casual script/handwriting-style font is used inside the persona speech bubbles specifically (distinct from every other text on the slide, signaling "voice of customer"); regular sans-serif for body bullets and journey-grid cell text.'
+  spacing_rhythm: 'Dense grid throughout: two vertically divided halves above a full-width 6x4 table, minimal internal padding, thin rule lines as the only separators between the two upper columns.'
+  icon_style: 'Mixed: flat black dashed connector lines in the segmentation tree; illustrated color avatar portraits for personas; colorful pictogram icons (magnifying glass, question mark, cursor, group, brain-gear, medal) paired with each journey stage''s User Goal row; stylized 3D emoji faces for the User Emotion row.'
+  chart_treatments: 'None — this slide is diagram/table-only, no charts.'
+candidate_block_schemas:
+  - 'Root-branch-subbranch segmentation tree with dashed elbow connectors, 3 branches each ending in 2-3 leaf labels.'
+  - 'Illustrated-avatar persona card with attached speech-bubble quote and a Pain-Point/Motivation two-row body, deployed in a row of 4.'
+  - '6-stage chevron journey-map grid with an icon-led User Goal row and an emoji-led User Emotion row.'
+  - 'Small red house-shaped page-number badge in the bottom-right corner (same as p002 — confirms recurring deck chrome).'
+family_hints:
+  - 'Purple section-header-chip bars ("User Segmentation", "User Personas", "Customer Journey Mapping") are a third distinct chrome hue alongside the nav strip''s maroon/gold — this deck layers at least two header-chip color systems (purple for content-zone headers, maroon/gold for deck-level nav).'
+  - 'Illustrated avatar style for personas differs from the real photographic headshots used for the team members on p001 — two distinct "portrait" treatments coexist in this deck, worth tracking for a persona-vs-team-credit style split.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1 coarse_sections omitted the deck-navigation-tab strip entirely (present identically to p002, just with the active segment advanced) — added as sec-nav-strip.'
+  - 'watermark-present-not-design-signal: diagonal grey/blue "CrackTank" distributor watermark crosses the center of this render; excluded from palette tokens and not recorded as a section.'
+  - 'block-evidence-linked: sec-user-segmentation-tree is a genuine root-branch-subbranch decomposition tree linked to blk.issue-tree.001, which previously had zero corpus occurrences — flagged for orchestrator as new grounding evidence for that engineered block.'

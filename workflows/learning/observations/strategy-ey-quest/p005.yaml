@@ -1,0 +1,61 @@
+observation_id: obs.strategy-ey-quest.p005
+source_id: src.strategy-ey-quest
+page: 5
+slide_archetype: process
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Continuation of the backend technical-process explainer (step 02 detail): a stylized top-down road map with red bounding-box annotations identifying each vehicle type, plus a right-side icon legend distinguishing included vs. excluded vehicle categories. Pure mechanism explanation — no owners, phases, or timing signals present.'
+  escalation_reason: 'Dropped pass-1''s secondary_archetype "implementation" (confidence 0.75): re-reading the render found no plan/owner/timing content to justify a hybrid; this is unambiguously a process-mechanism slide.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title + deck chrome'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Carry the shared sub-sequence title.'
+    expected_content_type: 'topic-label headline (identical text to p004, p006-p008)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+  - section_id: sec-vehicle-id-map
+    section_name: 'Vehicle-type identification map'
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: 'left-two-thirds'
+    section_purpose: 'Demonstrate how individual vehicles are detected and typed on the base map.'
+    expected_content_type: 'stylized top-down road-grid illustration with red bounding boxes drawn directly around 8 vehicle icons, each connected by a thin leader line to its category label'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-vehicle-legend
+    section_name: 'Vehicle-category legend'
+    section_archetype: candidate:legend-key
+    parent_slide_archetype: process
+    relative_position: 'right-third'
+    section_purpose: 'Map each vehicle icon to its category name and flag which categories are excluded from scope.'
+    expected_content_type: '6-row icon + label legend; 2 rows marked "(Not Included)" in red'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos; left-two-thirds: annotated road-grid map; right-third: vertical icon legend.'
+  reading_flow: 'title, then left map first (annotations draw the eye to each red box), cross-referenced against the right-hand legend.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#7FBF3F (cartoon road-grid green space)'
+    - '#8A8A8A (road asphalt gray)'
+    - '#ED1C24 (bounding-box red)'
+    - '#1C3F94 (legend label navy text)'
+  fonts: 'sans-serif; bold navy legend labels, bold red exclusion tags.'
+  spacing_rhythm: 'map fills roughly two-thirds of the canvas; legend is an evenly-spaced vertical icon+label stack.'
+  icon_style: 'flat top-down vector vehicle icons (auto, bus, e-rickshaw, van, car, truck) — consistent icon set reused across p005-p008.'
+  chart_treatments: 'none.'
+candidate_block_schemas:
+  - 'Stylized top-down road-grid illustration with red bounding-box vehicle-type annotations + right-side icon legend — recurs with different overlay treatments on p006-p008 within this deck (single-source pattern, not yet corpus-wide).'
+family_hints:
+  - 'Consistent top-down cartoon road-grid base map reused across the 4-slide technical sub-sequence (p005-p008), with a different data-overlay treatment on each slide.'
+quality_flags: []

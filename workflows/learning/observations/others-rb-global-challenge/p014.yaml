@@ -1,0 +1,95 @@
+observation_id: obs.others-rb-global-challenge.p014
+source_id: src.others-rb-global-challenge
+page: 14
+slide_archetype: go-to-market
+classification:
+  primary: go-to-market
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1: mirrors p011-p013''s B2C activation structure but for the B2B channel (targeted channels, network leverage, product mechanics, partnerships). No secondary archetype.'
+sections:
+- section_id: sec-title
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: top-band
+  section_purpose: 'Names the topic (B2B activation context) as a plain label.'
+  expected_content_type: 'short topic phrase'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this key-message-banner; ''BRINGING THE IDEA ALIVE - B2B context'' is a topic label, no claim sentence -- reclassified slide-title per defect (c), same correction as pp011-013.'
+  - 'No consumer-journey chevron strip on this page (B2B track drops it) -- deck alternates chevron presence by track, not carried over automatically.'
+- section_id: sec-channels
+  section_name: 'Targeted B2B channel segments'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: left-third
+  section_purpose: 'Enumerates the B2B channel categories (HORECA, entertainment venues, institutions) targeted for distribution, grounding the plan in concrete segments.'
+  expected_content_type: 'icon clusters + short labels, 3 categories'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.icon-label-list.001']
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this framework-diagram-zone; there is no geometric structure encoding relationships here, just three icon+label category groups -- reclassified supporting-rationale (icon-label-list implementation) per defect (e)-adjacent overreach of framework-diagram-zone.'
+  - 'HORECA category uses colored circular icon badges (star/fork+leaf/coffee cup); Entertainment and Institutions use flat black line icons -- a mixed icon-style variant within one list, worth noting for token consistency review.'
+- section_id: sec-leveraging-network
+  section_name: 'Leveraging existing network box'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: right-upper-third
+  section_purpose: 'Explains the account-farming tactic of targeting existing Dettol B2B accounts via key account management.'
+  expected_content_type: 'boxed header + 1 sub-heading + bullet'
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Light-blue filled panel under a blue-outlined header bar (''Leveraging Existing Network'') -- a filled variant distinct from the unfilled mini-header boxes used elsewhere in this deck (p011/p013).'
+- section_id: sec-how
+  section_name: 'How execution box (ProtecDoor mechanics, discounts)'
+  section_archetype: evidence-block
+  parent_slide_archetype: go-to-market
+  relative_position: right-middle-third
+  section_purpose: 'Details the B2B product mechanism and incentive structure (protection claim, install/advisory model, quantity purchase discounts) as supporting evidence for the channel plan.'
+  expected_content_type: 'boxed header + nested bullets with an embedded stat (99.99%)'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same light-blue filled panel + blue-outlined header treatment as sec-leveraging-network -- the two form a matched pair of boxes in the deck''s B2B register.'
+  - 'Green circular Dettol brand mark reused as bullet glyph, consistent with pp011-013.'
+- section_id: sec-partnerships-tactics
+  section_name: 'Influencer and strategic partnership tactics'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: right-lower-strip
+  section_purpose: 'Adds two supplementary go-to-market tactics (influencer marketing, strategic partnerships) that extend product awareness beyond the direct channel plan.'
+  expected_content_type: 'short bordered paragraph, 2 bolded lead-ins'
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this annotation-layer; there are no pointer lines or callout marks tied to an image/chart here, just a bordered text paragraph -- reclassified supporting-rationale per defect analogous to (c)/(d) (label did not match the visual signal).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title only (no chevron) | left-third: 3 icon-labeled channel category groups | right-two-thirds (stacked): Leveraging Existing Network box, How box, partnerships footer box'
+  reading_flow: 'top-to-bottom banner, then left column top-to-bottom for channels, right column top-to-bottom for network/how/partnerships'
+  density: dense
+token_readings:
+  dominant_colors: ['#C2136E (magenta banner)', '#4B2A6E (purple banner)', '#3E7BC4 (box border/header blue)', '#D6E4F5 (light-blue filled panel)', '#1F1F1F/#000000 (body and icon color)', '#FFFFFF (background)']
+  fonts: 'sans-serif throughout; bold for headers and key lead-in phrases (''This is not an ordinary door...''), regular weight body text'
+  spacing_rhythm: 'dense; two-column layout, no chevron strip on this page unlike pp011-013'
+  icon_style: 'mixed: colored circular icon badges for HORECA, flat black line icons for Entertainment/Institutions, green circular Dettol brand mark as bullet glyph'
+  chart_treatment: 'none -- all content is bulleted text and icon groups'
+  logo_treatment: 'rb swoosh logo top-right; Global Challenge 2020 footer lockup bottom-right, consistent placement'
+candidate_block_schemas: []
+family_hints:
+- 'B2B track drops the consumer-journey chevron used throughout the B2C track (pp011-013) -- confirms the chevron is tied to consumer-journey content, not a universal deck chrome element.'
+- 'Light-blue filled header-bar-plus-panel box (Leveraging Existing Network / How?) is a second recurring box treatment alongside the unfilled black-outline mini-header seen on pp011/013 -- two distinct box styles coexist in this deck, worth resolving at family-drafting stage.'
+quality_flags: []

@@ -1,0 +1,89 @@
+observation_id: obs.marketing-drl-ac-dc.p012
+source_id: src.marketing-drl-ac-dc
+page: 12
+slide_archetype: 'appendix'
+classification:
+  classified_by: 'haiku-pass1'
+  confidence: 0.88
+  rationale: 'Dense backup-calculation slide (bucket-transition methodology, CV assumptions, and a supporting data table) explicitly labeled "APPENDIX I" -- matches the appendix archetype''s dense-backup-detail signal directly; not a bare divider since it carries substantial methodology and a full data table (per the 2026-07-26 divider-vs-appendix boundary ruling).'
+
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Appendix label and headline'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-band'
+    section_purpose: 'Identifies this as the first appendix page and states the specific calculation it covers.'
+    expected_content_type: 'small centered kicker ("APPENDIX I") plus a full descriptive headline sentence below it'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Two-tier header (small kicker + full headline) treated as one slide-title zone rather than split, since the taxonomy has no separate "chapter label" archetype and both lines serve the same orienting purpose.'
+  - section_id: 'sec-methodology-assumptions'
+    section_name: 'Bucket-transition assumptions panel'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'left-third'
+    section_purpose: 'Documents the explicit statistical assumptions (bucket range, mean, coefficient-of-variation basis) underlying the transition-count calculation.'
+    expected_content_type: 'bordered text box with several short paragraphs of assumption/method statements, key figures bolded'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 labeled both text panels generically as evidence-block; this left panel is explicit assumption/basis language ("We have assumed...", "Approach adopted...") -- reclassified assumption-note.'
+  - section_id: 'sec-methodology-rationale'
+    section_name: 'Strategic-implication rationale panel'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'center-right'
+    section_purpose: 'Explains why the calculated transition figure supports the deck''s recommended model-switching and cash-flow strategy.'
+    expected_content_type: 'bordered text box with 3-4 short paragraphs connecting the calculation result to the recommendation'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 labeled this evidence-block along with the left panel; content here is reasoning ("Therefore we want to...", "In our recommendation...") rather than sourced data -- reclassified supporting-rationale.'
+  - section_id: 'sec-cv-table'
+    section_name: 'Coefficient-of-variation sensitivity table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'bottom-band'
+    section_purpose: 'Shows the underlying sensitivity data (CV, standard deviation, z-score, probability, expected countries) with the chosen 35% scenario highlighted.'
+    expected_content_type: 'data table, purple header row, 3 data rows, one row outlined in red to mark the selected assumption'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 labeled this chart-zone; it is a plain data table (rows/columns of numbers), not a chart with axes/bars -- reclassified evidence-block per the known table-vs-chart-zone defect pattern.'
+      - 'Red-outlined row is a visual-emphasis device marking the scenario the slide''s narrative adopts (35% CV, ~4.04 expected countries).'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-center: two-tier header (kicker + headline); body split into left-third bordered assumptions box and center-right bordered rationale box, both roughly equal height; full-width data table across the bottom.'
+  reading_flow: 'top-to-bottom for the header, then left panel top-to-bottom, then right panel top-to-bottom, then the bottom table left-to-right/top-to-bottom with the highlighted row drawing the eye last.'
+  density: 'dense'
+
+token_readings:
+  dominant_colors:
+    - 'white background'
+    - 'violet-purple text/border and table header, approx #5B2A99, consistent with pp8-10 palette'
+    - 'red highlight outline on the selected table row, approx #E53935'
+    - 'black body text'
+  fonts:
+    - 'sans-serif throughout'
+    - 'bold purple headline; bold black for key figures and labels within body text ("Approach adopted", "~35%")'
+  spacing_rhythm: 'two matched bordered boxes side by side with even padding; table beneath uses consistent column widths and row height, generous white space at canvas bottom'
+  icon_style: 'none'
+  chart_treatments: 'no charts; only a plain gridded data table with a single emphasis-outlined row'
+
+candidate_block_schemas:
+  - 'twin-bordered-text-panel: two side-by-side rounded/bordered boxes (assumptions left, rationale right), purple border, consistent with the deck''s card style'
+  - 'purple-header-data-table-with-highlight-row: purple header row, plain data rows, one row emphasized with a colored outline to mark a chosen scenario'
+
+family_hints:
+  - 'Bordered rounded-box text panels reuse the same purple-border card style as p8''s phase cards and p9-10''s callouts -- consistent template family across content and appendix slides.'
+  - 'Purple-header table styling likely shares a block family with the risk matrix on p10.'
+
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

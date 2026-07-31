@@ -1,0 +1,101 @@
+observation_id: obs.marketing-airtelicreate.p005
+source_id: src.marketing-airtelicreate
+page: 5
+slide_archetype: customer-persona
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: '"Customer Segmentation" navigation section. Circular behavioral segmentation diagram with four named personas (Loyalists, Migrants, Defectors, Freshers). Each segment includes motivations to switch and next steps for Orbi-Tel engagement. Right side shows three pyramid diagrams breaking down TAM/SAM/SOM with segment revenue potential. Clear customer profiling with behavioral characteristics and segment attributes.'
+sections:
+  - section_id: sec-brand-logo
+    section_name: 'Airtel brand logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-left'
+    section_purpose: 'Persistent brand identification'
+    expected_content_type: 'single wordmark/logo image'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-partner-logos
+    section_name: 'Campus and competition logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-right'
+    section_purpose: 'Identify the host campus and case competition'
+    expected_content_type: 'two logo marks side by side'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-slide-title
+    section_name: 'Slide headline'
+    section_archetype: slide-title
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band, left of the logos'
+    section_purpose: 'State that behavioral segments reveal distinct motivations and revenue potential'
+    expected_content_type: 'one bold black headline sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-deck-nav
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: customer-persona
+    relative_position: 'nav-band, directly under the header'
+    section_purpose: 'Show deck structure and highlight the current section ("Customer Segmentation")'
+    expected_content_type: 'row of 8 chevron labels, current one filled dark maroon'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-framework-diagram-zone
+    section_name: 'Behavioral segment ring diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: 'body-left-third'
+    section_purpose: 'Visualize the relative size of each behavioral segment as a single glanceable diagram, anchoring the four persona cards to its right'
+    expected_content_type: 'concentric ring/arc diagram with 4 colored arc segments of varying width (red, salmon, pink, grey), plus a caption note explaining the arcs represent segment size and conversion propensity'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-persona-card
+    section_name: 'Behavioral persona profiles'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'body-center, stacked vertically'
+    section_purpose: 'Profile each behavioral segment (Loyalists, Migrants, Defectors, Freshers) with their switching motivations and OrbiTel''s recommended next step'
+    expected_content_type: '4 stacked two-part blocks, each with a colored header bar naming the segment, a "Motivations to Switch" bullet list, and a paired dotted-border "Next Steps for Orbi-tel" bullet list'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Header bar color darkens from top (Loyalists, dark red) to a neutral grey for Freshers, echoing the ring diagram''s arc-size ordering.'
+  - section_id: sec-stat-cluster
+    section_name: 'TAM/SAM/SOM revenue pyramids'
+    section_archetype: stat-cluster
+    parent_slide_archetype: customer-persona
+    relative_position: 'body-right-third'
+    section_purpose: 'Quantify the revenue opportunity behind the prepaid-to-postpaid and postpaid-to-postpaid switching segments'
+    expected_content_type: '2 layered triangle/pyramid diagrams (shaded dark-to-light red), each with TAM/SAM/SOM labels, user-count figures, and expected total revenue callouts via arrows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: logo, title, partner logos. Nav-band: chevron strip (Customer Segmentation active). Body-left-third: ring/arc segmentation diagram with a footnote. Body-center: 4 stacked persona blocks (each paired with a dotted next-steps box). Body-right-third: 2 TAM/SAM/SOM pyramid diagrams stacked vertically.'
+  reading_flow: 'Top logos/title -> nav strip -> ring diagram (left) as a size legend -> persona blocks read top-to-bottom, each motivation-then-next-step -> revenue pyramids on the far right.'
+  density: dense
+token_readings:
+  dominant_colors: 'Dark red #6B2026 to pale pink #F0B9BC gradient across the 4 persona header bars and ring arcs, grey neutral for the "Freshers" segment, white/dotted-red next-steps boxes, dark-to-light red pyramid shading'
+  font_tendencies: 'Sans-serif; bold white caps on colored persona header bars; bold black key phrases within motivation bullets (e.g. "lifestyle upgrade"); italic sub-labels for "Next Steps for Orbi-tel".'
+  spacing_rhythm: 'Even vertical rhythm across the 4 stacked persona rows; consistent two-column split (motivations | next steps) per row.'
+  icon_style: 'None; diagram relies on color and geometry (rings, triangles) rather than icons.'
+  chart_treatments: 'Concentric ring/arc diagram for segment-size framing; layered triangle/pyramid diagrams for TAM/SAM/SOM funnels - both geometric, not axis-based charts.'
+candidate_block_schemas:
+  - 'Colored-header persona block paired with a dotted-border "next steps" box (persona-card + recommendation content combined in one repeated unit).'
+  - 'Concentric arc/ring diagram where arc width encodes segment size.'
+  - 'Layered pyramid/triangle TAM-SAM-SOM diagram with arrow-annotated figures at each tier.'
+family_hints:
+  - 'Persona-card color intensity mirrors segment priority (darkest = most valuable/familiar segment).'
+  - 'Pyramid/funnel TAM-SAM-SOM device reused wherever the deck sizes an opportunity (compare stat-cluster treatments elsewhere).'
+  - 'Dotted-border "next step" boxes are the deck''s recurring device for pairing a finding with an implied action.'

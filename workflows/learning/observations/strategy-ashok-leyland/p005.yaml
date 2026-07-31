@@ -1,0 +1,89 @@
+observation_id: obs.strategy-ashok-leyland.p005
+source_id: src.strategy-ashok-leyland
+page: 5
+slide_archetype: solution-overview
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Render-confirmed: title ''BASIC PROTOTYPE OF THE PRODUCT'', nav strip with Product Idea active. Left: a labeled top-down floorplan of the truck interior (diagnosis area, diagnosis machines, cooling system, doctor''''s desk, inventory, treatment beds, medicine storage, reserve area) with navy leader-line callouts, plus a small ''FUTURE PLANS: DOUBLE DECKER TRUCK'' inset with a cutaway rendering. Bottom band: 5 numbered additional-concept variants (Primary Healthcare Trucks, Mobile Diagnostic Units, Em. Medical Response Units, Mobile Vaccination Units, Specialty Healthcare Trucks) each with a 1-2 line description. This elaborates the product concept with a detailed prototype and its variant family, matching solution-overview.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (basic prototype)'
+    expected_content_type: 'centered bold white heading on dark navy bar'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck-phase chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band, below title'
+    section_purpose: 'Show deck phase position (Product Idea active)'
+    expected_content_type: '6-segment chevron strip, one active'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-floorplan-annotation
+    section_name: 'Annotated truck interior floorplan'
+    section_archetype: annotation-layer
+    parent_slide_archetype: solution-overview
+    relative_position: 'left two-thirds'
+    section_purpose: 'Label the functional zones of the vehicle interior prototype'
+    expected_content_type: 'top-down technical floorplan image + 7 leader-line callout labels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Physical-product technical diagram with pointer-line labels — not a UI mockup, so product-mockup-flow does not apply']
+  - section_id: sec-future-plan-inset
+    section_name: 'Future double-decker concept inset'
+    section_archetype: hero-visual
+    parent_slide_archetype: solution-overview
+    relative_position: 'right third, upper'
+    section_purpose: 'Preview a forward-looking product extension'
+    expected_content_type: 'header label + cutaway illustration'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-variant-row
+    section_name: 'Additional product-variant descriptions'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-band'
+    section_purpose: 'Enumerate 5 specialized truck variants beyond the base prototype'
+    expected_content_type: 'circled numeral + bold variant name + 1-2 line description, x5'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-footer
+    section_name: 'Team + institution + sponsor footer band'
+    section_archetype: team-attribution
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome crediting team and sponsor'
+    expected_content_type: 'team name + members + institution + sponsor logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + nav strip; left two-thirds: annotated interior floorplan; right third: future-concept inset; bottom band: 5 numbered variant descriptions; footer strip'
+  reading_flow: 'top-down: title/nav -> floorplan (left-to-right callouts) -> future inset -> variant row -> footer'
+  density: dense
+token_readings:
+  dominant_colors: ['dark navy title (~#0B1F4D)', 'mint-green vertical ''PROTOTYPE/LAYOUT'' side labels (~#39E6A0)', 'navy leader-lines and labels', 'red dashed highlight box (~#D0342C)', 'circled blue numerals (~#1B6FC9)']
+  fonts: 'Bold serif title; sans-serif labels and body throughout'
+  spacing_rhythm: 'floorplan callouts radiate outward with generous label spacing; variant row is a tight 5-column grid'
+  icon_style: 'technical line-art floorplan icons; circled numeral badges for the variant row'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Vertical rotated side-label rail (''LAYOUT / PROTOTYPE'') marking a diagram zone — recurs as a chrome device'
+family_hints:
+  - 'Leader-line annotation over a technical product diagram is this deck''s way of explaining physical mechanisms (compare p010''s SASB pillar callouts on the truck image)'
+quality_flags: []

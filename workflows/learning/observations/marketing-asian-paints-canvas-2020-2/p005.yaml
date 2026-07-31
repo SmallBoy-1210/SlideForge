@@ -1,0 +1,117 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-2.p005
+source_id: src.marketing-asian-paints-canvas-2020-2
+page: 5
+slide_archetype: go-to-market
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Marketing strategy slide showing channel mix (offline retail + online), campaign phases, positioning ("Brand Mantra", "Ad Message"), and media placement strategy. Clear go-to-market signals with positioning and campaign framing. Confirmed on visual check.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-section deck navigation chevron'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Orients the reader within the deck flow, marking this slide as the Marketing Strategy section.'
+    expected_content_type: 'five arrow-chevron labels with "Marketing Strategy" highlighted gold and the rest red'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-core-strategy-loop
+    section_name: 'Core Strategy repeat-purchase flywheel'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-third, full-height'
+    section_purpose: 'Frames the whole GTM plan as a sequential loop from core-strategy pillars through product launch and campaigns to reinforced repeat purchase, not just a bullet list.'
+    expected_content_type: 'top bullet list ("Core Strategy") followed by five stacked light-blue rounded rectangles (Launch of DIY Cans & Easy Cr8 toolkit / Digital campaigns for demand creation / Product line expansion / Aggressive campaigns / Reinforcing Repeat Purchase) connected by a single continuous downward blue arrow band'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The five stacked boxes plus continuous arrow form one visual flywheel, not independent bullets - treat as a single diagram section rather than plain text.'
+  - section_id: sec-positioning
+    section_name: 'Positioning: Brand Mantra / Message / Ad Message'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-center'
+    section_purpose: 'States the brand positioning and campaign messaging that all downstream channel and campaign choices must express.'
+    expected_content_type: 'red vertical "POSITIONING" tab beside three stacked light-blue rows: Brand Mantra, Brand Message, Ad Message, the last ending in a hashtag'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-place
+    section_name: 'Place: channel mix and lifestyle imagery'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-right'
+    section_purpose: 'Specifies where the offering will be sold/marketed and reinforces the family-bonding brand angle with lifestyle photography.'
+    expected_content_type: 'red vertical "PLACE" tab beside offline/online/social-media channel bullets, two family lifestyle photos, and hashtag "#ReliveYourMoments"'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Embeds a small hero-visual sub-element (two lifestyle photos) rather than standing as its own zone.'
+  - section_id: sec-campaigns-banner
+    section_name: '"CAMPAIGNS" divider banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'center, full-width'
+    section_purpose: 'Marks the transition from strategy/positioning content above to concrete campaign concepts below.'
+    expected_content_type: 'solid red full-width bar with bold white "CAMPAIGNS" text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-campaign-cards
+    section_name: 'Three campaign concept cards'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'center band (3-column row, full-width)'
+    section_purpose: 'Presents three concrete named campaign ideas that operationalize the positioning above.'
+    expected_content_type: 'dashed-border boxed hashtag/campaign-name heading + a social-post mockup or lifestyle photo + 2-4 bullet description lines, repeated 3x side by side (#PaintYourImaginationAtHome, Har ghar Rangeen, Khushiyon ke rang)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-external-triggers
+    section_name: 'External Triggers callout'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-left'
+    section_purpose: 'Explains the channel/timing logic (festive marketing, post-COVID experience rooms) that will trigger consumer action.'
+    expected_content_type: 'red vertical "EXTERNAL TRIGGERS" tab beside a dashed-border box of channel and timing bullets with social-icon rows'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-investment
+    section_name: 'Investment / Subscription Box Model callout'
+    section_archetype: next-step-callout
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-right'
+    section_purpose: 'Proposes the specific ongoing-engagement mechanism (subscription box model) that will sustain customer investment after the initial campaigns.'
+    expected_content_type: 'red vertical "INVESTMENT" tab beside a dashed-border box describing the Subscription Box Model target, mechanics, and social sharing prompt'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: deck-nav chevron. Left column (full height): Core Strategy bullets feeding a five-box flywheel diagram. Top-center: POSITIONING tab + brand messaging rows. Top-right: PLACE tab + channel bullets + lifestyle photos. Mid-slide: full-width CAMPAIGNS banner. Center band: three campaign concept cards. Bottom band: EXTERNAL TRIGGERS tab/box (left) and INVESTMENT tab/box (right).'
+  reading_flow: 'Top-down on the left through the strategy flywheel while, in parallel, left-to-right across POSITIONING then PLACE at the top; then down through the CAMPAIGNS banner into the three campaign cards; finally left-to-right across External Triggers and Investment at the bottom.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red vertical tab labels: POSITIONING, PLACE, CAMPAIGNS banner, EXTERNAL TRIGGERS, INVESTMENT)'
+    - '#BDD7EE (light-blue strategy-flywheel boxes)'
+    - '#2E75B6 (dark-blue flywheel connector arrow)'
+    - '#1F5FA8 (blue hashtag/link-style text)'
+  fonts: 'Sans-serif throughout; bold headings for tab labels and "CAMPAIGNS"; italic styling for campaign hashtag titles; regular body bullets.'
+  spacing: 'Red vertical rotated tab labels consistently anchor the left edge of each major zone, acting as recurring section dividers; three campaign cards are evenly gapped with dashed borders.'
+  icon_style: 'Flat native-brand social-platform logo icons (Instagram, Facebook, Google, Twitter, Snapchat) used throughout; minimal generic line-icon use.'
+  chart_treatment: 'No axis-based charts; the only "diagram" is the strategy flywheel (stacked boxes + continuous arrow).'
+candidate_block_schemas:
+  - 'Red vertical rotated label tab + adjacent content box (POSITIONING/PLACE/EXTERNAL TRIGGERS/INVESTMENT) - a recurring section-divider device.'
+  - 'Dashed-border campaign concept card: hashtag heading + social mockup/photo + bullet list, repeated 3x.'
+  - 'Vertical flywheel diagram: stacked rounded boxes joined by one continuous arrow band, ending in a repeat-purchase implication.'
+family_hints:
+  - 'The red vertical rotated tab device recurs on p003 ("Consumer Persona"), p006, and p007 - a strong deck-wide family signature for labeling major zones.'
+  - 'Native-brand social icon usage (rather than generic line icons) is consistent with p002-p003 and likely a shared token across the whole deck.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1''s coarse_sections labeled the left column only as "key-message-banner (Core Strategy)" and missed the five-box flywheel/repeat-purchase-loop diagram that dominates that column - corrected to a dedicated framework-diagram-zone section.'

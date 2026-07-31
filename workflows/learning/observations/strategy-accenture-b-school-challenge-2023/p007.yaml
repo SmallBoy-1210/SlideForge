@@ -1,0 +1,101 @@
+observation_id: 'obs.strategy-accenture-b-school-challenge-2023.p007'
+source_id: 'src.strategy-accenture-b-school-challenge-2023'
+page: 7
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.88
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'process'
+  rationale: 'Render-verified deck closer: bottom half is a full-width purple "THANK YOU / ANY QUESTIONS???" banner, the unambiguous final-position closer signal. Top half recaps the whole solution as a 5-stage Digital Twin process flow (R&D/Product Innovation & Customisation -> Production & Parametric Control -> Predictive Maintenance -> Quality Control -> Emission Control) with a "Continuous Feedback Loop" connector, plus a definition callout and a 3-step Simulation->Maintenance->Feedback mini-flow. Primary purpose is the closer; the recap flow is secondary process framing. Pass-1 primary/secondary split and confidence confirmed.'
+sections:
+  - section_id: 'sec-nav-strip'
+    section_name: 'Deck section chevron nav'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show "Digital Twin" as the final deck section, still present on the closing slide'
+    expected_content_type: '5 chevron segments, final segment ("Digital Twin") lighter-tinted as active'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    section_specific_rules:
+      - 'Contradicts blk.chevron-nav-strip.001''s corpus visual_rule that the nav strip is "dropped on the closing/conclusion slide" — this deck keeps it visible even on its final THANK YOU slide, a family-specific exception worth recording against that rule.'
+  - section_id: 'sec-digital-twin-flow'
+    section_name: 'Digital Twin recap process flow'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center band, inside a grey backdrop panel'
+    section_purpose: 'Recap the end-to-end solution as a single continuous process with a feedback mechanism'
+    expected_content_type: '5 dashed-border stage boxes in sequence (R&D/Product Innovation & Customisation, Production & Parametric Control, Predictive Maintenance, Quality Control, Emission Control), each with representative icons, connected by dotted arrows, with a "Continuous Feedback Loop" label and dotted return-path arrows beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-digital-twin-definition'
+    section_name: 'Digital Twin definition callout'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'mid-left, beneath the flow diagram'
+    section_purpose: 'Clarify the "Digital Twin" terminology used throughout the deck for a jury audience'
+    expected_content_type: 'lavender text box: "A Digital Twin is a virtual representation of a physical object, system, or process that is continuously updated with real-time data and information."'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-digital-twin-mini-steps'
+    section_name: 'Digital Twin operating loop mini-steps'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'mid-right, beneath the flow diagram'
+    section_purpose: 'Show the core three-step operating loop the Digital Twin runs continuously'
+    expected_content_type: '3 sequential grey boxes (Simulation & Modelling -> Predictive Maintenance -> Continuous Feedback) connected by dotted arrows'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-thank-you-banner'
+    section_name: 'Thank you / questions closer'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Formally close the presentation and invite audience questions'
+    expected_content_type: 'large centered white display text "THANK YOU / ANY QUESTIONS???" on a solid purple full-width band'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Imperfect archetype fit: this is a formal thank-you/Q&A closer rather than a condensed summary "bottom line" — closest available taxonomy match, flagged rather than forced into next-step-callout since there is no imperative action list or arrow motif.'
+  - section_id: 'sec-footer-chrome'
+    section_name: 'Brand mark and copyright footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carry persistent deck chrome: sponsor brand mark and copyright disclaimer'
+    expected_content_type: 'small Accenture ">" arrow glyph bottom-left, "Copyright (c) 2024 Accenture. All rights reserved." bottom-right'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: chevron nav | upper-mid: grey backdrop panel containing the 5-stage Digital Twin flow diagram with feedback loop | mid: definition callout (left) + 3-step mini-loop (right) | bottom-band: full-width purple "THANK YOU / ANY QUESTIONS???" banner | footer: brand mark + copyright'
+  reading_flow: 'top nav -> 5-stage flow diagram left-to-right -> feedback loop label -> definition callout and mini-loop -> thank-you banner -> footer'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - { hex: '#3B0764', name: 'deep purple', usage: 'thank-you banner background, nav header bar' }
+    - { hex: '#B8B8B0', name: 'warm grey', usage: 'backdrop panel behind the process-flow diagram' }
+    - { hex: '#D9CCF0', name: 'pale lavender', usage: 'digital-twin definition callout background' }
+    - { hex: '#7C3AED', name: 'bright violet', usage: 'solid arrow connectors inside the flow diagram' }
+    - { hex: '#2EC4C6', name: 'teal', usage: 'production tank icon accent' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'high — very large bold white banner text vs. small regular-weight diagram labels and definition text'
+  spacing_rhythm: 'notably more open than every prior slide in this deck (moderate density vs. very-dense) — a deliberate closing-slide breather'
+  icon_style: 'simple black-line icons (molecule, flask, tank, robot+AI badge, clipboard+checkmark, factory with smoke) inside the flow diagram; no icons in the thank-you banner'
+  chart_treatments: 'none — purely diagrammatic (flow + feedback loop) and typographic content'
+candidate_block_schemas:
+  - 'linear stage-flow with feedback: N dashed-border stage boxes connected left-to-right by dotted arrows, plus a labeled dotted feedback path running back beneath the sequence'
+  - 'full-bleed closer banner: large centered display text on a solid brand-color band, no supporting imagery'
+family_hints:
+  - 'this is the first slide in the deck with moderate (not very-dense) density, marking a deliberate visual "exhale" for the closer'
+  - 'nav strip persisting through the conclusion slide is a deck-specific deviation from blk.chevron-nav-strip.001''s corpus default of dropping it at the close'
+  - 'the closer banner uses the same solid deep-purple fill as every header bar in this deck, rather than introducing a new bookend palette — this deck has no distinct split-band-bookend treatment, unlike decks that reuse one title/closer master'
+quality_flags: []

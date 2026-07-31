@@ -1,0 +1,67 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2024.p006'
+source_id: 'src.marketing-asian-paints-canvas-2024'
+page: 6
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Six distinct customer personas with names, demographics, roles, characteristics, and quoted testimonials. Clear persona card format with visual profiles for distinct customer segments (Active/Passive/Latent decision makers, Urban aspirants, Traditional homeowners, Premium seekers). Verified against render: matches exactly.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Consumer persona banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Names the slide as a presentation of the team''s six consumer personas.'
+    expected_content_type: 'short bold italic headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-pov-labels'
+    section_name: 'POV axis labels'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'far-left, narrow vertical strip spanning both rows'
+    section_purpose: 'Labels the two rows of persona cards with the analytical lens used to derive them - decision-making power for the top row, aspiration level for the bottom row.'
+    expected_content_type: '2 vertical rotated text labels (''POV 1: Decision Making Power'', ''POV 2: Aspiration Level'')'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Purely a categorization tag for the row beside it; carries no data of its own.'
+      - 'Functions as a legend/key explaining the grouping criterion for each row rather than as a callout tied to a chart or image, so it is a closer fit to candidate:legend-key than to annotation-layer; flagged per current guidance to use that slug for legend/key sections.'
+  - section_id: 'sec-persona-grid'
+    section_name: 'Six-persona card grid'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'main body, 3-column x 2-row grid'
+    section_purpose: 'Profiles six distinct consumer archetypes - three decision-making styles and three aspiration-level segments - each grounded in a named individual and a verbatim quote.'
+    expected_content_type: 'per card: colored header bar with archetype name, name/age/role line, one-line behavioral description, cartoon avatar icon, and an italicized attributed quote'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each of the three columns has a consistent header-bar color (purple, gold, red) that repeats identically in both rows, functioning as a column-level color code.'
+      - 'Cartoon avatar illustration style is consistent across all six cards but each figure is individually themed to the persona''s role (doctor, homemaker, MBA grad, lawyer, astrologer, executive).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: full-width red title banner; far-left: narrow vertical POV label strip; main body: 3x2 grid of persona cards'
+  reading_flow: 'top banner, then left-to-right across the top row of three cards, then left-to-right across the bottom row.'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'red-orange banner (approx #F0391A)'
+  accent_colors: 'column-coded header bars: purple (approx #6B2C91) column 1, gold/olive (approx #B8860B) column 2, red (approx #E8112D) column 3, each with a matching lighter pastel card-body tint'
+  font_tendencies: 'bold italic white banner headline; bold white header-bar text; regular black body text; italicized quote text colored to match each column''s accent hue'
+  spacing_rhythm: 'six cards evenly gridded with thin white gutters, consistent internal stacking order (header, name/role, description, avatar+quote)'
+  icon_style: 'flat cartoon human-figure avatars, one per persona, distinct from the deck''s abstract icon set used on other slides'
+  chart_treatment: 'not applicable - no charts on this slide'
+candidate_block_schemas:
+  - 'persona-card-colored-header: solid-color title bar naming the archetype, followed by a name/demographic line, a short behavioral description, a themed cartoon avatar, and an italic attributed quote'
+  - 'axis-category-label-strip: narrow vertical rotated text label grouping a row of cards under an analytical dimension'
+family_hints:
+  - 'red banner header convention continues from pages 2-5.'
+  - 'column-based color-coding (same three hues reused row after row) is a new structural device not seen on earlier pages, useful for family clustering of persona/segment slides.'
+  - 'cartoon avatar icon style is distinct from the flat abstract icon set seen on pages 2-4, suggesting at least two icon sub-families coexist in this deck.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected - top banner (''CONSUMER PERSONA'') is a plain topic label, not a claim sentence, so relabeled from key-message-banner to slide-title.'
+  - 'candidate-archetype-proposed - sec-pov-labels reclassified from annotation-layer to candidate:legend-key (Sonnet extraction pass) per current guidance that legend/key sections should use that slug; flagged for orchestrator promotion review since it is a first occurrence in this deck.'

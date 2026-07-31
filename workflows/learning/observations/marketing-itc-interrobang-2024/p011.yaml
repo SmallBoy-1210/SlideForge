@@ -1,0 +1,97 @@
+observation_id: obs.marketing-itc-interrobang-2024.p011
+source_id: src.marketing-itc-interrobang-2024
+page: 11
+slide_archetype: implementation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Render-verified: a 10-row x 12-month colored-cell Gantt table (Planning/Implementation/Evaluation phases per strategy) with a color-key legend and 10 rationale text boxes explaining the chosen timing per initiative. Textbook implementation archetype. Pass-1 archetype/confidence confirmed unchanged; coarse_sections replaced below (pass-1''s "center: timeline-band" + "center: phase-row" duplicate entry collapsed into one workstream-lane section, and the legend/rationale zones added).'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show current position in the deck (Roadmap Plan active, final tab).'
+    expected_content_type: '10-tab chevron strip, "Roadmap Plan" tab in solid dark-maroon fill'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Last content slide to carry the nav strip in this batch (pages 1-11) — consistent with blk.chevron-nav-strip.001''s documented rule that the strip is dropped on the deck''s true closing slide, not necessarily the last agenda-topic slide.'
+  - section_id: sec-key-message
+    section_name: 'Roadmap approach claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'State the 3-phase approach applied to every solution and that timing rationale is provided.'
+    expected_content_type: 'full sentence on yellow band naming planning/implementation/evaluation phases and referencing the rationale notes below'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-gantt-table
+    section_name: 'Implementation roadmap Gantt'
+    section_archetype: workstream-lane
+    parent_slide_archetype: implementation
+    relative_position: 'center (full-width, upper-to-mid)'
+    section_purpose: 'Show the phased rollout schedule for all 10 initiatives across the calendar year.'
+    expected_content_type: '10 strategy-name rows (Brand Campaign 1/2, AstroWorld, Temple Time Slot Booking, Mandir Setup, WhatsApp Marketing, SEM, Tailored Content for platforms, Hashtag Contest, Sustainability-focused video upload) x 12 month columns (January-December), with contiguous colored cell runs (tan=Planning, salmon=Implementation, brown=Evaluation) per row'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.colored-cell-gantt.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Textbook match for blk.colored-cell-gantt.001: native table grid with pastel-shaded contiguous cell runs per phase, exactly the corpus-documented idiom (no native Gantt chart objects) — strengthens that block''s 2-deck evidence base to a 3rd.'
+      - '3-color phase palette (tan/salmon/brown) is consistent across all 10 rows, matching the legend exactly.'
+  - section_id: sec-phase-legend
+    section_name: 'Gantt phase color legend'
+    section_archetype: candidate:legend-key
+    parent_slide_archetype: implementation
+    relative_position: 'right-column (upper, aligned with Gantt)'
+    section_purpose: 'Define what each cell color in the Gantt table means.'
+    expected_content_type: '3 stacked swatch+label+italic-description entries: Planning (incl. ideation and resource management), Implementation (release into market), Evaluation (Test the reach and impact of the implemented idea)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Legend is essential to reading the Gantt correctly — required, not decorative, despite its small peripheral placement.'
+  - section_id: sec-rationale-notes
+    section_name: 'Timing rationale notes'
+    section_archetype: dependency-note
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-band (full-width, 2-row x 5-col grid)'
+    section_purpose: 'Justify why each initiative is scheduled when it is, referencing seasonal/behavioral dependencies (festival season, marriage season, school calendar, financial year-end).'
+    expected_content_type: '10 solid-bordered white text boxes, each 1-3 sentences, with bold inline emphasis on the initiative name and the key timing driver'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Content reasons about external timing dependencies ("financial year-end in March", "marriages occur Nov-May", "Ganpati festival starts in August") rather than plain explanatory prose — matches dependency-note''s "requires/after" signal in spirit (temporal prerequisite logic) better than a generic supporting-rationale; flagging the near-miss since the taxonomy''s literal signal words ("requires", "after") are not present verbatim.'
+      - 'Count (10) matches the Gantt row count 1:1 — each note anchors to exactly one roadmap row, though visually laid out as a separate grid below rather than inline per row.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | banner: yellow key-message sentence | center: 10x12 colored-cell Gantt table | right (upper): phase color legend | bottom-band: 10-box grid of timing-rationale notes'
+  reading_flow: 'nav -> yellow banner -> Gantt table read row-by-row (strategy name -> phase progression across months) with legend as a side reference -> bottom rationale notes read left-to-right, roughly aligned to Gantt row order'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#7A1F12', name: 'dark maroon (row-label cells, active nav tab)' }
+    - { hex: '#F2C230', name: 'yellow (key-message banner)' }
+    - { hex: '#D9A87A', name: 'tan (Planning phase cells)' }
+    - { hex: '#F4796B', name: 'salmon/coral (Implementation phase cells)' }
+    - { hex: '#B5451D', name: 'burnt brown-orange (Evaluation phase cells)' }
+  fonts:
+    - 'bold sans-serif white text on maroon row/column labels'
+    - 'regular sans-serif for rationale-note body text, bold inline emphasis on initiative names and key timing drivers'
+  spacing_rhythm: 'dense, evenly gridded Gantt table with no gaps between month columns; rationale-note grid below has thin even gutters between boxes'
+  icon_style: 'none — this slide is table/text only, no icons'
+  chart_treatments: 'colored-cell Gantt table only; no native chart objects'
+candidate_block_schemas: []
+family_hints:
+  - 'Third corpus occurrence of blk.colored-cell-gantt.001''s core idiom (contiguous pastel-shaded table cells as an editable Gantt substitute) — strong recurring convention.'
+  - 'candidate:legend-key pairing with a Gantt/matrix is a reusable pattern worth watching for at other charts in this deck (e.g. the donut/ring stats never carried a legend, but this Gantt does).'
+quality_flags: []

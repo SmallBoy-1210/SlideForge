@@ -1,0 +1,120 @@
+observation_id: 'obs.prod-analytics-salesforce-round3.p006'
+source_id: 'src.prod-analytics-salesforce-round3'
+page: 6
+slide_archetype: 'roadmap'
+classification:
+  confidence: 0.65
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'comparison'
+  rationale: 'Retaining pass-1''s roadmap label rather than overriding it, but downgrading confidence below the usable threshold: this slide genuinely mixes three plausible primary purposes. (1) roadmap -- pass-1''s read, supported by the Version 2 / Version 3 future-feature panels sequencing capability over time; (2) comparison -- the left RICE table scores 9 candidate features against 4 shared criteria (Reach, Impact, Confidence, Effort) to rank them, which is the textbook comparison-criterion-row/option-column signal; (3) recommendation -- the red-boxed top-3 "MMP" selection plus the "Why V1 features are our MMP" rationale panel reads as a boxed chosen-option-plus-rationale, matching recommendation-panel + supporting-rationale. The slide title ("Feature Prioritisation and MMP") itself foregrounds the scoring/decision framing over a horizon-based roadmap framing. No single read clears 0.70 confidence on its own.'
+  escalation_reason: 'True three-way hybrid (roadmap / comparison / recommendation) -- primary archetype should be decided by the orchestrator rather than assumed from pass-1''s label. Section-level entries below are written to be robust to whichever primary is chosen.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'top-band-left'
+    section_purpose: 'Names the slide and states the prioritization method used (RICE framework).'
+    expected_content_type: 'headline + one-line descriptive subtitle beneath it'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo-strip'
+    section_name: 'Salesforce logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'top-right'
+    section_purpose: 'Carries the sponsor brand mark.'
+    expected_content_type: 'single logo mark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-rice-table'
+    section_name: 'RICE scoring table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'left-half'
+    section_purpose: 'Scores every candidate feature against shared criteria to justify which ones make the cut for the MMP.'
+    expected_content_type: '6-column table (Feature, Reach, Impact, Confidence, Effort, RICE Score) with 9 feature rows, sorted by score'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Top 3 rows are singled out with a red highlight box and a vertical "MMP" side-label, marking them as the chosen scope -- functions as an embedded recommendation-panel inside a comparison table.'
+      - 'RICE Score column values are color-coded (blue for higher/selected scores, green for lower/deferred scores).'
+  - section_id: 'sec-v2-features'
+    section_name: 'Version 2 features panel'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'center-right-upper'
+    section_purpose: 'Previews the next tranche of features planned after the MMP, giving the prioritization a forward horizon.'
+    expected_content_type: '3 icon + heading + 1-2 line description cards, dashed-border grouped'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Dashed-border container groups exactly 3 feature cards under a "Version 2 Features" navy header.'
+  - section_id: 'sec-v3-features'
+    section_name: 'Version 3 features panel'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'right-upper'
+    section_purpose: 'Previews the furthest-horizon features, completing the multi-version sequencing.'
+    expected_content_type: '3 icon + heading + 1-2 line description cards, dashed-border grouped'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same card treatment as sec-v2-features, positioned to its right so the two panels read as sequential horizons.'
+  - section_id: 'sec-mmp-rationale'
+    section_name: 'Why V1 features are our MMP'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'bottom-right-band'
+    section_purpose: 'Justifies the top-3 feature selection from the RICE table with three supporting reasons.'
+    expected_content_type: 'navy header band + 3 icon + short-argument cards'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - '3 cards (ROI, critical pain points, Health Cloud integration), each icon-led; middle card''s key phrase is bolded for emphasis, an inconsistency versus the other two cards.'
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the audience and marks this slide as the "Feature Prioritisation & MMP" step.'
+    expected_content_type: 'row of chevron labels with current step darkened, plus a circular page-number badge'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Nav strip has scrolled/rotated to a new 9-item window (Feature Prioritisation & MMP ... Key Metrics), confirming this deck''s navigation tabs shift their visible window rather than always showing all sections -- worth noting for family-level nav-strip block design.'
+quality_flags:
+  - 'hybrid-archetype-uncertain'
+  - 'escalate-orchestrator'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + subtitle (left), logo (right), divider. left half: RICE scoring table with top-3 rows highlighted and MMP side-label. right half, upper: two dashed-bordered feature panels (Version 2, Version 3) side by side. right/full-width, lower: navy-headed 3-card rationale band. footer: deck-navigation strip.'
+  reading_flow: 'Title first, then down the RICE table on the left (with the eye pulled to the red-boxed top-3 rows), across to the Version 2 / Version 3 panels on the right, down to the rationale band, then the footer.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'title text bright blue, approx #1E88E5'
+    - 'RICE table header fill, indigo approx #4A5590'
+    - 'MMP highlight box outline, red approx #E03C31'
+    - 'RICE score text, alternating blue approx #3B6FE0 and green approx #3FA34D'
+    - 'feature-panel card fill, light blue approx #C9E6F7'
+  font_tendencies: 'Sans-serif; bold feature names and column headers; regular weight descriptions; bold used selectively within rationale-card body text for emphasis (inconsistent across the 3 cards).'
+  spacing_rhythm: 'Table rows tightly leaded with alternating zebra-striping; feature-panel cards evenly spaced in a single column each; rationale cards evenly spaced in a 3-column row at the bottom.'
+  icon_style: 'Colorful semi-illustrative icons for the Version 2/3 feature cards (doctor phone, medication bottle, wearable watch, chat bubbles, transport van, puzzle piece) -- a noticeably more detailed/colorful icon style than the flat line icons used for the RICE table and rationale cards.'
+  chart_treatments: 'Table-only; no bar/line chart despite the numeric scoring content.'
+candidate_block_schemas:
+  - 'scored-feature-table-with-cutline: ranked feature table with a highlighted top-N subset marked by a colored box and a side label naming the cutoff (here "MMP").'
+  - 'future-version-feature-panel: dashed-border group of icon+heading+description cards labeled by a future version/horizon name.'
+  - 'three-reason-rationale-band: navy header + exactly 3 icon-led argument cards justifying a preceding decision.'
+family_hints:
+  - 'Dashed borders again mark "future/not-yet-committed" content (Version 2/3 panels), consistent with the dashed = secondary/deferred convention seen on p002 and p003.'
+  - 'Colorful semi-illustrative icon style on the future-feature cards contrasts with the flatter line-icon style used elsewhere in the deck -- worth checking whether this is a deliberate "future/aspirational" visual cue across other decks in this family.'

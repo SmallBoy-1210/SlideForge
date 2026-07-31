@@ -1,0 +1,98 @@
+observation_id: 'obs.strategy-mmt-young-turks.p003'
+source_id: 'src.strategy-mmt-young-turks'
+page: 3
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: "CUSTOMER PERSONA" panel names 4 personas (Budget-Conscious Nisha, Family Vacationers Priya & Amit, Honeymooners Raj & Mona, Business Travelers Sameer) each with illustration, Goals/Behaviour/Preference bullets — the textbook customer-persona signal. Voice-of-customer research quotes, a priority-areas takeaway, per-persona journey-step lanes, and pain-point lists all elaborate the same 4 personas rather than introducing a new primary purpose. Pass-1 classification and confidence confirmed.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section tab strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Orient the audience within the deck, highlighting "Customer Journey" as the current section'
+    expected_content_type: '5 rectangular tab segments, active tab filled solid red'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  - section_id: 'sec-customer-personas'
+    section_name: 'Customer persona profiles'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'upper-left ~65% of width, 2x2 grid'
+    section_purpose: 'Profile the four distinct customer segments MMT serves, each with goals, behaviour and stay preferences'
+    expected_content_type: '4 cards (Budget-Conscious/Nisha, Family Vacationers/Priya & Amit, Honeymooners/Raj & Mona, Business Travelers/Sameer), each with a black-line illustration and Goals/Behaviour/Preference labeled bullet lines'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-market-research-quotes'
+    section_name: 'Voice-of-customer research quotes'
+    section_archetype: 'quote-block'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'upper-right ~35% of width'
+    section_purpose: 'Ground the personas in verbatim customer research'
+    expected_content_type: '2 quote bubbles on red backgrounds (Nisha, 19, BBA Student; Rajesh, Citibank, Father of 2) beside a photo of two people conducting research/interviews'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-priority-areas'
+    section_name: 'Priority areas for MMT'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'right column, mid band'
+    section_purpose: 'Distill the persona research into the two priority problem areas the rest of the deck will address'
+    expected_content_type: 'boxed 2-item numbered list: "1. Customers adopting alternative accommodation" and "2. Customers directly reaching out to property owners for better deals"'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-customer-journey-flows'
+    section_name: 'Per-persona journey step lanes'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'lower-left ~65%, 4 stacked lanes'
+    section_purpose: 'Show the sequential booking journey each customer type follows, from discovery to post-stay review'
+    expected_content_type: '4 lanes (Customer type I-IV: Budget-Conscious, Family-Vacationers, Honeymooners, Business), each a 5-step chevron sequence (e.g. Search -> Compare -> Filter/Compare options -> Use & Experience -> Review/Share)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-pain-points'
+    section_name: 'Per-persona pain points'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'lower-right ~35%, 4 stacked lists'
+    section_purpose: 'List the frictions each persona encounters through their journey, without pairing to explicit mitigations here'
+    expected_content_type: '4 bulleted lists (3-4 bullets each), one per customer type, aligned beside their respective journey lane'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Mitigation-less variant of risk-mitigation-box; mitigations are deferred to the "Strategic Solution" deck section rather than paired here.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: 5-tab nav strip | upper-left: 2x2 persona-card grid | upper-right: research quotes + interview photo, priority-areas box | lower band: 4 stacked rows, each a journey-step lane (left ~65%) paired with a pain-points list (right ~35%)'
+  reading_flow: 'top nav -> persona grid (left-to-right, top-to-bottom) -> research quotes -> priority areas -> journey lanes top-to-bottom, each lane left-to-right, paired with its pain-point list'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C41E24', name: 'deep red', usage: 'section header bars, active nav tab, quote bubble backgrounds, chevron outlines' }
+    - { hex: '#F0A986', name: 'salmon/peach', usage: 'alternating journey-lane row backgrounds, inactive nav tabs' }
+    - { hex: '#000000', name: 'black', usage: 'persona illustrations (line art), body text, chevron step outlines' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'panel and chevron interiors' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'high — bold red persona names and all-caps section headers vs. regular-weight bullet and step text'
+  spacing_rhythm: 'dense, evenly gridded; four parallel journey lanes maintain identical row height and chevron sizing for direct comparison'
+  icon_style: 'black-and-white line-art illustrations for personas (distinct from p002''s flat black silhouette icons); no icons in the journey-lane chevrons or pain-point lists'
+  chart_treatments: 'none — all content is persona text blocks, quote callouts, chevron step sequences, and bullet lists'
+candidate_block_schemas:
+  - 'persona card: line-art illustration + bold name/descriptor + Goals/Behaviour/Preference labeled bullet lines'
+  - 'chevron journey lane: 5 sequential arrow-shaped steps in a horizontal row, one lane per customer segment, paired with an adjacent pain-point list'
+  - 'quote bubble on solid color background with attribution line, paired with a supporting photo'
+family_hints:
+  - 'red/salmon/black-white palette and bold all-caps headers continue unchanged from p002, confirming this deck''s consistent chrome'
+  - 'the 4-lane x 5-step journey chevron structure directly parallels persona-card content and pain-points side by side — a distinctive whole-slide pairing pattern for this deck'
+quality_flags:
+  - 'very-dense'

@@ -1,0 +1,114 @@
+observation_id: obs.others-renew.p010
+source_id: src.others-renew
+page: 10
+slide_archetype: recommendation
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: 'Verified against render p010.png (nav: BaaS active, printed page "9"). This is the content pass-1 originally filed as p009.yaml (one-page-late shift, see p003.yaml note). Key-message-banner states BaaS would let ReNew generate new revenue and competitive advantage -- a recommendation claim -- supported by a relevance rationale, a 3-column go-to-market/business-strategy plan, and a heavy financial-analysis block (market sizing, assumptions, 5-year profit table, headline stat callouts). Primary purpose is recommending BaaS as a strategic move, backed by strong financial-projection evidence -- confirmed as pass-1''s original hybrid read, held at a similar confidence.'
+coarse_sections:
+  - 'top-center: key-message-banner'
+  - 'center-left: recommendation-panel'
+  - 'center-right: recommendation-panel'
+  - 'bottom: chart-zone'
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "BaaS" as the active stage.'
+    expected_content_type: '7-segment chevron strip (fixed root + 6 phases) + brand wordmark'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+  - section_id: sec-key-message-banner
+    section_name: 'BaaS strategic-value claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'States the recommendation: BaaS generates new revenue and sustainable competitive advantage for ReNew.'
+    expected_content_type: 'one italicized full-sentence claim, full width'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-baas-relevance
+    section_name: 'Relevance of BaaS for ReNew'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third'
+    section_purpose: 'Argues why BaaS specifically benefits ReNew across 4 dimensions (new revenue, sustainability, customer value, competitive advantage).'
+    expected_content_type: 'intro paragraph + 2x2 grid of icon+heading+1-2 line caption cards'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.insight-card.001]
+  - section_id: sec-business-strategy-plan
+    section_name: 'Business strategy plan'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'center-third'
+    section_purpose: 'Lays out the go-to-market plan across target group, marketing activities, and capabilities to build.'
+    expected_content_type: '3-column table: Target Group (+ nested Pain Points callout) / Marketing Activities (5 icon+heading items) / Capabilities to Develop (4 numbered heading+paragraph items)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    section_specific_rules:
+      - 'Marketing Activities column matches icon-label-list''s icon+short-label anatomy closely; Capabilities column is closer to a numbered insight-card list -- both sub-parts kept under one section since the panel is presented as a single 3-column table entity'
+      - 'Nested "Pain Points" callout (3 bullets, grey-fill box) sits inside the Target Group column, functioning as a mini risk-mitigation-style caveat list within the wider strategy plan'
+  - section_id: sec-financial-tables
+    section_name: 'Financial analysis -- market sizing & profit tables'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: bottom-band
+    section_purpose: 'Substantiates the BaaS recommendation with India market-sizing figures, stated assumptions, and a 5-year profit build.'
+    expected_content_type: '6-row market-sizing table + 9-bullet assumptions list + multi-year (Year 0-5) profit-estimation table with 7 line items'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-financial-highlights
+    section_name: 'Financial headline callouts'
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-band (right rail)'
+    section_purpose: 'Surfaces the 4 headline financial outcomes at a glance (profitability timing, market share, breakeven, PBT).'
+    expected_content_type: '4 icon+short-stat callouts stacked vertically'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-footnote
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: bottom-strip
+    section_purpose: 'Cites the external source for the BaaS revenue figures.'
+    expected_content_type: 'tiny URL text, 1 citation'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); banner strip; upper band split into 3 thirds (BaaS Relevance left, Business Strategy Plan center, [no third upper panel -- Business Strategy Plan spans wider]); full-width Financial Analysis band across the bottom (Market Sizing + Assumptions left/center, Profit Estimation table + 4 stat callouts right); footer source strip'
+  reading_flow: 'top nav, banner claim, then left-to-right across the upper band, then left-to-right across the bottom Financial Analysis band'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'pale mint card/table fill, approx #DCEBD3'
+    - 'grey pain-points callout fill'
+    - 'white background'
+    - 'black / dark-green text'
+  typography: 'bold sans header chips; italic bold sans key-message banner; regular sans body and table text; bold black numerals in financial tables'
+  spacing_rhythm: 'dashed-border grouping around Relevance / Strategy Plan (shared upper dashed frame) and Financial Analysis as its own bottom zone'
+  icon_style: 'flat monochrome icons (hand+dollar, building+leaf, hands, medal-podium) in the Relevance cards; small line icons (globe, document, people, trade-show) in Marketing Activities; small profit/pie/breakeven/house icons beside the 4 financial callouts'
+  chart_treatment: 'none -- all quantitative content is native tables, not charts'
+candidate_block_schemas:
+  - '3-column go-to-market strategy table (target group + nested pain-points callout / marketing icon-list / numbered capabilities list)'
+  - 'vertical stack of 4 icon+short-stat financial headline callouts beside a detailed profit table'
+family_hints:
+  - 'dashed-border zone grouping, consistent deck-wide'
+  - 'financial-analysis-as-closing-evidence-block pattern recurs a third time in this deck (p007-adjacent EcoManage page, this BaaS page, and p008''s roadmap page all end in a dense native-table financial section)'
+quality_flags: [pass1-content-mismatch-corrected]

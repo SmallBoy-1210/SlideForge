@@ -1,0 +1,80 @@
+observation_id: obs.finance-exchequer-iima-round-1.p005
+source_id: src.finance-exchequer-iima-round-1
+page: 5
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Explicit "Competitive Landscape" label. Slide presents SWOT analysis framework at top, followed by four-competitor grid (TATA 1mg, Netmeds, Pharmeasy, Medplus) with detailed comparison rows (Year of Inception, Key Investor, Presence, Operational Stats, Revenue). Right-side "Metrics for Evaluation" lists B2C and B2B performance indicators. Textbook competitor positioning slide.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck Section Chevron Breadcrumb'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band, full width'
+    section_purpose: 'Show the four-part structure of this analytical arc'
+    expected_content_type: '4 red chevron-arrow tabs with white caption text'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical chevron strip recurs on p2-p5; highlight state of the current tab could not be visually confirmed'
+  - section_id: sec-swot
+    section_name: 'SWOT Analysis'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'upper band beneath nav, 4-column grid'
+    section_purpose: 'Assess the e-pharmacy business model''s internal strengths/weaknesses and external opportunities/threats before comparing named competitors'
+    expected_content_type: '4 dashed-border columns (Strengths, Weakness, Opportunity, Threats) each with 3-4 bullets'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-competitor-grid
+    section_name: 'Competitive Landscape Comparison Matrix'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'middle band, full width, 4-column x 5-row grid'
+    section_purpose: 'Compare four named e-pharmacy competitors head-to-head across founding, investment, reach and financial criteria'
+    expected_content_type: '4 competitor-logo column headers (TATA 1mg, Netmeds, Pharmeasy, MedPlus) crossed with 5 criterion rows (Year of Inception, Key Investor, Presence, Operational Stats, Revenue)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each column doubles as an option-column (one competitor) while rows carry the comparison-criterion-row pattern -- treated as a single fused grid section'
+      - 'Column header tiles use each competitor''s own brand color'
+  - section_id: sec-metrics-evaluation
+    section_name: 'Metrics For Evaluation'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'right column, full height'
+    section_purpose: 'List the quantitative KPIs used to judge B2C and B2B e-pharmacy performance'
+    expected_content_type: 'dashed-border box with 3 labelled bullet groups (B2C segment, B2B segment, Other Metrics), each a short list of named metrics'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav chevrons; upper band: full-width red SWOT header over 4 dashed SWOT columns; middle-to-bottom: left roughly 75% width competitor comparison grid (4 columns x 5 criterion rows), right roughly 25% width metrics-for-evaluation dashed box'
+  reading_flow: 'left-to-right across the four SWOT columns, then down the competitor grid row by row, then across to the metrics list on the right'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C00000 (header red)'
+    - '#EF7B5A (TATA 1mg tile)'
+    - '#1E8E7E (Netmeds tile teal)'
+    - '#0E3B3B (Pharmeasy tile dark teal)'
+    - '#B4362B (MedPlus tile red)'
+    - '#F7D6D2 (row-label light pink)'
+  font_tendencies: 'Bold white caps on red section headers; competitor names and row values in white-on-brand-color tiles; plain dark sans for SWOT and metrics bullets'
+  spacing_rhythm: 'Even 4-column SWOT grid; competitor grid uses uniform row heights with alternating pink/white row-label shading'
+  icon_style: 'Competitor wordmark logos serve as the primary iconography for this slide; no other icon set'
+  chart_treatments: 'none present -- this slide is table/logo based, not chart based'
+candidate_block_schemas:
+  - 'dashed-border-callout-box: reused for SWOT quadrants and the metrics-for-evaluation list'
+  - 'competitor-logo-column-header: brand-colored tile with competitor logo + name atop a comparison column, repeated 4x'
+  - 'criteria-comparison-table: reused for the 5-row competitor criteria grid'
+family_hints:
+  - 'Brand-colored competitor tiles (each company''s own palette) are a one-off departure from the deck''s otherwise uniform red/white system'
+  - 'Same dashed-border callout convention as p2 and p4'
+quality_flags:
+  - 'nav-tab-highlight-unclear'

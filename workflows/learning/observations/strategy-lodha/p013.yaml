@@ -1,0 +1,111 @@
+observation_id: obs.strategy-lodha.p013
+source_id: src.strategy-lodha
+page: 13
+slide_archetype: go-to-market
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  rationale: 'Brand campaign execution slide titled "Brand Campaign: Breaking clutter
+    through innovative approaches to engage the target segment." Shows brand strategy
+    elements (Mission, Brand Personality, Brand Messaging), value proposition, product
+    launch strategy (Diwali campaign, New Zealand Tour of India ad launch), and a
+    12-month channel-wise effort allocation plan in a colored-cell table. Render-verified
+    by Sonnet pass-2: no disagreement; the 12-month table is a shaded-cell schedule
+    matching the deck''s Gantt convention -- linked below.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Brand campaign headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the brand campaign''s goal of breaking through advertising clutter.'
+    expected_content_type: 'campaign name + one-sentence objective, key term bolded'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with GTM STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-brand-strategy
+    section_name: 'Brand Strategy'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-left third'
+    section_purpose: 'State the mission, personality, and messaging that anchor the brand.'
+    expected_content_type: '3-row label/value table'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-value-prop
+    section_name: 'Value Proposition'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-right two-thirds'
+    section_purpose: 'State the overarching value proposition and its 3 supporting pillars.'
+    expected_content_type: 'intro paragraph + 3 tan pill cards, each heading + 1-2 bullets'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-product-launch
+    section_name: 'Product launch'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'middle-left'
+    section_purpose: 'Justify the chosen launch moments (Diwali, New Zealand cricket tour) with audience-reach reasoning.'
+    expected_content_type: '2 reference images + 3 bullet points'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-repetition
+    section_name: 'Repetition'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'middle-right'
+    section_purpose: 'Explain the consistency principle behind repeated messaging across channels.'
+    expected_content_type: 'intro sentence + 2 bullet points'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-media-gantt
+    section_name: '12 months channel-wise effort allocation plan'
+    section_archetype: timeline-band
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Show how much effort each media channel receives, month by month, over the launch year.'
+    expected_content_type: '6 channel rows x 12 month columns, cell shaded by effort-intensity legend'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.colored-cell-gantt.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Uses a 4-step green-intensity shading legend (High/Medium/Low/Yet-to-launch) rather than one distinct pastel per phase -- a heat-intensity variant of the colored-cell-gantt convention, same native-table-as-schedule idiom.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip and headline. Upper band: Brand Strategy table (left) and Value Proposition intro + 3 pillar cards (right). Middle band: Product launch rationale (left, with 2 thumbnail images) and Repetition rationale (right). Bottom band, full-width: 12-month channel-wise effort-allocation heat table with a shading legend beneath it.'
+  reading_flow: 'Headline -> brand strategy/value prop (top) -> launch timing and repetition rationale (middle) -> 12-month effort table (bottom) as the executional payoff.'
+  density: dense
+token_readings:
+  dominant_colors: ['#D6CBB0 tan value-proposition pill cards', '#A9822E gold section headers', '#3F7D3F dark-green high-effort cells', '#CFE8CB pale-green low-effort cells']
+  fonts: 'Bold sans-serif headline and section headers; regular sans-serif body text and table labels.'
+  spacing_rhythm: 'Two even upper-band columns, two even middle-band columns, one full-width bottom table -- a clean 2-2-1 vertical rhythm.'
+  icon_style: 'Two small reference photo thumbnails (cricket/Diwali) in the Product Launch panel; no icon glyphs elsewhere on this page.'
+  chart_treatments: 'Green-intensity heat-shaded schedule table with an explicit 4-step legend -- same family as p9''s pastel Gantt but using color intensity for magnitude rather than color hue for category.'
+candidate_block_schemas: []
+family_hints:
+  - 'Second within-deck occurrence (with p9) of the colored-cell schedule-table convention, here as a heat-intensity variant -- useful evidence that the deck applies the same "native table as Gantt" idiom to both construction and marketing schedules.'
+quality_flags: []

@@ -1,0 +1,83 @@
+observation_id: obs.finance-idfc-fame-2024.p012
+source_id: src.finance-idfc-fame-2024
+page: 12
+slide_archetype: appendix
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: '"APPENDIX (2/4): Banks and FAStag Payments" showing bank-wise transaction data, competitive landscape, FASTag branding, and app mockup. Supplementary market/competitive detail with appendix label.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Appendix 2/4 title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Label this appendix page as covering bank market share in FASTag payments plus FASTag/RFID technical background'
+    expected_content_type: 'single-line bold italic white caps headline on a full-width dark maroon banner: ''APPENDIX (2/4): Banks and their Share in FASTag Payments | FASTag & RFID |'''
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical dark maroon banner and bold italic white caps treatment as p013/p014, distinguishing this sub-style from the brighter crimson banner on p011.'
+  - section_id: sec-bank-share-chart
+    section_name: 'Bank-wise FASTag payment share chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'left-half (full height)'
+    section_purpose: 'Show which banks dominate FASTag transaction volume and how their share has trended over three months'
+    expected_content_type: 'horizontal grouped bar chart, 3-series legend (May/March/January), 7 categories (Total + 6 named banks), bank logos used as row labels instead of text, per-bar value labels, ''Source: NPCI'' caption bottom-left'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-fastag-card-diagram
+    section_name: 'FASTag card anatomy diagram'
+    section_archetype: annotation-layer
+    parent_slide_archetype: appendix
+    relative_position: 'right-upper'
+    section_purpose: 'Explain the physical components of a FASTag RFID sticker for technical reference'
+    expected_content_type: 'illustration of the physical FASTag card with black leader-line callouts labeling 6 parts: FASTag Trademark, QR Code, Colour Code, Antenna, TID, Tag Class'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-app-mockups
+    section_name: 'FASTag app mockup trio'
+    section_archetype: product-mockup
+    parent_slide_archetype: appendix
+    relative_position: 'right-lower'
+    section_purpose: 'Show the FASTag/IDFC FIRST Bank consumer app experience: marketing creative, login, and account dashboard'
+    expected_content_type: '3 phone-screen images inside a dashed-border grouping box: (1) celebrity ad creative (''triple benefits''), (2) app login screen, (3) registered-vehicles/statement dashboard screen'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: full-width dark maroon title banner "APPENDIX (2/4): Banks and their Share in FASTag Payments | FASTag & RFID |"
+    left-half (full height): "Zooming Past: Banks dominate Fastag payments" horizontal grouped bar chart with bank-logo row labels
+    right-upper: annotated FASTag card anatomy diagram (physical tag illustration + leader-line labels)
+    right-lower: dashed-border trio of phone-screen mockups (ad creative, login, dashboard)
+    footer (deck-wide chrome, not its own section): "Team Reinvention Crew" / "IIM LUCKNOW" maroon strip
+  reading_flow: 'title banner -> left bar chart (bank rankings/trend) -> right column top-to-bottom (card anatomy diagram, then app mockup trio)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#7A1B2E', name: 'dark maroon', usage: 'title banner -- matches p013/p014' }
+    - { hex: '#2E5EAA', name: 'blue', usage: 'bar-chart "May" series' }
+    - { hex: '#D4A017', name: 'gold', usage: 'bar-chart "March" series' }
+    - { hex: '#7DC142', name: 'mint green', usage: 'bar-chart "January" series' }
+    - { hex: '#5B2C83', name: 'violet', usage: 'FASTag physical-card background color-block' }
+    - { hex: '#F5821F', name: 'orange', usage: 'FASTag logo lettering on card and app creative' }
+  font_tendencies: 'bold italic white caps title banner (house convention); bold black sans-serif chart title and axis labels; bold data-value labels beside each bar; small caption ''Source: NPCI''; native UI fonts inside the phone-mockup screenshots differ from the deck body font'
+  spacing_rhythm: 'page split into a wide left chart zone and a narrower stacked right zone (diagram above, mockups below), divided by a vertical red dashed rule matching the rule style on p013'
+  icon_style: 'real bank logos used as chart row labels (IDFC First, ICICI, Paytm, HDFC, Payments Bank, Axis) rather than custom icons; the card-anatomy diagram uses plain black leader-line labels with no icons; the phone mockups show native app iconography (home/dashboard/statement/plan-my-trip tabs)'
+  chart_treatments: 'horizontal grouped bar chart, 3 series (May/March/January) x 7 categories (Total + 6 banks), with bank-logo labels replacing text labels and a bottom-left data-source citation'
+candidate_block_schemas:
+  - 'bank-logo-labeled horizontal grouped bar chart with a 3-series legend, per-bar value labels, and a bottom-left source citation'
+  - 'annotated product-anatomy diagram: physical object illustration with black leader-line callouts to named parts'
+  - 'dashed-border trio of phone-app mockup screenshots (ad creative + login screen + in-app dashboard) grouped as one illustrative unit'
+family_hints:
+  - 'the dashed-border grouping of the 3 phone mockups directly echoes the dashed-divider convention used in p013''s bottom process band, reinforcing dashed rules as this deck''s standard "grouped sub-unit" divider'
+  - 'the bank-logo-as-row-label chart treatment is a new pattern not seen in pages 1-11 -- a reusable "branded comparison bar chart" block candidate'
+  - 'phone-mockup screenshots recur here exactly as anticipated by p013''s family_hints note (which referenced this page), confirming a deck-wide reliance on real app screenshots rather than a custom in-house UI-mockup block'
+quality_flags:
+  - 'appendix'

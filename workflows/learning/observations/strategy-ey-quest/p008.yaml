@@ -1,0 +1,63 @@
+observation_id: obs.strategy-ey-quest.p008
+source_id: src.strategy-ey-quest
+page: 8
+slide_archetype: process
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  rationale: 'Final page of the backend technical-process explainer: the base map now shows finished colored route lines with a circled "High Density Zone - Most Options Available" callout and 3D vehicle icons placed on the map, alongside a "FINAL ROUTES" legend. This is the payoff of the 4-slide sub-sequence (p005-p008) — pure mechanism explanation, no plan/owner content.'
+  escalation_reason: 'REBUILT from render. Pass-1''s record previously stored at this page position actually described p009''s content (the Scalability Roadmap feature-card grid) — part of the same page-index shift affecting p006-p010. Content below is verified directly against this page''s own render.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title + deck chrome'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Carry the shared sub-sequence title.'
+    expected_content_type: 'topic-label headline (identical text to p004-p007)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+  - section_id: sec-final-routes-map
+    section_name: 'Final calculated routes map'
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: 'left-two-thirds'
+    section_purpose: 'Present the finished output of the route-identification pipeline: discrete colored route lines plus a called-out high-density zone.'
+    expected_content_type: 'the shared road-grid map with colored route lines, a yellow-circled "High Density Zone" callout joined by a red leader line, and 3-4 illustrated vehicle icons placed along the routes'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-final-routes-legend
+    section_name: 'Final Routes legend'
+    section_archetype: candidate:legend-key
+    parent_slide_archetype: process
+    relative_position: 'right-third'
+    section_purpose: 'Map each route color back to its vehicle category for the finished output.'
+    expected_content_type: '4-row icon + color-swatch legend under a "FINAL ROUTES" heading, boxed'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos; left-two-thirds: final-routes map with a circled high-density-zone callout; right-third: boxed "FINAL ROUTES" legend.'
+  reading_flow: 'title, then the circled high-density-zone callout draws the eye first within the map, then the surrounding route lines and vehicle icons, then the right-hand legend.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#ED1C24 (Auto route)'
+    - '#6A3FA0 (Bus route)'
+    - '#29ABE2 (E-Rickshaw route)'
+    - '#CDEFF5 (Van route)'
+    - '#FFF200 (high-density-zone circle)'
+  fonts: 'sans-serif; bold red callout text.'
+  spacing_rhythm: 'consistent with p005-p007 map proportions; legend boxed with a thin red border, distinguishing it as the "final" output panel.'
+  icon_style: 'illustrated 3D-style vehicle icons (auto-rickshaw, van, e-rickshaw) placed directly on the map, a step up in fidelity from the flat icons used in p005-p007''s legends.'
+  chart_treatments: 'none.'
+candidate_block_schemas:
+  - 'Circled high-density-zone callout with a red leader line pointing into a route map — the payoff annotation of this deck''s 4-slide technical sub-sequence.'
+family_hints:
+  - 'Closing page of the technical sub-sequence: route density visibly resolves from raw detections (p005) to a finished, legible route map (this page).'
+quality_flags:
+  - pass1-content-mismatch-corrected

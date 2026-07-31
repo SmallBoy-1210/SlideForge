@@ -1,0 +1,90 @@
+observation_id: obs.marketing-drl-ac-dc.p010
+source_id: src.marketing-drl-ac-dc
+page: 10
+slide_archetype: 'risk-mitigation'
+classification:
+  classified_by: 'haiku-pass1'
+  confidence: 0.9
+  rationale: 'A 3x3 risk matrix (bucket size x GTM model) plus a sidebar of environmental risks each paired with an implicit mitigation sentence -- both zones match the risk-mitigation-box signal set ("risk-matrix cells" and paired risk-to-mitigation prose), continuing the Risk Management section begun on p9.'
+
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide topic label'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'risk-mitigation'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide''s topic ("Risk Management"), continuing the section opened on the previous slide.'
+    expected_content_type: 'short all-caps title text, flanked by house logo (left) and campaign wordmark (right)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 labeled this key-message-banner; text is the same plain topic label pattern as p9 -- reclassified slide-title.'
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'risk-mitigation'
+    relative_position: 'top-band'
+    section_purpose: 'Shows the slide''s position among the deck''s seven named sections, with "Risk Management" highlighted.'
+    expected_content_type: 'row of 7 short section-name labels, one filled dark to indicate current section'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Identical to pp8-9 strip -- confirms fixed deck furniture.'
+  - section_id: 'sec-risk-matrix'
+    section_name: 'Bucket x GTM-model risk matrix'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'risk-mitigation'
+    relative_position: 'left-two-thirds'
+    section_purpose: 'Catalogs the distinct risks associated with each combination of company-size bucket (Big/Medium/Small) and go-to-market model (Direct/Hybrid/Alliance).'
+    expected_content_type: '3x3 grid: purple row headers (Big/Medium/Small), purple column headers (Direct/Hybrid/Alliance), each cell a short risk-description paragraph'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 split this single 3x3 matrix into three separate zones (left: option-column, center: comparison-criterion-row, right: risk-mitigation-box); it is one unified risk-matrix table whose cells are risk statements, not comparative option scoring -- merged into a single risk-mitigation-box entry per the taxonomy''s explicit "risk-matrix cells" signal.'
+      - 'No mitigation text appears inside the matrix itself; mitigations for this matrix are argued in the surrounding slide narrative, not in-cell.'
+  - section_id: 'sec-env-risk-cards'
+    section_name: 'Environmental-condition risk cards'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'risk-mitigation'
+    relative_position: 'right-third'
+    section_purpose: 'Lists risks arising from external/environmental conditions (regulation, consolidation, currency, digital shift), each with its mitigation folded into the same text block.'
+    expected_content_type: '4 stacked cards, each a bold heading + 1-3 line description combining risk and mitigation, with a small flat icon'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Distinct sub-panel under its own header "Risks Due to Environmental Conditions" -- treated as a separate section from the matrix despite sharing the same archetype, since its layout (icon-led stacked cards) differs from the matrix grid.'
+      - 'Risk and mitigation are combined in a single paragraph per card rather than split into paired boxes, unlike p9''s cluster.'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: house logo; top-center: topic title "Risk Management"; top-right: campaign wordmark; nav strip beneath with "Risk Management" highlighted; body split left ~62%: 3x3 risk matrix (purple row/column headers, light-lavender cells) and right ~38%: bordered panel "Risks Due to Environmental Conditions" with 4 icon-led stacked cards.'
+  reading_flow: 'top-to-bottom for title/nav, then left-to-right, top-to-bottom through the matrix rows (Big, Medium, Small) across columns (Direct, Hybrid, Alliance), then top-to-bottom through the right-hand risk cards.'
+  density: 'dense'
+
+token_readings:
+  dominant_colors:
+    - 'violet-purple header cells, approx #6A4FCF, matching pp8-9 nav/header palette'
+    - 'light lavender matrix cell fill, approx #F3EEFB'
+    - 'white background for the right-hand risk-card panel'
+    - 'green flat icons (gavel/document, handshake, coin stack, clipboard), approx #2E7D32'
+  fonts:
+    - 'sans-serif throughout'
+    - 'bold white text on purple headers; regular black body text in cells; bold black lead-in phrase per risk card ("Government price controls...")'
+  spacing_rhythm: 'strict grid alignment for the matrix (equal row heights, dashed separators); right panel uses vertically stacked cards with generous line spacing and icon offset to the right of text'
+  icon_style: 'flat single-color line icons matching the green icon set seen on p8''s end-state stats -- likely a shared icon family across the deck'
+  chart_treatments: 'none -- purely tabular/text content, no charts'
+
+candidate_block_schemas:
+  - 'risk-matrix-table: purple header row + header column, light-fill cells with risk-description text -- 3x3 fixed grid'
+  - 'icon-led-risk-card: small flat icon beside a bold lead-in phrase and description paragraph -- repeats 4x in a bordered side panel'
+
+family_hints:
+  - 'Reuses the exact nav-strip/title-band chrome from pp8-9, and the green flat-icon set from p8''s stat tiles -- confirms one shared icon family across the deck.'
+  - 'Purple-header/light-fill table treatment here may be the same block family as the data table on p12 (also purple header, white/light body).'
+
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

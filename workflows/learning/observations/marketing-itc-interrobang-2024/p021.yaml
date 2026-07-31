@@ -1,0 +1,81 @@
+observation_id: obs.marketing-itc-interrobang-2024.p021
+source_id: src.marketing-itc-interrobang-2024
+page: 21
+slide_archetype: appendix
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Explicit "APPENDICES" title with dense visual backup (4x4 grid of research photos). Textbook appendix structure showing primary research activities and experiments.'
+  verification_note: 'Sonnet-pass2 verified against render p021.png: correctly read both header bands (top orange ''APPENDICES'' band + second dark-red ''PRIMARY RESEARCH AND EXPERIMENTS'' sub-band) before classifying on content, avoiding the title-banner-blindness failure mode. Photo count is 17 (irregular collage), not a clean 4x4 grid, but density and appendix fit are otherwise correctly assessed. No change to archetype or confidence.'
+sections:
+  - section_id: sec-title-section-tag
+    section_name: 'Appendices section tag'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Persistent running header naming the deck section this page belongs to, echoing the p012 section-divider''s wording verbatim.'
+    expected_content_type: 'short heading, ''APPENDICES'''
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold white text on the same solid-orange band used deck-wide, but here it repeats the section name rather than a per-slide topic — a two-tier header pattern not seen on p013-p020 (which use a single title band only).'
+  - section_id: sec-title-page-topic
+    section_name: 'Page-specific subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (qualifier: second row, below section-tag band)'
+    section_purpose: 'Name this specific appendix page''s content (topic label, not a claim).'
+    expected_content_type: 'short heading, ''PRIMARY RESEARCH AND EXPERIMENTS'''
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Sits in a second, narrower band directly beneath the section-tag band, in a darker burnt-red/orange fill distinct from the top band''s brighter orange — the two-tier construction functions like a running section header + local subtitle.'
+  - section_id: sec-photo-collage
+    section_name: 'Field research photo collage'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'center (full-width, multi-row grid)'
+    section_purpose: 'Prove primary research was conducted — retailer/store visits, temple site visits, in-person interviews, product shelf audits — as raw photographic evidence rather than summarized data.'
+    expected_content_type: '~17 uncaptioned photographs in an irregular multi-row, multi-column collage grid'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'No captions or labels on individual photos — the evidentiary weight is sheer volume/variety of field visits, not per-photo explanation, consistent with reduced design care typical of appendix material.'
+      - 'Grid is irregular (uneven cell sizes/aspect ratios), not a uniform tiled grid — a collage assembled from source photos of varying dimensions rather than a designed grid block.'
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer, identical across the deck.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (bright orange, ''APPENDICES'' section tag) / second band (dark burnt-red, ''PRIMARY RESEARCH AND EXPERIMENTS'' subtitle) / center (full-bleed irregular photo collage, ~17 images, 3 uneven rows) / bottom-strip (footer logo band)'
+  reading_flow: 'top section tag -> subtitle -> scan the photo collage roughly left-to-right, top-to-bottom with no single focal photo'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'top band bright orange' }
+    - { hex: '#B5432A', name: 'sub-band dark burnt-red' }
+    - { hex: '#FFFFFF', name: 'white text and thin divider rule between the two header bands' }
+  font_tendencies: 'Bold white sans-serif in both header bands, consistent weight/size to the rest of the deck; no body text elsewhere on the slide to compare.'
+  spacing_rhythm: 'Zero gutter/whitespace in the photo zone — images are packed edge-to-edge, a sharp contrast to the generous whitespace in every other slide of this deck (p013-p020).'
+  icon_style: 'None — no icons, only raw photography.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Irregular multi-photo evidence collage: ~17 uncaptioned field-research photographs packed edge-to-edge in an uneven multi-row grid (varying cell aspect ratios, no uniform tiling) — not matched by any existing block; closest conceptual neighbor is blk.pin-marker-map.001 (evidence-block content) but that block is map+markers, not a raw photo grid. Candidate for a new ''field-photo-collage'' block if recurring elsewhere in the corpus.'
+family_hints:
+  - 'Two-tier header (static section-tag band + page-specific subtitle band, two different accent shades of orange stacked) is a new chrome pattern first seen here — worth checking whether other appendix pages in this deck (if any beyond p021) repeat it, since p012''s divider and p013-p020''s wireframe/comparison pages all use a single-tier header only.'
+quality_flags: []

@@ -1,0 +1,85 @@
+observation_id: 'obs.strategy-asian-paints-chain-reaction-submission-1.p001'
+source_id: 'src.strategy-asian-paints-chain-reaction-submission-1'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook title slide with competition logo at top (Chain Reaction), large
+    centered title "IGNITING INNOVATION", team member names (Singeri Setty Kiran Kumar,
+    Ankur Singh Sengar, Shivani Gupta) with institution (IIM Lucknow), sparse background,
+    decorative network visualizations. Deck opener position with all hallmark title-slide
+    signals.'
+sections:
+  - section_id: 'sec-logo'
+    section_name: 'Asian Paints Chain Reaction competition lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-center'
+    section_purpose: 'Brands the deck with the sponsoring competition identity before any content appears.'
+    expected_content_type: 'single combined wordmark image (icon + "asianpaints" + "Chain Reaction")'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'This is one combined mark centered at the top, not a corner pair of separate institution+sponsor logos, so it does not match blk.dual-logo-header.001''s two-corner anatomy — noted rather than force-linked.'
+  - section_id: 'sec-title'
+    section_name: 'Display title "Igniting Innovation"'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center'
+    section_purpose: 'States the team''s theme/tagline for its submission as the deck''s display headline.'
+    expected_content_type: 'large wide-tracked all-caps headline, 2 words'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    section_specific_rules:
+      - 'Fills the display-title slot of the bookend template (large centered headline over a sparse decorated canvas).'
+  - section_id: 'sec-team-name'
+    section_name: 'Team and institution credit block'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center'
+    section_purpose: 'Identifies the submitting team and member names for competition attribution — no portraits, plain text only.'
+    expected_content_type: 'team name + institution line (bold black), followed by 3 member names (bold amber/orange)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    section_specific_rules:
+      - 'Fills the "credits" slot of the bookend template, though positioned center rather than the block''s more typical bottom placement.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Decorative network/funnel illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-band, extending into right-third'
+    section_purpose: 'Sets an innovation/data-driven tone for the deck; purely decorative, carries no data or labels.'
+    expected_content_type: 'triangular node-and-edge mesh graphic (bottom, multi-color) plus a faux bar-chart + ascending line-graph converging into a funnel/network illustration (right side)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The faux bar-chart/line-graph/funnel illustration carries no labeled tiers or real data — it is decorative hero art, not a content diagram; does not qualify for blk.funnel-diagram.001 (that block requires labeled stage tiers).'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-center: competition logo lockup | center: display title + team/institution credit + member names | bottom-band and right-side: decorative network/funnel hero illustration'
+  reading_flow: 'logo lockup -> display title -> team/institution line -> member names, with the decorative hero visual read as ambient background rather than sequential content'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#F2F2F5 (near-white background)'
+    - '#EE5A24 (orange-red "asianpaints" wordmark)'
+    - '#4B2E83 (purple "Chain Reaction" wordmark)'
+    - '#231F20 (near-black title and team-name text)'
+    - '#C56A1A (amber/orange member-name text)'
+  fonts: 'Sans-serif throughout; display title uses wide letter-spacing all-caps at medium weight (kicker style); team/institution line is bold and heavier weight; member names are bold and colored as a visually distinct sub-tier.'
+  spacing_rhythm: 'Generous whitespace; vertically stacked, centered text blocks with clear gaps between title, team line, and member names.'
+  icon_style: 'None — illustration only, no icon vocabulary present on this slide.'
+  chart_treatments: 'Decorative faux bar-chart and ascending line-graph merging into a funnel/network illustration — hero art only, not a real data visualization.'
+candidate_block_schemas:
+  - 'Faux bar-chart + line-graph + converging network/funnel illustration used purely as decorative hero art — recurring "innovation/data" hero-visual motif, distinct from any real content diagram.'
+family_hints:
+  - 'Structure matches blk.split-band-bookend.001 (display title + logo lockup + team credits on a sparse canvas) but on a light neutral background rather than a full-bleed color/photo treatment — a lighter-weight variant worth tracking for family clustering.'
+  - 'Single combined competition-logo lockup centered top, distinct from the corner-pair pattern of blk.dual-logo-header.001 — no separate host-institution logo appears on this page (institution is named as text only: "IIM Lucknow").'
+quality_flags: []

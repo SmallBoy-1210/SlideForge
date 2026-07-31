@@ -1,0 +1,117 @@
+observation_id: 'obs.prod-analytics-salesforce-round1.p003'
+source_id: 'src.prod-analytics-salesforce-round1'
+page: 3
+slide_archetype: 'process'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'customer-persona'
+  rationale: 'Re-classified on pass-2 disagreement. The slide title is ''Patient Journeys'' and roughly two-thirds of the canvas (top band) is a 12-step patient journey flow with connecting arrows and per-step pain-point annotations -- textbook process signals (arrows/chevrons, step sequence, no plan/owners/timing). The three persona cards (Andrew, Emma, Roxy) occupy only the bottom third and illustrate specific pain points already itemized above, rather than being the slide''s own subject. Per the slide-archetype taxonomy''s own guidance (''primary = the purpose the slide''s title/key message serves''), the title steers primary to process, with customer-persona as a clear supporting secondary. Pass-1 had these reversed (primary customer-persona, secondary process) at confidence 0.80; this is a genuine disagreement, not a defect correction.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title and subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide topic (patient journeys) and frames the scope via a one-line subtitle.'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-journey-map'
+    section_name: 'Patient journey step sequence'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'process'
+    relative_position: 'upper-two-thirds, left ~70% width'
+    section_purpose: 'Lays out the end-to-end patient journey as 12 discrete labeled stages in sequence, from appointment booking through ongoing care management.'
+    expected_content_type: 'icon + short label per stage, two rows of 6 connected by arrows, one continuous wraparound flow'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 12 stages across two rows of 6; a curved connector links the end of row 1 to the start of row 2, signalling one continuous journey rather than two separate flows.'
+  - section_id: 'sec-journey-painpoint-annotations'
+    section_name: 'Per-stage pain-point callouts'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'process'
+    relative_position: 'middle-band, under row 2 of the journey map'
+    section_purpose: 'Attaches short bulleted pain-point notes directly under specific journey stages.'
+    expected_content_type: 'small red-tinted bullet list under each of several stage boxes'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Tied directly to sec-journey-map; count of bullets varies per stage (2-4 items).'
+  - section_id: 'sec-pain-points-detail'
+    section_name: 'Pain points detail list'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'process'
+    relative_position: 'right-column, full height of the upper two-thirds'
+    section_purpose: 'Elaborates six specific patient pain points, each with a short label and a 1-2 sentence description, as a mitigation-less challenge list.'
+    expected_content_type: '6 stacked rows, bold label + description, alternating navy/white row shading'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 6 rows (Lab report, Care-plan hand-off, Medication tracker, Vital trackers, Appointment booker, Billing explanation); more detailed prose than the terse pill tags used for the equivalent section on p002, but same underlying purpose.'
+  - section_id: 'sec-user-personas'
+    section_name: 'User persona cards'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-band'
+    section_purpose: 'Grounds the journey and pain points in three named patient personas with photo, demographics, and specific pain-point quotes.'
+    expected_content_type: 'photo + name/age/gender header + 2 pain-point text boxes, x3'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 3 cards (Andrew 68M, Emma 35F, Roxy 28F). Two vertical blue label blocks (''User Persona'', ''Pain points'') on the far left of this band are row-legends for the persona cards, not independent sections, per the taxonomy rule that decorative/labeling elements attach to the nearest section.'
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section tracker'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Shows the slide''s position within the deck''s four-part narrative arc.'
+    expected_content_type: '4 phase labels + connecting line + circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Tab 2 (''Pain Points & Patient Journey'') filled/highlighted here, page badge ''02''.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-right-corner'
+    section_purpose: 'Credits the case sponsor.'
+    expected_content_type: '1 logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + subtitle. Upper two-thirds split: left ~70% is a two-row, 12-step icon+label journey flow with connecting arrows and a curved row-1-to-row-2 connector, plus red bullet annotations under row 2; right ~30% is a vertical dashed-divided ''Pain Points'' list of 6 label+description rows. Bottom third, below a full-width dashed rule: two blue vertical legend blocks (''User Persona'', ''Pain points'') followed by 3 persona cards, each photo + demographics + 2 pain-point boxes. Bottom-strip: 4-tab deck-navigation tracker with page badge ''02''.'
+  reading_flow: 'left-to-right, top-to-bottom through the 12-step journey (wrapping row 1 into row 2), then right to the detailed pain-points list, then down to the three persona cards, then the bottom nav strip.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'light blue #BEE3F8 (step-box fills)'
+    - 'cyan #00A8E8 (icon badges, connecting arrows)'
+    - 'navy #0A2A5E (pain-points list header rows)'
+    - 'soft red/pink #FBDCE0 (pain-point annotation boxes)'
+    - 'white #FFFFFF background'
+  font_tendencies: 'sans-serif throughout; bold step labels in small caps within light-blue boxes; bold labels in the persona and pain-point rows with regular-weight description text.'
+  spacing_rhythm: 'even step spacing along the journey row with uniform arrow gaps; persona band uses three equal-width dashed-divided columns.'
+  icon_style: 'circular cyan icon badges above each journey step (calendar, clipboard, stethoscope, etc.), consistent with the circular badge style seen on p002.'
+  chart_treatment: 'not applicable -- no chart on this slide; the journey row is a labeled step sequence, not a data chart.'
+candidate_block_schemas:
+  - 'journey-step block: icon badge + label box, chained left-to-right by thin arrows, wrapping across two rows via a curved connector.'
+  - 'persona card: circular/rectangular photo + name/age/gender header line + 2 stacked pain-point text boxes.'
+  - 'label-legend block: solid-color vertical tab holding a short category name, placed to the left of a repeated card row (reused for ''User Persona''/''Pain points'' here).'
+family_hints:
+  - 'Same cyan/navy/light-blue palette and dashed-border zoning as p002, confirming a consistent deck-level design system.'
+  - 'Circular icon-badge treatment for step markers recurs from p002''s insight cards -- likely a shared block schema across this deck.'
+  - 'Deck-navigation tracker strip and sponsor logo corner are fixed footer/header furniture repeating on every content page so far (pp002-003).'
+quality_flags: []

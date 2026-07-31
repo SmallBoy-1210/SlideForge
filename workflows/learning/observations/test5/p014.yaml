@@ -1,0 +1,41 @@
+observation_id: obs.test5.p014
+source_id: src.test5
+page: 14
+slide_archetype: appendix
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Appendix content page showing geographic demand distribution heat map of India with color-coded intensity (0.00 to 7.03k scale, green to red gradient); backup data visualization supporting demand analysis methodology from earlier slides; visually verified as clear full-page chart-zone displaying spatial demand patterns with legend; low text content but high visual clarity from render'
+sections:
+  - section_id: sec-demand-heatmap
+    section_name: Regional demand intensity heat map
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: full-bleed
+    section_purpose: Provides the backup geographic detail behind the demand-distribution claims made on p2.
+    expected_content_type: Full-page choropleth/heat map of South Asia with a 5-stop color-scale legend (0.00 to 7.03k) at bottom
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'full-bleed: South Asia map with green-yellow-red demand heat overlay and a bottom-center color-scale legend'
+  reading_flow: 'single focal image, eye drawn to the red/orange hotspot clusters in southern and northern India'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#E8F5E9 to #4CAF50 green (low demand)'
+    - '#FFEB3B yellow (mid demand)'
+    - '#F44336 to #B71C1C red (high demand hotspots)'
+    - '#FFFFFF/#E0E0E0 base map fill'
+  font_family_body: 'small plain sans-serif for country/city labels (map-provider default), not the deck''s own type system'
+  font_family_display: 'none — no slide-level heading present'
+  weight_contrast: 'low — this page has no bold typographic elements, only the map and its legend'
+  spacing_rhythm: 'no template chrome; image fills the canvas edge-to-edge'
+  icon_style: 'none'
+  chart_treatment: 'choropleth/heat-map overlay on a standard web-map basemap, with a linear color-scale legend'
+candidate_block_schemas:
+  - 'Full-bleed geographic heat-map image with bottom legend (map-tool export, not a native chart object)'
+family_hints:
+  - 'No template chrome at all (no border, no tabs, no title) — the most "reduced design care" page in the appendix, consistent with a raw tool-export backup slide'
+quality_flags: []

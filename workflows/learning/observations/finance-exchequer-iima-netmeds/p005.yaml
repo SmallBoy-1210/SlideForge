@@ -1,0 +1,94 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p005
+source_id: src.finance-exchequer-iima-netmeds
+page: 5
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  reasoning: 'Title ''INDIAN PHARMA SECTOR'', two-column layout: left side with pharma
+    market facts/statistics and revenue chart; right side listing ''Challenges for
+    the Retail Pharmacy''. Analyzes current pharma sector situation and challenges
+    — textbook diagnosis archetype.'
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows which deck section this slide belongs to via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' remains the active label.'
+- section_id: sec-key-message
+  section_name: 'Section title banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Labels the slide subject: the Indian pharma sector.'
+  expected_content_type: 'full-width banner headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Reads as a plain topic label (''INDIAN PHARMA SECTOR'') rather than a full claim sentence, but keeps the deck''s standard key-message banner styling — consistent with the family, so not reclassified.'
+- section_id: sec-left-evidence
+  section_name: 'Pharma market facts'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: left-half-upper
+  section_purpose: 'States the Indian pharma market''s global size ranking and growth drivers.'
+  expected_content_type: '3 bullet facts'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Bold inline percentage callout (''11%'') inside the second bullet.'
+- section_id: sec-left-chart
+  section_name: 'Annual pharma revenue chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: left-half-lower
+  section_purpose: 'Visualizes 2015-2019 annual revenue growth for the Indian pharmaceutical market.'
+  expected_content_type: 'column chart with value labels, US$BN axis'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - '5 bars (2015-2019), bold value label inside each bar.'
+- section_id: sec-right-challenges
+  section_name: 'Retail pharmacy challenges list'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: diagnosis
+  relative_position: right-half
+  section_purpose: 'Lists structural challenges facing retail pharmacies without a paired mitigation for each.'
+  expected_content_type: '6 bold-label + 1-2 line description pairs'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Reclassified from evidence-block (pass-1) to risk-mitigation-box: this is a mitigation-less challenges/caveats list, matching the taxonomy''s broadened risk-mitigation-box definition (2026-07-15) rather than a data-backed evidence claim.'
+  - 'Column heading ''Challenges for the Retail Pharmacy'' in bold teal, followed by 6 stacked bold-label-plus-description items (Low Industry Margins, Sustainability, Drug Abuse, Counterfeit Medicines, Documentation/Tracking, Poor Inventory Management).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip plus banner; left half: 3 bullet facts above a column chart; right half (past a thin dashed vertical rule): a challenges heading followed by 6 bold-label-plus-description pairs'
+  reading_flow: 'banner, then down the left column (facts then chart), then independently down the right column of challenge pairs — two parallel top-to-bottom reading tracks either side of the divider'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'teal #2CA9A6 (banner, chart bars, right-column heading)'
+  - 'black body text'
+  - 'grey dashed divider rule'
+  fonts: 'sans-serif; bold used for challenge item labels and for the inline 11% growth-rate callout'
+  spacing_rhythm: 'two roughly equal half-width columns separated by a dashed vertical rule and generous line spacing between challenge items'
+  icon_style: 'round bullet dots on the left column; no icons in the right column'
+  chart_treatments: 'flat 2D column chart, teal fill, bold in-bar value labels'
+candidate_block_schemas:
+- 'bold-heading-plus-paragraph repeat block: bold short label followed by a regular-weight 1-2 line description, repeated 6x in the right column'
+- 'dashed-vertical-column-divider separating two independent argument tracks'
+family_hints:
+- 'two-column split-argument layout with a dashed-rule divider'
+- 'breadcrumb-chevron-navigation strip (shared with p004 and onward)'
+quality_flags: []

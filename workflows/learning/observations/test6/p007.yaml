@@ -1,0 +1,65 @@
+observation_id: obs.test6.p007
+source_id: src.test6
+page: 7
+slide_archetype: appendix
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: Dense unstyled six-column reference table listing medical test components of the Comprehensive Health Checkup with pricing; plain default typography, reduced design care — annexure backup detail
+sections:
+  - section_id: sec-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band (left)
+    section_purpose: Name the specific checkup package documented on this backup slide
+    expected_content_type: "Plain black text, no icon/kicker"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Identical treatment to p006's title; 'Details' red label recurs in the same position"
+  - section_id: sec-pricing-note
+    section_name: Package Pricing Note
+    section_archetype: assumption-note
+    parent_slide_archetype: appendix
+    relative_position: left-third (col 1)
+    section_purpose: State package pricing and bundling/conditional benefit notes so the test breakdown can be read against it
+    expected_content_type: "Current market price, discounted price, 'Everything in Basic and +' note, women's-optional add-ons, conditional-payment note"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Richer than p006's pricing note — includes a bundling reference ('Everything in Basic and +') and a conditional-payment note ('If Done half price will be paid by Kotak Life')"
+      - "Plain text block, no border"
+  - section_id: sec-test-breakdown-table
+    section_name: Test Breakdown Table
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: center (cols 2-6)
+    section_purpose: Document exactly which lab tests are bundled into the package
+    expected_content_type: "5-column list of test-category headers, each with a bulleted sub-test list and a count in parentheses"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Same borderless-grid treatment as p006"
+      - "Last column ('Complete Hemogram(24)') is markedly longer than the others, causing uneven visual column weight"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-left: plain black title 'Comprehensive Health Checkup' + red 'Details' label beside it | full-width body: borderless 6-column reference table (pricing column + 5 test-category columns)"
+  reading_flow: "Title first, then left-to-right across the 6 columns"
+  density: dense
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (text)", "red (approx #C00000) for the 'Details' link only"]
+  font_tendency: "Plain default sans-serif, black, minimal bold/regular contrast"
+  weight_contrast: "Low"
+  spacing_rhythm: "No card framing; simple left-aligned columns"
+  icon_style: "None"
+  chart_treatments: "n/a"
+candidate_block_schemas:
+  - "plain-reference-table (same schema as p006)"
+family_hints:
+  - "Twin/paired continuation of p006 — same title style, same table block schema, different package tier and denser last column"
+  - "Reinforces the plain post-Annexure design family (no icons, no branded card framing)"
+quality_flags: []

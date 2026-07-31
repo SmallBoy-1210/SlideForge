@@ -1,0 +1,67 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p009
+source_id: src.prod-analytics-big-basket-now-2024
+page: 9
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Deck closing slide with ''Thank You!'' as primary message and team/institution
+    attribution (Team ProdEnthusiasts, IIM Lucknow). Background imagery of grocery
+    market provides thematic hero visual. Clear conclusion archetype signals: final
+    position statement, team attribution, thank-you CTA.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Thank You!'
+  section_archetype: slide-title
+  parent_slide_archetype: conclusion
+  relative_position: 'left half, vertically centered'
+  section_purpose: 'Delivers the deck-closing thank-you message as the slide''s sole verbal content on the light half of the canvas.'
+  expected_content_type: 'single large display phrase ("Thank You!")'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 recorded this as key-message-banner; the phrase is a plain closing greeting, not a complete-sentence takeaway, so it is re-classified slide-title (consistent with how "References" is titled on p011).'
+- section_id: sec-team-attribution
+  section_name: 'Team ProdEnthusiasts / IIM Lucknow'
+  section_archetype: team-attribution
+  parent_slide_archetype: conclusion
+  relative_position: 'right half, dark-green panel, vertically centered'
+  section_purpose: 'Reinforces team and institution identity on the closing slide, mirroring the title slide.'
+  expected_content_type: 'team name + institution, two-line stack, light text on dark-green fill'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-hero-visual
+  section_name: 'Grocery market photography frame'
+  section_archetype: hero-visual
+  parent_slide_archetype: conclusion
+  relative_position: 'full-bleed strips, top and bottom edges'
+  section_purpose: 'Frames the message panel with grocery-market photography, echoing the fresh/grocery theme set on the title slide.'
+  expected_content_type: 'two horizontal full-bleed photography strips (blurred market shelf top, vegetable stall bottom)'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Vertical 3-band sandwich: full-bleed photography strip top, split light/dark message band in the middle (left white = thank-you text, right dark-green = team attribution), full-bleed photography strip bottom.'
+  reading_flow: 'Eye lands on the large "Thank You!" text first (left, largest/boldest element), then moves right to the team/institution block; the photography bands read as an ambient frame rather than sequential content.'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#1E4D2B dark-green attribution panel'
+  - '#FFFFFF white message panel'
+  - '#8DC63F lime-green institution sub-line text'
+  - '#2F5233 dark-green "Thank You!" text'
+  font_tendencies: 'Same bold rounded sans as the rest of the deck; heaviest weight used for "Thank You!".'
+  spacing_rhythm: 'Simple 50/50 horizontal split for the message band; generous single-line vertical centering on both sides.'
+  icon_style: 'None.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Split-panel closer: light message half + dark-green attribution half, sandwiched between two full-bleed photography strips.'
+family_hints:
+- 'Reuses the exact dark-forest-green + lime-green palette and photography-framing device from the title slide (p001), bookending the deck visually.'
+quality_flags:
+- 'pass1-content-mismatch-corrected'

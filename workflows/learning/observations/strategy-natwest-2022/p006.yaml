@@ -1,0 +1,141 @@
+observation_id: obs.strategy-natwest-2022.p006
+source_id: src.strategy-natwest-2022
+page: 6
+slide_archetype: solution-overview
+classification:
+  primary: solution-overview
+  confidence: 0.6
+  classified_by: sonnet-pass2
+  secondary_archetype: roadmap
+  escalation_reason: 'Genuine hybrid, confidence < 0.70 -- flagging for orchestrator
+    rather than deciding. The slide shows 3 sequential architecture pillars (Enable
+    Modern Data Foundations -> Derive Valuable Insights -> Futuristic Digital Transformation)
+    connected by chevrons, which pass-1 read as solution-overview (''positions the
+    solution architecture before deep implementation details''). But the content
+    explicitly frames this as a maturity/horizon progression: the third pillar''s
+    description states ''This would be the end objective of the digital transformation,
+    but not included in the MVP model'' -- an MVP-vs-future-horizon framing that
+    is the taxonomy''s `roadmap` signal (''strategic sequencing over horizons..
+    maturity stages''), not solution-overview''s (''product name/brand, hero mockup'').
+    There is no named product/brand here (unlike p002''s ''Habite''), which weakens
+    the solution-overview case further. I am not confident enough to flip the primary
+    label unilaterally; recording roadmap as secondary and lowering confidence
+    from pass-1''s 0.78 to 0.60 to reflect the genuine ambiguity.'
+  rationale: 'Verified against render. Three-column phased architecture (icon +
+    chevron label + subtitle + description + bullet list per column) plus two full-width
+    cross-cutting capability bands (Holistic Operations Capability; Infrastructure
+    Setup Management) beneath. See escalation_reason for the archetype ambiguity.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Slide title: OVERVIEW OF THE DIGITAL TRANSFORMATION'
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: top-band, full-width
+  section_purpose: Name the digital-transformation architecture covered below.
+  expected_content_type: short bold headline
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same blush band + top-right dashed-diagonal decoration as p002-p005 -- deck-wide
+    title chrome confirmed on 6 consecutive pages.'
+- section_id: sec-phase-architecture
+  section_name: Three-pillar transformation phases
+  section_archetype: phase-row
+  parent_slide_archetype: solution-overview
+  relative_position: center, full-width, upper two-thirds
+  section_purpose: Lay out the transformation as three sequential pillars, each
+    elaborated with a subtitle claim, a description paragraph, and a bullet list
+    of concrete workstreams.
+  expected_content_type: 3 columns, each = circle-outline icon + connected chevron
+    label bar + bold subtitle + grey description box + lavender bullet-list box
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Chevron label bars (ENABLE MODERN DATA FOUNDATIONS -> DERIVE VALUABLE INSIGHTS
+    -> FUTURISTIC DIGITAL TRANSFORMATION) are connected by right-pointing chevron
+    arrows and sit on a shared thin grey spine running behind all three circular
+    icons -- reads as one continuous sequence, not three independent blocks.'
+  - 'Each column repeats the same internal structure exactly (icon, chevron label,
+    bold subtitle, description paragraph, bullet list) -- a strong repeated-fixed
+    candidate for a dedicated multi-tier phase-column block if corroborated elsewhere.'
+  - 'Third column explicitly states its content is the end-state goal ''not included
+    in the MVP model'' -- a maturity/horizon marker, the key evidence behind the
+    roadmap secondary_archetype flag above.'
+- section_id: sec-capability-bands
+  section_name: Cross-cutting enabling capabilities
+  section_archetype: dependency-note
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-band, full-width, below the phase architecture
+  section_purpose: Show that two capabilities (ops and infrastructure) underlie
+    and enable all three phases above, rather than belonging to any single phase.
+  expected_content_type: 2 full-width double-headed grey arrow bands, each with
+    a centered capability label
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Double-headed arrow shape (points at both ends) visually signals ''spans/supports
+    everything above'' rather than a directional process step -- distinguishes
+    this from the phase-row chevrons, which point one way.'
+  - 'Labels: ''HOLISTIC OPERATIONS CAPABILITY -- DATA OPS, AI OPS, ML OPS, DEVOPS''
+    and ''INFRASTRUCTURE SETUP MANAGEMENT''.'
+- section_id: sec-footer
+  section_name: Footer logo and page number
+  section_archetype: logo-strip
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent deck branding and pagination.
+  expected_content_type: small logo + page number badge
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Identical footer chrome to p002-p005.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band (pink): slide title; upper two-thirds: 3-column phased architecture
+    (icon, chevron label, subtitle, description, bullets per column) on a connecting
+    spine; lower band: 2 full-width double-headed capability arrow bands; bottom
+    strip: purple footer bar.'
+  reading_flow: 'title -> left-to-right across the 3 phase columns (top icon down
+    through subtitle/description/bullets per column, then across to the next column)
+    -> capability bands (bottom, read as supporting the whole) -> footer.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'deep purple #4B2E5B (chevron label bars, footer)'
+  - 'mid purple #6E4A8C (chevron connector arrows, subtitle text)'
+  - 'blush pink #FCE9E9 (title band, page-number chip)'
+  - 'light grey #EDEDED (description paragraph boxes)'
+  - 'light lavender #E3DCEF (bullet-list boxes)'
+  - 'medium grey #8C8C8C (capability arrow bands, spine line)'
+  font_tendencies: 'Bold sans-serif title and chevron labels; bold purple sans-serif
+    subtitles (all-caps, centered); regular sans-serif for description and bullet
+    text; bold inline emphasis on key technical terms (e.g. ''Advanced Technical/Analytical
+    Framework'').'
+  spacing_rhythm: 'Strict 3-column grid with equal column widths and aligned box
+    heights; consistent vertical stacking order (icon -> label -> subtitle -> description
+    -> bullets) repeated exactly across columns.'
+  icon_style: 'Circle-outline line icons (server+gear, lightbulb+document, globe+gear-network)
+    -- a third icon register for this deck, distinct from p002''s filled circular
+    badges and p003''s hub-spoke circles; all three registers share the ''icon
+    inside a circle'' motif even though fill/outline treatment differs.'
+  chart_treatments: 'None; purely a labeled structural diagram.'
+candidate_block_schemas:
+- 'Icon + chevron-label + subtitle + description + bullets column, repeated 3x
+  in a connected sequence: a multi-tier phase-column pattern more elaborate than
+  the plain phase-row taxonomy entry implies. Not an existing block; worth proposing
+  if a second deck shows the same 5-part column structure.'
+- 'Full-width double-headed arrow band with centered label, used to denote a cross-cutting/enabling
+  capability spanning a diagram above it. No existing block matches; distinct from
+  blk.colored-cell-gantt.001 (no table, no time axis).'
+family_hints:
+- 'Third distinct circular-icon treatment (outline, not filled) in as many diagram
+  types across 3 slides (p002 filled badges, p003 hub-spoke, p006 outline roundels)
+  -- the ''icon-in-a-circle'' motif is a strong family signature even though fill
+  treatment varies by diagram type.'
+- 'Deck-wide title/footer chrome remains identical for the sixth consecutive page.'
+quality_flags:
+- hybrid-archetype-flagged-for-orchestrator

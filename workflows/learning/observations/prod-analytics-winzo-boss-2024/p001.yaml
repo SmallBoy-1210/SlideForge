@@ -1,0 +1,87 @@
+observation_id: obs.prod-analytics-winzo-boss-2024.p001
+source_id: src.prod-analytics-winzo-boss-2024
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: textbook deck opener — sparse layout, full-bleed dark-purple gradient hero background, large display wordmark/tagline (WINZO BOSS Season 4), IIM Lucknow + WINZO dual-logo header, two team-member portraits with names, case/team identifier line. No argument, evidence, or data. Pass-1 rationale confirmed; no disagreement.'
+sections:
+  - section_id: sec-logo-header
+    section_name: 'Institution + sponsor logo header'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-band'
+    section_purpose: 'Brand the submission with the academic institution and the case sponsor/platform identity.'
+    expected_content_type: '2 logo/wordmark images + institution name text'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Institution crest + name anchored top-left-of-center; sponsor wordmark anchored top-right corner — fixed corner positions per blk.dual-logo-header.001.'
+  - section_id: sec-hero-title
+    section_name: 'Hero wordmark + tagline'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'center'
+    section_purpose: 'Present the case/competition brand as the dominant visual focal point of the opener.'
+    expected_content_type: 'kicker line + stylized game-logo wordmark + season/edition tag'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Wordmark uses a bold condensed display font distinct from all body text on the slide — decorative, not a reusable text style.'
+  - section_id: sec-team-photos
+    section_name: 'Team member portrait pair'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-strip (left and right thirds)'
+    section_purpose: 'Attribute the submission to its two named authors.'
+    expected_content_type: 'circular portrait photo + name caption, x2'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 2 portraits observed, symmetric left/right placement, gold ring border on each photo, bold name caption below.'
+      - 'No role/descriptor text beyond the name — thinner than the taxonomy''s full persona-card signal set, but portraits rule out team-attribution.'
+  - section_id: sec-case-subtitle
+    section_name: 'Case and team identifier'
+    section_archetype: candidate:team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-center'
+    section_purpose: 'Name the specific case submission and the submitting team, distinct from the deck/product branding above.'
+    expected_content_type: 'case code line + team name line, 2 short lines'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Sits between the two portraits, reads as a caption pairing them rather than an independent zone.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Thin black top edge strip (orange accent block top-right corner) | top-band: institution logo+name left-of-center, sponsor logo top-right | center: hero tagline + wordmark logo + season tag, large geometric shard accents flanking | bottom-strip: portrait (left) -- case/team caption (center) -- portrait (right) | thin orange footer bar full-width at bottom edge'
+  reading_flow: 'Top logos scanned first, then eye drops to the dominant center wordmark, then outward to the bottom credit strip.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#3A1F73', name: 'deep violet-purple background' }
+    - { hex: '#5B3FA0', name: 'lighter purple gradient/shard accent' }
+    - { hex: '#F2A93B', name: 'gold-orange wordmark and footer bar accent' }
+    - { hex: '#FFFFFF', name: 'white header/body text' }
+  font_tendencies: 'Bold condensed display/slab font for the game-logo wordmark (decorative, one-off); clean bold sans-serif (Montserrat/Poppins-like) for institution name and captions; regular-weight sans for the case/team subtitle line — moderate weight contrast between display and body tiers.'
+  spacing_rhythm: 'Sparse, generous negative space typical of a bookend slide; three horizontal bands (header / hero / credits) evenly distributed with large margins.'
+  icon_style: 'None — logos only, no pictographic icons on this slide.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Full-bleed dark-purple gradient hero background with angular geometric shard/facet accents behind the wordmark.'
+  - 'Circular gold-ring-bordered portrait photo + bold name caption, deployed as a symmetric pair.'
+  - 'Thin solid-color footer bar (orange) running the full slide width at the bottom edge — recurs as deck chrome.'
+family_hints:
+  - 'Dark gradient + faceted-shard hero background with logo lockup and team credits closely matches the split-band-bookend template variant family (cf. test4''s dark gradient + circuit texture + faceted triangle).'
+  - 'Gold ring circular portrait framing may recur as this deck''s persona-card visual treatment — worth checking against p003 personas for consistency.'
+quality_flags:
+  - 'watermark-present-not-design-signal: a diagonal grey/blue "CrackTank" distributor watermark crosses the center of this render; excluded from palette tokens and not recorded as a section per CLAUDE.md guidance.'
+  - 'candidate-archetype-flagged: sec-case-subtitle uses candidate:team-attribution because portraits are present in the same visual band as the plain-text case/team line, though the text block itself carries no portrait — borderline between persona-card and team-attribution; flagged for orchestrator judgment rather than decided here.'

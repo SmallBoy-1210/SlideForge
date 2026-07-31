@@ -1,0 +1,85 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p009
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 9
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.90
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed against render (sonnet-pass2), resolving the pass-1 uncertainty: this slide carries 5 real phone device frames with actual annotated UI screens (lock-screen notification, product page, product page with reviews, product page with a ''Try it!'' CTA, virtual try-on result), chained left-to-right by connector arrows, each with a bordered stage-name label above and a red pointer-line + caption box calling out the specific UI element. This is genuine ui-wireframe evidence per the taxonomy''s requirement for real device frames/annotated screens, not a placeholder heading (the ''blank Wire-Frames label'' failure mode from publicis-sapient does not apply here). Confidence raised from pass-1''s 0.75 to 0.90 given the clean, unambiguous, fully-populated match.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Wireframes title'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band (centered)'
+    section_purpose: 'Name the slide''s topic; a plain topic label.'
+    expected_content_type: 'short title, 1 word'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rendered in mixed-case (''Wireframes''), unlike every other slide title in this deck which uses bold all-caps — a minor typographic inconsistency worth flagging for family review.'
+  - section_id: sec-version-grouping
+    section_name: 'Version 1 / Version 2 group labels'
+    section_archetype: phase-row
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'upper-band (2 labels: left-half and right-third)'
+    section_purpose: 'Group the 5 wireframes into the same two roadmap versions defined on p008 (Version 1 = Notification Reminders + Detailed Customer Reviews; Version 2 = Virtual Try-ons).'
+    expected_content_type: 'white rectangle label box with bold black text, x2 (''VERSION 1'', ''VERSION 2'')'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Direct cross-reference to p008''s roadmap timeline: the same Version 1/Version 2 feature groupings (Notification Reminders + Detailed Customer Reviews vs. Virtual Try-ons) recur here verbatim — deck maintains consistent versioning language across the roadmap and its wireframes.'
+  - section_id: sec-product-mockup-flow
+    section_name: 'Five-screen wireframe flow'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'center (full-width, 5 device frames in a row)'
+    section_purpose: 'Walk through the concrete UI implementation of the 3 top-scored features (notification reminder, customer reviews, virtual try-on) as a connected screen sequence.'
+    expected_content_type: '5 phone device frames with real UI screenshots, connected by right-pointing arrows, each topped by a bordered feature-name label'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Matches the ''screen-flow chain with arrows + stage labels'' variant of blk.product-mockup-flow.001 (same grammar as src.test9 pp3/5/7).'
+      - 'Stage labels are bordered white rectangles above the frame(s) they cover, not per-frame captions — one label can span a group of related frames (e.g. ''Detailed Customer Reviews'' spans the 2nd and 3rd frames).'
+  - section_id: sec-annotation-callouts
+    section_name: 'Feature callout annotations'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'center (overlaid below/beside each frame, pointer lines into the screens)'
+    section_purpose: 'Point out precisely which UI element on each screen delivers the named feature, in plain caption language.'
+    expected_content_type: 'red rectangle highlight on the UI element + red elbow pointer-line + white bordered caption box, x5'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Pointer-line callout style (not proximity-based) — consistent with the taxonomy''s note that pointer-line vs. proximity placement is a family-level choice; this source uses pointer-lines throughout.'
+      - 'Red highlight-rectangle + leader-line device reuses the same red-annotation convention seen in p004/p005/p008 (dashed/solid red boxes for emphasis), now applied to UI callouts specifically.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-teal background with corner dot-texture (matching p005/p006); centered title; 2 version-group label boxes below it; 5 evenly-spaced phone device frames across the full width, connected by right-arrows between frames 1-2 and 3-4; bordered stage-name labels above frames; red pointer-line annotation callouts below/beside each frame.'
+  reading_flow: 'Left-to-right through the 5 device frames, following the connector arrows, pausing at each frame''s stage label above and red-annotated callout below.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#0B3A40', name: 'dark teal (deck brand background, consistent with p001-p008)' }
+    - { hex: '#FFFFFF', name: 'white (device frame bezels, label boxes)' }
+    - { hex: '#D6262A', name: 'red (annotation highlight/leader lines, same hue used throughout the deck)' }
+    - { hex: '#F2A93B', name: 'orange/gold (''Try it!'' CTA button highlight)' }
+  fonts:
+    heading: 'bold mixed-case sans-serif for the slide title (an outlier vs. the deck''s usual all-caps); bold black sans-serif inside version/stage label boxes'
+    body: 'regular sans-serif for annotation captions; native UI fonts inside the screenshots themselves'
+    weight_contrast: 'moderate'
+  spacing_rhythm: 'even horizontal spacing between the 5 device frames; consistent caption-box placement beneath each frame'
+  icon_style: 'native e-commerce app UI chrome (search/wishlist/bag icons, toggle swatches, star ratings) inside the screenshots — not this deck''s custom icon set, since it is a captured/simulated UI'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Dark-teal brand background recurs for a ninth consecutive page — this source''s background token is effectively deck-wide, not family-varying.'
+  - 'Red annotation convention (highlight + leader-line + caption) is the same device used for emphasis elsewhere in the deck (p004 dashed persona border, p005 dashed step clusters, p008 solid score-highlight boxes) — a strong, consistent deck-wide "red = flagged" visual language worth capturing as a shared token.'
+  - 'Title typography (mixed-case ''Wireframes'') breaks from every other slide''s bold-all-caps title convention — worth checking against other pages for a broader family split.'
+quality_flags: []

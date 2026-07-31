@@ -1,0 +1,100 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p013
+source_id: src.finance-exchequer-iima-netmeds
+page: 13
+slide_archetype: solution-overview
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  rationale: 'Title ''CRITICAL SUCCESS FACTORS'', introductory slide presenting three
+    pillar categories of decisions/questions for platform success (Preliminary Checks,
+    Platform Structure Choices, Platform Launch & Growth Choices) as a root-and-branch
+    framework tree. Confirmed on sonnet-pass2 review: the three-pillar structure and
+    named-framework signal fit solution-overview''s ''pillar structure'' cue, though
+    the slide is equally readable as a diagnosis-framing device that the next two
+    slides (p14, p15) go on to apply against Netmeds/Pharmeasy. Left at pass-1''s
+    primary label since confidence clears the 0.70 threshold and no signal decisively
+    favors one reading over the other.'
+coarse_sections:
+- 'header: key-message-banner'
+- 'intro-text: supporting-rationale'
+- 'framework: framework-diagram-zone'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: 'Shows the slide''s position within the 7-part deck flow (Industry overview / Network Structure / Company overview / Network Mobilization / Business Model / Competitor Analysis / Recommendations) and carries the brand mark.'
+  expected_content_type: '7 chevron section labels with one bolded/active + a tri-colour progress underline + netmeds logo badge, top-right'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Present identically on every content slide in this deck; treat as persistent template chrome.'
+- section_id: sec-title-banner
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: 'Names the slide topic (''Critical Success Factors'') on a full-width accent banner.'
+  expected_content_type: 'short title phrase, white text on solid teal band, left-aligned'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-intro-text
+  section_name: 'Framing sentence'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: solution-overview
+  relative_position: upper-body, left-aligned full width
+  section_purpose: 'States that three sets of choices/questions must be answered to arrive at a winning platform strategy, setting up the framework below.'
+  expected_content_type: 'one 2-line sentence, plain black text'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-framework-diagram
+  section_name: 'Critical success factors tree'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: center, spanning full width, lower two-thirds
+  section_purpose: 'Visualizes the three pillar categories of critical-success-factor questions, each expanded into a short sub-list, as the analytical lens used by the following slides.'
+  expected_content_type: 'single dark-teal root label box, thin vertical connector to a horizontal divider, 3 teal category-header pills, each with a stack of light-cyan sub-item pills beneath'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Exactly 3 parallel branch columns in this instance (Preliminary Checks / Platform Structure Choices / Platform Launch & Growth Choices); column count is a content-driven prior, not a fixed rule.'
+  - 'Middle column additionally nests a 2x3 sub-grid of short label chips (Focus, Governance, Functionality, Technology, Partnership) below its numbered list — a denser sub-pattern than the other two columns.'
+- section_id: sec-source-footnote
+  section_name: 'Source citation'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: solution-overview
+  relative_position: bottom-left corner
+  section_purpose: 'Cites the external academic source for the critical-success-factors framework.'
+  expected_content_type: 'italic label + blue hyperlink DOI citation'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav chevron strip + tri-colour underline + logo badge; below: full-width teal title banner; upper-body: one intro sentence; center/lower: root box + connector + 3-column branch framework with nested sub-lists; bottom-left: source citation.'
+  reading_flow: 'top-to-bottom (nav, title, intro, framework), then left-to-right across the three framework columns'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - 'header banner teal: approx #2C9C93'
+  - 'category-header pill teal: approx #2FAFA6'
+  - 'root box dark teal: approx #1D6E68'
+  - 'content-pill light cyan fill: approx #DCF3F1'
+  - 'nav underline: dark teal #1F8A82 / light cyan #8FD9D3 / green #4CAF7D segments'
+  font_tendencies: 'sans-serif throughout (Calibri/Segoe-UI-like); banner title set larger and white; body/pill text mid-weight black; no serif use observed'
+  spacing_rhythm: 'generous whitespace between the three framework columns; consistent pill padding and rounded-corner radius across all boxes'
+  icon_style: 'no icons on this slide beyond the logo badge; purely geometric pill/box shapes'
+  chart_treatments: 'none — this slide is diagram/tree, not chart-based'
+candidate_block_schemas:
+- 'root-and-branch framework tree: single dark header box, vertical connector to a divider line, N teal category-header pills, each with a stack of light-cyan list-item pills beneath'
+- 'deck-navigation chevron strip with tri-colour progress underline and corner logo badge (recurs on every slide in this deck)'
+family_hints:
+- 'consulting-style teal/cyan two-tone palette with rounded-rectangle content pills'
+- 'full-width drop-shadowed title banner visually distinct from the plain-white body canvas'
+quality_flags:
+- 'archetype-fit-borderline-solution-overview-vs-diagnosis'

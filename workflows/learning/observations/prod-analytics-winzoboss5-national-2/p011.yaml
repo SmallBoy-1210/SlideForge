@@ -1,0 +1,112 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p011
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 11
+slide_archetype: implementation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.92
+  rationale: 'Four-phase implementation roadmap with a Month 1-18 Gantt-style timeline and key tasks per phase, plus a 3-category monetization plan. Confirmed against render. Corrected two section-level defects: the deck-navigation-tab was missing entirely from pass-1''s coarse_sections (title-banner blindness), and the monetization category grid was mislabeled framework-diagram-zone x3 when it is an icon+heading+description card grid, not a relationship diagram.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: 'Deck wayfinding; "Solution Stack" remains highlighted even though this page covers implementation/monetization planning.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Pass-1 omitted this section entirely from coarse_sections, instead labeling the "Implementation Plan" title band below it as the header — a title-banner blindness defect, corrected here.'
+  - section_id: sec-impl-header
+    section_name: 'Implementation Plan label'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: upper-band
+    section_purpose: 'Label the top two-thirds of the slide as the implementation roadmap.'
+    expected_content_type: 'one-line topic label on a dark gradient band'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-phase-row
+    section_name: 'Four implementation phases'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: upper-middle-band
+    section_purpose: 'Name and describe the 4 sequential implementation phases.'
+    expected_content_type: '4 stacked full-width chevron/arrow bars, each with a phase name and a dashed-border description to its right'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each phase is its own large chevron shape stacked vertically, distinct from the single segmented chevron-nav-strip construction — not linked to that block.'
+  - section_id: sec-gantt-timeline
+    section_name: 'Month 1-18 phased timeline with key tasks'
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: middle-band
+    section_purpose: 'Map the 4 phases onto a concrete 18-month calendar with specific key tasks per phase.'
+    expected_content_type: 'phase-grouped month-column header row (1-18) + one "Key Tasks" row of bulleted text per phase group'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.colored-cell-gantt.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Partial match to blk.colored-cell-gantt.001: shares the phase-colored column-grouping and table-idiom-for-schedule convention, but has one content row ("Key Tasks") rather than the block''s multi-row task grid — linked as the closest cataloged pattern, variation noted.'
+  - section_id: sec-monetization-header
+    section_name: 'Monetization Plan label'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: lower-band
+    section_purpose: 'Label the bottom third of the slide as the monetization plan.'
+    expected_content_type: 'one-line topic label on a dark gradient band'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-monetization-categories
+    section_name: 'Monetization categories and levers'
+    section_archetype: insight-card
+    parent_slide_archetype: implementation
+    relative_position: bottom-band
+    section_purpose: 'Enumerate concrete monetization levers across 3 categories (untapped fantasy league, private lobbies, enhancing current monetization).'
+    expected_content_type: '3 category header chips, each with 2 icon + bold-heading + description cards beneath'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Pass-1 tagged this zone framework-diagram-zone x3; render shows a plain icon+text card grid with no relationship/structural diagram — corrected to insight-card.'
+candidate_block_schemas: []
+family_hints:
+  - 'Large individually-stacked chevron shapes (one per phase) differ from the shared segmented chevron-nav-strip — two distinct chevron idioms coexist in this deck for two different purposes (wayfinding vs phase naming).'
+  - 'Single-row "Key Tasks" Gantt variant (phase-grouped columns, one bulleted content row) is simpler than the multi-task-row Gantt pattern already in the block library — worth flagging to the library as a lighter-weight variant.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: chevron nav | band: Implementation Plan label | 4 stacked phase chevrons with descriptions | phase-grouped 18-month timeline with key-tasks row | band: Monetization Plan label | 3 categories x 2 icon-cards each'
+  reading_flow: 'nav -> Implementation Plan label -> top-to-bottom through the 4 phases -> left-to-right across the 18-month timeline -> Monetization Plan label -> left-to-right across the 3 categories'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'dark charcoal/navy gradient title bands, approx #2A2A38'
+    - 'deep purple phase chevrons, approx #4B2E83'
+    - 'dashed orange-outlined description boxes beside each phase chevron'
+    - 'pale pink month-header row shading grouped by phase'
+    - 'olive-green category header bars in the monetization plan, approx #5C6B2E'
+  fonts: 'bold sans-serif for phase names and category headers; regular sans for task bullets and descriptions'
+  weight_contrast: 'moderate-high — bold key terms within task bullet text'
+  spacing_rhythm: 'strict grid: 4 equal phase rows, 18 equal month columns, 3 equal monetization category columns'
+  icon_style: 'flat duotone icons (winged coin, bar chart, briefcase, tent, bank/pillars, thermometer) prefixing each monetization lever'
+  chart_treatments: 'table-based Gantt timeline (phase-colored column groups), no native chart objects'
+quality_flags:
+  - pass1-content-mismatch-corrected

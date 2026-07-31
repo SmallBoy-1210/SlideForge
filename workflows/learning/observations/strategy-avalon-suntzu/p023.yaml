@@ -1,0 +1,67 @@
+observation_id: obs.strategy-avalon-suntzu.p023
+source_id: src.strategy-avalon-suntzu
+page: 23
+slide_archetype: appendix
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: roadmap
+  rationale: 'Verified against render. Re-classified from pass-1''s roadmap: the title banner explicitly reads "APPENDIX F: Emerging Revenue Sources in Medical devices Industry" - a sixth consecutive appendix page (A-F) in the identical red-banner-plus-Avalon-logo register established on p018-p022. Pass-1''s roadmap read correctly identified the past-to-future strategic-evolution structure (kept as secondary), but missed the explicit appendix label that places this content in the deck''s backup-material set rather than its body narrative.'
+  escalation_reason: 'pass1-content-mismatch-corrected: same title-banner-blindness pattern already corrected on p021/p022, now confirmed as a run of 6 pages (Appendix A-F).'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix F title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Label the slide as backup detail on emerging revenue sources.'
+    expected_content_type: 'bold white title on full-width red banner, "APPENDIX F: Emerging Revenue Sources in Medical devices Industry", Avalon Consulting logo top-right'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-mix-comparison
+    section_name: 'Past vs future revenue-mix pie pair'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'left half'
+    section_purpose: 'Show the New Sources segment growing from a small wedge of past revenue to the majority of future revenue, itemizing which device categories fall in each.'
+    expected_content_type: 'two 2-segment pie charts ("Past Revenue Mix" small New Sources wedge, "Future Revenue Mix" large New Sources wedge) linked by teal chevron arrows, each with a bulleted device-category legend list beneath (Old Revenue Sources list left, New/Endoscopy-type list right)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dotted leader lines from each pie wedge down to its legend list function as an annotation-layer overlay; kept attached to this chart-zone section.'
+  - section_id: sec-opportunity-user-branches
+    section_name: 'High-growth opportunity and end-user branch map'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: 'right third'
+    section_purpose: 'Connect the future "New Sources" revenue growth to the specific emerging technologies driving it and the customer segments that will adopt it.'
+    expected_content_type: 'two curved organic trunk lines rising from colored footer tags ("New High Growth Opportunities" teal, "End Users" olive), each fanning via dotted branch lines to 2-3 labeled leaf points (Artificial Intelligence, Robotics, AR/VR; Medical Device Companies, Small and Medium-sized Medical Device Providers)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rejected blk.issue-tree.001: the trunk-and-branch shape is a genuine near-miss (root-like footer tag fanning into multiple leaf labels), but the connectors are curved organic lines with the "root" at the bottom feeding upward, not the block''s orthogonal elbow connectors with a root at top/left - the construction grammar is different enough that forcing the link would misrepresent how this would be rebuilt.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: full-width red title banner with logo at right. Left half: past/future revenue-mix pie pair with legend lists beneath, joined by chevron arrows. Right third: two curved branch maps rising from colored footer tags to opportunity/end-user leaf labels.'
+  reading_flow: 'Title, then left-to-right: past pie -> chevron -> future pie, then up the two curved trunks on the right to their leaf labels.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red title banner)'
+    - '#2E8B84 (teal - New Sources wedges, opportunity trunk line and footer tag, chevron arrows)'
+    - '#BFBFBF (grey - Old Revenue Sources wedge)'
+    - '#8FAF3D (olive-green - End Users trunk line, leaf dots, and footer tag)'
+  font_tendencies: 'Bold white sans-serif on the title banner and the two colored footer tags; bold teal/olive sans-serif for pie-pair headings and branch leaf labels; regular black sans-serif for the bulleted device-category legend lists.'
+  spacing_rhythm: 'Two-column legend list beneath each pie, evenly bulleted; curved branch lines with dotted terminal segments fanning to evenly spaced leaf labels.'
+  icon_style: 'None - color-coded shapes and lines carry all differentiation.'
+  chart_treatments: 'Two 2-segment pie charts with external dotted-leader legend lists - simplest pie treatment among the appendix set (contrast the leader-lined multi-segment pie on p022).'
+candidate_block_schemas: []
+family_hints:
+  - 'Teal (#2E8B84-ish) reappears here for "New Sources"/growth framing, the same hue used for the top funnel tier on p9 - a plausible deck-wide "new/emerging = teal" color convention worth checking during synthesis.'
+  - 'Sixth consecutive appendix page confirming the fixed red-banner-plus-logo header regardless of wildly different diagram types beneath it (tables, bubble chart, phase columns, decision tree, process+pie, and now a pie-pair-plus-branch-map).'
+  - 'Second explicit issue-tree rejection in this run (curved organic branch map vs. the block''s orthogonal elbow-connector construction) - useful negative evidence alongside the genuine match on p021 and the other rejection on p022.'
+quality_flags:
+  - pass1-content-mismatch-corrected

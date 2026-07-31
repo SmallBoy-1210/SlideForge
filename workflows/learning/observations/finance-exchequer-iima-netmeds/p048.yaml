@@ -1,0 +1,72 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p048
+source_id: src.finance-exchequer-iima-netmeds
+page: 48
+slide_archetype: 'candidate:business-model-canvas'
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.55
+  secondary_archetype: diagnosis
+  rationale: 'Reclassifying from pass-1''s solution-overview + secondary process (0.75) after visual review. The slide is a full-canvas Business Model Canvas populated with Netmeds-specific content (Key Partners, Value Proposition, Customer Relationships, Channels, Key Resources, Key Activities, Cost Structure, Revenue Streams, Customers) framed by four Morris strategic questions as column headers, plus a "How do we make money?" cost/revenue band. This rules out solution-overview (no product name/brand being pitched, no hero mockup - it describes Netmeds''  existing business, not a new idea) and rules out process (no sequential steps, arrows, or input-to-output chevron logic - it is a static 9-cell grid, not a flow). The closest existing archetype is diagnosis (framework-diagram-zone dominates, and a BMC is an as-is structural description), but the fit is imperfect because diagnosis in this taxonomy leans toward root-cause/problem analysis while a BMC is affirmative/structural rather than evaluative.'
+  escalation_reason: 'Confidence below the 0.70 usable threshold and no existing taxonomy entry cleanly covers a populated Business Model Canvas + Morris framework snapshot. Proposing candidate:business-model-canvas for orchestrator review as a distinct case-competition archetype (a canvas-style current-state framework slide), separate from solution-overview (pitch) and framework-diagram-zone being merely one section among several. Flagging rather than deciding per the escalation ladder.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck navigation tab strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: 'candidate:business-model-canvas'
+    relative_position: 'top-band'
+    section_purpose: 'Confirms deck position within the Business Model section.'
+    expected_content_type: '7 section labels with chevron separators + 3-segment colour progress bar'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-title
+    section_name: 'Business Model Canvas title banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: 'candidate:business-model-canvas'
+    relative_position: 'top-band'
+    section_purpose: 'Name the two frameworks combined on this slide (Business Model Canvas + Morris Snapshot) as a full-width banner heading.'
+    expected_content_type: 'Single-line topic headline in white text on a solid teal band, with one word ("MORRIS") highlighted in a contrasting gold colour'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Selective word-level colour highlight ("MORRIS" in gold against otherwise white text) is a title-banner treatment not seen on the risk-mitigation banners (p039-046)'
+  - section_id: sec-canvas
+    section_name: 'Business Model Canvas + Morris grid'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: 'candidate:business-model-canvas'
+    relative_position: 'center (full body)'
+    section_purpose: 'Lay out Netmeds'' current business model across the nine standard Business Model Canvas blocks, grouped under four Morris strategic questions, with a dedicated "How do we make money?" band for cost structure and revenue streams at the bottom.'
+    expected_content_type: '9-cell canvas grid (Key Partners, Value Proposition, Customer Relationships, Channels, Key Resources, Key Activities, Customers) plus a full-width Cost Structure / Revenue Streams band, each cell holding numbered or bulleted facts'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Four gold-text Morris questions ("How do we create value?", "How do we competitively position ourselves?", "What is our source of competence?", "Who do we create value for?") sit as column-group headers above the canvas blocks, layering a second framework on top of the classic 9-box BMC'
+      - 'Key stat callouts (e.g. "3,000,000 patients, 19,000+ pin codes across India") are embedded inline within canvas cells (here: Customers) rather than pulled out as a standalone stat-cluster section'
+      - 'Cell text density varies widely (Key Partners is a short numbered list; Value Proposition and Key Resources are dense bulleted lists) within the same fixed grid structure'
+      - 'A secondary "What are our Time, Scope, and Size ambitions?" callout is nested inside the Channels/Key Activities area, showing the canvas accommodates supplementary sub-frameworks within a cell'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; top-band: full-width teal title banner; body: 4-column x 2-row Business Model Canvas grid (Key Partners | Value Proposition+Channels | Customer Relationships+Key Resources+Key Activities | Customers), with a full-width Cost Structure/Revenue Streams band closing the bottom'
+  reading_flow: 'Nav strip, then title banner, then left-to-right across the four Morris-question column headers, then top-to-bottom within each column''s stacked BMC blocks, finishing with the bottom cost/revenue band'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1AA3A3 (title band + canvas outer border/header teal)'
+    - '#F2C230 (Morris-question gold text + "How do we make money?" band accent)'
+    - '#FFFFFF (cell background)'
+  fonts: 'Sans-serif throughout; bold black for BMC block headers (Key Partners, Value Proposition...), gold bold for the four Morris questions, regular weight for cell body text - three-tier hierarchy in a single palette'
+  spacing_rhythm: 'Very tight - cell text runs edge-to-edge with minimal padding to fit nine dense blocks on one slide; thin teal rule lines separate blocks within a column'
+  icon_style: 'None - pure text/numbered-list grid'
+  chart_treatments: 'None'
+candidate_block_schemas:
+  - 'Full-slide Business Model Canvas grid combined with a secondary strategic-question framework (Morris) as column headers - a compound framework-diagram block distinct from the simpler 2x2/funnel diagrams typical of framework-diagram-zone elsewhere in the corpus'
+  - 'Inline stat callout embedded within a canvas cell rather than broken out separately'
+family_hints:
+  - 'Only densest slide (very-dense) observed in this batch - contrasts sharply with the sparse section-divider slides (p038/p047) bookending this section'
+  - 'Gold accent colour used for framework-question labels here parallels the gold "Impact: Medium" heat-map cells on p039-046, suggesting gold is this deck''s general-purpose "secondary emphasis" colour'
+quality_flags:
+  - 'candidate-archetype-proposed'
+  - 'escalate-orchestrator'
+  - 'sections-uncertain'

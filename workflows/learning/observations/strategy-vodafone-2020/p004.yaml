@@ -1,0 +1,220 @@
+observation_id: obs.strategy-vodafone-2020.p004
+source_id: src.strategy-vodafone-2020
+page: 4
+slide_archetype: recommendation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.78
+  rationale: 'Products & Services + Benefit Levers: recommends VOIS service offerings
+    (Consulting, Digital Services, Automation) with benefit KPIs and monitoring approach.
+    Shows financial trajectory (€100Mn in 5 years), technology offerings grid, and
+    metrics-driven tracking. Implementation-heavy recommendation.'
+sections:
+- section_id: sec-title
+  section_name: Slide topic label
+  section_archetype: slide-title
+  parent_slide_archetype: recommendation
+  relative_position: top-band
+  section_purpose: Name the slide''s topic before the recommendation banner states
+    the actual claim.
+  expected_content_type: topic-label headline text
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner;
+    "Products & Services + Benefit Levers" is a topic label, not a claim — same correction
+    pattern as p003. The real claim sentence is in sec-proposed-solution-banner.'
+- section_id: sec-logo
+  section_name: VOIS wordmark
+  section_archetype: logo-strip
+  parent_slide_archetype: recommendation
+  relative_position: top-right
+  section_purpose: Persistent sponsor-brand identification.
+  expected_content_type: small wordmark on solid-fill tab
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-trajectory-chart
+  section_name: Five-year benefit trajectory (recap)
+  section_archetype: chart-zone
+  parent_slide_archetype: recommendation
+  relative_position: top-left (within Problem Statement band)
+  section_purpose: Recap the €100Mn/5-year target visually before restating it as
+    a problem-statement constraint.
+  expected_content_type: 5-year stacked bar chart (2021-2025) with a hand-drawn-style
+    "€100 Mn in 5 yrs" arrow annotation
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Same chart as sec-potential-impact-chart on p003, recurring as a smaller recap
+    — confirms this deck reuses one hero chart across multiple slides rather than
+    redrawing it.
+- section_id: sec-problem-questions
+  section_name: Problem statement parameters
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: top-right (within Problem Statement band)
+  section_purpose: Restate this slide''s specific case constraints before proposing
+    a solution.
+  expected_content_type: 4 tiled statements (achieve target, service split, benefit
+    KPIs, monitoring question) under a dark-red chip header
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - Same 2x2 tiling-without-axes pattern as p003's Problem Statement band — not linked
+    to blk.two-by-two-matrix.001 for the same reason (no axis lines/pole labels).
+- section_id: sec-proposed-solution-banner
+  section_name: Proposed solution statement
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: top (full-width band, below Problem Statement)
+  section_purpose: State the actual recommended approach as a complete claim sentence.
+  expected_content_type: chip label ("Proposed Solution") + arrow + full-sentence
+    recommendation ("Offer solutions based on Base, Key and Pacing Technologies. Set,
+    Track and Monitor Benefit Levers.")
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Identical grey-blue claim-banner convention to p003 — confirms this is a deck-wide
+    device for marking the one claim-bearing statement per slide, distinct from maroon
+    label-only chips.
+- section_id: sec-key-technologies-diagram
+  section_name: Key technologies map
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: recommendation
+  relative_position: bottom-left (upper)
+  section_purpose: Group the specific technologies VOIS would deploy under two enabling
+    categories.
+  expected_content_type: 14 short technology-term labels clustered under 2 dashed-oval
+    category labels (Intelligent Automation, Artificial Intelligence) joined by curved
+    connector lines
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Overlapping dashed-oval category groupings read as a loose Venn/word-map, not
+    a clean 2x2, funnel, pyramid, or tree — no parametric diagram block matches this
+    shape.
+- section_id: sec-offerings-table
+  section_name: Representative offerings by service line
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: recommendation
+  relative_position: bottom-left (lower)
+  section_purpose: Show concrete example offerings for each service line across the
+    three solution types.
+  expected_content_type: 8-row x 3-column table (Service line x Consulting x Digital
+    Service x Automation) with a vertical rotated category-label rail
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - Vertical rotated-caps rail ("Digital Business Solutions") spanning the table height
+    — same section-header-chip variant as the unstop deck's "Scope" rail (p004) and
+    this slide's own center/monitoring rails below.
+- section_id: sec-levers-table
+  section_name: Benefit levers, KPIs and measures
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: recommendation
+  relative_position: center-column (upper)
+  section_purpose: Define the operational/financial/experiential levers and how each
+    is measured.
+  expected_content_type: 3-category x 3-column table (Levers / KPIs / Measures), each
+    category row-group marked by an icon + vertical rotated label
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+- section_id: sec-monitoring-cards
+  section_name: Monitoring cadences
+  section_archetype: implementation-step
+  parent_slide_archetype: recommendation
+  relative_position: center-column (lower)
+  section_purpose: Specify the three recurring monitoring rituals that keep the benefit
+    levers on track.
+  expected_content_type: 3 icon + bold heading + short-caption cards, beside a vertical
+    "Monitoring" rail label
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  section_archetype_original: icon-label-list
+- section_id: sec-workprofile-chart
+  section_name: Consulting vs BAU work profile
+  section_archetype: chart-zone
+  parent_slide_archetype: recommendation
+  relative_position: right-column (upper)
+  section_purpose: Show how the offering mix splits between consulting and business-as-usual
+    work per service line.
+  expected_content_type: horizontal 2-color stacked bar chart, 7 service-line rows
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-impact-commentary
+  section_name: Work-profile commentary
+  section_archetype: supporting-rationale
+  parent_slide_archetype: recommendation
+  relative_position: right-column (lower)
+  section_purpose: Explain the implications of the consulting/BAU split on KPI tracking
+    and competency growth.
+  expected_content_type: 3-bullet commentary list
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top band: title left, VOIS wordmark tab right. Full-width Problem Statement
+    band (recap trajectory chart left, 4 tiled constraint boxes right). Full-width
+    Proposed Solution banner. Bottom area in 3 macro-columns divided by thin vertical
+    rules: left (technology map over a representative-offerings table with a vertical
+    category rail), center (levers/KPIs/measures table over 3 monitoring-cadence cards,
+    both with vertical rail labels), right (Consulting-vs-BAU work-profile chart plus
+    commentary).'
+  reading_flow: Title, Problem Statement band, Proposed Solution banner (the claim),
+    then left-to-right across the three bottom columns (technologies -> levers/monitoring
+    -> work-profile impact).
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - hex: '#7A0C0C'
+    name: deep maroon chip/banner headers (deck-consistent)
+  - hex: '#8C97A8'
+    name: grey-blue claim banner (deck-consistent recommendation-panel marker)
+  - hex: '#2E8B57'
+    name: green dashed-oval "Intelligent Automation" category label
+  - hex: '#2E6F9E'
+    name: blue dashed-oval "Artificial Intelligence" category label
+  - hex: '#C0392B / #F0B27A'
+    name: dark-orange / peach bar-chart pair, reused from p003 for Consulting vs BAU
+  fonts:
+    heading: sans-serif bold, white-on-maroon chips; bold black for the claim banner
+    body: sans-serif regular; small italic caption ("Representative Offerings")
+  spacing_rhythm: very tight; thin vertical rules divide the 3 bottom macro-columns;
+    vertical rotated-label rails recur 3 times on this slide alone
+  icon_style: small flat icons for lever categories (gear, euro, star) and monitoring
+    cards (magnifier/target, trend arrow, person); curved connector lines in the technology
+    map
+  chart_treatments: stacked bar chart (recap trajectory), 100%-stacked horizontal
+    bar chart (Consulting vs BAU) — consistent orange/peach chart palette across slides
+candidate_block_schemas:
+- Vertical rotated-caps category rail recurs 3 times on this single slide (offerings
+  table, levers table, monitoring cards) — strong confirmation this is a deliberate
+  family device, not a one-off, reinforcing the section-header-chip block's existing
+  "vertical color rails" variant.
+family_hints:
+- Grey-blue claim-banner vs. maroon label-chip color convention holds across both
+  p003 and p004
+- This deck reuses its own hero chart (5-year trajectory) across consecutive slides
+  rather than building a new one each time
+quality_flags:
+- pass1-content-mismatch-corrected

@@ -1,0 +1,101 @@
+observation_id: obs.marketing-asian-paints-canvas.p004
+source_id: src.marketing-asian-paints-canvas
+page: 4
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.80
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'process'
+  rationale: 'Solution-overview archetype presenting the ''PHYGITAL'' experience concept as the proposed big idea. Top section shows ''Key learnings from BIC'' (Cleanipedia, GoPro, Coke, Limeroad), The Digital Experience (AP''peal app mockups with interface screens), and The Physical Experience (retail mockup visualization). Bottom shows a process flow for the beautifulhomes.com customer journey through content strategy and purchase paths. Clear signals: product/service name (PHYGITAL), device mockups, pillar structure showing digital plus physical integration. Confirmed accurate against the p004.png render. Adding secondary_archetype: process - the bottom half of the canvas (roughly 45% of the slide) is a distinct seven-box branching process flow explaining the end-to-end mechanism of how a customer moves from Beautiful Homes content through purchase and evaluation, a genuine second communicative purpose alongside the primary solution-pitch delivered by the three-column intro.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Title banner: The PHYGITAL Experience'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the proposed solution concept before detailing its two pillars'
+    expected_content_type: 'short red-banner heading text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-bic-learnings'
+    section_name: 'Key learnings from BIC (best-in-class brand precedents)'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-left third'
+    section_purpose: 'Cite four named brand precedents (Cleanipedia, GoPro, Coke, Limeroad) as evidence/inspiration justifying the Phygital design choices'
+    expected_content_type: '4-item bulleted list under an underlined heading'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-digital-mockup'
+    section_name: 'AP''peal digital experience app mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-center third'
+    section_purpose: 'Show the AP''peal app''s 4-screen flow (Take a Photo -> Choose a Look -> See it Transformed -> Explore Designs) as the digital pillar of the solution'
+    expected_content_type: '4 phone-frame UI screenshots in a left-to-right sequence plus a one-line caption'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 4 phone-bezel screens shown in sequence, each captioned with its step name (Take a Photo / Choose a Look / See it Transformed / Explore Designs).'
+  - section_id: 'sec-physical-experience'
+    section_name: 'Physical experience: dealer miniature/paid-trial options'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-right third'
+    section_purpose: 'Describe the physical-world complement to the app (a miniature or paid-trial request at a dealer) as the second solution pillar'
+    expected_content_type: 'numbered 2-item list plus a miniature-dollhouse product photo'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-process-flow'
+    section_name: 'End-to-end customer mechanism flow'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Walk through the end-to-end customer mechanism from segment icons through Beautiful Homes content, decision branches, and final order fulfillment'
+    expected_content_type: '7 linked rectangular process boxes with sequential and branching arrows, plus 3 flat segment icons on the left'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Blue arrows map audience-segment icons to the ''Beautiful Homes.com'' content hub; black arrows carry the sequential steps; forked black arrows denote the two decision branches (consult professional help vs. direct order).'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Corner logo marks'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom corners'
+    section_purpose: 'Brand/institutional attribution (Asian Paints, XLRI)'
+    expected_content_type: '2 logo marks'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top red banner title over a 3-column intro (BIC-learnings box | AP''peal 4-screen phone mockup | Physical Experience box with miniature-house photo); a full-width horizontal rule separates this from a bottom process-flow diagram of 7 linked boxes with branching arrows and 3 flat audience-segment icons on the left; AP and XLRI logos anchor the bottom corners.'
+  reading_flow: 'Left-to-right across the three top columns (learnings -> digital mockup -> physical experience), then down and left-to-right again through the bottom process flow, following the arrow chain from segment icons to the final fulfillment box.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'brand red #C00000 (masthead)'
+    - 'white background'
+    - 'black text/borders/arrows'
+    - 'blue accent arrows (process flow)'
+    - 'multicolor AP''peal wordmark (orange/purple/blue, matching the AP logo swirl)'
+    - 'full-color miniature-dollhouse product photo'
+  fonts: 'Sans-serif throughout; bold underlined labels for the three top column headers; regular black body text elsewhere.'
+  spacing_rhythm: 'Three clearly gutter-separated top columns (thin vertical rule dividers); the bottom flow uses generous horizontal spacing between boxes to fit connecting arrows.'
+  icon_style: 'First appearance in this batch of flat black silhouette icons (person, couple, house/family) representing audience segments in the process flow - contrasts with the photography-led personas on p001-p003.'
+  chart_treatments: 'Not applicable - no charts; the bottom zone is an arrow-linked process/flow diagram.'
+candidate_block_schemas:
+  - 'Phone-frame UI mockup row: sequential screenshots inside device bezels read left-to-right as an app walkthrough.'
+  - 'Branching process-flow box chain: rectangular text boxes linked by directional arrows, including forked arrows at decision points.'
+  - 'Flat black silhouette icon (no color/photo) denoting an audience segment - a second, non-photographic way this deck represents people.'
+family_hints:
+  - 'Introduces flat iconography alongside the deck''s otherwise photography-heavy person-representation - suggests the family uses photos for real/named people (team, personas) and icons for generic/segment stand-ins.'
+  - 'AP''peal wordmark reuses the exact swirl-logo color trio (orange/purple/blue) seen in the AP corporate logo in every page''s footer.'
+quality_flags:
+  - 'dense-layout'
+  - 'hybrid-slide'

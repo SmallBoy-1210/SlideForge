@@ -1,0 +1,67 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p014
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 14
+slide_archetype: appendix
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.93
+  rationale: 'Explicit "Appendix:" label plus 6 dense embedded spreadsheet/pivot-table screenshots of raw survey data (platform usage, awareness/TOMA, NPS, detractor/promoter counts, non-user appeal factors) with reduced design care relative to the body deck. Matches appendix (dense backup material), distinct from a bare section-divider since real backup content is present. Confirmed against render.'
+sections:
+  - section_id: sec-logo-header
+    section_name: 'Institute + platform logo header'
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Carry the same institute + sponsor branding used throughout the deck onto the appendix register.'
+    expected_content_type: 'two logo/wordmark images'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-appendix-label
+    section_name: 'Appendix heading'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: 'Mark this and following slides as backup/appendix material.'
+    expected_content_type: 'short bold gold heading word'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - '"Click to see Analysis Sheet" hyperlink button with an Excel icon sits beside the heading — an interactive data-source link, not a separate section, consistent with the same device seen on p003/p004.'
+      - 'Not linked to blk.appendix-badge.001: that block''s anatomy is a small fixed corner badge/tag, whereas this is a full slide-title-sized heading, a structurally different device serving the same labeling purpose.'
+  - section_id: sec-survey-tables
+    section_name: 'Raw survey pivot-table screenshots'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: body-grid
+    section_purpose: 'Provide the underlying raw survey analysis (platform usage/churn, awareness/TOMA, NPS scoring, detractor-promoter counts, non-user appeal factors) backing claims made earlier in the deck.'
+    expected_content_type: '6 embedded spreadsheet/pivot-table screenshots in a 3x2 grid, each under a dark navy header-band caption, heatmap-conditional-formatted cells throughout'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same green-yellow-red heatmap conditional-formatting convention used in the body deck (p004) recurs here on raw pivot tables, suggesting the body-deck tables were derived directly from these appendix sheets.'
+candidate_block_schemas: []
+family_hints:
+  - 'Appendix register keeps the same navy/gold chrome and heatmap-table convention as the main deck rather than dropping to a plainer design, consistent with this deck maintaining visual discipline even in backup material.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: institute+sponsor logos | top-left: Appendix heading + analysis-sheet link | body: 3x2 grid of captioned spreadsheet screenshots'
+  reading_flow: 'top logos -> appendix heading -> left-to-right, top-to-bottom across the 6 data panels'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'deep indigo/purple background, approx #2A1145 (consistent deck chrome)'
+    - 'dark navy header bands for each data panel, approx #1F3352'
+    - 'gold "Appendix:" heading text'
+    - 'heatmap gradient (green-yellow-red) within the embedded tables'
+  fonts: 'bold sans-serif for the Appendix heading and panel captions; small native spreadsheet fonts within the embedded screenshots (not deck-authored)'
+  weight_contrast: 'low within the embedded tables (raw spreadsheet formatting); high for the Appendix heading itself'
+  spacing_rhythm: 'even 3-column x 2-row grid of screenshot panels with equal gutters'
+  icon_style: 'one Excel file icon for the analysis-sheet hyperlink; none elsewhere'
+  chart_treatments: 'none — all evidence is raw embedded spreadsheet screenshots, not native charts'
+quality_flags:
+  - dense-backup-detail

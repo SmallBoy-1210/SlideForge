@@ -1,0 +1,118 @@
+observation_id: obs.finance-icici-submission.p005
+source_id: src.finance-icici-submission
+page: 5
+slide_archetype: implementation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Implementation specification for neobank differentiation and execution. Left side shows feature categorization matrix with satisfaction curve (MUST BE, MORE THE BETTER, DELIGHTERS framework). Center details feature category breakdown table with added features and rationales. Right side layers cost-facing vs process differentiation strategies (Open Banking API, RegTech, Smart Contracts, credit analytics) and basic technology stack (Marketing, Core Tech, Customer Support). Specifies how recommendation executes through feature, tech, and differentiation layers. Confirmed on visual re-check (sonnet-pass2): very dense two-half layout, each half stacking a framework diagram over a supporting grid/table.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Feature-and-tech differentiation headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: 'States that the following features/tech will create the neobank''s differentiation.'
+    expected_content_type: 'two-line two-tone headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-kano-framework
+    section_name: 'Satisfaction/functional (Kano-style) feature diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: left-half
+    section_purpose: 'Classifies candidate features by satisfaction impact vs functional investment.'
+    expected_content_type: 'quadrant scatter with curved arrows and 3 labeled ellipse callouts (Delighters/More the Better/Must Be) each listing 3-4 features'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Hand-drawn-style curved arrows trace the Kano satisfaction curve; axis labels read Dysfunctional/Functional (horizontal) and Dissatisfaction/Satisfaction (vertical).'
+  - section_id: sec-feature-table
+    section_name: 'Feature category rationale table'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: left-half
+    section_purpose: 'Translates the Kano analysis into a decision table of which features to add and why.'
+    expected_content_type: '3-row table (Feature Category | Added Features | Rationale)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Navy header row with white text; sits directly beneath the Kano diagram.'
+  - section_id: sec-lockin-callout
+    section_name: 'Differentiation and lock-in conclusion'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: implementation
+    relative_position: left-half
+    section_purpose: 'States the payoff of the feature table: seller differentiation and lock-in.'
+    expected_content_type: 'orange-outlined box, one line, connected to the table via an arrow'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Curved orange connector arrow points from the table up into this box -- a recurring "so-what" device.'
+  - section_id: sec-differentiation-grid
+    section_name: 'Customer-facing/process differentiation icon grid'
+    section_archetype: insight-card
+    parent_slide_archetype: implementation
+    relative_position: right-half
+    section_purpose: 'Specifies the concrete technology differentiators grouped by customer-facing vs process impact.'
+    expected_content_type: '4-cell bordered grid under 2 group headers, each cell an icon + bold keyword + short description'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Group headers "Cust. facing differentiation" / "Process differentiation" span 2 cells each; consistent black-line icon per cell.'
+  - section_id: sec-tech-stack
+    section_name: 'Basic technology stack cards'
+    section_archetype: insight-card
+    parent_slide_archetype: implementation
+    relative_position: right-half
+    section_purpose: 'Lists the underlying technology categories and named tools/vendors supporting execution.'
+    expected_content_type: 'orange banner ("Basic Technology Stack") + 3 peach cards (Marketing/Core Tech./Cust. Support) each with bold sub-labels and tool names'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each card nests multiple bold-blue sub-category labels (e.g. Analytics, Advertisement) followed by plain tool-name text.'
+  - section_id: sec-logo-strip
+    section_name: 'Corner logo furniture'
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: top-corners
+    section_purpose: 'Persistent brand/competition identification.'
+    expected_content_type: 'ICICI logo (top-left) + Beat the Curve badge (top-right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: two-tone headline; left half stacked top/bottom: Kano-style satisfaction/functional scatter diagram above a 3-row feature-category table leading via a curved arrow to a bordered lock-in takeaway box; right half stacked top/bottom: 4-cell bordered differentiation icon grid above an orange-banner "Basic Technology Stack" with 3 peach category cards; thin green tick marks and gear-watermark strip along the bottom edge.'
+  reading_flow: 'Headline states the execution claim; eye moves down the left column (framework -> table -> concluding callout), then down the right column (differentiation grid -> technology stack) -- a layered analysis-then-specification pattern typical of implementation slides.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'orange approx #E8720C banners/borders/connector arrow'
+    - 'blue approx #2E5A9C bold keyword lead-ins'
+    - 'peach fill approx #FCE4CC for tech-stack cards'
+    - 'navy #1F4E79 table header row with white text'
+    - 'green quadrant ellipse fill for "Delighters" callout'
+  font_tendencies: 'Sans-serif; bold blue keyword lead-ins pervasive (consistent with p002-p004); noticeably smaller caption sizes here than earlier slides, reflecting the higher density.'
+  spacing_rhythm: 'Tight grid/table cell padding; left and right halves mirror each other in vertical rhythm (diagram-over-table on both sides).'
+  icon_style: 'Flat black-line outline icons (cloud/API, shield+document, circuit+phone, brain+phone) -- a consistent icon family distinct in subject matter from the p004 synergy icons but matching treatment.'
+  chart_treatments: 'Kano-model quadrant scatter with hand-drawn-style curved arrows rather than a standard bar/line/pie chart -- a custom framework diagram, not a data chart.'
+candidate_block_schemas:
+  - 'Kano quadrant diagram with ellipse callouts and curved satisfaction-curve arrows'
+  - 'category-rationale table (3-row feature table, navy header)'
+  - 'bordered conclusion box with curved connector arrow ("so-what" device, echoes p004 positioning box)'
+  - '4-cell icon grid with 2 group headers'
+  - 'peach category card with nested bold sub-labels'
+family_hints:
+  - 'Navy header row + white text table style likely recurs elsewhere in the deck (compare to p007 table).'
+  - 'Orange-outlined callout box with curved connector arrow is a repeating "so-what" device (also implied structurally on p004).'
+  - 'Consistent black-line icon family used for feature/tech callouts, distinct per slide subject but uniform in stroke weight and style.'
+quality_flags: []

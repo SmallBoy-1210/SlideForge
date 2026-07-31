@@ -1,0 +1,60 @@
+observation_id: obs.marketing-drl-ac-dc.p013
+source_id: src.marketing-drl-ac-dc
+page: 13
+slide_archetype: 'reference-list'
+classification:
+  classified_by: 'haiku-pass1'
+  confidence: 0.95
+  rationale: 'Slide body is entirely a numbered "REFERENCES:" list of sourced growth-rate citations with embedded URLs, on an otherwise near-empty canvas -- a direct match to the reference-list archetype''s signal set, distinct from a bare section-divider since the body carries real citation content.'
+
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Appendix label'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'reference-list'
+    relative_position: 'top-band'
+    section_purpose: 'Identifies this as the second appendix page ("Appendix II"); no additional headline beneath it since the body content (references) is self-explanatory.'
+    expected_content_type: 'short centered kicker text'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-references'
+    section_name: 'Reference citation list'
+    section_archetype: 'reference-list'
+    parent_slide_archetype: 'reference-list'
+    relative_position: 'center'
+    section_purpose: 'Documents the sourced growth-rate figures and comparator-country choices underlying the deck''s bucket-CAGR assumptions, plus a link to the working spreadsheet.'
+    expected_content_type: 'bordered box containing a bold "REFERENCES:" heading and a numbered list (1-5) of prose citations with inline plain-text URLs'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Citations are prose paragraphs with inline URLs rather than a formal bibliography format; URLs render as plain black text, not hyperlink-blue.'
+      - 'Occupies a single bordered box that fills most of the canvas, leaving substantial empty white space below item 5.'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-center: "APPENDIX II" kicker, flanked by house logo (left) and campaign wordmark (right); body: single large bordered box containing a "REFERENCES:" heading followed by a numbered 1-5 citation list; lower half of the box left empty.'
+  reading_flow: 'top-to-bottom through the header, then top-to-bottom sequentially through citations 1-5 within the box.'
+  density: 'moderate'
+
+token_readings:
+  dominant_colors:
+    - 'white background'
+    - 'violet-purple heading and border, approx #5B2A99, consistent with pp8-10/12'
+    - 'black body text for citations, including URLs'
+  fonts:
+    - 'sans-serif throughout'
+    - 'bold purple for "REFERENCES:" heading; regular black body text for numbered citation paragraphs'
+  spacing_rhythm: 'single bordered box with generous internal margin; citation items separated by line breaks rather than a strict list-item grid; notable unused white space in the lower half of the canvas'
+  icon_style: 'none'
+  chart_treatments: 'none'
+
+candidate_block_schemas:
+  - 'single-bordered-reference-box: purple-border rounded box, bold purple section heading, numbered prose citations with inline URLs -- same card-border family as p12''s twin panels but single-box'
+
+family_hints:
+  - 'Reuses the same purple-border, white-fill card style as pp8-10/12, confirming one consistent template family across the whole deck.'
+  - 'Pairs with p12 as a two-page appendix unit (Appendix I calculation, Appendix II references) sharing header/footer chrome.'
+
+quality_flags: []

@@ -1,0 +1,62 @@
+observation_id: obs.strategy-binance.p001
+source_id: src.strategy-binance
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title slide with competition name (BINANCE CASE CHALLENGE), team name (Team HODL, IIM Lucknow), team member photos, institutional logos, and sparse supporting text. Signals match archetype perfectly. Verified against render: matches exactly (sonnet-pass2 confirms, no reclassification needed).'
+sections:
+  - section_id: sec-title-lockup
+    section_name: 'Competition title + institution/sponsor logo lockup'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-band'
+    section_purpose: 'Names the deck/competition and brands it with both the presenting institution and the client/sponsor.'
+    expected_content_type: 'short display headline (competition name) flanked by two logos'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.dual-logo-header.001', 'blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'IIM Lucknow crest sits at the top-left corner, the Binance diamond mark sits at the top-right corner, title text spans between them - a genuine corner-pair instance of blk.dual-logo-header.001.'
+      - 'Thin gold accent bars at the very top and bottom edges of the canvas are decorative chrome shared with the divider (p010) and closing (p009/p014) slides - part of blk.split-band-bookend.001''s reusable bookend template.'
+  - section_id: sec-team-name
+    section_name: 'Team name / institution subtitle'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'top-center (below title, above rule line)'
+    section_purpose: 'States the presenting team and school as plain text, no portraits at this position.'
+    expected_content_type: 'short-label: team name + institution, 1 line'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-persona-row
+    section_name: 'Three team-member photo cards'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'center'
+    section_purpose: 'Introduces the three team members by face and name.'
+    expected_content_type: 'circular headshot photo + name label, repeated 3x'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Circular photo crop (brick-wall backdrop) with a light-gray name-label strip directly beneath each photo - consistent size/spacing across all three; no existing block schema names this exact circular-crop + label-strip pattern.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: thin gold accent bar (decorative); upper zone: IIM Lucknow crest (top-left) + ''BINANCE CASE CHALLENGE'' title (center) + Binance diamond logo (top-right), underscored by a thin rule; sub-band: ''Team HODL, IIM Lucknow'' subtitle; center: three circular team-member photos in a row, each with a name label beneath; bottom-band: thin gold accent bar (decorative).'
+  reading_flow: 'top-left logo -> title -> top-right logo -> subtitle line -> left-to-right across the three team photos'
+  density: sparse
+token_readings:
+  dominant_colors: ['#F0B90B (Binance gold - accent bars, diamond mark)', '#000000 (bold black title/name text)', '#FFFFFF (background)', '#F2F2F2 (light-gray name-label strip)']
+  fonts: 'sans-serif throughout; bold condensed caps for the main title, regular weight for the subtitle and name labels - moderate weight contrast'
+  spacing_rhythm: 'generous whitespace; three evenly spaced circular photos with matched gutters'
+  icon_style: 'no icon glyphs on this slide beyond the two brand marks (IIM crest, Binance diamond)'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'circular photo crop + light-gray name-label strip beneath, repeated 3-up in a team row - not yet a named block'
+family_hints:
+  - 'gold accent bar top+bottom is the deck''s bookend chrome, reused verbatim on title/divider/closing slides (p001, p009, p010, p014) - candidate corpus evidence for blk.split-band-bookend.001''s ''one master, three uses'' rule.'
+  - 'corner-pair logo lockup (institution left, sponsor/brand right) matches blk.dual-logo-header.001''s corner-pair variant.'
+quality_flags: []

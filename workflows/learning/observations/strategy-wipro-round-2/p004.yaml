@@ -1,0 +1,136 @@
+observation_id: 'obs.strategy-wipro-round-2.p004'
+source_id: 'src.strategy-wipro-round-2'
+page: 4
+slide_archetype: 'roadmap'
+classification:
+  confidence: 0.78
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'implementation'
+  rationale: 'Render-verified, confirming pass-1''s hybrid call. Title explicitly frames a strategic journey/roadmap (''from vendor to strategic Partner'') over an 18-24 month horizon via 5 sequenced phases (Set Objectives, Identify Target Market, Build the capability, Activate Ground, Deploy Alpha BFSI) — clearly roadmap-primary. Secondary implementation is substantial: each phase carries execution bullets, plus dedicated Metrics-to-Track and Entry-Barriers sections detail how the plan is tracked and what obstacles execution faces. Kept above the 0.70 solid threshold since the title and phase-row structure unambiguously lead with roadmap framing.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Strategic Roadmap title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'top-left'
+    section_purpose: 'Frames the slide as Alpha''s strategic journey from vendor to strategic partner.'
+    expected_content_type: 'plain descriptive title phrase with vertical accent bar'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-decision-options'
+    section_name: 'Capability-building choices'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'top-left (below title)'
+    section_purpose: 'Presents 3 alternative paths for building BFSI capability (develop in-house experts, outsource/hire, inorganic capability building) that Alpha can choose among, weighed against benefits/costs/risks.'
+    expected_content_type: 'dashed-border box with 3 icon + label columns'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Partially overlapped by the phase-row chevrons beneath it (''Experts'' and ''Market'' word-wraps are clipped) — a layout crowding issue, recorded as observed.'
+  - section_id: 'sec-timeline-stat'
+    section_name: '18-24 Months headline figure'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'top-center'
+    section_purpose: 'States the overall estimated duration of the roadmap.'
+    expected_content_type: 'bold white numeral+unit on a solid purple rectangle'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Solid rectangle, not a ring/circle — does not match blk.stat-ring-badge.001''s anatomy.'
+  - section_id: 'sec-timeline-annotation'
+    section_name: 'Timeline explanation'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'top-right'
+    section_purpose: 'Explains what the 18-24 month estimate covers: launching BFSI consulting with primary capabilities across SBU 1 & 2, onboarding the first client phase.'
+    expected_content_type: 'one explanatory paragraph beside the stat box'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Text overlaps the chevron row below it (''1st phase of client'' line is clipped by the ''Deploy Alpha BFSI'' chevron) — another instance of content overflow on this slide.'
+  - section_id: 'sec-phase-row'
+    section_name: 'Five-phase journey chevrons'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'center (full-width band)'
+    section_purpose: 'Sequences the journey into 5 phases (Set Objectives, Identify Target Market, Build the capability, Activate Ground, Deploy Alpha BFSI), each with 2-3 execution bullets beneath it.'
+    expected_content_type: '5 chevron-shaped labels in a row, each with a lavender description box beneath'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Visually similar chevron-arrow shape to blk.chevron-nav-strip.001 but serves a different purpose (single-slide process phases, not cross-deck wayfinding) — not linked to that block.'
+      - 'Description boxes below the chevrons form one continuous dashed-border band rather than 5 separate boxes, with vertical dashed dividers between phases.'
+  - section_id: 'sec-metrics-tracking'
+    section_name: 'Metrics to Track'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'bottom-left (2/3 width)'
+    section_purpose: 'Defines what KPIs to monitor at each of 3 maturity stages (Launch, Growth, Maturity) to track roadmap progress.'
+    expected_content_type: 'banner + 3-column dashed-border box, each column a bulleted metrics list'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Bottom bullets in each column are clipped by the slide edge / footer overlap (e.g. ''Employee Base'' struck through by a line) — content slightly exceeds its box in this render.'
+  - section_id: 'sec-entry-barriers'
+    section_name: 'Entry Barriers'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'bottom-right (1/3 width)'
+    section_purpose: 'Lists the obstacles to executing the roadmap: finding compatible partner banks, building the right team, keeping up with tech, competing with incumbent consultancies, and high capex.'
+    expected_content_type: 'banner + 5-bullet paragraph list with inline bold emphasis on key terms'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Caveat-only variant (no paired mitigation column), consistent with other risk-mitigation-box instances in this deck.'
+  - section_id: 'sec-footnotes'
+    section_name: 'Deck footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carries the persistent B-PRO 2.0 footer brand, page number, and multicolor accent stripe.'
+    expected_content_type: 'bold competition-name footer + page-of-total counter + thin multicolor stripe'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title; upper band: 3-option dashed box, 18-24 months stat, timeline annotation; center band: 5-phase chevron row with sub-bullet band; lower band: Metrics to Track (left, 3 columns) + Entry Barriers (right); bottom-strip: footer'
+  reading_flow: 'title, then left-to-right across the upper options/stat/annotation row, then left-to-right across the 5-phase chevron band and its sub-bullets, then left-to-right across the bottom Metrics/Barriers row'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #4B2E83 (deep purple) — chevron fills, stat box, section banners'
+    - 'approx #C9B8E8 (lavender) — phase sub-bullet band'
+    - 'dashed purple/blue border lines separating sub-zones'
+    - 'black body text throughout'
+  fonts:
+    - 'serif display font for the chevron phase labels and the ''18-24 Months'' stat — recurring decorative-serif-for-emphasis pattern also seen on p002/p003 chart titles and stat figures'
+    - 'sans-serif for all bullet/body text'
+    - 'bold inline emphasis (resources, Tech upgradations, traditional consulting firms, High Capex) within the Entry Barriers paragraph'
+  spacing_rhythm: 'extremely tight — multiple visible text-clipping/overlap instances (options box vs chevrons, annotation vs chevrons, metrics columns vs footer) indicating the slide''s content exceeds its designed space'
+  icon_style: 'monochrome black line icons (house+wrench, people-network, laptop+chip) for the 3 capability-choice options — same family as p002''s icon set'
+  chart_treatments: 'none — no axis charts on this page'
+candidate_block_schemas: []
+family_hints:
+  - 'Serif-for-numerals/headlines convention recurs a third time in this deck (p002 chart title, p003 stat figures, here the phase labels and duration stat) — a consistent typographic family trait worth carrying into synthesis.'
+  - 'This is the densest/most overflow-prone slide seen in either deck so far — multiple genuine content-vs-container clipping issues, distinct from a labeling error on our part.'
+quality_flags: []

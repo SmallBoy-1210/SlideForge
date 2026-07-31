@@ -1,0 +1,77 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p008
+source_id: src.prod-analytics-makemytripyoungturks
+page: 8
+slide_archetype: financial-projection
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: comprehensive financial model with facts & assumptions (market sizing, user volumes), a 3-part cost breakdown, and a 3-scenario revenue table with conversion math. Textbook financial-projection archetype confirmed, no change; the title and two body zones needed section-label corrections (see quality_flags) — the slide is entirely tabular with no plotted chart anywhere, despite pass-1 guessing one zone as chart-zone.'
+sections:
+  - section_id: sec-title
+    section_name: 'Financials topic label'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'Names the financial content shown without asserting a claim'
+    expected_content_type: 'single-line topic headline (''Financials for MVP1 Rollout'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from key-message-banner: a plain topic label, not a claim.'
+  - section_id: sec-facts-assumptions
+    section_name: 'Facts & assumptions with derived math'
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: 'left column, full height'
+    section_purpose: 'Lays out key market/booking/margin inputs and derives the baseline incremental-revenue math the rest of the model builds on'
+    expected_content_type: '8-row key-input/value table plus a bordered derivation box (map-engaged users to incremental bookings to monthly/annual revenue)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-cost-breakdown
+    section_name: 'MVP1 cost breakdown'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'right-upper, spanning the center and right sub-columns'
+    section_purpose: 'Itemizes MVP1 build cost across product/people, marketing, and maps/API categories to substantiate the total estimated cost'
+    expected_content_type: '3 side-by-side mini cost tables (Product & People / Marketing / Maps & APIs) plus a Total Estimated Cost figure'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Corrected from stat-cluster: these are cost tables with no big-numeral callouts.'
+  - section_id: sec-revenue-scenarios
+    section_name: 'Revenue scenario table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-right, full width of the right side'
+    section_purpose: 'Projects monthly/annual incremental revenue under conservative/base/optimistic adoption scenarios'
+    expected_content_type: '3-row scenario table (Scenario, % Map Engagement, Conv. Uplift, Inc. Bookings/month, Revenue/month, Revenue/year)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from chart-zone: this is a plain table with column headers and rows, no axes or plotted bars/lines.'
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top: title bar; left column (~33%): ''Facts & Assumptions'' input table plus a green-bordered revenue-math derivation box; right two-thirds split into ''Cost Breakdown'' (3 mini tables: Product & People, Marketing, Maps & APIs, plus Total Estimated Cost) above a ''Revenue scenarios'' table spanning the same width'
+  reading_flow: 'left column top-to-bottom (assumptions, then derived math), then right side top-to-bottom (cost tables, then total cost, then the revenue-scenario table)'
+  density: very-dense
+token_readings:
+  dominant_colors: 'navy title bar; light-cyan table header cells approx #BEE3F0; pale-green bordered derivation callout box approx #E4F2D8; black tabular text'
+  fonts: 'bold sans-serif table headers; regular sans-serif data cells; bold highlighted totals'
+  spacing: 'dense multi-table grid layout with thin black rule lines'
+  icon_style: 'none (a purely tabular slide)'
+  chart_treatments: 'none — every data zone on this slide is a table, despite pass-1 labeling one zone chart-zone'
+candidate_block_schemas:
+  - '2-column key-input/value assumption table'
+  - 'green-bordered stepwise math-derivation callout box'
+  - '3-mini-table cost breakdown row with a highlighted total-cost line'
+  - 'multi-column revenue-scenario table (scenario name plus 5 metric columns)'
+family_hints:
+  - 'pale-green bordered callout for derived/highlighted math recurs (also the dashed-green highlight on p006''s feature table) — likely a shared ''derived-result'' emphasis token'
+  - 'this is the most table-dense slide observed in the deck so far — an all-tabular financial-projection treatment with zero charts, contradicting pass-1''s chart-zone guess'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: title ''Financials for MVP1 Rollout'' is a plain topic label, not a claim — reclassified key-message-banner to slide-title'
+  - 'pass1-content-mismatch-corrected: ''top-right: stat-cluster'' (Cost Breakdown) and ''bottom-right: chart-zone'' (Revenue scenarios) are both plain tables with no big numerals or plotted axes — both corrected to evidence-block'

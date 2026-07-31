@@ -1,0 +1,98 @@
+observation_id: obs.strategy-binance.p011
+source_id: src.strategy-binance
+page: 11
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Appendix slide with dense research data: survey objectives, respondent profiles, multiple visualizations (Yes/No split, Cryptocurrency ownership check/cross, pie chart, bar chart, radar chart). High density, reduced design care. Fits appendix definition. Verified against render: confirmed; pass-1''s coarse_sections omitted the survey-objective/respondent-profile text block entirely - added as sec-survey-info below.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Labels the slide as appendix backup material.'
+    expected_content_type: 'single-word headline (''Appendix'')'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-survey-info
+    section_name: 'Survey objective and respondent profile'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (spanning, below title)'
+    section_purpose: 'Establishes the credibility and scope of the primary research behind the appendix charts.'
+    expected_content_type: 'two text blocks: survey objective paragraph + respondent-profile bullet stats (sample size, age groups, states, sectors)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-yesno-stat
+    section_name: 'Investment-interest split'
+    section_archetype: stat-cluster
+    parent_slide_archetype: appendix
+    relative_position: 'r2c1'
+    section_purpose: 'Shows the yes/no split of interest in crypto investment.'
+    expected_content_type: 'two oversized percentages (60%/40%) inside opposing arrow shapes'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Arrow-shaped numeral containers, not the corpus''s usual ring/circle badge - a distinct stat-cluster visual variant, not linked to blk.stat-ring-badge.001.'
+  - section_id: sec-owning-crypto
+    section_name: 'Crypto-ownership split'
+    section_archetype: stat-cluster
+    parent_slide_archetype: appendix
+    relative_position: 'r2c2'
+    section_purpose: 'Shows the proportion of respondents who currently own cryptocurrency.'
+    expected_content_type: 'check/cross icon pair with 20%/80% figures beneath'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-crypto-pie
+    section_name: 'Cryptocurrencies owned'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'r2c3'
+    section_purpose: 'Breaks down which specific coins respondents hold.'
+    expected_content_type: 'pie chart with a 6-item color-swatch legend'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-info-sources-bar
+    section_name: 'Crypto information sources'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'r3c1 (left half)'
+    section_purpose: 'Ranks where respondents get their crypto information.'
+    expected_content_type: 'horizontal bar chart, 6 categories'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-awareness-radar
+    section_name: 'Current awareness levels'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'r3c2 (right half)'
+    section_purpose: 'Shows the distribution of self-reported awareness levels.'
+    expected_content_type: 'radar/spider chart, 5 axes'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: ''Appendix'' title; below: survey-objective paragraph (left) + respondent-profile bullets (right); middle row: 3 dashed-border boxes (Yes/No arrows, Owning Cryptocurrency check/cross, Cryptocurrencies Owned pie); bottom row: 2 dashed-border boxes (Crypto Info Sources bar chart, Current Awareness radar chart); no nav strip.'
+  reading_flow: 'title -> survey info -> middle row left-to-right -> bottom row left-to-right'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#F0B90B (yes-arrow fill)', '#8FD3F4 (no-arrow fill)', '#2E9BD6 (chart bars/lines - consistent data-viz blue)', '#4CAF50 (green check icon)', '#E23B3B (red cross icon)', '#1F3864 (navy dashed borders)']
+  fonts: 'sans-serif throughout; bold oversized numerals for stat clusters, regular chart labels'
+  spacing_rhythm: 'tight grid of 5 dashed-border content boxes plus a text header band - denser than any content slide in the deck'
+  icon_style: 'simple check/cross glyphs; no other icon usage on this page'
+  chart_treatments: 'native pie, horizontal bar, and radar charts, all in the same single-hue blue - consistent appendix data-viz palette distinct from the gold/mint palette of the main content slides'
+candidate_block_schemas:
+  - 'oversized-percentage-inside-opposing-arrow-shapes stat display - not a corpus block yet, distinct from blk.stat-ring-badge.001''s ring/circle form'
+family_hints:
+  - 'dashed-border box is the deck''s generic container for both text/photo insight cards (p002, p007) and pure charts (p011, p012) - a single family-level container convention regardless of content type.'
+  - 'appendix pages consistently drop both the gold/mint content palette and the chevron nav strip in favor of a plain white background and blue data-viz palette - a clear register shift worth capturing at the family level.'
+quality_flags: ['pass1-content-mismatch-corrected']

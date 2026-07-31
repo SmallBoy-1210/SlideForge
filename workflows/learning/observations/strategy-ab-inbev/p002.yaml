@@ -1,0 +1,142 @@
+observation_id: obs.strategy-ab-inbev.p002
+source_id: src.strategy-ab-inbev
+page: 2
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  rationale: 'Verified against render: case background, market dynamics, growth trends, and customer-loyalty driver analysis, closing with a forward-looking Deliverables preview. Kept as `diagnosis` (driver/factor analysis of the current market) with the growth-trend and market-context material also carrying `problem-framing` signal; original haiku-pass1 confidence retained as solid per rubric.'
+  secondary_archetype: problem-framing
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (case canvas and market research) as a plain noun-phrase label.'
+    expected_content_type: 'short bold title text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s `key-message-banner`: the text is a topic label (''CASE CANVAS & MARKET RESEARCH'') with no claim or so-what sentence, so it fits `slide-title`, not `key-message-banner`.'
+  - section_id: sec-case-background
+    section_name: 'Case background narrative'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Explain the scenario ABInBev faces in launching a non-alcoholic energy drink.'
+    expected_content_type: 'paragraph + small product photo'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-product-trends
+    section_name: 'Current product trends'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (center)'
+    section_purpose: 'Describe current ingredient trends in the Indian energy-drink market.'
+    expected_content_type: 'paragraph + 5-icon ingredient row'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.icon-label-list.001
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-growth-trends
+    section_name: 'Market growth trend chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Show the historical CAGR of the Indian energy-drink market and call out two headline market-size figures.'
+    expected_content_type: 'bar chart (2019-2023) + 2 large stat callouts'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-dynamics
+    section_name: 'Market dynamics call-outs'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (upper)'
+    section_purpose: 'Cite the sugar-free shift and primary-consumer profile as sourced market facts.'
+    expected_content_type: '2 colored panels, each header chip + sourced paragraph'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Source citation (''Source: Mordor Intelligence...'') sits inline beneath this panel, not at the slide''s bottom edge; treated as part of this evidence-block rather than a separate source-footnote-strip.'
+  - section_id: sec-market-share-chart
+    section_name: 'Off-trade vs on-trade market share'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (mid)'
+    section_purpose: 'Show the split between off-trade and on-trade market share.'
+    expected_content_type: '2-slice pie chart with percentage labels'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-loyalty-factors
+    section_name: 'Critical factors driving customer loyalty'
+    section_archetype: insight-card
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (upper)'
+    section_purpose: 'List and elaborate the three factors that drive customer loyalty in this category.'
+    expected_content_type: '3x (colored label chip + dashed-border elaboration box)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-market-insights-table
+    section_name: 'India vs USA+EU market comparison table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Compare market size, segment, competition, barriers, sectors, and growth rate between India and USA+EU.'
+    expected_content_type: '6-row x 2-column comparison table'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This is a table (row labels + cell text, no axes/bars) — must not be classified chart-zone despite dense numeric content.'
+  - section_id: sec-deliverables
+    section_name: 'Case deliverables preview'
+    section_archetype: next-step-callout
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Preview the four deliverables the rest of the deck will cover.'
+    expected_content_type: 'icon + short phrase x4 in a solid red band'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + sponsor logo; left third: case background / product trends / growth chart stacked vertically; center: market-dynamics panels + market-share pie; right third: loyalty factors + comparison table; bottom-strip: deliverables band'
+  reading_flow: 'left column top-to-bottom, then center column, then right column, ending at the full-width bottom deliverables band'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    header_red: '#C0272D'
+    gold_accent: '#F2A900'
+    peach_fill: '#F7D9C4'
+    lavender_fill: '#DCE3F0'
+  typography: 'Sans-serif throughout; bold caps for header chips, regular weight for body, bold-colored inline spans for key figures.'
+  spacing_rhythm: 'Tight grid of bordered boxes with narrow gutters; a dense infographic-canvas layout.'
+  icon_style: 'Flat colorful stock icons for ingredients (ginseng, tea, coffee bean, potion) plus one product-can photo.'
+  chart_treatments: 'Plain single-color bar chart; plain 2-slice pie chart; no gradients or 3D effects.'
+candidate_block_schemas:
+  - '6-row x 2-column market-comparison table (India vs USA+EU) — a recurring ''region comparison table'' pattern worth tracking as its own candidate block.'
+family_hints:
+  - 'Deck-wide colored-header-bar convention (blk.section-header-chip.001) appears on nearly every content box across this deck.'
+  - 'Consistent red/gold/white palette established on this page carries through the whole deck.'
+  - 'Dashed borders reserved for emphasis rows (loyalty factors), matching the corpus-wide dashed = emphasis convention noted on blk.insight-card.001.'
+quality_flags:
+  - 'section-label-corrected: key-message-banner -> slide-title (topic label, no claim sentence)'

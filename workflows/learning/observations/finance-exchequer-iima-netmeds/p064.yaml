@@ -1,0 +1,121 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p064
+source_id: src.finance-exchequer-iima-netmeds
+page: 64
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: Economic macro-factor analysis slide with two evidence blocks (public
+    health expenditure and FDI inflow charts) paired with supporting-rationale callouts
+    that back the diagnosis of sector growth drivers.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Macro Factors - Economic banner'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band'
+  section_purpose: 'Name the macro-driver category (Economic) under analysis on this slide.'
+  expected_content_type: 'short category label ("MACRO FACTORS - ECONOMIC")'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Solid teal banner, full width, white bold sans-serif text, drop shadow, left-aligned; first of two consecutive "Economic" pages (this and p065).'
+  - 'Fixed tri-color accent stripe directly above, identical across p061-p068 — decorative, not its own section.'
+- section_id: sec-logo-strip
+  section_name: 'Netmeds corner logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-right corner'
+  section_purpose: 'Brand identification/attribution.'
+  expected_content_type: 'single company logo mark'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-chart-left
+  section_name: 'Public Health Expenditure chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, upper-half'
+  section_purpose: 'Show public health expenditure rising alongside pharma industry turnover as growth evidence.'
+  expected_content_type: 'bold column subheading ("Public Health Expenditure") + dual-axis bar+line combo chart, FY16-FY19, with legend'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Bars in rupee units (left axis), line in USD bn (right axis); legend below chart.'
+- section_id: sec-rationale-left
+  section_name: 'Public health expenditure takeaway'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, bottom-band'
+  section_purpose: 'State the so-what for the health-expenditure evidence.'
+  expected_content_type: 'white-on-teal takeaway text, 2 lines, centered'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Single centered callout box, fully legible, no clipping on this page.'
+- section_id: sec-chart-right
+  section_name: 'Inflow of FDI chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, upper-half'
+  section_purpose: 'Show FDI inflows rising alongside operating profits as growth evidence.'
+  expected_content_type: 'bold column subheading ("Inflow of FDI") + dual-axis bar+line combo chart, 2017-2021, with legend'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Bars in USD bn (left axis), line in operating profits (right axis); legend below chart.'
+- section_id: sec-rationale-right
+  section_name: 'FDI inflow takeaway'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, bottom-band'
+  section_purpose: 'State the so-what for the FDI/profit evidence.'
+  expected_content_type: 'white-on-teal takeaway text, 2 lines, centered'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Single centered callout box, mirrors the left column''s treatment exactly.'
+- section_id: sec-footnote
+  section_name: 'Source citations and page number'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-band'
+  section_purpose: 'Attribute chart data sources; orient the reader in the deck.'
+  expected_content_type: 'small grey "Source:" text under each column + page number bottom-right'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Left citation ("Source: World Bank; Statista") renders fully.'
+  - 'Right citation ("Source: DPIIT, Crisil Research Datasets, Annual Re...") is clipped at the slide''s bottom edge — same recurring overflow defect seen on p063 and later pages in this series.'
+  - 'Page number "64" bottom-right in small blue text.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right logo; top-band tri-stripe + teal title banner; two-column body (subheading+chart+callout per column, symmetric); bottom-band split source citations + page number.'
+  reading_flow: 'Banner sets topic, then left-to-right, top-to-bottom scan of each symmetric column: subheading, chart, teal takeaway callout, source line.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#2AA8A6 (title banner and callout fills)'
+  - '#29ABE2 (chart bar default blue)'
+  - '#1F5C99 (chart line default navy)'
+  - '#FFFFFF (background)'
+  font_tendencies: 'Sans-serif throughout; bold for subheadings and banner, regular weight for body/callout text; chart-native font close to but not identical to body sans-serif.'
+  spacing_rhythm: 'Two-column grid with center gutter, symmetric top-to-bottom rhythm in both columns — the cleanest, least-crowded instance of this template in the series.'
+  icon_style: 'none observed'
+  chart_treatment: 'Both columns use the same dual-axis bar+line combo chart pattern — the deck''s standard "trend vs driver" comparison.'
+candidate_block_schemas:
+- 'Two-column macro-factor block: bold subheading + native dual-axis combo chart + teal-filled insight callout (core repeatable unit of this six-page series); this page is its most symmetric, uncluttered instance.'
+- 'Bottom-band source citation strip, small sans-serif grey text, occasionally clipped by the slide edge.'
+family_hints:
+- 'Netmeds brand palette: teal/cyan/green triad used consistently for header banner, accent stripe, and callout fills.'
+- 'Two-subheading / two-separate-callout variant of the macro-factor template (shared with p063 and p066), versus the single-combined-callout variant seen on p065/p067/p068.'
+- 'Recurring text-clipping defect in the right-hand source-footnote line, consistent with the same defect seen on p063.'
+quality_flags:
+- 'source-footnote-clipped-right'

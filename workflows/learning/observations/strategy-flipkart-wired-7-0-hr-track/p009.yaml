@@ -1,0 +1,125 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p009
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 9
+slide_archetype: financial-projection
+classification:
+  archetype: financial-projection
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: explicit cost assumptions, 4 per-policy cost-breakdown
+    tables with highlighted totals, a rough total-cost-vs-revenue estimate box, and 3 headline
+    stat badges (total cost, revenue percent, beneficiary count) — a complete
+    financial-projection composition. Pass-1 archetype and confidence confirmed unchanged.'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: financial-projection
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Reward'' highlighted as current section.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-title-chip
+  section_name: 'Slide topic pill header'
+  section_archetype: slide-title
+  parent_slide_archetype: financial-projection
+  relative_position: 'top-band'
+  section_purpose: 'Name the slide''s topic (cost analysis of the suggested policies) before the detail.'
+  expected_content_type: 'short noun-phrase topic label on a green pill'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-cost-context-assumptions
+  section_name: 'Cost basis and assumptions'
+  section_archetype: assumption-note
+  parent_slide_archetype: financial-projection
+  relative_position: 'top-left'
+  section_purpose: 'State the explicit assumptions (salary, headcount, team size) that every cost calculation on this slide depends on.'
+  expected_content_type: '1 intro sentence + 4 numbered assumption lines'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Italic styling throughout, consistent with this deck''s convention of italics for explanatory/basis text.'
+- section_id: sec-policy-cost-tables
+  section_name: 'Per-policy cost breakdown tables'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'center (2x2 arrangement of tables)'
+  section_purpose: 'Show the line-item cost math behind 4 of the recommended policies (Adoption Assistance, Holacracy, Good Samaritan Award, Mentorship Incentive), each ending in a highlighted total.'
+  expected_content_type: '4 native 2-column tables, gold header row + 3-7 label/value rows + green-highlighted total row'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Considered and rejected blk.colored-cell-gantt.001: that block shades contiguous cell runs across time-period columns for schedules; these tables are single label/value pairs per row with one highlighted total row and no time axis at all — a different purpose and anatomy, not linked.'
+  - 'Gold header + green-highlighted-total-row template recurs identically across all 4 tables — a strong new-block candidate (see candidate_block_schemas).'
+- section_id: sec-total-estimate-box
+  section_name: 'Aggregate cost-vs-revenue estimate'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'top-right'
+  section_purpose: 'Roll the per-policy costs up into one aggregate figure and express it as a proportion of total company revenue.'
+  expected_content_type: 'dashed-border box, 3 sentences with bolded figures (10.032 crores total, INR 51,176 crore revenue, 0.02% proportion increase)'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'A decorative lightbulb-with-question-marks icon sits above/left of this box as thematic framing (''figuring out the cost''), not a separate section.'
+- section_id: sec-key-highlights
+  section_name: 'Key highlights stat badges'
+  section_archetype: stat-cluster
+  parent_slide_archetype: financial-projection
+  relative_position: 'bottom-right'
+  section_purpose: 'Distill the cost analysis into 3 headline figures for quick scanning: total cost, revenue percentage, and beneficiary count.'
+  expected_content_type: '3 circular badges, each icon + bold value + caption (Total Cost: INR 10 crores / Revenue percent: 0.02% / Beneficiary count: 10k)'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.stat-ring-badge.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Clean match for blk.stat-ring-badge.001: circular badge, oversized bold figure, short caption, optional icon, deployed as a row of 3 — textbook instance.'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: financial-projection
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Carry the confidentiality marker and competition wordmark as persistent deck chrome.'
+  expected_content_type: '''Flipkart Confidential'' + small logo, no citation text this slide'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; green topic pill header; top-left assumptions text; top-right dashed estimate box; middle-left 2x2 grid of cost tables (Adoption Assistance / Holacracy / Good Samaritan / Mentorship); bottom-right dashed Key Highlights box with 3 stat badges; footer strip.'
+  reading_flow: 'Nav strip -> topic header -> assumptions (left) in parallel with estimate box (right) -> 4 cost tables left-to-right, top-to-bottom -> key highlights -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#D4A017', name: 'gold table header row' }
+  - { hex: '#7CB342', name: 'green highlighted total row' }
+  - { hex: '#FFCB05', name: 'yellow dashed-border boxes and italic emphasis text' }
+  - { hex: '#F0E4C8', name: 'cream stat-badge fill (Total Cost)' }
+  font_tendencies: 'Bold sans-serif for table headers and stat-badge values; italic for assumptions/estimate prose — again the deck-wide italics-for-explanatory-text convention.'
+  spacing_rhythm: 'Four cost tables share identical column proportions and row height despite differing row counts (3-7 rows) — a consistent template stretched to fit content.'
+  icon_style: 'Line-art icons in yellow (lightbulb+question) and green (magnifying glass+dollar+chart) as thematic decoration; flat icons inside the 3 stat badges (banknotes, pie slice, headset persona).'
+  chart_treatments: 'One small pie-slice icon used decoratively inside a stat badge (not a full chart); otherwise pure tables and text.'
+candidate_block_schemas:
+- 'Gold-header, 2-column label/value cost-breakdown table ending in a green-highlighted total row — repeated identically 4 times on this slide; a strong candidate for a new corpus block (e.g. blk.cost-breakdown-table) if corroborated elsewhere in the corpus.'
+family_hints:
+- 'Third distinct table-header color convention seen in this deck (maroon scoring tables on p004/p008, gold cost tables here) — header hue appears to track table function (scoring vs. cost) rather than being fixed.'
+- 'Second clean instance of blk.stat-ring-badge.001 corroborates it as this deck''s default closing-stat device (also implied on p001''s equivalent slot, though not present there).'
+quality_flags: []

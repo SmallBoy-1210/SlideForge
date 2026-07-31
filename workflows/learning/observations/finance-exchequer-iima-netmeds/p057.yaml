@@ -1,0 +1,104 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p057
+source_id: src.finance-exchequer-iima-netmeds
+page: 57
+slide_archetype: comparison
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.85
+  rationale: 'Third slide of the tinted-column comparison matrix (same block family
+    as p055/p056/p058), with 2 criterion rows: ''What is our source of competence?''
+    and ''How do we make money?'' (revenue-model row, cut off at the slide bottom
+    edge). Archetype agrees with pass-1 (comparison); reclassifying the record''s
+    descriptive note only.'
+  escalation_reason: 'Correcting a pass-1 content-description mismatch, not a taxonomy
+    question: pass-1''s note for this page (''comparing growth model and time/scope
+    ambitions'') actually describes the content rendered on p058, not p057. Archetype
+    label itself was already correct, so no orchestrator action needed - flagged
+    here for traceability only. See p058/p059 records for the related shift.'
+sections:
+- section_id: sec-deck-nav
+  section_name: 'Deck navigation breadcrumb + progress bar'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: 'Shows deck-wide progress via chevron breadcrumb and tri-color
+    progress bar.'
+  expected_content_type: 'chevron strip of 7 section names + tri-color progress
+    bar + small corner logo'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-slide-title
+  section_name: '''E-Pharmacy Competitor Analysis'' banner'
+  section_archetype: slide-title
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: 'Names the comparison being run; identical wording reused across
+    the whole p055-p058 series.'
+  expected_content_type: 'single-line heading text'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-criterion-labels
+  section_name: 'Parameter label column + competitor logo header row'
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: comparison
+  relative_position: left-column
+  section_purpose: 'Identifies each comparison criterion (What is our source of
+    competence?, How do we make money?) and anchors the 3 competitor logo headers
+    above the answer columns.'
+  expected_content_type: 'tinted left label column (2 rows) + top header row of
+    3 competitor logos'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-option-columns
+  section_name: 'Netmeds / PharmEasy / 1mg answer columns'
+  section_archetype: option-column
+  parent_slide_archetype: comparison
+  relative_position: right-two-thirds
+  section_purpose: 'Presents each competitor''s specific answer for every criterion
+    row, enabling direct left-to-right comparison.'
+  expected_content_type: 'numbered list per cell for ''source of competence''; short
+    numbered revenue-model list for ''how do we make money'' (bottom row is clipped
+    by the slide edge)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Always exactly 3 columns (Netmeds, PharmEasy, 1mg) across this whole comparison
+    series.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'row 1: deck-nav chevron strip + progress bar + logo; row 2: teal slide-title
+    banner; body: tinted left label column, header row of 3 competitor logos, and
+    2 horizontal criterion rows (source of competence; how do we make money), the
+    second row''s content running to/past the bottom edge of the visible canvas.'
+  reading_flow: 'top-to-bottom down the left label column, then left-to-right across
+    each row to compare competitors.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#CDEEEA (pale mint/cyan label-column fill)'
+  - '#FFFFFF (body background)'
+  - 'brand-colored logo tiles (teal netmeds, green PharmEasy, coral 1mg)'
+  - '#111111 (near-black body text)'
+  - '#1E9C98 (teal slide-title banner)'
+  font_tendencies: 'sans-serif; bold for row labels; regular weight numbered-list
+    answer text.'
+  spacing_rhythm: 'the source-of-competence row is markedly taller than the revenue-model
+    row, pushing the second row''s text to the visible edge of the render.'
+  icon_style: 'none beyond the 3 competitor logos'
+  chart_treatments: 'not applicable'
+candidate_block_schemas:
+- 'tinted-label-comparison-matrix: identical block to p055/p056, fourth occurrence
+  in the series'
+family_hints:
+- 'same tinted-column comparison-matrix block as p055/p056/p058'
+quality_flags:
+- 'pass1-content-mismatch: haiku pass-1''s descriptive note for this page actually
+  described the content rendered on p058 (growth model / time-scope-size ambitions),
+  not this page''s actual content (source of competence / revenue model); corrected
+  after visual verification. Archetype label was unaffected.'
+- 'bottom row (how do we make money) is clipped by the render''s bottom edge; content
+  may continue below the visible canvas in the source deck.'

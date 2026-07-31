@@ -1,0 +1,55 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p011
+source_id: src.prod-analytics-big-basket-now-2024
+page: 11
+slide_archetype: reference-list
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Slide titled ''References'' with bulleted list of hyperlinks (bigbasket,
+    zepto, swiggy, blinkit, dunzo, flipkart, statista). Perfect match for reference-list
+    archetype (promoted from candidates): bibliography/source list as slide''s primary
+    body content, no dense backup tables (vs appendix), no recap/CTA (vs conclusion).'
+sections:
+- section_id: sec-slide-title
+  section_name: 'References'
+  section_archetype: slide-title
+  parent_slide_archetype: reference-list
+  relative_position: 'top-band, centered'
+  section_purpose: 'Names the slide topic; a plain label, not a claim sentence.'
+  expected_content_type: 'short topic headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Small bb now logo badge sits top-left corner; decorative, attached to this title zone rather than forming its own section.'
+- section_id: sec-reference-list
+  section_name: 'Bulleted source-link list'
+  section_archetype: reference-list
+  parent_slide_archetype: reference-list
+  relative_position: 'upper-left third of an otherwise empty canvas'
+  section_purpose: 'Lists the seven external source links (competitor sites plus Statista) consulted for the deck''s research and competitive analysis.'
+  expected_content_type: 'plain bulleted list of hyperlinked URLs, no numbering, no annotation'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Each bullet is a bare hyperlink (no descriptive label text), styled in standard blue underline rather than the deck''s green palette.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Title band top-center; small brand logo top-left corner; single left-aligned bulleted hyperlink list occupies the upper third of an otherwise entirely empty canvas.'
+  reading_flow: 'Top-down through the seven bulleted links; the lower two-thirds of the canvas is intentionally blank.'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#2F5233 dark-green title text'
+  - '#1155CC standard hyperlink blue (bullet text)'
+  - '#FFFFFF white background'
+  font_tendencies: 'Bold rounded sans for the title; default underlined hyperlink styling for the list, breaking from the deck''s otherwise consistent typography.'
+  spacing_rhythm: 'Even vertical spacing between the seven bullet lines; large unused lower canvas.'
+  icon_style: 'None.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Plain bulleted hyperlink list, one URL per line, standard blue underlined link styling.'
+family_hints:
+- 'Only page in this batch using unstyled blue hyperlink text rather than the deck''s green palette — likely default PowerPoint hyperlink styling left untouched rather than an intentional token; worth flagging as an inconsistency during token synthesis.'
+quality_flags: []

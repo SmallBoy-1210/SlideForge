@@ -1,0 +1,86 @@
+observation_id: obs.strategy-avalon-suntzu.p015
+source_id: src.strategy-avalon-suntzu
+page: 15
+slide_archetype: recommendation
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: implementation
+  rationale: 'Verified against render. Nav strip has moved to "GROWTH STRATEGY" (new deck section). Full balanced-scorecard: Vision/Mission/Strategic Priorities/Strategic Results summary row, then a 4-perspective (Financial/Customer/Internal Processes/Organizational Capacity) cascading strategy map paired with Measures/Targets/Initiatives columns. Kept as recommendation (the Vision/Mission/Strategic Priorities block states the chosen strategic direction - "what should be done") but added implementation as secondary: the Measures/Targets/Initiatives table is a genuine execution plan, not mere rationale. Confidence trimmed from pass-1''s 0.85 to reflect the hybrid.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the deck with "Growth Strategy" active (a new section beyond the Market Research beats seen on p7-p14); Avalon Consulting logo at the far right.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red, logo at the right end'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-scorecard-title
+    section_name: 'Balanced scorecard label'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band, below nav, full-width'
+    section_purpose: 'Name the slide''s framework - a plain topic label, not a claim sentence.'
+    expected_content_type: 'full-width red bar, bold white centered text ("THE BALANCED SCORECARD")'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Correctly a slide-title, not key-message-banner: it names the framework rather than asserting a claim/so-what sentence.'
+  - section_id: sec-vision-mission-priorities
+    section_name: 'Vision, mission and strategic priorities summary'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'upper band, below title, full-width'
+    section_purpose: 'State the company''s vision and mission, then the four chosen strategic priorities and their intended strategic results - the recommended strategic direction itself.'
+    expected_content_type: '4-row label+value table: Vision statement (1 line), Mission statement (1 line), 4 Strategic Priority column headers, 4 corresponding Strategic Result descriptions'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-strategy-map-diagram
+    section_name: 'Cascading business-objectives strategy map'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'center-left column, majority height'
+    section_purpose: 'Show how objectives cascade bottom-up across 4 perspectives (Organizational Capacity -> Internal Processes -> Customer -> Financial), each perspective row labeled at the left edge.'
+    expected_content_type: '4 tiers of 3 rounded-rectangle objective boxes each, connected by curved upward arrows from the tier below into the tier above, with a red perspective-name label column at the far left of each tier'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Does not match any of the 5 parametric diagram blocks: unlike blk.pyramid-diagram.001 (single tapering column per tier) this is a many-to-many arrow network across 4 equal-width tiers (Kaplan-Norton strategy-map convention) - not force-linked.'
+  - section_id: sec-measures-targets-initiatives
+    section_name: 'Measures, targets and initiatives table'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right of strategy map, majority height'
+    section_purpose: 'Attach a measurable target and a concrete initiative to each cascading objective, organized by the same 4 perspective row-bands as the strategy map.'
+    expected_content_type: '3-column continuation of the same table (Measures / Targets / Initiatives), each perspective band holding 3 bulleted rows aligned to its 3 objective boxes'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip, then full-width scorecard title bar. Below: a 4-row Vision/Mission/Strategic Priorities/Strategic Results summary table. Below that: one continuous grid with a red perspective-label column at far left, a cascading arrow-and-box strategy map in the center-left, and Measures/Targets/Initiatives columns filling the right two-thirds, all row-banded by 4 perspectives (Financial, Customer, Internal Processes, Organizational Capacity).'
+  reading_flow: 'Nav strip, title, vision/mission/priorities summary, then the strategy map + measures table read perspective-band by perspective-band bottom-to-top (Organizational Capacity feeding up to Financial) and left-to-right within each band.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red header bars, perspective-label bands, nav-strip active tab)'
+    - 'pastel peach/blue/green (alternating row tints within the Measures/Targets/Initiatives columns, one hue per objective row)'
+    - '#1F3864 navy-outlined rounded rectangles (strategy-map objective boxes)'
+  font_tendencies: 'Bold white sans-serif on red header/perspective bands; bold red text inside strategy-map boxes; regular black sans-serif for measures/targets/initiatives bullet text; bold black column headers (Perspective, Business Objectives and Strategy Map, Measures, Targets, Initiatives).'
+  spacing_rhythm: 'Strict 4-perspective row banding shared by the diagram and the table; consistent 3-objective-per-tier grid; curved arrow connectors link each box to its up-to-3 downstream boxes in the tier above.'
+  icon_style: 'No icons - text boxes, arrows, and table cells only.'
+  chart_treatments: 'No conventional chart; the cascading strategy-map diagram is the slide''s sole non-tabular graphic device.'
+candidate_block_schemas:
+  - 'Cascading strategy-map diagram: 4 equal tiers of 3 objective boxes each, connected by curved bottom-up arrows in a many-to-many pattern (not a simple taper) - distinct from all 5 existing parametric diagram blocks; a new block would need more corpus occurrences to justify.'
+family_hints:
+  - 'Red perspective/priority label-band convention echoes the red navy-band segment dividers used in the heatmap table on p14, reinforcing red-band-as-group-divider as a deck-wide table convention.'
+  - 'This is the first slide in the batch under the "Growth Strategy" nav tab, marking a shift from market-research/segment-analysis content to forward-looking strategy content - useful for downstream deck-structure synthesis.'
+quality_flags: []

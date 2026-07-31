@@ -1,0 +1,65 @@
+observation_id: obs.marketing-asian-paints-canvas-2022-submission.p004
+source_id: src.marketing-asian-paints-canvas-2022-submission
+page: 4
+slide_archetype: reference-list
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: title reads ''REFERNCES (Appendix)'' [sic, typo in source]. Body is a single numbered list of 7 citations (6 hyperlinked blue URLs plus one plain-text citation, ''Asian Paints : Annual Report 2021''), inside a thin orange-bordered content frame, with a small photograph (two people in a paint store) inset bottom-right. No recap, no call to action, no dense backup tables -- matches the reference-list definition exactly (entire body is sources/citations) rather than conclusion or appendix. Pass-1 rationale confirmed accurate.'
+sections:
+  - section_id: sec-title
+    section_name: 'References title'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: 'top-left'
+    section_purpose: 'Labels the slide as the deck''s reference/citation list.'
+    expected_content_type: 'short bold title phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold purple sans-serif, no bordered-banner container (unlike the title treatment on pp.2-3), and no logo interruption of the text line.'
+  - section_id: sec-reference-list
+    section_name: 'Numbered citation list'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'upper-left, inside the bordered content frame'
+    section_purpose: 'Lists every external source and citation used in the deck''s research and analysis.'
+    expected_content_type: 'numbered list of 7 items: 6 hyperlinked URLs + 1 plain-text citation'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Hyperlinked items are underlined blue standard link color; the one non-hyperlink citation is plain black text, otherwise unstyled differently.'
+      - 'Item count is variable by definition (this instance has 7); numbering is sequential Arabic numerals.'
+  - section_id: sec-photo
+    section_name: 'Store photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: reference-list
+    relative_position: 'bottom-right, inside the bordered content frame'
+    section_purpose: 'Provides a closing human/authenticity visual (team members in a paint store); carries no data or labels.'
+    expected_content_type: 'single inset photograph'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Photo has no caption or attribution text; it is purely decorative/closing.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: title text; top-right: logo. Below: a thin orange-bordered content frame spanning most of the canvas, containing the numbered citation list (upper-left) and a small inset photograph (lower-right). Bottom edge: decorative purple wave-swoosh graphic band.'
+  reading_flow: 'Title, then the numbered list top-to-bottom, then the photo as a closing visual; the list and photo do not share a reading order with each other since they occupy separate zones of the frame.'
+  density: sparse
+token_readings:
+  dominant_colors: 'white background, bold purple title text (approx #6B2FA0), thin orange border frame (approx #E8871E), standard hyperlink blue (approx #1155CC), black plain-text citation, decorative purple-to-violet gradient wave band at the bottom edge (approx #6B2FA0 to #2A0A40)'
+  font_tendencies: 'plain sans-serif for the citation list (default list styling, regular weight); bold purple sans-serif for the title; no script or decorative fonts on this slide'
+  spacing_rhythm: 'generous whitespace below and to the right of the list; single-column list with consistent line spacing between numbered items'
+  icon_style: 'none -- no icons on this slide, only a real photograph'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'numbered hyperlink citation list block: numeral + underlined blue URL, or numeral + plain black citation text, mixed within one list'
+  - 'thin-border content frame: an accent-colored rectangular outline enclosing all body content of the slide'
+family_hints:
+  - 'thin orange rectangular content frame is a distinctive deck-level container convention (contrasts with the purple pointed-banner title container seen on pp.2-3)'
+  - 'purple wave-swoosh bottom decoration recurs across p001-p004, likely a template master-slide element applied deck-wide'
+  - 'sparse appendix/reference slides drop the multi-color matrix/table treatment used on argument slides in favor of a plain list'
+quality_flags: []

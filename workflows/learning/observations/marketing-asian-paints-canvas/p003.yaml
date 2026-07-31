@@ -1,0 +1,89 @@
+observation_id: obs.marketing-asian-paints-canvas.p003
+source_id: src.marketing-asian-paints-canvas
+page: 3
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.78
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'customer-persona'
+  rationale: 'Reclassified from competitive-landscape (pass-1, confidence 0.65, flagged for resolution) to diagnosis after verifying against the p003.png render. The top half (''AP Homes and beautifulhomes.com: Existing Capabilities'') compares two Asian-Paints-owned channels - not external competitors - across the five-stage customer journey; that is an as-is capability/gap analysis (diagnosis), not competitive-landscape positioning, since there is no rival brand being mapped. The bottom half (''Asian Paints: Tapping the consumer and servicing over his lifetime'') extends the diagnosis into a customer-lifecycle opportunity framing (young students through three-generation families), which is why customer-persona is recorded as secondary rather than the original competitive-landscape/diagnosis hybrid. This resolves the pass-1 escalation (0.65) at 0.78.'
+sections:
+  - section_id: 'sec-title-top'
+    section_name: 'Top banner: AP Homes and beautifulhomes.com - Existing Capabilities'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the as-is capability comparison that follows'
+    expected_content_type: 'short red-banner heading text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-capability-matrix'
+    section_name: 'AP Homes vs. beautifulhomes.com capability comparison table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-band, full width, below the top title'
+    section_purpose: 'Assess each of the two Asian-Paints-owned channels'' current capability across five customer-journey stages, surfacing gaps that justify the recommendation to come'
+    expected_content_type: '2 rows (AP Homes, beautifulhomes.com) x 5 columns of paragraph-length as-is descriptions'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Row labels (AP Homes / beautifulhomes.com) sit in rotated black vertical bars on the left edge, matching the row-label-bar treatment on p002''s persona matrix.'
+      - 'Columns are not explicitly re-labeled with journey-stage names on this slide, but their content order mirrors the five stages introduced on p002 (need recognition through post-purchase).'
+  - section_id: 'sec-title-bottom'
+    section_name: 'Mid-slide banner: Asian Paints - Tapping the consumer and servicing over his lifetime'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'mid-band, full width'
+    section_purpose: 'State the forward-looking thesis that AP should serve customers across their entire lifecycle, bridging the as-is diagnosis above to the lifecycle framework below'
+    expected_content_type: 'full-width claim sentence on red accent background'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-lifecycle-framework'
+    section_name: 'Customer lifecycle segment map (students to families)'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Illustrate the range of life-stage segments AP could serve over a customer''s lifetime, using photo-and-caption cards linked by a directional arrow'
+    expected_content_type: '3 photo plus caption cards (young students, young married couple, extended family) connected left-to-right by a green arrow, plus a closing caption on the AP brand promise'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Corner logo marks'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom corners'
+    section_purpose: 'Brand/institutional attribution (Asian Paints, XLRI)'
+    expected_content_type: '2 logo marks'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Two stacked full-width red banner titles divide the canvas into two zones: an upper zone holding a 2-row x 5-column as-is capability comparison table (AP Homes vs. beautifulhomes.com, row-labeled in black vertical bars), and a lower zone holding a left-to-right lifecycle sequence of three photo-and-caption cards joined by a green arrow, closing with a brand-promise caption box. AP and XLRI logos anchor the bottom corners.'
+  reading_flow: 'Top red banner sets the topic, then left-to-right and top-to-bottom through the two-row capability grid; the second red banner resets attention mid-page; the bottom lifecycle strip is read strictly left-to-right, following the green directional arrow.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'brand red #C00000 (both banners)'
+    - 'white background'
+    - 'black borders/text'
+    - 'bright green (directional arrow, approx #2E9E42)'
+    - 'full-color stock photography (life-stage cast photos)'
+  fonts: 'Sans-serif throughout; bold white caps on red banners; regular black body text in bordered cells and caption boxes.'
+  spacing_rhythm: 'Even grid cells with thin black borders in the top matrix; looser, wider-spaced photo-and-caption units in the bottom strip.'
+  icon_style: 'None - a photography-only page (no icons).'
+  chart_treatments: 'Not applicable - no charts; both zones are a text-in-table diagram and a photo-sequence diagram respectively.'
+candidate_block_schemas:
+  - 'Rotated black row-label bar cutting across a multi-column comparison table (same block as p002''s persona-matrix row labels) - now confirmed recurring across at least two pages.'
+  - 'Photo plus caption card chained by a single directional arrow to depict progression/growth (lifecycle sequence), distinct from p002''s pin-marker journey strip but serving an analogous sequencing purpose.'
+  - 'Two full-width red banner headers used to partition one slide into two thematically linked but visually separate zones - a compound ''double-banner'' slide pattern.'
+family_hints:
+  - 'Confirms the rotated black row-label bar as a cross-page recurring structural block (p002, p003).'
+  - 'Double red-banner partitioning (two full-width title bands on one slide) is a distinctive compositional device worth tracking for family clustering.'
+  - 'Green directional arrow reads as a growth/progression motif, separate from the brand''s red/orange palette.'
+quality_flags:
+  - 'pass1-archetype-reclassified'

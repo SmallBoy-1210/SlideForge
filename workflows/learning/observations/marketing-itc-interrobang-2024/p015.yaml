@@ -1,0 +1,106 @@
+observation_id: obs.marketing-itc-interrobang-2024.p015
+source_id: src.marketing-itc-interrobang-2024
+page: 15
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from solution-overview, consistent with p013/p014. Two phone frames (home screen with bottom-nav ''Book Tickets'' entry point; city-search screen) with orange callout boxes explaining specific UI elements and navigation behavior. Screen-by-screen walkthrough of the temple-booking flow, not a concept-level pitch.'
+sections:
+  - section_id: sec-title
+    section_name: 'Screen name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band'
+    section_purpose: 'Name the screens documented on this slide (topic label, not a claim).'
+    expected_content_type: 'short screen-name heading, e.g. ''TEMPLE SLOT BOOKING SCREEN'''
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bold white text on full-width solid-orange band, identical chrome to p013/p014.'
+  - section_id: sec-mockup-left
+    section_name: 'Home screen (Book Tickets entry point)'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column'
+    section_purpose: 'Show the home screen and the bottom navigation entry points (Design Your Mandir, Book Tickets) that lead into the temple-booking flow.'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''HOME SCREEN - BOOK TEMPLE SLOTS SCREEN''; bottom nav bar''s ''Book Tickets'' tab is red-outlined for emphasis, matching p014''s red-box convention for the single most relevant element.'
+  - section_id: sec-annotation-left
+    section_name: 'Home screen callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-column (below frame)'
+    section_purpose: 'Explain that the Design Your Mandir / Book Tickets bottom-nav options are the entry point into the next screen.'
+    expected_content_type: '1 orange-bordered callout box with a vertical arrow leader line, 1-2 sentences'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Lowest callout count in the run so far (1, vs. 2 on p013 and 4 on p014) — count tracks how much of the screen is new/relevant to this slide''s narrative.'
+  - section_id: sec-mockup-right
+    section_name: 'City search screen mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column'
+    section_purpose: 'Show the city-search step of the temple slot-booking flow, including a popular-cities shortcut list.'
+    expected_content_type: 'single phone device frame with full UI screenshot'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Caption above frame: ''SEARCH YOUR CITY SCREEN''; search bar is red-outlined for emphasis.'
+  - section_id: sec-annotation-right
+    section_name: 'City search callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-column (left-side overlay)'
+    section_purpose: 'Explain the search-for-city function and the popular-cities shortcut list.'
+    expected_content_type: '2 orange-bordered rectangular callout boxes with arrow leader lines, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+  - section_id: sec-logo-footer
+    section_name: 'Footer logo band'
+    section_archetype: logo-strip
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome footer, identical across the wireframe run.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (orange, screen-name title) / left-column (phone mockup + 1 callout, red-boxed nav tab) / center gutter (vertical dashed rule + ''WIREFRAMES'' word, decorative) / right-column (phone mockup + 2 callouts, red-boxed search bar) / bottom-strip (footer logo band)'
+  reading_flow: 'top title -> left mockup (entry point) -> center divider -> right mockup (search step)'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'chrome orange (top band, callout borders)' }
+    - { hex: '#000000', name: 'heading/body black text' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+    - { hex: '#C0392B', name: 'red emphasis outline on the single most-relevant UI element per screen' }
+  font_tendencies: 'Bold sans-serif headings/captions, consistent with p013/p014; screenshot-internal text is app content, not deck typography.'
+  spacing_rhythm: 'Same two-column device-frame grid with center gutter as the rest of the run.'
+  icon_style: 'App-internal pictograms are screenshot content; deck-level icon use limited to the small home glyph in the top-right corner (present again here).'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Red single-element emphasis box (distinct from the orange callout-border convention) recurs across p014-p015 to flag the one UI element the surrounding callout text refers to — a secondary annotation device worth tracking as a variant of annotation-layer.'
+quality_flags: []

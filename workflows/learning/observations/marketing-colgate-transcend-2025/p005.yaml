@@ -1,0 +1,86 @@
+observation_id: 'obs.marketing-colgate-transcend-2025.p005'
+source_id: 'src.marketing-colgate-transcend-2025'
+page: 5
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.85
+  classified_by: 'sonnet-pass2'
+  rationale: 'Re-classified from pass-1 implementation. The slide sits under the deck''s own ''Modern Trade Strategies'' navigation tab and its entire content is channel-specific retail tactics, VR-assisted planogram design, in-store/shelf advertising treatments, and BTL sampling at trains and airports, with no phases, owners, or Gantt-style timeline anywhere on the page. That matches go-to-market''s channel-mix/tactics signal far better than implementation, which this deck reserves for the phased, owner/timeline-driven plan on p008.'
+sections:
+  - section_id: 'sec-nav'
+    section_name: 'Deck chapter navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-chapter chevron strip with ''Modern Trade Strategies'' highlighted.'
+    expected_content_type: 'row of 8 arrow-shaped tab labels, one highlighted'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same fixed 8-tab set as every other content slide in this deck; only the active tab changes.'
+  - section_id: 'sec-stat-row'
+    section_name: 'Modern-trade consumer-preference stat row'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'upper-band, below nav'
+    section_purpose: 'Front-load five consumer-preference statistics that motivate the modern-trade tactics below.'
+    expected_content_type: '5 dashed-outline boxes, each an oversized percentage plus a short caption'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-tactic-vr'
+    section_name: 'Planogramming analysis using VR'
+    section_archetype: 'candidate:tactic-showcase-panel'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'left-column, full-height'
+    section_purpose: 'Explain and visualize the VR-based planogram-design tactic for premium shelf placement.'
+    expected_content_type: 'three stacked 3D-rendered store/VR-headset visuals connected by arrows, each paired with explanatory bullets'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Proposing candidate:tactic-showcase-panel: a photorealistic 3D concept-render illustrating one channel tactic, paired with 2-3 explanatory bullets and connector arrows between sequential render frames; does not cleanly fit evidence-block (no sourced figures) or product-mockup (not a device/app UI).'
+      - 'Confidence in this specific section-archetype fit is below 0.70; flagged for orchestrator review rather than forced into an existing archetype.'
+  - section_id: 'sec-tactic-advertising'
+    section_name: 'Modern trade advertising'
+    section_archetype: 'candidate:tactic-showcase-panel'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'right-column, upper-half'
+    section_purpose: 'Show the in-store advertising/shelf-display treatment recommended for modern trade.'
+    expected_content_type: 'one product-display render (kids-toothpaste shelf-talker set) plus one store-aisle render, with descriptive bullets'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same candidate:tactic-showcase-panel pattern as sec-tactic-vr, immediately adjacent within the same slide.'
+  - section_id: 'sec-tactic-btl'
+    section_name: 'Bundling and BTL sampling'
+    section_archetype: 'candidate:tactic-showcase-panel'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'right-column, lower-half, spans toward bottom'
+    section_purpose: 'Describe the below-the-line sampling tactic targeting premium train and airport travelers.'
+    expected_content_type: 'two scene renders (train aisle sampling, airport lounge signage) with a short intro paragraph and two bullet targets'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Third instance of the same candidate:tactic-showcase-panel pattern; all three panels on this slide share dashed red borders, a red header bar, and photorealistic scene renders as their primary visual.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; row-2: 5 dashed stat boxes; body: left column large panel ''Planogramming Analysis Using VR'' (3 stacked visuals plus bullets); right column split into upper ''Modern Trade Advertising'' panel and lower ''Bundling & BTL Sampling'' panel; bottom-left corner: italic tagline ribbon'
+  reading_flow: 'top-down then left-to-right: nav, then stat row, then the left tactic panel read top-to-bottom, then the right column read top (advertising) then bottom (BTL sampling)'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'Same deck red/white/pink palette; red header bars per panel; photorealistic render imagery supplies most of the color variety on this slide'
+  font_tendencies: 'Consistent bold red-header-white-text convention; regular sans-serif bullets'
+  spacing_rhythm: 'Three roughly-equal tactic panels, each framed in its own dashed border'
+  icon_style: 'None; photorealistic 3D renders and product photography carry the visual weight'
+  chart_treatments: 'None'
+candidate_block_schemas:
+  - 'tactic-showcase-panel (candidate): red-header dashed-border panel combining 1-3 photorealistic concept-render images, optionally arrow-connected in sequence, with a short bullet list explaining the tactic'
+family_hints:
+  - 'Photorealistic 3D-rendered retail/product-scene mockups used as the deck''s ''proof of tactic'' visual language on channel-strategy slides, distinct from the real-UI-screenshot mockups used on the e-commerce slide'
+  - 'Italic script-style tagline ribbon (''Smile Karo Aur Shuru Ho Jao'') recurs as a bottom-left footer on some but not all content slides'
+quality_flags:
+  - 'sections-uncertain'

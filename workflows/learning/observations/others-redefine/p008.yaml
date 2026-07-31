@@ -1,0 +1,70 @@
+observation_id: obs.others-redefine.p008
+source_id: src.others-redefine
+page: 8
+slide_archetype: implementation
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (2026-07-26, sonnet-pass2 re-check, no disagreement). Textbook implementation/roadmap slide: 4 explicit tactical phases with month ranges (1-3, 3-6, 6-9, 9-12 months) and concrete workstream items per phase (System Setup, Analytics and Dashboard, Value Chain Integration, Auditability & Final Adjustments) -- clear execution sequencing, not mechanism explanation.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Section progress strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck position'
+    expected_content_type: 'row of 9 chevron tabs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Identical strip to earlier body slides.']
+  - section_id: sec-title
+    section_name: 'Roadmap for Digital Solution Implementation'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'Label the slide as the implementation roadmap'
+    expected_content_type: 'short plain-text heading'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Plain black text, no color highlight -- same treatment as p002/p007.']
+  - section_id: sec-timeline
+    section_name: 'Phase timeline band'
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (below title, full-width)'
+    section_purpose: 'Anchor each phase to a concrete month range along a single horizontal arrow'
+    expected_content_type: '4 black ''Phase N'' header tags over 4 green month-range tags, sitting on one continuous grey arrow shape'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 4 segments (1-3, 3-6, 6-9, 9-12 months) separated by dashed vertical rules, all riding on one continuous rightward-pointing grey arrow spanning the full slide width.']
+  - section_id: sec-phase-cards
+    section_name: 'Phase workstream cards'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'center (full-width, 4-column row)'
+    section_purpose: 'Detail the concrete workstreams executed within each phase'
+    expected_content_type: 'rounded-rect card per phase containing 2-3 icon-labelled sub-items, each with a short description'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 4 cards (one per phase), each a large rounded-rect outline containing 2-3 stacked sub-items; sub-item counts vary (Phase 1 and Phase 2 have 3 sub-items each, Phase 3 and Phase 4 have 2 each) -- so while the phase count is fixed, sub-item count is repeated-variable within each phase card.', 'Sub-item fill color alternates blue/green within a phase (no consistent meaning found for the alternation -- likely just visual rhythm, not a coded distinction).']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'nav strip; plain title; a full-width timeline arrow with 4 month-range segments; below it, 4 aligned phase cards each containing 2-3 workstream sub-items'
+  reading_flow: 'nav -> title -> left-to-right along the timeline -> down into each phase card before moving to the next'
+  density: moderate
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1B4B66 (nav strip)', '#8BC34A (green month-range tags and some sub-item fills)', '#A8D4F0 (light-blue sub-item fills)', '#000000 (black Phase-N header tags, card outlines)']
+  fonts: 'sans-serif; bold black ''Phase N'' labels, bold sub-item headings, regular-weight description text -- clean, moderate weight contrast, no italics'
+  spacing_rhythm: 'even 4-column grid, generous vertical spacing between sub-items within each phase card, dashed vertical rules cleanly separating phases -- the cleanest, least dense body slide in this deck'
+  icon_style: 'small flat 2-color icons per sub-item (person-checkmark, folder-cloud, handshake, chart-icon, eye-monitor, gear-cluster, chart-with-gears, people-chat) -- one icon per workstream item, consistent style with earlier slides'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - 'phase-row card: rounded-rect container with a fixed phase count (4) and a variable number of icon-labelled sub-items per phase'
+  - 'continuous arrow timeline-band with dashed-line phase segment dividers, each segment carrying a black phase tag + green date-range tag'
+family_hints:
+  - 'green/blue alternating fills for sub-items, rounded-rect card containers -- a softer, more rounded visual language than the sharp-rule panels on p002-p006, suggesting a distinct card-style token for roadmap/plan content in this deck'
+quality_flags: []

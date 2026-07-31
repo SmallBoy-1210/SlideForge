@@ -1,0 +1,97 @@
+observation_id: obs.others-rb-global-challenge.p011
+source_id: src.others-rb-global-challenge
+page: 11
+slide_archetype: go-to-market
+classification:
+  primary: go-to-market
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1 archetype: B2C activation plan (touchpoints, brand campaign creative/media strategy) organized along a consumer-journey chevron. No secondary archetype needed.'
+sections:
+- section_id: sec-title
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: go-to-market
+  relative_position: top-band
+  section_purpose: 'Names the topic covered by the slide (B2C activation context) as a plain label, not a claim.'
+  expected_content_type: 'short topic phrase'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this key-message-banner, but ''BRINGING THE IDEA ALIVE - B2C context'' is a topic label with no claim sentence (no verb/assertion) -- reclassified slide-title per defect (c).'
+  - 'Magenta-to-purple gradient fill, full width, white bold caps text, rb swoosh logo at far right.'
+- section_id: sec-journey-chevron
+  section_name: 'Consumer decision-journey chevron strip'
+  section_archetype: phase-row
+  parent_slide_archetype: go-to-market
+  relative_position: top-strip
+  section_purpose: 'Anchors the slide content to one stage (here: Problem Recognition, highlighted) of a 3-stage consumer buying journey reused across this section of the deck.'
+  expected_content_type: '3 chevron segments with stage names, one highlighted'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Anatomy matches blk.chevron-nav-strip.001 exactly (segmented strip, active segment in contrasting fill, short labels) but the purpose here is a content-model indicator (which buying-journey stage this slide addresses), not deck wayfinding -- widens that block''s typical_section_archetypes beyond deck-navigation-tab; flagged for orchestrator review.'
+  - 'Recurs on p012 with a different segment (Info Search) highlighted -- same 3-label strip reused across the go-to-market sub-sequence.'
+- section_id: sec-touchpoints
+  section_name: 'User touchpoints list'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: go-to-market
+  relative_position: left-upper-third
+  section_purpose: 'Enumerates the media channels a consumer encounters during problem recognition, supporting the journey-stage claim.'
+  expected_content_type: 'icon + short label, 3 items'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.icon-label-list.001']
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Flat monochrome-blue line icons (TV, print stand, billboard/newspaper) each paired with a bold black label; header set in a black-outlined rounded rectangle rather than a filled chip.'
+- section_id: sec-consumer-takeaway
+  section_name: 'Key consumer takeaway and result'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: go-to-market
+  relative_position: left-lower-third
+  section_purpose: 'Condenses the touchpoint behavior into a single consumer insight and names the resulting business effect (need awareness, product introduction).'
+  expected_content_type: 'short paragraph + 2-item result list'
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Literal ''Key Consumer Takeaway'' heading in the same black-outlined rounded-rect header style as sec-touchpoints; ''Result'' sub-box beneath lists the downstream outcome, not a forward action, so kept as executive-takeaway rather than next-step-callout.'
+- section_id: sec-campaign-detail
+  section_name: 'Brand campaign creative and media strategy'
+  section_archetype: evidence-block
+  parent_slide_archetype: go-to-market
+  relative_position: right-two-thirds
+  section_purpose: 'Supplies the concrete campaign execution (ad theme, creative visual/verbal copy, media plan) as evidence that the B2C activation is actionable.'
+  expected_content_type: 'nested table: row labels (Creative Strategy/Media Strategy) x content (images, quote, bullets)'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - '''Ad Theme'' and ''Headline'' rendered as small solid-blue chips with white text -- matches blk.section-header-chip.001; ''Creative Strategy''/''Media Strategy'' render as rotated vertical-rail labels on the left edge of their row block, matching that block''s ''vertical color rails with rotated caps labels'' variant (test2) -- second-deck corroboration for that variant.'
+  - '3 campaign photographs each carry a small red circle annotation highlighting the touch surface -- an annotation-layer treatment nested inside this evidence zone rather than a separate major section (decorative/emphasis marks tied to the images, not an independent zone).'
+  - 'Green circular Dettol brand-mark icon used as the bullet glyph throughout the verbal-copy and media-strategy bullet lists.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title | top-strip: 3-stage chevron | left-third (split top/bottom): touchpoints icon list / takeaway+result boxes | right-two-thirds: nested campaign strategy table with images'
+  reading_flow: 'top-to-bottom banner and chevron, then left-to-right across left column then right evidence block'
+  density: dense
+token_readings:
+  dominant_colors: ['#C2136E (magenta banner)', '#4B2A6E (purple banner)', '#3E7BC4 (chevron/table blue)', '#D6E4F5 (light-blue zebra row fill)', '#1F1F1F (body text)', '#FFFFFF (background)']
+  fonts: 'sans-serif throughout (Calibri/Segoe-like); bold caps for banner title and box headers, regular weight for body bullets'
+  spacing_rhythm: 'dense, boxed sub-sections each with a black-outline rounded-rect header; consistent left-icon-then-label alignment'
+  icon_style: 'flat monochrome-blue line icons for touchpoints; small green circular Dettol brand mark as bullet glyph'
+  chart_treatment: 'none on this page; nested strategy table uses row rails instead of a chart'
+  logo_treatment: 'rb swoosh logo top-right on the title banner; ''Global Challenge 2020 / Entrepreneurs with purpose'' lockup bottom-right footer -- consistent with blk.dual-logo-header.001 corner-pair pattern'
+candidate_block_schemas:
+- 'Black-outlined rounded-rectangle mini-header (no fill) used for User Touchpoints/Key Consumer Takeaway/Result/Brand Campaign labels -- a lighter-weight cousin of blk.section-header-chip.001 (outline instead of solid fill); watch for recurrence before proposing a new block.'
+family_hints:
+- 'Magenta-to-purple gradient title banner + rb corner logo + bottom-right competition-lockup footer is this deck''s consistent bookend/chrome treatment.'
+- 'Dettol green circular brand mark reused as a bullet glyph across body content -- a brand-specific icon substitution worth tracking as a family trait.'
+quality_flags: []

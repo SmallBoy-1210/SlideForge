@@ -1,0 +1,68 @@
+observation_id: obs.test8.p017
+source_id: src.test8
+page: 17
+slide_archetype: process
+classification:
+  confidence: 0.84
+  classified_by: haiku-pass1
+  rationale: "Process slide \"Quinoa Dehydration Process\" explaining mechanism and flow of production process. Shows step sequence with arrows: Quinoa (1 parts) → Rinse and strain → Saponins → Water (2 parts) + Heat (185-205°F for 20-25 minutes) → Strain → Dehydrate (135°F for 6-8 hours) → Pre-Cooked Dehydrated Quinoa. Includes callout about shelf life (12 months). Clear how-to sequence with step connectors demonstrating process flow. Visually verified."
+sections:
+  - section_id: sec-slide-title
+    section_name: "Quinoa Dehydration Process title"
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: "Name the mechanism being explained."
+    expected_content_type: "short centered bold title"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-process-flow
+    section_name: "Dehydration step-flow diagram"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: center
+    section_purpose: "Visualize the sequential steps, with input/byproduct branches, that convert raw quinoa into shelf-stable pre-cooked dehydrated quinoa."
+    expected_content_type: "vertical chain of labeled rectangular process-step nodes connected by arrows, with two side-branch boxes (Water input, Saponins byproduct)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "7 main sequential nodes plus 2 side-branch boxes (1 input, 1 byproduct output)."
+      - "Each node states both the action and its operating parameters (temperature/time) where relevant."
+  - section_id: sec-shelf-life-callout
+    section_name: "Shelf-life speech-bubble callout"
+    section_archetype: annotation-layer
+    parent_slide_archetype: process
+    relative_position: right-third
+    section_purpose: "Surface a standout fact (shelf life) about the process output as a visually distinct callout."
+    expected_content_type: "orange speech-bubble shape pointing at the final process node, containing a one-line fact"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top-band: centered bold title. Center: a vertical chain of 5 main blue rectangular nodes
+    running top-to-bottom, with a 'Saponins' byproduct box branching right off the second
+    node and a 'Water (2 parts)' input box branching in from the left into the third node.
+    An orange speech-bubble callout sits to the right of the final node.
+  reading_flow: "Title names the process; eye follows the vertical arrow-chain top to bottom, briefly branching to inputs/byproducts, closing on the shelf-life callout."
+  density: sparse
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#4472C4 medium-blue process-step boxes with white text"
+    - "#8FAADC pale-blue arrow connectors"
+    - "#F4B183 orange speech-bubble callout"
+  font_tendencies: "Sans-serif; bold black centered title; regular-weight white text within process boxes."
+  spacing_rhythm: "Vertically centered single-column flow with generous side whitespace (left third and right third mostly empty except the callout)."
+  icon_style: "None - flow relies on solid-fill boxes and arrow connectors, no icons."
+  chart_treatments: "None - this is a flow/process diagram, not a data chart."
+candidate_block_schemas:
+  - "vertical-step-flow-with-branches: chain of solid-color rectangular step nodes connected by downward arrows, with left/right branch boxes for inputs and byproducts"
+  - "speech-bubble-fact-callout: colored speech-bubble shape containing a single standout fact, pointing at a specific diagram element - reused pattern from the sourcing/process visuals on p003"
+family_hints:
+  - "Single-diagram, sparse, no-icon process-flow page - contrasts with the icon-heavy pot-flow diagram used for the same dehydration concept on p003, suggesting the deck reuses process content at different density levels (pitch-level icon version vs appendix-level plain-diagram version)."
+quality_flags: []

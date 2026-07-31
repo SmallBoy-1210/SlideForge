@@ -1,0 +1,104 @@
+observation_id: 'obs.prod-analytics-salesforce-round3.p008'
+source_id: 'src.prod-analytics-salesforce-round3'
+page: 8
+slide_archetype: 'ui-wireframe'
+classification:
+  confidence: 0.92
+  classified_by: 'sonnet-pass2'
+  rationale: 'Verified against render: 4 sequential mobile phone frames showing a real chat-UI walkthrough (patient asks about recovery/medication, Dr. Astro answers, patient sets a reminder, phone lock-screen shows the delivered notification), each frame captioned with the specific user action it demonstrates, connected by directional arrows -- exact match to the ui-wireframe signals (device-frame sequence, feature/action labels attached to screens, prototype walkthrough). Confidence raised from pass-1''s conservative 0.75, which pre-dated confident visual verification, to 0.92: this is an unambiguous, clean instance of the archetype, not a hybrid. Distinguished from solution-overview (no product pitch/positioning language here, purely a screen-by-screen interaction demo) and from implementation (no owners/phases/timeline).'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-band-left'
+    section_purpose: 'Names the slide and frames it as a post-implementation view of the user interaction.'
+    expected_content_type: 'headline + one-line descriptive subtitle beneath it'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo-strip'
+    section_name: 'Salesforce logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-right'
+    section_purpose: 'Carries the sponsor brand mark.'
+    expected_content_type: 'single logo mark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-scenario-banner'
+    section_name: 'Named user scenario banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-band-full-width'
+    section_purpose: 'Names the specific persona and scenario being walked through, tying this wireframe back to the Andrew persona introduced on p003.'
+    expected_content_type: 'single centered line of white text on a full-width navy band'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Explicitly names "Andrew" -- direct cross-reference to the persona-card on p003, reinforcing that this walkthrough demonstrates the primary persona''s stated needs.'
+  - section_id: 'sec-mockup-sequence'
+    section_name: 'Four-screen chat walkthrough'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'center-band-full-width'
+    section_purpose: 'Demonstrates concretely how the Dr. Astro chat agent responds to a patient''s questions and delivers a proactive reminder, screen by screen.'
+    expected_content_type: '4 phone-frame mockups with chat-bubble UI, connected left-to-right by directional arrows'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each frame is a realistic phone chrome (status bar, home indicator) containing chat bubbles matching the app''s actual visual design (patient bubble in blue, agent bubble in white/gray).'
+      - 'Final frame breaks pattern -- it is a lock-screen/notification view rather than a chat view, showing the delivered reminder as the sequence''s payoff.'
+  - section_id: 'sec-action-captions'
+    section_name: 'Per-screen user-action captions'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'bottom-band-full-width'
+    section_purpose: 'Labels the single user intent or action each screen demonstrates, making the sequence legible as a step-by-step flow independent of reading the chat text itself.'
+    expected_content_type: 'rounded-pill caption directly under each phone frame, connected by arrows matching the mockup row above'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 4 captions, one per mockup, each a short imperative/descriptive phrase (e.g. "Seeks clarity on medicines"), arrows mirror those in sec-mockup-sequence directly above.'
+  - section_id: 'sec-deck-nav'
+    section_name: 'Deck section navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the audience and marks this slide as the "Wireframes" step.'
+    expected_content_type: 'row of chevron labels with current step darkened, plus a circular page-number badge'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + subtitle (left), logo (right), divider, then a full-width navy scenario banner naming Andrew''s journey. center: 4 phone-mockup frames in a horizontal row, connected by large navy arrows. bottom: matching row of 4 rounded-pill action captions directly beneath the mockups. footer: deck-navigation strip.'
+  reading_flow: 'Title and scenario banner first, then strict left-to-right progression through the 4 phone frames (reading each frame''s chat content), reinforced by the caption row beneath confirming the single action each screen represents, ending at the footer.'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - 'title text bright blue, approx #1E88E5'
+    - 'scenario banner navy, approx #14285F with white text'
+    - 'patient chat bubble blue, approx #1E6FE0'
+    - 'agent chat bubble light gray/white, approx #F1F1F1'
+    - 'final lock-screen frame background, mid-blue gradient approx #6FA8E8'
+    - 'connecting arrows, dark navy approx #14285F'
+  font_tendencies: 'Sans-serif; regular weight for chat bubble text mimicking real device typography; bold for the lock-screen time display; regular weight, centered, in rounded-pill outline captions beneath each frame.'
+  spacing_rhythm: 'Four equally-spaced phone frames with uniform width and consistent vertical alignment; large bold arrows fill the gaps between frames; caption pills directly below each frame keep vertical alignment with their mockup.'
+  icon_style: 'Realistic phone-chrome iconography (signal/wifi/battery status bar, home indicator bar) rather than flat line icons; one small map-pin icon on the final reminder notification.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'chat-ui-phone-mockup: realistic phone frame containing a branded chat-agent conversation, status bar and home indicator included.'
+  - 'notification-lock-screen-mockup: phone frame showing a lock screen with time display and a delivered push-notification card, used as a sequence payoff frame.'
+  - 'mockup-sequence-with-caption-row: N phone-mockup frames connected by arrows, each paired with a matching rounded-pill action caption directly beneath it.'
+family_hints:
+  - 'This slide directly cross-references the Andrew persona from p003 by name, evidencing a deliberate persona-to-wireframe traceability convention worth checking for in other decks in this family.'
+  - 'The final "payoff" frame breaking mockup pattern (chat view to lock-screen/notification view) is a distinctive narrative device -- worth watching for as a recurring "proof of outcome" beat in other ui-wireframe slides.'

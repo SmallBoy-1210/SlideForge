@@ -1,0 +1,56 @@
+observation_id: obs.strategy-unstop-talent-park.p010
+source_id: src.strategy-unstop-talent-park
+page: 10
+slide_archetype: conclusion
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: Unambiguous closing slide with Thank You message and brand logo. Minimal
+    content, deck-closer signaling gratitude and end of presentation.
+sections:
+  - section_id: sec-brand-mark
+    section_name: Unstop Talent Park competition logo
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'left-column (full-height, yellow circle field)'
+    section_purpose: Close the deck on the same competition-brand anchor it opened with.
+    expected_content_type: logo image + wordmark
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    section_specific_rules:
+      - 'Pixel-identical split yellow/navy field and logo placement to p001''s title slide — direct confirmation of the split-band-bookend template being reused verbatim between the deck''s opener and closer with only the message text changed.'
+  - section_id: sec-closing-message
+    section_name: Thank-you message
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: center-right
+    section_purpose: Deliver the deck''s final bottom-line sentiment to close the presentation.
+    expected_content_type: short bold display text ("Thank You!")
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Only text element on the slide; functions as both title and takeaway given the sparse closer register — recorded as executive-takeaway per the conclusion archetype''s typical-section prior.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Left column (~40% width): full-bleed yellow circle on navy field bearing the Unstop Talent Park logo (identical to p001). Right region: centered bold white "Thank You!" text, otherwise empty.'
+  reading_flow: 'Left brand mark first, then the closing text to its right.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#1F3A66', name: 'deep navy background (identical to p001)' }
+    - { hex: '#F4C430', name: 'gold/yellow brand circle (identical to p001)' }
+    - { hex: '#FFFFFF', name: 'white closing text' }
+  fonts:
+    heading: 'sans-serif bold, wide letter-spacing, large scale — matches the title slide''s headline treatment'
+  spacing_rhythm: 'very sparse; large empty right-hand field around the single text line'
+  icon_style: 'none beyond the reused logo mark'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Confirms blk.split-band-bookend.001''s core visual rule: this deck reuses its exact title-slide template (background split, logo placement) verbatim as the closer, with only the message text swapped — the same one-master-three-uses pattern the block was built on from other decks.'
+family_hints:
+  - 'Yellow/navy split-band template is this deck''s single bookend master, used identically at open (p001) and close (p010)'
+quality_flags: []

@@ -1,0 +1,98 @@
+observation_id: 'obs.others-rb-global-challenge.p006'
+source_id: 'src.others-rb-global-challenge'
+page: 6
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.8
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'diagnosis'
+  rationale: 'Render-verified: the slide''s explicit Problem-Insight-Solution box chain culminates in a named ''SOLUTION'' (merge hand hygiene with door-handle contact) and a ''Key Product Characteristics'' list — a solution-overview pivot slide. Diagnosis remains present as secondary because roughly half the canvas (Problem box + Situation Analysis scorecard) recaps established root-cause findings from p002-p005 rather than pitching the idea. Confidence raised slightly from pass-1''s 0.78: the SOLUTION box and product-characteristics panel are unambiguous and dominate the right half.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: Key Hotspot Identification & Product Characteristics'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic of this slide without asserting a claim.'
+    expected_content_type: 'topic label, bold white on gradient bar'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same gradient title-bar treatment as p002-p005 — no claim sentence, correctly recorded as slide-title (pass-1 also filed this one correctly, unlike p002/p004/p005).'
+  - section_id: 'sec-logic-chain'
+    section_name: 'Problem-Insight-Solution argument chain'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'upper-body (full-width, 3 linked boxes with connecting arrows)'
+    section_purpose: 'Encodes the causal logic of the pitch as a left-to-right chain: the established problem, the specific insight (door handles are the top contact point), and the named solution.'
+    expected_content_type: '3 outline-header boxes (''PROBLEM'', unlabeled insight box, ''SOLUTION'') each with a dashed-border content panel, joined by two bold chevron arrows'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rejected all three engineered diagram blocks: not blk.issue-tree.001 (this is a single linear left-to-right chain, no branching decomposition); not blk.two-by-two-matrix.001 (no quadrant/axis structure); not blk.pyramid-diagram.001 (no tiered hierarchy). Also rejected blk.funnel-diagram.001/blk.flywheel-diagram.001 (no tapering stages, no cyclical structure) — this is a distinct linear causal-chain pattern not yet matched by any block in the library.'
+      - 'Outline-only pill headers (''PROBLEM'' purple border, ''SOLUTION'' magenta border with a lightbulb icon) are a different device from blk.section-header-chip.001''s solid-fill chips — white fill with colored border/text rather than solid color with white text; not linked to that block.'
+  - section_id: 'sec-situation-analysis'
+    section_name: 'Situation analysis scorecard'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'lower-left (bordered panel, below the Problem box)'
+    section_purpose: 'Rates four dimensions of the current situation to justify why a new solution is needed.'
+    expected_content_type: '4 criterion rows (Transit Contact, Time Spent on Transit Hygiene, User Awareness, Solutions Available), each an arrow from a label to a HIGH/LOW rating'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'The bottom row (''SOLUTIONS AVAILABLE → LOW'') is connected by a dashed magenta line directly to sec-key-product-characteristics on the far right — an explicit dependency-note-style link arguing the product fills that exact gap; recorded as a cross-section rule here rather than a separate zone since it is a single connector line, not a new visual region.'
+      - 'Label/rating row-pair structure resembles blk.comparison-criterion-row grammar but rates a single situation rather than comparing multiple options — not a true comparison-criterion-row use.'
+  - section_id: 'sec-key-product-characteristics'
+    section_name: 'Key product characteristics list'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'lower-right (blue-outlined panel)'
+    section_purpose: 'Lists the solution''s defining attributes as the payoff of the argument chain above.'
+    expected_content_type: '''KEY PRODUCT CHARACTERISTICS'' header + 5 icon+bold-label rows (hand-hygiene fit, adaptability, low time cost, on-the-go availability, brand trust)'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Blue rectangular outline (not dashed) distinguishes this from the deck''s dashed-callout takeaway convention (p002-p004) — this is a stable enumerated list, not a single emphasized conclusion sentence.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, identical position and content to p002-p005.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | upper-body: Problem box → arrow → insight box → arrow → Solution box (left-to-right chain) | lower-left: Situation Analysis scorecard | lower-right: Key Product Characteristics panel | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title sets the topic; eye follows the left-to-right Problem→Insight→Solution arrow chain across the top half, then drops to the Situation Analysis scorecard bottom-left (which feeds the same argument via its dashed connector), and finally to the Key Product Characteristics list bottom-right as the resolution.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start, Solution box border/icon, dashed connector)' }
+    - { hex: '#5B2D82', name: 'deep purple (Problem box border, Situation Analysis border, first chain arrow)' }
+    - { hex: '#2E5C8A', name: 'steel-blue (Key Product Characteristics panel border/icons)' }
+    - { hex: '#FFC72C', name: 'gold (lightbulb icon accent)' }
+    - { hex: '#3B4652', name: 'dark slate (footer rule)' }
+  font_tendencies: 'Bold sans all-caps for all box headers (PROBLEM, SOLUTION, SITUATION ANALYSIS, KEY PRODUCT CHARACTERISTICS); regular sans body text with bold inline emphasis throughout, consistent with the rest of the deck.'
+  spacing_rhythm: 'Three-part horizontal chain dominates the upper half; two bottom panels align left/right beneath their respective chain ends — a balanced, symmetric composition unlike the denser grid of p004/p005.'
+  icon_style: 'Mixed icon set: one black line-art hand/door-handle icon (insight box), one gold lightbulb (Solution header), five small blue line icons (product characteristics) — three distinct icon treatments on one slide.'
+  chart_treatments: 'None — no charts; ratings are text (HIGH/LOW), not charted values.'
+candidate_block_schemas:
+  - 'Linear Problem→Insight→Solution box chain joined by bold chevron arrows — a distinct causal-argument diagram not matched by any existing block (linear, not branching/tapering/cyclical/tiered/quadrant); worth watching for recurrence to justify a new corpus block.'
+  - 'Label→arrow→rating scorecard (criterion : HIGH/LOW) as a compact situation-assessment device — related to but simpler than blk.colored-cell-gantt.001''s table idiom; not a full match.'
+family_hints:
+  - 'Outline-only (white-fill, colored-border) pill headers are a second header device in this deck alongside the solid-fill gradient title bar — track both as this deck''s header vocabulary.'
+  - 'Dashed-line cross-section connectors (here linking Situation Analysis to Key Product Characteristics) echo the same dashed-emphasis convention as the takeaway callouts on p002-p004, reused here for logical linkage rather than single-statement emphasis.'
+quality_flags: []

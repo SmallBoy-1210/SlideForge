@@ -1,0 +1,64 @@
+observation_id: 'obs.marketing-colgate-transcend-2025.p008'
+source_id: 'src.marketing-colgate-transcend-2025'
+page: 8
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Phased execution plan with timeline. Top section: Objective with three phases (Pre-Launch, Launch, Post-Launch) and their key imperatives. Middle section: Tactics organized by phase with checkboxes and KPI metrics (Objective icon, Tactics icon, KPIs icon). Lower section: 1-year implementation plan with Gantt-like timeline spanning Month 1-2 through Month 11-12, with workstreams and phase groupings below. Clear implementation archetype with phases and timeline.'
+sections:
+  - section_id: 'sec-nav'
+    section_name: 'Deck chapter navigation strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-chapter chevron strip with ''Implementation'' highlighted.'
+    expected_content_type: 'row of 8 arrow-shaped tab labels, one highlighted'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same fixed 8-tab set as every other content slide in this deck; only the active tab changes.'
+  - section_id: 'sec-phase-plan'
+    section_name: 'Pre-Launch / Launch / Post-Launch phase plan'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-body, full-width'
+    section_purpose: 'Lay out the three execution phases with their objective, tactics and KPIs so the reader sees the whole rollout logic before the timeline.'
+    expected_content_type: '3 phase columns (Pre-Launch, Launch, Post-Launch), each sharing 3 icon-labeled rows: Objective (italic quote), Tactics (checklist), KPIs (checklist)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 3 phase columns and 3 row categories (Objective/Tactics/KPIs); each row category is marked by its own icon in a shared left-hand icon column rather than repeating the icon per phase.'
+  - section_id: 'sec-timeline'
+    section_name: '1-year Gantt-style implementation timeline'
+    section_archetype: 'timeline-band'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'lower-body, full-width'
+    section_purpose: 'Sequence the concrete workstreams from the phase plan across a 12-month horizon and show how Pre-Launch and Launch/Post-Launch phases overlap in time.'
+    expected_content_type: 'a full-width arrow-shaped timeline bar, 6 two-month period headers, and 6 workstream bars of varying start/length under them, bracketed into Pre-Launch versus Launch & Post-Launch groups'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - '6 workstream bars of variable length/position (repeated-variable), each labeled with its own task phrase rather than a generic ''workstream N'' label.'
+      - 'Curly-brace annotations group month spans into ''Pre-Launch'' and ''Launch & Post-Launch'' labels rather than a separate dependency-note callout; no explicit prerequisite/''requires'' language appears on this slide, so no dependency-note section was recorded despite the pass-1 coarse label.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; upper-body: 3-column phase-row (Pre-Launch/Launch/Post-Launch), each with Objective/Tactics/KPIs icon-labeled sub-rows; lower-body: full-width 1-year Gantt-style timeline banner with 6 month-range headers and workstream bars, phase brackets labeling the Pre-Launch versus Launch & Post-Launch spans'
+  reading_flow: 'top-down then left-to-right: nav, then the phase columns read left to right (Pre-Launch, Launch, Post-Launch), each scanned top-to-bottom through Objective/Tactics/KPIs, then the timeline band read left-to-right across the months'
+  density: 'dense'
+token_readings:
+  dominant_colors: 'Same deck red/white/pink palette; light-pink workstream bars over white, red month-header boxes'
+  font_tendencies: 'Consistent bold red-header-white-text convention for month headers; regular sans-serif for tactic/KPI checklist bullets; italic for the phase objective quotes'
+  spacing_rhythm: 'Three even phase columns above; six even month columns below'
+  icon_style: 'Target icon (Objective), easel/board icon (Tactics), gauge/dial icon (KPIs), three custom flat icons unique to this slide, plus grey checkmarks on tactic/KPI bullets'
+  chart_treatments: 'Gantt-style horizontal bar timeline, light-pink bars on a red month-header axis, no numeric axis values beyond the month-range labels'
+candidate_block_schemas:
+  - 'phase-objective-tactics-kpi-column: one phase-name header over Objective/Tactics/KPIs sub-rows, repeated per phase, sharing one icon column on the left'
+  - 'gantt-workstream-bar: labeled horizontal bar positioned against a fixed month-range header row, grouped by phase bracket'
+family_hints:
+  - 'Only slide in the batch to introduce a bespoke 3-icon set (target/easel/gauge) rather than reusing the P-icons or channel icons seen elsewhere'
+  - 'Gantt/timeline treatment uses light-pink bars against red headers, consistent with the deck''s pink-for-elaboration convention seen in the executive-summary''s BIG IDEA panel'
+quality_flags: []

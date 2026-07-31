@@ -1,0 +1,65 @@
+observation_id: 'obs.prod-analytics-publicis-sapient-prod-spotlight.p006'
+source_id: 'src.prod-analytics-publicis-sapient-prod-spotlight'
+page: 6
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Confirmed against render: three fully-formed persona cards (Louise Rollins, Marcus Stein, Deepika Singh), each with portrait illustration, name/age/role header, italic orange descriptor line, a Pain-points sub-panel (3 icon+caption items) and a Needs & Expectations sub-panel (paragraph). Textbook customer-persona slide; pass-1 call and confidence upheld. Title corrected from key-message-banner to slide-title.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band'
+    section_purpose: 'Names the topic of the slide.'
+    expected_content_type: 'single-line descriptive headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''key-message-banner'' -- ''Looking at different user personas...'' is a topic label, not a claim; flagged pass1-content-mismatch-corrected.'
+  - section_id: 'sec-persona-cards'
+    section_name: 'Persona card trio'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'spans left/center/right thirds'
+    section_purpose: 'Profiles the three target user personas driving the product decisions in the rest of the deck.'
+    expected_content_type: 'portrait illustration + name/age/role header + tagline + Pain-points sub-panel (icon triad) + Needs & Expectations sub-panel (paragraph)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 3 cards, each internally divided into two teal-header sub-panels (Pain-points; Needs & Expectations) matching the deck-wide teal-header-panel component at a smaller scale.'
+      - 'Each persona has exactly 3 pain-point icon+caption items.'
+  - section_id: 'sec-logo'
+    section_name: 'Publicis Sapient logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-left'
+    section_purpose: 'Brand identification corner mark.'
+    expected_content_type: 'small wordmark logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: 'widescreen 16:9'
+  zone_map: 'top: slide-title; body: 3 equal-width dashed-border persona-card columns; bottom-left corner: logo'
+  reading_flow: 'title -> left-to-right across the three persona cards, each read top-down (portrait/name -> pain-points -> needs)'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#79B4BE (teal sub-panel header bars)'
+    - '#D9711F (orange persona tagline text)'
+    - '#1A1A1A (serif title, black body text)'
+  font_tendencies: 'serif title; sans-serif body; bold names, italic orange tagline per persona'
+  spacing_rhythm: '3-column equal grid, dashed borders around each card, consistent internal teal-header sub-panel rhythm matching deck-wide component'
+  icon_style: 'flat line icons for pain points (clock, network, servers, switching arrows, car, cash, document, wallet); flat cartoon-style full-body illustrated avatars for the persona portraits (distinct from the pain-point icon set)'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Persona card: illustrated avatar + name/age/role header + tagline + two teal-header sub-panels (Pain-points icon-triad; Needs & Expectations paragraph) -- fixed 3-up repeat.'
+family_hints:
+  - 'Reuses the teal-header-panel component at card-internal scale, confirming it as the deck''s core reusable container across all levels of the layout.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

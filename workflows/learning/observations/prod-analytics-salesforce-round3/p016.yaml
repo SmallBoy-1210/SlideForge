@@ -1,0 +1,63 @@
+observation_id: obs.prod-analytics-salesforce-round3.p016
+source_id: src.prod-analytics-salesforce-round3
+page: 16
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: deck closer with a large ''Thank You'' message on an otherwise-empty white canvas, IIM Lucknow + Salesforce co-branded logo lockup top-right, and a full-height Dr. Astro mascot illustration on a purple circular backdrop with decorative greenery, right of centre. Final position, minimal content, no deck-nav strip (absent for the first time in this batch, confirming this is the true last slide). No disagreement with pass-1''s slide-level call; confidence and classified_by left unchanged. One section label corrected below.'
+sections:
+  - section_id: sec-logo-lockup
+    section_name: 'IIM Lucknow / Salesforce logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: top-right
+    section_purpose: 'Attributes the submission to its academic institution and the case-competition sponsor'
+    expected_content_type: 'two logos separated by a thin vertical rule'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-thank-you
+    section_name: 'Thank You closing word'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: center-left
+    section_purpose: 'Signals the end of the presentation with a plain closing word'
+    expected_content_type: 'single large bold word/phrase, no supporting body text'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''executive-takeaway'' label: ''Thank You'' carries no condensed conclusion or recap content (no recap of the deck''s argument) -- it functions purely as this slide''s title/closing word, so slide-title is the more accurate fit'
+  - section_id: sec-mascot-hero
+    section_name: 'Dr. Astro mascot illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: right-half
+    section_purpose: 'Provides a warm, on-brand closing visual that reinforces the product''s mascot/identity without adding data or argument'
+    expected_content_type: 'full-height character illustration on a decorative circular colour backdrop with small ground-level decorative elements'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: logo lockup; center-left: large ''Thank You'' text on empty white field; right-half: full-height mascot illustration on a purple circular backdrop with decorative ground elements; no footer deck-nav strip'
+  reading_flow: 'top-right logo first (brand attribution), then the ''Thank You'' text draws the eye left-of-center, with the mascot illustration balancing the composition on the right'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#1B9BE0 cyan ''Thank You'' text'
+    - '#7B4FA6 purple circular backdrop'
+    - '#2E7D4F green decorative foliage'
+    - '#FFFFFF canvas background (majority of the slide)'
+  font_tendency: 'sans-serif, single large bold word, no body copy anywhere on the slide'
+  spacing_rhythm: 'very open/asymmetric -- roughly half the canvas left empty as negative space, all content weighted right-of-center and top-right'
+  icon_style: 'no flat icons; one fully-rendered 3D-style mascot character illustration plus a small circular heart-rate/health badge overlay'
+  chart_treatment: 'not applicable'
+candidate_block_schemas:
+  - 'closing hero illustration: full-height branded mascot character on a decorative circular colour field with ground-level foliage accents, paired with a small circular badge overlay'
+family_hints:
+  - 'mascot illustration and purple/green palette are unique to this slide within the batch -- likely a one-off closing treatment rather than a recurring family signal'
+  - 'absence of the deck-navigation chevron strip (present on every other slide in this batch) is itself a reliable signal for identifying true deck-closer slides'
+quality_flags:
+  - pass1-content-mismatch-corrected

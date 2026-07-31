@@ -1,0 +1,91 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p011'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 11
+slide_archetype: 'roadmap'
+classification:
+  confidence: 0.8
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'risk-mitigation'
+  rationale: 'Hybrid slide combining legal/compliance considerations (left) with a future growth roadmap (right). Left column details regulatory approvals (NCLT, CCI), FSSAI compliance, shareholder special resolution, Companies Act valuation norms, and sustainability/ESG obligations, each as an icon-led sub-block. Right column shows a vertical 2025-2030 timeline with a color gradient (dark navy near-term to light blue long-term) and alternating left/right callout boxes describing phased initiatives (acquisition, integration, innovation/localization, prepared-meals launch, global expansion). Primary purpose is future sequencing over horizons; legal considerations are supporting context/caveats rather than paired risk-mitigation rows. Confirmed against the render: rationale and coarse-section split match closely; no correction needed.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Legal considerations and road-ahead title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'top-band'
+    section_purpose: 'State the slide''s dual subject: outstanding legal considerations for the deal and the multi-year growth roadmap that follows, framed under the acquired brand''s vision statement.'
+    expected_content_type: 'two-part headline plus a quoted vision tagline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-legal-considerations'
+    section_name: 'Legal and regulatory consideration blocks'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'left column'
+    section_purpose: 'Enumerate the regulatory, shareholder, valuation, and sustainability compliance items that must be cleared for the deal to proceed.'
+    expected_content_type: 'icon + gray sub-header + bullet list, stacked four times (Regulatory Approvals, Special Resolution from shareholders, Valuation norms as per Companies Act, Sustainability and Environmental obligations)'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each sub-block pairs one line icon with a gray header band and 1-3 explanatory bullets; there is no paired mitigation column, so this is the caveat/challenge-list variant of risk-mitigation-box.'
+  - section_id: 'sec-legal-source-footnote'
+    section_name: 'Legal-section source citation'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'bottom-left'
+    section_purpose: 'Cite the sources behind the legal/compliance content.'
+    expected_content_type: 'single small gray citation line'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-timeline-band'
+    section_name: 'Future growth trajectory timeline spine'
+    section_archetype: 'timeline-band'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'right column, center spine'
+    section_purpose: 'Provide the chronological 2025-2030 spine that anchors the growth roadmap.'
+    expected_content_type: 'six gradient-colored ellipse year markers with icon medallions, connected by a vertical line'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Ellipse and medallion color darkens toward 2025 (near-term) and lightens toward 2030 (long-term), encoding time progression through color value.'
+  - section_id: 'sec-timeline-callouts'
+    section_name: 'Yearly initiative callout boxes'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'roadmap'
+    relative_position: 'right column, alternating left/right of the timeline spine'
+    section_purpose: 'Describe the concrete initiatives planned for each year of the roadmap.'
+    expected_content_type: 'speech-bubble-style box with 1-3 bullets per year, color-matched to its timeline node'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Boxes alternate sides of the timeline (right, left, right, left, right, left) as the years progress from 2025 to 2030.'
+      - 'Bold lead phrases open each bullet (e.g. "Acquire", "Due diligence", "Innovation and Localization").'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top: title bar with gradient underline, headline plus a quoted vision-statement tagline. Body split into two vertical panels by a dashed divider. Left panel headed "Legal and other considerations" (dark navy banner): four stacked icon-led sub-blocks, each a gray sub-header with a left-aligned line icon and bulleted explanatory text; bottom-left small source footnote. Right panel headed "Future growth trajectory" (dark navy banner): a vertical timeline spine of 6 gradient-colored ellipses labeled 2025-2030, each paired with a circular icon medallion, with alternating left/right speech-bubble-style callout boxes color-matched to each ellipse describing that year''s initiatives.'
+  reading_flow: 'Title first, then left panel top-to-bottom through the four compliance sub-blocks, then right panel top-to-bottom along the 2025-2030 timeline, reading each alternating callout as it appears.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#123B5E to #A9C6E3 navy-to-light-blue gradient (timeline ellipses and callout boxes, encoding time progression)'
+    - '#808080 mid-gray (sub-header bands, left panel)'
+    - '#1B6B85 dark teal (panel header banners)'
+  fonts: 'Bold sans-serif panel/sub-headers and bolded key terms within bullets; regular sans-serif for bullet body text.'
+  spacing_rhythm: 'Left panel: four evenly stacked icon-plus-text blocks. Right panel: evenly spaced vertical timeline nodes with alternating left/right callout offsets creating a zig-zag rhythm.'
+  icon_style: 'Left panel: flat, multi-color line icons with white/transparent backgrounds (document with checkmark, approval seal, legal-act document, eco hand). Right panel: icons set inside filled circular medallions (hand with coin, growth chart, globe), each medallion color-matched to its timeline node.'
+  chart_treatments: 'None - all content is bulleted text plus a vertical timeline diagram; no charts.'
+candidate_block_schemas:
+  - 'Icon + gray sub-header + bullet list compliance block, repeated 4x on the left.'
+  - 'Vertical gradient-colored timeline with alternating left/right speech-bubble content callouts, repeated 6x for years 2025-2030.'
+family_hints:
+  - 'Gray sub-header band matches the same device used in p10 - a recurring "labeled sub-block" pattern across the back half of the deck.'
+  - 'Dark teal/navy panel-header banner plus dashed vertical divider between two columns is the same two-panel template as p10.'
+  - 'Color-gradient-as-time-progression encoding (dark near-term to light long-term) is a distinctive, deck-specific device worth tracking as a family signal.'
+quality_flags: []

@@ -1,0 +1,56 @@
+observation_id: obs.marketing-p-g-peakathon.p007
+source_id: src.marketing-p-g-peakathon
+page: 7
+slide_archetype: section-divider
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Section divider slide clearly labeled ''Appendix'' with minimal content. Sparse design indicating transition to backup/reference material. Render-verified 2026-07-26 by sonnet-pass2 extraction against the boundary rule: the render shows a bare word, thin underline, decorative paperclip icon, and corner logo only, no backup tables/data of its own, confirming section-divider is correct (not appendix).'
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26 boundary rule: a bare APPENDIX/ANNEXURE card carries no backup material and is structurally a divider. See docs/slide-archetype-taxonomy.md.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Divider label'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: center-left-band
+    section_purpose: 'States the deck-section name (''Appendix'') as a bare divider label with no argument or backup content of its own.'
+    expected_content_type: 'single word/phrase, regular weight'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A decorative outline paperclip icon overlaps the underline rule to the right of the text; purely thematic, not a data element.'
+      - 'A faint diagonal ''Crack Tank'' watermark crosses the canvas; this is a raster artifact baked into the source render, never a design signal.'
+  - section_id: sec-logo-strip
+    section_name: 'Competition logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: section-divider
+    relative_position: bottom-right
+    section_purpose: 'Anchors the divider to the competition brand, consistent with the deck-wide chrome.'
+    expected_content_type: 'single small logo'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Only the PEAKathon wordmark appears here (no P&G/Herbal Essences logos), unlike the tri-logo header used on content slides.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'sparse near-empty canvas; left-third holds a single-word title with a thin full-width horizontal underline; a decorative paperclip icon overlaps the underline right-of-center; PEAKathon logo sits in the bottom-right corner'
+  reading_flow: 'single glance, no directional flow'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#ffffff white (background)'
+    - '#14284f navy (title text, underline)'
+    - '#f2b90c gold (logo accent)'
+  fonts: 'sans-serif; large regular-weight navy title, notably lighter weight than the bold condensed titles used on content slides'
+  spacing_rhythm: 'extreme negative space, single left-aligned text block'
+  icon_style: 'single outline paperclip icon as a thematic accent'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'bare-divider-title: single word/phrase left-aligned with a full-width thin underline rule and no other body content'
+family_hints:
+  - 'identical sparse layout (title + underline + corner logo) reused on the deck''s closing ''Thank You!'' slide, suggesting a shared divider/closer master'
+  - 'lighter-weight title typography contrasts with the bold condensed titles used on content slides, marking this as deck-chrome rather than argument content'
+quality_flags: []

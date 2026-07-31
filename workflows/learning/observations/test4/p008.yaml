@@ -1,0 +1,114 @@
+observation_id: obs.test4.p008
+source_id: src.test4
+page: 8
+slide_archetype: financial-projection
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: appendix
+  rationale: "Dense financial tables showing campaign cost breakdown (TVC channels: Rs 6,44,76,000), offline activation costs, ROI calculations (3.93 for TV, multi-city playcenter deployment), and revenue projections; signals financial projections and unit economics"
+sections:
+  - section_id: sec-financials-banner
+    section_name: '"Financials" section banner'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: top-center
+    section_purpose: Labels the slide's topic as a short section heading
+    expected_content_type: "short bold word on a yellow rounded banner"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-tvc-cost-table
+    section_name: TVC campaign cost breakdown
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: top-left
+    section_purpose: Itemizes the TV media cost build-up by channel
+    expected_content_type: "5-row x 5-column cost table with a bold grand-total row"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-playcenter-cost-table
+    section_name: Offline playcenter setup cost
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: "mid-left / bottom-left"
+    section_purpose: Itemizes the offline activation setup cost and scales it across pilot cities
+    expected_content_type: "2 stacked small cost tables (line-item cost + per-city rollup)"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-tvc-returns-table
+    section_name: TVC campaign returns
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: top-right
+    section_purpose: Projects reach, conversion funnel, and ROI from the TV campaign
+    expected_content_type: "11-row funnel table with bold highlighted revenue/ROI rows"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-playcenter-returns-table
+    section_name: Playcenter activation returns
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: bottom-right
+    section_purpose: Projects footfall-to-revenue conversion from the offline activation
+    expected_content_type: "7-row funnel table with a bold highlighted revenue row"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-sample-size-tag
+    section_name: Sample size label badge
+    section_archetype: annotation-layer
+    parent_slide_archetype: financial-projection
+    relative_position: top-left corner
+    section_purpose: Small cross-reference tag, likely linking back to the research sample sizes on p3
+    expected_content_type: "single small navy badge, 2-word label"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+  - section_id: sec-footer-branding
+    section_name: Deck footer lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: financial-projection
+    relative_position: bottom-strip
+    section_purpose: Persistent deck branding
+    expected_content_type: "WIRED + Power-of-1 logo lockup on an orange bar"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "2x2 grid of financial tables (TVC cost top-left, TVC returns top-right, playcenter cost bottom-left, playcenter returns bottom-right); small 'Sample Size' tag top-left corner; 'Financials' banner top-center; orange footer strip"
+  reading_flow: "top-left to top-right, then bottom-left to bottom-right (Z-pattern across the 2x2 table grid)"
+  density: dense
+
+token_readings:
+  dominant_colors:
+    - "#16357A navy table headers"
+    - "#DCE6FA / #FFFFFF zebra-striped rows"
+    - "#FFC220 yellow banner"
+    - "#F2662A orange footer strip"
+  font_tendencies: "Bold navy header-row text; bold highlighted total/ROI rows; regular body figures; tabular numerals throughout"
+  spacing_rhythm: "Tables fill nearly the full width with minimal margin — the most text/number-dense slide observed in this batch"
+  icon_style: "None besides the footer logos"
+  chart_treatments: "Pure tabular financials, no charts; highlight rows use a full-navy fill with bold white text for totals/ROI, consistent with the total-bar pattern on p5"
+
+candidate_block_schemas:
+  - "2x2 grid of bordered/zebra-striped financial tables with bold highlighted total rows"
+  - "Small corner reference-tag badge"
+
+family_hints:
+  - "Reuses the navy-header/zebra-table + bold highlight-row token seen on pp3 and 5 — confirms a shared 'financial evidence table' block across the deck"
+  - "Pure backup/annexure treatment: no imagery, no icons beyond logos — visually the driest slide sampled"
+
+quality_flags:
+  - "dense-table-heavy"

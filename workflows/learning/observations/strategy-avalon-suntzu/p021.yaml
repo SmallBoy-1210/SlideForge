@@ -1,0 +1,58 @@
+observation_id: obs.strategy-avalon-suntzu.p021
+source_id: src.strategy-avalon-suntzu
+page: 21
+slide_archetype: appendix
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: process
+  rationale: 'Verified against render. Re-classified from pass-1''s process: the title banner explicitly reads "APPENDIX D: Regulatory Compliances of Medical Devices Manufacturing in India" - pass-1''s rationale never mentioned this label and classified purely on the diagram''s mechanism content, missing the corpus''s own established convention (this deck''s p018-020 are Appendix A/B/C in the identical red-banner-plus-Avalon-logo register). This is the fourth consecutive appendix page. Kept process as secondary since the diagram itself genuinely is a regulatory decision/process flow (device classification -> SUGAM application -> scrutiny -> license), which is what pass-1 correctly read.'
+  escalation_reason: 'pass1-content-mismatch-corrected: pass-1 ignored the visible "APPENDIX D" title text/banner in favor of content-type inference; flagging so the orchestrator can check whether other pages in this run show the same title-banner-blindness pattern.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix D title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Label the slide as backup regulatory-process detail.'
+    expected_content_type: 'bold white title on full-width red banner, "APPENDIX D: Regulatory Compliances of Medical Devices Manufacturing in India", Avalon Consulting logo top-right'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-regulatory-tree
+    section_name: 'Device-classification-to-license decision tree'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: 'center, full body'
+    section_purpose: 'Decompose the regulatory path to manufacture medical devices in India, branching by risk class (A-D) down through application, scrutiny, and licensing steps to a License endpoint.'
+    expected_content_type: 'root rect ("To Manufacture...") branching into 4 risk-class rects (Class A-D), converging into a shared SUGAM application bar, forking into State vs Central Licensing Authority scrutiny bars, then branching again into per-class Technical Review / License leaf boxes, all connected by orthogonal elbow connector lines'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.issue-tree.001
+    section_specific_rules:
+      - 'Genuine blk.issue-tree.001 match: one root node, branch_count=4 first-level children (Class A-D), elbow/orthogonal connectors throughout - though this diagram extends 3-4 levels deep (root -> class -> application -> scrutiny -> review/license) versus the block''s "cap at one sub-branch level" guidance, so it stretches the block''s recommended depth even as it matches its core anatomy.'
+      - 'Root-to-branch relationship is regulatory/procedural rather than causal (not a true root-cause diagnosis tree), but the visual grammar (root, branches, elbow connectors, converging/diverging paths) is identical to the deck''s other issue-tree occurrences.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: full-width red title banner with logo at right. Center/body: single vertically-organized branching tree - one root bar, 4 class branches, a shared application bar, a 2-way scrutiny fork, and per-branch review/license leaf boxes at the bottom.'
+  reading_flow: 'Title, then top-to-bottom through the tree: root, class branches, application, scrutiny, and finally the license/review leaves.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#C0272D (red title banner)'
+    - '#1A2F5C (dark navy, root and Class A-D rects)'
+    - '#1F6FB2 (mid blue, SUGAM application bar)'
+    - '#8FC1E8 (light blue, scrutiny bars and License leaf boxes)'
+    - '#595959 (grey, Technical Review/Onsite Audit leaf boxes)'
+  font_tendencies: 'Bold white sans-serif throughout every tree node - no serif or color-text variation, consistent with a formal regulatory-flow diagram.'
+  spacing_rhythm: 'Even vertical tier spacing between the 5 levels of the tree; thin grey elbow connectors with small round joint dots at branch/merge points; node width narrows from root (full-width) to leaf boxes (quarter-width).'
+  icon_style: 'None - text-in-shape nodes only.'
+  chart_treatments: 'No charts - a pure hierarchical flow/tree diagram.'
+candidate_block_schemas: []
+family_hints:
+  - 'Fourth consecutive appendix page but the first to abandon the flat-table/chart register of A-C in favor of a diagram - shows the appendix set is organized by topic (financials, market data, process, regulation) rather than by a single fixed template.'
+  - 'Tonal gradient from dark navy (root) to light blue (leaves) mirrors the "darker = higher in hierarchy" convention seen in other tree/hierarchy content in this deck, worth checking against the three issue-tree occurrences already found on p001-p016.'
+quality_flags:
+  - pass1-content-mismatch-corrected

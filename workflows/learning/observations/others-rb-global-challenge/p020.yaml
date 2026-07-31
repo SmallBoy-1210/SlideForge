@@ -1,0 +1,69 @@
+observation_id: obs.others-rb-global-challenge.p020
+source_id: src.others-rb-global-challenge
+page: 20
+slide_archetype: appendix
+classification:
+  primary: appendix
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1: ''APPENDIX - III'' banner over dense digital-marketing-spend workings is genuine backup detail, matching appendix per the divider-vs-appendix ruling.'
+sections:
+- section_id: sec-title
+  section_name: 'Appendix banner and topic subheading'
+  section_archetype: slide-title
+  parent_slide_archetype: appendix
+  relative_position: top-band
+  section_purpose: 'Marks the page as backup material (Appendix III) and names the specific topic (digital marketing spend) covered below.'
+  expected_content_type: 'banner label + secondary topic subheading'
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged the ''DIGITAL MARKETING SPEND'' subheading key-message-banner; it is a plain topic label naming the table below, not a claim sentence -- folded into this title zone as a second tier, per defect (c), consistent with p018/p019.'
+  - 'Same two-tier header chrome as p018/p019: full-width gradient ''APPENDIX - III'' banner + centered bold pink topic subheading.'
+- section_id: sec-digital-spend-table
+  section_name: 'Digital marketing spend workings table'
+  section_archetype: evidence-block
+  parent_slide_archetype: appendix
+  relative_position: center-left-two-thirds
+  section_purpose: 'Works out the digital advertising cost build-up (addressable population, impressions, CTR, CPC, total costs) per platform (Facebook, YouTube, Instagram) to a total digital advertising cost.'
+  expected_content_type: '4-column x 13-row data table (metric rows x platform columns)'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this chart-zone; it is a plain workings table with no axes or plotted marks -- reclassified evidence-block per defect (d).'
+  - 'Magenta header row and left label column, alternating light-pink row banding, bold final ''Total Cost for Digital Advertising'' row -- identical visual convention to p018/p019''s financial tables.'
+- section_id: sec-other-spend-notes
+  section_name: 'Non-digital spend allocation notes'
+  section_archetype: insight-card
+  parent_slide_archetype: appendix
+  relative_position: right-third
+  section_purpose: 'States how the remaining marketing budget (non-digital) splits between TV advertising and other channels, contextualizing the digital-spend table to its left.'
+  expected_content_type: '2-paragraph dashed card, each with a bolded lead-in and one embedded percentage'
+  visual_priority: 3
+  linked_block_schema_ids: ['blk.insight-card.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged this annotation-layer; there are no pointer lines or callout marks tied to the table or any image here, just a self-contained dashed-border card with bold lead-ins (''Spends in TV Ads'', ''Others'') -- reclassified insight-card per a defect analogous to (c)/(d) (label did not match the visual signal), consistent with the same dashed-card device on p016/p019.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: two-tier appendix banner + subheading | center-left: digital-spend workings table | right: dashed non-digital-spend insight card'
+  reading_flow: 'top-to-bottom banner then table, side card read as contextual supplement'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#C2136E (banner, table header row)', '#4B2A6E (purple banner)', '#F3D9EB (light-pink alternating row fill)', '#1F1F1F (body text)', '#FFFFFF (background)']
+  fonts: 'sans-serif throughout; bold white table headers and bold subtotal row, regular weight data rows and card prose'
+  spacing_rhythm: 'very dense table with 13 metric rows, single dashed card as the only visual break on the page'
+  icon_style: 'none'
+  chart_treatment: 'none -- table and prose only'
+  logo_treatment: 'rb swoosh logo top-right; Global Challenge 2020 footer lockup bottom-right, consistent with the rest of the deck'
+candidate_block_schemas: []
+family_hints:
+- 'Third and final appendix page confirms the deck-wide appendix template: two-tier banner + dense magenta/pink workings table + dashed insight-card side note.'
+- 'blk.insight-card.001''s dashed-emphasis variant now appears 4 times in this single deck (p016, p019 x2, p020) -- the strongest within-deck recurrence of any block observed in this batch.'
+quality_flags:
+- high-density

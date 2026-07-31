@@ -1,0 +1,68 @@
+observation_id: 'obs.strategy-mmt-young-turks.p007'
+source_id: 'src.strategy-mmt-young-turks'
+page: 7
+slide_archetype: 'ui-wireframe'
+classification:
+  confidence: 0.85
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'appendix'
+  rationale: 'Reclassified from pass-1''s appendix to ui-wireframe (secondary: appendix). Pass-1 read only the "APPENDIX - WIREFRAMES" banner text; the render shows genuine ui-wireframe evidence per the canonical 2026-07-26 ruling: 3 real device-frame phone mockups (MakeMyTrip search results, "Offer your fare" negotiation screen, property listing with an offer counter) each carrying actual in-app UI content, with red leader-line callouts pointing at specific on-screen elements (the Gold Badge icon, the fare-input field, the offer-price counter) and feature names ("Badge Recognition Feature", "In-app Negotiation Feature") attached to the screens rather than to arguments. This is not a blank placeholder heading — it is exactly the "actual device frames or annotated screens" evidence the archetype requires. Retained appendix as secondary because the slide is structurally positioned as backup material in the deck''s appendix section, not because the archetype itself is in doubt.'
+sections:
+  - section_id: 'sec-appendix-label'
+    section_name: 'Appendix wireframes banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Label this and the following page as backup wireframe detail'
+    expected_content_type: 'centered bold white text "APPENDIX - WIREFRAMES" on a solid red band'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-badge-recognition-mockup'
+    section_name: 'Badge Recognition feature mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'left half'
+    section_purpose: 'Show exactly where and how the recommended badge-recognition feature would appear in the live app'
+    expected_content_type: 'single black phone-frame screenshot of a MakeMyTrip search-results screen, with a red-boxed gold badge icon on a listing and a leader line to a callout: "The property is accredited with a Gold Badge & shown at the top"'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+  - section_id: 'sec-inapp-negotiation-mockup'
+    section_name: 'In-app Negotiation feature mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'ui-wireframe'
+    relative_position: 'right half (2 phone frames side by side)'
+    section_purpose: 'Show exactly how the recommended in-app negotiation feature would work across two connected screens'
+    expected_content_type: '2 black phone-frame screenshots: a "Offer your fare" modal with a highlighted Rs. input field and numeric keypad, and a property-listing screen with a highlighted offer-price counter (-100/+100); each with a red-boxed callout and leader line ("Enter your fare at which you want to negotiate", "The offer which we would like to finally place before the seller")'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Callout lines always originate from a specific on-screen element and terminate in a short instructional sentence, matching blk.product-mockup-flow.001''s pointer-line callout variant.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: red "APPENDIX - WIREFRAMES" banner | left half: single annotated phone mockup (Badge Recognition Feature) | right half: two annotated phone mockups side by side (In-app Negotiation Feature), separated from the left half by a vertical dashed red divider'
+  reading_flow: 'top banner -> left mockup with its callout -> right pair of mockups left-to-right, each with its callout'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C41E24', name: 'deep red', usage: 'top banner background, callout box borders, leader lines, vertical divider' }
+    - { hex: '#000000', name: 'black', usage: 'phone device frames, callout text' }
+    - { hex: '#7C4DFF', name: 'purple-blue', usage: 'in-app UI accent buttons (MakeMyTrip brand chrome inside the screenshots)' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'canvas background, in-app UI backgrounds' }
+  typography:
+    family: 'sans-serif for slide labels/callouts; native app UI typography (also sans-serif) inside the screenshots'
+    weight_contrast: 'moderate — bold feature-name headings and callout text vs. the screenshots'' own native UI type weights'
+  spacing_rhythm: 'generous whitespace around each phone frame; callout boxes placed close to their target screen with short leader lines'
+  icon_style: 'no illustrative icons — content is real app UI chrome (buttons, star ratings, badges, keypad) captured as screenshots inside device frames'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'annotated phone-mockup card: black device frame + real in-app screenshot + 1 red-boxed callout with a leader line to a specific UI element, labeled by feature name above'
+family_hints:
+  - 'first genuine device-frame wireframe evidence in this batch — corroborates blk.product-mockup-flow.001''s pointer-line callout variant with a second, unrelated source deck'
+  - 'red callout-box-with-leader-line styling matches this deck''s red/salmon chrome, distinct from the black-frame/red-or-blue-leader-line style seen in finance-sud-life''s wireframe slides'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

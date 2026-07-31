@@ -1,0 +1,79 @@
+observation_id: 'obs.others-rb-global-challenge.p008'
+source_id: 'src.others-rb-global-challenge'
+page: 8
+slide_archetype: 'process'
+classification:
+  confidence: 0.85
+  classified_by: 'sonnet-pass2'
+  rationale: 'Reclassified from pass-1''s implementation (0.92). The header (''DETTOL ProtecDoor - How it Works''), an annotated exploded-view product render with leader-line callouts explaining mechanism, materials, mounting method, and refill logic, matches process (''explains a mechanism ... not a plan'') exactly. There are no phases, owners, timelines, or workstreams anywhere on the slide, which rules out implementation — that archetype was likely inferred from the earlier implementation-style ''framework-diagram-zone'' coarse label rather than the actual mechanism-explanation content. flag: pass1-content-mismatch-corrected.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: Dettol ProtecDoor - How it Works'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic (mechanism explanation for the named product) without a claim sentence.'
+    expected_content_type: 'topic label, bold white on gradient bar'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-product-diagram'
+    section_name: 'Annotated product mechanism render'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'process'
+    relative_position: 'center (full-width, multiple render fragments)'
+    section_purpose: 'Shows the product mounted in its real context (door handle) plus isolated close-ups of its dispenser mechanism and refill bottle, as the subject the callouts explain.'
+    expected_content_type: '1 primary door-handle-mounted assembly render + 2 isolated dispenser/mechanism close-up renders + 1 standalone bottle render'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Multiple render fragments (not a single device frame) function together as one zone the callouts point into — matches blk.product-mockup-flow.001''s ''1-4 device frames'' + pointer-line callout anatomy, extended again (as on p007) to a physical product rather than a UI screen.'
+  - section_id: 'sec-callout-annotations'
+    section_name: 'Mechanism explanation callouts'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'process'
+    relative_position: 'surrounding the product diagram (top-left, center, right, bottom)'
+    section_purpose: 'Explains each functional detail of the product (dispense mechanism, ergonomic design, mounting method, refill logic, scalability rationale) via labeled callouts tied to specific parts of the render.'
+    expected_content_type: '7 short text callouts (mixed bold-phrase + regular sentence), connected to the product render by magenta pointer lines and blue directional arrows; 2 italic state labels (''Open Door'', ''Idle Hand'')'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Pointer-line callout style (per taxonomy''s product-mockup-flow variant note) is used here rather than proximity-based placement — every callout connects to its render fragment via an explicit magenta line or blue arrow, never by adjacency alone.'
+      - 'Two italic labels (''Open Door'', ''Idle Hand'') function as state/condition captions rather than feature callouts — a distinct sub-type worth noting but not a separate zone.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, identical position and content to p002-p007.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | center: door-handle-mounted product assembly (flanked by an isolated dispenser close-up top-left, a bottle render top-right, and a mechanism close-up mid-left) | surrounding text: 7 pointer-line callouts + 2 italic state labels | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title states the topic; eye is drawn to the central door-handle assembly first (largest render), then follows magenta pointer lines and blue arrows outward to each callout in a roughly clockwise sweep (push-dispense mechanism top-left, refill/capacity top-right, scalability rationale right, adhesive-mounting bottom-center, sanitizer-fill bottom-left, ergonomic-design mid-left).'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start, pointer-line callouts)' }
+    - { hex: '#4B2D72', name: 'deep purple (title-bar gradient end)' }
+    - { hex: '#5B9BD5', name: 'steel-blue (directional arrow accents)' }
+    - { hex: '#4E9A51', name: 'Dettol green (product accent color across all renders)' }
+    - { hex: '#3B4652', name: 'dark slate (footer rule)' }
+  font_tendencies: 'Bold sans all-caps for the title bar; regular sans for callout body text with bold phrase-level emphasis (''PUSH and DISPENSE'', ''Ergonomic Design'', ''No need for tank separation'', ''Simple mechanism'', ''eliminate sideward movement''); italic sans for the two state labels — same system as prior pages, italic reserved for state/condition captions.'
+  spacing_rhythm: 'Radial/annotated-diagram layout rather than a grid — callouts distributed around a central render and connected by lines, a distinct spacing logic from every prior page in this deck.'
+  icon_style: 'No standalone icon glyphs; blue arrows function as directional pointers (mounting direction, adhesive-application direction) rather than denotative icons.'
+  chart_treatments: 'None — no charts; this is an annotated product illustration.'
+candidate_block_schemas: []
+family_hints:
+  - 'Second consecutive page (after p007) using photorealistic 3D product renders instead of the flat iconography/illustration style of p001-p006 — this deck shifts visual register once it reaches the solution/mechanism pages, worth tracking for family clustering (evidence-and-argument pages vs. product-reveal pages may be two sub-families within one deck).'
+  - 'Confirms blk.product-mockup-flow.001''s pointer-line callout variant extends cleanly to physical-product exploded diagrams, now with 2 occurrences in this single deck (p007, p008).'
+quality_flags: []

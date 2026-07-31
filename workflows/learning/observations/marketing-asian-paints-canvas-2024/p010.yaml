@@ -1,0 +1,72 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p010
+source_id: src.marketing-asian-paints-canvas-2024
+page: 10
+slide_archetype: process
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render review. Explains the mechanism of the VR-tools concept as two
+    parallel chevron sequences: an online journey (Need Generation -> Info Search -> ''At Home
+    VR'' Selection -> Scheduling Slots) and an offline journey (rep visit -> VR experience ->
+    negotiation -> order). Pure input-to-output step logic with no owners, phasing dates, or
+    plan structure, so process fits better than implementation.'
+sections:
+  - section_id: sec-idea-title
+    section_name: 'Idea name banner (continuation)'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'Marks this slide as the mechanism continuation of the Idea 1 pitch on the prior page.'
+    expected_content_type: 'short bold-italic title phrase with ''(Contd...)'' suffix'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical red-orange banner treatment to p009, with ''(Contd...)'' appended.'
+  - section_id: sec-online-journey
+    section_name: 'Online customer journey chevron'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: upper-half
+    section_purpose: 'Shows the sequential digital touchpoints a customer moves through to book the VR experience.'
+    expected_content_type: '4 chevron-labeled phases, each with an icon/screenshot image and an orange caption box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A vertical purple ''ONLINE JOURNEY'' label anchors the row on the left like a swimlane tag.'
+      - 'Purple chevron bar carries the 4 stage names; this row and sec-offline-journey share the same repeated 2-lane pattern.'
+  - section_id: sec-offline-journey
+    section_name: 'Offline execution journey strip'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: lower-half
+    section_purpose: 'Shows the in-person steps that follow the online booking, ending in a completed sale.'
+    expected_content_type: '4 photo panels with captions, connected by red arrow connectors'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A vertical purple ''OFFLINE JOURNEY'' label anchors the row, mirroring sec-online-journey.'
+      - 'Introduced by a thin red ''WHAT NEXT IN OFFLINE?'' divider banner; uses photoreal images instead of the online row''s screenshots/icons.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; upper-half: online journey chevron with vertical lane label; divider banner; lower-half: offline journey photo strip with vertical lane label'
+  reading_flow: 'top-to-bottom between the two lanes, left-to-right within each lane'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#EE3A21 (title banner / offline divider red)'
+    - '#5B1F8C (purple chevron and lane labels)'
+    - '#F9C265 (online-stage caption boxes)'
+    - '#F0605A (offline-stage caption boxes)'
+  fonts: 'sans-serif throughout; bold uppercase for lane labels and chevron text, regular weight for captions'
+  spacing_rhythm: 'even 4-across grid in both lanes; consistent gutter width between steps'
+  icon_style: 'flat app-screenshot mockups and line icons (magnifier, calendar, checkmark) in the online lane; photoreal images in the offline lane'
+  chart_treatments: 'not applicable — no charts on this page'
+candidate_block_schemas:
+  - 'lane-labeled phase chevron: vertical journey-name tag + horizontal 4-stage chevron with icon/caption per stage, repeated for online and offline lanes'
+family_hints:
+  - 'Vertical purple lane-label tag paired with a horizontal chevron is reused across ''Contd'' process slides in this deck'
+  - 'Red arrow connectors (rather than chevrons) used specifically for photo-based sequences'
+quality_flags: []

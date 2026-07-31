@@ -1,0 +1,193 @@
+observation_id: obs.finance-hul-finace-finals-2024-watermarked.p010
+source_id: src.finance-hul-finace-finals-2024-watermarked
+page: 10
+slide_archetype: financial-waterfall
+classification:
+  confidence: 0.6
+  classified_by: sonnet-pass2
+  secondary_archetype: candidate:deal-structuring
+  rationale: Left column shows a valuation bridge (three chained multiples in a circle
+    diagram, an EV/Revenue table, and a DCF table that rolls FCFF/PV into Terminal
+    Value -> Enterprise Value -> Equity Value) which is the genuine "bridge from one
+    value to another" signal for financial-waterfall. But there is no rendered waterfall
+    or bar chart anywhere on the slide - the entire bridge is presented as tables
+    and a chevron-circle diagram, not chart bars, so the archetype's usual visual
+    signal is absent. The right column (staggered 4-year cash payout schedule, commission-accrual
+    structure and rationale) is deal-mechanics/execution content, not a value bridge
+    at all, making this a genuine two-purpose hybrid rather than a clean financial-waterfall
+    slide. Re-scored down from pass-1's 0.70 after full-render review; pass-1's rationale
+    ("bridge to enterprise value and deal terms") was directionally right but understated
+    the hybrid split and the missing chart signal.
+  escalation_reason: 'Confidence below 0.70 and true hybrid: valuation-bridge content
+    (financial-waterfall, tabular not charted) plus deal-structuring content (cash
+    schedule, commission mechanics) that fits no existing archetype well. Proposing
+    candidate:deal-structuring for an M&A deal-terms/consideration-structure slide
+    type. Needs orchestrator decision: fold into financial-waterfall, split the record
+    as a hybrid, or promote the candidate.'
+sections:
+- section_id: sec-title
+  section_name: Deal composition title
+  section_archetype: key-message-banner
+  parent_slide_archetype: financial-waterfall
+  relative_position: top-band
+  section_purpose: Name the slide's subject as the deal composition, calling out cash
+    settlement plus a turnover-linked incentive as the core structure.
+  expected_content_type: two-tone bold headline
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-valuation-multiples
+  section_name: Relative valuation multiples diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: financial-waterfall
+  relative_position: left column, upper-third
+  section_purpose: Show the sequential multiples-based relative valuation approach
+    (Revenue, EBITDA, PAT) as a chained diagram.
+  expected_content_type: three chevron-linked circles, each with a multiple label
+    and value
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Circles are connected by chevron-shaped notches implying left-to-right progression
+    from Revenue to EBITDA to PAT multiple.
+- section_id: sec-ev-revenue-table
+  section_name: EV / Revenue multiple table
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-waterfall
+  relative_position: left column, mid-third
+  section_purpose: Support the multiples approach with a concrete EV/Revenue calculation
+    and comparable-deal rationale.
+  expected_content_type: 'small table: Revenue, Multiple, Value, Rationale columns,
+    single data row'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-dcf-table
+  section_name: DCF valuation bridge table
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-waterfall
+  relative_position: left column, lower-third
+  section_purpose: 'Derive intrinsic equity value through a DCF bridge: FCFF and PV
+    by year, rolling into terminal value, enterprise value, and equity value after
+    a cash/debt adjustment.'
+  expected_content_type: 'two tables: FCFF/PV-by-year row pair with a Total column,
+    and a Last-year-assumptions row of Terminal Value/Enterprise Value/Cash-Debt Adj/Equity
+    Value'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - This table is the slide's actual valuation bridge/waterfall logic even though
+    it is rendered as tables rather than a bar chart.
+- section_id: sec-cash-structure-table
+  section_name: Cash deal structure table
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-waterfall
+  relative_position: right column, upper-third
+  section_purpose: Detail the staggered 4-year cash payout schedule for the deal.
+  expected_content_type: 'YoY table: Cash Payout (Rs Cr) and Cash Payout (%) rows
+    across FY25E-FY28E plus a Total column'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-cash-rationale-callout
+  section_name: Deal rationale callout boxes
+  section_archetype: supporting-rationale
+  parent_slide_archetype: financial-waterfall
+  relative_position: right column, paired beneath each right-column table
+  section_purpose: Explain the business rationale behind the cash-heavy and commission-based
+    deal terms.
+  expected_content_type: black-outlined rounded-rectangle box with a 2-bullet rationale
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Appears twice - once under the cash-structure table, once under the commission-structure
+    table - with the same visual treatment both times.
+- section_id: sec-commission-table
+  section_name: Commission deal structure table
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-waterfall
+  relative_position: right column, lower-third
+  section_purpose: Detail the commission-accrual structure tied to future turnover
+    targets.
+  expected_content_type: 'table: Revenue, Range, Actual Commission per fiscal year,
+    plus a merged Structure description cell spanning all rows'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-footnote
+  section_name: Discount-rate footnote
+  section_archetype: assumption-note
+  parent_slide_archetype: financial-waterfall
+  relative_position: bottom-strip, left-aligned
+  section_purpose: Disclose the discount rate assumption used in the PV/DCF calculation.
+  expected_content_type: single small gray note line
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'Top: title bar with gradient underline. Body split into two vertical
+    panels by a dashed divider line and a center blue chevron arrow icon. Left panel
+    headed "Valuation" (dark teal banner): (1) "Relative Valuation - Multiples approach"
+    gray sub-header with 3 chevron-linked circles, (2) EV/Revenue multiple mini-table
+    with rationale column, (3) "Intrinsic Valuation - DCF approach" gray sub-header
+    with an FCFF/PV-by-year table and a "Last year assumptions" sub-table. Right panel
+    headed "Deal Structure" (dark teal banner): (1) "Cash payment on staggered basis
+    across 4-years" gray sub-header with a Cash Deal Structure YoY table, followed
+    by a black-outlined rounded-rectangle rationale callout box; (2) "Commission accruals
+    on future turnover targets" gray sub-header with a Commission Deal Structure YoY
+    table, followed by a second black-outlined callout box. Bottom-left: small gray
+    discount-rate footnote.'
+  reading_flow: Title, then left panel top-to-bottom (multiples -> EV table -> DCF
+    table), then right panel top-to-bottom (cash schedule -> rationale -> commission
+    schedule -> rationale), following the chevron arrow marking the panel boundary.
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1B6B85 dark teal-blue (panel header banners, circle diagram)'
+  - '#808080 mid-gray (sub-header bands)'
+  - '#D9E6F2 light blue (alternating table row banding)'
+  - '#000000 black (callout box outlines)'
+  fonts: Bold sans-serif panel headers and sub-headers; regular sans-serif table body
+    text; bold used for table row labels and key figures.
+  spacing_rhythm: Two roughly equal-width columns separated by a dashed vertical rule;
+    each column stacked in gray-sub-header-plus-table blocks with consistent vertical
+    rhythm.
+  icon_style: Minimal - a single blue chevron arrow marks the panel transition; no
+    other iconography.
+  chart_treatments: 'One non-chart diagram: three overlapping chevron-tipped circles
+    encoding a sequence of valuation multiples (Revenue -> EBITDA -> PAT); all other
+    data is shown as tables, not charts.'
+candidate_block_schemas:
+- Three chevron-linked circles diagram naming a sequence of valuation multiples.
+- Gray sub-header band introducing a table or block (recurs across both panels).
+- Black-outlined rounded-rectangle bullet callout box paired beneath a table.
+- YoY structured deal table with a merged descriptive "Structure" column spanning
+  multiple fiscal-year rows.
+family_hints:
+- Gray sub-header band matches the same device used for compliance sub-sections in
+  p11 - a recurring "labeled sub-block" pattern.
+- Dark teal panel-header banner plus dashed vertical divider between two columns is
+  the same two-panel template as p11.
+- Black-outlined rounded-rectangle callout box is a new recurring shape not seen in
+  p1-p9; worth tracking for reuse elsewhere in the deck.
+quality_flags:
+- 'coherence-reviewed-accepted: legitimate financial-waterfall WITHOUT a chart-zone.
+  The bridge logic is fully present - chained valuation multiples, EV/Revenue, and
+  a DCF rolling FCFF/PV into Terminal Value -> Enterprise Value -> Equity Value -
+  but drawn as tables and a chevron-circle diagram rather than a plotted waterfall.
+  Orchestrator ruling 2026-07-30: the archetype is defined by the bridge argument,
+  not by the chart that usually carries it. Same precedent as finance-idfc-fame-2024
+  p009, where a Balanced Scorecard satisfies kpi-dashboard through a targets table
+  rather than big numerals.'
+- 'orchestrator-resolved-2026-07-30: escalation closed. Secondary deal-structuring
+  content (cash schedule, commission mechanics) recorded as candidate:deal-structuring
+  - single occurrence, held as a candidate, not promoted.'

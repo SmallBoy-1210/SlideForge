@@ -1,0 +1,232 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p010
+source_id: src.prod-analytics-winzoboss5-national
+page: 10
+slide_archetype: implementation
+classification:
+  confidence: 0.60
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: 'Full rebuild from render -- the previously stored p010.yaml record described brand-archetype/campaign-creative content (Playful Jester/Hero, DRS-Dhoni ad, content calendar) that does not appear anywhere on this page; that content is actually p011''s render. This is a whole-run one-page shift: true p010 content (Feature Roadmap phase-gates, an AARRR metrics funnel with KPI/guardrail definitions, and growth-equation unit economics) had no valid prior record. Rebuilt directly from the render, never from the old text. Classification is a genuine 3-way split: left column is an execution roadmap with phase gates (implementation), center column is a metrics/guardrail framework, and right column is unit-economics/LTV-CAC financial projection culminating in an explicit investability claim -- none of the three clearly dominates the canvas.'
+  escalation_reason: 'Three co-weighted purposes (implementation phase-gate roadmap / metrics-framework / financial-projection unit economics), each occupying roughly one-third of the canvas; confidence held at 0.60 pending orchestrator judgment on primary archetype, in addition to the page-shift correction itself needing review.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-part structure and highlight the current section (Roadmap).'
+    expected_content_type: '8 chevron segments, 1 highlighted'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-roadmap-title
+    section_name: 'Feature Roadmap topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'left-third (top)'
+    section_purpose: 'Name the topic of the phase-gate roadmap below.'
+    expected_content_type: 'header chip, short title'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-roadmap-road
+    section_name: 'Define-Build-Alpha-Beta-Launch phase gates'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'left-third (upper to bottom)'
+    section_purpose: 'Sequence 5 execution phases (Oct-Nov Define, Dec-Feb Build, March Alpha Testing, Apr-May Beta Testing, From June Launch & Operate) each with detailed workstream actions and a named gate-exit condition.'
+    expected_content_type: '5 stage stops on a winding road graphic, each icon + heading + multi-line detail block'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Second occurrence in this deck of the winding-road phase-row motif (first on p009''s Go-To-Market panel), strengthening it as a deck-level family trait rather than a one-off.']
+  - section_id: sec-metrics-title
+    section_name: 'Metrics for both features topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (top)'
+    section_purpose: 'Name the topic of the AARRR funnel and KPI/guardrail definitions below.'
+    expected_content_type: 'header chip, short title'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-aarrr-funnel
+    section_name: 'AARRR metrics funnel with formula callouts'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (upper-mid)'
+    section_purpose: 'Structure the measurement framework as a 5-stage AARRR funnel (Acquisition, Activation, Retention, Referral, Revenue), each paired with its specific formula.'
+    expected_content_type: '5-tier tapering funnel + 5 adjacent formula callouts'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.funnel-diagram.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Third corpus occurrence of blk.funnel-diagram.001 (after src.test2 p6 and this same deck''s p002 twin-funnel) -- strong corroborating evidence for a previously single-source block.']
+  - section_id: sec-platform-kpis
+    section_name: 'Platform-level KPI definitions'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (mid)'
+    section_purpose: 'Define platform-wide KPIs (DAU quality mix, community penetration, churn) as formulas.'
+    expected_content_type: '1 boxed set of 3 formula definitions'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-feature-kpis
+    section_name: 'Feature-level KPI definitions'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (mid-lower)'
+    section_purpose: 'Define feature-specific KPIs for Revamp Perception (FRS rate, progress conversion) and Community Gaming (warm-join efficiency, event fill).'
+    expected_content_type: '1 boxed set of 4 formula definitions, 2 sub-groups'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-northstar-metric
+    section_name: 'North Star Metric definition'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (lower)'
+    section_purpose: 'Define Weekly Verified Skill Acts (WVSA) as the roadmap''s North Star Metric.'
+    expected_content_type: '1 boxed formula/definition'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-guardrail-metric
+    section_name: 'Guardrail thresholds'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (bottom)'
+    section_purpose: 'Set explicit protective thresholds (latency, fairness, spend/safety, cohort protection) that must hold during rollout.'
+    expected_content_type: '1 boxed set of 4 threshold bullets'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Guardrail thresholds function as risk-prevention criteria -- matches risk-mitigation-box''s caveat-list variant.']
+  - section_id: sec-growth-title
+    section_name: 'Growth Equations topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (top)'
+    section_purpose: 'Name the topic of the unit-economics equations and charts below.'
+    expected_content_type: 'header chip, short title'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-growth-equations
+    section_name: 'Penetration / activation / revenue equations'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Decompose Tier-1 penetration uplift, activation, and revenue uplift into their constituent multiplicative factors.'
+    expected_content_type: '3 boxed equations'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-ltv-cac-chart
+    section_name: 'LTV vs CAC per user by scenario chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (upper-mid)'
+    section_purpose: 'Compare LTV and CAC per user across Conservative/Base/Upside scenarios with labeled ratios.'
+    expected_content_type: 'grouped bar chart, 3 scenarios x 2 series, ratio labels'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-breakeven-formulas
+    section_name: 'CAC / LTV / break-even CPA formulas'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (lower-mid)'
+    section_purpose: 'Define CAC/user, LTV/user, and break-even CPA formulas underlying the adjacent chart.'
+    expected_content_type: '1 boxed set of 3 formula definitions'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-breakeven-chart
+    section_name: 'Break-even CPA vs assumed CPA chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (lower-mid, right of formulas)'
+    section_purpose: 'Show break-even CPA vs. the assumed CPA across the 3 scenarios to argue investment headroom.'
+    expected_content_type: 'bar chart with marker overlay, 3 scenarios'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-investability-claim
+    section_name: 'Base case investability claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (bottom)'
+    section_purpose: 'Conclude that the base case is investable given a break-even CPA of Rs172 vs. an assumed CPA of Rs120, with upside delivering venture-scale economics.'
+    expected_content_type: '1 full-width claim bar'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Genuine claim sentence with a quantified so-what -- correctly kept on key-message-banner, unlike this page''s 3 zone-topic headers.']
+  - section_id: sec-footer-logo
+    section_name: 'Footer brand watermark'
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Persistent WinZo brand watermark in the footer.'
+    expected_content_type: '1 logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip. Three vertical columns: left (Feature Roadmap title + 5-stop winding-road phase gates), center (Metrics title + AARRR funnel + platform/feature KPI boxes + North Star + guardrail boxes), right (Growth Equations title + 3 equations + LTV/CAC chart + break-even formulas/chart + investability claim). Bottom-strip footer.'
+  reading_flow: 'top nav -> left column top-to-bottom (road) -> center column top-to-bottom (funnel then KPI boxes) -> right column top-to-bottom (equations then charts then claim) -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#F4511E to #FBB040 (orange-red gradient title chips)', '#4B2E83 (purple KPI box)', '#1E3A8A (navy KPI box)', '#F5A623 to #8B5E3C (orange-to-brown AARRR funnel gradient)', '#9D174D to #D0BFFF (pink-purple guardrail/breakeven boxes)', '#DC2626 (red investability claim banner)']
+  font_tendencies: 'Bold sans-serif for header chips, equation labels, and the investability claim; regular sans-serif for detailed phase/KPI body text set in dense small type.'
+  spacing_rhythm: 'Three-column tiling, left column following a vertical road spine, center and right columns stacked boxes with minimal gaps -- the densest text-per-area of the deck so far.'
+  icon_style: 'Circular duotone icons (notepad, laptop+chart, notepad+pencil, people, gear+clock) along the road, matching p009''s icon set; small star/zigzag icon for North Star Metric; small zigzag-down icon for GuardRail Metric.'
+  chart_treatments: 'One 5-tier funnel, one grouped bar chart (LTV vs CAC), one bar+marker chart (break-even vs assumed CPA) -- financial/metrics charts exclusively, no pie or line charts on this page.'
+candidate_block_schemas:
+  - 'Winding-road phase-gate diagram (5 stops, each with a named gate-exit condition) -- second deck occurrence of the p009 candidate, reinforcing it as a reusable block.'
+family_hints:
+  - 'Extremely dense formula-and-definition boxes (KPIs, guardrails, growth equations) distinguish this page as the deck''s most quantitatively rigorous, appendix-like content despite sitting in the main Roadmap section.'
+  - 'Investability claim banner at bottom-right is the only genuine key-message-banner on this page, contrasting with 3 topic-only zone headers -- reinforces the corpus-wide 3:1 topic-label-to-claim ratio.'
+quality_flags: ['pass1-content-mismatch-corrected', 'page-shift-corrected', 'hybrid-escalation']

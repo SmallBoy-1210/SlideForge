@@ -1,0 +1,109 @@
+observation_id: 'obs.prod-analytics-isb-analytics-strategy.p002'
+source_id: 'src.prod-analytics-isb-analytics-strategy'
+page: 2
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.72
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'diagnosis'
+  rationale: 'Hybrid slide: headline states ''The Data-Driven Future of Physician Engagement''. Top objective box clearly states the solution''s purpose. Three-column middle section presents Opportunities (bar chart), Strategic Strengths (icons and descriptions), and Problems (icons and descriptions) -- diagnosis elements. Bottom ''Solution Flow'' phase row presents the implementation approach. Primary archetype is solution-overview (introduces the big idea with supporting context); secondary is diagnosis (opportunity/problem frame). Re-verified against render p002.png -- content and hybrid classification both hold, no change; confidence sits at the 0.70 usable floor given the genuinely mixed solution/diagnosis signals.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Title banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide''s positioning statement as a full-width banner headline.'
+    expected_content_type: 'italic bold headline on a solid navy full-width band'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Full-width navy banner with white italic serif-ish text; this is a stylistic title treatment (topic/positioning label), not a complete so-what claim sentence, so slide-title fits better than key-message-banner.'
+  - section_id: 'sec-objective'
+    section_name: 'Objective statement'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'upper-band, full width'
+    section_purpose: 'Explains, in a full paragraph, what the solution aims to achieve and why (targeted engagement, long-term relationships, informed decisions).'
+    expected_content_type: 'single dashed-border paragraph of 2-3 sentences under an ''Objective'' label'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same discursive-prose-under-a-labeled-band pattern seen in deck A p002''s ''Overview of the Problem Statement'' -- both map to supporting-rationale rather than key-message-banner for the same reason (no single claim sentence).'
+  - section_id: 'sec-opportunities'
+    section_name: 'Opportunities bar chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-third, middle-band'
+    section_purpose: 'Quantifies which information channels physicians prefer, highlighting underused social-media channels as an opportunity.'
+    expected_content_type: 'horizontal bar chart, 5 categories with percentage labels, plus a 1-sentence takeaway below'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Two bars are highlighted with a red dashed outline as a lightweight annotation-layer callout; kept within this section rather than split out, since it is a minor 2-bar highlight tightly coupled to the chart, not a substantial independent annotation zone.'
+  - section_id: 'sec-strategic-strengths'
+    section_name: 'ProcDNA strategic strengths'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'center-third, middle-band'
+    section_purpose: 'Presents ProcDNA''s core capabilities as positive supporting attributes for the pitch.'
+    expected_content_type: 'icon + bold header + short paragraph, x4'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 4 (Commercial Analytics Expertise, Advanced Technology Solutions, Collaboration & Integration, Ecosystem). Shares an identical icon+header+paragraph visual block with sec-problems, but the two differ in section_archetype because their content purpose differs (attribute highlight vs. challenge list).'
+  - section_id: 'sec-problems'
+    section_name: 'Problems column'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-third, middle-band'
+    section_purpose: 'Names four unresolved challenges (data fragmentation, influence detection, KOL identification, compliance) that motivate the solution -- the diagnosis component of this hybrid slide.'
+    expected_content_type: 'icon + bold header + short paragraph, x4'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 4 (Data Fragmentation, Identifying Genuine Influence, Identifying KOLs, Compliance and Privacy). Uses the risk-mitigation-box mitigation-less challenge-list variant -- no paired mitigation column on this slide, mitigation is implied by the rest of the deck.'
+  - section_id: 'sec-solution-flow'
+    section_name: 'Solution flow phase row'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Sequences the solution''s execution approach across five stages from methodology to impact delivery.'
+    expected_content_type: 'stage label + short paragraph, 5 equal columns'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 5 (Methodology, Success Metrics, Referral Networks, Scalability, Delivering the Impact); each column has a light-blue header label followed by a paragraph, no chevron arrows here (contrast with deck A''s arrow chevrons).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: full-width navy title banner. Below it: full-width dashed ''Objective'' paragraph. Middle: three side-by-side dashed-bordered columns (Opportunities bar chart+takeaway | Strategic Strengths 4 cards | Problems 4 cards). Bottom-band: full-width ''Solution Flow'' row of 5 equal light-blue-headed columns.'
+  reading_flow: 'top banner, down to the objective paragraph, then left-to-right across the three middle columns (opportunities, strengths, problems), then down to the five-stage solution flow at the bottom.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'navy #17335C (title banner, sub-panel header labels)'
+    - 'light blue #CFE2F3 (solution-flow column headers)'
+    - 'sky blue #3E86D6 (bar-chart fill)'
+    - 'red #D32F2F (annotation-highlight dashed outline)'
+    - 'light gray #F2F2F2 (panel background fill)'
+  font_tendencies: 'bold italic serif-leaning display face for the navy title banner and sub-panel labels (''Objective'', ''Opportunities'', ''Problems''); plain sans-serif for body paragraphs and chart labels.'
+  spacing_rhythm: 'three-column middle grid with dashed dividers of near-equal width; consistent dashed-border framing echoes deck A''s convention but combined here with solid black outer panel borders.'
+  icon_style: 'colourful flat icons (magnifying glass, AI chip, handshake, globe for strengths; scattered squares, funnel, people, shield for problems) -- multi-color, more illustrative than deck A''s monochrome circular badges.'
+  chart_treatment: 'horizontal bar chart with percentage data labels and gridline ticks (0-80% in 10% steps); two bars highlighted with a red dashed outline as an annotation callout.'
+candidate_block_schemas:
+  - 'strengths/problems card: colour icon + bold header + paragraph, repeated x4 in a single column, reused for both positive-attribute and challenge-list content with only the surrounding label changing.'
+  - 'solution-flow column: light-blue header label + paragraph, repeated in equal-width columns, no chevron connector (contrast with deck A''s arrow-chevron phase rows).'
+  - 'full-width navy banner title: bold italic white text on a solid navy strip, spanning the entire canvas width.'
+family_hints:
+  - 'Full-width navy banner title with bold italic type is this deck''s header signature -- differs from deck A''s left-aligned plain-text title-plus-subtitle.'
+  - 'Dashed-border zoning combined with solid black outer panel borders is a distinct two-tier framing convention versus deck A''s dashed-only borders.'
+  - 'Multi-color illustrative icon set (vs. deck A''s monochrome circular badges) is a recurring palette choice worth confirming on later pages.'
+quality_flags:
+  - 'hybrid-slide'
+  - 'dense-information'

@@ -1,0 +1,123 @@
+observation_id: obs.strategy-sunpharma.p005
+source_id: src.strategy-sunpharma
+page: 5
+slide_archetype: solution-overview
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: names Bloom as the product, pitches 4 feature
+    pillars (Gamified Everyday Wellness, Bloom Index, Verified Wellness, Patient
+    Recovery Assistant, Care Navigator+SOS) at concept level, with a supporting product-mockup
+    zone of 4 annotated phone screens. The mockup is one supporting section, not
+    the slide''s primary argument, so this stays solution-overview rather than ui-wireframe
+    (which requires the interface itself to be the primary content) - no disagreement
+    with pass-1.'
+sections:
+- section_id: sec-title
+  section_name: 'Pillar 1 claim title'
+  section_archetype: key-message-banner
+  parent_slide_archetype: solution-overview
+  relative_position: 'top-band, full-width'
+  section_purpose: 'State the first solution pillar''s claim: Bloom builds trust-driven goodwill and salience.'
+  expected_content_type: '''S1'' kicker + one-sentence claim headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-gamified-wellness
+  section_name: 'Gamified Everyday Wellness feature list'
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: 'left-third'
+  section_purpose: 'Detail the gamified-wellness pillar''s concrete features.'
+  expected_content_type: 'italic tagline + 8 icon+bold-label+description rows, bottom 5 grouped in a dashed border'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Dashed-border subgroup (Family & friends mode through Social lite) marks an emphasis/secondary tier distinct from the solid-fill top rows, consistent with the corpus-wide dashed=emphasis convention on blk.insight-card.001.'
+- section_id: sec-bloom-index
+  section_name: 'Bloom Index concept highlight'
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: 'center, narrow column between the two feature lists'
+  section_purpose: 'Introduce the Bloom Index as the unifying scoring concept behind the app.'
+  expected_content_type: 'flower icon + header chip ''Bloom Index'' + 3 stacked explanatory boxes'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Only section on the slide with a decorative icon (stylised flower) as a standalone visual rather than a denotative list icon.'
+- section_id: sec-verified-wellness
+  section_name: 'Verified Wellness feature list'
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: 'center-right column'
+  section_purpose: 'Detail the verified-wellness pillar''s concrete features.'
+  expected_content_type: 'italic tagline + 8 icon+bold-label+description rows, bottom 5 grouped in a dashed border'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Same dashed-border emphasis-subgroup convention as sec-gamified-wellness (Medical Vault through eRx ingestion).'
+- section_id: sec-patient-recovery
+  section_name: 'Patient Recovery Assistant'
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: 'far-right column, upper'
+  section_purpose: 'Introduce the Bloom Index-integrated recovery-assistant feature set.'
+  expected_content_type: 'italic tagline + 3 bold-label/description row pairs (Adaptive Recovery Planning, Medication Adherence Support, Triage Navigation Scheduler)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-care-navigator
+  section_name: 'Care Navigator + SOS'
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: 'far-right column, lower'
+  section_purpose: 'Show the two-sided (people + provider network) care-navigation and emergency directory feature.'
+  expected_content_type: 'two dashed/solid badges joined by a plus sign (For People / For Provider Network) + 4 icon+bold-label+description rows'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'The ''For People'' + ''For Provider Network'' paired badge-plus-badge device is a novel 2-part connector, not a 2x2 matrix (only 2 cells) — blk.two-by-two-matrix.001 rejected as a match.'
+- section_id: sec-product-mockup
+  section_name: 'App screen-flow mockup'
+  section_archetype: product-mockup
+  parent_slide_archetype: solution-overview
+  relative_position: 'bottom-left, spanning under the two left feature-list columns'
+  section_purpose: 'Demonstrate the Bloom app''s wellness/family-dashboard/device-connection flow concretely.'
+  expected_content_type: '4 phone device frames in sequence with dark leader-line callouts pointing to specific UI elements'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.product-mockup-flow.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Real annotated screenshots (Bloom Score widget, Connect Devices list, Family Dashboard, Verify Your Bloom Index form) with pointer-line callouts — matches blk.product-mockup-flow.001''s pointer-line variant closely; this is genuine evidence, not a blank placeholder.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: claim title; upper-body: 4 pillar columns left-to-right (Gamified Everyday Wellness, Bloom Index, Verified Wellness | Patient Recovery Assistant, Care Navigator+SOS stacked on the far right); bottom-left: 4-phone product-mockup row with callouts'
+  reading_flow: 'title, then left-to-right across the pillar columns, then down to the phone mockup row'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#C1652C (header chip / accent orange)'
+  - '#FCE3D0 (light peach row fills)'
+  - '#1B2A4A (dark navy phone bezels and leader-line arrows)'
+  font_tendencies: 'bold sans-serif chip headers; italic sans-serif taglines; regular sans-serif body with bold lead-in labels'
+  spacing_rhythm: 'uniform icon+label row rhythm within each column; dashed-border subgroups for emphasis tiers; phone frames evenly spaced along the bottom row'
+  icon_style: 'dense set of small flat colored icons, one per list item (tracking, fire/streak, list, family, hand, nutrition bowl, wind, lock, checkmark, insurance, warning, prescription) — denser per-item icon use than earlier pages in this deck'
+  chart_treatments: 'none at slide level (a small donut appears only inside one phone screenshot, part of the mocked UI content, not a slide-level chart-zone)'
+family_hints:
+- 'terracotta/peach palette and header-chip convention continue from p001-p004'
+- 'dashed-border emphasis subgrouping within icon-label-list columns, corroborating the existing insight-card dashed=emphasis convention'
+- 'product-mockup-flow with pointer-line callouts, matching the corpus''s test9-style variant'
+quality_flags: []

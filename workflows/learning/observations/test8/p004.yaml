@@ -1,0 +1,103 @@
+observation_id: obs.test8.p004
+source_id: src.test8
+page: 4
+slide_archetype: implementation
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: competitive-landscape
+  rationale: Hybrid slide with primary purpose being implementation/execution. Left side shows Product & Pricing (3 flavours with weights, prices, dimensions) and Competitive Price Index. Right side displays Production & Distribution network (5 factories, 6 re-distribution centers across India with phase rollout shown as Phase 1/2/3 on map). Bottom shows Porter's Five Forces competitive analysis. Primary purpose is production/distribution execution strategy; secondary purpose is competitive positioning via Porter analysis. Visually verified.
+sections:
+  - section_id: sec-product-pricing-table
+    section_name: "Product & Pricing table"
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: left-third
+    section_purpose: "Specify the launch SKUs, flavours, and price/pack sizing for the new product."
+    expected_content_type: "3 flavour thumbnail images + a weight/price/dimensions data table"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-competitive-price-index
+    section_name: "Competitive Price Index bars"
+    section_archetype: chart-zone
+    parent_slide_archetype: implementation
+    relative_position: left-third
+    section_purpose: "Benchmark the proposed price-per-gram against competitor products."
+    expected_content_type: "horizontal bar row comparing CPI (Rs/g) across 5 branded products"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-porters-five-forces
+    section_name: "Porter's Five Forces analysis"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: "Assess competitive intensity/industry attractiveness backing the go/no-go rationale."
+    expected_content_type: "5 icon-labeled columns (Competition, Threat of New Entrants, Threat of Substitutes, Threat of Buyers, Power of Supplier), each with a directional-arrow rating icon and Low/Medium/High label"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-supply-chain-flow
+    section_name: "Raw-material to distribution node flow"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: right-two-thirds
+    section_purpose: "Show how raw-material sourcing states feed factories, which feed re-distribution centers, tagged by rollout phase."
+    expected_content_type: "labeled boxes (source states, factories F1-F5, redistribution centers D1-D6) connected by arrows, with Phase 1/2/3 tags"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-distribution-map
+    section_name: "India production & distribution map"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: right-two-thirds
+    section_purpose: "Ground the distribution network in concrete geography, showing factory/redistribution-center locations and market-tier shading."
+    expected_content_type: "color-coded India map with pin markers for factories/redistribution-centers, primary/secondary/tertiary market shading, and a market-tier legend"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-source-footnote
+    section_name: "Sources citation strip"
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: "Disclose the data sources backing the pricing/distribution figures."
+    expected_content_type: "small italic one-line citation list"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Two dashed-bordered panels side by side inside the light-blue outer frame: left panel
+    (~35% width) stacks Product & Pricing (table + CPI bars) over a separate Porter's Five
+    Forces panel; right panel (~65% width) holds a small supply-chain node-flow diagram in its
+    upper corner overlaid on a large India distribution map with legend. No unifying top-band
+    title is present - each panel carries its own header.
+  reading_flow: >-
+    Left panel establishes product/pricing facts first, then competitive price positioning,
+    then Porter's-forces context; right panel's map dominates by area and closes the argument
+    with concrete network geography and phased rollout.
+  density: dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#1B4F91 navy panel headers and table header rows"
+    - "#4CAF50 green / #D32F2F red directional rating icons"
+    - "#1A1A1A black body/map-legend text"
+  font_tendencies: "Sans-serif; bold caps panel headers; regular-weight table and map-legend text."
+  spacing_rhythm: "Dense, panel-bordered grid with minimal whitespace between sub-elements."
+  icon_style: "Circular up/right/down directional-arrow rating icons for Porter's forces; colored map pin markers by facility type."
+  chart_treatments: "Simple horizontal bar row for CPI comparison; India choropleth-style map for network/market-tier visualization."
+candidate_block_schemas:
+  - "flavour-price-table: thumbnail image + weight/price/size data grid, one row per SKU variant"
+  - "rating-icon-row: 5 icon-labeled force categories with a circular directional-arrow rating and text label, in a horizontal row"
+  - "network-node-flow: labeled boxes for source/factory/distribution-center connected by arrows, tagged with phase labels"
+  - "pin-marker-map: India outline map with colored, numbered/lettered pin markers grouped by category, plus a color-key legend"
+family_hints:
+  - "This page departs from p002/p003's dashed-zone infographic style by using solid dashed-bordered panels without an overarching title banner - each panel is self-labeled, a pattern to watch for in other dual-panel implementation/comparison slides."
+  - "Colored pin-marker map on an India outline recurs on p019 (distribution network) - likely a shared block schema across production/logistics slides."
+quality_flags: []

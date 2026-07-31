@@ -1,0 +1,129 @@
+observation_id: obs.strategy-natwest-2022.p004
+source_id: src.strategy-natwest-2022
+page: 4
+slide_archetype: comparison
+classification:
+  primary: comparison
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Reuses the ''CUSTOMER SEGMENT & PRODUCT PORTFOLIO''
+    title but the content is now explicitly comparative: an upper table maps each
+    of 7 segments (row, labeled with a purple chip) against Pain Points and Differentiated
+    Product Portfolio text columns, and a lower table re-scores the same 8 pain
+    points x 7 segments from p003 using green-check/red-cross marks instead of severity
+    numbers. Check/cross scoring is the taxonomy''s explicit discriminating signal
+    for `comparison`. Pass-1 rationale was accurate; corrected the coarse_sections
+    orientation description only (segments are rows, not columns) below.'
+sections:
+- section_id: sec-slide-title
+  section_name: 'Slide title: CUSTOMER SEGMENT & PRODUCT PORTFOLIO (continued)'
+  section_archetype: slide-title
+  parent_slide_archetype: comparison
+  relative_position: top-band, full-width
+  section_purpose: Signal this slide continues the segment/portfolio topic from
+    the previous page.
+  expected_content_type: short bold headline (verbatim repeat of p003's title)
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Identical title text and blush-band-with-dashed-diagonal treatment as p003
+    -- these two pages are a matched pair covering one topic across two slides.'
+- section_id: sec-pain-solution-table
+  section_name: Pain points vs. differentiated portfolio by segment
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: comparison
+  relative_position: upper-half, full-width
+  section_purpose: For each customer segment, pair its specific pain points with
+    the specific portfolio features that address them.
+  expected_content_type: 7-row table; each row = segment icon+label chip, a Pain
+    Points bullet column, and a Differentiated Product Portfolio bullet column
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Segments (Businessmen/women, Elderly grandpa/grandma, Relocators, Post-graduation
+    students, Corporate Jacks, Foreign Nationals, HNIs) act as row identity, each
+    a solid-purple rounded-rect chip with a matching pictogram to its left -- pictogram
+    set is identical to p003''s column-header icons, confirming a consistent segment
+    icon vocabulary across both slides.'
+  - 'Two dark-purple header bars label the column groups: ''Pain Points'' and ''Differentiated
+    Product Portfolio to penetrate the market''; rows are separated by thin dashed
+    rules.'
+  - 'Content is free-text bullets, not checks/scores -- distinguish from the checkmark
+    matrix below, which is the same archetype applied to scored data.'
+- section_id: sec-checkmark-matrix
+  section_name: Pain-point relevance checkmark matrix
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: comparison
+  relative_position: lower-half, full-width
+  section_purpose: Score, per segment, whether each of the same 8 pain points from
+    p003 genuinely applies (check) or does not (cross).
+  expected_content_type: 8 row (pain points) x 7 column (segments) matrix of green-check
+    / red-cross icons
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Same 8 pain-point row labels and 7 segment column headers as p003''s heat-map
+    matrix, but recoded with boxed green-check/red-cross icons instead of a numeric
+    severity rank -- textbook comparison signal (check/cross marks). First row
+    (''Lack of legal advisory services'') highlighted with a blue header band and
+    all-check row, mirroring its ''Major Pain points'' emphasis on p003.'
+  - 'Some cells are left blank (neither check nor cross) -- confirm during synthesis
+    whether blank means ''not applicable'' or missing data before treating this
+    as a clean binary matrix.'
+- section_id: sec-footer
+  section_name: Footer logo and page number
+  section_archetype: logo-strip
+  parent_slide_archetype: comparison
+  relative_position: bottom-strip, full-width
+  section_purpose: Persistent deck branding and pagination.
+  expected_content_type: small logo + page number badge
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Identical footer chrome to p002/p003 -- confirmed deck-wide.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band (pink): slide title; upper-half: 7-row pain-points/portfolio
+    text table with segment label chips on the left; lower-half: 8x7 checkmark/cross
+    matrix (same data domain as p003''s heat-map, different encoding); bottom strip:
+    purple footer bar.'
+  reading_flow: 'title -> pain-points/portfolio table (top, qualitative detail per
+    segment) -> checkmark matrix (bottom, quantified relevance scoring) -> footer.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'deep purple #4B2E5B (column-group headers, footer, segment label chips at
+    darker tint)'
+  - 'mid purple/mauve #7B5EA7 (segment label chip fill)'
+  - 'blush pink #FCE9E9 (title band, row-label fills in checkmark matrix, page-number
+    chip)'
+  - 'green #6FAF46 (checkmarks) and red #C0392B (crosses) in boxed icon badges'
+  - 'blue accent #2E75B6 (highlighted first matrix row, echoing p003)'
+  font_tendencies: 'Bold sans-serif title and header bars; regular sans-serif bullet
+    and table text; bold row/column labels throughout both tables.'
+  spacing_rhythm: 'Dashed horizontal rules separate segment rows in the top table;
+    checkmark matrix uses tight, evenly gridded cells matching p003''s matrix cell
+    proportions exactly.'
+  icon_style: 'Segment pictograms reused verbatim from p003 (consistent icon vocabulary
+    across the matched pair); boxed green-check/red-cross glyphs are new to this
+    page.'
+  chart_treatments: 'No charts; both zones are tables (free-text and checkmark
+    respectively).'
+candidate_block_schemas:
+- 'Boxed check/cross scoring cell: a small square outline containing either a green
+  checkmark or red cross, used per matrix cell. Recurs identically across all 56
+  cells on this page -- a strong, well-defined atomic component if this deck or
+  future ones repeat matrix-style comparisons.'
+family_hints:
+- 'Segment icon vocabulary (7 pictograms) is now confirmed consistent across two
+  consecutive slides (p003 columns, p004 row chips) -- a genuine deck-wide identity
+  system, not a one-off.'
+- 'The same underlying pain-point-by-segment dataset is presented twice with two
+  different encodings (numeric heat-map on p003, check/cross matrix on p004) --
+  worth noting as a deliberate redundant-evidence pattern rather than a duplication
+  error.'
+quality_flags: []

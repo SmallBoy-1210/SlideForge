@@ -1,0 +1,73 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p009
+source_id: src.prod-analytics-makemytripyoungturks
+page: 9
+slide_archetype: implementation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: build plan with modular components (Google Maps SDK, ML Vibe Engine, Geospatial DB, etc.), integration points with the MMT ecosystem (Hotel Inventory API, Core Booking Engine, Data Warehouse, etc.), and a phased implementation roadmap spanning 12 months with feature rollout and MVP-launch milestones. Clear execution plan, archetype confirmed, no change; the title needed a section-label correction (see quality_flags).'
+sections:
+  - section_id: sec-title
+    section_name: 'Build-plan topic label'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'Names the build-plan content shown without asserting a claim'
+    expected_content_type: 'single-line topic headline (''Build Plan: Modules, Integrations, and MVP Timeline'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from key-message-banner: a plain topic label listing contents, not a claim.'
+  - section_id: sec-modular-components
+    section_name: 'Modular components catalog'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'left column, ~48% width'
+    section_purpose: 'Catalogs the reusable technical modules (maps SDK, ML engine, geospatial DB, etc.) underpinning every feature'
+    expected_content_type: '2x3 grid of labeled component boxes, each with a short description'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-integration-points
+    section_name: 'MMT ecosystem integration points'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'right column, ~48% width'
+    section_purpose: 'Maps how the new modules plug into existing MMT systems (hotel inventory, booking engine, CMS, etc.)'
+    expected_content_type: '2x3 grid of labeled integration-point boxes, each with a short description'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-roadmap
+    section_name: 'Phased implementation roadmap'
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: 'full-width bottom band'
+    section_purpose: 'Sequences the 6 features against a bimonthly build timeline with task callouts and MVP-launch markers'
+    expected_content_type: 'numbered feature list (1-6) at left plus 6 month-range columns (Month 1-2 through Month 11-12) with task-bullet/status cells'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Structurally hybrid between timeline-band and workstream-lane: the month columns act as a time axis while the numbered feature list at left behaves like swimlane labels without a strict 1:1 row-to-cell mapping. Noted as a judgment call rather than a clean fit.'
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top: title bar; body split into 2 top panels side-by-side (''Modular Components Used Across Features'' left, ''Integration Points with MMT Ecosystem'' right), each a 2x3 grid of labeled boxes; full-width bottom band ''Phased Implementation Roadmap'': numbered chevron feature list (1-6) at far left beside 6 month-range columns containing task/status cells and repeated ''MVP Launch'' markers'
+  reading_flow: 'left-to-right across the two top component/integration panels, then down to the roadmap band, read left-to-right along the timeline while cross-referencing the numbered feature list'
+  density: dense
+token_readings:
+  dominant_colors: 'navy title bar; light-cyan icon-badge circles heading each top panel; light-gray/white alternating cells in the roadmap grid; dark-navy ''MVP Launch'' highlight cells'
+  fonts: 'bold sans-serif box headers; regular sans-serif descriptive sub-text'
+  spacing: 'even 2x3 grid alignment on top; denser multi-column grid on the bottom roadmap'
+  icon_style: 'circular flat-line icon badges (chip/circuit for modules, gear/network for integrations)'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'icon-badge-headed 2x3 labeled-component grid, repeated for the ''modules'' and ''integrations'' panels'
+  - 'numbered chevron feature list paired with a multi-column month-range roadmap grid'
+  - 'highlighted ''MVP Launch'' cell marker recurring at fixed roadmap columns'
+family_hints:
+  - 'icon-badge + grid-of-labeled-boxes panel matches the same visual treatment as p007''s tier panels — likely a shared labeled-component-grid block schema'
+  - 'dark-navy highlight-cell convention for milestone markers (''MVP Launch'') echoes the highlighted-row convention seen on p006 and p008'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: title ''Build Plan: Modules, Integrations, and MVP Timeline'' is a plain topic label, not a claim — reclassified key-message-banner to slide-title'

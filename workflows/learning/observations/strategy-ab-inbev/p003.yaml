@@ -1,0 +1,85 @@
+observation_id: obs.strategy-ab-inbev.p003
+source_id: src.strategy-ab-inbev
+page: 3
+slide_archetype: comparison
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.9
+  rationale: 'Verified against render: three competitor profile cards, a criteria x brand heatmap matrix, a 3-box insight sequence, and an industry-tier comparison table, all benchmarking Red Bull/Monster/Sting against Budweiser Beats. `comparison` confirmed unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: comparison
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (competitive benchmarking) as a plain label.'
+    expected_content_type: 'short bold title text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s `key-message-banner`: ''COMPETITIVE BENCHMARKING'' is a topic label, not a claim sentence; fits `slide-title`.'
+  - section_id: sec-competitor-cards
+    section_name: 'Key direct competitor profiles'
+    section_archetype: option-column
+    parent_slide_archetype: comparison
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Introduce Red Bull, Monster, and Sting as the three alternatives being benchmarked.'
+    expected_content_type: '3x (logo + descriptive paragraph)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-heatmap
+    section_name: 'Competitive benchmarking heatmap'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Score each brand (incl. Budweiser Beats) 1-10 across 11 criteria as a color-graded matrix.'
+    expected_content_type: 'criteria-rows x brand-columns heatmap with numeric scores'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-insight-sequence
+    section_name: 'Key competitive benchmarking insights'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: comparison
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Walk through three linked insight categories (product range, positioning, distribution) as a connected sequence.'
+    expected_content_type: '3 boxes connected by chevron/arrow connectors, each with a heading and paragraph'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Sequential arrow connectors link category boxes rather than encoding a taper, cycle, or hierarchy — does not match any of the five parametric diagram blocks; recorded as a free-text candidate only.'
+  - section_id: sec-industry-table
+    section_name: 'Competition in overall energy beverage industry'
+    section_archetype: evidence-block
+    parent_slide_archetype: comparison
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Compare Traditional Energy, Organized Energy, and Energy 2.0 tiers across brands, products, consumers, channels, marketing, and features.'
+    expected_content_type: '3-row x 7-column category table'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This is a table (row/column text cells, no axes or bars) — correctly kept as evidence-block, not chart-zone, despite dense content.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logo; left third: competitor cards over heatmap; right third: 3-box insight sequence over industry-tier table'
+  reading_flow: 'top band, then left column top-to-bottom (cards then heatmap), then right column top-to-bottom (insight sequence then table)'
+  density: dense
+token_readings:
+  dominant_colors:
+    header_red: '#C0272D'
+    heatmap_gradient: 'pale yellow-green to deep navy (low-to-high score gradient)'
+    table_header_yellow: '#F5D122'
+  typography: 'Sans-serif throughout; bold caps section headers; red bold inline emphasis in the insights column.'
+  spacing_rhythm: 'Dense two-column infographic grid; heatmap cells tightly packed with centered numerals.'
+  icon_style: 'Brand logos only (Red Bull, Monster, Sting, Budweiser Beats) — no illustrative icon set on this page.'
+  chart_treatments: 'Color-graded heatmap matrix (pale-to-navy gradient by score); no line/bar/pie charts on this page.'
+candidate_block_schemas:
+  - '3-box chevron/arrow-connected insight sequence (Product Range -> Market Positioning -> Distribution Strategy) — a linear category-flow device distinct from the funnel/flywheel blocks (no taper, no cycle).'
+family_hints:
+  - 'Section-header-chip convention (colored bar + bold label) continues from p002 for every content box on this page.'
+quality_flags:
+  - 'section-label-corrected: key-message-banner -> slide-title (topic label, no claim sentence)'

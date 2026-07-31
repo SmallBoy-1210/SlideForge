@@ -1,0 +1,56 @@
+observation_id: obs.test4.p006
+source_id: src.test4
+page: 6
+slide_archetype: conclusion
+classification:
+  confidence: 0.93
+  classified_by: haiku-pass1
+  rationale: Deck closer with prominent "Thank You" message, Flipkart branding, and clean layout signaling end of presentation
+sections:
+  - section_id: sec-brand-lockup
+    section_name: Flipkart/WIRED brand lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: top-band
+    section_purpose: Persistent competition/host-brand identity above the closing message
+    expected_content_type: "wordmark + icon logo, same scale as p2"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+
+  - section_id: sec-thank-you-message
+    section_name: Closing "Thank You" statement
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: center
+    section_purpose: Delivers the deck's single closing statement
+    expected_content_type: "large bold display word"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "'Thank You' bracketed above and below by horizontal divider rules with diamond endpoints, mirroring the divider used under the team name on p2"
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top-center: brand lockup | center: divider rule / 'Thank You' / divider rule, vertically stacked | left/right edges: decorative yellow triangle + circuit motif (mirrored placement from p1)"
+  reading_flow: "top-to-bottom along a center axis"
+  density: sparse
+
+token_readings:
+  dominant_colors:
+    - "#0F3B96 deep blue background (same gradient as pp1-2)"
+    - "#FFC220 yellow display text"
+    - "#FFFFFF divider rules and logo strokes"
+  font_tendencies: "Bold sans-serif display word in yellow, largest single text element in the deck"
+  spacing_rhythm: "Generous negative space mirroring the cover slide's composition"
+  icon_style: "Same circuit-line + faceted-triangle decorative motif as p1, now mirrored to the right side of the frame"
+  chart_treatments: "none"
+
+candidate_block_schemas:
+  - "Closing-slide layout: brand lockup + divider-bracketed headline — a direct visual echo of the opening title slide"
+
+family_hints:
+  - "Cover and closer slides form a matched bookend pair — same background treatment, same rule-line motif — confirming a single divider/bookend sub-family distinct from the white content-slide family"
+
+quality_flags: []

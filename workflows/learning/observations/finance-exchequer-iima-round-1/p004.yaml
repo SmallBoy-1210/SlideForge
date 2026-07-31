@@ -1,0 +1,76 @@
+observation_id: obs.finance-exchequer-iima-round-1.p004
+source_id: src.finance-exchequer-iima-round-1
+page: 4
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Macro-level situational analysis using PEST framework (Political/Legal, Economy, Social/Demographic, Technology/Environmental), Critical Success Factors matrix addressing structure-choice dimensions (Focus, Governance, Technology, Partnerships), and Porter''s Five Forces industry attractiveness evaluation. Signals analysis of competitive forces and business environment constraints. Purpose is understanding industry dynamics and attractiveness.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck Section Chevron Breadcrumb'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, full width'
+    section_purpose: 'Show the four-part structure of this analytical arc'
+    expected_content_type: '4 red chevron-arrow tabs with white caption text'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical chevron strip recurs on p2-p5; highlight state of the current tab could not be visually confirmed'
+  - section_id: sec-macro-analysis
+    section_name: 'PEST Macro Analysis'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'upper-left, roughly 55% width, 4-column grid'
+    section_purpose: 'Lay out the political/legal, economic, social and technological factors shaping industry attractiveness'
+    expected_content_type: '4 labelled columns (Political/Legal, Economy, Social/Demographic, Technology/Environmental), each with 3-4 stacked factor boxes'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-csf-structure-choices
+    section_name: 'Critical Success Factors -- Structure Choices'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'upper-right, roughly 45% width'
+    section_purpose: 'Frame the strategic-design dimensions (Focus, Governance, Technology, Partnerships) a platform must choose, with the questions and impact of each choice'
+    expected_content_type: '4-row x 4-column matrix (Context, Key questions addressed, Choices, Impact)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-five-forces
+    section_name: 'Industry Attractiveness Evaluation (Porter''s Five Forces)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-band, full width, 5-column grid'
+    section_purpose: 'Rate the industry''s structural attractiveness across the five competitive forces'
+    expected_content_type: '5 dashed-border columns (Entry, Bargaining Power Suppliers, Threat of Substitutes, Bargaining Power Customers, Competitive Rivalry) each with a bold red rating phrase and 1-2 supporting sentences'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav chevrons; upper band: 2-column split (PEST 4-column grid left, CSF structure-choices matrix right); bottom band: 5-column Five Forces row'
+  reading_flow: 'left-to-right across the PEST columns, across to the CSF matrix, then down into the bottom five-column Five Forces row'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C00000 (header red / rating text)'
+    - '#E8A98C (PEST column-header salmon shade)'
+    - '#8B1E1E (dark-red PEST header variant)'
+    - '#1F1F1F (body text)'
+  font_tendencies: 'Bold caps column headers, plain dark sans body text in small point sizes to fit dense matrices; red bold lead phrases open each Five Forces column'
+  spacing_rhythm: 'Two dense grids (4-col and 4x4 matrix) stacked above a 5-column band; minimal white space, tight row spacing typical of an appendix-adjacent analysis slide'
+  icon_style: 'None; purely typographic/tabular'
+  chart_treatments: 'none present'
+candidate_block_schemas:
+  - 'criteria-comparison-table: reused for the CSF structure-choices matrix (Context/Key questions/Choices/Impact)'
+  - 'dashed-border-callout-box: reused for each of the five Porter''s Five Forces columns'
+  - 'factor-stack-column: header label atop 3-4 stacked short factor boxes, repeated 4x for PEST'
+family_hints:
+  - 'Same red-header-strip and chevron-nav system as p2/p3'
+  - 'Dashed-border callout pattern first seen in p2''s challenges box recurs here for all five Porter''s Five Forces columns'
+quality_flags:
+  - 'nav-tab-highlight-unclear'
+  - 'high-section-count'

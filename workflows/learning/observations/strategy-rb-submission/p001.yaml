@@ -1,0 +1,88 @@
+observation_id: 'obs.strategy-rb-submission.p001'
+source_id: 'src.strategy-rb-submission'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook deck opener: sparse content, large display text (team name and competition), logos, minimal body. Team names displayed, institution labeled, competition branding prominent. Verified against render: confirmed — "GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose" hero title inside a large accent-circle motif, reckitt logo top-right, team/institution/member names in scattered pink banners, decorative geometric lightbulb illustration. No body argument.'
+quality_flags:
+  - pass1-content-mismatch-corrected
+correction_note: >-
+  Pass-1 coarse_sections used `team-intro`, which is a slide-archetype label (see
+  docs/slide-archetype-taxonomy.md), not a section archetype — defect type (e). Corrected
+  to `team-attribution` (plain-text team/institution/member names, no portraits), matching
+  the section-archetype taxonomy and the identical pattern observed in src.strategy-tvs p001.
+coarse_sections:
+  - 'center: slide-title'
+  - 'center: team-intro'
+  - 'top-right: logo-strip'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'Reckitt sponsor logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: top-right
+    section_purpose: 'Brand the deck opener with the competition sponsor''s corporate wordmark.'
+    expected_content_type: 'single wordmark logo'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-hero-visual
+    section_name: 'Geometric lightbulb illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: left-third
+    section_purpose: 'Set an innovation/ideas tone for the deck opener via decorative illustration; carries no data.'
+    expected_content_type: 'low-poly/wireframe lightbulb graphic with scattered geometric particles, magenta line-art on light background'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-slide-title
+    section_name: 'Competition name and theme'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: center-right
+    section_purpose: 'State the competition name and year plus its thematic tagline as the slide''s largest text.'
+    expected_content_type: 'two-line display headline ("GLOBAL CHALLENGE 2022" + "Entrepreneurs with Purpose") set inside a large white accent-circle motif'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-team-attribution
+    section_name: 'Team, institution, and member credits'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: scattered
+    section_purpose: 'Identify the presenting team, business school, and named members — no portraits.'
+    expected_content_type: 'team name banner (top), institution banner (bottom-left), 3 individual member-name banners (bottom-center/right), each a solid-pink rectangle with bold serif text'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Rendered as multiple physically separate pink banners scattered over the decorative background rather than one grouped text block — a dispersed-banner construction variant of team-attribution.'
+      - 'The top "Lucknow Nawabs" banner may function as persistent per-slide deck chrome (team-identity header) rather than a title-slide-only element; unconfirmed from this 2-page sample — check p007 and other pages if extended.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: reckitt logo; top-center: pink "Lucknow Nawabs" team-name banner; left-third: decorative geometric lightbulb illustration on lavender wave-swirl background; center-right: large overlapping pink/purple/yellow circles with a white center disc housing "GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose" + 3 small line-icon accents at circle edges; bottom-center/right: 3 scattered pink member-name banners; bottom-left: pink "IIM Lucknow" institution banner.'
+  reading_flow: 'Large white center-circle headline first (focal), then top team-name banner, then bottom institution/member banners, logo read last as peripheral branding.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'magenta/pink brand accent (banners, illustration, large circle), approx #D5007F'
+    - 'purple accent circle, approx #5B2A86'
+    - 'yellow accent circle, approx #F2C500'
+    - 'light blue-gray gradient background, approx #C9D3DC'
+    - 'dark slate-blue tagline box fill, approx #3B4652'
+  font_tendencies: 'Bold serif for all pink banner text (team/institution/member names) — same serif-for-credits convention observed in src.strategy-tvs p001, though these are two different decks/sponsors, suggesting a team-level (not sponsor-level) typography habit. Display headline "GLOBAL CHALLENGE 2022" uses a bold rounded sans/display face; "Entrepreneurs with Purpose" is a lighter sans-serif.'
+  spacing_rhythm: 'Asymmetric, illustration-driven composition rather than a grid — banners and the hero circle are placed by visual balance, not columns/rows.'
+  icon_style: 'Thin white line-icons (brain/idea gauge, plant-in-coin, megaphone) inset on the colored accent circles — outline style, thematic to entrepreneurship/growth.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Overlapping colored accent-circle cluster (pink/purple/yellow) with a white center disc carrying the competition name + tagline, ringed by small thematic line-icons — a circular-hero variant of the title/bookend template distinct from the corpus''s split-band constructions.'
+family_hints:
+  - 'Sponsor-brand-driven magenta/pink palette (Reckitt''s own brand color) dominates this deck''s accent system — likely a family-level client-brand override rather than a shared-token default.'
+  - 'Same serif-banner-text convention as src.strategy-tvs p001 despite different sponsor/palette — possible team-level (author-driven) typography habit worth checking across more of this source''s pages.'

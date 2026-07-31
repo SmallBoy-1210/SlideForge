@@ -1,0 +1,76 @@
+observation_id: obs.test4.p001
+source_id: src.test4
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: Textbook title slide with sparse content, large display text (WIRED 6.0), Flipkart logo, tagline, and competition branding
+sections:
+  - section_id: sec-flipkart-logo
+    section_name: Flipkart brand lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: top-band
+    section_purpose: Establishes host-brand identity above the event wordmark
+    expected_content_type: "wordmark + icon logo"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Italic bold 'Flipkart' wordmark paired with the yellow bag+lightning icon, centered horizontally"
+
+  - section_id: sec-event-wordmark
+    section_name: WIRED 6.0 event title
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: center
+    section_purpose: Names the competition/event as the slide's dominant focal element
+    expected_content_type: "stylized wordmark + version number + kicker line"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "'WIRED' rendered as a custom cable/plug-themed logotype with '6.0' set in plain bold numerals beside it"
+      - "'Campus case challenge' kicker sits beneath in mixed weight (regular + bold on 'challenge')"
+
+  - section_id: sec-tagline-strip
+    section_name: Competition tagline banner
+    section_archetype: key-message-banner
+    parent_slide_archetype: title
+    relative_position: bottom-band
+    section_purpose: States the competition's motivational tagline as a closing hook beneath the event name
+    expected_content_type: "two-line italic claim sentence on an accent-color bar"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Orange rectangular bar with right-aligned italic white text, paired with a small 'THE POWER OF 1' badge logo to its right"
+      - "Decorative yellow faceted triangle + thin circuit-line motif occupies the left edge behind this strip"
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top-center: Flipkart logo | center: WIRED 6.0 wordmark + kicker | bottom-center/right: tagline banner + power-of-1 badge | left edge: decorative yellow triangle + circuit-line graphic"
+  reading_flow: "top-to-bottom along a center axis: logo -> event wordmark -> tagline"
+  density: sparse
+
+token_readings:
+  dominant_colors:
+    - "#0F3B96 deep blue background (full-bleed gradient)"
+    - "#FFC220 flipkart/event yellow (bag icon, decorative triangle)"
+    - "#F2662A accent orange (tagline bar, power-of-1 mark)"
+    - "#FFFFFF white text and logo strokes"
+  font_tendencies: "Bold sans-serif throughout; italic reserved for the 'Flipkart' wordmark and tagline text; custom cable-styled logotype for 'WIRED'"
+  spacing_rhythm: "Generous negative space, single vertical center axis, elements stacked with wide gaps typical of a cover slide"
+  icon_style: "Flat single logo mark (shopping bag with lightning-bolt 'f'); thin white circuit-line decorative pattern in the background"
+  chart_treatments: "none"
+
+candidate_block_schemas:
+  - "Cover-slide brand lockup: logo + stylized event wordmark + kicker, vertically stacked and centered"
+  - "Accent-color tagline bar paired with a small companion badge logo"
+
+family_hints:
+  - "Full-bleed deep-blue gradient background with a faceted yellow triangle + thin circuit-line texture — likely a cover/divider sub-family shared with pp2, 6, 7"
+  - "Orange accent bar reserved for taglines/CTAs, distinct from the yellow used for brand/logo elements"
+
+quality_flags: []

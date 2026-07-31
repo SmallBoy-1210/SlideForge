@@ -1,0 +1,107 @@
+observation_id: obs.test2.p002
+source_id: src.test2
+page: 2
+slide_archetype: problem-framing
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  secondary_archetype: research-methodology
+  rationale: "Primary message frames problem context with research findings (awareness gaps, health impact); also displays research methodology (n=92 survey, WHO data, secondary research signals). Confirmed against render: three stacked horizontal bands (Secondary Research / Primary Research / Objective) with a left-edge vertical rail carrying 'CUSTOMER NEED AND RESEARCH' and 'OBJECTIVE' category labels; problem framing (awareness gap, WHO mortality stat, press headlines) dominates the top two-thirds, with methodology signals (survey donut/bar charts, n=92 ratings, respondent %s) supporting it -- consistent with problem-framing primary / research-methodology secondary."
+
+sections:
+  - section_id: sec-slide-title
+    section_name: "'Customer Research and Objective' headline"
+    section_archetype: slide-title
+    parent_slide_archetype: problem-framing
+    relative_position: top-band
+    section_purpose: "Names the slide's two-part content: research findings and the resulting campaign objective."
+    expected_content_type: "single-line bold caps headline"
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Grey bold condensed caps sans-serif, centered, no color banner behind it -- lighter-weight treatment than the colored body bands below."
+
+  - section_id: sec-secondary-research
+    section_name: "Secondary research band (trends, WHO stat, press headlines)"
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: top-band
+    section_purpose: "Establishes the problem's external validity using third-party data and press coverage before primary research is introduced."
+    expected_content_type: "Google Trends regional interest chart + 2 shaded citation text boxes (Awareness, Impact of Bad Air) + 5 newspaper headline clippings"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Left edge carries a purple vertical rail with rotated white text 'Secondary Research', part of a taller rail spanning both research bands labeled 'CUSTOMER NEED AND RESEARCH'."
+      - "Citation text boxes use light blue-grey fills with underlined bold sub-headers (AWARENESS, IMPACT OF BAD AIR AT HOME)."
+
+  - section_id: sec-primary-research
+    section_name: "Primary research charts band"
+    section_archetype: chart-zone
+    parent_slide_archetype: problem-framing
+    relative_position: center
+    section_purpose: "Backs the problem claim with the team's own survey data (demographics, ratings, health-belief split, particle concerns)."
+    expected_content_type: "2 donut charts + 2 bar charts, each with a short bolded takeaway sentence"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Left edge carries a teal vertical rail labeled 'Primary Research'."
+      - "Each chart is paired with a 1-2 sentence bold-highlighted takeaway rather than a caption alone -- chart-plus-insight-sentence is the repeating unit."
+
+  - section_id: sec-objective-text
+    section_name: "Primary/secondary objective statement"
+    section_archetype: supporting-rationale
+    parent_slide_archetype: problem-framing
+    relative_position: bottom-left
+    section_purpose: "States the campaign objectives that follow logically from the research findings above, plus a supporting Google Trends seasonality chart."
+    expected_content_type: "2 labeled paragraphs (Primary/Secondary Objective) + small line chart"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Left edge carries a dark navy vertical rail labeled 'OBJECTIVE', matching the rail treatment of the research bands above."
+
+  - section_id: sec-objective-cards
+    section_name: "Right Place / Right Time / Right Message cards"
+    section_archetype: insight-card
+    parent_slide_archetype: problem-framing
+    relative_position: bottom-right
+    section_purpose: "Translates the objective into three concrete targeting decisions."
+    expected_content_type: "3 teal-gradient rounded cards, each a bold header + 2-3 line justification"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Cards connected left-to-right by white chevron/arrow shapes implying sequence, not just parallel grouping."
+      - "Gradient fill runs light-teal to dark-blue across the 3 cards, giving a left-to-right depth progression."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top band: centered grey headline. Left vertical color rail (purple/teal/navy) labels 3 stacked horizontal content bands: secondary research (trends+headlines), primary research (4 charts), objective (text+line-chart left, 3 gradient cards right)."
+  reading_flow: "top headline -> left rail category labels -> left-to-right within each band -> top band to bottom band -> objective cards read left-to-right as a sequence"
+  density: very-dense
+
+token_readings:
+  dominant_colors:
+    - "#8B7FC7 (purple secondary-research rail)"
+    - "#1BADA6 (teal primary-research rail / gradient cards)"
+    - "#1B3A6B (navy objective rail)"
+    - "#DCE6F5 (light blue-grey citation box fill)"
+    - "#F4A94C (orange donut segment / stat accents)"
+  fonts: "Headline: bold condensed grey caps sans-serif. Body/citations: standard sans-serif (Calibri/Arial-like), bold used heavily inline to highlight key numbers and phrases rather than via a distinct heading font."
+  spacing_rhythm: "Tight, dashboard-like packing; thin dashed borders separate the 3 horizontal bands; minimal whitespace margins."
+  icon_style: "none beyond chart glyphs; flat colored donut/bar chart shapes only, no illustrative icons."
+  chart_treatments: "Flat 2D donut charts with percentage labels outside the ring; horizontal/vertical bar charts with value labels on/above bars; one thin-stroke line chart (Google Trends style) at bottom."
+
+candidate_block_schemas:
+  - "Vertical color rail + rotated label marking a horizontal content band (repeats 3x on this slide)"
+  - "Chart + bold 1-2 sentence takeaway pairing (repeats across all 4 primary-research charts)"
+  - "Gradient rounded card with chevron connector implying sequence (Right Place/Time/Message triplet)"
+
+family_hints:
+  - "Dense dashboard-style research/data infographic family -- distinct from the photographic hero family (p001/p007) and from the plain document-scan appendix family (p012-p014)."
+  - "Left vertical color-rail labeling convention is a distinctive layout device worth checking for reuse elsewhere in this deck."
+
+quality_flags: []

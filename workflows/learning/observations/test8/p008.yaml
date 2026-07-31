@@ -1,0 +1,54 @@
+observation_id: obs.test8.p008
+source_id: src.test8
+page: 8
+slide_archetype: appendix
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: Title-only slide labeled "Sample Advertisement" marking start of detailed advertising creative supporting the media strategy. Contains 3D animation/render of characters in nature scene. Dense backup detail and reduced design care typical of appendix material. Provides visual reference for proposed advertising approach. Visually verified.
+sections:
+  - section_id: sec-slide-title
+    section_name: "Sample Advertisement title"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Label the backup asset as a sample advertisement reference."
+    expected_content_type: "short centered bold title"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-ad-screenshot-mockup
+    section_name: "Claymation ad video screenshot"
+    section_archetype: product-mockup
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: "Give the reader a concrete visual reference for the proposed claymation-style advertisement creative."
+    expected_content_type: "single video-still screenshot mounted on a TV/monitor-stand illustration frame"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Screenshot is presented as if displayed on a physical screen-on-a-stand mockup graphic, not a bare image."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top-band: centered bold title. Center: single large video-still image mounted on a
+    silver TV-stand illustration, roughly centered with generous surrounding whitespace.
+  reading_flow: "Title labels the asset first, then the eye lands on the screenshot mockup as the sole content."
+  density: sparse
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "pastel claymation palette within the screenshot (purple character, yellow beanie, teal tree, gray rocks, tan ground)"
+    - "silver/gray TV-stand graphic"
+    - "#1A1A1A black bold title text"
+  font_tendencies: "Sans-serif bold centered title, no other text on slide."
+  spacing_rhythm: "Very open - single centered asset with large surrounding whitespace, reduced design elaboration typical of appendix."
+  icon_style: "None; the TV-stand graphic functions as a device-mockup frame rather than an icon."
+  chart_treatments: "None on this slide."
+candidate_block_schemas:
+  - "screen-on-stand-mockup: still image or screenshot displayed within a TV/monitor-on-stand illustration frame, used to reference external video/creative assets"
+family_hints:
+  - "Shares the light-blue outer border with the rest of the body deck (p002-p020) but omits the dashed-zone infographic treatment entirely - single-asset-plus-title appendix pages (p008, p017, p019, p020) form their own sparse sub-family distinct from the dense multi-panel p002-p006 pages."
+quality_flags: []

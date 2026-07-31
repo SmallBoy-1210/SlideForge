@@ -1,0 +1,171 @@
+observation_id: obs.marketing-canvas-teamphoenix-xlri-copy-2.p002
+source_id: src.marketing-canvas-teamphoenix-xlri-copy-2
+page: 2
+slide_archetype: customer-persona
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: Verified against the render. Left panel ('Customer Personas') holds three
+    persona columns (Young Professional-Pooja; Young Professional-Sarita/Shyam; Households-the
+    Bansals), each with four stacked attribute rows (General Description, Purchase
+    options, Cost, Need & Influence). Right panel ('Qualitative Research') holds sourced
+    customer/retailer quotes and a boxed key insight. A five-stage customer-journey
+    timeline runs along the bottom-left. Textbook segment-profiling slide; pass-1
+    classification and confidence stand.
+sections:
+- section_id: sec-personas-title
+  section_name: Customer Personas panel header
+  section_archetype: slide-title
+  parent_slide_archetype: customer-persona
+  relative_position: top-left
+  section_purpose: Labels the left panel as the persona-profiling zone.
+  expected_content_type: short orange-banner heading text
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Paired with a matching header on the right panel ('Qualitative Research'); together
+    they read as a two-panel title system rather than one single slide-wide title.
+- section_id: sec-research-title
+  section_name: Qualitative Research panel header
+  section_archetype: slide-title
+  parent_slide_archetype: customer-persona
+  relative_position: top-right
+  section_purpose: Labels the right panel as the supporting-research zone.
+  expected_content_type: short orange-banner heading text
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Same visual treatment (orange fill, white bold sans-serif) as sec-personas-title.
+- section_id: sec-persona-grid
+  section_name: Three-column persona attribute grid
+  section_archetype: persona-card
+  parent_slide_archetype: customer-persona
+  relative_position: left-half
+  section_purpose: Profiles three named customer segments in parallel so their needs,
+    cost sensitivity, and buying behavior can be compared at a glance.
+  expected_content_type: 3 columns x 4 attribute rows (General Description, Purchase
+    options, Cost, Need & Influence); each cell holds a short paragraph
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each column has a distinct colored header band (navy, olive-green, red) reused
+    elsewhere in the deck as a categorical color code, not a persona-specific brand
+    color.
+  - A shared vertical black rail on the far left names the four attribute rows once,
+    rather than repeating the labels per column.
+- section_id: sec-insight-grid
+  section_name: Customer and retailer quote grid
+  section_archetype: insight-card
+  parent_slide_archetype: customer-persona
+  relative_position: right-half, upper
+  section_purpose: Backs the personas with verbatim voice-of-customer and voice-of-retailer
+    evidence, organized by source.
+  expected_content_type: 2 columns (Customer Insights, Retailer Insights) x 4 rows
+    of quoted text, with a vertical source-attribution tag strip on the far right
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Column headers use dark-red fill, distinct from the persona columns' navy/olive/red
+    set.
+  - Right-edge tag strip labels each retailer-insight row's source (Local furniture
+    retailer x2, Pepperfry, Home by Lifestyle) in small blue tags.
+- section_id: sec-key-insight
+  section_name: Key Insight callout
+  section_archetype: executive-takeaway
+  parent_slide_archetype: customer-persona
+  relative_position: right-half, bottom
+  section_purpose: Distills the persona and research evidence above into one synthesized
+    customer need statement.
+  expected_content_type: dashed-border box, 2-3 sentence synthesis paragraph, red
+    'Key Insight' tag
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Dashed border (vs. the solid black borders used everywhere else on this slide)
+    visually marks it as a distinct, higher-order conclusion.
+- section_id: sec-journey-timeline
+  section_name: Customer journey pin timeline
+  section_archetype: timeline-band
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-left
+  section_purpose: Anchors the personas to the five stages of the buying journey they
+    will move through.
+  expected_content_type: 5 pin markers on a horizontal rule, each with a labeled box
+    beneath (Need Recognition, Search information, Evaluate Alternatives, Purchase,
+    Post-purchase Evaluation)
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Markers are simple black pin-drop icons, not dated points; this is a stage axis,
+    not a calendar timeline.
+- section_id: sec-logo-footer
+  section_name: Brand and institution logo lockups
+  section_archetype: logo-strip
+  parent_slide_archetype: customer-persona
+  relative_position: bottom-corners
+  section_purpose: Provides consistent brand attribution (AP) and competition/institution
+    attribution (XLRI) across the deck.
+  expected_content_type: two small logo marks
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'A dotted vertical divider splits the canvas roughly 55/45. Left of it:
+    orange ''Customer Personas'' header over a 3-column persona grid, with a pin-marker
+    journey timeline beneath the grid. Right of it: orange ''Qualitative Research''
+    header over a 2-column quote grid, with a dashed-border ''Key Insight'' box beneath.
+    Small AP and XLRI logo marks sit in the bottom-left and bottom-right corners respectively.'
+  reading_flow: Left-to-right across the two panel headers, then top-to-bottom within
+    each panel (persona attribute rows on the left; quote rows on the right), converging
+    at the bottom with the journey timeline and key-insight synthesis.
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'orange panel-header fill, approx #C0651B'
+  - 'navy column header, approx #1F3864'
+  - 'olive-green column header, approx #4F6228'
+  - 'red column header (persona + research), approx #E30613'
+  - 'dark red quote-grid headers, approx #8B0000'
+  - 'blue source tags, approx #3A6EA5'
+  - black text and borders on white cell fill
+  font_tendencies: Sans-serif throughout (Calibri/Arial-like); bold white text on
+    solid color header bands; regular-weight black body text in white cells; no serif
+    use.
+  spacing_rhythm: Dense grid of thin black-bordered rectangular cells with generous
+    internal padding; consistent cell height within each grid; no visible baseline
+    grid beyond the cell borders.
+  icon_style: Minimal flat black silhouette icons (pin markers only); logos are the
+    only other iconography.
+  chart_treatment: None on this page — all content is text-in-cells, not charted data.
+  background_motif: Multicolor abstract paint-splash/confetti strip framing the left
+    and right canvas edges, echoing the Asian Paints brand identity; the central content
+    area is clean white.
+candidate_block_schemas:
+- 'persona-attribute-card: colored header band (navy/olive/red) + 4 stacked labeled
+  rows (General Description, Purchase options, Cost, Need & Influence) sharing a shared
+  left-side vertical attribute-label rail across all columns'
+- 'quote-insight-cell: white box, thin black border, quoted first-person text; arranged
+  in a grid with a right-edge vertical source-attribution tag'
+- 'pin-marker-timeline: black circular pin icons on a horizontal black rule with a
+  labeled box beneath each pin'
+- 'dashed-callout-box: dashed black border distinguishing a synthesized takeaway from
+  the solid-bordered evidence cells around it'
+family_hints:
+- Thin black-bordered white cells used as the universal content-container unit across
+  this slide
+- Orange header bands reserved for panel/zone titles, distinct from the red used for
+  the main slide title elsewhere in the deck
+- Recurring navy/olive-green/red categorical color triad reused across unrelated groupings
+  (persona columns here; likely journey-stage or phase headers elsewhere in the deck)
+- Multicolor paint-splash border motif signals brand identity; appears on this and
+  the following competitive-landscape page but not on later process/strategy pages
+quality_flags:
+- duplicate-of:obs.marketing-asian-paints-canvas.p002

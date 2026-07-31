@@ -1,0 +1,73 @@
+observation_id: 'obs.finance-sud-life.p010'
+source_id: 'src.finance-sud-life'
+page: 10
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.94
+  classified_by: 'haiku-pass1'
+  rationale: 'Confirmed on render (no disagreement). Deck closer: large bold "THANK YOU," with a "WE ARE OPEN TO QUESTIONS!" forward-engagement prompt, team attribution ("Zero Balance Squad") bottom-right, and the same running "You Matter" kicker, SUD Life/JV logo lockup, and full-bleed navy footer bar seen on the title slide (p001) — a deliberate bookend. Sparse layout, final position, thank-you phrasing. Confidence retained from pass-1.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Running product kicker'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'top-left'
+    section_purpose: 'Carry the same persistent running header used on the opening title slide through to the close, bookending the deck'
+    expected_content_type: 'short italic bold wordmark text ("You Matter")'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Identical position, weight and italic treatment to sec-title on p001, confirming it functions as a deck-wide running header rather than unique per-slide content'
+  - section_id: 'sec-brand-lockup'
+    section_name: 'SUD Life joint-venture logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'top-right'
+    section_purpose: 'Reinforce institutional/joint-venture branding at the deck''s close, mirroring the opening slide'
+    expected_content_type: '4-logo horizontal lockup: SUD Life mark + wordmark over 3 smaller joint-venture partner logos (Bank of India, Union Bank of India, Dai-ichi Life)'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-thankyou-message'
+    section_name: 'Thank-you and Q&A prompt'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'center'
+    section_purpose: 'Close the pitch and explicitly invite audience questions'
+    expected_content_type: 'oversized bold red "THANK YOU," headline with a smaller bold blue "WE ARE OPEN TO QUESTIONS!" line beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Team attribution'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'bottom-right'
+    section_purpose: 'Credit the presenting team by name one final time'
+    expected_content_type: 'single bold navy team-name line ("Zero Balance Squad"), no portraits'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: italic "You Matter" kicker | top-right: SUD Life + 3 JV-partner logo lockup | center: "THANK YOU," headline + "WE ARE OPEN TO QUESTIONS!" line | bottom-right: "Zero Balance Squad" team-name line | bottom edge: full-bleed navy footer bar'
+  reading_flow: 'top-left kicker -> top-right brand lockup -> center thank-you/Q&A message -> bottom-right team attribution'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#13294B', name: 'deep navy', usage: 'kicker text, team-name text, footer bar — identical to p001' }
+    - { hex: '#C0392B', name: 'dark red', usage: '"THANK YOU," headline' }
+    - { hex: '#2E86C1', name: 'strong blue', usage: '"WE ARE OPEN TO QUESTIONS!" line' }
+  typography:
+    family: 'sans-serif (single corporate sans throughout; kicker rendered in bold italic, matching p001)'
+    weight_contrast: 'high — very large bold red headline vs. smaller bold blue subline and regular-weight team name'
+  spacing_rhythm: 'single centered focal composition with generous whitespace, mirroring the sparse density of p001'
+  icon_style: 'none beyond the brand/institution logos'
+  chart_treatments: 'n/a'
+candidate_block_schemas:
+  - 'thank-you/Q&A closer: oversized colored headline + smaller colored subline, centered with no supporting content'
+family_hints:
+  - 'exact structural bookend of p001: same running kicker position/style, same logo lockup, same navy footer bar, and comparably sparse density, differing only in center-panel content (team portraits on p001 vs. thank-you message here) and the swap of persona-card for team-attribution (no portraits) at the close'
+  - 'navy full-bleed footer bar confirmed as a persistent deck-wide footer signature across at least the opening and closing slides'
+quality_flags: []

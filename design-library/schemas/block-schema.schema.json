@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "slideforge/block-schema.schema.json",
+  "title": "Block Schema",
+  "description": "A component-level reusable structure (PRD Level 5), e.g. stat card, phase block, title bar.",
+  "type": "object",
+  "required": ["block_id", "block_name", "block_purpose", "anatomy", "content_slots", "provenance"],
+  "allOf": [
+    {
+      "if": { "properties": { "provenance": { "const": "corpus" } } },
+      "then": { "required": ["source_references"] }
+    },
+    {
+      "if": { "properties": { "provenance": { "const": "engineered" } } },
+      "then": { "required": ["engineering_rationale"] }
+    }
+  ],
+  "properties": {
+    "block_id": { "type": "string", "pattern": "^blk\\.[a-z0-9-]+\\.[0-9]{3}$", "description": "blk.<name>.<nnn>, e.g. blk.stat-card.001" },
+    "block_name": { "type": "string" },
+    "block_purpose": { "type": "string" },
+    "provenance": {
+      "type": "string",
+      "enum": ["corpus", "engineered"],
+      "description": "corpus = learned from observed source decks (requires source_references); engineered = added by design to fill a gap the corpus didn't evidence (requires engineering_rationale). Never blend the two silently."
+    },
+    "engineering_rationale": {
+      "type": "string",
+      "description": "Required when provenance=engineered: why this block was added despite no direct corpus evidence, and what corpus-adjacent signal (if any) motivated it."
+    },
+    "parameters": {
+      "type": "object",
+      "description": "For parametric/diagram blocks: named construction parameters (e.g. segment_count, stage_labels) that generation fills in when building the shape.",
+      "additionalProperties": true
+    },
+    "construction_notes": {
+      "type": "string",
+      "description": "Free-text geometry/build recipe for parametric blocks; detailed construction rules live in workflows/generation/diagram-construction.md and are referenced here, not duplicated."
+    },
+    "typical_section_archetypes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Section archetypes this block commonly implements"
+    },
+    "anatomy": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Ordered visual parts, e.g. 'accent top border', 'large numeral', 'label caption'"
+    },
+    "content_slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slot_id", "content_type"],
+        "properties": {
+          "slot_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "content_type": { "type": "string", "description": "e.g. 'number', 'short-label', 'icon', 'sentence', 'chart'" },
+          "constraints": { "type": "string", "description": "e.g. 'max 4 words', '2 significant digits'" },
+          "required": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    "visual_rules": { "type": "array", "items": { "type": "string" } },
+    "variants": { "type": "array", "items": { "type": "string" }, "description": "Known visual variants across families" },
+    "source_references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "pages"],
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^src\\.[a-z0-9-]+$" },
+          "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+        }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}

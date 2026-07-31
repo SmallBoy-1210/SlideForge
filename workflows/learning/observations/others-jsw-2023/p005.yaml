@@ -1,0 +1,59 @@
+observation_id: obs.others-jsw-2023.p005
+source_id: src.others-jsw-2023
+page: 5
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (2026-07-26, sonnet-pass2 re-check, no disagreement). Textbook deck closer: ''Thank You'' on the same hero photo family as p001, institutional logos (IIM Lucknow, JSW) in top corners, final-position sparse layout.'
+sections:
+  - section_id: sec-hero-visual
+    section_name: 'Industrial hero background photo'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'full-bleed'
+    section_purpose: 'Bookend the deck by closing on the same industrial/steel tone the title slide opened with'
+    expected_content_type: 'full-bleed photographic image (molten/coiled steel close-up)'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same photo (and diagonal ''Crack Tank'' watermark artifact) as p001 -- the watermark is not a design signal.'
+  - section_id: sec-slide-title
+    section_name: 'Thank You'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'center-left'
+    section_purpose: 'Signal the deck''s close with a plain closing word, no recap or CTA'
+    expected_content_type: 'single large word/phrase in display type'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Bold white ''Thank You'' set at the same left-margin position and vertical band as the p001 headline, reinforcing the bookend pairing.']
+  - section_id: sec-logo-strip
+    section_name: 'Institutional logos'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top-band (both corners)'
+    section_purpose: 'Attribute the deck to its academic institution and case sponsor'
+    expected_content_type: 'two small logo lockups, one per top corner'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 2 logos: IIM Lucknow (with institution name text) top-left, JSW top-right -- the only slide in this 6-page sample carrying institutional branding.']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'full-bleed background photo; small logo lockups in both top corners; ''Thank You'' headline left-center, matching p001''s title position'
+  reading_flow: 'logos read first (top corners), then the centered closing word'
+  density: sparse
+token_readings:
+  dominant_colors: ['#1A1410 (near-black background shadow)', '#E8A33D (molten-steel orange-gold)', '#FFFFFF (headline white)', '#1E4B8C (IIM Lucknow blue globe logo)', '#CC0000 (JSW red logo mark)']
+  fonts: 'sans-serif bold display type for ''Thank You'', matching weight/size class of the p001 headline'
+  spacing_rhythm: 'sparse; large open background area, text and logos confined to their respective corners/left margin'
+  icon_style: 'none beyond the two institutional logo marks'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - 'closing-slide reuse of the title-slide photo + left-anchored headline, with institutional logos added in top corners'
+family_hints:
+  - 'industrial/steel photographic hero imagery with dark overlay, warm orange/gold palette -- same family as p001, confirming a deck-level open/close visual bookend'
+quality_flags: ['watermark-present-not-design-signal']

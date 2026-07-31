@@ -1,0 +1,55 @@
+observation_id: obs.marketing-p-g-peakathon.p010
+source_id: src.marketing-p-g-peakathon
+page: 10
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Standard closing slide with ''Thank You!'' headline, minimal additional content, and a smiley icon. Clear deck closer with expressions of appreciation, no recap or call-to-action beyond the thank-you message, typical of competition/presentation conclusions. Render-verified 2026-07-26 by sonnet-pass2 extraction; slide-archetype agreed, no change. The taxonomy''s ''thank you'' signal for conclusion is explicit, so archetype confidence stands even though the slide carries no recap/CTA content.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Closing salutation'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: center-left-band
+    section_purpose: 'Closes the deck with a bare salutation rather than a condensed recap.'
+    expected_content_type: 'single short phrase, bold weight'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Labeled slide-title rather than the taxonomy''s typical conclusion prior of executive-takeaway, because this zone is visually identical to the section-divider bare-title block on p007 (same underline + corner-logo template) and carries no recap/summary content of its own; flagged for orchestrator review below.'
+      - 'A small outline smiley/angel-face icon sits at the right end of the underline.'
+  - section_id: sec-logo-strip
+    section_name: 'Competition logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: bottom-right
+    section_purpose: 'Anchors the closing slide to the competition brand, consistent with the deck-wide chrome.'
+    expected_content_type: 'single small logo'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Only the PEAKathon wordmark appears here, matching the divider slide''s footer treatment rather than the tri-logo header used on content slides.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'near-empty canvas; left-third holds ''Thank You!'' in bold navy with a thin full-width underline; a small outline smiley icon sits at the right end of the underline; PEAKathon logo in the bottom-right corner'
+  reading_flow: 'single glance'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#ffffff white (background)'
+    - '#14284f navy (title text, underline)'
+    - '#f2b90c gold (logo accent)'
+  fonts: 'sans-serif bold for ''Thank You!'', notably bolder than the regular-weight ''Appendix'' title on the divider slide despite sharing the same layout'
+  spacing_rhythm: 'extreme negative space, single left-aligned text block'
+  icon_style: 'single outline smiley/angel-face icon'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'bare-divider-title: single word/phrase left-aligned with a full-width thin underline rule and no other body content (same block as p007)'
+family_hints:
+  - 'identical bare-title + underline + corner-logo master layout as the Appendix divider (p007), differing only in text weight and accent icon (paperclip vs smiley) — strong evidence this deck reuses one blank/divider master for both structural dividers and the closing slide'
+  - 'no recap, CTA, or contact information present despite the conclusion archetype''s typical executive-takeaway expectation — a minimal salutation-only closer'
+quality_flags:
+  - 'section-archetype-ambiguity-flagged-for-orchestrator: bare ''Thank You!'' mapped to slide-title (visual-template match with the section-divider archetype) rather than the taxonomy''s typical executive-takeaway prior for conclusion slides; orchestrator should confirm whether minimal closing salutations warrant their own section convention.'

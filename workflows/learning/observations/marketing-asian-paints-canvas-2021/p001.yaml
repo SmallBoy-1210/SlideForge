@@ -1,0 +1,76 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2021.p001'
+source_id: 'src.marketing-asian-paints-canvas-2021'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Title slide with competition name (Canvas 2021), team name (Solaris), individual names, institution (IIM Lucknow), and Asian Paints logo. Sparse layout, large display text, no body argument. Verified against render: matches exactly -- flat-illustration hero graphic on the left, logo+banner lockup top-right, team name/members/institution stacked center-right. No correction needed.'
+sections:
+  - section_id: 'sec-hero-visual'
+    section_name: 'DIY icon-collage hero illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-half'
+    section_purpose: 'Sets a creative/DIY thematic tone via a flat-illustration figure painting a stream of social and shopping icons; purely decorative, carries no data or claim.'
+    expected_content_type: 'large decorative vector illustration'
+    visual_priority: 1
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Illustration uses only the deck''s tri-color brand palette (red/gold/navy) plus flat outline icons.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Asian Paints Canvas 2021 logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Identifies the sponsoring brand and the competition name/year.'
+    expected_content_type: 'stacked logo image + competition-name banner'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-slide-title'
+    section_name: 'Team name'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-right (mid-height)'
+    section_purpose: 'States the presenting team''s name as the slide''s primary identifying text.'
+    expected_content_type: 'short bold headline text (team name)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Member names and institution'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-right (lower, below title)'
+    section_purpose: 'Lists individual team members and their institution for credentialing, without portraits.'
+    expected_content_type: 'pipe-separated name list line + bold institution line'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left-half: hero illustration (full height); top-right: logo + competition banner; center-right (mid-height): team name; directly below: member name list; directly below that: institution line'
+  reading_flow: 'The illustration draws the eye first (left), then attention moves right to the logo, then down the team-identification stack (team name -> members -> institution).'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#E8354A (crimson red)'
+    - '#F2A900 (mustard gold)'
+    - '#2B1B4E (deep purple/navy)'
+    - '#FFFFFF (background white)'
+    - '#231F20 (near-black body text)'
+  font_tendencies: 'Sans-serif throughout; bold weight for team name and institution line, regular weight for the member name list -- moderate weight contrast, no serif use anywhere on the page.'
+  spacing_rhythm: 'Generous whitespace overall; the right-side text block uses tight single-line spacing with clear vertical gaps between team name, members, and institution.'
+  icon_style: 'Flat, geometric, multi-color social/e-commerce icon collage (cart, envelope, play button, thumbs-up, hashtag, pin, chat bubble, camera, magnifier, social-media bird icons) rendered as one continuous illustrated ribbon trailing from the figure''s paintbrush.'
+  chart_treatment: 'None on this page.'
+candidate_block_schemas:
+  - 'Hero-illustration composite: single full-height decorative figure + trailing icon ribbon, brand tri-color only'
+  - 'Logo + competition-banner lockup: circular/wordmark logo stacked above a colored rectangular competition-name banner'
+  - 'Team identity stack: bold team-name line, pipe-separated member list, bold institution line'
+family_hints:
+  - 'Consistent red/gold/navy tri-color brand system carried from the sponsor logo into the hero illustration'
+  - 'Flat vector illustration style (no gradients/shadows) for decorative art'
+  - 'Bold sans-serif headline typography on a plain white canvas background'
+quality_flags: []

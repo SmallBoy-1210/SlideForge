@@ -1,0 +1,98 @@
+observation_id: obs.strategy-ey-quest.p004
+source_id: src.strategy-ey-quest
+page: 4
+slide_archetype: process
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Explains backend mechanism with numbered steps. Signals: four sequential numbered steps (01. Data Collection Through Satellite Imaging, 02. Image Processing & Identifying Vehicle Type, 03. Identifying Routes by Superimposing Data, 04. Recommendation to Users), each with descriptions and supporting visuals. Confirmed by sonnet-pass2 against render; this is the first of a 5-slide technical-explainer sub-sequence (p004-p008) that all share the same title text and logo chrome, each detailing one step in more depth.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title + deck chrome'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Name the mechanism being explained.'
+    expected_content_type: 'topic-label headline ("How The App Will work at Backend Using Satellite Images")'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'CORRECTED from pass-1 coarse label "key-message-banner": descriptive topic label, not a claim sentence — reclassified slide-title.'
+      - 'This exact title text recurs verbatim on p005-p008 (family trait: shared title across a multi-slide technical sub-sequence).'
+  - section_id: sec-steps-nav
+    section_name: '4-step vertical index'
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: 'left-column'
+    section_purpose: 'Serve as a mini table-of-contents for the 4 quadrant steps shown on this slide.'
+    expected_content_type: 'green "STEPS" chip header + 4 rounded-rect stage-name blocks chained by down-arrows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-step-1
+    section_name: 'Step 01: Data Collection Through Satellite Imaging'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'r1c1'
+    section_purpose: 'Describe how source imagery is acquired.'
+    expected_content_type: 'yellow chevron-arrow header + satellite icon + description paragraph + 2 source callout boxes + an additional-sources note box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-step-2
+    section_name: 'Step 02: Image Processing & Identifying Vehicle Type'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'r1c2'
+    section_purpose: 'Describe how vehicle types are classified from raw imagery.'
+    expected_content_type: 'yellow chevron-arrow header + annotated satellite-image sample with 5 labeled bounding boxes + a technique note box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-step-3
+    section_name: 'Step 03: Identifying Routes by Superimposing Data'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'r2c1'
+    section_purpose: 'Describe how many single-frame detections aggregate into a route/density map.'
+    expected_content_type: 'yellow chevron-arrow header + filmstrip of 6 thumbnails + "Superimposing 1000+ Images" red arrow banner + 2 resulting map graphics'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-step-4
+    section_name: 'Step 04: Recommendation to Users'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'r2c2'
+    section_purpose: 'Describe the final output surfaced to the end user.'
+    expected_content_type: 'yellow chevron-arrow header + 3-item checklist + illustrated map graphic with app-branded location pins'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.section-header-chip.001]
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos; left-column: green vertical steps index; remaining 2x2 grid (r1c1/r1c2/r2c1/r2c2): one implementation-step quadrant each, separated by dashed borders.'
+  reading_flow: 'top title -> left steps index (orientation) -> 2x2 quadrants read left-to-right, top-to-bottom, matching the numbered sequence.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#FFC72C (yellow chevron step headers)'
+    - '#2E7D32 (green STEPS chip + connecting arrows)'
+    - '#ED1C24 (red "superimposing" emphasis banner)'
+  fonts: 'sans-serif; bold headers on colored chevrons/chips; regular body text.'
+  spacing_rhythm: 'even 2x2 quadrant grid with dashed-border separation, consistent across the 4 cells.'
+  icon_style: 'small line-art satellite icon; annotated raster imagery with colored bounding-box overlays; illustrated map-pin graphics — mixed registers within one slide.'
+  chart_treatments: 'none.'
+candidate_block_schemas:
+  - 'Vertical rounded-rect step index chained by green down-arrows, functioning as an in-slide table of contents for a 2x2 step grid.'
+family_hints:
+  - 'Yellow chevron-arrow banner as the step-header device for this technical sub-sequence (distinct from the deck''s more common blue rectangular section-header-chip).'
+quality_flags:
+  - pass1-content-mismatch-corrected

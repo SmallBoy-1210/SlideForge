@@ -1,0 +1,142 @@
+observation_id: obs.strategy-renew-relead-8-0.p014
+source_id: src.strategy-renew-relead-8-0
+page: 14
+slide_archetype: implementation
+classification:
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Four time-phased columns (Months 1-3 / 4-6 /
+    6-9 / 9 onwards) each carrying a claim banner, a Key Actions lane, and a Qual.
+    ROI lane, labeled on the left by a vertical "EXECUTION PLAN" tab - textbook
+    phase-row + workstream-lane implementation structure. Confirms pass-1.'
+coarse_sections: []
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band (left)
+    section_purpose: 'Names the slide topic (implementation roadmap and its qualitative ROI).'
+    expected_content_type: 'headline text (topic label)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-program-logo
+    section_name: 'Re-lead program logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: top-right
+    section_purpose: 'Team/program brand mark, fixed corner placement.'
+    expected_content_type: 'single logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single team-program logo (not an institution+sponsor pair), so blk.dual-logo-header.001 is rejected as a near-miss - that block requires two brand marks in fixed opposite corners; only one mark appears here.'
+  - section_id: sec-phase-row
+    section_name: 'Four-phase timeline header'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (full-width, 4-col row beneath title)'
+    section_purpose: 'Names each execution phase (Months 1-3/4-6/6-9/9-onwards) and states its one-sentence claim/outcome.'
+    expected_content_type: '4 columns: bold period label (outlined chip) + full-sentence claim banner beneath, one accent color per phase'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each phase carries its own accent hue (green outline, orange fill, black/white, blue fill) - phase identity color, distinct from the deck''s single-hue chrome used elsewhere.'
+  - section_id: sec-execution-lane
+    section_name: 'Key Actions / Qual. ROI swimlanes'
+    section_archetype: workstream-lane
+    parent_slide_archetype: implementation
+    relative_position: 'center (left-labeled, spans full width beneath sec-phase-row)'
+    section_purpose: 'Details the concrete actions per phase and the qualitative return each phase unlocks, organized as two lanes under one "Execution Plan" bracket label.'
+    expected_content_type: '2 lanes x 4 phase columns; 3-4 bullets per cell'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Left edge carries a rotated "EXECUTION PLAN" band spanning both lanes plus smaller rotated "KEY ACTIONS"/"QUAL. ROI" lane labels - the lane-label convention the workstream-lane archetype expects.'
+  - section_id: sec-key-metrics
+    section_name: 'Qualitative ROI metrics'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: bottom-left
+    section_purpose: 'Lists the concrete leading indicators that will be tracked to validate the qualitative ROI claims above.'
+    expected_content_type: '5-6 bullet metrics, one with an embedded before/after figure (66% -> 50%)'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Accompanied by a segmented ring of 4 flat icons (cash bag, report/book, person+building, cart+cash) in a donut arrangement and a rotated "QUALITATIVE ROI" band label - decorative category wheel attached to this section, not itself cyclical (no rotation arrows or feed-forward between segments), so it is recorded here rather than as its own framework-diagram-zone section.'
+  - section_id: sec-financial-annex-tag
+    section_name: 'Financial analysis reference chip'
+    section_archetype: candidate:annex-reference-tag
+    parent_slide_archetype: implementation
+    relative_position: 'center-right (between sec-key-metrics and sec-value-chain)'
+    section_purpose: 'Points to a linked 10-year financial projection workbook held elsewhere (an embedded/attached deliverable, not slide content itself).'
+    expected_content_type: 'short label + spreadsheet icon'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bordered rectangle chip with an Excel glyph - functions like an annex-reference-tag (points outward to backup analysis) but the target is an attached file rather than another deck page; recorded as candidate: pending orchestrator review of whether annex-reference-tag should broaden to cover linked-file references.'
+  - section_id: sec-value-chain
+    section_name: 'ReNew Unique Value Proposition chain'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-right (above sec-bottom-takeaway)'
+    section_purpose: 'Chains four capability pillars into a single positioning outcome, arguing why the roadmap produces durable competitive advantage.'
+    expected_content_type: '4 ring badges (icon + short label) connected in a left-to-right sequence, arrow leading to a 3-part outcome statement'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.stat-ring-badge.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Matches the stat-ring-badge "value-chain sequence" variant (ring badge + external caption, chained). blk.flywheel-diagram.001 was considered and rejected: the badges sit in a straight left-to-right chain feeding an outcome box, not a closed circle around a shared center, and the logic is linear/cumulative rather than self-reinforcing/cyclical - the flywheel block''s defining anatomy is absent.'
+  - section_id: sec-bottom-takeaway
+    section_name: 'Closing formula banner'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: 'States the condensed bottom-line conclusion as an additive formula distinct from the slide title.'
+    expected_content_type: 'one-line formula sentence ("X + Y + Z = outcome")'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full-width solid-green banner at the very bottom edge - bottom placement and formula phrasing match executive-takeaway rather than key-message-banner (which is reserved for the top action-title in this deck''s other slides).'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: title (left) + program logo (right). Below: 4-column phase-row with claim banners, then a 2-lane x 4-column workstream grid labeled by a rotated left-edge tab. Bottom-left: qualitative-ROI icon ring + key-metrics list under its own rotated tab. Bottom-center-right: financial-annex chip, then a 4-badge value-chain diagram feeding an outcome callout. Bottom-strip: full-width closing formula banner.'
+  reading_flow: 'top-to-bottom then left-to-right within the phase columns; bottom row reads left (metrics) to right (value chain -> outcome) before the closing banner'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E36', name: 'dark forest green (Months 1-3 chip, lane labels, bottom banner)', approx: true }
+    - { hex: '#E8720C', name: 'orange (Months 4-6 chip/banner)', approx: true }
+    - { hex: '#2B2B2B', name: 'black/charcoal (Months 6-9 chip/banner)', approx: true }
+    - { hex: '#1F4E9C', name: 'blue (Months 9-onwards chip/banner)', approx: true }
+    - { hex: '#D9E8C4', name: 'light sage green (bullet-row fills)', approx: true }
+  font_tendencies: 'sans-serif throughout; bold uppercase for phase labels and lane tabs, bold for claim-banner sentences, regular for bullet body text at small size'
+  spacing_rhythm: 'strict 4-column grid with consistent row heights across both lanes; rotated vertical labels used as compact lane/zone tags to save horizontal space'
+  icon_style: 'flat single/two-color circular icon badges (medal, brain/circuit, solar panel, handshake) for the value chain; flat colored pictograms (cash bag, book, person+building, cart) in the qualitative-ROI ring; one Excel glyph'
+  chart_treatments: 'none - no charts; all quantification is inline bold text (e.g. "66% -> 50%")'
+candidate_block_schemas:
+  - 'rotated vertical zone-label tab (EXECUTION PLAN / QUALITATIVE ROI / KEY ACTIONS / QUAL. ROI) used as a compact swimlane/section identifier - not yet a named block'
+family_hints:
+  - 'same ReNew green/olive corporate palette as p013, with phase-specific accent hues (orange/black/blue) layered on top for this implementation slide only'
+  - 'ring-badge value-chain device reappears from p012''s framework-diagram-zone region - possible recurring family motif across this deck''s solution/impact slides'
+quality_flags: []

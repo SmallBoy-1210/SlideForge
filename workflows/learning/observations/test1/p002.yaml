@@ -1,0 +1,152 @@
+observation_id: obs.test1.p002
+source_id: src.test1
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.76
+  classified_by: sonnet-pass2
+  secondary_archetype: go-to-market
+  rationale: >
+    Confirmed on render. Title positions this as a value-proposition pitch ("Enhancing
+    customer value by leveraging strategic partnerships"), and the slide names the
+    proposed partner entity (XYZ Ltd), its customer value proposition, and key partner
+    ecosystem - consistent with solution-overview. go-to-market stays secondary via the
+    explicit target-segment/channel framing (Target Customer Group, engagement partners).
+    The large center-right zone is a customer-journey icon-flow diagram explaining how the
+    offering works in practice; this leans toward "process" in isolation, but it functions
+    here as supporting mechanism for the pitch rather than the slide's stated purpose, so
+    it is not treated as a tertiary archetype - only recorded as a framework-diagram-zone
+    section.
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section navigation strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Show where this slide sits in the deck's 5-part narrative arc
+    expected_content_type: 5 short section-name labels in chevron segments, current one highlighted
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "'Revamped Business Model' tab is highlighted here, one step on from p1"
+  - section_id: sec-key-message
+    section_name: Key message headline
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: State the slide's single takeaway - value creation via strategic partnership
+    expected_content_type: one-line bold claim sentence
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-partner-value-flow
+    section_name: Partner / target / value-proposition trio
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: "top-band, lower row (left two-thirds, r1c1-r1c3 of a 3-col upper grid)"
+    section_purpose: Establish who the partner is, who they serve, and what value results
+    expected_content_type: 3 bordered boxes (XYZ Ltd profile, Target Customer Group, Customer Value Proposition) linked by an arrow and a plus icon
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "XYZ Ltd box flows into Target Customer Group via a plain arrow; Target Customer Group and Customer Value Proposition are joined by a circled plus icon signalling 'combination = the offer'"
+  - section_id: sec-alliance-model
+    section_name: Strategic alliance model description
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: "left-third (mid)"
+    section_purpose: Explain the resource/revenue-sharing logic behind the partnership
+    expected_content_type: heading + two italic sub-lists of bullet points (partner resources vs. XYZ Ltd resources)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Fed by a small icon row (double arrow, money bag, growth chart) linking it visually to the XYZ Ltd box above"
+  - section_id: sec-key-partners
+    section_name: Key partners logo groups
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: "left-third (bottom)"
+    section_purpose: Evidence the breadth of the partner ecosystem across 4 partner types
+    expected_content_type: 4 labeled logo groups (charger distributor/manufacturer, EV manufacturers, commercial EV partner, engagement partners)
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-customer-journey-flow
+    section_name: Customer journey icon flow
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: "center-right (spans most of the lower two-thirds of the right side)"
+    section_purpose: Walk through the end-to-end customer experience with the charging service
+    expected_content_type: horizontal sequence of ~5 pictogram nodes connected by arrows, with branching dashed paths for the 'unreachable station' case
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Largest single visual element on the page; anchors the whole right-hand two-thirds of the canvas"
+      - "Two large purple downward block-arrows connect this flow to the App Features and Engagement Activities lists below it"
+  - section_id: sec-app-features
+    section_name: App features list
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: "center (lower, left of the engagement-activities column)"
+    section_purpose: Detail the app capabilities that power the customer journey
+    expected_content_type: 6 icon + short-label rows, with a rotated 'App Features' side tab
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-engagement-activities
+    section_name: Engagement activities list
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: "right-third (lower)"
+    section_purpose: Detail the ancillary engagement/retail activities available at charging stops
+    expected_content_type: 6 icon + short-label rows, with a rotated 'Engagement activities' side tab
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-footnote
+    section_name: Source footnote
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: solution-overview
+    relative_position: "bottom-strip (right corner)"
+    section_purpose: Cite the source for the target-segment sizing figures
+    expected_content_type: 'tiny italic citation text ("1: Avendus Industry Report")'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: |
+    top-band: nav strip + key-message headline
+    left-third: XYZ Ltd profile box -> icon row -> alliance-model box -> Key Partners logo groups
+    top row, right two-thirds: Target Customer Group + Customer Value Proposition boxes fed from the XYZ Ltd box
+    center-right, lower two-thirds: Customer Journey banner + horizontal icon-flow diagram, flanked by vertical App Features (left) and Engagement Activities (right) icon lists feeding the flow via large purple arrows
+    bottom-right corner: tiny source footnote
+  reading_flow: "nav -> headline -> left column top-to-bottom (XYZ Ltd -> alliance model -> partners) in parallel with top-right boxes (target group, value prop) -> Customer Journey flow left-to-right -> App Features / Engagement Activities feeding the flow -> footnote"
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: "#6B2FA0", name: "deep purple", usage: "nav strip, section header bars (XYZ Ltd, Customer Journey, Key Partners), box borders" }
+    - { hex: "#FFFFFF", name: "white", usage: "canvas and box fills" }
+    - { hex: "#231F20", name: "near-black charcoal", usage: "headline and body text, line icons" }
+  typography:
+    family: sans-serif (same corporate sans as p1)
+    weight_contrast: moderate - bold section-header labels on purple fills vs. small regular body bullets; this page has the smallest body type size in the batch given information density
+    notes: "heavy reliance on italic sub-headings within boxes (e.g. 'EV charger distributor/manufacturer resources:') to separate nested bullet groups"
+  spacing_rhythm: "tight - many bordered boxes packed edge-to-edge with thin purple rules; rotated side-tab labels ('App Features', 'Engagement activities') used to save horizontal space"
+  icon_style: "thin monochrome black line-icons (outlined pictograms: EV, phone+map, pump, car, storefront, coffee cup) for the journey/feature/engagement rows - no color fills, consistent stroke weight"
+  chart_treatments: "none - this page is diagram/flow-led rather than chart-led"
+candidate_block_schemas:
+  - "purple-header box: solid purple rounded-rect label bar as the top of a bordered white content box, reused for XYZ Ltd / Key Partners / Customer Journey headers"
+  - "icon-flow diagram: horizontal sequence of pictogram nodes connected by thin arrows, with a dashed branch path for an exception case"
+  - "rotated side-tab list: vertical purple label tab + a stacked list of icon+text rows feeding into a diagram via a block arrow"
+  - "logo-strip: category label + aligned row of partner logos, repeats per partner type"
+family_hints:
+  - "corporate purple/violet palette carried over from p1 (deep purple headers, white canvas, thin purple rule under title)"
+  - "flat black line-icon system used for functional/process content (distinct from the colorful badge icons seen elsewhere in the deck)"
+  - "purple block arrows used as a connective/flow device between stacked content groups"
+  - "5-tab chevron deck-navigation strip present, consistent with p1"
+quality_flags: []

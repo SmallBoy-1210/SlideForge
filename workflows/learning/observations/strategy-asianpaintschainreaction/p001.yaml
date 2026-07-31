@@ -1,0 +1,82 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p001'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'sonnet-pass2'
+  rationale: 'Confirmed on render: deck opener with competition/initiative branding (asianpaints + "CHAIN REACTION" wordmark lockup), three team-member persona cards with photos, roles and companies, and a "Team: InterConnectors" name banner, all over a full-bleed decorative icon collage. Sparse textual content, no argument or data. Textbook title archetype; pass-1 rationale matches render, confidence retained.'
+sections:
+  - section_id: 'sec-hero-collage'
+    section_name: 'Full-bleed icon collage background'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'full-bleed (background)'
+    section_purpose: 'Set an energetic, supply-chain-themed tone (gears, delivery truck, paint tins, hands operating a phone, stopwatch) behind the brand lockup rather than carrying data.'
+    expected_content_type: 'decorative icon/illustration collage, no labels or data'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Mixes flat vector icons (gear, truck, plus-signs, dashes) with grayscale duotone photographic cutouts (hands) and full-color product photography (paint tins) on one solid yellow field.'
+      - 'Small caption tags in braces ("{ demand surge }", "{ On time delivery }") float inside the collage, naming the supply-chain themes the case addresses.'
+  - section_id: 'sec-title-lockup'
+    section_name: 'Asian Paints x Chain Reaction wordmark lockup'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center'
+    section_purpose: 'State the competition/initiative identity as the slide''s single focal element.'
+    expected_content_type: 'brand logo + bold display wordmark, 2 lines'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Asian Paints logo mark (orange/purple ribbon) paired with bold condensed all-caps "CHAIN REACTION" in red/indigo — the deck''s two chrome hues.'
+  - section_id: 'sec-team-persona-row'
+    section_name: 'Team member persona cards'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'center (row, below title)'
+    section_purpose: 'Introduce the three presenting team members with photo, name, and current internship/affiliation.'
+    expected_content_type: 'circular photo + name + 1-line affiliation, x3'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Exactly 3 cards, evenly spaced, circular photo crop, white bold name + affiliation text directly on the yellow field (no card border/fill).'
+  - section_id: 'sec-team-name-banner'
+    section_name: 'Team name banner'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-center'
+    section_purpose: 'Name the team ("InterConnectors") as a single identifying tag distinct from the individual member cards above it.'
+    expected_content_type: 'short italic-bold label on a solid rounded-rect chip'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Solid purple rounded-rectangle chip, white italic bold text — same chip grammar as blk.section-header-chip.001 but used here for team identity rather than a content-zone label.'
+linked_block_schema_ids_considered:
+  - 'blk.section-header-chip.001 (team-name banner: solid-fill rounded chip + bold white text matches the chip anatomy, though function here is identity not zone-labeling)'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed yellow field; scattered collage icons in all four corners and edges; vertical center column (top-to-bottom): brand lockup, 3-up persona row, team-name chip.'
+  reading_flow: 'Center brand lockup first (largest, highest-contrast text) -> down to persona photos/names -> team-name chip; peripheral collage read last as ambient texture.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#F5A623', name: 'saturated golden yellow (field)' }
+    - { hex: '#E63329', name: 'red accent (speech bubble, wordmark)' }
+    - { hex: '#4B2683', name: 'indigo/purple accent (wordmark, banner chip, gear-panel)' }
+    - { hex: '#1B1B1B', name: 'near-black outline/text' }
+    - { hex: '#FFFFFF', name: 'white (persona frames, chip text)' }
+  font_tendencies: 'Bold condensed all-caps display sans for the wordmark; regular-weight bold sans for names/affiliations; italic bold sans for the team-name chip. High weight contrast between display and caption text.'
+  spacing_rhythm: 'Generous negative space (solid yellow field) around clustered elements; center column tightly stacked, collage elements loosely and asymmetrically scattered at the margins.'
+  icon_style: 'Mixed: flat solid/line icons (gear, truck, stopwatch, plus-signs, dash ticks) plus grayscale duotone photo cutouts (hands) and real product photography (paint tins) — an eclectic collage rather than one consistent icon pack.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Icon-collage hero background: solid color field scattered with mixed flat-icon and duotone-photo elements plus bracketed theme tags — a decorative bookend treatment, not yet matched to an existing block.'
+family_hints:
+  - 'Full-bleed saturated brand-color field (yellow) as the title-slide canvas, distinct from the white/navy split-band treatments seen in other decks.'
+  - 'Persona cards presented bare (no border/card fill) directly on the background field, unlike bordered insight-card treatments used elsewhere for content.'
+quality_flags: []

@@ -1,0 +1,89 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p013
+source_id: src.marketing-asian-paints-canvas-2024
+page: 13
+slide_archetype: go-to-market
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Primary go-to-market confirmed on render review: the slide is dominated by a
+    hotel-partnership channel mechanism (establish partnership -> obtain guest list ->
+    personalized marketing -> follow-up engagement -> conversion). Secondary archetype changed
+    from recommendation to solution-overview — this is Idea 3/4 in the same ''IDEA N/4'' pitch
+    sequence as p009/p011/p014, introducing the concept by name before detailing its channel
+    mechanism, rather than arguing for a chosen option with an imperative claim. Unlike Idea 1
+    and 2, Idea 3 has no separate ''Contd'' slide, so pitch and mechanism are fused on one page —
+    a genuine hybrid, hence both archetypes recorded.'
+sections:
+  - section_id: sec-idea-title
+    section_name: 'Idea name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'Names concept 3 of 4.'
+    expected_content_type: 'short bold-italic title phrase with idea counter (''IDEA 3/4: ...'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same white bold italic on red-orange banner treatment as sibling idea slides.'
+  - section_id: sec-key-message
+    section_name: 'Idea elevator-pitch statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'upper-band (below title)'
+    section_purpose: 'States the single-sentence core idea — converting hotel-guest admiration of room design into a home makeover sale via hotel partnerships.'
+    expected_content_type: 'one full-width sentence in a bordered purple box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Only slide in this idea-sequence to state the pitch as a complete claim sentence rather than a naming/pillar layout.'
+  - section_id: sec-narrative-comic
+    section_name: 'Guest-to-lead narrative strip'
+    section_archetype: implementation-step
+    parent_slide_archetype: go-to-market
+    relative_position: 'center-band (dashed-border panel)'
+    section_purpose: 'Illustrates, panel by panel, how a delighted hotel guest becomes a contacted sales lead.'
+    expected_content_type: '4 illustrated panels (hotel room photo, thinking persona with quote, AP executive on a call, conversion/magnet icon) linked by red arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Enclosed in a dashed red border distinguishing it as a self-contained narrative unit within the slide.'
+      - 'Mixes cartoon personas and iconography rather than the photoreal hero style used in Ideas 1-2.'
+  - section_id: sec-partnership-process
+    section_name: 'Five-stage partnership process chevron'
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-band
+    section_purpose: 'Details the operational steps of the hotel-partnership channel strategy from first outreach to conversion.'
+    expected_content_type: '5 chevron-labeled stages (Establish Partnership / Obtain Guest List / Personalized Marketing / Engage by Follow-Up / Convert), each with a colored description box below'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each of the 5 stages has its own accent color for the description box beneath the shared purple chevron strip.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: idea title; upper-band: elevator-pitch statement; center-band: dashed-border narrative comic strip; bottom-band: 5-stage partnership chevron with colored description boxes'
+  reading_flow: 'top-to-bottom through title, pitch, narrative strip, then left-to-right across the bottom chevron'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#EE3A21 (title banner red-orange)'
+    - '#5B1F8C (elevator-pitch box border and chevron purple)'
+    - '#E8443D (narrative-strip arrows and dashed border)'
+    - '#C8E6B0, #C7DFF5, #FBD9B9, #F5A3E0, #FBEAA6 (five distinct pastel accent colors, one per chevron-stage description box)'
+  fonts: 'sans-serif throughout; bold italic uppercase title banner, italic serif-leaning quote text in the narrative strip, regular sans body text in the chevron boxes'
+  spacing_rhythm: 'narrative strip uses uneven spacing driven by illustration size; bottom chevron uses an even 5-across grid'
+  icon_style: 'mixed — cartoon personas and a stylized magnet/people icon in the narrative strip; no icons in the chevron row (text-only description boxes)'
+  chart_treatments: 'not applicable — no charts on this page'
+candidate_block_schemas:
+  - 'dashed-border narrative comic strip: 3-4 illustrated panels with speech bubbles connected by arrows, used to dramatize a customer scenario'
+  - '5-stage colored-accent process chevron: shared purple chevron header, each stage box below tinted a distinct pastel color'
+family_hints:
+  - 'First idea-pitch slide in the sequence to use a complete-sentence key-message-banner instead of a pillar/persona layout — signals a distinct sub-family for channel-strategy ideas vs. product-concept ideas'
+  - 'Cartoon-illustration narrative style reused from the persona quote clusters on p009/p011, bridging the two visual languages'
+quality_flags:
+  - classification-revised-sonnet-pass2

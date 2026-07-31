@@ -1,0 +1,59 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p031
+source_id: src.finance-exchequer-iima-netmeds
+page: 31
+slide_archetype: solution-overview
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Table detailing how Netmeds leverages technology for competitive differentiation (Fraud Detection, Prescription Digitization, Delivery Optimization, etc.). Explains the big-idea technology advantages driving the solution.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: evidence-block'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Leveraging Technology for Differentiation).'
+    expected_content_type: 'title-case headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-tech-diff-table
+    section_name: 'Technology-differentiation feature table'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: center
+    section_purpose: 'List technology-enabled features that differentiate the Netmeds platform, naming the underlying technology and explaining the mechanism, as evidence for the solution''s competitive edge.'
+    expected_content_type: '3-column table (Feature, Technology, Description), 7 rows, alternating zebra row shading'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Solid dark-teal header row with bold white centered column titles; body rows alternate light-grey and white fill; no icons, text-only.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | center: single full-width 3-column x 7-row zebra-striped table | bottom: empty'
+  reading_flow: 'Title, then top-to-bottom down the Feature column, reading each row left-to-right (Feature -> Technology -> Description).'
+  density: dense
+token_readings:
+  dominant_colors: 'Dark teal (~#1B7F7A) header row with white text, alternating light-grey (~#E8ECEC) and white row fills, black body text.'
+  font_tendencies: 'Sans-serif; header bold white centered; Feature/Technology columns bold or medium-weight black left-aligned; Description column regular weight black, longest text block on the slide.'
+  spacing_rhythm: 'Uniform row height sized to the longest description; tight column padding; table occupies roughly the top two-thirds of the canvas.'
+  icon_style: 'None — pure text table, no icons.'
+  chart_treatments: 'Not applicable — text table, no chart.'
+candidate_block_schemas:
+  - 'Three-column feature/technology/description table with solid dark-teal header band and alternating zebra-striped rows.'
+family_hints:
+  - 'Solid-border zebra-striped table with dark-teal header recurs as the deck''s primary data-table treatment (compare p033); distinct from the dotted-gridline table on p029.'

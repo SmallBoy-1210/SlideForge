@@ -1,0 +1,74 @@
+observation_id: obs.others-renew-2.p011
+source_id: src.others-renew-2
+page: 11
+slide_archetype: implementation
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render p011.png. ''Business Roadmap'' shows a 6-stage
+    technical-development chevron sequence (repeated across 2 rows with team-size
+    captions) plus a coarser 5-stage business-phase band with month-range timeframes
+    - a clear phased execution plan. Matches implementation cleanly.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: top-band
+  section_purpose: 'Name the slide as the CEMS rollout roadmap.'
+  expected_content_type: 'bold header label + one italic descriptive phrase'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Extensive Roadmap for rollout of CEMS'' is a noun phrase with no claim clause (pass1-content-mismatch-corrected).'
+- section_id: sec-technical-roadmap-chevrons
+  section_name: 'Technical development chevron sequence'
+  section_archetype: phase-row
+  parent_slide_archetype: implementation
+  relative_position: 'upper-middle band (2 rows, full width)'
+  section_purpose: 'Sequence the twelve technical build/test/rollout stages with the team assigned to each.'
+  expected_content_type: '2 rows of 6 chevron stages each, with a team-composition caption beneath most stages'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Chevron shape and per-stage team captions do not match blk.chevron-nav-strip.001''s purpose (deck-wide wayfinding with one active/highlighted segment repeated across many slides); this is a single-slide process sequence with no active-segment highlighting, so that block is not linked.'
+- section_id: sec-business-phase-timeline
+  section_name: 'Business phase timeline band'
+  section_archetype: phase-row
+  parent_slide_archetype: implementation
+  relative_position: 'bottom band (full width)'
+  section_purpose: 'Give the coarser business-facing phases with month-range timeframes and activity bullets.'
+  expected_content_type: '5 header-chip cards, each with a bullet list and a month-range footer label'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Carries a secondary timeline-band signal (month-range footer per stage, e.g. ''0-8 MONTHS''), but the dominant visual form is discrete labeled stage cards rather than a continuous axis, so phase-row remains the primary archetype.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title band; two stacked rows of 6 chevrons each (technical roadmap); bottom band of 5 header-chip stage cards with month-range footers (business roadmap).'
+  reading_flow: 'Title -> left-to-right across chevron row 1 -> left-to-right across chevron row 2 -> left-to-right across the 5 bottom stage cards.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - dark chevrons, header chips, month-range footers)'
+  - '#8cc63f (light lime-green chevrons in row 1)'
+  - '#dbead2 (pale green stage-card bodies)'
+  - '#ffffff (page background)'
+  font_tendencies: 'Bold sans-serif chevron/chip labels, regular sans supporting captions and bullet text.'
+  spacing_rhythm: 'Evenly spaced chevron sequence with consistent arrow-notch spacing; bottom band uses the deck''s standard dashed-border card rhythm.'
+  icon_style: 'None - purely typographic chevrons and card labels.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Chevron process roadmap: two stacked rows of 6 directional chevrons, each optionally captioned with a team-composition line beneath - a phase-row implementation distinct from both blk.chevron-nav-strip.001 (deck nav) and blk.colored-cell-gantt.001 (table Gantt); worth considering as its own block if corroborated in other decks.'
+family_hints:
+- 'Only slide in this deck combining two different phase-row granularities (micro technical steps vs. macro business phases) on one canvas.'
+quality_flags:
+- pass1-content-mismatch-corrected

@@ -1,0 +1,123 @@
+observation_id: 'obs.strategy-sparsh-iimb-submission.p004'
+source_id: 'src.strategy-sparsh-iimb-submission'
+page: 4
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Clear implementation slide for parenting awareness campaign. Title ''Increasing Parents awareness'' sets the context. Four numbered execution touchpoints shown via circular diagram segments (work sites, health providers, local businesses, media outlets). Map visualization on right shows geographic rollout with location markers and implementation notes. Structured execution flow with identified touchpoints and workstreams.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section chevron strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'Shows the six deck sections as chevron tabs for orientation; ''Transportation'' still shown highlighted rather than ''Parenting Awareness''.'
+    expected_content_type: '6 chevron tab labels, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same highlight-state anomaly as p003: active tab does not match this page''s actual topic (Parenting Awareness), suggesting the chevron highlight is not updated per slide across this deck.'
+  - section_id: 'sec-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-left'
+    section_purpose: 'Names the initiative this slide details.'
+    expected_content_type: 'bold black topic phrase, single line'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Plain topic phrase (''Increasing Parents awareness''), not a so-what claim sentence — correctly slide-title, not key-message-banner.'
+  - section_id: 'sec-touchpoints-diagram'
+    section_name: 'Touchpoint category rings'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'left-third'
+    section_purpose: 'Categorizes the four channels (assembly points, medical points, local business, media) through which parents can be reached, as a static legend keyed to the numbered steps at center.'
+    expected_content_type: 'concentric quarter-ring segments, one per touchpoint category, each with a short label'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bespoke concentric-ring category diagram, not a canonical parametric shape — static category legend (no rotation/arrows), so not linked to blk.flywheel-diagram.001 despite the circular form.'
+  - section_id: 'sec-steps'
+    section_name: 'Four awareness-building steps'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'center'
+    section_purpose: 'Details the 4 concrete tactics (meet families at assembly points, leverage health providers, partner with small businesses, tap local media) that operationalize the touchpoint categories at left.'
+    expected_content_type: '4 numbered boxes, bold headline + optional 1-2 elaboration bullets each'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Oversized bold numerals (1-4) precede each step, connected to the touchpoints diagram at left by a thin leader line from step 1.'
+  - section_id: 'sec-roadmap-annotations'
+    section_name: 'Rollout roadmap with tactic callouts'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'right-third'
+    section_purpose: 'Layers 5 specific, geographically-grounded rollout tactics (workplace campaigns, Gram panchayat info-sharing, prayer-point banners, fair announcements) as colored pin callouts onto a winding-road metaphor illustration, plus a framing note above.'
+    expected_content_type: 'decorative road illustration + 5 colored map-pin markers each paired with a short tactic text box'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Pins are proximity-linked to their callout boxes (no leader lines), each pin a distinct color with no evident category meaning to the color choice.'
+  - section_id: 'sec-challenges-note'
+    section_name: 'Implementation challenges note'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-center-right'
+    section_purpose: 'Flags that trust and local-leader support are the key challenge/enabler for the awareness program to land in a rural community.'
+    expected_content_type: 'single bordered paragraph, no explicit mitigation pairing (caveat-only variant)'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-leadership-rationale'
+    section_name: 'Gram Head onboarding rationale'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-right'
+    section_purpose: 'Explains why onboarding rural leaders (Gram Heads) benefits the program: community buy-in, parent reach, resource networks, sustainability.'
+    expected_content_type: '5 bold bullet points in a bordered box'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron strip; below-left: slide title; left-third: concentric touchpoint rings; center: 4 numbered step boxes; right-third upper: framing note + winding road with 5 pin callouts; right/bottom: challenges note + Gram Head rationale box'
+  reading_flow: 'top chevron, title, then left-to-right/top-to-bottom through the numbered steps (with the touchpoint rings read alongside as a category key), then right side road-and-pin narrative top-to-bottom, ending at the two bottom rationale/challenge boxes'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #1F3864 (dark navy) — nav strip active tab, darkest touchpoint ring, bold step numerals'
+    - 'approx #2E75B6 / #9DC3E6 (mid/light blue) — outer touchpoint rings, bordered text boxes'
+    - 'approx #808080 (grey) — outermost touchpoint ring and road asphalt'
+    - 'multicolor map pins: teal, purple, blue, red, yellow'
+  fonts:
+    - 'sans-serif throughout'
+    - 'bold black slide title, largest plain text on the page'
+    - 'oversized bold blue numerals (1-4) for the step sequence'
+    - 'regular-weight body text in light-blue-bordered boxes; bold emphasis only in the bottom rationale list'
+  spacing_rhythm: 'left two-thirds tightly packed (rings + steps), right third looser with more white space around the road illustration'
+  icon_style: 'map-pin markers as the only iconographic element; no other pictograms'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Concentric quarter-ring touchpoint-category diagram (static legend, not rotating) — distinct from the flywheel/cycle block; no existing block matches.'
+  - 'Winding-road-with-pins rollout metaphor as an annotation-layer carrier — a decorative base image bearing point-in-sequence callouts, similar in spirit to pin-marker-map but on an illustrative road rather than a geographic map.'
+family_hints:
+  - 'Numbered-step-with-oversized-numeral convention (1-4) reused from p002''s process chain, but rendered as stacked boxes here rather than arrow-connected chain.'
+quality_flags: []

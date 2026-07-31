@@ -1,0 +1,121 @@
+observation_id: obs.prod-analytics-winzo-boss-2024.p004
+source_id: src.prod-analytics-winzo-boss-2024
+page: 4
+slide_archetype: solution-overview
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Pillar-based solution structure: three columns addressing User Engagement, User Retention, and Monetization Opportunities. Each pillar showcases multiple features (Community Development, Variable Complexity, UI Enhancements, Badges, Streaks, etc.) with supporting detail, icons, and mockups. Names and visualizes proposed solution before detail.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band'
+    section_purpose: 'Orient the reader within the deck''s 5-part structure and mark this slide as the "Proposed Solutions" beat.'
+    expected_content_type: '5 chevron segments with short section-name labels, one highlighted as active'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical strip to p002/p003 with the active segment advanced to "Proposed Solutions" (third of five) — confirms persistent per-slide wayfinding.'
+  - section_id: sec-user-engagement-pillar
+    section_name: 'User Engagement solution pillar'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third'
+    section_purpose: 'Propose 3 features that increase user engagement, each with rationale bullets.'
+    expected_content_type: 'purple icon+title zone header + 3 stacked sub-cards (gold/black header bar + icon + dashed-border bullet body), one includes a small annotated wireframe sketch'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Community Development and Variable Complexity Levels sub-cards use a dashed-border lavender body box with a green checkmark icon marking approved rationale — matches blk.insight-card.001''s "dashed = emphasis" rule exactly.'
+      - 'UI Enhancements sub-card includes a small low-fidelity wireframe sketch (search bar + 3 placeholder image-boxes with X icons) illustrating a proposed card-grouping layout — a genuine annotated-layout sketch, not a blank placeholder.'
+  - section_id: sec-user-retention-pillar
+    section_name: 'User Retention solution pillar'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (upper two-thirds)'
+    section_purpose: 'Propose 3 retention mechanics (notifications, badges, streaks) with illustrations and rationale bullets.'
+    expected_content_type: 'purple icon+title zone header + 3 side-by-side sub-columns (black/gold header bar + illustration + bullet list)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Sub-columns (App Notifications, Badges, Streaks) pair one colorful illustration per concept with a plain bullet list beneath — no visible card border, so not linked to blk.insight-card.001 despite the shared header-chip grammar.'
+  - section_id: sec-monetization-pillar
+    section_name: 'Monetization Opportunities solution pillar'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Propose 2 monetization mechanics (paid difficulty skip, paid in-game items) with rationale bullets.'
+    expected_content_type: 'purple icon+title zone header + 2 side-by-side sub-cards (black/gold header bar + bullet body)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-retry-mockup-annotation
+    section_name: 'Paying for Retry Opportunities annotated mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Demonstrate the proposed paid-retry feature directly on the in-app screen it would modify.'
+    expected_content_type: 'single phone-frame screenshot + red dashed emphasis circle + purple pointer arrow + callout text box + rationale bullets'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pointer-line callout style (dashed circle -> arrow -> boxed text) matches blk.product-mockup-flow.001''s "pointer-line" variant; the callout box functions as an annotation-layer bonded to this mockup rather than a separate section.'
+  - section_id: sec-user-education-band
+    section_name: 'Solve For User Education annotated mockup band'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip (full-width, 3-col row)'
+    section_purpose: 'Demonstrate 3 proposed user-education features directly on annotated in-app screens.'
+    expected_content_type: '3 sub-columns, each a phone-frame screenshot (one sub-column has 2 phones) + red dashed circle + arrow + callout text box + rationale bullets'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Same pointer-line annotation grammar as sec-retry-mockup-annotation, repeated 4 times across 3 sub-columns (Stepwise User Assistance shows a 2-screen Ludo sequence) — the deck''s dominant recurring device for proposing UI changes.'
+      - 'Full-width purple "Solve For User Education" header bar spans all 3 sub-columns as one zone header.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 5-segment chevron nav (active "Proposed Solutions") + WINZO logo right | upper body: 3 columns, each under its own purple icon+title header bar — User Engagement (left, 3 stacked sub-cards) / User Retention (center, 3 side-by-side sub-columns) / Monetization Opportunities (right, 2 sub-cards over 1 full-width annotated-mockup sub-card) | full-width purple "Solve For User Education" header bar | bottom band: 3 sub-columns of annotated phone mockups with dashed-circle + arrow + callout | bottom-right corner: small red house-shaped page-number badge ("3")'
+  reading_flow: 'Nav strip first, then left-to-right across the three upper pillars, then down into the monetization column''s mockup, then left-to-right across the bottom education band.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2E83', name: 'purple pillar zone-header fill' }
+    - { hex: '#C99A2E', name: 'gold sub-card header-bar fill (gradient to black)' }
+    - { hex: '#EDE0F5', name: 'lavender dashed-border card fill' }
+    - { hex: '#E53935', name: 'red dashed annotation-circle stroke' }
+    - { hex: '#3FA34D', name: 'green checkmark rationale icon' }
+  font_tendencies: 'Bold white sans-serif on purple/gold header bars; regular-weight sans for bullet bodies with inline bold on key phrases; italic placeholder text inside the mock search-bar sketch.'
+  spacing_rhythm: 'Tightly packed 3-4 column grid with nested sub-card grids inside each pillar — the densest slide seen in this deck so far, minimal margins between sub-cards.'
+  icon_style: 'Colorful flat/duotone illustration icons (community figures, gear+speedometer, phone+UI, hand+heart, cash bags, badges, trophy) paired one-per-concept; consistent small-scale line icons (checkmark, gear+lightbulb) inside the dashed rationale boxes.'
+  chart_treatments: 'None — no charts on this slide; all content is icon/mockup/text.'
+candidate_block_schemas:
+  - 'Low-fidelity wireframe sketch (search bar + placeholder image boxes with X icons) illustrating a proposed layout change — a genuine small-scale wireframe, distinct from a blank "Wire-Frames" heading.'
+  - 'Phone-frame screenshot + red dashed emphasis circle + purple pointer arrow + boxed callout text, repeated 5 times across this slide alone — the deck''s standard "propose a UI change" device.'
+  - 'Small red house-shaped page-number badge in the bottom-right corner (matches p002/p003 — confirms recurring deck chrome).'
+family_hints:
+  - 'Gold-to-black gradient sub-card header bars are a second header-chip variant alongside the flat purple pillar headers — a two-tier header hierarchy (pillar-level vs. feature-level) worth carrying into family drafting.'
+  - 'Dashed-circle + arrow + callout-box annotation is now confirmed 5x on this single slide — very strong, low-risk evidence for blk.product-mockup-flow.001''s pointer-line variant in this deck.'
+quality_flags:
+  - 'watermark-present-not-design-signal: diagonal grey/blue "CrackTank" distributor watermark crosses the center of this render; excluded from palette tokens and not recorded as a section.'
+  - 'block-evidence-linked: 5 pointer-line annotated mockups on this single slide substantially strengthen blk.product-mockup-flow.001''s corpus evidence beyond its existing 3-deck base — flagged for orchestrator confidence review.'

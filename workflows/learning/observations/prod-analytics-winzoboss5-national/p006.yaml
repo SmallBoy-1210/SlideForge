@@ -1,0 +1,312 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p006
+source_id: src.prod-analytics-winzoboss5-national
+page: 6
+slide_archetype: diagnosis
+classification:
+  confidence: 0.65
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Re-read against render: pass-1 called this solution-overview (0.78)
+    with secondary problem-framing, but roughly four-fifths of the canvas is user-need
+    analysis -- Jobs-to-be-Done framework (Core/Emotional/Social/Secondary/Anti-jobs),
+    a persona-to-CJTBD mapping, a Think-Feel-Do empathy map of the *current* app experience,
+    and a ''They want / Today / So what'' gap-analysis triplet. Only the right column
+    even names a solution direction (''Why Community Gaming & Geoadaptive UI'' as
+    a heading, backed by retention/session/conversion behavioral rationale and a game-theory
+    concept table) -- no mockups, screens, or concrete feature pillars are shown here
+    (those appear on p007). Sonnet-pass2 reverses pass-1''s emphasis: primary = diagnosis
+    (root-cause/current-state analysis of user needs and app gaps), secondary = solution-overview
+    (the right column bridges into naming the coming solution). Confidence held below
+    0.70 because the weighting between diagnosis and solution-overview is itself a
+    close call the orchestrator should confirm.'
+  escalation_reason: Primary/secondary archetype order was reversed from pass-1's
+    reading based on visual-weight re-assessment (80% diagnosis content vs. 20% solution-naming
+    content); confidence <0.70 per rubric requires orchestrator review of this reclassification.
+sections:
+- section_id: sec-nav-strip
+  section_name: Deck section chevron navigation
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: Show the deck's 8-part structure and highlight the current section
+    (User Empathy).
+  expected_content_type: 8 chevron segments, 1 highlighted
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-jtbd-title
+  section_name: Customer JTBD topic header
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (top)
+  section_purpose: Name the topic of the Jobs-to-be-Done panel below; a topic label,
+    not a stated conclusion.
+  expected_content_type: full-width banner text
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Topic label, not a claim -- kept off key-message-banner.
+- section_id: sec-jtbd-context
+  section_name: Tier-1 customer context assumption
+  section_archetype: assumption-note
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (upper)
+  section_purpose: State the assumed behavioral basis (short attention windows, high-spec
+    phones, low clutter tolerance, competitor-switcher expectations) underpinning
+    the JTBD analysis.
+  expected_content_type: boxed context paragraph
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-jtbd-triple
+  section_name: Core / Emotional / Social job cards
+  section_archetype: insight-card
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (upper-mid)
+  section_purpose: 'Break the customer job down into three parallel dimensions: functional
+    (fair fast match), emotional (respected, safe, skilled), and social (signal mastery
+    credibly).'
+  expected_content_type: 3 icon + heading + paragraph cards
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-jtbd-secondary-anti
+  section_name: Secondary job and anti-jobs pair
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (mid)
+  section_purpose: Flag a secondary Bharat-overlay job to preserve ('always keep')
+    alongside anti-jobs to avoid ('ensure to avoid in solution') -- a keep/avoid guidance
+    pair for the coming solution design.
+  expected_content_type: 2 colored boxes (green 'keep', red 'avoid') with connecting
+    arrow callouts
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Keep/avoid polarity rather than a strict risk-then-mitigation pairing; closest
+    taxonomy fit is risk-mitigation-box's broadened caveat-list variant.
+- section_id: sec-personas-mapped-title
+  section_name: Personas mapped to CJTBD topic header
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (mid-lower)
+  section_purpose: Name the topic of the persona-to-job mapping below.
+  expected_content_type: full-width banner text
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-personas-summary
+  section_name: Tier-1 user want summary
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (lower-upper)
+  section_purpose: State the unifying need (clean, trusted interface with fair skill-based
+    options, AI tips, shareable wins, control) that all 4 personas below share.
+  expected_content_type: 1 boxed sentence
+  visual_priority: 3
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-personas-cards
+  section_name: Four persona need cards
+  section_archetype: persona-card
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (lower)
+  section_purpose: Restate the 4 named personas (Aspirational Hustler, Seasonal Fantasy
+    Fan, Mid-core Challenger, Safety-First Pragmatist) each with a short need statement,
+    as interlocking puzzle pieces.
+  expected_content_type: 4 puzzle-piece-shaped cards, heading + 1-2 line need
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Puzzle-piece interlocking shape is a distinctive visual treatment not seen in
+    blk.insight-card.001's variants -- candidate for a family-specific persona-card
+    visual.
+- section_id: sec-thinkfeeldo-title
+  section_name: Think-Feel-Do topic header
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: center-third (top)
+  section_purpose: Name the topic of the empathy-map panel below; a topic label, not
+    a stated conclusion.
+  expected_content_type: full-width banner text
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-thinkfeeldo-map
+  section_name: Thinks / Feels / Does empathy map
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: center-third (upper-mid)
+  section_purpose: 'Document current-app user psychology across three empathy-map
+    dimensions: what Tier-1 users think, feel, and do.'
+  expected_content_type: 3 speech-bubble labeled sections, each 2-3 bullet lines
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-operating-principles-title
+  section_name: Empowered Customer Operating Principles topic header
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: center-third (mid-lower)
+  section_purpose: Name the topic of the want/today/so-what gap-analysis rows below.
+  expected_content_type: full-width banner text
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-operating-principles-rows
+  section_name: Want / today / so-what gap rows
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: center-third (lower)
+  section_purpose: Argue 3 design implications by contrasting what users want, what
+    the app does today, and the resulting so-what gap, each tagged with a design-principle
+    label.
+  expected_content_type: 3 gradient bars, 3-line structured text + side label tag
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''They want / Today / So what'' triplet with a right-side principle-name tag
+    -- no existing block schema captures this structured gap-analysis row; candidate
+    for a dedicated block.'
+- section_id: sec-community-gaming-title
+  section_name: Why Community Gaming & Geoadaptive UI topic header
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: right-third (top)
+  section_purpose: Name the emerging solution direction as a topic heading, bridging
+    from user-empathy analysis toward the solution (detailed on subsequent slides).
+  expected_content_type: full-width banner text
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-community-gaming-rationale
+  section_name: Retention/session/social/rivalry/conversion rationale list
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: right-third (upper-mid)
+  section_purpose: Justify the solution direction with 5 behavioral mechanisms (retention,
+    session length, social acquisition, city rivalry, conversion) each explained in
+    1 line.
+  expected_content_type: 5 icon + heading + 1-line items, staggered/overlapping layout
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Staggered/overlapping card placement is a family-specific visual variant of the
+    icon-label-list vertical ladder.
+  section_archetype_original: icon-label-list
+- section_id: sec-gametheory-table
+  section_name: Game theory concepts applied to UI table
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: right-third (lower)
+  section_purpose: Map 4 game-theory concepts (Signalling Theory, Nash Equilibrium,
+    Screening, Coordination Game) to their design implication for the UI revamp.
+  expected_content_type: 2-column x 4-row table, color-coded rows, rotated section
+    label
+  visual_priority: 2
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-footer-logo
+  section_name: Footer brand watermark
+  section_archetype: logo-strip
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-strip (center)
+  section_purpose: Persistent WinZo brand watermark in the footer.
+  expected_content_type: 1 logo image
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-team-footer
+  section_name: Team footer tag
+  section_archetype: team-attribution
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-strip (left)
+  section_purpose: Persistent deck-footer identifier naming the team and institution.
+  expected_content_type: 'plain text: team name + institution'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip. Three vertical columns beneath: left (JTBD title,
+    context, job triple, secondary/anti-job pair, personas-mapped title+summary+cards),
+    center (Think-Feel-Do title+map, operating-principles title+rows), right (community-gaming
+    title+rationale list, game-theory table). Bottom-strip footer with center watermark
+    logo and left team tag; no source-footnote-strip on this slide.'
+  reading_flow: top nav -> left column top-to-bottom -> center column top-to-bottom
+    -> right column top-to-bottom -> footer
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#D6336C to #F0592B (magenta-to-orange gradient banners)'
+  - '#1B4332/#40916C/#95D5B2 (dark-to-light green JTBD job cards)'
+  - '#B91C1C/#7F1D1D (red anti-job box)'
+  - '#7B2CBF (purple context/persona boxes)'
+  - '#D0BFFF to #9D4EDD (purple gradient operating-principle bars)'
+  font_tendencies: Bold sans-serif for banner titles and card headings; regular sans-serif
+    for body bullets; small bold labels on gradient bars (60-second decision edge,
+    etc.).
+  spacing_rhythm: Three-column tiling, each column internally stacked with tight vertical
+    rhythm; overlapping/staggered card placement introduced for the first time on
+    this page (JTBD title accent shapes, community-gaming icon list).
+  icon_style: Line icons (target, head/heart, chair, person-pair, clock, storefront,
+    buildings) in consistent white-on-color or duotone style; puzzle-piece card shapes
+    for personas.
+  chart_treatments: No charts on this slide -- entirely qualitative frameworks (JTBD
+    grid, empathy map, gap-analysis rows, concept table).
+candidate_block_schemas:
+- '''They want / Today / So what'' structured gap-analysis row with a right-side principle-name
+  tag, repeated 3x on a gradient bar -- no existing block schema captures this.'
+- Puzzle-piece-shaped persona card, 4 interlocking pieces -- distinctive shape variant
+  not in blk.insight-card.001's current variant list.
+family_hints:
+- Magenta-to-orange gradient banners replace the pure orange-red seen on p002-p005
+  -- possible per-nav-tab color variation worth checking across the deck.
+- Heavy use of overlapping/staggered decorative shapes behind headings, a new visual
+  habit not present on earlier pages.
+- No source-footnote-strip on this slide, unlike p002-p005 -- footer citation appears
+  to be optional/content-dependent rather than a fixed per-slide chrome element.
+quality_flags:
+- classification-reclassified-sonnet-pass2

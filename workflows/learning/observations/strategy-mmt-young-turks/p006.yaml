@@ -1,0 +1,77 @@
+observation_id: 'obs.strategy-mmt-young-turks.p006'
+source_id: 'src.strategy-mmt-young-turks'
+page: 6
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.86
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: slide is dominated by a 12-step, two-row "IMPLEMENTATION PLAN" chevron timeline (Brainstorming -> Feasibility Check -> Development -> Testing -> Feedback -> Production Rollout) with team-member staffing counts under each step — the clear implementation signal. A RICE-style feature-prioritization scoring table and a success-metrics/evaluation table support the sequencing decision but do not outweigh the phased execution plan. Pass-1 classification confirmed; confidence raised slightly from 0.83 to 0.86 given the fully labeled 12-step timeline with staffing.'
+sections:
+  - section_id: 'sec-nav-tabs'
+    section_name: 'Deck section tab strip'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Orient the audience within the deck, highlighting "Feasibility Checks" as the current (final) section'
+    expected_content_type: '5 rectangular tab segments, active tab filled solid red'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  - section_id: 'sec-feature-prioritization-table'
+    section_name: 'RICE feature prioritization table'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'left ~55%, upper band'
+    section_purpose: 'Justify which recommended features get built first using a scored prioritization framework'
+    expected_content_type: '7-row x 5-column table (Feature | Reach | Impact | Confidence | Effort | Score) scoring In-app Negotiation, Arrive & Pay, Recognition via badges, Positioning of AA, Bundling of services, Loyalty programs, Allied services'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-success-metrics-table'
+    section_name: 'Product evaluation success metrics table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'right ~45%, upper band'
+    section_purpose: 'Define how the success of the shipped features will be measured post-launch'
+    expected_content_type: '6-row x 3-column table (Success Metrics | Calculation | Purpose): Stickiness ratio, Conversion Rate, NPS, % increase in AA bookings, No. of respective badges, No. of advance pay bookings'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-implementation-timeline'
+    section_name: 'Two-row implementation plan timeline'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom band (full-width, 2 rows x 6 chevrons)'
+    section_purpose: 'Lay out the full execution sequence from ideation to production rollout with staffing at each stage'
+    expected_content_type: '12 sequential chevron steps across 2 stacked rows (row 1: Brainstorming -> Feasibility Check -> Development -> Internal Testing -> QA Intensive Regression Testing -> Feedback Incorporation; row 2: A/B Testing 5% TG -> Feedback Incorporation -> Beta Testing -> A/B Testing 20% TG -> Feedback Incorporation -> Production Rollout), each step captioned with its team composition (e.g. "6 Team Members", "2 Developers, 2 QA Testers")'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Team-composition captions beneath each chevron function as owner-responsibility-box content bundled into this phase-row rather than a separate section — attach rather than split, per the "decorative/attached elements" rule.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: 5-tab nav strip | upper-left: RICE feature-prioritization table | upper-right: success-metrics evaluation table | bottom band: 2-row, 6-chevron implementation-plan timeline with staffing captions'
+  reading_flow: 'top nav -> prioritization table top-to-bottom -> success-metrics table top-to-bottom -> implementation timeline row 1 left-to-right then row 2 left-to-right'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C41E24', name: 'deep red', usage: 'table header rows, active nav tab, "Implementation Plan" section bar' }
+    - { hex: '#F0A986', name: 'salmon/peach', usage: 'alternating table rows, chevron fills' }
+    - { hex: '#FBDDC9', name: 'pale cream-peach', usage: 'secondary alternating table rows' }
+    - { hex: '#000000', name: 'black', usage: 'body text, chevron outlines and captions' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'high — bold all-caps section headers and bold feature/metric names vs. regular-weight numeric/description cells'
+  spacing_rhythm: 'dense, evenly gridded tables; the bottom timeline uses uniform chevron sizing across both rows despite varying caption lengths'
+  icon_style: 'no icons on this slide — purely tabular and chevron-diagram content, a departure from the icon-heavy persona/solution slides earlier in this deck'
+  chart_treatments: 'none — two data tables and one chevron timeline diagram'
+candidate_block_schemas:
+  - 'RICE-style scoring table: feature rows x Reach/Impact/Confidence/Effort/Score columns, numeric cells only'
+  - 'metrics-definition table: metric name + calculation formula + purpose, 3 columns'
+  - 'two-row chevron implementation timeline with per-step staffing captions beneath each chevron'
+family_hints:
+  - 'red/salmon palette and bold all-caps headers continue unchanged, confirming a single deck-wide chrome across every archetype seen in this deck (title, competitive-landscape, persona x2, recommendation, implementation)'
+  - 'this is the first slide in the deck with no icons at all, suggesting this deck reserves icon use for persona/feature-facing content and drops it for purely operational/planning slides'
+quality_flags: []

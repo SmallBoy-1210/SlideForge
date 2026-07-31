@@ -1,0 +1,44 @@
+observation_id: obs.strategy-binance.p008
+source_id: src.strategy-binance
+page: 8
+slide_archetype: reference-list
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Slide body is entirely a numbered bibliography/source list (10 citations with hyperlinks). Title is "References". No recap or call-to-action (rules out conclusion). Promoted archetype: reference-list (distinct from source-footnote-strip which is bottom-edge text). Verified against render: confirmed, no change.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: 'top-band'
+    section_purpose: 'Labels the slide as the reference/bibliography page.'
+    expected_content_type: 'single-word headline (''References'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-reference-list
+    section_name: 'Numbered citation list'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'center (left-aligned, upper portion)'
+    section_purpose: 'Lists every external source cited across the deck.'
+    expected_content_type: '10 numbered, hyperlinked, italic citation lines'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: ''References'' title with thin rule; center-left: 10 numbered italic hyperlinked citations; remainder of canvas is empty white space; no bottom nav strip on this slide.'
+  reading_flow: 'title -> citations top-to-bottom'
+  density: sparse
+token_readings:
+  dominant_colors: ['#1F6FB2 (blue hyperlink text)', '#000000 (title text)', '#FFFFFF (background)', '#F0B90B (gold accent bar top + Binance diamond mark, top-right)']
+  fonts: 'sans-serif title; italic underlined links for the citation list - a distinct register from the deck''s bold-heavy body slides'
+  spacing_rhythm: 'sparse, generous line spacing between citations, no lower-canvas content at all'
+  icon_style: 'none beyond the small top-right Binance diamond mark'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'chevron nav strip is absent here - corroborates blk.chevron-nav-strip.001''s corpus rule that the strip drops on non-argument (reference/backup/closing) slides.'
+quality_flags: []

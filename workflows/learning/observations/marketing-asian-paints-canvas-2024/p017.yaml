@@ -1,0 +1,60 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p017
+source_id: src.marketing-asian-paints-canvas-2024
+page: 17
+slide_archetype: go-to-market
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Proposes omni-channel strategy showing customer journey phases (Need Recognition, Information Search, Evaluation of Alternatives, Purchase Decision, Post-Purchase Behavior) with online and offline touchpoints for each. Focus on channel mix and customer touchpoint strategy.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'Names the strategic framework being proposed for the slide as a short label rather than a full claim sentence.'
+    expected_content_type: 'short title phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold italic white text on full-width red-orange banner, matching the deck-wide title-banner treatment.'
+      - 'Pass-1 labeled this key-message-banner; re-labeled slide-title at section level because the text (''Proposed Omni-Channel Strategy'') is a noun phrase, not a complete claim sentence.'
+  - section_id: sec-customer-journey-diagram
+    section_name: 'Five-stage customer journey framework'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: center
+    section_purpose: 'Maps online and offline touchpoints proposed for each of five customer-journey stages and shows the cyclical relationship between them.'
+    expected_content_type: '5 labeled stage boxes, each split into ONLINE/OFFLINE sub-panels with 3-5 bullet touchpoints, connected by arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Stage boxes arranged in a loose cyclical layout: 3 boxes on the top row (Need Recognition, Information Search, Evaluation of Alternatives), 2 boxes on the bottom row (Post-Purchase Behaviour, Purchase Decision) read right-to-left.'
+      - 'Each stage box has a lavender header bar with the stage name, then two dashed-border sub-boxes labeled ONLINE and OFFLINE containing bullet lists.'
+      - 'Black solid chevron arrows connect adjacent stages; a large purple gradient ribbon arrow beneath the top row loops back from Evaluation of Alternatives to Need Recognition, indicating the cycle repeats.'
+      - 'Selected touchpoints are bolded (e.g. ''Cafe Collabs'', ''Loyalty programs'', ''Exclusive deals'', ''Flexi-payment'') to flag the most differentiated ideas.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; body: 5 stage boxes in a loose ring (3 top, 2 bottom) joined by black chevrons and one large looping purple ribbon arrow'
+  reading_flow: 'left-to-right across the top row, then right-to-left across the bottom row, forming a closed cycle back to the start'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#F03C1E (banner red-orange)'
+    - '#C9A6E0 (lavender stage header)'
+    - '#8B5CC9 (purple ribbon arrow)'
+    - '#FFFFFF (background)'
+    - '#000000 (body text)'
+  fonts: 'sans-serif throughout; bold uppercase for banner and stage headers, regular weight for bullet body text'
+  spacing_rhythm: 'even grid of near-equal boxes with small consistent gutters'
+  icon_style: 'none - text/box-based diagram, no iconography'
+  chart_treatments: 'not applicable (framework diagram, not a chart)'
+candidate_block_schemas:
+  - 'stage-box-with-online-offline-split: header bar plus two dashed sub-boxes each with a bullet list, repeated 5x in a journey diagram'
+family_hints:
+  - 'Bold italic white-on-red-orange full-width title banner (deck-wide convention)'
+  - 'Lavender/purple header bars used for structural sub-groups, distinct from the red brand banner'
+  - 'Dashed purple-outline boxes used as a secondary/nested grouping device'
+quality_flags: []

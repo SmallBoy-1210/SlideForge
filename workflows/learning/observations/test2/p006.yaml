@@ -1,0 +1,104 @@
+observation_id: obs.test2.p006
+source_id: src.test2
+page: 6
+slide_archetype: financial-projection
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  secondary_archetype: kpi-dashboard
+  rationale: "Dual-layer slide showing campaign funnel metrics (awareness/consideration/conversion) AND financial ROI math (Rs10M spend -> Rs11.3M revenue, 412 orders, 0.1% market share); projects year-end outcomes. Confirmed against render: a purple funnel diagram with green stat callouts and conversion-rate annotations occupies the left third, a metrics-definition column and 3 stacked channel-budget pie charts fill the center, and two cream callout boxes (Challenges, Campaign Success Realization) anchor the right third -- financial ROI narrative is the dominant close-out message, with KPI-style metric tracking as a clear secondary layer."
+
+sections:
+  - section_id: sec-funnel
+    section_name: "Awareness->Consideration->Conversion funnel with stat callouts"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: financial-projection
+    relative_position: left-third
+    section_purpose: "Visualizes the campaign funnel and attaches the key volume figure at each stage plus the drop-off rate between stages."
+    expected_content_type: "purple funnel shape with 3 labeled tiers + 4 green rounded stat callouts + curved arrow annotations carrying conversion %"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Conversion-rate annotations (30%, 1%, 0.1%) sit on curved white arrows between funnel tiers -- an annotation-layer treatment fused directly onto the framework diagram rather than shown as a separate section."
+      - "Each funnel tier has its own green rounded-rectangle stat callout (Market Volume, Reach, Users, Orders) pointing at the tier with a short leader line."
+
+  - section_id: sec-metrics-column
+    section_name: "Metrics definition list"
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: center-left
+    section_purpose: "Documents which specific metrics are tracked at each funnel stage, giving the projection methodological grounding."
+    expected_content_type: "orange 'Metrics' header + 3 stacked paragraphs of bolded metric-name lists, one per funnel stage"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+
+  - section_id: sec-budget-pies
+    section_name: "Awareness/Consideration/Conversion channel budget pies"
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: center-right
+    section_purpose: "Shows how media budget is allocated across channels within each funnel phase, tying spend to the funnel/ROI story."
+    expected_content_type: "3 stacked donut charts, each with 4-5 labeled channel slices"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Each donut is titled by its funnel phase in bold caps directly above it."
+
+  - section_id: sec-challenges-box
+    section_name: "Challenges callout"
+    section_archetype: "risk-mitigation-box"
+    parent_slide_archetype: financial-projection
+    relative_position: top-right
+    section_purpose: "Flags execution risks/limitations to the projection (involved purchase decision, media wastage, short duration, audience overlap, brand-extension fit) without pairing each to an explicit mitigation."
+    expected_content_type: "cream rounded box, bold 'Challenges' header + 5-item bullet list (2 with sub-bullets)"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "No mitigation is paired with each risk (unlike a typical risk-mitigation-box), so this reads as a plain caveats list rather than a risk/response pairing -- proposing a new section archetype rather than forcing risk-mitigation-box."
+
+  - section_id: sec-success-realization
+    section_name: "Campaign Success Realization"
+    section_archetype: executive-takeaway
+    parent_slide_archetype: financial-projection
+    relative_position: bottom-right
+    section_purpose: "Delivers the slide's bottom-line financial conclusion (revenue vs. spend, resulting market share) and a forward recommendation to continue investing."
+    expected_content_type: "cream rounded box, bold header + prose paragraph with bolded figures + bolded closing recommendation sentence"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Closing sentence ('We should run an always-on...') gives this box a next-step-callout flavor layered on top of its primary executive-takeaway function."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "No title band. Left third: purple funnel + green stat callouts. Center: orange-headed metrics column (left) and 3 stacked donut charts (right). Right third: cream Challenges box (top) and cream Campaign Success Realization box (bottom)."
+  reading_flow: "top-to-bottom down the funnel (left) in parallel with top-to-bottom down metrics/pies (center) -> right-column callouts read last as the takeaway"
+  density: dense
+
+token_readings:
+  dominant_colors:
+    - "#8874C9 (purple funnel fill)"
+    - "#D9EAD3 (pale-green stat callout fill)"
+    - "#F4A94C (orange Metrics header)"
+    - "#FCE9A8 (cream Challenges/Success box fill)"
+    - "#000080-ish navy bold text for key figures"
+  fonts: "No display headline on this slide; bold black sans-serif for box headers (Metrics, Challenges, Campaign Success Realization); bold spans used heavily inline for numbers and key terms within prose paragraphs."
+  spacing_rhythm: "Three roughly equal vertical thirds; funnel and stat callouts have generous surrounding whitespace vs. the denser text-packed cream boxes on the right."
+  icon_style: "none -- no icons, purely shape (funnel, arrows) + chart + text-box composition."
+  chart_treatments: "Flat donut charts with slice labels inline; funnel is a solid-fill inverted-trapezoid stack rather than a proportionally-scaled funnel chart."
+
+candidate_block_schemas:
+  - "Funnel diagram with attached green leader-line stat callouts and curved conversion-rate annotation arrows"
+  - "Cream rounded callout box with bold header + bolded-figure prose (repeats for Challenges and Success Realization)"
+  - "Stacked donut-chart trio, one per funnel phase, matching the phase palette from p005"
+
+family_hints:
+  - "Same dense dashboard-infographic family as p002-p005; cream rounded callout-box treatment here is new to this page and worth checking for reuse as a distinct 'commentary box' block."
+  - "Purple/green/orange palette on this page overlaps only partially with p005's orange/blue/purple phase rail -- funnel-stage color coding may not be perfectly consistent across the deck and should be checked during token synthesis."
+
+quality_flags:
+  - "candidate-section-proposed: risk-mitigation-box (sec-challenges-box) does not cleanly fit an existing section archetype -- flagged for orchestrator review, not auto-promoted."

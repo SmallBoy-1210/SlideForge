@@ -1,0 +1,151 @@
+observation_id: obs.marketing-itc-interrobang-2024.p005
+source_id: src.marketing-itc-interrobang-2024
+page: 5
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  secondary_archetype: research-methodology
+  rationale: 'Render-verified: this is Experiment 1''s design-and-results writeup — objective/subjects/hypothesis/tests, photographic proof of the session, a t-test statistical table, pre/post professor testimonial quotes, a perceptual-map radar chart, and marketing insights derived from the result. Kept diagnosis as primary (the slide''s function is analyzing whether fragrance affects productivity to support the brand-positioning argument) with research-methodology as secondary since the entire slide is also, structurally, a research-method writeup. Pass-1''s original secondary_archetype (research-methodology) and confidence retained unchanged.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show current position in the deck (Concept Testing - 1 active).'
+    expected_content_type: '10-tab chevron strip, "Concept Testing - 1" tab in solid dark-maroon fill'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-key-message
+    section_name: 'Experiment purpose claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'State the hypothesis under test and how the results will be used.'
+    expected_content_type: 'full sentence on a yellow band: hypothesis statement + intended use + note that a video is attached'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-experiment-design
+    section_name: 'Experiment 1 design'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Document the experiment''s objective, subjects, hypothesis, and test method, with photographic proof of the session.'
+    expected_content_type: 'dashed box: heading sentence + 4 icon+heading+caption items (Objective, Subjects, Hypothesis, Tests) + a row of 4 in-session photos of professors at desks'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical icon set and heading labels (Objective/Subjects/Hypothesis/Tests) to p002''s sec-experiment-1 header row — this exact icon-label-list unit is reused verbatim as a deck-wide "experiment design" template.'
+  - section_id: sec-tasks-list
+    section_name: 'Tasks considered during experiment'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (lower-left)'
+    section_purpose: 'List the work tasks whose efficiency was measured before/after dhoop exposure.'
+    expected_content_type: 'dashed box, bold red heading + numbered list of 7 task categories'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-ttest-table
+    section_name: 'T-test statistical results'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third (lower-right)'
+    section_purpose: 'Present the statistical evidence (paired t-test) supporting the productivity-fragrance hypothesis.'
+    expected_content_type: 'labeled data table (Mean, Variance, Observations, Pearson Correlation, t Stat, p-values, t Critical) for before/after efficiency scores, with an Excel-icon "Click Here" export link'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine statistics table — correctly evidence-block, not chart-zone (no axes/bars).'
+      - 'The green Excel icon + "Click Here" link resembles an annex-reference-tag but points to an external workbook, not deck-internal backup material — kept as a plain evidence-block affordance rather than linking that archetype.'
+  - section_id: sec-quotes-pre-post
+    section_name: 'Pre/post-experiment professor testimony'
+    section_archetype: quote-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-two-thirds (upper, 3-col row)'
+    section_purpose: 'Give qualitative, attributed evidence of the fragrance''s perceived effect before and after the experiment.'
+    expected_content_type: '3 speech-bubble quotes (1 pre-experiment, 2 post-experiment), each attributed to a named professor and department, no photos'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'No portrait photos here (unlike p004''s respondent quote cards) — pure quote-block, not a persona-card hybrid.'
+  - section_id: sec-perceptual-map
+    section_name: 'Dhoop attribute perceptual map'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-two-thirds (center)'
+    section_purpose: 'Visualize which product attributes professors value most in dhoop, to justify positioning strategy.'
+    expected_content_type: 'chip header "Perceptual Map" + 5-axis radar/spider chart (Fragrance, Price, Packaging, Brand Trust, Easy availability) with a plotted preference polygon + 2 dashed-border explanatory bullet boxes'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Radar/spider chart recorded as the chart type in chart_patterns — a true axis-based quantitative chart, kept in chart-zone rather than framework-diagram-zone despite its geometric pentagon appearance.'
+  - section_id: sec-marketing-insights
+    section_name: 'Marketing insights derived'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third (center-right)'
+    section_purpose: 'State the two insights drawn from the experiment and perceptual map, bridging to positioning strategy.'
+    expected_content_type: 'chip header "Marketing Insights" + dashed box with 2 numbered findings'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-post-experiment-video
+    section_name: 'Post-experiment testimonial video still'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right'
+    section_purpose: 'Provide a video-testimonial thumbnail as further proof of the experiment''s reported effect.'
+    expected_content_type: 'photo still of professor and student on a couch, bold caption naming the professor and the video''s subject'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Static image standing in for embedded video (PPTX video objects do not render to PNG) — flag if downstream generation needs to know this is a video placeholder, not a photo.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | banner: yellow key-message sentence | left-third: experiment-design dashed box + session photos, tasks list, t-test table | right-two-thirds (upper): 3 pre/post quote bubbles | right-two-thirds (center): perceptual-map radar chart + insight bullets | right-third: marketing insights chip + post-experiment video still'
+  reading_flow: 'nav -> yellow claim banner -> left column top-to-bottom (design -> photos -> tasks -> t-test) in parallel with right column (quotes -> radar chart -> insights -> video still)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#B5451D', name: 'burnt orange (dashed borders, chip headers)' }
+    - { hex: '#7A1F12', name: 'dark maroon (active nav tab, chip fills)' }
+    - { hex: '#F2C230', name: 'yellow (key-message banner)' }
+    - { hex: '#E8A33D', name: 'gold/amber (radar-chart plot line)' }
+    - { hex: '#1F7A3D', name: 'green (Excel icon accent)' }
+  fonts:
+    - 'bold sans-serif all-caps red/black headings for sub-zone labels (OBJECTIVE, T-TEST TABLE, etc.)'
+    - 'regular sans-serif body text; italic for quote text'
+  spacing_rhythm: 'left column tightly packed with dashed-border stacked evidence units; right column has more even vertical spacing between quotes, chart, and insights'
+  icon_style: 'black line icons for experiment-design quad (identical set to p002/p004); one green Excel brand icon as a file-type affordance'
+  chart_treatments: 'one statistical data table (t-test), one 5-axis radar/spider chart (perceptual map) — first radar chart seen in this deck'
+candidate_block_schemas:
+  - 'Radar/spider "perceptual map" chart with 5 labeled axes and a single plotted preference polygon — first occurrence in this source; worth tracking if it recurs elsewhere in the deck as a possible new chart-treatment convention.'
+family_hints:
+  - 'The Objective/Subjects/Hypothesis/Tests icon-label-list quad is now confirmed as a reused experiment-template unit across p002 and p005.'
+  - 'Dashed-border boxes remain the deck-wide convention for evidence/insight callouts (experiment design, tasks list, perceptual-map bullets, marketing insights).'
+quality_flags:
+  - very-dense

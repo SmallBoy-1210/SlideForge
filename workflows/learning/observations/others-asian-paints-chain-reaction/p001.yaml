@@ -1,0 +1,97 @@
+observation_id: 'obs.others-asian-paints-chain-reaction.p001'
+source_id: 'src.others-asian-paints-chain-reaction'
+page: 1
+slide_archetype: 'problem-framing'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Slide explicitly restates case problem with problem statement, current challenges, and contextual supply chain network. Matches problem-framing archetype: situational data without diagnosis, establishes problem context. Confirmed against render on sonnet-pass2 extraction; no reclassification needed.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-band (left-aligned)'
+    section_purpose: 'Names the slide as a combined case-highlights and problem-statement page, orienting the reader before the network diagram and problem boxes below.'
+    expected_content_type: 'short all-caps title phrase'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Title rendered large, bold, black, all-caps sans-serif, left-aligned against a light gray-to-white gradient background.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-right corner'
+    section_purpose: 'Displays the sponsoring brand (asianpaints) and competition (Chain Reaction) identity, present on every page of the deck.'
+    expected_content_type: 'two-part logo lockup: asianpaints swirl mark plus wordmark, and Chain Reaction competition wordmark with chain-link icon'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 recorded this zone as bottom-positioned; the render shows the logo lockup top-right and the bottom of the slide occupied by two different callout boxes. Corrected position.'
+  - section_id: 'sec-supply-chain-diagram'
+    section_name: 'Supply Chain Network Diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'center (full-width, bordered box)'
+    section_purpose: 'Depicts the three existing physical distribution routes from factory to end point (via depot to dealer, via distributor to dealer, and direct to construction site) that set up the case''s scope.'
+    expected_content_type: 'labeled icon nodes (factory, depot, distributor, dealer, construction site) connected by directional arrows, each route captioned in a shaded label box'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each of the 3 outbound arrows from Factory is paired with a distinct labeled rectangle naming the channel model (Traditional Depot & Dealer Model / Distributor-Dealer Model / Direct Dispatch to Construction Site).'
+      - 'Icons are flat, colorful clip-art style (warehouse, paint roller/can, construction crane).'
+  - section_id: 'sec-current-problems'
+    section_name: 'Current Problems Callout'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-left'
+    section_purpose: 'Lists operational pain points in the current supply chain (distributor stock minimums, time-series forecasting limitations) that motivate the case.'
+    expected_content_type: '2 bullet points of prose'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Header ''Current Problems'' set in bold red text.'
+      - 'Box has a hand-drawn/sketchy rounded-rectangle border on a light blue-lavender fill.'
+  - section_id: 'sec-problem-statement'
+    section_name: 'Problem Statement Callout'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-right'
+    section_purpose: 'Enumerates the specific deliverables/asks the case requires (fulfilment and inventory strategy, demand forecasting process, manufacturing-unit strategy).'
+    expected_content_type: '3 bullet points of prose describing case deliverables'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Header ''Problem Statement'' in bold red text.'
+      - 'Same sketchy-border light-blue box treatment as Current Problems, positioned bottom-right; this box is the closest thing on the page to the archetype''s defining content.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title (left) plus logo lockup (right) | center: full-width bordered supply-chain flow diagram | bottom-strip: two side-by-side sketchy-border callout boxes (Current Problems left, Problem Statement right)'
+  reading_flow: 'top-left title, then top-right logo, then center diagram left-to-right (factory to endpoints), then bottom row left-to-right (current problems, then problem statement)'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 background gradient (light gray to white)'
+    - '#000000 title and body text'
+    - '#E22A2A bold red section headers'
+    - '#D9E1F2 light blue-lavender box fill'
+  fonts: 'sans-serif throughout (Arial/Helvetica-like); title bold all-caps approximately 28-32pt; body regular approximately 14-16pt; box headers bold red approximately 16pt'
+  spacing: 'generous outer margins; boxes have roughly 16-20px internal padding; three-route diagram rows evenly spaced'
+  icon_style: 'flat colorful clip-art icons (warehouse, paint can/roller, crane) with inconsistent stroke weight, appearing sourced from stock icon packs rather than a custom set'
+  chart_treatments: 'no charts on this page; all quantitative/relational content is conveyed via labeled flow-diagram nodes and arrows'
+candidate_block_schemas:
+  - 'flow-diagram-with-icon-nodes-and-labeled-arrow-routes (factory to depot/distributor to dealer/construction-site, 3 parallel routes)'
+  - 'sketchy-border two-column callout-box pair (red bold header plus bullet list, light-blue fill, hand-drawn border)'
+family_hints:
+  - 'top-right logo lockup (asianpaints plus Chain Reaction) recurs on every page of this deck'
+  - 'light gray-to-white gradient background used deck-wide'
+  - 'red bold all-caps headers used for emphasis labels inside callout boxes'
+  - 'hand-drawn/sketchy rounded-rectangle border style for select callout boxes (also seen p003)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

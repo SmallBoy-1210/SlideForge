@@ -1,0 +1,83 @@
+observation_id: obs.finance-idfc-fame-2024.p011
+source_id: src.finance-idfc-fame-2024
+page: 11
+slide_archetype: appendix
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Appendix labeled as "APPENDIX (1/4): PRIMARY MARKET RESEARCH" with survey data and pie charts. Dense backup research findings with reduced design care typical of appendix.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Appendix 1/4 title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Label this appendix page as third-party primary research on FASTag users'
+    expected_content_type: 'single-line bold italic white caps headline on a full-width bright red/crimson banner: ''APPENDIX (1/4): PRIMARY MARKET RESEARCH ON FASTAG USERS (Local Circles)'''
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-finding
+    section_name: 'Survey headline finding'
+    section_archetype: key-message-banner
+    parent_slide_archetype: appendix
+    relative_position: 'upper-body (full-width)'
+    section_purpose: 'State the survey''s single most important takeaway before the supporting charts'
+    expected_content_type: 'two-line bold black sentence: ''76% FASTag users surveyed faced various issues...; Most use it for the convenience it offers and not lower price'''
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No accent background or boxing -- plain bold black text -- which is a weaker key-message-banner signal than the deck''s usual maroon-banner treatment, but it is the strongest available fit (full-width claim stating the slide''s takeaway).'
+  - section_id: sec-survey-charts
+    section_name: 'Survey response charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'center (3-column split)'
+    section_purpose: 'Break down survey responses into three sub-questions: issue incidence, issue type, and payment-parity preference'
+    expected_content_type: 'left: semi-circular gauge/donut chart (76%/24% split) with question header and response-count caption; center: horizontal categorical bar chart (6 issue types, % labels) with a multi-select disclaimer footnote; right: a second semi-circular gauge/donut chart (77%/13%/10% split) with legend and response-count caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-note
+    section_name: 'Survey methodology footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-band'
+    section_purpose: 'Disclose survey methodology and sample composition, and attribute the data to LocalCircles'
+    expected_content_type: 'small grey/black regular text describing response counts, geographic/gender/tier breakdown, plus the LocalCircles logo'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: full-width bright red/crimson title banner "APPENDIX (1/4): PRIMARY MARKET RESEARCH ON FASTAG USERS (Local Circles)"
+    upper-body: bold black headline sentence stating the survey's key finding
+    center (3 columns, separated by thin dashed vertical rules): left donut/gauge chart, center horizontal bar chart, right donut/gauge chart, each with its own question header
+    bottom-band: small-print methodology footnote + LocalCircles logo
+    footer (deck-wide chrome, not its own section): "Team Reinvention Crew" / "IIM Lucknow" maroon strip
+  reading_flow: 'title banner -> headline finding -> left-to-right across the three chart panels -> methodology footnote'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - { hex: '#C0182F', name: 'bright crimson', usage: 'title banner background' }
+    - { hex: '#C0392B', name: 'red', usage: 'gauge-chart "Yes" segment' }
+    - { hex: '#2E7D32', name: 'green', usage: 'gauge-chart "No" segment' }
+    - { hex: '#5BC8D2', name: 'teal', usage: 'right gauge-chart primary segment (FASTag preference)' }
+    - { hex: '#1B4F72', name: 'navy', usage: 'right gauge-chart secondary segment; one bar-chart bar' }
+    - { hex: '#D4A017', name: 'gold', usage: 'right gauge-chart tertiary segment; one bar-chart bar' }
+  font_tendencies: 'bold italic white caps banner title, consistent with the deck''s house convention; bold black sans-serif for the headline finding and chart question headers; small regular-weight grey/black text for the methodology footnote'
+  spacing_rhythm: 'generous whitespace, three evenly spaced chart columns divided by thin dashed vertical rules -- markedly sparser than the Big-Idea pages'
+  icon_style: 'none -- data visualizations only (semi-circular gauge/donut charts, horizontal bar chart); no illustrative icons'
+  chart_treatments: 'two semi-circular gauge/donut charts with radial leader-line percentage labels and a "Responses - N" caption, flanking a horizontal categorical bar chart with inline % labels and a multi-select disclaimer footnote; visual style (thin leader lines, muted palette) reads as sourced third-party (LocalCircles) chart output rather than a deck-native template'
+candidate_block_schemas:
+  - 'semi-circular gauge/donut chart with radial leader-line % labels, legend, and response-count caption, repeated 2x on this page'
+  - 'horizontal categorical bar chart with inline % labels and a footnote disclaimer about multi-select totals'
+family_hints:
+  - 'the title-banner color here (bright crimson, ~#C0182F) reads visually brighter/more saturated than the darker maroon (~#7A1B2E) used on p012-p014 -- worth a follow-up color-swatch check during synthesis to confirm whether this is a genuine sub-style or a rendering artifact'
+  - 'this page carries third-party (LocalCircles) chart styling and branding rather than deck-native templates, consistent with p013''s note about sourced reference material'
+  - 'this page is notably sparser and more whitespace-driven than every other page observed in p005-p013, breaking the "very-dense" pattern typical of this deck''s main body and other appendix pages'
+quality_flags:
+  - 'appendix'
+  - 'density-outlier-relative-to-deck'

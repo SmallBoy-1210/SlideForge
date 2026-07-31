@@ -1,0 +1,95 @@
+observation_id: 'obs.marketing-rebel-foods.p012'
+source_id: 'src.marketing-rebel-foods'
+page: 12
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook implementation roadmap: phases in chevron sequence (Leadership Talks, Summer Internship Recruitment, Case Competition Launch, etc.) with detailed descriptions below each, plus explicit timeline band at bottom (July/August through February). Clear execution plan with sequenced activities and timeline. Verified against the p012.png render and unchanged; the six-chevron phase row and five-column dated detail block are exactly the "phase-row (R), timeline-band (O)" pattern the taxonomy predicts for this archetype.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Implementation Roadmap title band'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide''s purpose as a plain topic label.'
+    expected_content_type: 'left-aligned bold single-line title'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same purple full-bleed band treatment as pp009-011; carries no "(n/4)" sequence marker since this closes the solution sequence rather than continuing it.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud brand lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent brand identification (EatSure Cloud) repeated on every content slide of the deck.'
+    expected_content_type: 'EatSure "Cloud" wordmark logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-key-message'
+    section_name: 'Timeline framing line beneath the title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-band'
+    section_purpose: 'States that the proposed solution will be implemented in a timeline fashion, distinct from the plain topic label above it.'
+    expected_content_type: 'italic full-sentence line spanning the slide width'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrects a pass-1 pattern (seen elsewhere in this corpus) of not distinguishing this italic framing line from the plain-label title band above it -- here treated as its own key-message-banner section.'
+  - section_id: 'sec-phase-sequence'
+    section_name: 'Six-phase chevron sequence'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'mid-upper band'
+    section_purpose: 'Sequences the six named activities of the campus-penetration roadmap in chronological order.'
+    expected_content_type: 'row of 6 chevron-shaped labels, each 2-4 words'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Preceded by a full-width purple-bordered banner reading "Roadmap for increasing penetration into IIM Lucknow campus" that functions as an internal heading for this section rather than a standalone zone.'
+      - 'Chevrons are pale blue-gray with black text, uniform size, pointing right to reinforce sequence.'
+      - 'Chevron count (6) exceeds the detail-column count below (5) -- "Schedule Campus Finals on campus" has no matching detail column, an inconsistency in the source rather than an extraction error.'
+  - section_id: 'sec-timeline-columns'
+    section_name: 'Dated phase-detail columns'
+    section_archetype: 'timeline-band'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'lower-half'
+    section_purpose: 'Provides execution detail and a concrete month for each of five roadmap phases (Leadership Talks, Summer Internships, Case Competition, Final Placements, Sponsorship).'
+    expected_content_type: '5 vertical columns, each: purple header label, 3-4 bullet description, dark-green month/date footer band'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'The dark-green footer band (July/August through February) is the actual chronological axis; the purple header and bullet body above it are the markers'' content, so the whole column stack -- not just the footer -- is treated as one timeline-band section.'
+      - 'Column widths are equal regardless of bullet-text length, causing visibly uneven text density per column.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: purple bar with left-aligned title and right-aligned logo; below it: italic subtitle line; mid-upper band: a secondary purple-bordered heading banner over a row of 6 right-pointing chevrons; lower half: 5 equal-width vertical columns, each with a purple header label, a light-blue bullet body, and a dark-green month-label footer, separated by a horizontal dashed rule from the chevron row above; small page-number "12" bottom-right corner.'
+  reading_flow: 'Top-down for title/subtitle, then left-to-right across the chevron sequence, then down into the 5 detail columns read top (label) to bottom (month).'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'title band and column headers solid purple approx #453E90 with white bold text'
+    - 'chevrons pale blue-gray approx #D6E4F0 with black text'
+    - 'column bullet bodies pale blue approx #DCEEF9'
+    - 'month-label footers dark green approx #1B4D2E with white bold text'
+  font_tendencies: 'Sans-serif throughout; bold uppercase for chevron sub-heads within the first column, bold for column headers and month labels, regular weight with selective bold emphasis in bullet body text.'
+  spacing_rhythm: 'Even 5-column grid with a fixed header height and a fixed footer height; bullet body height is fixed per column, causing some columns to look denser than others.'
+  icon_style: 'None -- chevrons are the only geometric motif.'
+  chart_treatments: 'None; the month footer functions as a simple discrete-phase timeline rather than a scaled date axis.'
+candidate_block_schemas:
+  - 'chevron phase-sequence row (6 right-pointing labeled arrows) preceded by a bordered section-heading banner'
+  - 'dated phase-detail column: purple header + bullet body + dark-green month footer, repeated per phase'
+family_hints:
+  - 'Same purple header-bar vocabulary as pp009-011, now applied to a column rather than a row layout.'
+  - 'Dark-green month footer introduces a new accent color not seen on the preceding solution slides -- likely marks this deck''s "plan/time layer" distinctly from its "argument layer" (purple/green/blue) slides.'
+  - 'Internal purple-bordered banner heading (naming the roadmap) is a distinct sub-header convention not seen on pp009-011 -- worth checking for recurrence elsewhere in the deck.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

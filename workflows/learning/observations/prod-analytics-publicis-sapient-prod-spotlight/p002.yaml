@@ -1,0 +1,102 @@
+observation_id: 'obs.prod-analytics-publicis-sapient-prod-spotlight.p002'
+source_id: 'src.prod-analytics-publicis-sapient-prod-spotlight'
+page: 2
+slide_archetype: 'problem-framing'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  rationale: 'Confirmed against render: three dashed-border panels give industry outlook context (CAGR/market-size stats, growth/challenge/trend icon-lists), Nova Group''s own competencies, and stated assumptions -- classic scene-setting before the deck''s diagnosis/recommendation slides. The center panel''s 2x2 (Stars/Question marks/Cash cows/Dogs) leans slightly toward diagnosis, kept as primary problem-framing since the slide''s overall job is contextual grounding, not yet a directive. Confidence trimmed from pass-1''s 0.78 to reflect that internal 2x2 nuance.'
+  secondary_archetype: 'diagnosis'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-band'
+    section_purpose: 'Names the topic covered by this slide.'
+    expected_content_type: 'single-line descriptive headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''key-message-banner'': the title (''Digital Banking Industry Outlook & competencies developed by Nova Group'') is a topic label with no claim/verb of recommendation, and carries no accent-background banner treatment -- flagged pass1-content-mismatch-corrected.'
+  - section_id: 'sec-industry-stats'
+    section_name: 'Digital banking industry stat cluster'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'left-third, upper'
+    section_purpose: 'Quantifies market size/growth to justify the industry is worth entering.'
+    expected_content_type: '3 headline figures with captions (CAGR %, USD market size with bar, YoY growth %)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-industry-evidence'
+    section_name: 'Growth / challenges / trends evidence'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'left-third, lower'
+    section_purpose: 'Backs the industry-outlook claim with concrete growth drivers, challenges and adoption trend data.'
+    expected_content_type: 'icon + short-caption rows (4 growth points, 4 challenge points) plus a mini trend panel of percentages and customer-type counts'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Trend percentages (87%/90%/95%/59%/87%/78%) are represented via icon metaphors (power button, checkmark, toggle) rather than as a numeric-only display -- a distinctive iconographic stat treatment.'
+  - section_id: 'sec-source-footnote'
+    section_name: 'Source citation'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-left'
+    section_purpose: 'Cites the data sources for the industry panel.'
+    expected_content_type: 'small hyperlinked source names (''Vantage Report'', ''Bain'')'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-competency-framework'
+    section_name: 'Nova Group core competencies + BCG matrix'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'center-third'
+    section_purpose: 'Establishes what Nova Group is already capable of and where it should look to expand, framing the case''s later recommendation.'
+    expected_content_type: 'icon + heading + italic descriptor rows (4 competencies) plus a labeled 2x2 growth-share matrix with an adjoining recommendation callout paragraph'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - '2x2 quadrants labeled Question marks / Stars / Dogs / Cash cows, axes Market growth (Y) vs Market share (X); Food and Travel are plotted as Question marks, Investments as a Star, Traditional Business as a Cash cow.'
+  - section_id: 'sec-assumptions'
+    section_name: 'Assumptions list'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'right-third'
+    section_purpose: 'States explicit assumptions underlying the industry/competency analysis.'
+    expected_content_type: '6 icon + short-text assumption items'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules: []
+layout:
+  canvas_aspect: 'widescreen 16:9'
+  zone_map: 'top: slide-title with thin rule beneath; body: 3 side-by-side dashed-border panels (left: industry stats+evidence+footnote; center: competencies+2x2 matrix; right: assumptions), each panel topped by a solid teal header bar'
+  reading_flow: 'title -> left panel top-down (stats then evidence) -> center panel (competencies then matrix) -> right panel (assumptions), roughly left-to-right across three columns'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#79B4BE (teal panel-header bars)'
+    - '#DB7A2C (orange accent text/icons)'
+    - '#4F8B4C (green accent icons)'
+    - '#1A1A1A (serif title text)'
+    - '#FFFFFF (panel backgrounds)'
+  font_tendencies: 'serif display font for the slide title (only place serif appears); sans-serif for all body/panel text; bold used for headline numbers and orange emphasis words within prose'
+  spacing_rhythm: '3-column grid, dashed black rounded-rect borders separating panels; consistent teal header-bar height at the top of each panel; icon+caption rows spaced in tight vertical rhythm'
+  icon_style: 'flat, 2-tone line/filled icons (orange, green, gray, blue), rounded, no gradients or shadows, consistent ~40px scale'
+  chart_treatments: 'one horizontal progress-style bar (market size), a labeled 2x2 growth-share matrix with colored quadrant fills, and icon-substituted mini stats (no true axis charts)'
+candidate_block_schemas:
+  - 'Teal-header dashed-border panel: the deck''s primary content-grouping component, reused across most interior slides (p002-p009).'
+  - 'Icon-as-stat tile: single icon standing in for a percentage/state (power button = lowest, checkmark = mid, toggle = highest) rather than a bare number.'
+family_hints:
+  - 'Serif title + sans body + teal header bars + orange/green accent icon system + dashed panel borders is the consistent case-analysis family signature across p002-p010.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

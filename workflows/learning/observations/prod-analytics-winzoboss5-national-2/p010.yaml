@@ -1,0 +1,109 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p010
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 10
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.85
+  secondary_archetype: ui-wireframe
+  rationale: 'Second page of "Solution 3" (same claim banner as p009), continuing the trust/engagement UI redesign argument with explicitly labeled "Before Version"/"After Version" screen-mockup pairs (withdrawal-lock messaging, spin-wheel social proof) plus annotated home-screen/store/wallet mockups. Verified against render (no page-shift found, matching the sibling-deck concern this task flagged). Added ui-wireframe secondary given the dominant before/after mockup structure; pass-1 recorded no secondary.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Deck wayfinding, "Solution Stack" highlighted.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-message
+    section_name: 'Solution 3 claim banner (continued)'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: upper-band
+    section_purpose: 'Restate the Solution 3 claim as this is a continuation page of the same solution.'
+    expected_content_type: 'one full-width italic claim sentence, "Solution 3:" prefix bolded'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical text to p009''s key-message-banner — this slide is a direct continuation, not a new solution.'
+  - section_id: sec-home-theme-mockups
+    section_name: 'Home-screen theme mockups with rationale callouts'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: left-upper
+    section_purpose: 'Justify the dark/low-clutter theme and wallet-integrated offers changes with explanatory callouts.'
+    expected_content_type: '2 home-screen mockups (same screens as p009), 2 filled lavender callout bubbles with pointer lines, one rotated side-label diagnosing the Tier 1 "blingy" perception'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Reuses the identical two home-screen mockup images from p009''s sec-home-screen-mockups, but here the callout bubble is filled with explanatory text rather than left blank — the two pages present the same asset at two levels of annotation.'
+  - section_id: sec-store-wallet-mockups
+    section_name: 'Store and wallet mockups with rationale callouts'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: left-lower
+    section_purpose: 'Justify surfacing the WinZO Store and offers/referral features more prominently.'
+    expected_content_type: '3 mockups (same screens as p009''s right column), one rotated side-label diagnosing low Store visibility'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Reuses the identical three store/wallet mockup images from p009''s sec-store-wallet-mockups.'
+  - section_id: sec-proposal-header
+    section_name: '"What do we propose" label'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: right-upper
+    section_purpose: 'Introduce the right column as the specific before/after UI proposals responding to the diagnosed gaps.'
+    expected_content_type: 'one-line topic label'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-before-after-mockups
+    section_name: 'Before/after withdrawal and spin-wheel mockups'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: right-middle
+    section_purpose: 'Show concrete before/after redesigns for the withdrawal-lock messaging and the spin-wheel reward mechanic, each with a rationale callout.'
+    expected_content_type: '2 rows of paired mockups under red "Before Version" / green "After Version" chip headers, each pair with a supporting rationale callout and connecting arrow'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '"After" spin-wheel mockup adds a real winner testimonial ("Rahul from Mumbai won 150 rupees...") as social-proof evidence not present in the "Before" version.'
+candidate_block_schemas: []
+family_hints:
+  - 'Continuation-page pattern: this deck sometimes splits one "Solution N" argument across two consecutive slides (p009 raw mockups, p010 the same mockups re-annotated with rationale) rather than fitting everything on one page.'
+  - 'Red/green "Before Version"/"After Version" chip-header pairing is a clean, explicit comparison-labeling convention worth tracking as a distinct family trait from the plain circle-annotation style seen on p008/p009.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: chevron nav | band: Solution 3 claim | left column: home-theme mockups + callouts, store/wallet mockups + callouts | right column: proposal header, 2 before/after mockup pairs with callouts'
+  reading_flow: 'nav -> claim banner -> left column top-to-bottom -> right column top-to-bottom'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'deep navy/purple claim banner and dark-theme mockups, approx #241A3D'
+    - 'red "Before Version" chip vs green "After Version" chip — a clear semantic color pair'
+    - 'lavender callout bubbles with dark text, approx #E4DEF2'
+  fonts: 'bold sans-serif for chip headers and bolded callout phrases; native app fonts inside screenshots; rotated small-caps-style side labels'
+  weight_contrast: 'high — bold key phrases within callout sentences'
+  spacing_rhythm: 'two-column layout, left column two stacked mockup groups, right column two stacked before/after pairs'
+  icon_style: 'native in-app iconography only'
+  chart_treatments: 'none — entirely screenshot + callout evidence'
+quality_flags: []

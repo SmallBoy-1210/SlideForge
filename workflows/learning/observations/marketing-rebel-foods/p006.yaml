@@ -1,0 +1,132 @@
+observation_id: 'obs.marketing-rebel-foods.p006'
+source_id: 'src.marketing-rebel-foods'
+page: 6
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'process'
+  rationale: 'Primary content is 4 named student personas (Busy Scholar, Budget Conscious, Fitness Enthusiast, Social Butterfly) with goals/behaviour/preference fields and 2 supporting voice-of-customer quotes. Secondary process component: a 4-row customer-journey chevron flow with paired pain points at the bottom. Render-verified — no explicit recommendation is stated on this slide itself (unlike p005 and p007); it reads as research/diagnosis groundwork feeding the concrete solution proposed on p007. Confirmed unchanged from pass-1.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Student Daily Orders title bar'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide as the second of 4 numbered solution slides, covering student daily orders'
+    expected_content_type: 'short topic kicker with a ''(2/4)'' solution-sequence tag, white bold text on solid purple bar'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 labeled this zone key-message-banner; corrected to slide-title (topic label + sequence tag) — flagged pass1-content-mismatch-corrected'
+      - 'Identical ''(2/4)'' tag also appears on p007 — that slide continues the same numbered solution rather than being a new one, so both share the label'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud header logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-right'
+    section_purpose: 'Recurring client-brand identification'
+    expected_content_type: 'small dual-line logo lockup on a white rounded tile'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-key-message'
+    section_name: 'Daily orders framing line'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band'
+    section_purpose: 'Frame why student daily orders matter: a large fraction of college students already order via online apps'
+    expected_content_type: 'one italic full-width sentence on white background, directly below the title bar'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Descriptive framing rather than an imperative recommendation, consistent with this slide being research groundwork rather than the solution pitch itself'
+  - section_id: 'sec-persona-grid'
+    section_name: 'Student persona cards'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'left two-thirds, upper'
+    section_purpose: 'Profile the 4 target student segments EatSure should design for'
+    expected_content_type: '2x2 grid, each cell a line-art icon + name/age + Goals/Behaviour/Preference labeled fields'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 4 personas: The Busy Scholar, The Budget Conscious, The Fitness Enthusiast, The Social Butterfly'
+  - section_id: 'sec-quote-pair'
+    section_name: 'Student voice-of-customer quotes'
+    section_archetype: 'quote-block'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'right-third, upper'
+    section_purpose: 'Corroborate the personas with direct student quotations'
+    expected_content_type: 'speech-bubble shape + italic quote + name/descriptor attribution, repeated twice'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 2 quote bubbles on solid purple fill'
+  - section_id: 'sec-priority-areas'
+    section_name: 'Priority Areas for EatSure'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'right-third, mid'
+    section_purpose: 'State the 3 priorities the persona research points EatSure toward'
+    expected_content_type: 'numbered 1-2-3 list in a light-blue box, paired with a small photo of students on phones'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Supporting photo is decorative and attaches to this section rather than forming its own zone'
+  - section_id: 'sec-customer-journey'
+    section_name: 'Per-persona customer journey rows'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'left ~70%, lower band'
+    section_purpose: 'Map each persona''s ordering journey as a sequence of stages'
+    expected_content_type: '4 rows (one per persona), each a left-to-right sequence of 5 chevron-shaped step boxes'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Pass-1 coarse label used ''process'' here, which is a slide-archetype name and not a valid section archetype; corrected to implementation-step to match the sequential chevron-flow signal — flagged pass1-content-mismatch-corrected'
+      - '5 steps per row on this slide, but step count is content-driven and could vary'
+  - section_id: 'sec-pain-points'
+    section_name: 'Per-persona pain points'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'right ~30%, lower band'
+    section_purpose: 'List the unmet needs/frictions for each persona, paired with their journey row'
+    expected_content_type: '4 bulleted lists (one per persona), 3-4 bullets each, no explicit mitigation paired'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Uses the mitigation-less variant of risk-mitigation-box (challenge/caveat list only) per the taxonomy''s 2026-07-15 broadened definition'
+      - 'Pass-1 placed this only at ''bottom-right''; corrected placement to the full right-hand column running alongside all 4 journey rows'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title bar + logo + key-message line; upper-body: 2x2 persona grid (left) beside 2 quote bubbles + priority list + photo (right); lower-body: 4-row customer-journey chevron flow (left) beside a paired pain-points bullet column (right)'
+  reading_flow: 'top-down: personas, then quotes/priorities, then journey rows top-to-bottom, reading each row''s pain points immediately after its chevron flow'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#4B3FA8 purple header bar, persona-card fills, quote bubbles'
+    - '#DCEBFB pale blue alternating persona-card fill and priority box'
+    - '#39B54A green logo accent'
+    - '#FFFFFF white journey-row chevron fill'
+  font_tendencies: 'Sans-serif; bold caps persona names/labels (Goals/Behaviour/Preference underlined), italic for quotes, regular body text in journey chevrons and pain-point bullets'
+  spacing_rhythm: 'Very tight — 4 journey rows plus paired pain-point bullets stacked with minimal vertical gap; persona grid cells evenly sized'
+  icon_style: 'Simple black line-art icons for personas (graduation cap, wallet, boxing gloves, handshake); no icons in the journey/pain-point band'
+  chart_treatments: 'n/a — chevron sequence diagram, not a data chart'
+candidate_block_schemas:
+  - 'Persona card: line-art icon header + name/age + labeled Goals/Behaviour/Preference fields, repeated in a 2x2 grid'
+  - 'Speech-bubble quote + attribution pair'
+  - 'Customer-journey chevron row (5 sequential steps) paired row-for-row with a bulleted pain-points column'
+family_hints:
+  - 'Same purple-header / sky-blue-border template as prior slides, but this is the first slide in the deck to use persona-card and quote-block archetypes'
+  - 'Chevron-flow step styling differs from p005/p007''s arrow-and-box funnel styling — a distinct block family within the same deck'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

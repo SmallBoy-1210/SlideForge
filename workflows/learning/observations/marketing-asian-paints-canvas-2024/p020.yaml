@@ -1,0 +1,78 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p020
+source_id: src.marketing-asian-paints-canvas-2024
+page: 20
+slide_archetype: implementation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Shows phased implementation roadmap across four phases (Acquire Resources, Deploy Pilot Programs, Broaden Service Reach, Nationwide Rollout) for four workstreams (VR, Kiosks, Artist Program, Hotels). Clear phases, owners, and sequenced execution plan.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: 'States the slide topic as a short label.'
+    expected_content_type: 'short title phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-phase-row
+    section_name: 'Rollout phase header row'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: upper-band
+    section_purpose: 'Names the four sequential rollout phases as chevron column headers.'
+    expected_content_type: '4 chevron-shaped phase labels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Purple chevron arrows point rightward in sequence; each phase acts as a column header for the workstream matrix below.'
+  - section_id: sec-workstream-lanes
+    section_name: 'Workstream x phase matrix'
+    section_archetype: workstream-lane
+    parent_slide_archetype: implementation
+    relative_position: center
+    section_purpose: 'For each of 4 workstreams (VR, Kiosks, Artist, Hotels), describes the concrete activity for each of the 4 phases.'
+    expected_content_type: '4 colour-coded horizontal lanes x 4 phase columns of descriptive text'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each lane has its own accent colour (magenta VR, pink-red Kiosks, red Artist, orange Hotels) with a vertical rotated lane-label tab on the left edge.'
+      - 'Cell text scales in specificity left-to-right (research/plan, then pilot numbers, then scale-up numbers, then nationwide numbers), reinforcing the phase progression.'
+  - section_id: sec-flow-footer
+    section_name: 'Phased-process footer banner'
+    section_archetype: annotation-layer
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: 'Decorative arrow banner reinforcing the left-to-right phased sequencing of the whole matrix above it.'
+    expected_content_type: 'full-width arrow shape with caption text'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band title; upper band 4 chevrons; body 4x4 matrix of workstream lanes x phases; footer arrow strip'
+  reading_flow: 'left-to-right through phases, top-to-bottom through workstream lanes'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#F03C1E (banner)'
+    - '#6A2E9C (chevron purple)'
+    - '#E040E0 (VR lane magenta)'
+    - '#E0507A (Kiosks lane pink-red)'
+    - '#E8433E (Artist lane red)'
+    - '#F5B942 (Hotels lane orange)'
+  fonts: 'sans-serif; white bold for chevron labels and lane tags, black regular for cell body copy'
+  spacing_rhythm: 'strict 4x4 grid, uniform column widths, lane rows separated by thin white gaps'
+  icon_style: 'none; colour-coding substitutes for icons'
+  chart_treatments: 'not applicable (matrix/roadmap, not a chart)'
+candidate_block_schemas:
+  - 'phase-chevron-header: rightward chevron shape containing a phase name, repeated 4x as column headers'
+  - 'workstream-lane-row: rotated lane-label tab plus 4 colour-matched cells of phase-specific copy'
+family_hints:
+  - 'Colour-per-lane coding (magenta/pink/red/orange) is a distinct family device from the purple/lavender headers used elsewhere in the deck'
+  - 'Chevron shapes reused for phase-row here versus plain rectangles for insight-cards elsewhere'
+quality_flags: []

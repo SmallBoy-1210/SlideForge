@@ -1,0 +1,126 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p007
+source_id: src.marketing-asian-paints-canvas-2020
+page: 7
+slide_archetype: go-to-market
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  secondary_archetype: implementation
+  rationale: 'Render confirms the slide is built entirely around one campaign''s go-to-market execution: a 4-frame narrative storyboard (family video-calling their son abroad, COVID lockdown news, wall-crack discovery, DIY repair pay-off) sold as the creative concept; a festive-occasion tie-in (Diwali imagery + a 3-item hashtag cloud: #DIYDiwali, #MerryDIY, #DIYEid); celebrity/influencer channel selection (Rob''s M.A.D show, regional TV/OTT actors, a YouTube creator mockup); a financials box (cost, downloads, reach); and an explicit channel-tactics list (social media, influencers, YouTube/TV ads). These are channel-mix/campaign-execution signals matching go-to-market specifically. This resolves pass-1''s 0.65 uncertainty, which reflected the slide''s tactical density (it reads almost like an implementation slide, hence the secondary tag) rather than genuine archetype ambiguity -- there is no alternative purpose competing with ''selling this specific campaign''s execution plan''.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Campaigns title'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-left
+    section_purpose: 'Names the slide''s topic.'
+    expected_content_type: 'Two-tone all-caps title ''CAMPAIGNS'''
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-campaign-premise
+    section_name: 'Campaign premise statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'States the campaign''s core objective: breaking DIY inertia through small repair engagement.'
+    expected_content_type: 'Orange-bordered box, bold lead phrase + prose'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-video-storyboard
+    section_name: 'Campaign video storyboard'
+    section_archetype: 'candidate:storyboard-panel'
+    parent_slide_archetype: go-to-market
+    relative_position: left-column
+    section_purpose: 'Narrates the proposed video ad''s plot, frame by frame, as the campaign''s creative centerpiece.'
+    expected_content_type: '4 stacked image+caption pairs telling a single family''s story (video-call, lockdown news, wall-crack discovery, DIY repair pay-off), closed by a bold emphasis strip'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'No existing section archetype cleanly matches this sequential image+caption narrative device; proposed as candidate:storyboard-panel for orchestrator review rather than force-fit into framework-diagram-zone (no geometric/relational structure) or evidence-block (no data/citation).'
+      - 'Bottom red strip (''Emphasis on breaking the inertia...'') functions as a closing takeaway for this section rather than a standalone section.'
+  - section_id: sec-festive-tie-in
+    section_name: 'Festive occasion rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: top-center
+    section_purpose: 'Justifies timing the campaign around festivals such as Diwali.'
+    expected_content_type: 'Purple rounded box with a Diwali diya photo and 3 bullet points'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-hashtag-cloud
+    section_name: 'Campaign hashtag chips'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: center
+    section_purpose: 'Proposes the social-media hashtag strategy tied to festive occasions.'
+    expected_content_type: 'Cloud/speech-bubble shape containing one campaign hashtag, repeated 3x (#DIYDiwali, #MerryDIY, #DIYEid) in 3 accent colors'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-celebrity-endorsement-list
+    section_name: 'Celebrity/influencer channel list'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: center-right
+    section_purpose: 'Recommends specific celebrity and influencer channels for distributing the DIY videos.'
+    expected_content_type: 'Red-bordered box, 3 bullets with highlighted key terms (names/show/channel types)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-video-thumbnail-mockup
+    section_name: 'Creator video mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: go-to-market
+    relative_position: center-right
+    section_purpose: 'Shows a concrete example of the proposed influencer-video format.'
+    expected_content_type: 'YouTube-style video-player screenshot (creator ''ROB'') with visible playback UI chrome'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-campaign-financials
+    section_name: 'Campaign financials box'
+    section_archetype: stat-cluster
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-center
+    section_purpose: 'Quantifies the campaign''s expected cost and reach to justify the spend.'
+    expected_content_type: 'Purple-bordered box: cost figure (0.962Cr), new-downloads figure (4.6Mn), reach figure (22Cr), with a ''Refer Appendix'' cross-reference'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A purple starburst ''Ads!'' shape sits beside this box as a decorative accent rather than a separate section.'
+  - section_id: sec-channel-tactics
+    section_name: 'Channel tactics list'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-right
+    section_purpose: 'Lists the specific social/digital/TV channel tactics for amplifying the campaign.'
+    expected_content_type: 'Unbordered bulleted list (social media presence, influencer partnerships, targeted YouTube/TV ads)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: ''CAMPAIGNS'' title over a full-width orange premise box. Left column, top-to-bottom: 4 alternating image+caption pairs narrating a single family''s video-ad storyboard, closed by a red emphasis strip. Top-center: a Diwali photo + purple ''Festive Occasions!'' rationale box, trailing into 3 cloud-shaped hashtag callouts beneath it. Center-right: a bordered ''DIY Videos from celebrities'' bullet box beside a YouTube-style video-thumbnail mockup. Bottom-center: a purple-bordered ''FINANCIALS'' box with a purple starburst ''Ads!'' accent beside it. Bottom-right: an unbordered bullet list of channel tactics.'
+  reading_flow: 'Two parallel columns read top-to-bottom: the left storyboard column tells the creative narrative; the right column moves from festive/hashtag rationale down through celebrity-channel evidence to financials and channel tactics.'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#F2994A orange (premise box, hashtag cloud)', '#4B2E83 purple (Festive Occasions box, Financials border)', '#E94B4B red/coral (MerryDIY cloud, celebrity-list border, emphasis strip)', '#5B2A83 purple starburst (Ads!)']
+  font_tendencies: 'Sans-serif; bold red inline emphasis on key narrative phrases (''coming home'', ''COVID-19 pandemic'', ''wall cracks and patches'', ''easy to fix'') within otherwise plain black storyboard captions; bold white headers on colored boxes elsewhere.'
+  spacing_rhythm: 'Left storyboard column is evenly stacked with consistent image+caption pairing; the right side is a looser collage of differently-sized boxes with inconsistent gutters.'
+  icon_style: 'Cloud/speech-bubble shapes for hashtags; a starburst shape for the ''Ads!'' accent; real photography (video-call screenshots, news/airport photo, product-repair photo, YouTube creator screenshot) rather than a flat icon set.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Photo + caption storyboard frame, repeated 4x to narrate a single ad concept end to end'
+  - 'Cloud/speech-bubble hashtag chip, repeated 3x in different accent colors'
+  - 'Purple-bordered rounded financials box listing cost/downloads/reach figures with a cross-reference to backup detail'
+family_hints:
+  - 'This is the only slide in the observed range built primarily from real photography/screenshots rather than flat illustration or data visuals -- a distinct evidentiary register for creative-concept selling.'
+  - 'The financials box styling and ''Refer Appendix for the above calculation'' cross-reference directly anticipates p008''s appendix, confirming a deliberate pairing.'
+quality_flags:
+  - 'candidate-section-archetype-proposed: the video storyboard sequence (image+caption narrative frames) does not fit any existing section archetype cleanly; provisionally tagged candidate:storyboard-panel and flagged for orchestrator review.'
+  - 'pass1-content-mismatch-corrected: slide-archetype confidence raised from 0.65 to 0.80 and classified_by updated to sonnet-pass2 -- the render supports a clear go-to-market read rather than genuine ambiguity; see classification.rationale.'

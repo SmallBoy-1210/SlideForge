@@ -1,0 +1,133 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p008
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 8
+slide_archetype: go-to-market
+classification:
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1. Render shows a textbook 4Ps-style go-to-market structure: a Core Strategy statement driving a vertical execution-step flow (left column), followed by rotated-tab-labeled Positioning (Brand Mantra/Message/Ad Message), Place (offline/online/social channel mix), and Campaigns (named ''Har ghar Rangeen'' #AsianDIYdiaries influencer campaign with hashtag creative) sections. Confidence raised from pass-1''s 0.85 given how completely the slide maps onto go-to-market''s prior typical sections (phase-row-like execution flow, framework/channel detail, and named campaign example).'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck progress chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits in the deck''s fixed narrative flow and highlights the current section.'
+    expected_content_type: '5 fixed chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape) with the current one highlighted'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '''Marketing Strategy'' is now the gold-highlighted step, confirming the deck has advanced from ''Product Mix'' (p006-p007).'
+  - section_id: sec-logo
+    section_name: 'Brand and competition logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-right'
+    section_purpose: 'Persistent brand/competition identification in the deck''s fixed corner slot.'
+    expected_content_type: 'stacked logo images: company brand mark + competition/edition wordmark'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Asian Paints logo above a red ''CANVAS 2020'' wordmark badge, top-right corner, consistent placement across the deck.'
+  - section_id: sec-core-strategy
+    section_name: 'Core strategy statement'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-left'
+    section_purpose: 'States the overarching go-to-market logic (channel mix, category expansion) that the execution steps below will carry out.'
+    expected_content_type: 'bold header (''CORE STRATEGY'') + 3 bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Sits inside a light-blue rounded rectangle matching the color of the execution-flow boxes beneath it, visually anchoring the whole left column as one strategy narrative.'
+  - section_id: sec-strategy-flow
+    section_name: 'Execution step flow'
+    section_archetype: implementation-step
+    parent_slide_archetype: go-to-market
+    relative_position: 'left column, middle-to-bottom band'
+    section_purpose: 'Sequences the concrete launch actions (product, campaigns, channel) that operationalize the core strategy above.'
+    expected_content_type: '5 sequential light-blue boxes (Launch of DIY Cans & Easy Cr8 toolkit; Digital campaigns for demand creation; Product line expansion; Aggressive Campaigns; Reinforcing Repeat Purchase) connected by one continuous downward arrow shaft'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A single gray vertical arrow shaft runs behind/through all 5 boxes rather than discrete connectors between each pair, visually reading as one continuous cascading flow rather than 5 separate steps.'
+  - section_id: sec-positioning
+    section_name: 'Brand positioning statements'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'center-top'
+    section_purpose: 'Defines the brand mantra, brand message, and ad message that anchor the campaign creative.'
+    expected_content_type: 'rotated red ''POSITIONING'' side tab + 3 stacked light-blue boxes (Brand Mantra, Brand Message, Ad Message), each a bold blue label followed by a plain-text statement'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rotated vertical red ''POSITIONING'' tab labels the whole stack, matching the rotated-tab convention seen on p004 and p013.'
+      - 'Ad Message box ends in a bracketed campaign hashtag (#CreateTogether) in blue, foreshadowing the Campaigns section below.'
+  - section_id: sec-place
+    section_name: 'Channel/place mix'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'center-middle'
+    section_purpose: 'Specifies the offline, online, and social channels the campaign will run through.'
+    expected_content_type: 'rotated red ''PLACE'' side tab + a 3-line bulleted channel list + one highlighted takeaway line about e-commerce preference'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Small platform logo icons (Instagram, Facebook, Google) are inlined directly into the Social Media bullet rather than placed in a separate icon row.'
+      - 'The final line (''Increasing preference of consumers for e-comm'') is set in its own light-blue box beneath the bullets, functioning as a highlighted takeaway distinct from the plain bullet list above it.'
+  - section_id: sec-family-hero
+    section_name: 'Family lifestyle hero imagery'
+    section_archetype: hero-visual
+    parent_slide_archetype: go-to-market
+    relative_position: 'far-right column'
+    section_purpose: 'Sets an emotional, family-bonding tone for the campaign creative, visually reinforcing the ''#ReliveYourMoments''/#CreateTogether brand message.'
+    expected_content_type: '2 stacked photographic images (a family posing together; a family painting/cleaning together) with a bold blue hashtag caption beneath'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Only photographic (as opposed to flat-illustration) imagery on this slide, distinguishing it sharply from the vector icon language used everywhere else on the page.'
+  - section_id: sec-campaigns
+    section_name: 'Har ghar Rangeen campaign showcase'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-right'
+    section_purpose: 'Grounds the marketing strategy in one concrete, named influencer-driven campaign example with its own hashtag and creative concept.'
+    expected_content_type: 'rotated red ''CAMPAIGNS'' side tab + dashed-border campaign-name badge + a photo/video-mockup collage + 2 explanatory bullets'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Campaign name (''Har ghar Rangeen'') is set in an italic script-style font inside a dashed-border box, echoing the brush-script treatment used for ''CANVAS 2020'' on the title slide (p001).'
+      - 'Collage combines 4 real influencer/celebrity headshots with a mocked-up YouTube video-player frame carrying the ''asianpaints'' logo and a ''NOW STREAMING'' label.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band: chevron nav plus logo. Left column: Core Strategy box over a 5-step vertical execution-flow with a continuous downward arrow. Center column: rotated ''POSITIONING'' tab beside 3 stacked statement boxes, then a rotated ''PLACE'' tab beside a channel bullet list and highlighted takeaway. Far-right column: two stacked family lifestyle photos with a hashtag caption. Bottom-right: rotated ''CAMPAIGNS'' tab beside a dashed-border campaign badge, photo/video collage, and explanatory bullets. No source-footnote strip is present on this slide.'
+  reading_flow: 'Top nav -> Core Strategy -> down the execution-flow arrow (left column); in parallel, Positioning stack -> Place block (center column) -> family hero images (far right) -> Campaigns showcase (bottom right).'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'light blue (approx #C9DCF0) -- strategy, positioning, place, and takeaway box fills'
+    - 'red (approx #C0202D) -- rotated side tabs (Positioning, Place, Campaigns) and nav chevrons'
+    - 'gold (approx #F2B705) -- current-step chevron highlight'
+    - 'blue (approx #1F4FCC) -- bold labels within positioning/place boxes and campaign hashtags'
+    - 'gray (approx #BFBFBF) -- execution-flow connector arrow'
+  font_tendencies: 'Sans-serif throughout; bold black for box headers and core-strategy bullets; bold blue for inline labels (Brand Mantra:, Brand Message:, Ad Message:) and hashtags; italic script-style font reserved for the campaign name badge; plain weight for descriptive bullet text.'
+  spacing_rhythm: 'Three roughly equal vertical column-bands (strategy/flow, positioning/place, hero/campaigns); rotated red side tabs create a consistent hard-left edge for each labeled block, mirroring the sidebar-tag convention seen on p004 and p013.'
+  icon_style: 'Small brand-platform logo icons (Instagram, Facebook, Google) inlined in the Place bullets; otherwise no decorative icon set on this slide besides the photographic hero images and campaign collage.'
+  chart_treatment: 'None -- purely a structured text/box layout with one photographic collage.'
+candidate_block_schemas:
+  - 'Vertical execution-flow block: stacked light-blue boxes joined by one continuous downward arrow shaft, functioning as a compact ordered-steps device distinct from a horizontal phase-row.'
+  - 'Rotated red side-tab label paired with a stacked-statement or bulleted box group (reused 3x on this slide for Positioning/Place/Campaigns).'
+  - 'Campaign showcase card: script-font campaign-name badge in a dashed border + photo/video-mockup collage + explanatory bullets.'
+family_hints:
+  - 'Rotated red vertical side-tab convention appears a third and fourth time here (Positioning, Place, Campaigns), now corroborated across p004, p008, and p013 as a deck-wide row/section-labeling device.'
+  - 'Italic script-style lettering for named campaigns (''Har ghar Rangeen'') echoes the ''CANVAS 2020'' brush-script treatment on the title slide, suggesting this script style is reserved specifically for proper-noun campaign/competition names.'
+  - 'Light-blue box fill recurs as this deck''s default neutral content-box color wherever red/gold/purple are not being used for emphasis banding (contrast with the maroon/purple/gold banding on p006-p007).'
+quality_flags: []

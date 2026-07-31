@@ -1,0 +1,156 @@
+observation_id: obs.marketing-itc-interrobang-2024.p009
+source_id: src.marketing-itc-interrobang-2024
+page: 9
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Render-verified: names and visualizes 3 proposed app features (Astroworld Horoscope, Temple Time Slot Bookings, Design Your Mandir AR) in a parallel pillar structure, each with rationale, cross-category benchmark app logos, a feature visual, success metrics, and a wireframe cross-reference link. Matches solution-overview cleanly (big-idea features named/visualized before detail). Pass-1 archetype/confidence confirmed unchanged; coarse_sections replaced below since the original 5-entry list under-counted this slide''s 9 distinct zones.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show current position in the deck (App Solutions active).'
+    expected_content_type: '10-tab chevron strip, "App Solutions" tab in solid dark-maroon fill'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-key-message
+    section_name: 'Three-feature claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'Name all 3 proposed features and their purpose in one sentence.'
+    expected_content_type: 'full sentence on yellow band naming Astroworld, Temple Darshan Bookings, and Design your Mandir with bold feature-name emphasis'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-astroworld-reason
+    section_name: 'Astroworld feature rationale'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (row 1)'
+    section_purpose: 'Justify adding a horoscope/astrology feature and benchmark it against existing astrology apps.'
+    expected_content_type: 'vertical rotated-text rail label "ASTROWORLD" + dashed "Reason for the Suggested Feature" paragraph box + "Cross Category Apps Referred" logo row (Tinder, AstroYogi, a zodiac-wheel app) + a solid 3D-style button "For detailed wireframes, Click here"'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.appendix-badge.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vertical rotated rail label is a third corpus occurrence of blk.section-header-chip.001''s rail variant (after p004''s Secondary Research rail).'
+      - 'The "For detailed wireframes, Click here" button is a new visual variant of blk.appendix-badge.001''s cross-reference-tag function: a solid rust 3D button rather than the previously documented corner tag or dashed badge — links elsewhere in the deck (an appendix of wireframes), matching candidate:annex-reference-tag''s purpose exactly; recorded as a block link since it fulfills the same function despite a different shape.'
+  - section_id: sec-astroworld-features
+    section_name: 'Astroworld sub-feature trio'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'center (row 1)'
+    section_purpose: 'Detail the 3 concrete sub-features within Astroworld.'
+    expected_content_type: 'chip header "Features Suggested in Mangaldeep Application" + 3 parallel dashed cards (Kundli, Matchmaking, Horoscope), each: heading + illustrative graphic (birth chart, matchmaking chart, zodiac wheel) + explanatory caption with inline colored emphasis'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-astroworld-metrics
+    section_name: 'Astroworld success metrics'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (row 1)'
+    section_purpose: 'Define how Astroworld''s success will be measured.'
+    expected_content_type: 'chip header "Success Metrics" + 2-column table (Metric / Purpose), 4 rows (Conversion Rate, Stickiness ratio, User retention rate, Number of Matches made)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine metric/purpose data table — correctly evidence-block, not chart-zone.'
+  - section_id: sec-temple-reason
+    section_name: 'Temple Time Slot Bookings rationale'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-left (upper-half)'
+    section_purpose: 'Justify a temple-booking aggregator feature and benchmark it against existing marketplace/aggregator apps.'
+    expected_content_type: 'chip header "Temple Time Slot Bookings" + dashed "Reason for the Suggested Feature" paragraph (citing ITC''s Innovation value) + "Cross Category Apps Referred" logo row (Amazon, Google, Paytm)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-temple-detail-metrics
+    section_name: 'Temple booking description and metrics'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-left (lower-half)'
+    section_purpose: 'Describe the booking flow and define success metrics, with a cross-reference to detailed wireframes.'
+    expected_content_type: 'temple photo image + "Description" paragraph + wireframe-link button + a 2-column Metric/Purpose table (3 rows: slot bookings, CAC, MRR)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.appendix-badge.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Second occurrence of the solid-button wireframe cross-reference on this slide (see sec-astroworld-reason note).'
+  - section_id: sec-mandir-reason
+    section_name: 'Design Your Mandir rationale'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-right (upper-half)'
+    section_purpose: 'Justify an AR mandir-design feature and benchmark it against AR-capable consumer apps.'
+    expected_content_type: 'chip header "Design Your Mandir" + dashed "Reason for the Suggested Feature" paragraph (naming Augmented Reality) + "Cross Category Apps Referred" logo row (an AR-style app icon, Google Lens, Pokemon Go)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-mandir-detail-metrics
+    section_name: 'Mandir AR description and metrics'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-right (lower-half)'
+    section_purpose: 'Describe the AR mandir-navigation experience and define success metrics, with a cross-reference to detailed wireframes.'
+    expected_content_type: 'mandir photo image + descriptive paragraph + wireframe-link button + a 2-column Metric/Purpose table (3 rows: Stickiness ratio, NPS, User retention rate)'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.appendix-badge.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Third occurrence of the solid-button wireframe cross-reference on this slide — confirms it as this feature-panel template''s standing convention (one per feature).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | banner: yellow key-message sentence | row1 (3 cols): Astroworld reason+rail / feature trio (Kundli/Matchmaking/Horoscope) / success metrics table | row2 (2 halves, each 2 sub-rows): Temple Time Slot Bookings (reason+logos, then image+description+metrics) / Design Your Mandir (reason+logos, then image+description+metrics)'
+  reading_flow: 'nav -> yellow claim banner -> row1 left-to-right (Astroworld rationale -> sub-features -> metrics) -> row2 left half top-to-bottom then right half top-to-bottom (or read as two parallel feature panels)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#B5451D', name: 'burnt orange (chip headers, dashed borders, wireframe buttons)' }
+    - { hex: '#7A1F12', name: 'dark maroon (vertical rail, table header row, active nav tab)' }
+    - { hex: '#F2C230', name: 'yellow (key-message banner)' }
+    - { hex: '#F7D9C4', name: 'pale peach (alternating table row fill)' }
+    - { hex: '#CC5500', name: 'orange-red inline emphasis text (feature benefits)' }
+  fonts:
+    - 'bold sans-serif all-caps chip/table headers'
+    - 'regular sans-serif body paragraphs with orange-red bold inline emphasis on key phrases'
+    - 'bold white text on solid wireframe-link buttons'
+  spacing_rhythm: 'three-panel top row and two-panel bottom row, each internally consistent (reason box -> logos -> visual/description -> metrics table); dashed borders throughout for evidence framing'
+  icon_style: 'third-party app logos used as literal benchmark references (Tinder, AstroYogi, Amazon, Google, Paytm, Google Lens, Pokemon Go) rather than generic iconography'
+  chart_treatments: 'no charts — all quantitative content is metric/purpose tables'
+candidate_block_schemas: []
+family_hints:
+  - 'Wireframe cross-reference button ("For detailed wireframes, Click here") recurs 3x on this single slide in identical solid-button styling — a strong, consistent within-deck convention worth its own confirmed variant entry on blk.appendix-badge.001.'
+  - 'Metric/Purpose 2-column table recurs 3x (once per feature) with consistent header styling — a deck-standard "success metrics table" unit.'
+quality_flags:
+  - very-dense

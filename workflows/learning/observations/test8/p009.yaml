@@ -1,0 +1,89 @@
+observation_id: obs.test8.p009
+source_id: src.test8
+page: 9
+slide_archetype: appendix
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: Title-only slide "Market Statistics" containing detailed market data backing the opportunity and problem framing. Left side shows a donut-chart breakdown of breakfast-cereal company market share with a cereal-bowl illustration. Right side shows a nested-circle market-size comparison (Total Packaged F&B vs Health-focused F&B) for CY20 vs CY26P with CAGR annotations. Dense appendix content without main argument structure. Visually verified.
+sections:
+  - section_id: sec-slide-title
+    section_name: "Market Statistics title"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: "Label the page as a market-statistics backup reference (page 1 of a 2-page pair)."
+    expected_content_type: "short centered bold title"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-top-companies-chart
+    section_name: "Breakfast cereal company market-share chart"
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: left-half
+    section_purpose: "Show the competitive market-share landscape of the breakfast-cereals category."
+    expected_content_type: "donut/pictogram chart with percentage labels branching from a decorative cereal-bowl illustration"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-hw-market-bubble-chart
+    section_name: "Health & Wellness F&B market-size bubble chart"
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: right-half
+    section_purpose: "Quantify the total and health-focused F&B market size and growth rate through 2026."
+    expected_content_type: "nested-circle size comparison for CY20 vs CY26P with CAGR connector annotations"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-share-callouts
+    section_name: "Health-focused share percentage call-outs"
+    section_archetype: annotation-layer
+    parent_slide_archetype: appendix
+    relative_position: right-half
+    section_purpose: "Highlight the percentage of total F&B that is health-focused, at each time point."
+    expected_content_type: "two red-circled percentage figures (11%, 16%) connected to the bubble chart by a funnel-shaped connector"
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-footnote
+    section_name: "Sources citation strip"
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: appendix
+    relative_position: bottom-strip
+    section_purpose: "Disclose the data source for the market-share figures."
+    expected_content_type: "small italic citation + social-media icon row"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top-band: centered "Market Statistics" title. Left half: donut market-share chart over a
+    cereal-bowl illustration. Right half: nested-circle market-size chart with CAGR
+    annotations and two red-circled percentage call-outs beneath. Bottom-left: source
+    citation with social icons.
+  reading_flow: >-
+    Title labels the backup topic; left chart establishes the competitive share landscape,
+    right chart pivots to overall market-size growth and the health-focused share trend.
+  density: dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "navy/light-blue donut segments"
+    - "#A9C9E8 pale-blue nested market-size circles, #F4C2C2 pink health-focused inner circle"
+    - "#D32F2F red percentage-callout circles"
+  font_tendencies: "Sans-serif; bold red/black display headline for the right-chart title; bold percentage figures; regular data labels."
+  spacing_rhythm: "Two roughly equal chart panels side by side with moderate whitespace; less densely packed than p002-p006."
+  icon_style: "Decorative cereal-bowl illustration; social-media platform icons in the footer."
+  chart_treatments: "Donut/pictogram chart (left); nested-circle ('bubble-in-bubble') size-comparison chart (right) - both without explicit numeric axes."
+candidate_block_schemas:
+  - "donut-market-share-chart: colored ring segments with leader-line percentage labels around a themed center illustration"
+  - "nested-circle-market-size: two proportionally-scaled circle pairs (whole-market vs sub-segment) at two time points, joined by a CAGR% dotted connector"
+family_hints:
+  - "'Market Statistics' recurring two-page appendix pair (p009, p010) shares an identical centered-title-plus-two-column-chart template."
+  - "quality note: the pass-1 rationale text for this page's neighbour (p010) originally described content matching this page, and vice versa - re-verified directly against the p009/p010 renders for this record."
+quality_flags:
+  - "pass1-rationale-content-mismatch"

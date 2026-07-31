@@ -1,0 +1,103 @@
+observation_id: obs.strategy-lodha.p007
+source_id: src.strategy-lodha
+page: 7
+slide_archetype: market-sizing
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  secondary_archetype: customer-persona
+  rationale: 'Market analysis slide combining age profile demographics with market
+    quantification. Donut charts show age distributions for plots vs. villas. Stacked
+    bar charts track contribution by age cohort (2019-2024). Market Sizing section
+    shows a top-down market-size computation across plot/villa categories, with a
+    market size range (1,001.88 crores to 2,621.73 crores). Contains growth drivers.
+    Hybrid slide: primary is market sizing due to the TAM-style computation and range,
+    secondary is customer-persona for the age/demographic profiling. Render-verified
+    by Sonnet pass-2: no disagreement; note the right-hand "Market Sizing" chart
+    is a line chart of average ticket size, not a funnel -- corrected classification
+    of that zone below.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with CUSTOMER STRATEGY still active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-age-profile-plots
+    section_name: 'Age profile -- For Plots'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Show the current age-band mix of plot buyers and how it has shifted since 2019.'
+    expected_content_type: 'donut chart + 100%-stacked bar chart, 6 age bands'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-age-profile-villas
+    section_name: 'Age profile -- For Villas'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Show the current age-band mix of villa buyers and how it has shifted since 2019.'
+    expected_content_type: 'donut chart + 100%-stacked bar chart, 6 age bands'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-market-sizing
+    section_name: 'Market Sizing'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Compute the market-size range by scenario (all-plots vs all-villas allocation of the 75-acre land parcel).'
+    expected_content_type: 'line chart of average ticket size by year + worked-math text block + 2 bound values'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The line chart tracks average ticket-size trend (2019-2024), not a funnel -- the funnel taxonomy signal does not apply to this zone.'
+  - section_id: sec-growth-drivers
+    section_name: 'Market Growth Drivers'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: 'right-third (lower)'
+    section_purpose: 'List the macro demand drivers supporting the market-size claim.'
+    expected_content_type: '4 icon + short-label items'
+    visual_priority: 3
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-footnote
+    section_name: 'Assumptions footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Repeat the Manor comparability assumption.'
+    expected_content_type: 'one-line italic/bold assumption note'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip. Left third split top/bottom into Plots and Villas age-profile chart pairs (donut + stacked bar each). Right third: Market Sizing panel (line chart + worked math + range) above a Market Growth Drivers icon row. Footnote at the bottom.'
+  reading_flow: 'Left age-profile charts read top-to-bottom (Plots then Villas), right column read top-to-bottom (sizing math then growth drivers).'
+  density: dense
+token_readings:
+  dominant_colors: ['#1F3B57 dark navy donut/bar segments', '#5FA8D3 mid-blue donut/bar segments', '#A9822E gold header bars', '#1A1A1A charcoal text']
+  fonts: 'Bold sans-serif section headers on gray/gold bars; regular sans-serif body and chart labels.'
+  spacing_rhythm: 'Left column tightly stacked two-chart pairs; right column looser with worked-math paragraph.'
+  icon_style: 'Simple flat pictograms (house, blocks, arrow-up-dollar) for the growth-drivers row.'
+  chart_treatments: 'Two donut charts, two 100%-stacked bar charts, and one multi-year line chart -- all native, muted navy/blue/gold palette, no 3D.'
+candidate_block_schemas: []
+family_hints:
+  - 'Navy/blue chart palette here is distinct from the gold/tan palette used for framework diagrams elsewhere in the deck -- charts and frameworks appear to use two separate accent palettes within the same family.'
+quality_flags: []

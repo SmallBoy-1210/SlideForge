@@ -1,0 +1,47 @@
+observation_id: obs.others-jsw-2023.p006
+source_id: src.others-jsw-2023
+page: 6
+slide_archetype: reference-list
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (2026-07-26, sonnet-pass2 re-check, no disagreement). Entire body is a numbered bibliography/link directory under a ''REFERENCE'' title; no recap/CTA (rules out conclusion), no dense backup tables (rules out appendix) -- matches the promoted reference-list archetype exactly.'
+sections:
+  - section_id: sec-title
+    section_name: 'REFERENCE'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: 'top-band (centered)'
+    section_purpose: 'Label the slide as the source list'
+    expected_content_type: 'single word in a bordered banner, centered, with decorative diamond-tipped rule lines extending left and right'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Centered dark-maroon banner reading ''REFERENCE'' flanked by a thin horizontal rule with diamond end-caps -- the only slide in this sample with a centered (not left-aligned) title treatment.']
+  - section_id: sec-reference-list
+    section_name: 'Numbered source list'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'center (full-width body)'
+    section_purpose: 'List the external sources cited across the deck'
+    expected_content_type: 'numbered list of citation titles, each followed by a hyperlinked URL on the line below'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['6 numbered entries observed; each entry = bold citation title/description line + one blue underlined hyperlink line; left-aligned, generous vertical spacing between entries, no bullets/dividers beyond the numbering.']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'centered title banner near the top; numbered reference list fills the remaining body, left-aligned, large empty margin at bottom'
+  reading_flow: 'top-down through numbered entries, title first'
+  density: sparse
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#7A2E22 (maroon title banner)', '#000000 (bold citation text)', '#1155CC (hyperlink blue)']
+  fonts: 'sans-serif; bold black for citation titles, regular blue underlined for URLs -- otherwise consistent with the deck''s body font'
+  spacing_rhythm: 'loose -- clearly the least dense slide in the sample, wide vertical gaps between the 6 entries'
+  icon_style: 'none'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - 'numbered citation row: bold title line + hyperlinked URL line, repeated'
+family_hints:
+  - 'maroon banner + diamond-rule title treatment, distinct from the yellow-underline key-message-banner style used on p002-p004'
+quality_flags: []

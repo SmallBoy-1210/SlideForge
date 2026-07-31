@@ -1,0 +1,92 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p008
+source_id: src.marketing-asian-paints-canvas-2020
+page: 8
+slide_archetype: appendix
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Dense backup detail section labeled ''APPENDIX Financials''. Contains financial metrics (TVC costs, frequency, exposure, action rates, target populations), campaign cost breakdowns with detailed tables, market size analysis (6800Cr home improvement market), and survey result snapshots with a pie chart of age demographics. Typical appendix density and design, confirmed by render.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Appendix Financials title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: 'Names the slide''s topic and its backup status.'
+    expected_content_type: 'Two-line two-tone all-caps title ''APPENDIX'' / ''Financials'''
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The two title lines overlap each other -- the same title-text z-order rendering glitch seen on p003 and p005.'
+  - section_id: sec-financial-appendix-tables
+    section_name: 'Financial derivation tables'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: left-two-thirds
+    section_purpose: 'Backs up p007''s campaign financials with the full derivation: TVC assumptions, target-group sizing, influencer-cost assumptions, and a campaign 1/2 cost-downloads-reach breakdown.'
+    expected_content_type: 'Multiple small 2-column label/value tables plus one larger multi-column comparison table (Campaign 1 / Campaign 2 / Total), alternating purple/orange/lavender row fills'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'An embedded Microsoft Excel worksheet icon sits at the bottom of this zone, indicating a linked/embedded source file rather than a static image; treated as part of this section rather than its own.'
+  - section_id: sec-market-size-calc
+    section_name: 'Market size derivation'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: top-right
+    section_purpose: 'Shows the top-down derivation of the ~6800Cr DIY market-size figure quoted on p002.'
+    expected_content_type: 'Red box, multi-line derivation text: total market -> paint/tools share % -> DIY % -> resulting market size, plus a caveat note'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-survey-chart
+    section_name: 'Survey results bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: center-right
+    section_purpose: 'Presents the underlying survey data on consumer motivations for home-improvement DIY.'
+    expected_content_type: 'Horizontal bar chart (''What encourages you to do home improvement work on your own?''), 6 categories, % labels, n=134 responses'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-survey-annotation
+    section_name: 'Emotional-reasons annotation'
+    section_archetype: annotation-layer
+    parent_slide_archetype: appendix
+    relative_position: center-right
+    section_purpose: 'Highlights which survey categories represent emotional (vs. functional) motivations.'
+    expected_content_type: 'Red dashed bracket box with the label ''EMOTIONAL REASONS'' around the top 3 bars'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-age-profile-chart
+    section_name: 'Respondent age-profile pie chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: bottom-right
+    section_purpose: 'Shows the demographic composition of the survey sample.'
+    expected_content_type: 'Pie chart, 5 age-band categories with a color-coded legend and direct percentage labels'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Left two-thirds: a dense stack of small label/value tables (TVC assumptions, target-group sizing, influencer-cost assumptions) beside a larger multi-column campaign-cost/downloads/reach comparison table, with an embedded Excel-worksheet icon at the bottom. A vertical blue rule separates this from the right third, which stacks top-to-bottom: a ''Market size calculation'' red derivation box, a ''Snapshot of Survey results'' horizontal bar chart with a red dashed ''EMOTIONAL REASONS'' annotation, and an ''Age profile of respondents'' pie chart.'
+  reading_flow: 'Left block reads as a reference table stack with no strict order; right column reads top-to-bottom: market-size derivation -> survey bar chart -> age-profile pie chart.'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#4B2E83 purple/lavender (table header/row fills)', '#F2994A orange (alternating table rows)', '#E94B4B red (market-size derivation box)', '#7B61FF purple (survey bar chart bars)', '#FFFFFF background']
+  font_tendencies: 'Sans-serif tables in small (~14-16pt) regular-weight text, right-aligned numeric columns; bold purple two-tone all-caps title (partially overlapping, same rendering glitch as prior appendix-style titles); chart titles bold black ~20pt.'
+  spacing_rhythm: 'Left tables are tightly stacked with minimal row padding; the right column has clearer separation between its 3 stacked elements.'
+  icon_style: 'One embedded-file icon (Excel worksheet); pie-chart color-coded legend swatches; no illustrative icon set.'
+  chart_treatments: 'Horizontal bar chart (single series, % labels on each bar) with a red dashed annotation bracket; pie chart with a 5-category percentage legend and direct-labeled slices.'
+candidate_block_schemas:
+  - 'Two-column label/value reference table, repeated in multiple small instances with alternating purple/orange/lavender fills'
+  - 'Multi-column campaign-comparison table (metric rows x Campaign 1/Campaign 2/Total columns), reused for cost, downloads, and reach sub-tables'
+family_hints:
+  - 'Same red derivation-box treatment as p002''s market-size callout, directly confirming the two slides share the same 6800Cr figure and visual language.'
+  - 'Reduced design care (denser tables, smaller text, less color variety) consistent with the deck''s ''appendix'' density convention noted in the taxonomy.'
+  - 'Same title-text-overlap rendering glitch seen on p003/p005 (''APPENDIX'' and ''Financials'' lines overlapping).'
+quality_flags: []

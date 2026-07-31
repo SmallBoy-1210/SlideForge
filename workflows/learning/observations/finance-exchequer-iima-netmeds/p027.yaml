@@ -1,0 +1,86 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p027
+source_id: src.finance-exchequer-iima-netmeds
+page: 27
+slide_archetype: solution-overview
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  rationale: 'Circular radial diagram showing Netmeds key activities and value-adds (USP, accessibility, affordability, services). Visualizes the solution''s core differentiators and value proposition.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: framework-diagram-zone'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Key Activities).'
+    expected_content_type: 'short title-case headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-usp-chain
+    section_name: 'USP vertical chain (left)'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: left-column
+    section_purpose: 'List the company''s unique selling points as proof-point facts supporting its differentiation.'
+    expected_content_type: '7 short-phrase boxes chained vertically'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Boxes are solid blue rounded rectangles connected by down-pointing chevron arrow glyphs, forming a single continuous vertical chain under a plain "USP" label.'
+  - section_id: sec-key-activities-wheel
+    section_name: 'Key activities flywheel'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: center
+    section_purpose: 'Cycle through the five value-creating activities/pillars (accessibility, affordability, wide selection, hyperlocal delivery, online+offline model) that reinforce each other around the core brand.'
+    expected_content_type: '5 rounded-rectangle nodes connected by curved directional arrows forming a closed loop around a center logo lockup'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Center holds the Netmeds.com logo lockup on a plain white card, not a colored shape (differs from the p025 green-ellipse hub treatment).'
+      - 'Node fills alternate between two shades (dark green for 2 "outcome" nodes, teal for 3 "mechanism" nodes).'
+  - section_id: sec-value-added-services
+    section_name: 'Value added services chain (right)'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: right-column
+    section_purpose: 'List supplementary digital services layered on top of the core offering.'
+    expected_content_type: '4 short-phrase boxes chained vertically'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Same chained-chevron visual pattern as the USP column but colored teal instead of blue, under a two-line "Value Added Services" label.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | left-column: 7-box USP chain | center: 5-node circular flywheel with brand-logo hub | right-column: 4-box value-added-services chain | bottom: empty'
+  reading_flow: 'Title, then left column top-to-bottom (USP chain), then center flywheel traced clockwise from top, then right column top-to-bottom (value-added services).'
+  density: dense
+token_readings:
+  dominant_colors: 'Solid blue (~#1C8AD9) for USP chain boxes, teal (~#2AA9A0) for value-added-services chain boxes and 3 flywheel nodes, dark green (~#3B7A4A) for 2 flywheel outcome nodes, white background, black/white text.'
+  font_tendencies: 'Sans-serif; column headers (USP, Value Added Services) medium-large regular weight black; chain-box text white centered; flywheel node text black centered, larger for the two outcome nodes.'
+  spacing_rhythm: 'Chain boxes evenly spaced with connector arrows filling the gaps; flywheel nodes symmetrically arranged with curved arrow connectors bridging gaps.'
+  icon_style: 'No pictorial icons; connectors are simple down-chevrons (chains) and curved line arrows (flywheel).'
+  chart_treatments: 'Not applicable — framework/process diagrams only, no data charts.'
+candidate_block_schemas:
+  - 'Vertical chain of rounded-rect steps connected by chevron down-arrows, single solid color per column (used for USP / Value-added-services lists).'
+  - 'Circular flywheel diagram: 5 nodes connected by curved arrows orbiting a central brand-logo card, alternating 2-tone fills to distinguish outcome vs. mechanism nodes.'
+family_hints:
+  - 'Chained chevron-connected box lists (blue/teal) form a distinct recurring list treatment, different from the bullet-list-in-box treatment used elsewhere (e.g. p025 quadrant callouts).'
+  - 'Circular flywheel with logo hub is a distinct framework-diagram sub-style from the quadrant/wheel used in p025.'

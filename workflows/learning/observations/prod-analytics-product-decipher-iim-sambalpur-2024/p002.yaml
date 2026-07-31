@@ -1,0 +1,83 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p002
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 2
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2): 12-row feature checklist table against 5 competitor logos (Ajio, Myntra, Meesho, Flipkart, Amazon) with check/cross marks, 3 rows flagged with a red circular ''GAP'' badge, and 3 supporting insight cards on the right elaborating those gaps. Classic competitive-landscape structure confirmed. Minor correction to pass-1 rationale: the second competitor column is Myntra (pink/orange ''M'' logo), not a duplicate Meesho as pass-1 text stated — visually distinct brand mark, non-taxonomy-affecting.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Competitive Landscape title'
+    section_archetype: slide-title
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band (left-aligned)'
+    section_purpose: 'Name the slide''s topic; a plain topic label, not a claim sentence.'
+    expected_content_type: 'short title, all caps, 2 words'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-comparison-table
+    section_name: 'Competitor feature checklist matrix'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'left-two-thirds (full-height)'
+    section_purpose: 'Cut across 5 competitor apps by 12 feature criteria to surface which features are present/absent per competitor, grounding the gap argument.'
+    expected_content_type: 'row labels (feature names) x 5 competitor-logo columns, check/cross glyphs per cell'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Competitor identity is carried by native brand logos as column headers (Ajio, Myntra, Meesho, Flipkart, Amazon) rather than text labels — logos kept at native colors, not recolored to deck palette.'
+      - 'White checkmark/cross glyphs on dark-teal fill; no zebra striping, rows separated only by thin white gridlines.'
+      - 'This is a table, not a chart — no axes or plotted marks; must not be filed as chart-zone.'
+  - section_id: sec-gap-annotations
+    section_name: 'Red GAP badges flagging opportunity rows'
+    section_archetype: annotation-layer
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'left-two-thirds (overlaid at table row breaks, right edge of table)'
+    section_purpose: 'Flag the specific feature rows that are competitor gaps and cross-reference them to the insight cards on the right.'
+    expected_content_type: 'small red circular badge with ''GAP'' label, 3 instances'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Badge overlaps the table''s right border at the row it annotates (Gifting Guide, Written/Customer reviews, Search by Voice) — each corresponds 1:1 to one of the 3 insight cards on the right.'
+  - section_id: sec-insight-cards
+    section_name: 'Gap-explanation insight cards'
+    section_archetype: insight-card
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'right-third (full-height, stacked)'
+    section_purpose: 'Elaborate on 3 selected competitive gaps with a line-icon, bold heading, and a short justification for why the feature matters.'
+    expected_content_type: 'icon + bold heading + 2-3 sentence body, x3 cards'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'White solid-fill card on dark-teal canvas (inverted from the corpus''s usual dashed/bordered-on-light convention); black line icon centered below a bold black heading, body text below in regular weight — icon-below-heading layout rather than icon-beside-heading.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-teal background; left ~68% is the feature-comparison table (title band above it); right ~32% is a vertical stack of 3 white insight cards, evenly spaced top to bottom.'
+  reading_flow: 'Title top-left, then down the table row by row scanning across competitor columns, with GAP badges pulling the eye right toward the corresponding insight card.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#0B3A40', name: 'dark teal (deck brand background, consistent with p001)' }
+    - { hex: '#FFFFFF', name: 'white (table text, insight cards)' }
+    - { hex: '#E63329', name: 'red (GAP badge)' }
+    - { hex: '#5FA8D3', name: 'light blue (bookmark icon fill accent)' }
+  fonts:
+    heading: 'bold sans-serif, all caps for slide title, sentence case bold for card headings'
+    body: 'regular-weight sans-serif, comfortable line height'
+    weight_contrast: 'moderate (bold headings vs. regular body/table text)'
+  spacing_rhythm: 'table rows evenly banded by thin rules; insight cards stacked with consistent vertical gutters matching table row height rhythm'
+  icon_style: 'black flat line icons inside insight cards (clipboard-check, microphone, bookmark-star); competitor brand logos kept in native full-color'
+  chart_treatments: 'none — this is a table/matrix, not a chart'
+candidate_block_schemas:
+  - 'Check/cross feature-comparison table with native competitor logos as column headers and a red circular "GAP" badge annotation marking specific rows, cross-referenced to matching insight cards — no existing block schema covers this checklist-matrix pattern.'
+family_hints:
+  - 'Same dark-teal brand background as p001 title slide — recurring deck-wide chrome color, candidate shared token for this source.'
+  - 'Insight cards here use icon-below-heading, centered layout, distinct from blk.insight-card.001''s more common icon-beside-heading corpus variants — worth noting as a family variant, not a new block.'
+quality_flags: []

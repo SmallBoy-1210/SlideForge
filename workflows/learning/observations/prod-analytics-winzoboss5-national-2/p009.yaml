@@ -1,0 +1,123 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p009
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 9
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.80
+  secondary_archetype: ui-wireframe
+  rationale: 'Explicit "Solution 3:" claim recommends transparent-rewards UX changes; argument is carried almost entirely by paired current/redesigned app-screen mockups (home screen theme, withdrawal-lock messaging, wallet/referral screen) with arrow annotations — the same recommendation+ui-wireframe hybrid pattern seen on p007/p008. Pass-1 recorded no secondary archetype; added ui-wireframe given the dominant mockup evidence.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Deck wayfinding, "Solution Stack" highlighted.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-message
+    section_name: 'Solution 3 claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: upper-band
+    section_purpose: 'State the recommendation: build Tier 1 trust and engagement via transparent rewards and a more vibrant in-app experience.'
+    expected_content_type: 'one full-width italic claim sentence, "Solution 3:" prefix bolded'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-left-claim
+    section_name: 'Perception-gap restatement (left)'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: left-upper
+    section_purpose: 'Restate the Tier 1 vs Tier 2-5 perception gap on free benefits that motivates the home-screen/theme redesign shown below.'
+    expected_content_type: 'one bordered claim sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical wording to sec-right-claim below and to p005''s equivalent claim — appears to be a copy-pasted caption reused across mockup groups in the source deck, not a distinct new finding.'
+  - section_id: sec-home-screen-mockups
+    section_name: 'Home-screen theme mockups'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: left-middle
+    section_purpose: 'Compare the current light-theme home screen against a proposed dark/vibrant theme variant.'
+    expected_content_type: '2 side-by-side home-screen mockups with a connecting annotation shape and directional arrows'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'The blue speech-bubble annotation between the two screens is empty (no text) — an unfilled placeholder left in the source deck, not usable as callout content evidence.'
+  - section_id: sec-milestone-banner
+    section_name: 'Milestone ladder recommendation'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: left-lower-band
+    section_purpose: 'State the specific reward-structure fix: a milestone ladder starting at ₹20 for Tier 1, retaining lumpsum framing for Tier 2-5.'
+    expected_content_type: 'one full-width solid dark-red recommendation sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-withdrawal-mockups
+    section_name: 'Withdrawal-lock messaging mockups'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: left-bottom
+    section_purpose: 'Compare the current terse withdrawal-lock alert against a proposed transparent version explaining the reasons for the lock.'
+    expected_content_type: '2 side-by-side withdrawal-lock screen mockups'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-right-claim
+    section_name: 'Perception-gap restatement (right)'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: right-upper
+    section_purpose: 'Restate the same Tier 1 vs Tier 2-5 perception gap to motivate the wallet/rewards screen redesign shown below.'
+    expected_content_type: 'one bordered claim sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-store-wallet-mockups
+    section_name: 'Store, wallet and referral mockups'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: right-middle
+    section_purpose: 'Show the proposed WinZO Store, transparent wallet-balance breakdown, and referral-bonanza feature that build trust and drive viral sharing.'
+    expected_content_type: '3 device-screen mockups (store home, wallet breakdown, wallet+referral zoom) with one arrow annotation highlighting the Referral Bonanza banner'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+candidate_block_schemas: []
+family_hints:
+  - 'Third consecutive "Solution N" slide built around paired current/proposed screen mockups rather than diagrams or charts — reinforces this as a stable deck-level family template.'
+  - 'Reused verbatim claim-caption text across two mockup groups on the same slide suggests this deck sometimes duplicates supporting captions rather than writing group-specific ones — a content-authoring trait, not a design pattern.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: chevron nav | band: Solution 3 claim | left column: claim restatement, home-screen mockup pair + blank annotation, milestone recommendation band, withdrawal-lock mockup pair | right column: claim restatement, store/wallet/referral mockup trio'
+  reading_flow: 'nav -> claim banner -> left column top-to-bottom -> right column top-to-bottom'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'deep navy/purple claim banner and dark-theme mockups, approx #241A3D'
+    - 'dark crimson-red recommendation band, approx #7A1F1F'
+    - 'olive-green mockup frame borders, approx #4E5B2A'
+    - 'gold CTA buttons within mockups ("ADD CASH" is green, "REFERRAL BONANZA" gold/purple banner)'
+  fonts: 'bold sans-serif for claim/recommendation text; native app fonts inside screenshots'
+  weight_contrast: 'high — bolded key phrases in claim sentences'
+  spacing_rhythm: 'two-column layout, each column a vertical stack of claim + mockup group(s); mockups butted edge-to-edge in comparison pairs'
+  icon_style: 'native in-app iconography only; no independent icon set added by the deck authors on this slide'
+  chart_treatments: 'none — entirely screenshot-based evidence'
+quality_flags: []

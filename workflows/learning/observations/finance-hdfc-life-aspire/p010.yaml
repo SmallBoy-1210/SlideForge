@@ -1,0 +1,91 @@
+observation_id: obs.finance-hdfc-life-aspire.p010
+source_id: src.finance-hdfc-life-aspire
+page: 10
+slide_archetype: recommendation
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: solution-overview
+  rationale: 'Titled ''Need for Digital Solutions & Agency Strategies''. Visual check confirms the render matches the stored rationale well: left column shows a star/hub ''Solutions'' diagram with five Agency & Broker tactics (Tiered Commission, Forex Management Platforms, Diagnostics Partnerships, Group Corporate Policies, Equity Brokers) plus a four-segment ''Impact'' wheel; right column shows three parallel icon-flow user journeys for Insurance Advisor, Investor Education, and Investor News platforms; bottom-left lists named potential BFSI partners (Zerodha, Dr Lal PathLabs, Binance). Continues the channel-wise recommendation/solution-overview pairing established on p8-p9.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Need for Digital Solutions & Agency Strategies header'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Frames the slide as the case for digital solutions and agency strategies, continuing the channel-wise rationale from p8-p9.'
+    expected_content_type: 'bold blue header text with HDFC Life logo top-right and a dashed rule beneath'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-agency-solutions-diagram
+    section_name: 'Agency & Broker Solutions star diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left column, upper-mid'
+    section_purpose: 'Visualizes the five concrete Agency & Broker tactics as satellites around a central ''Solutions'' hub.'
+    expected_content_type: 'dark-navy 5-pointed star/hub labeled ''Solutions'' with 5 surrounding labeled boxes (Tiered Commission, Forex Management Platforms, Diagnostics Partnerships, Group Corporate Policies, Equity Brokers)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Header pill ''Agency & Broker Strategies'' sits above and labels this diagram.'
+  - section_id: sec-impact-wheel
+    section_name: 'Impact wheel'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'center column'
+    section_purpose: 'Explains the expected business impact of the agency/digital push as four qualitative outcome categories.'
+    expected_content_type: 'four-segment donut/pie labeled ''Impact'' at center, each segment a short outcome phrase (Higher incentive to broker platforms; Penetration to health-conscious GenZ; Better visibility due to equity brokers; Better Individual APE due to marketing in companies)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Segments are equal-sized and qualitative, not data-proportional - a conceptual rather than statistical pie chart, unlike the stacked bar chart on p8.'
+  - section_id: sec-partner-logos
+    section_name: 'Potential BFSI partners'
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left'
+    section_purpose: 'Names concrete potential BFSI partners for the agency/broker strategies, giving the proposal specificity.'
+    expected_content_type: 'green header bar (''Potential Partners in BFSI industry'') over 3 logo + 2-line-caption items (Zerodha, Dr Lal PathLabs, Binance)'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-digital-solution-flows
+    section_name: 'Digital solution user-journey flows'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right column, full height'
+    section_purpose: 'Walks through three parallel user journeys showing how each digital-solution platform type funnels a user toward an HDFC Life purchase.'
+    expected_content_type: '3 stacked horizontal 4-node icon flows with arrow connectors, one each for Insurance Advisor Platforms, Investor Education Platforms, and Investor News Platforms, each node captioned with a short journey step'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each flow terminates in an HDFC Life purchase/selection action, reinforcing the conversion narrative.'
+      - 'No existing section archetype names a step-by-step user-journey flow explicitly; framework-diagram-zone is the nearest fit (labeled structure encoding a relationship/sequence) but this pattern may warrant a dedicated archetype if it recurs.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: title + logo. Below, a vertical dashed divider splits the slide roughly in half: left half has ''Agency & Broker Strategies'' header over the Solutions star diagram, then the Impact wheel centered beneath a ''Digital Impact'' header spanning the divider, then the Potential Partners green banner at bottom-left; right half has ''Digital Solution Strategies'' header over three stacked icon-flow journeys.'
+  reading_flow: 'Top-to-bottom title first, then roughly parallel left-to-right reading of the two halves: left half top-to-bottom (star diagram -> impact wheel -> partner logos), right half top-to-bottom through the three journey flows.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 / #3D5A99 (title and solid-blue header banners: Agency & Broker Strategies, Digital Solution Strategies, Digital Impact)'
+    - '#2B3A55 (dark-navy star/hub shape)'
+    - '#0F6FB0 to #C9E3F2 (four-shade blue gradient in the Impact wheel, matching the p8 chart palette)'
+    - '#8DC63F approx (green Potential Partners banner)'
+  fonts: 'Sans-serif; bold white text on solid-blue header bars; plain sans-serif captions under each flow icon; brand-name bold lead-ins in the partner captions.'
+  spacing: 'Symmetric two-column layout split by a vertical dashed divider; left side stacks diagrams vertically with even spacing; right side stacks three horizontal step-flows at even intervals.'
+  icon_style: 'Mix of small black outline icons (running-figure + gear motif under the two strategy headers) and colorful flat icons for the journey-flow nodes (black user silhouette, illustrated documents, chat-bot, cursor/target icons), plus named third-party brand logos (Zerodha, Dr Lal PathLabs, Binance).'
+  chart_treatment: 'Two conceptual (non-proportional) diagrams - a radial star/hub diagram and a four-segment donut wheel - distinct from the deck''s data-driven stacked bar chart on p8.'
+candidate_block_schemas:
+  - 'Radial/star diagram with a labeled center hub and 5 surrounding satellite boxes - a ''solutions constellation'' framework-diagram block.'
+  - 'Four-quadrant conceptual donut/wheel with a center label (''Impact'') - non-proportional categorical variant of a pie chart.'
+  - 'Horizontal icon-and-arrow step flow (4 nodes) repeated 3x vertically for parallel platform journeys - a new sequential/process block not seen on p1-p9.'
+  - 'Logo + short caption item repeated 3x under a green banner - the partner/logo-strip block, matching the treatment style (though not the exact content) of other logo groupings in this deck.'
+family_hints:
+  - 'Black-line micro-icon (running figure + gear) reused twice as a small header accent next to ''Agency & Broker Strategies'' and ''Digital Solution Strategies'' - a decorative motif distinct from the deck''s main flat-color icon set.'
+  - 'Green banner color is reused again for ''Potential Partners'', consistent with green = positive/opportunity/partnership signal established on p4, p7, and p8.'
+quality_flags: []

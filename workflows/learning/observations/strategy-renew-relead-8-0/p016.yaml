@@ -1,0 +1,106 @@
+observation_id: obs.strategy-renew-relead-8-0.p016
+source_id: src.strategy-renew-relead-8-0
+page: 16
+slide_archetype: appendix
+classification:
+  confidence: 0.65
+  classified_by: sonnet-pass2
+  secondary_archetype: team-intro
+  rationale: 'Disagrees with pass-1 (team-intro, 0.92). Render shows an un-styled
+    directory of 4 external industry mentors (photo + role + LinkedIn URL) with a
+    small plain-black italic "Industry Connect" heading - no green/teal chrome, no
+    chip headers, no logo, none of the deck''s established visual system anywhere
+    on the page. This is a sharp design-care drop immediately after the p015
+    "Appendix" divider, consistent with backup/reference material rather than a
+    core-deck team-credentials beat. Content shape (portrait + name + descriptor)
+    still matches team-intro/persona-card exactly, which keeps this genuinely
+    hybrid rather than a clean call.'
+  escalation_reason: 'Hybrid between register/position evidence (appendix: reduced
+    design care, directory-of-contacts framing, immediately follows the Appendix
+    divider) and content-shape evidence (team-intro: portrait+name+role persona
+    cards). Orchestrator should decide whether backup-section persona pages default
+    to appendix or keep their content-specific archetype with an appendix quality
+    flag instead.'
+coarse_sections: []
+sections:
+  - section_id: sec-title
+    section_name: 'Industry Connect heading'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: 'Labels the directory of external industry mentors/advisors.'
+    expected_content_type: 'small italic bold headline text'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain black italic text, much smaller and less styled than the deck''s standard green slide-title treatment - itself a design-care signal for the appendix classification.'
+  - section_id: sec-persona-gaurav
+    section_name: 'Gaurav Jindal persona card'
+    section_archetype: persona-card
+    parent_slide_archetype: appendix
+    relative_position: top-left
+    section_purpose: 'Credits an industry mentor with photo, LinkedIn contact, and (on other cards) role.'
+    expected_content_type: 'square-cropped photo + LinkedIn URL text'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Photo cropped to a plain black-background square, not the circular crop used for the other three - inconsistent treatment across the same repeated group, another reduced-design-care signal.'
+  - section_id: sec-persona-shwet
+    section_name: 'Shwet Sampat persona card'
+    section_archetype: persona-card
+    parent_slide_archetype: appendix
+    relative_position: center-left
+    section_purpose: 'Credits an industry mentor (Associate, Urbs - Decarbonisation & Sustainability Strategy Consultant) with photo, role, and LinkedIn contact.'
+    expected_content_type: 'circular photo + role/descriptor text + LinkedIn URL'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-persona-sangharsh
+    section_name: 'Sangharsh Singh persona card'
+    section_archetype: persona-card
+    parent_slide_archetype: appendix
+    relative_position: bottom-left
+    section_purpose: 'Credits an industry mentor (DGM - Adani New Industries, 17+ years hydrogen/thermal experience) with photo, credentials, and LinkedIn contact.'
+    expected_content_type: 'circular photo + multi-line credential text + LinkedIn URL'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-persona-priyanshu
+    section_name: 'Priyanshu Gupta persona card'
+    section_archetype: persona-card
+    parent_slide_archetype: appendix
+    relative_position: right-half (center)
+    section_purpose: 'Credits an industry mentor (faculty member, Business Sustainability, IIM Lucknow) with photo, role, and LinkedIn contact.'
+    expected_content_type: 'circular photo + role/descriptor text + LinkedIn URL'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Isolated on the right half, disconnected from the left-column stack - the only card without a shared column, reinforcing an ad-hoc (not templated) layout.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: small heading. Left column, top-to-bottom: 3 stacked persona cards (photo left, text right or below). Right-center: 1 isolated persona card. Large unused white space bottom-right and center.'
+  reading_flow: 'top-to-bottom down the left column, then a disconnected jump to the right-center card'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#000000', name: 'plain black text/heading (no deck chrome color used)', approx: true }
+    - { hex: '#FFFFFF', name: 'white canvas', approx: true }
+  font_tendencies: 'plain sans-serif body text (Calibri-like), small italic bold heading - no bold-color accenting anywhere, unlike every other slide observed in this deck'
+  spacing_rhythm: 'ad-hoc, uneven - card sizes and photo crop shapes are inconsistent, no shared grid'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'total absence of the deck''s green/teal chrome, chip headers, or logo lockup - the strongest single reduced-design-care signal observed in this source, supporting the appendix classification over a polished team-intro treatment'
+quality_flags:
+  - sections-uncertain

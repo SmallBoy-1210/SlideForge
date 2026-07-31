@@ -1,0 +1,79 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p007
+source_id: src.finance-exchequer-iima-netmeds
+page: 7
+slide_archetype: diagnosis
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.72
+  secondary_archetype: solution-overview
+  rationale: 'Reclassified from solution-overview (pass-1, confidence 0.75) to diagnosis.
+    The breadcrumb nav still shows ''Industry overview'' as the active section, and
+    the slide enumerates generic e-pharmacy-model benefits (convenience, accessibility,
+    cost advantage, patient education, authenticity) without naming Netmeds specifically,
+    without a product/hero mockup, and without a brand pillar structure — the discriminating
+    signals solution-overview requires per the taxonomy. It reads as continued industry-level
+    argument-building (why the e-pharmacy model works), closer to diagnosis/supporting-rationale
+    than to a company solution pitch. Recorded as a confident hybrid (primary >= 0.70) with
+    solution-overview as secondary, since the numbered insight-card format still evokes that
+    reading.'
+  original_pass1_reasoning: 'Title ''BENEFITS OF E-PHARMACIES'', five numbered insight cards
+    (01-05: Convenience, Accessibility, Cost Advantage, Patient Education, Authenticity) with
+    supporting bullet points. Presents value proposition and benefits of the e-pharmacy solution.'
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows which deck section this slide belongs to via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' remains the active label, supporting the diagnosis reclassification.'
+- section_id: sec-key-message
+  section_name: 'Section title banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Labels the slide subject: benefits of e-pharmacies.'
+  expected_content_type: 'full-width banner headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-benefit-rows
+  section_name: 'Numbered benefit rows'
+  section_archetype: insight-card
+  parent_slide_archetype: diagnosis
+  relative_position: center-full
+  section_purpose: 'Enumerates 5 distinct benefits the e-pharmacy model offers over retail pharmacy, each backed by 2-3 supporting bullets.'
+  expected_content_type: 'large ordinal number + short title + 2-3 bullet details, repeated 5x'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Fixed at 5 rows (01 Increased Convenience, 02 Increased Accessibility, 03 Cost Advantage, 04 Patient Education, 05 Authenticity).'
+  - 'Each row uses a large numeral tile plus a teal chevron/arrow-shaped title block plus a light-grey bullet-detail panel — a step-like visual despite non-sequential content.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip plus banner; body: 5 stacked full-width rows, each a large number tile, a teal chevron/arrow title block, and a light-grey bullet-detail panel'
+  reading_flow: 'top-to-bottom through the 5 rows; within each row, left (number) to right (title, then detail bullets)'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'dark teal #1B6F6B (number tiles, chevron blocks)'
+  - 'light grey #EDEDED (detail panel fill)'
+  - 'black body text for bullets'
+  fonts: 'sans-serif; very large light-weight numerals; bold-ish sans for row titles inside the chevron; regular weight for bullet details'
+  spacing_rhythm: 'even row height across all 5 rows, thin white dividing rules between rows'
+  icon_style: 'round bullet dots in the detail panels; no pictographic icons'
+  chart_treatments: 'none'
+candidate_block_schemas:
+- 'numbered-chevron-row: large numeral tile, teal arrow/chevron-shaped title block, light-grey detail panel with bullet list — repeated 5x vertically'
+family_hints:
+- 'numbered-chevron benefit/step block (visually similar to a process step block despite the content being non-sequential benefits, not steps)'
+- 'breadcrumb-chevron-navigation strip (shared with p004 and onward)'
+quality_flags:
+- 'classification-hybrid: diagnosis (primary) vs solution-overview (secondary) — flagged for orchestrator awareness, not escalated (confidence 0.72 >= threshold).'

@@ -1,0 +1,111 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p007'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 7
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'financial-waterfall'
+  rationale: 'Comparative financial analysis supporting the acquisition recommendation. Left side contrasts inorganic vs organic cash-flow distributions; right side shows a PV-of-cash-flows bridge and assumption scenarios. Primary purpose is justifying the acquisition choice; the financial bridge analysis is the supporting mechanism.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Organic vs inorganic title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'State that synergy benefits and revenue potential make the acquisition viable versus organic growth.'
+    expected_content_type: 'two-tone bold headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-cashflow-distribution-chart'
+    section_name: 'Distribution of cash flows chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half, upper'
+    section_purpose: 'Compare the shape and scale of cumulative cash flows under inorganic versus organic scenarios.'
+    expected_content_type: 'twin stacked-bar charts labeled by forecast year'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Each bar segment is labeled with its year and value; bars are graduated navy-to-light-blue by year.'
+  - section_id: 'sec-key-reasons'
+    section_name: 'Key reasons for inorganic strength'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half, lower'
+    section_purpose: 'Explain the mechanisms (synergies, growth, cash flow timing) behind the inorganic case.'
+    expected_content_type: 'icon + short caption, three times, in a dashed-border box'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules: []
+  - section_id: 'sec-pv-cashflow-chart'
+    section_name: 'PV of cash flows chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-half, upper'
+    section_purpose: 'Show the present-value bridge of cash flows across growth scenarios plus the organic path.'
+    expected_content_type: 'combo bar-and-line chart with per-bar and per-point data labels'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'A green highlighted line series with pill-shaped data-label badges marks the "Organic" scenario over the bar series.'
+  - section_id: 'sec-assumptions-table'
+    section_name: 'Revenue growth assumptions table'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-half, lower'
+    section_purpose: 'Disclose the YoY revenue growth-rate assumptions behind each scenario.'
+    expected_content_type: 'small table: scenario rows x growth-period columns'
+    visual_priority: 4
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-financial-metrics-table'
+    section_name: 'Key financial metrics at FY30 table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-half, bottom'
+    section_purpose: 'Summarize end-state revenue, profit, and margin outcomes by scenario.'
+    expected_content_type: 'small table: parameter rows x scenario columns'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-footnote'
+    section_name: 'Discount rate note'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-left corner'
+    section_purpose: 'State the discount rate used for the PV calculation.'
+    expected_content_type: 'single small gray line of text'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top: title bar. Center vertical dashed divider with a circular forward-arrow connector icon. Left half: "Distribution of Cash flows" twin stacked-bar charts (Inorganic vs Organic) above a dashed-border "Key reasons for strength" panel with 3 icon+caption items. Right half: "PV of cash flows" combo bar-and-line chart with data-label callouts above two data tables (revenue-growth assumptions, key financial metrics by scenario). Footer-left: discount-rate assumption note.'
+  reading_flow: 'Left chart-and-rationale block first, then rightward across the dashed divider to the PV chart and its supporting assumption tables.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#1B4F72 navy (bar chart base tones)'
+    - '#82C99A green (Organic line-series highlight)'
+    - '#D6EAF8 pale blue (dashed reasons panel fill)'
+  fonts: 'Bold sans-serif headers; regular sans-serif labels and table text; bold used for key phrases in the reasons panel.'
+  spacing_rhythm: 'Symmetric two-half layout split by a central dashed divider; consistent stacking of chart-above-table within each half.'
+  icon_style: 'Flat line icons (money bag with arrow, growth bar, cash note) for the three "key reasons" items; circular navy arrow connector icon at the panel divider.'
+  chart_treatments: 'Stacked bar charts with per-segment year labels and light-to-dark gradient by year; combo bar+line chart with a highlighted green line and pill data-label badges.'
+candidate_block_schemas:
+  - 'Stacked bar chart with per-segment year labels and light-to-dark gradient by year.'
+  - 'Circular arrow "next" connector icon marking a left-to-right narrative link between two chart panels.'
+  - 'Green highlighted line-series with pill-shaped data-label badges layered over a bar chart.'
+family_hints:
+  - 'The green pill-badge data-label treatment on the line series is a rare accent color in this otherwise navy/teal deck, signaling the "preferred/organic" comparison point.'
+  - 'The circular connector arrow between two chart panels reappears identically on p10, a distinctive narrative-flow motif for this source.'
+quality_flags: []

@@ -1,0 +1,98 @@
+observation_id: obs.strategy-ey-quest.p010
+source_id: src.strategy-ey-quest
+page: 10
+slide_archetype: financial-projection
+classification:
+  confidence: 0.90
+  classified_by: sonnet-pass2
+  rationale: 'Comprehensive financial model slide. Title: "THE REVENUE MODEL - Financial Projections on Conservative Basis." Signals: business-model-canvas grid (customer segments, value proposition, channels, cost structure, revenue model), a Y1 investment/cost table, a Y1 revenue-source table, a user-growth-rate table with bar chart, and a 6-year YoY cost-vs-revenue line chart with a breakeven annotation at Year 5.22. Textbook financial-projection with unit economics and a payback callout.'
+  escalation_reason: 'REBUILT and RECLASSIFIED from render. Pass-1''s record at this page position claimed this was "a near-identical duplicate" of the Scalability Roadmap slide (its own "p008") at confidence 0.65 and carried quality_flags ["potential-duplicate-slide", "near-identical-to-p008"]. Verified visually against this page''s actual render: the content is entirely different from both the roadmap slide (now correctly p009) and the final-routes process slide (p008) — it is a unique financial-projection slide with no duplicate anywhere in this deck. The false "duplicate" flag was an artifact of the page-index shift affecting pp006-010, where pass-1''s own numbering had drifted enough that it was comparing two already-mislabeled records rather than two real pages. Duplicate flags removed; this record replaces them with the correct, independently-verified classification.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title + deck chrome'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band'
+    section_purpose: 'Name the financial model being presented.'
+    expected_content_type: 'topic-label headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'CORRECTED from pass-1 coarse label "key-message-banner": descriptive topic label, not a claim sentence — reclassified slide-title.'
+  - section_id: sec-business-canvas
+    section_name: 'Business/Revenue model canvas'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Frame the business model before showing the numbers: segments, value prop, channels, cost structure, revenue lines.'
+    expected_content_type: 'mini business-model-canvas of 4-5 labeled cells (customer segments & value prop, channel relationships, revenue-model table, cost structure) with small supporting icons/illustrations'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-cost-estimate
+    section_name: 'Investment/Cost estimate table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-band (col 1 of 4)'
+    section_purpose: 'Itemize Year-1 cost categories and their total.'
+    expected_content_type: 'bordered table: 8 cost-category rows + a highlighted total row'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-user-growth
+    section_name: 'User growth estimate'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-band (col 2 of 4)'
+    section_purpose: 'Show the assumed user-growth trajectory underlying the revenue estimate.'
+    expected_content_type: 'explanatory paragraph + a 6-year growth-rate table + an ascending bar chart'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-revenue-estimate
+    section_name: 'Revenue estimate table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-band (col 3 of 4)'
+    section_purpose: 'Itemize Year-1 revenue by source and their total, with a growth-narrative callout.'
+    expected_content_type: 'bordered table: 6 revenue-source rows + a highlighted total row + a yellow narrative callout box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+  - section_id: sec-yoy-performance
+    section_name: 'YoY cost-vs-revenue performance + breakeven'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-band (col 4 of 4)'
+    section_purpose: 'Show the 6-year cost/revenue trajectory and call out the breakeven point.'
+    expected_content_type: 'dual-line chart (costs vs. revenue, Y1-Y6) with error bars + a boxed "Breakeven Achieved at Year 5.22" callout + an Excel-file-link icon'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.section-header-chip.001]
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos, then business-model-canvas strip; bottom-band: 4 equal columns (cost table, user-growth chart+table, revenue table, YoY performance chart+breakeven callout), separated by dashed blue rules.'
+  reading_flow: 'top title -> business-model canvas framing -> bottom row read left-to-right (cost -> growth assumption -> revenue -> resulting breakeven).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#FFFFFF (background)'
+    - '#1C75BC (table header rows, section chips)'
+    - '#FFF9C4 (light-yellow highlighted total/callout rows)'
+    - '#ED1C24 (breakeven annotation text)'
+  fonts: 'sans-serif; bold white-on-blue table headers; bold red breakeven callout.'
+  spacing_rhythm: 'dashed blue vertical rules dividing the bottom band into 4 equal columns; dense bordered tables with little padding.'
+  icon_style: 'small flat-illustration icons (commuters, city planner figures) inside the business-canvas cells; native-style bar and line charts elsewhere.'
+  chart_treatments: 'ascending bar chart for user growth; dual-line chart with error bars for cost-vs-revenue, annotated with a breakeven marker — no custom styling beyond default chart palette plus one red annotation.'
+candidate_block_schemas: []
+family_hints:
+  - 'Same blue-table + yellow-highlight-row convention reused verbatim on the p014/p015 appendix backup pages for this same financial model.'
+quality_flags:
+  - pass1-content-mismatch-corrected

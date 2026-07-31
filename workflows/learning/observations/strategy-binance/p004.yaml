@@ -1,0 +1,81 @@
+observation_id: obs.strategy-binance.p004
+source_id: src.strategy-binance
+page: 4
+slide_archetype: go-to-market
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: solution-overview
+  rationale: 'Describes launch and engagement campaigns: customer journey (AIDA), gamified treasure hunt mechanics (Satoshi''s Trail), influencer partnerships, and campaign strategies. Primary is go-to-market (channel mix, campaign phases, engagement mechanics). Secondary: reads as solution detail if emphasizing the campaign initiatives themselves. Verified against render: nav strip confirms this slide belongs to the deck''s ''Community Engagement'' section, consistent with the go-to-market/engagement-mechanics reading; classification left unchanged.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band'
+    section_purpose: 'Names the campaign concept (''Nayi Shuruaat, Crypto ke Saath'').'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-journey-map
+    section_name: 'Customer journey mapping table'
+    section_archetype: candidate:customer-journey-map
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-two-thirds (upper)'
+    section_purpose: 'Maps user actions, touchpoints, emotions, and pain points across an AIDA-style funnel (Awareness/Interest/Desire/Action).'
+    expected_content_type: '4x4 labeled matrix with an overlaid emotion line/curve'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No existing section archetype cleanly names this pattern (row-labeled journey stages x AIDA columns with an emotion curve) - proposing candidate:customer-journey-map for orchestrator review; closest existing fits (framework-diagram-zone, comparison-criterion-row) both lose information about the journey-stage semantics.'
+  - section_id: sec-satoshi-trail
+    section_name: 'Satoshi''s Trail gamified app mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-two-thirds (lower)'
+    section_purpose: 'Demonstrates the core engagement mechanic (a gamified treasure hunt) via an app screenshot with supporting gameplay/education bullet lists.'
+    expected_content_type: 'single device-frame screenshot + surrounding icon+label bullet lists'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001', 'blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-frenzy-cards
+    section_name: 'Ways to create frenzy'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-third'
+    section_purpose: 'Lays out three complementary engagement levers: campaign messaging, influencer partnerships, and grassroots interest-building.'
+    expected_content_type: 'colored-header card + bullet body, 3 cards of differing content shape (campaign copy / influencer photos / bulleted plan)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the viewer within the deck; ''Community Engagement'' is active.'
+    expected_content_type: '6 tab segments, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; numbered band ''1'' customer journey mapping table (left two-thirds); numbered band ''2'' Satoshi''s Trail app mockup + gameplay bullets (left two-thirds, lower); numbered band ''3'' ''Ways to create Frenzy'' - 3 stacked cards (right third); bottom-strip: 6-tab chevron nav, ''Community Engagement'' active.'
+  reading_flow: 'title -> journey map (left-to-right across AIDA stages) -> Satoshi''s Trail mockup and bullets -> right-column cards top-to-bottom -> nav strip'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#F0B90B (gold journey-map header row + active nav tab)', '#D7EFD9 (pale mint section banners)', '#E8735A (salmon ''Campaign'' card header)', '#1F3864 (navy ''Building interest'' card)', '#000000 (body text)']
+  fonts: 'sans-serif; bold table headers and card titles, regular body, italic for the reward/campaign captions'
+  spacing_rhythm: 'dense grid with minimal padding - this is the most crowded slide observed so far in the deck'
+  icon_style: 'small flat pictogram icons (game controller, book, trophy, people, plug) labeling bullet groups'
+  chart_treatments: 'thin line/curve overlay on the journey-map table tracking emotional sentiment across stages - illustrative, not an axis-labeled chart'
+candidate_block_schemas:
+  - 'AIDA-row x journey-stage-column matrix with an emotion-curve overlay - candidate:customer-journey-map, not yet a named block'
+family_hints:
+  - 'circled numeral section banners (''1'', ''2'', ''3'') again used to sequence sub-zones, same device as p003 and p006.'
+quality_flags: ['pass1-content-mismatch-corrected', 'candidate-archetype-proposed']

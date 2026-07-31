@@ -1,0 +1,90 @@
+observation_id: obs.test6.p008
+source_id: src.test6
+page: 8
+slide_archetype: solution-overview
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: process
+  rationale: >
+    Render shows a named, visualized proposed concept — title "Shared Value Life Insurance
+    Product" directly names the solution (solution-overview's core signal: "product
+    name/brand"), with a 3-stage mechanism diagram (Policy Holder -> User Interface ->
+    Insurance, cyclical data/pricing/CRM flow) occupying the top half, and two dashed-border
+    precedent boxes (Japan "pay as you live", South Africa Discovery Vitality, US$8bn market
+    cap) occupying the bottom half as market validation. Per taxonomy classification
+    guidance, primary archetype follows the title/key-message's purpose: naming and
+    visualizing a proposed solution before detail = solution-overview. The mechanism diagram
+    itself reads as a process explanation (arrows, input->output logic) so is recorded as
+    secondary_archetype. Re-classified away from problem-framing: nothing here restates or
+    reframes the case's problem/background — the content is entirely about a proposed
+    product concept and its real-world precedent, not situational context.
+  escalation_reason: >
+    Pass-1 escalated at 0.62 because "global benchmarking" (the Japan/South Africa precedent
+    boxes) had no clean slide-level archetype home. Re-classification resolves this at the
+    section level — the boxes are evidence-block content (sourced facts/figures backing the
+    concept's feasibility) supporting a solution-overview slide, not a distinct slide
+    purpose. Confidence now clears the 0.70 usable threshold with a confidently-recorded
+    secondary_archetype (process), per rubric's "confident hybrid" definition, so this does
+    not require further orchestrator escalation on my assessment — flagging only because the
+    margin above threshold (0.72) is narrow and the solution-overview vs. process call is a
+    reasonable place for the orchestrator to double-check if reviewing this batch anyway.
+sections:
+  - section_id: sec-title
+    section_name: Slide Title
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Name the proposed product concept on this backup slide
+    expected_content_type: "Plain black centered text, no icon/kicker"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain styling consistent with the post-Annexure appendix family, not the branded front-matter template"
+  - section_id: sec-mechanism-diagram
+    section_name: Data/Pricing/CRM Feedback Loop Diagram
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: upper-half
+    section_purpose: Explain the data/pricing/CRM feedback loop between policyholder behavior and premium pricing
+    expected_content_type: "3-column grayscale process diagram with circular icon vignettes, colored category labels (Policy Holder/User Interface/Insurance), and directional arrows/CRM loop"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Pasted as a flattened image (grayscale/monochrome, distinct from the deck's navy/red palette) — likely sourced from an external reference deck rather than authored in-house"
+      - "Category labels use small color accents (yellow/red highlighting) within an otherwise grayscale graphic"
+  - section_id: sec-precedent-evidence
+    section_name: Global Precedent Evidence Boxes
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: lower-half
+    section_purpose: Validate the proposed concept with two real-world market precedents
+    expected_content_type: "2 side-by-side dashed-border paragraph boxes, each naming a country/company example with a bolded key fact"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Each box uses a distinct dashed-border color (green for Japan, orange/brown for South Africa) rather than the deck's standard navy/red dashed-card treatment"
+      - "Bold keywords highlighted within prose paragraphs, no bullets or icons"
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: plain black centered title 'Shared Value Life Insurance Product' | upper-half: grayscale pasted 3-column process diagram (Policy Holder -> User Interface -> Insurance) with circular icon vignettes | lower-half: 2 side-by-side dashed-border precedent boxes (green-dashed Japan example left, orange/brown-dashed South Africa example right)"
+  reading_flow: "Title, then the grayscale mechanism diagram left-to-right/top-to-bottom, then the two precedent boxes left-to-right as supporting evidence"
+  density: moderate
+token_readings:
+  dominant_colors: ["#FFFFFF (background)", "#000000 (title text)", "grayscale diagram (monochrome gray-black-white)", "#4C7A3E-ish (green dashed border, approx)", "#B5651D-ish (brown/orange dashed border, approx)"]
+  font_tendency: "Plain sans-serif for title and precedent-box prose; small native-label fonts inside the pasted diagram"
+  weight_contrast: "Low-moderate — bold keywords in precedent prose only"
+  spacing_rhythm: "Two flat zones stacked, no card headers"
+  icon_style: "Circular icon vignettes within the pasted diagram only (wearable device, running figures)"
+  chart_treatments: "n/a"
+candidate_block_schemas:
+  - "pasted-external-diagram: flattened/rasterized process graphic in a different (grayscale) visual system than the host deck"
+  - "colored-dashed-precedent-box: paragraph box with a single accent-colored dashed border and bolded inline keywords"
+family_hints:
+  - "Second instance (after p006/p007) of the appendix-era plain title treatment"
+  - "Dashed-border color varies per box here (green/orange) rather than the uniform navy dashed-border seen in the front-matter family — a distinct treatment worth tracking separately from the p002/p003 red-header card pattern"
+quality_flags:
+  - "low-resolution"

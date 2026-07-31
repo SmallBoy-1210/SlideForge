@@ -1,0 +1,108 @@
+observation_id: 'obs.others-pwc.p006'
+source_id: 'src.others-pwc'
+page: 6
+slide_archetype: 'solution-overview'
+classification:
+  confidence: 0.82
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render: consistent with pp.4-5 template. Red banner positions predictive analytics as AI''s sustainability-strategy solution; left ''Key Insights'' block frames the value proposition (customer engagement, RE utilisation, weather forecasting); right ''Domain in Focus: Predictive Maintenance'' scopes the domain with radar chart and text; bottom row of 5 connected case-study nodes (BDEX Omni IQ, Nextatlas, Grid4C, Muir AI/Carbon chain re-used labels, GAINS) proves the value. Classification confirmed unchanged.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'top-left: evidence-block'
+  - 'top-right: framework-diagram-zone'
+  - 'bottom: stat-cluster'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Solution-pitch headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States predictive analytics'' impact on sustainability strategies.'
+    expected_content_type: 'Single-line bold claim on red background'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-key-insights'
+    section_name: 'Key insights for predictive analytics'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-column (upper)'
+    section_purpose: 'Explains 3 reasons predictive analytics helps (customer engagement, renewable-energy utilisation, weather forecasting).'
+    expected_content_type: '1 header + 3 stacked bold-lead-in text boxes'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-case-studies'
+    section_name: 'AI value-addition case studies'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'left-column (lower)'
+    section_purpose: 'Proves the domain claim with 5 named-company case studies.'
+    expected_content_type: '1 header + 5 connected triangle/circle icon nodes, each numbered with a heading, icon, and short company example'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-radar-chart'
+    section_name: 'Domain evolution radar chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (upper)'
+    section_purpose: 'Plots the domain (Predictive Maintenance) on 5 evaluation axes.'
+    expected_content_type: 'Pentagon radar/spider chart, 0-10 scale, single data polygon'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Chart title text on this instance reads ''Evolution Synopsis of AI-based Sustainability Material and Packaging Tools'' -- a leftover/mismatched title from a different domain template; the axes and polygon still correctly describe Predictive Maintenance. Source-deck authoring inconsistency, not an extraction error -- noted for completeness, not corrected.'
+  - section_id: 'sec-domain-description'
+    section_name: 'Domain description paragraph'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (middle)'
+    section_purpose: 'Describes predictive maintenance and AI''s role in it.'
+    expected_content_type: 'Grey box, 2 justified paragraphs'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-metric-table'
+    section_name: 'Domain metrics of interest'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'right-column (lower)'
+    section_purpose: 'Summarises quick facts about the domain research scope.'
+    expected_content_type: '2-column x 3-row table: Companies Analysed, Average Investment, Reference example'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-footnote'
+    section_name: 'Metric disclosure footnote'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'solution-overview'
+    relative_position: 'bottom-right corner'
+    section_purpose: 'Discloses that investment figures only reflect companies with disclosed data.'
+    expected_content_type: 'Small italic asterisked note'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Identical template to pp.4-5.'
+  reading_flow: 'Banner -> left insights -> right domain scoping -> left case-study proof row.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#C00000 (red banner)'
+    - '#4472C4 (blue section headers)'
+    - '#EDEDED (grey insight/description boxes)'
+    - 'orange-to-magenta gradient across the 5 case-study nodes (mixed triangle/circle shapes)'
+  fonts:
+    - 'Sans-serif; bold lead-in phrases, regular continuing body text'
+  spacing_rhythm: 'Same rhythm as pp.4-5.'
+  icon_style: 'Flat white line icons on mixed triangle/circle node shapes (a template variant not seen on pp.4-5).'
+  chart_treatments: 'Radar/spider chart identical structure to pp.4-5.'
+candidate_block_schemas:
+  - 'Same ''Domain in Focus'' right-rail block, content swapped for Predictive Maintenance.'
+  - 'Mixed triangle/circle-node case-study ribbon variant (5 repeats) -- a third node-shape variant within the same family.'
+family_hints:
+  - 'Confirms pp.4-7 template family; node shape (circle/hexagon/triangle) appears to rotate per page for visual variety while structure stays fixed.'
+quality_flags: []

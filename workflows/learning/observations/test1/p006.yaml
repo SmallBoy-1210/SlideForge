@@ -1,0 +1,105 @@
+observation_id: obs.test1.p006
+source_id: src.test1
+page: 6
+slide_archetype: conclusion
+classification:
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Confirmed on render - textbook deck closer. Explicit "Conclusion:" label leads into a Vision
+    2030 call-to-action, a full-width band of three impact stats (1.4 MT, 38 kg, 67%), and three pillar
+    cards recapping the deck''s three strategic recommendations (partnership model, infrastructure/protocols,
+    feasibility/policy). Notably this is the only content page with no deck-navigation-tab strip, reinforcing
+    its role as the final, standalone slide. | orchestrator ruling 2026-07-17: dense recap composition
+    (synthesis-decisions.md #2)'
+  secondary_archetype: executive-summary
+sections:
+- section_id: sec-key-message
+  section_name: Conclusion / vision headline
+  section_archetype: key-message-banner
+  parent_slide_archetype: conclusion
+  relative_position: top-band
+  section_purpose: State the slide's - and deck's - final takeaway and forward vision
+  expected_content_type: two-line bold claim sentence, explicitly prefixed "Conclusion:"
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Also functions as the slide's title - there is no separate slide-title zone and no nav-tab strip above
+    it, unlike every other page in this deck
+- section_id: sec-vision-stats
+  section_name: Vision 2030 impact stats
+  section_archetype: stat-cluster
+  parent_slide_archetype: conclusion
+  relative_position: center (upper-mid, full-width grey band)
+  section_purpose: Quantify the environmental/efficiency impact of achieving Vision 2030
+  expected_content_type: 3 icon-linked big-number stats (1.4 MT, 38 kg, 67%) each with a 1-2 line caption
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Fed by 3 downward purple arrows from a central 'Vision 2030' target-icon banner
+- section_id: sec-pillar-recap-cards
+  section_name: Strategic pillar recap cards
+  section_archetype: insight-card
+  parent_slide_archetype: conclusion
+  relative_position: bottom-strip (full-width, 3-col row)
+  section_purpose: Recap the deck's three strategic recommendations as a closing summary
+  expected_content_type: rounded card with pill-shaped icon+title header and a 4-6 item bulleted recap
+    body, per pillar
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each card's title echoes an earlier slide's core content (partnership model = p2, infrastructure/protocols
+    = p4, feasibility/policy = p5), functioning as a deck-level recap device
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top (no nav strip): "Conclusion:" key-message headline doubling as title
+
+    upper-mid, full-width grey band: Vision 2030 icon banner with 3 downward arrows to 3 stat callouts
+    (1.4 MT | 38 kg | 67%)
+
+    bottom-strip, 3-col row: 3 rounded pillar-recap cards (Strategic alliance | EV charging infrastructure
+    | Feasibility & policy) each with icon+title header and bulleted recap body
+
+    '
+  reading_flow: headline -> Vision 2030 banner -> left-to-right across the 3 stat callouts -> left-to-right
+    across the 3 pillar recap cards
+  density: moderate
+token_readings:
+  dominant_colors:
+  - hex: '#6B2FA0'
+    name: deep purple
+    usage: pillar-card pill headers, card borders, connector lines/arrows
+  - hex: '#E6E6E6'
+    name: light grey
+    usage: Vision 2030 stat band background
+  - hex: '#231F20'
+    name: near-black charcoal
+    usage: headline and body text, target/vision icon
+  typography:
+    family: sans-serif (same corporate sans as prior pages)
+    weight_contrast: high - bold black stat numerals (1.4 MT / 38 kg / 67%) at the largest size on the
+      page vs. regular-weight recap bullet text; white bold pill-header titles on purple
+    notes: this page uses noticeably larger type and more whitespace than p1-p5, consistent with its role
+      as a lower-density closing slide
+  spacing_rhythm: generous - only 2 stacked zones plus a 3-column card row, wide gutters between the 3
+    pillar cards, no dense multi-column matrix
+  icon_style: mix of thin black line-icons (target, footprint, solar cell, network) for the Vision 2030
+    stats and small pill-header icons; pillar-card body bullets use the deck's thin black line-icon set
+    (handshake, phone, EV, subscribe, person)
+  chart_treatments: none - stats presented as bare numerals, no charts
+candidate_block_schemas:
+- 'vision-stat callout: pictogram-fed big numeral + caption, arranged in a 3-across band beneath a central
+  banner icon'
+- 'pillar recap card: rounded-rect card with a pill-shaped icon+title header and a bulleted icon+text
+  body, used to summarize a deck section on the closer'
+family_hints:
+- corporate purple/violet palette consistent with p1-p5, but lower density and larger type mark this as
+  the deck's closing-slide treatment
+- big-numeral-with-caption stat treatment echoes the circled-stat device from p1, here without the circle
+  outline
+- pillar recap cards reuse the pill-header box pattern seen throughout the deck (XYZ Ltd, Space allocation,
+  etc.) but with a rounded/softer card shape appropriate to a closing recap
+- deck-navigation strip dropped only on this final slide
+quality_flags: []

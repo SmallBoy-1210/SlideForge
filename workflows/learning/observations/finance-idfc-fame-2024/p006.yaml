@@ -1,0 +1,120 @@
+observation_id: obs.finance-idfc-fame-2024.p006
+source_id: src.finance-idfc-fame-2024
+page: 6
+slide_archetype: solution-overview
+classification:
+  confidence: 0.74
+  classified_by: sonnet-pass2
+  secondary_archetype: go-to-market
+  rationale: 'Corrected from pass-1 (which had go-to-market primary / solution-overview secondary). This page is titled ''BIG IDEA 2: Communicating Tangible & Intangible Benefits'' -- the same ''Big Idea N'' framing used on the surrounding p007 and p008 pages, which were both classified solution-overview at pass-1. Treating it as a solution-overview keeps the Big-Idea sequence (p003-p008) internally consistent: the core pitch here is a customer-communication/messaging feature, illustrated by a worked backend flow (RFID capture -> server matching -> personalized SMS). The multi-channel communication strategy (SMS/WhatsApp/push/email) and sample-message callouts are genuine go-to-market signals (channel mix, campaign messaging), which is why go-to-market is kept as secondary rather than dropped. Confidence held at 0.74 (solid but hybrid) rather than escalating, since primary intent (pitching a feature) is clear even though channel-mix content is substantial.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Page header logo row'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Identify this as the Big Idea 2 page within the FAME 4.0 FASTag deck'
+    expected_content_type: 'FASTag logo (left) + italic bold maroon title ''BIG IDEA 2: Communicating Tangible & Intangible Benefits'' (center) + FAME logo (right), underscored by a thin gold rule'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message-banner
+    section_name: 'Restated big-idea banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Re-state the page''s single idea as a full-width claim before the supporting detail begins'
+    expected_content_type: 'full-width dark maroon bar, bold white caps, restating the exact title text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Text is a verbatim repeat of the slide-title rather than a distinct so-what claim -- a weaker key-message-banner signal than typical, but the fullwidth accent-background placement is the closest taxonomy fit.'
+  - section_id: sec-core-messaging-elements
+    section_name: 'Core messaging elements row'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column (upper)'
+    section_purpose: 'Name the four benefit themes (time, fuel, money, environment) that all customer messaging should emphasize'
+    expected_content_type: '''Core Messaging Elements'' tag box + arrow feeding 4 icon-over-2-line-caption items (clock, fuel pump, coin-hand, globe)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-sample-messages
+    section_name: 'Sample customer message callouts'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column (mid)'
+    section_purpose: 'Illustrate the messaging strategy with concrete example texts across four tactics'
+    expected_content_type: '4 color-coded speech-bubble cards (Savings Breakdown, Gamification & Leaderboard, Eco-Friendly Messaging, Offers from Partners), each with an icon + bold label beneath'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-multichannel-strategy
+    section_name: 'Multi-channel communication strategy row'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'List the delivery channels through which messages will reach customers'
+    expected_content_type: 'full-width maroon banner header + 4 channel icons (SMS, WhatsApp, App Push, Email) each with a distinct colored caption box describing its use case'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Content here is the strongest go-to-market (channel-mix) signal on the page; kept as insight-card structurally since each item is icon+caption, but flag for secondary-archetype linkage.'
+  - section_id: sec-system-operation-flow
+    section_name: 'How the system will operate'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-column (full height)'
+    section_purpose: 'Explain the backend data pipeline that turns toll-plaza RFID reads into a personalized customer message'
+    expected_content_type: 'vertical maroon-spine timeline with 5 yellow circular stage nodes, alternating left/right explanatory text blocks (RFID scan -> data capture/comparison -> time/fuel calculation -> add-on features (CO2, rewards, leaderboard) -> personalized message crafted), closing in a full-width maroon banner stating the SMS-gateway send step'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-footer
+    section_name: 'Team/institution footer'
+    section_archetype: team-attribution
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck branding footer'
+    expected_content_type: 'maroon bar with team name (left) and institution (right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: FASTag logo + italic title + FAME logo, then a full-width maroon restated-title banner
+    left-column (upper): "Core Messaging Elements" tag + 4 icon-over-caption items
+    left-column (mid): "Sample Messages" - 4 colored speech-bubble cards
+    right-column (full height): "How The System will Operate" vertical timeline flow, ending in a maroon send-message banner
+    bottom-strip (full width): "Multi-Channel Communication Strategy" - 4 channel icons with colored caption boxes
+    footer: team name / institution bar
+  reading_flow: 'title/banner -> left column top-to-bottom (core messaging -> sample messages) in parallel with right-column system-operation timeline -> down to full-width multi-channel strip -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#8C1D2B', name: 'deep maroon', usage: 'banner backgrounds, timeline spine, arrows' }
+    - { hex: '#7DC142', name: 'green', usage: 'WhatsApp icon, savings-breakdown bubble, CO2/leaderboard accents' }
+    - { hex: '#F5821F', name: 'orange', usage: 'fuel/eco icon accents, FASTag logo colors' }
+    - { hex: '#E9D7F5', name: 'lavender', usage: 'gamification speech-bubble fill' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'page background' }
+  typography:
+    family: 'sans-serif throughout, italic maroon for the display title'
+    weight_contrast: 'bold white caps on maroon banners vs. regular black body text; bold red inline phrases inside the system-operation explainer text mirror the bold-red emphasis convention used on p005'
+    notes: 'sample-message bubbles use conversational, non-bold copy to read as authentic customer-facing text, contrasting with the bold instructional copy elsewhere'
+  spacing_rhythm: 'two-column layout (roughly 55/45 left/right) with three stacked strips on the left and one continuous vertical flow on the right, closed by a full-width bottom strip'
+  icon_style: 'flat multicolor icons throughout (clock, fuel pump, coin-hand, globe, SMS/WhatsApp/bell/mail app icons, barcode, server rack, gauge, CO2 cloud, leaderboard podium, chat bubble) -- consistent with the deck-wide flat icon vocabulary'
+  chart_treatments: 'none -- gauge icon is illustrative, not a data chart'
+candidate_block_schemas:
+  - 'icon-over-2-line-caption row (4 items) for core messaging elements'
+  - 'color-coded speech-bubble callout card (icon + colored bubble + bold label), repeated 4x for sample messages'
+  - 'channel icon + colored caption box, repeated 4x for multi-channel strategy'
+  - 'vertical process timeline: maroon spine with yellow circular stage nodes and alternating left/right explanatory text blocks'
+family_hints:
+  - 'speech-bubble card style (savings/gamification/eco/offers) is a new component not seen on p001-p005, but the flat icon vocabulary (clock, fuel pump, coin-hand, globe) matches earlier FASTag panels'
+  - 'the maroon-spine timeline with yellow node markers echoes the hub-and-spoke stem-line color from p005, reinforcing a maroon-line diagram convention across process pages'
+  - 'this is the only Big-Idea page (p006-p008) with a double-banded top header (logo row + restated maroon banner); p007/p008 use only a single logo-row title, suggesting inconsistent title treatment across the sequence -- worth flagging for family synthesis'
+quality_flags:
+  - 'pass1-primary-secondary-swapped'

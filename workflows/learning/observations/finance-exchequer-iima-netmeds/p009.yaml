@@ -1,0 +1,74 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p009
+source_id: src.finance-exchequer-iima-netmeds
+page: 9
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  reasoning: Title 'INDUSTRY ANALYSIS – Porter's 5 Forces From The Perspective Of
+    Incumbent', analyzing 'Threat of New Entrants - Low'. Detailed analytical table
+    with parameters, measurements, facts, and attractiveness scores. Structured competitive
+    analysis — diagnosis archetype analyzing industry structure.
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows which deck section this slide belongs to via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' remains the active label; this is page 1 of a 4-page Porter''s Five Forces sub-series (p009-p012).'
+- section_id: sec-key-message
+  section_name: 'Porter''s Five Forces banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Labels the recurring sub-series subject: industry analysis via Porter''s Five Forces, from the incumbent''s perspective.'
+  expected_content_type: 'full-width banner headline, identical text repeated across p009-p012'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Persistent banner text unchanged across all 4 pages of this sub-series; only the sub-table beneath it changes.'
+- section_id: sec-force-table-entrants
+  section_name: 'Threat of New Entrants table'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: center-full
+  section_purpose: 'Scores the first of Porter''s five forces (Threat of New Entrants) across multiple parameters to justify an overall Low rating.'
+  expected_content_type: '4-column table (Parameter, Measurement, Facts, Attractiveness) with 6+ rows'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Introduced by a numbered sub-heading (''1. Threat of New Entrants - Low'') directly above the table.'
+  - 'Source slide shows the final visible row (''Government Poli...'') clipped at the bottom slide edge — content overflows the visible canvas in the original file. Treat as an anti-pattern: cap row count to what fits, or shrink row height; do not replicate the overflow.'
+  - 'Sub-heading text wraps to two lines and its second line visually overlaps the table''s header row in the source slide — an authoring layout defect, not an intentional design cue.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip plus banner; below-left: a numbered force sub-heading (''1. Threat of New Entrants - Low''); body: one 4-column table filling the remaining canvas, overflowing at the bottom edge'
+  reading_flow: 'banner, then sub-heading, then top-to-bottom through the table rows (reading cut short by the overflow)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'teal #2CA9A6 (table header row)'
+  - 'dark green #2E6B4F (bold left-column labels)'
+  - 'black body text'
+  - 'white row fills'
+  fonts: 'sans-serif; bold dark-green labels in the Parameter column; regular black text in Facts; plain text in Attractiveness column'
+  spacing_rhythm: 'tight row spacing to fit as many rows as possible — root cause of the bottom-edge overflow'
+  icon_style: 'round bullet dots inside the Facts column'
+  chart_treatments: 'none (table only)'
+candidate_block_schemas:
+- '4-column attractiveness-table: teal header row (Parameter/Measurement/Facts/Attractiveness), bold left-label cells, bulleted Facts cell, right-aligned Attractive/Unattractive verdict cell — reused once per Porter''s force across p009-p012'
+family_hints:
+- 'multi-page repeated-table analytical block (same table schema reused across 4 consecutive pages, one per Porter''s force)'
+- 'numbered-sub-heading-above-table pattern with a recurring vertical-spacing/overflow defect (p009-p011)'
+- 'breadcrumb-chevron-navigation strip (shared with p004 and onward)'
+quality_flags:
+- 'subheading-table-overlap'
+- 'table-overflow-below-canvas'

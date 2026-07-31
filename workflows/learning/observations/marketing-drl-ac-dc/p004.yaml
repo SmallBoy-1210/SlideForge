@@ -1,0 +1,130 @@
+observation_id: obs.marketing-drl-ac-dc.p004
+source_id: src.marketing-drl-ac-dc
+page: 4
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.78
+  secondary_archetype: diagnosis
+  rationale: 'Pass-1 labeled this "diagnosis" (0.85) with sections top:key-message-banner / center-left:chart-zone / center:stat-cluster / bottom:evidence-block, none of which match the render: the actual page ("FINANCIAL ASSESSMENT") has no chart or stat-cluster, only two data tables, an explicit icon-arrow "OUR RECOMMENDATION TO INVEST" panel naming the Mid bucket, and a trade-offs note on the alternatives. Per taxonomy guidance ("primary = the purpose the slide''s key message serves"), the slide''s key message is the boxed investment recommendation, not the neutral "Financial Assessment" label - reclassified recommendation-primary with diagnosis as a strong secondary (the bulk of the visual area is scoring/assessment tables).'
+sections:
+- section_id: sec-brand-header
+  section_name: 'Sponsor + campaign logo strip'
+  section_archetype: logo-strip
+  parent_slide_archetype: recommendation
+  relative_position: 'top-band'
+  section_purpose: 'Brand the page with the sponsor logo and the deck''s own wordmark.'
+  expected_content_type: 'two logo/wordmark marks'
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-slide-title
+  section_name: 'Section topic label'
+  section_archetype: slide-title
+  parent_slide_archetype: recommendation
+  relative_position: 'top-band, center'
+  section_purpose: 'Name the current deck section/topic ("Financial Assessment"); it is a bare label, not a claim.'
+  expected_content_type: 'short topic label, all-caps'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Bare topic word, no complete claim - corrected from pass-1''s key-message-banner label.'
+- section_id: sec-nav-tabs
+  section_name: 'Deck section tab strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: recommendation
+  relative_position: 'top-band, below header'
+  section_purpose: 'Show where this slide sits among the deck''s seven named sections.'
+  expected_content_type: '7 short section labels, one highlighted'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.chevron-nav-strip.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-bucket-revenue-table
+  section_name: 'Bucket revenue/CAGR table'
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: 'left column, upper-half'
+  section_purpose: 'Show each country bucket''s current and target revenue and its 5-year CAGR target.'
+  expected_content_type: '3-row x 4-column data table (Big/Mid/Small)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-metric-methodology
+  section_name: 'Scoring-metric definitions'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: recommendation
+  relative_position: 'left column, lower-half'
+  section_purpose: 'Explain how each of the 4 scoring metrics (ratio, contribution, CAGR factor, margins) is derived, so the recommendation is auditable.'
+  expected_content_type: 'numbered list, 4 items, 1-2 sentences each'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-bucket-attractiveness-table
+  section_name: 'Bucket attractiveness index table'
+  section_archetype: evidence-block
+  parent_slide_archetype: recommendation
+  relative_position: 'center-right column, upper-half'
+  section_purpose: 'Score the three country buckets on a composite attractiveness index to justify the investment choice.'
+  expected_content_type: '3-row x 6-column data table with one highlighted row'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'The Mid-bucket row uses a light-pink row fill plus bold text to mark the winning bucket - the deck''s recurring flagged-value highlight convention.'
+- section_id: sec-recommendation-flow
+  section_name: 'Investment recommendation flow'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: recommendation
+  relative_position: 'center-right column, mid-lower'
+  section_purpose: 'State the concrete investment recommendation and the three factors that justify it.'
+  expected_content_type: 'short lead-in phrase + 3 factor chips connected by multiply signs + boxed recommendation outcome'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'The culminating box is the only element on the page using an equals-sign arrow-flow diagram; visually distinct from the plain tables elsewhere on the page.'
+- section_id: sec-tradeoffs-bucket-notes
+  section_name: 'Big/Small bucket trade-off notes'
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: recommendation
+  relative_position: 'bottom, right two-thirds'
+  section_purpose: 'Qualify the Mid-bucket recommendation by explaining why Big and Small were not chosen instead.'
+  expected_content_type: 'bucket name + short paragraph, x2, each with a small country-shape icon'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9 widescreen (3000x1688px render)'
+  zone_map: 'Top: logo (L) / plain title "FINANCIAL ASSESSMENT" (C) / wordmark (R); nav-tab strip below. Left column: bucket revenue/CAGR table + numbered methodology-definitions list. Center-right: bucket-attractiveness metrics table (Mid row highlighted) + arrow-flow recommendation strip. Bottom-right: "Trade Offs and Considerations" box.'
+  reading_flow: 'Left table and definitions ground the 4 scoring metrics first; eye then moves right to the larger metrics table, down to the arrow-flow recommendation conclusion, then to the trade-offs box at bottom-right.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '~#5B3A9E purple table headers and panel fills'
+  - '~#FFFFFF white table body / canvas'
+  - '~#F8D2DE light-pink highlighted "Mid" row'
+  - '~#7B4FC0 mid-purple gradient boxes in the recommendation-flow chips'
+  - '~#4B2E83 dark-purple filled recommendation outcome box'
+  font_tendencies: 'Bold sans table headers; bold black body text for the winning-row values; regular sans for methodology/trade-off prose.'
+  spacing_rhythm: 'Two stacked tables on the left, one large table plus a flow-diagram strip on the right, bottom-right callout box - consistent panel padding throughout.'
+  icon_style: 'Purple country-silhouette icons (map shapes) beside the two trade-off notes; no icons elsewhere on this page.'
+  chart_treatments: 'None - both major data displays are tables, not charts.'
+candidate_block_schemas:
+- 'Financial summary table with purple header row and white body rows (recurs from p003)'
+- 'Icon-arrow recommendation-flow strip: factor chips connected by multiply signs culminating in a boxed decision outcome'
+- 'Numbered methodology-definition list (1-4)'
+- 'Country-silhouette icon paired with a short trade-off paragraph'
+family_hints:
+- 'Flagged-row highlight convention (light-pink fill + bold text on the "winning" row) recurs across this deck''s data tables.'
+- 'Same purple-header/white-body table styling as p002 and p003.'
+quality_flags:
+- pass1-content-mismatch-corrected
+- archetype-reclassified
+- hybrid-slide

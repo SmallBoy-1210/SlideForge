@@ -1,0 +1,67 @@
+observation_id: 'obs.strategy-mmt-young-turks.p001'
+source_id: 'src.strategy-mmt-young-turks'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'team-intro'
+  rationale: 'Render-verified hybrid title/team-intro deck opener: red top band carries IIM Lucknow crest and "YOUNG TURKS BUSINESS CHALLENGE" competition wordmark; center white canvas holds the case title "Scaling the alternate accommodation business of MakeMyTrip"; below it, 4 team member circular headshots with names in a single row. Title purpose (case name + competition identity) dominates; team-intro elements are present but secondary. Pass-1 classification and confidence confirmed.'
+sections:
+  - section_id: 'sec-brand-header'
+    section_name: 'Institution and competition brand band'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Identify the submitting institution and the competition the deck is submitted to'
+    expected_content_type: 'IIM Lucknow crest logo top-left, "YOUNG TURKS BUSINESS CHALLENGE" bold white wordmark top-right, both on a solid red band'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    section_specific_rules:
+      - 'A matching plain solid-red band also closes the bottom of the canvas with no content — a decorative mirrored bookend rather than a separate section.'
+  - section_id: 'sec-slide-title'
+    section_name: 'Case title display'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center (upper-middle of white canvas)'
+    section_purpose: 'State the full case title the team is presenting'
+    expected_content_type: 'two-line centered title, "Scaling the alternate accommodation" in dark red bold and "business of MakeMyTrip" in black bold with the brand name italicized'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-team-photos'
+    section_name: 'Team member photo row'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-lower band'
+    section_purpose: 'Identify the four submitting team members'
+    expected_content_type: '4 circular headshot photos in a single row, each with a first+last name caption beneath'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: red band with IIM Lucknow crest (left) and competition wordmark (right) | center: two-line case title | center-lower: row of 4 circular team headshots with name captions | bottom-band: matching plain red band (decorative, no content)'
+  reading_flow: 'top-band brand identity -> center case title -> team photo row left-to-right -> bottom band (decorative close)'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#C41E24', name: 'deep red', usage: 'top and bottom bookend bands' }
+    - { hex: '#8B0000', name: 'dark maroon-red', usage: 'first line of case title text' }
+    - { hex: '#1A1A1A', name: 'near-black', usage: 'second line of case title, team member names' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'main canvas background' }
+  typography:
+    family: 'sans-serif for title/names; italic serif-leaning display face for "MakeMyTrip" brand mention'
+    weight_contrast: 'high — bold case title vs. regular-weight name captions'
+  spacing_rhythm: 'generous vertical whitespace between brand band, title, and photo row; even horizontal spacing across the 4 photos'
+  icon_style: 'none beyond the institution crest logo; no decorative icons on this slide'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'red top/bottom bookend bands framing a white title+photo canvas — a plain split-band title template'
+  - 'circular headshot + two-line name caption, repeated evenly in a row'
+family_hints:
+  - 'top/bottom solid-red band framing a white title+photo canvas closely matches the corpus split-band-bookend template (blk.split-band-bookend.001), though no team credits/contact details are included here (contrast with strategy-accenture-b-school-challenge-2023 p001, which does)'
+  - 'red-and-white palette with a single institution crest is a distinct, simpler brand system than the gradient-hero title slides seen elsewhere in the corpus'
+quality_flags: []

@@ -1,0 +1,72 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p030
+source_id: src.finance-exchequer-iima-netmeds
+page: 30
+slide_archetype: process
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Customer journey flowchart with sequential steps (Login -> Search -> Payment -> Delivery) showing user interface and backend services involved. Clear step-by-step process flow with input-output logic.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: implementation-step'
+  - 'bottom: evidence-block'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Customer Journey - Sample Use Case).'
+    expected_content_type: 'title-case headline text with sub-qualifier'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-journey-chevrons
+    section_name: 'Four-stage journey chevron band'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'Sequence the four stages of the customer journey (Login, Search Products & Add to Cart, Payment, Delivery) as an ordered flow.'
+    expected_content_type: '4 arrow/chevron-shaped stage labels in progressively lighter teal shading, left to right'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each chevron interlocks with the next via a notched arrow edge, shading darkens for earlier stages and lightens toward Delivery, implying forward progression.'
+      - 'A small decorative smartphone-mockup icon with 5 circular feature badges sits at top-left, attached to this section as a thematic anchor rather than a separate zone (per decorative-element rule).'
+  - section_id: sec-journey-detail-grid
+    section_name: 'Journey detail matrix'
+    section_archetype: evidence-block
+    parent_slide_archetype: process
+    relative_position: bottom-half
+    section_purpose: 'Detail the concrete UI touch-points and backend services involved at each stage of the journey.'
+    expected_content_type: '2-row x 4-column grid (Netmeds User Interface / Services Involved) with a short bullet list per cell, columns aligned under the matching chevron'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: small hero app icon | top-band: 4-stage chevron flow | below: 2x4 bordered grid of bullet lists aligned to the 4 chevron columns | bottom: empty'
+  reading_flow: 'Title, glance at hero icon, then left-to-right across the 4 chevrons, then down into the aligned grid columns reading UI row then Services row per stage.'
+  density: dense
+token_readings:
+  dominant_colors: 'Progressively lighter teal shades for the 4 chevrons (dark teal -> light teal), thin teal grid borders, black body text, white background.'
+  font_tendencies: 'Sans-serif; chevron labels bold centered white/dark text; grid row labels (Netmeds User Interface, Services Involved) bold black; cell bullets regular weight black, small size to fit density.'
+  spacing_rhythm: 'Tight, evenly divided 4-column grid directly beneath the chevrons with matching column widths; consistent cell padding.'
+  icon_style: 'Small flat multicolor circular badge icons (5) decorating the hero phone mockup only; no icons within the grid cells.'
+  chart_treatments: 'Not applicable — process chevrons and grid, no data chart.'
+candidate_block_schemas:
+  - 'Sequential chevron-arrow stage banner (progressively lighter shade) paired with an aligned detail grid below, one column per stage, two content rows per column.'
+  - 'Decorative small hero-mockup with circular feature-icon badges orbiting the device, attached at the head of a process/chevron section.'
+family_hints:
+  - 'The lightening-teal chevron-progression motif is unique to this slide in the batch and could anchor a "process-flow" family variant distinct from the chained-chevron list style on p027.'

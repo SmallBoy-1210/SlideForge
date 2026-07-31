@@ -1,0 +1,76 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p001
+source_id: src.prod-analytics-winzoboss5-national
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title/opening slide: deck opener with case name (''WinZo Boss Case_4''), team name (''Team ProdCircles, IIML''), competition branding (''Battle of Super Scholars Season 5''), sparse content layout, large display text, institution/sponsor logos (WinZo, IIM Lucknow), and two headshot profile cards. Verified against render (sonnet-pass2): the two headshots are captioned with sponsor-company logos (Microsoft/Oracle; xto10x/Campus Fund) rather than an institution name, so they read as judge/mentor profiles rather than team-member photos as pass-1''s coarse rationale implied; the team itself is named separately at bottom (''Team ProdCircles''). This does not change the archetype call. Fits all discriminating signals for title archetype.'
+sections:
+  - section_id: sec-logo-header
+    section_name: 'Institution and sponsor logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-band (corners)'
+    section_purpose: 'Brand the slide with the sponsoring platform (WinZo) top-left and the hosting institution (IIM Lucknow) top-right, as fixed deck chrome.'
+    expected_content_type: '2 logo images'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Positions read as a pixel-stable corner pair per blk.dual-logo-header.001.']
+  - section_id: sec-competition-title
+    section_name: 'BOSS competition crest and title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'left-half (center)'
+    section_purpose: 'Establish the competition''s identity as the dominant visual anchor: crest logo, wordmark, and season name.'
+    expected_content_type: 'crest/logo image + display headline text (2-3 lines)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Crest and wordmark scale dominate the left half; largest text on the slide.']
+  - section_id: sec-profile-cards
+    section_name: 'Judge/mentor profile pair'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'center-right'
+    section_purpose: 'Introduce two individuals (photo + name + company affiliation) associated with the case; the sponsor-company logo captions (Microsoft/Oracle, xto10x/Campus Fund) suggest judges or mentors rather than the presenting team, which is credited separately below.'
+    expected_content_type: '2x (headshot photo + name + 1-2 company logos)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Exactly 2 cards, evenly spaced, identical photo crop and caption style.']
+  - section_id: sec-team-credit
+    section_name: 'Case name and team attribution'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-center'
+    section_purpose: 'State the case name and identify the presenting team and institution.'
+    expected_content_type: '3 stacked lines: case name (bold), team name, institution'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Plain text only, no portraits here (portraits belong to sec-profile-cards), per the team-attribution definition.']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed violet-gradient background with thin orange accent bars along the top and bottom edges; top-band holds two corner logos; left-half center holds crest+title; center-right holds two profile cards; bottom-center holds the case/team credit text.'
+  reading_flow: 'top-left logo -> left-center crest/title (primary) -> center-right profile pair -> bottom-center credit line'
+  density: sparse
+token_readings:
+  dominant_colors: ['#4B2E83 (deep violet background)', '#6A3FA8 (lighter violet facets)', '#F0A73B (orange accent bars)', '#FFFFFF (white text/logos)']
+  font_tendencies: 'Bold condensed sans-serif for the crest wordmark and headline text; regular sans-serif for names and the credit line; strong weight contrast between display and body type.'
+  spacing_rhythm: 'Generous negative space; elements anchored to distinct quadrants rather than a strict grid.'
+  icon_style: 'None beyond partner/sponsor logo marks.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Full-bleed gradient bookend template with corner logo pair, crest+title lockup, and bottom credit line -- closely matches blk.split-band-bookend.001 combined with blk.dual-logo-header.001.'
+  - 'Two-up headshot profile card: photo + name + stacked sponsor-logo caption, evenly spaced -- no existing block schema matches this caption style closely; candidate for a future judge/mentor-card block.'
+family_hints:
+  - 'Dark violet-to-blue gradient with faceted triangle texture and dotted overlay pattern.'
+  - 'Orange accent stripe bookends (top and bottom edge bars) as a family signature.'
+  - 'Bold sans-serif display type, generous whitespace, sparse title-slide layout.'
+quality_flags: []

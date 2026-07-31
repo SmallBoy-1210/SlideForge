@@ -1,0 +1,74 @@
+observation_id: obs.strategy-avalon-suntzu.p006
+source_id: src.strategy-avalon-suntzu
+page: 6
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Under the "PRESENT SCENARIO" nav tab. Left half: a ranked horizontal bar chart of India''s current medical-device import categories with an 80%-import-dependency callout. Right half: a table of India''s highest-value export categories plus a two-color world choropleth map (current vs. potential export markets). As-is trade-pattern description supporting the diagnosis of the present market structure.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Present Scenario" active.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-imports-scenario
+    section_name: 'Current imports scenario chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half'
+    section_purpose: 'Show which product categories dominate India''s medical-device import bill today.'
+    expected_content_type: '10-item ranked horizontal bar chart (USD values) + one supporting stat callout (80% import dependency) + a boxed callout naming Life Guard''s current category'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-export-table
+    section_name: 'Highest exported devices table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, upper half'
+    section_purpose: 'List India''s highest-value medical-device export categories today.'
+    expected_content_type: '6-row table of export categories with USD-million values'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-export-map
+    section_name: 'Export destinations choropleth map'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, lower half'
+    section_purpose: 'Show the geographic spread of current vs. potential export markets.'
+    expected_content_type: 'world choropleth map with a 2-color swatch legend (Current Exports / Potential Exports)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+    section_specific_rules:
+      - 'Matches blk.pin-marker-map.001''s already-catalogued choropleth variant (2-color country fill + swatch legend), not the pin/dot variant.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: 5-segment chevron nav strip. Left half: full-height ranked bar chart with a boxed callout and 80% stat beneath. Right half, stacked: export-value table above, world choropleth map with legend below.'
+  reading_flow: 'Nav strip, then left half top-to-bottom (bar chart to callout/stat), then right half top-to-bottom (table to map).'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red section-header bars)'
+    - 'multicolor bar palette (navy, blue, cyan, red, orange, green, gold per bar - categorical, not sequential)'
+    - '#CC1F2C and #1F3864 (red/blue choropleth fill for current/potential export countries)'
+  font_tendencies: 'Bold sans-serif red section headers; regular sans-serif labels and table text; bold oversized red "80%" callout figure.'
+  spacing_rhythm: 'Thin horizontal rules separating each bar-chart row; bordered white panel around the export table and map.'
+  icon_style: 'No icons on this slide - purely chart- and map-based.'
+  chart_treatments: 'Categorical multicolor horizontal bar chart (imports); 2-color choropleth world map with swatch legend (exports) - the deck''s clearest chart-driven diagnosis slide.'
+candidate_block_schemas: []
+family_hints:
+  - 'Categorical (one hue per item, not sequential) bar-chart coloring recurs from the Export Projection chart on p4.'
+  - 'The choropleth map treatment here reinforces the corpus-catalogued blk.pin-marker-map.001 variant list.'
+quality_flags: []

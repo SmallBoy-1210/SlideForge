@@ -1,0 +1,82 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p026
+source_id: src.finance-exchequer-iima-netmeds
+page: 26
+slide_archetype: solution-overview
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Three product mockups (mobile app screens) on left with B2C and B2B value propositions on right. Classic big-idea pitch with product hero mockup and pillar structure. Strong solution-overview signals.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'left: product-mockup'
+  - 'right: insight-card'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, a two-tone progress bar beneath, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Product Offerings).'
+    expected_content_type: 'short title-case headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-product-mockups
+    section_name: 'App screen mockup sequence'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: left-half
+    section_purpose: 'Show tangible proof of the app''s interface across three key screens (home marketplace, diagnostics search, consultation booking).'
+    expected_content_type: '3 sequential smartphone-frame screenshots with realistic bezel/notch chrome'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Phones are placed left-to-right in a loose diagonal cascade, each a full device frame (not cropped).'
+  - section_id: sec-b2c-value-prop
+    section_name: 'B2C value proposition callout'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: right-top
+    section_purpose: 'State the platform''s consumer-facing (B2C) value proposition.'
+    expected_content_type: 'bold heading (B2C) + 3-bullet list inside a soft rounded-pill container'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-b2b-value-prop
+    section_name: 'B2B value proposition callout'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: right-bottom
+    section_purpose: 'State the platform''s retailer/pharmacy-facing (B2B) value proposition.'
+    expected_content_type: 'bold heading (B2B) + 5-bullet list inside a soft rounded-pill container'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | left-half: 3 stacked/cascading phone mockups | right-half: 2 stacked rounded-pill callouts (B2C above, B2B below) | bottom: empty'
+  reading_flow: 'Title, then left-to-right across the three phone mockups, then right side top-to-bottom from B2C callout to B2B callout.'
+  density: moderate
+token_readings:
+  dominant_colors: 'Teal banner (~#2AA9A0), soft light-green pill fills (~#DCEEDD) for the two right-side callouts, black body text, white background, dark phone bezels.'
+  font_tendencies: 'Sans-serif throughout; callout headings (B2C/B2B) large and centered, bullet text regular weight black left-aligned within the pill.'
+  spacing_rhythm: 'Even vertical gaps between the two pill callouts; phones cascade with slight vertical offset rather than perfect alignment.'
+  icon_style: 'No custom icons on the right-side callouts; the phone screenshots themselves contain small flat colored app icons (search, categories, wellness) native to the mocked-up UI.'
+  chart_treatments: 'Not applicable — no charts on this slide.'
+candidate_block_schemas:
+  - 'Three-phone sequential mockup row (bezel-frame screenshots) illustrating a feature flow across screens.'
+  - 'Rounded-pill callout box (soft green fill, no border) containing a bold heading + bullet list, stacked vertically in pairs (B2C/B2B pattern).'
+family_hints:
+  - 'Soft pastel-green pill containers (no border) are a distinct treatment from the teal-outlined white boxes used on framework-diagram slides (e.g. p025, p032) — likely marks a family variant for "pitch/value-prop" content vs. "analysis" content.'
+  - 'Realistic phone-bezel mockups recur as this deck''s product-mockup block style.'

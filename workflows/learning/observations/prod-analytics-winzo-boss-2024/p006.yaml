@@ -1,0 +1,142 @@
+observation_id: obs.prod-analytics-winzo-boss-2024.p006
+source_id: src.prod-analytics-winzo-boss-2024
+page: 6
+slide_archetype: kpi-dashboard
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: 'Escalated hybrid resolved against the render. The top two-thirds (roughly 60% of the canvas) is unambiguous kpi-dashboard structure: two mirrored Platform-Level/Feature-Level KPI-definition tables (User Engagement / Player Retention) each paired with an A/R-lettered impact-metrics list, under the nav strip''s own "Success Metrics" active tab. The bottom third pivots to financial-projection signals: a multi-year revenue-growth line chart (Source: Statista), monetization-synergy rationale, and a monetization success-metrics list (ARPU, conversion rate, ATV, churn). Kept as primary/secondary rather than escalating further because the top majority of the slide is a clean, single-purpose match; confidence held at 0.72 (not higher) because the bottom third is a substantial, well-formed secondary purpose rather than a token afterthought.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'top-band'
+    section_purpose: 'Orient the reader within the deck''s 5-part structure and mark this slide as the final "Success Metrics" beat.'
+    expected_content_type: '5 chevron segments with short section-name labels, one highlighted as active'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical strip to p002-p005 with the active segment now "Success Metrics" (fifth and final of five) — confirms the strip covers the whole deck body.'
+  - section_id: sec-engagement-kpi-table
+    section_name: 'User Engagement KPI definition table'
+    section_archetype: evidence-block
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'top-left'
+    section_purpose: 'Define the platform- and feature-level KPIs that will track the Variable Complexity Levels and Clubbing of Game Cards features.'
+    expected_content_type: 'nested definition table: Platform Level KPIs (3 metric names) + Feature Level KPIs per feature (2 features x 3 numbered bullet metrics)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'This is a plain metric-name table, not big-number values — corrects pass-1''s "stat-cluster" label, which requires oversized numerals per taxonomy; no numerals are present here.'
+  - section_id: sec-variable-complexity-impact-metrics
+    section_name: 'Impact metrics for Variable Complexity Levels'
+    section_archetype: evidence-block
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'top-left (right edge column)'
+    section_purpose: 'List the specific acquisition/retention metrics expected to move as a result of the Variable Complexity Levels feature.'
+    expected_content_type: '4 rows, each a bold A/R category letter + 1-2 bullet metric descriptions'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A/R letters appear to reference an Acquisition/Retention (AARRR-style) framework tag rather than icons or numerals — a lettered-category variant not covered by blk.icon-label-list.001''s numeral/icon slots, so not linked.'
+  - section_id: sec-retention-kpi-table
+    section_name: 'Player Retention KPI definition table'
+    section_archetype: evidence-block
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'center-right'
+    section_purpose: 'Define the platform- and feature-level KPIs that will track the Badge feature.'
+    expected_content_type: 'nested definition table: Platform Level KPIs (3 metric names) + Feature Level KPIs for Badge feature (3 named metrics with 1-line definitions)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Mirrors sec-engagement-kpi-table''s structure exactly (Platform Level + Feature Level tiers) — a repeated table template applied to a second feature, corrects the same pass-1 "stat-cluster" mislabel.'
+  - section_id: sec-badge-impact-metrics
+    section_name: 'Impact metrics for Badge feature'
+    section_archetype: evidence-block
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'top-right (right edge column)'
+    section_purpose: 'List the specific acquisition/retention metrics expected to move as a result of the Badge feature.'
+    expected_content_type: '4 rows, each a bold A/R category letter + 1 bullet metric description'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Direct visual mirror of sec-variable-complexity-impact-metrics — same A/R-lettered list template reused for a second feature.'
+  - section_id: sec-monetization-strategy-card
+    section_name: 'Proposed monetization strategy (IAP)'
+    section_archetype: insight-card
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'bottom-left'
+    section_purpose: 'State the proposed in-app-purchase monetization strategy and its rationale.'
+    expected_content_type: 'black header bar + dashed-border body with 4 bullet points, inline-bold on key phrases'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-growth-chart
+    section_name: 'Revenue growth by monetization strategy'
+    section_archetype: chart-zone
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'bottom-center'
+    section_purpose: 'Project multi-year revenue growth across monetization strategies to support the case for the proposed IAP approach.'
+    expected_content_type: 'multi-series line chart (RMG/IAP/Ad revenue/Others, FY2021-FY2028) with legend, sourced to Statista, framed in a dashed-border box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Reuses the same underlying FY2019/21-FY2028 revenue-by-category dataset seen as a stacked bar chart on p002, now re-plotted as a line chart — a genuine cross-slide data callback worth preserving in any downstream reuse.'
+  - section_id: sec-iap-synergies
+    section_name: 'IAP and feature-prioritization synergies'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'bottom-right (upper)'
+    section_purpose: 'Argue why the prioritized Variable Complexity Levels feature and the IAP monetization strategy reinforce each other.'
+    expected_content_type: 'gold header bar + 3 bullet points, cause-and-effect phrasing with inline bold'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-iap-success-metrics
+    section_name: 'IAP monetization success metrics'
+    section_archetype: evidence-block
+    parent_slide_archetype: kpi-dashboard
+    relative_position: 'bottom-right (lower)'
+    section_purpose: 'Define the metrics that will measure whether the IAP monetization strategy succeeded.'
+    expected_content_type: 'gold header bar + 4 bullet metric names (ARPU, Conversion Rate, ATV, Churn Rate) with short definitions'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 5-segment chevron nav (active "Success Metrics", maroon+crown-shield accent) + WINZO logo right | upper body, 4 columns: KPIs for User Engagement table (purple header+gauge icon) / its A-R impact-metrics column / Metrics for Player Retention table (purple header+shield icon) / its A-R impact-metrics column, divided by a vertical dashed rule at center | full-width purple "Monetization Strategy & Benchmarks" header | bottom band, 3 columns: dashed-border Proposed Monetization Strategy card (left) / dashed-border revenue-growth line chart (center) / Synergies text + Success Metrics text stacked (right) | bottom-right corner: small red house-shaped page-number badge ("5")'
+  reading_flow: 'Nav strip first, then left-to-right across the two mirrored KPI-table-plus-impact-metrics pairs, then down into the full-width monetization band read left-to-right.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2E83', name: 'purple zone-header fill' }
+    - { hex: '#EDE0F5', name: 'lavender impact-metric row fill' }
+    - { hex: '#1A1A1A', name: 'black insight-card header-bar fill' }
+    - { hex: '#C99A2E', name: 'gold header-bar fill (synergies / success metrics)' }
+    - { hex: '#2F6FBA', name: 'blue RMG line-series in the revenue chart' }
+  font_tendencies: 'Bold white sans-serif on purple/black/gold headers; plain black sans-serif table text with bold row labels; inline-bold emphasis on key phrases in the bullet cards, consistent with the deck''s body-text convention.'
+  spacing_rhythm: 'Dense 4-up grid in the upper body, transitioning to a 3-up grid in the bottom band; thin dashed vertical/horizontal rules are the only separators — no wasted margin.'
+  icon_style: 'Two decorative flat/duotone header icons (colorful gauge/dial for engagement, shield-with-crown for retention); no per-metric icons — the A/R category tags are bold letters, not pictograms.'
+  chart_treatments: 'One multi-series line chart with a bottom legend and a dashed-border frame around it, matching the card-framing convention used elsewhere in this deck for grouped content.'
+candidate_block_schemas:
+  - 'Nested Platform-Level/Feature-Level KPI-definition table (metric names + short bullet definitions, no numeric values) — a recurring "define the metric" table distinct from any big-number stat-cluster.'
+  - 'Bold single-letter (A/R) category tag + 1-2 bullet metric list — a lettered-category variant of an icon-label list.'
+  - 'Dashed-border framing applied uniformly to a chart (not just to text cards) in the bottom band — extends this deck''s dashed-border convention beyond insight-card text bodies.'
+family_hints:
+  - 'The two KPI tables and their two A/R impact-metric lists are structurally identical templates reused per feature — strong evidence this deck treats "success metrics" as a fill-in-the-template pattern rather than a bespoke layout per feature.'
+  - 'Dashed-border card framing (seen on p004''s rationale boxes and p001''s persona cards implicitly) now extends to a chart container here — the dashed border reads as this deck''s general-purpose "grouped content" frame, not exclusive to text.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1 tagged the top-left, top-center, and top-right zones as "stat-cluster", but the render shows plain KPI-name/definition tables with no oversized numerals anywhere in the upper two-thirds — corrected to evidence-block throughout. Pass-1 also missed the two A/R-lettered impact-metrics columns and the synergies text block entirely.'
+  - 'watermark-present-not-design-signal: diagonal grey/blue "CrackTank" distributor watermark crosses the center of this render; excluded from palette tokens and not recorded as a section.'

@@ -1,0 +1,104 @@
+observation_id: obs.strategy-avalon-suntzu.p007
+source_id: src.strategy-avalon-suntzu
+page: 7
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Under the "PRESENT SCENARIO" nav tab. Full-width key-message sentence framing India''s manufacturing clusters as geographically concentrated and competitive; a state-by-state cluster map with category/key-player callouts; two import-bill-reduction scenarios; a potential-impact-of-Make-in-India panel; and a current-players logo row. Mostly as-is/forward-projection description rather than causal analysis, so kept as diagnosis (matches the deck''s Present Scenario beat) with a slightly reserved confidence.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Present Scenario" active.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-key-message
+    section_name: 'Cluster concentration key message'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band, below nav'
+    section_purpose: 'State the so-what: India''s manufacturing clusters are geographically concentrated and the space is competitive.'
+    expected_content_type: 'full-width bold claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-cluster-map
+    section_name: 'Present manufacturing cluster map'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, majority'
+    section_purpose: 'Map India''s medical-device manufacturing clusters by state, with category and key-player detail per region.'
+    expected_content_type: 'India outline with 6 highlighted states + dashed callout boxes (category + key players) + source footnote'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.pin-marker-map.001
+    section_specific_rules:
+      - 'Region-highlight variant: whole-state color fill functions like the block''s choropleth variant, though without a separate swatch-legend key (highlighted red vs. grey reads as an implicit binary).'
+  - section_id: sec-source-footnote
+    section_name: 'Cluster map source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, bottom edge'
+    section_purpose: 'Cite the report the cluster data was drawn from.'
+    expected_content_type: 'tiny italic source citation'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-import-bill-scenarios
+    section_name: 'Import-bill reduction scenarios'
+    section_archetype: option-column
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, upper third'
+    section_purpose: 'Compare two growth scenarios and their resulting import-bill outcomes.'
+    expected_content_type: '2 side-by-side scenario boxes, each: assumption headline + consumption figure -> arrow -> import-bill figure'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-make-in-india-impact
+    section_name: 'Potential impact of Make in India'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, middle third'
+    section_purpose: 'Quantify the expected employment, investment, and forex benefits of local manufacturing.'
+    expected_content_type: '3 stacked colored bars, each a heading + supporting paragraph with figures'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-current-players
+    section_name: 'Current players logo row'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, bottom strip'
+    section_purpose: 'Show which established players are already active in the medical-devices space.'
+    expected_content_type: '6 company wordmark logos in a row'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip, then full-width key-message sentence. Left column: cluster map (majority of the height) with a source footnote at the very bottom. Right column, stacked: two scenario boxes, three impact bars, current-players logo row.'
+  reading_flow: 'Nav strip, key message, then left column (map) and right column (scenarios -> impact -> logos) read roughly in parallel, left before right.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red section-header bars, highlighted states on the map, scenario headers)'
+    - '#1F3864 (navy dashed callout borders)'
+    - 'orange/yellow/green (impact-bar accent colors)'
+  font_tendencies: 'Bold sans-serif key-message sentence at full width; regular sans-serif body text in callouts and impact bars; bold red state/company names inline.'
+  spacing_rhythm: 'Dashed navy-bordered callout boxes radiating from the map via connector lines; stacked colored bars with consistent left-edge accent flags in the impact panel.'
+  icon_style: 'No icon set beyond company wordmarks; the map itself carries the visual weight.'
+  chart_treatments: 'No conventional chart; the "diagram" content is the annotated cluster map and the two scenario-flow boxes with arrow connectors.'
+candidate_block_schemas: []
+family_hints:
+  - 'Dashed navy-bordered callout boxes matches the visual grammar of blk.insight-card.001''s dashed-border emphasis variant, applied here to map annotations instead of body cards.'
+  - 'India-outline map motif reused from p4 (decorative there, data-bearing here) - a deck-level recurring device.'
+quality_flags: []

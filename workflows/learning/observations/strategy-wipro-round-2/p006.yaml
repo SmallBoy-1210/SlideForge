@@ -1,0 +1,111 @@
+observation_id: 'obs.strategy-wipro-round-2.p006'
+source_id: 'src.strategy-wipro-round-2'
+page: 6
+slide_archetype: 'financial-projection'
+classification:
+  confidence: 0.75
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'market-sizing'
+  rationale: 'Render-verified, correcting one aspect of pass-1''s hybrid call. Left ''Qualitative Aspects'' is a growth-ambition positioning diagram (concentric-arc matrix: Serving Existing Market/Entering Adjacent Markets/Creating new Target Needs x Current Capabilities/Incremental/Innovative Services). Right ''Quantitative Aspects'' is genuinely two data TABLES (not charts, despite pass-1''s coarse_sections reading ''right: chart-zone'') — a services-by-metric breakdown and a 2022-2026 year-by-year revenue/market-size projection, plus a key-finding callout ($700Mn base year to $1.2BN by 2026). Kept financial-projection primary given the revenue-table dominance, but changed secondary from pass-1''s ''recommendation'' to ''market-sizing'': there is no explicit directive claim sentence on this slide, but there is explicit total-addressable-market quantification (Total Expected Market Size rows), which is the defining market-sizing signal.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Growth Ambition'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-left'
+    section_purpose: 'Names the growth-strategy analysis this slide presents.'
+    expected_content_type: 'plain topic phrase with vertical accent bar'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-growth-matrix'
+    section_name: 'Growth ambition matrix'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'left-half'
+    section_purpose: 'Frames Alpha''s growth options qualitatively across 2 axes (market: existing/adjacent/new; offering: current capability/incremental/innovative), naming 3 nested service tiers (Digital Transformation/Cybersecurity/Cloud; Strategy Consulting/Cost Reduction/Platform Transformation; Breakthrough Services) plus an ''Access to Early Adopters'' annotation.'
+    expected_content_type: '3 nested quarter-circle arcs over 2 labeled axes, under a ''Qualitative Aspects'' zone banner'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Structurally distinct from blk.two-by-two-matrix.001 (3 nested concentric arcs against 2 axes, not 4 discrete quadrants) — a recognizable consulting device (growth-ambition/Ansoff-style matrix) but not linked to the 2x2 block; worth watching for recurrence before proposing a dedicated block.'
+      - '''Qualitative Aspects'' zone banner folded into this section rather than split out.'
+  - section_id: 'sec-services-revenue-table'
+    section_name: 'Services x revenue metrics table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-half (upper)'
+    section_purpose: 'Breaks down market share, expected market size, and revenue (total plus by Banking/Insurance/Neobanking) across the 4 target services.'
+    expected_content_type: 'a native table, 4 service columns x 6 metric rows, with highlighted purple total rows, under a ''Quantitative Aspects'' zone banner'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s coarse ''chart-zone'' label: this is a native data table (rows/columns of numbers), not an axis-based chart — evidence-block per the table/chart distinction.'
+      - '''Quantitative Aspects'' zone banner folded into this section.'
+  - section_id: 'sec-key-finding-banner'
+    section_name: 'Base-case revenue growth finding'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'center-right'
+    section_purpose: 'States the headline finding: the 4 base-case services take total revenue from $700Mn to $1.2BN by 2026.'
+    expected_content_type: 'one bold sentence in a rounded pale-yellow box'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same pale-yellow callout-box convention used for claim statements on p002 and p005.'
+  - section_id: 'sec-yearly-projection-table'
+    section_name: 'Five-year revenue projection table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-half (lower)'
+    section_purpose: 'Projects market share, market size, and revenue (total plus by segment) year-by-year from 2022 to 2026.'
+    expected_content_type: 'a native table, 5 year columns x 6 metric rows, with highlighted purple total rows'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Also corrected from pass-1''s ''chart-zone'' coarse label — a native table, matching sec-services-revenue-table''s format.'
+  - section_id: 'sec-footnotes'
+    section_name: 'Deck footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carries the persistent B-PRO 2.0 footer brand and multicolor accent stripe.'
+    expected_content_type: 'bold competition-name footer + thin multicolor stripe'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title; left-half: Qualitative Aspects banner over growth-ambition matrix; right-half upper: Quantitative Aspects banner over services table; right-half center: key-finding callout; right-half lower: 5-year projection table; bottom-strip: footer'
+  reading_flow: 'title, then left qualitative matrix, then right column top-to-bottom through the services table, key-finding callout, and yearly projection table'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'approx #6A3FA0 / #8E5FC2 (purple) — zone banners, table highlight rows'
+    - 'approx #FCE9A8 (pale yellow) — key-finding callout box'
+    - 'thin navy concentric-arc outlines on white for the growth matrix'
+    - 'black table text on white/purple alternating rows'
+  fonts:
+    - 'serif display font for zone banners and matrix tier labels (Breakthrough Services, Strategy Consulting, etc.) — consistent serif-for-emphasis family trait'
+    - 'sans-serif for table contents and axis labels'
+    - 'bold white text on purple table header/total rows'
+  spacing_rhythm: 'dense tabular layout on the right; more open arc-diagram spacing on the left'
+  icon_style: 'none — no pictogram icons on this page'
+  chart_treatments: 'no axis charts on this page — both quantitative zones are native data tables, not charts'
+candidate_block_schemas:
+  - 'Nested concentric-arc growth-ambition matrix (3 tiers x 2 axes) — a recognizable consulting framework distinct from the 4-quadrant 2x2; a second occurrence would justify proposing a dedicated block.'
+family_hints:
+  - 'Native-table convention for quantitative content (matches the sparsh deck''s colored-cell-gantt bias toward editable tables over chart objects) — reinforces the editable-output pattern across both decks in this batch.'
+quality_flags: ['pass1-content-mismatch-corrected']

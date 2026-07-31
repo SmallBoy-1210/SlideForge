@@ -1,0 +1,84 @@
+observation_id: obs.finance-exchequer-iima-round-1.p006
+source_id: src.finance-exchequer-iima-round-1
+page: 6
+slide_archetype: reference-list
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Slide body is predominantly bibliography with "References" heading and
+    list of 8 numbered citations (Frost, ST, KPMG, Issuu, Redseer, LSW, India Infoline).
+    Left side contains "Thank You" closing statement. Fits reference-list definition:
+    no recap/CTA (ruled out conclusion), no dense tables (ruled out appendix), bibliography
+    is the main content.'
+sections:
+- section_id: sec-thank-you
+  section_name: Thank You Closing Statement
+  section_archetype: executive-takeaway
+  parent_slide_archetype: reference-list
+  relative_position: left half, vertically centered
+  section_purpose: Close the presentation with a simple courtesy sign-off distinct
+    from the reference list
+  expected_content_type: single large 'Thank You' headline in accent red
+  visual_priority: 1
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Carries no argument recap or call-to-action, which keeps the slide classified
+    as reference-list rather than conclusion
+- section_id: sec-references
+  section_name: Numbered Source Bibliography
+  section_archetype: reference-list
+  parent_slide_archetype: reference-list
+  relative_position: right two-thirds of canvas
+  section_purpose: Provide the full source bibliography backing the deck's data claims
+  expected_content_type: '''References'' heading followed by 8 checkmark-bulleted
+    citations, each ending in a bolded source-name tag (Frost, ST, KPMG, Issuu, Redseer,
+    LSW, India Infoline)'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-hero-visual
+  section_name: Illustrated Background Motif
+  section_archetype: hero-visual
+  parent_slide_archetype: reference-list
+  relative_position: full-bleed background
+  section_purpose: Bookend the deck's cover illustration to close on a consistent
+    visual tone
+  expected_content_type: same cityscape/hand/dollar-coin illustration family as the
+    title slide, with a thin red dashed vertical divider separating the two content
+    halves
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left half: large ''Thank You'' headline over the tan illustrated background;
+    thin red dashed vertical rule; right half: ''References'' heading with 8-item
+    checkmark citation list'
+  reading_flow: left 'Thank You' read first as the visual anchor, then a left-to-right
+    shift across the dashed divider into the references list, read top to bottom
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#EEDDBF (cream background)'
+  - '#C98F4B (tan/gold accent, top-right)'
+  - '#E8281F (red Thank You and References headings, and checkmarks)'
+  - '#1A1A1A (citation body text)'
+  font_tendencies: Same large sans display treatment as p1's title wordmark for both
+    'Thank You' and 'References'; plain dark sans for citation lines with bolded source-name
+    tags
+  spacing_rhythm: Citations evenly line-spaced down the right column; generous vertical
+    centering of 'Thank You' on the left
+  icon_style: Checkmark glyphs bullet each citation; no other icons
+  chart_treatments: none present
+candidate_block_schemas:
+- 'checkmark-citation-row: check glyph + citation sentence + bolded source-name tag,
+  repeated 8x'
+- 'building-silhouette-illustration: same cover motif reused as closing background'
+family_hints:
+- Confirms the cream/tan illustrated cover-and-close family bookending the crimson
+  analytical body (p2-p5)
+- Same red-accent wordmark treatment as p1's Exchequer title reused here for Thank
+  You/References headings
+quality_flags:
+- duplicate-of:obs.finance-exchequer-iima-pharmeasy.p006

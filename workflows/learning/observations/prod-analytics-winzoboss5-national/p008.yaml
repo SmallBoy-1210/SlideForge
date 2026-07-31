@@ -1,0 +1,182 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p008
+source_id: src.prod-analytics-winzoboss5-national
+page: 8
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render as specifically instructed: this page carries genuine device frames, not a placeholder heading. Counted ~15 distinct phone-frame screenshots (Clubs home; a 4-step club-creation wizard; club detail/roster cards; availability status; quick-play matching; a live-match ''Warming Up'' AR screen) plus a small embedded ''Challenge Delhi Dragons'' match-format mockup, all with WinZo in-app chrome (top nav bar, bottom tab bar) intact. Red pointer-line arrows call out specific UI elements (Location & Privacy step, Roles & Features step, Invite Members step, Start Quick Play button, transition into the live match screen), and a working prototype link (tinyurl.com/winzo-UI) is provided. This is the canonical annotated-screen-flow pattern, confirming pass-1''s call; confidence raised slightly from 0.85 given the unusually high frame count and callout density.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-part structure and highlight the current section (Solution).'
+    expected_content_type: '8 chevron segments, 1 highlighted'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-title
+    section_name: 'Feature 2 title chip'
+    section_archetype: slide-title
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band (left)'
+    section_purpose: 'Name this slide as the second solution feature: Community Gaming.'
+    expected_content_type: 'header chip, 2-line title'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-context-claim
+    section_name: 'Community Gaming rationale paragraph'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band (right of title)'
+    section_purpose: 'Explain the market white-space (short, low-commitment social play alongside AAA titles like BGMI/Call of Duty) that Community Gaming is designed to fill.'
+    expected_content_type: '1 boxed paragraph (4-5 sentences)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-club-creation-flow
+    section_name: 'Club creation onboarding screen flow'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-two-thirds (upper)'
+    section_purpose: 'Walk through the club home screen and a 4-step club-creation wizard (basics, location & privacy, roles & features, invite members) with callouts on key steps.'
+    expected_content_type: '5 sequential phone mockups + 3 pointer-line callouts'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Matches the ''screen-flow chain with arrows + stage tabs'' variant (step 1-of-4 progress bar visible in-frame).']
+  - section_id: sec-club-creation-note
+    section_name: 'Club creation MVP-scope note'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-two-thirds (upper-mid, below flow)'
+    section_purpose: 'Summarize the MVP scope of club creation (name, location, privacy, roles; link/QR join; chat-only, no voice).'
+    expected_content_type: '1 full-width caption bar'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-club-engagement-flow
+    section_name: 'Club engagement and quick-play screen flow'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-third (upper to mid)'
+    section_purpose: 'Show club discovery/roster, availability status, quick-play matching, and the live-match ''Warming Up'' screen as a connected engagement flow.'
+    expected_content_type: '6 sequential phone mockups + pointer-line callouts'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-feature-callouts-left
+    section_name: 'Tournament and club-vs-club feature notes'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Describe two additional capabilities: world-war-style club tournaments, and club-vs-club challenges against same-ranked rival clubs.'
+    expected_content_type: '2 stacked caption boxes'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-challenge-mockup
+    section_name: 'Challenge Delhi Dragons match-setup mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-third (lower, below callouts)'
+    section_purpose: 'Show the match-format and scheduling screen used to set up a club-vs-club challenge.'
+    expected_content_type: '1 small phone mockup'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-key-features-diagram
+    section_name: 'Key features relationship diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'center (lower)'
+    section_purpose: 'Map 3 foundational capabilities (club creation & join, engagement, warm join) to the 3 user-facing outcomes they enable (club discovery, play modes, club vs club).'
+    expected_content_type: 'vertical section label + 2 columns of 3 icon+heading+description items connected by dashed lines'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Two-column cross-mapping via dashed connector lines exceeds plain icon-label-list anatomy -- linked as a partial match only.']
+  - section_id: sec-engagement-callout
+    section_name: 'Quick-play and warm-join behavior note'
+    section_archetype: annotation-layer
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right-third (lower-mid)'
+    section_purpose: 'Explain quick-play with members/externals, status broadcasting, event scheduling, and warm-join spectating, tied to the engagement screen flow.'
+    expected_content_type: '1 caption box with pointer arrow'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-prototype-link
+    section_name: 'Working UI prototype link'
+    section_archetype: reference-list
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left-third (bottom)'
+    section_purpose: 'Point to the live interactive prototype demonstrating this feature.'
+    expected_content_type: 'label + 1 hyperlink'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Single-link variant rather than a multi-item bibliography, still closest match among taxonomy options.']
+  - section_id: sec-footer-logo
+    section_name: 'Footer brand watermark'
+    section_archetype: logo-strip
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Persistent WinZo brand watermark in the footer.'
+    expected_content_type: '1 logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip. Title+rationale row. Below it, two large mockup groups side by side (left-two-thirds: club-creation flow + MVP note; right-third: club-engagement flow), then a lower band with left feature-notes + small challenge mockup, a center key-features mapping diagram, and a right engagement callout. Bottom-strip footer.'
+  reading_flow: 'top nav -> title/rationale -> club-creation flow (left) -> club-engagement flow (right) -> lower band left-to-right (feature notes/challenge mockup -> key-features diagram -> engagement callout) -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#4B2E83 to #6A3FA0 (purple gradient rationale banner)', '#F4511E (red-orange title chip)', '#0D1117 (near-black in-app screen background)', '#FF5722 (orange in-app accent/CTA buttons)', '#2E9E8F (teal Key Features icons)', '#DC2626 (red pointer-line arrows)', '#1E3A8A (dark blue caption boxes)']
+  font_tendencies: 'Bold sans-serif for the title chip and Key Features headings; regular sans-serif white-on-dark for in-app UI text; regular sans-serif white-on-blue for caption boxes.'
+  spacing_rhythm: 'Two dense mockup clusters occupy the top two-thirds edge-to-edge; the lower third is a 3-part band (notes, diagram, callout) with tighter internal spacing.'
+  icon_style: 'Real in-app iconography (tab bar icons, toggle switches, avatar rings) inside mockups; teal duotone icons (clipboard, clock, people, magnifier, people, shield) for the Key Features diagram, consistent stroke weight with icons on earlier pages.'
+  chart_treatments: 'No charts -- entirely mockup screens and one relationship-mapping diagram.'
+candidate_block_schemas:
+  - 'Two-column feature-to-outcome mapping diagram connected by dashed lines, with a vertical rotated section label -- exceeds icon-label-list; candidate for a dedicated ''capability map'' block if this recurs.'
+family_hints:
+  - 'Same dark-mode phone-mockup convention and red-arrow pointer-line callout style as p007, confirming a deck-wide UI-annotation convention rather than a one-off.'
+  - 'Working prototype links appear as a recurring evidence device on solution/feature slides (also implied on p007''s ''Uber Level Solution'' framing).'
+quality_flags: []

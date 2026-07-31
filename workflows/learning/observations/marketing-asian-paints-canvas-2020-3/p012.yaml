@@ -1,0 +1,104 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p012
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 12
+slide_archetype: financial-projection
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  secondary_archetype: competitive-landscape
+  rationale: 'PASS-1 CONTENT MISMATCH CORRECTED: the stored pass-1 record described a three-competitor-domain slide (Paints Industry: Nerolac/Berger/Dulux; Craft & Decor: Faber Castell/Itsy Bitsy; DIY Furniture) — that content actually renders on p013, not this page. This page''s actual render is a Product Mix Financials table (Revenue/Profits/Cash Block/Comments per product), a ''Why Now?'' India-vs-China adoption-timing comparison, and a single DIY-Furniture/IKEA competitor-insight block. Financial-projection fits as primary (year-1 revenue/profit/cash-block figures across the whole product mix, source-grounded market-timing rationale); competitive-landscape held as secondary for the IKEA positioning block. Note this page''s nav highlights ''Product Mix'', not ''Marketing Strategy'' like its neighbors p009-p011 — a genuine topic step-back, not a further mismatch (confirmed directly from the render).'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck progress chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits in the deck''s fixed narrative flow and highlights the current section.'
+    expected_content_type: '5 fixed chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape) with the current one highlighted'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Chevrons are red arrow-shapes pointing right; the current step here is ''Product Mix'' (recolored gold/yellow) rather than ''Marketing Strategy'', unlike the immediately preceding pages.'
+  - section_id: sec-cost-working-tag
+    section_name: 'Cost-working file cross-reference'
+    section_archetype: annex-reference-tag
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-right (below logo)'
+    section_purpose: 'Points to a linked/attached Excel file containing the detailed cost workings behind the financials table.'
+    expected_content_type: 'small green Excel file icon + 2-word caption (''Cost Working'')'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Enclosed in its own small dashed-border box, separate from the main financials table below it.'
+  - section_id: sec-product-mix-financials-table
+    section_name: 'Product mix year-1 financials table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'top (full-width band under the nav)'
+    section_purpose: 'Presents year-1 revenue, profit, and cash-block figures for every product in the proposed mix, plus a one-line build/partnership model per product.'
+    expected_content_type: '5-column table (Product / Revenue (Yr.1) / Profits (Yr.1) / Cash Block / Comments), 9 product rows with alternating yellow/lavender row shading'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Header row is solid gold/yellow with bold black text; a red vertical rotated ''PRODUCT MIX FINANCIALS'' tab labels the whole table along the left edge.'
+      - 'Comments column uses a narrower merged/shared cell for rows that share the same development model (e.g. two consecutive ''In-house development'' rows).'
+      - 'One row (Decor Consulting) has no revenue figure, only a cash-block value, marked with a dash rather than left blank.'
+  - section_id: sec-why-now-comparison
+    section_name: 'India vs. China market-timing comparison'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-left'
+    section_purpose: 'Benchmarks India (2018) against China (2008) on adoption-driving metrics to justify why the DIY push is timed for now, then draws two explicit timing conclusions.'
+    expected_content_type: 'comparison table (GDP growth, internet penetration, smartphone penetration, IT & BPM growth rate rows x India/China columns) + 2 circle-bulleted insight sentences'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A red rotated ''WHY NOW?'' vertical tab labels this section along the left edge, mirroring the ''PRODUCT MIX FINANCIALS'' tab above it.'
+      - 'Table rows alternate gray and light lavender-blue shading; column headers (India (2018), China (2008)) are plain bold black text, not colored fills.'
+      - 'Bullet markers are hollow red circles rather than the filled black bullets used elsewhere in the deck.'
+  - section_id: sec-competitor-insights-diy-furniture
+    section_name: 'DIY furniture competitor insight (IKEA)'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-right'
+    section_purpose: 'Documents IKEA as the named DIY-furniture competitor with sourced lifestyle-content examples and derives its positioning strategy for the product-mix furniture line.'
+    expected_content_type: 'gold heading bar (''DIY Furniture'') + bold red ''Key Competitors: IKEA'' line + 3 captioned lifestyle photos + bulleted positioning insights + closing hashtag'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A red rotated ''COMPETITOR INSIGHTS'' vertical tab labels this section along its left edge, the same label/style used again on p013 for a different competitor set.'
+      - 'Only 2 of the 3 photos carry a visible italic caption underneath; the third (rightmost) has none.'
+      - 'Closing line ends in a blue hashtag (''#AsianMakeovers''), matching the deck''s convention of ending insight blocks with a campaign tag.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band: chevron nav (highlighting ''Product Mix'') + logo + small dashed-border ''Cost Working'' Excel cross-reference tag. Upper half: full-width 5-column Product Mix Financials table, red ''PRODUCT MIX FINANCIALS'' rotated tab on the far left. Lower half split by a dashed red vertical rule into two red-labeled zones: left ''WHY NOW?'' (India-vs-China comparison table + 2 insight bullets), right ''COMPETITOR INSIGHTS'' (DIY Furniture/IKEA heading + 3 captioned photos + bulleted insights + hashtag).'
+  reading_flow: 'Nav -> financials table (top, row by row) -> down-left to Why Now comparison -> across the dashed rule to the Competitor Insights column.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'red (approx #C0202D) — nav chevrons, rotated sidebar tabs, ''Key Competitors'' text'
+    - 'gold/yellow (approx #FCE9A8 fill, #F2B705 nav highlight) — financials-table header row, DIY Furniture heading bar'
+    - 'lavender/light-blue-gray (approx #DCDCEC) — alternating financials-table and comparison-table row bands'
+    - 'gray (approx #D9D9D9) — alternating comparison-table row band'
+    - 'blue (approx #1F4FCC) — hashtag text, ''Penetration into furniture'' sub-heading'
+    - 'green — small Excel file glyph'
+  font_tendencies: 'Sans-serif throughout; bold black table headers on gold fill; regular body text in table cells; bold red for ''Key Competitors'' lines and the DIY Furniture heading; underlined blue sub-heading (''Penetration into furniture:'').'
+  spacing_rhythm: 'Financials table is dense and edge-to-edge with minimal row padding; lower half is evenly split into two columns by a dashed vertical rule, each carrying its own rotated left-edge tab creating a consistent hard left margin.'
+  icon_style: 'One small flat Excel document glyph (green); no other icons on this slide.'
+  chart_treatment: 'Two data tables (financials; India-vs-China metrics) — no plotted charts with axes.'
+candidate_block_schemas:
+  - 'financial data-row: product name + revenue/profit/cash-block figures + shared/merged development-model comment cell, alternating row-band colors, repeated per product'
+  - 'two-column macro-comparison table: metric-label rows x named-market columns, used to justify strategic timing'
+  - 'competitor-segment evidence block: gold heading bar + bold red ''Key Competitors'' line + captioned photo row + bulleted positioning insights + closing hashtag (recurs on p013 with a different competitor set)'
+  - 'small dashed-border file cross-reference tag: icon + short caption, pointing to a backup/working file'
+family_hints:
+  - 'Same red/gold/white palette and rotated vertical red sidebar-tab convention as p009 and p013, confirming deck-wide family lock even though this page''s nav highlights a different section.'
+  - 'Alternating light row-band shading (yellow/lavender here; peach/blue on p011, green on p010) is a recurring convention for dense tabular data across this deck, varying only the accent hue per topic.'
+  - 'The ''competitor-segment evidence block'' pattern here (DIY Furniture/IKEA) is structurally identical to the two segment blocks on p013 (Paints Industry, Craft & Decor), strongly suggesting one reusable family block.'
+quality_flags:
+  - pass1-content-mismatch-corrected

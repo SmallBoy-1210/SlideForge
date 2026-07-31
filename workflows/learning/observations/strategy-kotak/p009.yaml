@@ -1,0 +1,94 @@
+observation_id: obs.strategy-kotak.p009
+source_id: src.strategy-kotak
+page: 9
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Reclassified from pass-1''s solution-overview (0.85). Verified against render: the slide''s entire body is four full, real, interactive-looking app screens in sequence — a DigiLife homepage with login/menu chrome, a personal-details intake form, a product-selection + payment + testimonials screen, and an agent-facing dashboard with a live-looking chart and tables. Per the canonical 2026-07-26 ui-wireframe ruling this is not domain-restricted and requires only real device/screen frames or annotated screens, which this clearly has (menus, buttons, form fields, a working-looking dashboard) — a screen-by-screen prototype walkthrough, not a concept-level pitch that merely includes a mockup. Kept solution-overview as secondary because the title and position (first appearance of the named DigiLife product) still carry a big-idea introduction function alongside the UI walkthrough.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'UX claim line'
+    section_archetype: key-message-banner
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band'
+    section_purpose: 'States the customer-experience benefit the DigiLife interface delivers.'
+    expected_content_type: 'one claim sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-screen-home-login
+    section_name: 'Homepage + login screen'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'r1c1 (top-left quadrant)'
+    section_purpose: 'Shows the DigiLife Insurance landing page with nav menu, hero illustration, and login/sign-up/agent-login options.'
+    expected_content_type: 'full web-page screen: nav bar, hero image, login button cluster, footer disclaimers'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Zoomed/expanded as its own full slide later at p014 — confirms this is the first step of a screen-flow sequence continued across subsequent pages.'
+  - section_id: sec-screen-profile-form
+    section_name: 'Personal-details intake screen'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'r1c2 (top-right quadrant)'
+    section_purpose: 'Shows the ''Let us know you a little better'' onboarding form (gender, tobacco use, occupation, education, cover amount, premium term).'
+    expected_content_type: 'full form screen: avatar illustration, radio-style option table, cover/term selectors'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Zoomed/expanded as its own full slide later at p015.'
+  - section_id: sec-screen-product-payment
+    section_name: 'Product selection + payment screen'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'r2c1 (bottom-left quadrant)'
+    section_purpose: 'Shows the Term Life/ULIP1/ULIP2 product comparison cards, payment portal, key benefits, and customer testimonials.'
+    expected_content_type: 'full commerce screen: product cards, card-payment form, QR pay code, testimonial cards'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Zoomed/expanded as its own full slide later at p016, which additionally reveals an annotated ''Money Back'' tooltip popup not visible at this thumbnail scale.'
+  - section_id: sec-screen-agent-dashboard
+    section_name: 'Agent-facing dashboard screen'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'r2c2 (bottom-right quadrant)'
+    section_purpose: 'Shows the agent portal: policy renewals due, commission generated, a PQS trend chart, and CSAT/NPS-style score table.'
+    expected_content_type: 'full dashboard screen: greeting header, list table, stat callouts, embedded line chart, score table'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    section_specific_rules:
+      - 'Zoomed/expanded as its own full slide later at p017 (titled ''Agent facing portal'').'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: '2x2 grid of full-screen product mockups, one per quadrant, beneath a single top-band claim line'
+  reading_flow: 'top claim -> top-left home/login -> top-right profile form -> bottom-left product/payment -> bottom-right agent dashboard'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#7B2D8E (purple — DigiLife brand UI chrome, buttons)'
+    - '#1B3A6B (navy — deck-level claim text)'
+    - '#FFFFFF (screen backgrounds)'
+    - '#000000 (nav-bar text/icons)'
+  fonts: 'in-app sans-serif UI type (distinct, lighter-weight from the deck''s navy-bold analysis-slide headers) — signals these are meant to read as real product screens, not slide graphics.'
+  spacing_rhythm: 'each screen keeps its own native app spacing/margins rather than the deck''s poster-style tight packing — a clear visual register shift.'
+  icon_style: 'in-app iconography (hamburger menu, shield-lock illustration, dropdown carets) plus flat illustrated hero art (family on a couch under an umbrella).'
+  chart_treatments: 'embedded purple line chart (PQS Trend) inside the dashboard screen'
+candidate_block_schemas: []
+family_hints:
+  - 'Distinct ''product UI'' register (purple brand chrome, native app typography/spacing) sharply differentiated from the navy/red process-diagram and poster-style analysis families used on every other page of this deck — strong candidate for its own design family at synthesis.'
+quality_flags:
+  - dense
+  - reclassified-from-pass1

@@ -1,0 +1,81 @@
+observation_id: obs.strategy-renew-relead-8-0.p021
+source_id: src.strategy-renew-relead-8-0
+page: 21
+slide_archetype: diagnosis
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1''s primary archetype (diagnosis: numbered root-cause
+    challenges to current strategy, left zone) but corrects the rationale for the
+    right zone. That panel is not deck-authored "greenfield opportunity context" -
+    it is a third-party infographic carrying another organization''s logo
+    ("SRIRAM''s IAS", an exam-coaching brand) about India''s National Green
+    Hydrogen Mission, pasted in wholesale as external policy-context evidence. Its
+    branding and colors are not this deck''s design signal, analogous to how a
+    distributor watermark is excluded from palette tokens (see CLAUDE.md).'
+coarse_sections: []
+sections:
+  - section_id: sec-header-chip
+    section_name: 'Current State - Adani label'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-left
+    section_purpose: 'Labels the left zone as an assessment of the current competitive state.'
+    expected_content_type: 'short label on a solid-fill chip'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dark-green chip matches the deck''s own section-header-chip convention, confirming the left zone is deck-authored (unlike the right zone).'
+  - section_id: sec-challenges-list
+    section_purpose: 'Diagnoses three root-cause challenges to the current strategy, each with supporting mini-evidence.'
+    section_name: 'Key challenges to current strategy'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: left-half
+    expected_content_type: '3 numbered rows (icon badge + bold label + supporting mini-diagram/figures)'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Row 1 (Intensifying Competition) evidences via 3 competitor logos (RWE/Vattenfall/Iberdrola) each with an installed-offshore-capacity GW figure on a bracket axis.'
+      - 'Row 2 (Regulatory Barriers) uses a plain icon-label-list pair (coins icon + "Monetization of Auctions"; hourglass icon + "Bureaucratic Delays").'
+      - 'Row 3 (Supply Chain Constraints) uses a 4-directional radial diagram: a central "Suppliers" oval with outward arrows to Scaling issues / Raw Material Costs / Decarbonization pressure / Bottlenecks. blk.flywheel-diagram.001 was considered and rejected - arrows radiate outward from a static hub rather than curving in a closed rotational cycle, and the four items are independent stress factors, not sequential self-reinforcing stages. blk.issue-tree.001 was also considered and rejected - connectors are straight radiating spokes, not the root-top/elbow-connector/branches-below hierarchy the issue-tree block specifies.'
+  - section_id: sec-hydrogen-mission-infographic
+    section_name: 'Green Hydrogen Mission infographic'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: right-half
+    section_purpose: 'Supplies external policy/market-tailwind context (India''s National Green Hydrogen Mission) as supporting evidence for the strategic opportunity.'
+    expected_content_type: 'full-height pasted infographic: title banner, 4 labeled callout boxes, product photography of hydrogen storage tanks and solar/wind hardware'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Carries a visible third-party brand mark ("SRIRAM''s IAS - Serving The Nation Since 1985") at its top - this is a foreign publisher''s infographic, not deck design; its navy/red logo box and green ribbon-banner style must not be read as this deck''s own chrome or added to shared color tokens.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left half: green header chip, bold sub-heading, 3 numbered challenge rows each with its own evidence treatment. right half: full-height third-party policy infographic with its own internal heading/banner/callout structure.'
+  reading_flow: 'left half top-to-bottom through the numbered list; right half is a self-contained inset read independently'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E36', name: 'dark green (deck header chip, left zone only)', approx: true }
+    - { hex: '#1F3B6E', name: 'navy (numbered badges, left zone)', approx: true }
+    - { hex: '#4A90D9', name: 'blue circle numerals (left zone)', approx: true }
+    - { hex: '#000000', name: 'plain black body text (left zone)', approx: true }
+  font_tendencies: 'left zone: deck-consistent bold sans-serif headers + plain body text. right zone: foreign infographic''s own typography (condensed bold ribbon-banner headings), not comparable to deck tokens'
+  spacing_rhythm: 'left zone: clean 3-row stack with consistent left-margin numbering; right zone: dense infographic-native stacking, not part of this deck''s spacing system'
+  icon_style: 'left zone: flat monochrome-navy icons (coins, hourglass) plus 3 real competitor logos; right zone: foreign infographic''s own 3D-rendered hydrogen-tank illustrations'
+  chart_treatments: 'one bracket-axis figure comparison (GW capacities); no native charts otherwise'
+candidate_block_schemas:
+  - '4-directional radial stress diagram (central hub + outward arrows to independent factors) - distinct from both flywheel-diagram (cyclical) and issue-tree (hierarchical); not yet a named block'
+family_hints:
+  - 'left zone restores full deck chrome (green chip, consistent with p013/p014/p020); right zone is an unmodified external infographic - the clearest example yet that this deck''s appendix mixes native and pasted-in content page-by-page rather than uniformly'
+quality_flags:
+  - 'third-party-brand-artifact-not-design-signal: right-zone infographic carries the SRIRAM''s IAS logo; excluded from palette/token evidence'

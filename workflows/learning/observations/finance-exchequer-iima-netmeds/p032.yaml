@@ -1,0 +1,77 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p032
+source_id: src.finance-exchequer-iima-netmeds
+page: 32
+slide_archetype: diagnosis
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  rationale: 'Agrees with pass-1''s diagnosis classification (horizontal Porter value-chain analysis of inputs and value-add stages). Splits pass-1''s single framework-diagram-zone into its two structurally distinct bands (support-activity bands vs. primary-activity columns) plus the margin-arrow annotation, since each is visually and functionally separable.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: framework-diagram-zone'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting Company overview.'
+    expected_content_type: '7 chevron-shaped section labels with one highlighted, progress bar, corner logo'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (Value Chain Analysis).'
+    expected_content_type: 'title-case headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-support-activities
+    section_name: 'Support-activity bands'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: upper-middle-band
+    section_purpose: 'Enumerate the support/infrastructure inputs (procurement, technology, HR, infrastructure) underpinning the company''s value chain, as part of an as-is business-structure analysis.'
+    expected_content_type: '4 stacked horizontal bands, each a bold label plus 2-3 bullet sub-points, shaded light-to-dark cyan'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-primary-activities
+    section_name: 'Primary-activity columns'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-band
+    section_purpose: 'Sequence the primary value-chain activities (Inbound Logistics, Operations, Outbound Logistics, Marketing, Service) that combine to generate margin.'
+    expected_content_type: '5 side-by-side vertical columns, each a bold heading plus a bullet list, shaded light-to-dark green left to right'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-margin-arrow
+    section_name: 'Margin output arrow'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: right-edge
+    section_purpose: 'Cap the value chain visually with its ultimate output label (Margin).'
+    expected_content_type: 'large dark-teal chevron/arrow shape with the single word MARGIN in bold white'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs + title banner | upper-middle: 4 stacked horizontal support-activity bands | bottom: 5 vertical primary-activity columns | right edge: large MARGIN arrow spanning both bands'' height'
+  reading_flow: 'Title, then top-to-bottom through the 4 support bands, then left-to-right across the 5 primary-activity columns, terminating at the MARGIN arrow on the right.'
+  density: dense
+token_readings:
+  dominant_colors: 'Light-to-dark cyan gradient (~#D6F5F5 to ~#1FA6A6) for the 4 support bands; light-to-dark green gradient (~#A8D08D to ~#4C7A3D) for the 5 primary-activity columns; dark teal (~#1B5E5A) MARGIN arrow; black body text throughout.'
+  font_tendencies: 'Sans-serif; band/column headers bold black uppercase or title case; bullet text regular weight black, smaller size to fit dense content; MARGIN arrow text bold white uppercase.'
+  spacing_rhythm: 'Compact row heights across the 4 bands to leave room for the 5-column primary-activity block beneath; consistent narrow gutters between the 5 primary columns.'
+  icon_style: 'None — pure text-in-shape framework diagram, no pictorial icons.'
+  chart_treatments: 'Not applicable — this is a classic value-chain framework diagram, not a data chart.'
+candidate_block_schemas:
+  - 'Porter value-chain composite diagram: 4 horizontal support-activity bands (cyan gradient) stacked above 5 vertical primary-activity columns (green gradient), capped by a large dark chevron arrow labeled MARGIN.'
+family_hints:
+  - 'Gradient-shaded stacked bands/columns (cyan-to-green) are unique to this slide in the batch, marking a distinct "canonical consulting framework" family style versus the deck''s custom brand-colored diagrams (e.g. p025, p036).'

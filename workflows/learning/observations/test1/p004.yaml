@@ -1,0 +1,108 @@
+observation_id: obs.test1.p004
+source_id: src.test1
+page: 4
+slide_archetype: process
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: diagnosis
+  rationale: >
+    Confirmed on render, and clearer than the text-only pass-1 read. Three numbered
+    infrastructure layers (Power source, Transmission grid, EVSE) are connected by a
+    vertical arrow spine on the left, each mapping stakeholders and challenges to named
+    solutions - explicit sequential input-to-output logic, the core process signal. A
+    second flow beneath ("Communication protocols: Bridge to smart charging") chains
+    protocols -> network relationships -> a consumer app/dashboard -> 6 numbered services
+    enabled, reinforcing the mechanism-explanation purpose. diagnosis stays secondary
+    because the "Key challenges" column is a prominent, explicitly diagnostic component of
+    every row.
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section navigation strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: Show where this slide sits in the deck's 5-part narrative arc
+    expected_content_type: 5 short section-name labels in chevron segments, current one highlighted
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "'Infrastructure Analysis' tab is highlighted"
+  - section_id: sec-key-message
+    section_name: Key message headline
+    section_archetype: key-message-banner
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: State the slide's single takeaway - communication protocols address infrastructure bottlenecks
+    expected_content_type: two-line bold claim sentence
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stakeholder-layers
+    section_name: Infrastructure layer + stakeholder column
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: "left-third (upper two-thirds, 3 stacked rows under 'Design element' / 'Stakeholders' headers)"
+    section_purpose: Identify the 3 infrastructure layers and who owns each
+    expected_content_type: numbered circle icon + layer name, paired with a bordered stakeholder box, per row
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "A vertical arrow spine on the far left visually links the 3 numbered layers top-to-bottom, signalling sequence (power source -> transmission -> point of use)"
+  - section_id: sec-challenge-solution-pairs
+    section_name: Key challenges / solutions matrix
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: process
+    relative_position: "right two-thirds (upper two-thirds, 3 stacked rows aligned to sec-stakeholder-layers, under 'Key challenges' / 'Solutions' headers)"
+    section_purpose: Pair each layer's key challenge with its named solution(s)
+    expected_content_type: short challenge phrase(s) opposite 1-2 icon-labeled solution groups, per row
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Solutions column often splits into two named sub-solutions per row (e.g. 'Active load management' + 'Passive load management'), each with its own icon+label pair"
+  - section_id: sec-protocol-service-flow
+    section_name: Communication-protocol-to-services flow
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: "bottom-strip (full-width, dashed-border band)"
+    section_purpose: Show how 3 named protocols bridge infrastructure to consumer-facing services
+    expected_content_type: 3 protocol name-bars -> relationship icon -> central app/dashboard box -> arrow -> 6 numbered service tiles (2x3 grid)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Whole band is set off with a dashed purple border, distinguishing it from the solid-bordered matrix above"
+      - "6 numbered service tiles (dynamic tariffs, network interoperability, online billing, scheduling, availability mapping, BI reports) form an internal repeated-fixed sub-grid"
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: |
+    top-band: nav strip + key-message headline
+    upper two-thirds, 4-col matrix (column headers Design element | Stakeholders | Key challenges | Solutions): 3 numbered rows (Power source, Transmission grid, EVSE) linked by a vertical arrow spine on the far left
+    bottom band (dashed border, full-width): "Communication protocols" flow - 3 protocol bars -> relationship icons -> Consumer App/Dashboard box -> "Services enabled" arrow -> 6 numbered service tiles (2x3 grid)
+  reading_flow: "nav -> headline -> top-to-bottom down the numbered arrow spine through the 3 stakeholder/challenge/solution rows -> down into the bottom protocol-to-services flow, left-to-right"
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: "#6B2FA0", name: "deep purple", usage: "nav strip, column header bar, numbered-circle badges, protocol bars" }
+    - { hex: "#DCE3F0", name: "pale blue-lavender", usage: "matrix row shading" }
+    - { hex: "#231F20", name: "near-black charcoal", usage: "headline and body text, line icons" }
+  typography:
+    family: sans-serif (same corporate sans as prior pages)
+    weight_contrast: "moderate - bold purple column-header bar and solution sub-headings (e.g. 'Active load management') vs. regular-weight challenge/stakeholder text"
+  spacing_rhythm: "rigid 4-column table grid for the matrix; the bottom protocol-flow band breaks the grid with a freer left-to-right diagram layout inside a dashed container"
+  icon_style: "thin monochrome black line-icons throughout (power plant, pylon, charger, solar panel, battery, plug types, wifi/chip, cloud) - single consistent stroke weight, no color fills"
+  chart_treatments: "none - this page is table/diagram-led, no charts"
+candidate_block_schemas:
+  - "numbered-layer row: purple-ringed numbered circle + icon + label, anchoring one row of a stacked matrix, linked to adjacent rows by a vertical arrow spine"
+  - "challenge-solution pair block: challenge text opposite one or more icon+label solution groups within the same row"
+  - "protocol-to-service flow: named protocol bars feeding a relationship icon into a central hub box, then an arrow into a numbered tile grid"
+  - "numbered service tile: small numbered circle + short label, repeats in a 2xN grid"
+family_hints:
+  - "corporate purple/violet palette consistent with p1-p3"
+  - "purple-ringed numbered-circle badge reused across the deck for sequential items (layers here, demand drivers on p1)"
+  - "dashed border as a recurring container device for a distinct sub-flow within a slide"
+  - "5-tab chevron deck-navigation strip present, consistent with prior pages"
+quality_flags: []

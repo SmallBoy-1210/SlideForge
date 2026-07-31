@@ -1,0 +1,114 @@
+observation_id: obs.marketing-asian-paints-canvas-2018.p002
+source_id: src.marketing-asian-paints-canvas-2018
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: problem-framing
+  rationale: 'Reclassified from problem-framing/customer-persona (pass-1) to diagnosis/problem-framing. On the render, the right two-thirds of the slide is a competitive digital-analysis table benchmarking BeautifulHomes against Houzz and Livspace across traffic, engagement, and social metrics, with a dedicated ''Interpretation'' column drawing tactical conclusions per metric group -- this is driver-analysis, matching diagnosis''s signals (evidence-block + framework-diagram-zone) more precisely than problem-framing''s ''situational data without diagnosis.'' The left side''s three age-segment write-ups (Social Bees / Professional Pros / Matured Enthusiasts) are prose paragraphs inside a bordered evidence box, not persona cards with photos/avatars, so customer-persona does not fit as a secondary the way pass-1 proposed; problem-framing is kept as secondary because the slide title still functions as a problem restatement (''Beautiful Homes requires brand building efforts'').'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck Section Navigation Strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Show where this slide sits within the deck''s 5-part flow'
+    expected_content_type: '5 chevron-shaped labels in sequence, current section highlighted'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '''Market Insights'' (this slide''s section) renders as a white chevron with bold dark text; the remaining 4 sections render as solid dark-navy chevrons with white text'
+      - 'Chevron arrowheads point rightward, encoding forward progress through the deck'
+  - section_id: sec-key-message
+    section_name: 'Key Message Banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top, below nav strip'
+    section_purpose: 'State the slide''s single takeaway that brand building is needed across consumer segments'
+    expected_content_type: 'One bold black sentence, left-aligned, no container'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain text on white background (no accent-color banner fill), distinguishing it from more emphasized key-message treatments elsewhere in the deck'
+  - section_id: sec-customer-insight
+    section_name: 'Customer Insight Box'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half, upper'
+    section_purpose: 'Provide primary-research segmentation evidence backing the need for targeted brand building'
+    expected_content_type: 'Dark header bar (''CUSTOMER INSIGHT'') + one paragraph per age-based segment (18-25, 25-40, 40+), bolded phrases within body text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Header states the research base (''Primary research of 63 participants'')'
+      - 'Segments are prose paragraphs with a bolded segment nickname, not discrete persona cards'
+  - section_id: sec-positioning-matrix
+    section_name: 'Browsing vs Buying Segment Matrix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-half, lower'
+    section_purpose: 'Map the identified segments by browsing vs. buying propensity to show where brand-building effort is most needed'
+    expected_content_type: '2x2 grid with quadrant labels (Information Seeker / Online Enthusiasts / Traditionalists / Creatures of Need) and one sized bubble per quadrant'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bubble size encodes relative segment size per the ''Size of users'' legend at bottom-left'
+      - 'Axis labels: vertical = Browsing (Low/High), horizontal = Buying (Low/High)'
+  - section_id: sec-digital-analysis
+    section_name: 'Competitive Digital Analysis Table'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: right-half
+    section_purpose: 'Benchmark BeautifulHomes'' digital performance against Houzz and Livspace to justify the brand-building claim with quantified gaps'
+    expected_content_type: 'Multi-row KPI comparison table (Traffic, Time Spent, Bounce Rate, Pages/visit, Likes, PTAT, Followers, Engagement/Post) across 3 competitor columns, plus a per-metric-group Interpretation column'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A red dashed rectangle overlay spans the BH column across the web-metric rows, functioning as an inline emphasis/annotation rather than a separate section'
+      - 'Each metric group (web, social/Facebook, Instagram) is tagged with a small circular icon at the row-group''s left edge'
+      - 'Row shading alternates light blue / white for readability'
+  - section_id: sec-source-footnote
+    section_name: 'Source Footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-right
+    section_purpose: 'Cite the data sources for the digital-analysis table'
+    expected_content_type: '''Source:'' label followed by hyperlink-styled site names'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Small italic/underlined orange-colored link text (www.semrush.com; social Insider)'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 5-chevron nav strip | below-nav: key-message sentence | left-half: customer-insight box (upper) + 2x2 positioning matrix (lower) | right-half: digital-analysis KPI table with red-dashed emphasis, source footnote at bottom'
+  reading_flow: 'Nav strip -> key message -> left column top-to-bottom (segmentation evidence, then positioning matrix) in parallel with the right-side competitive table, ending at the bottom-right source line'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B4B66 (dark navy header bars and nav chevrons)'
+    - '#BFDCEE (light-blue table row banding)'
+    - '#FFFFFF (background/base)'
+    - '#FF0000 (red dashed emphasis rectangle)'
+    - '#F2A900 / teal / mint bubble fills in the positioning matrix (gold, dark teal, pale blue, mint-green)'
+  font_tendency: 'Sans-serif throughout; bold for headers and key phrases, regular weight for body/table text'
+  weight_contrast: 'Moderate — bold section headers and bolded key phrases within otherwise regular body text'
+  spacing_rhythm: 'Boxed panels with a solid dark header bar and padded white body, consistent across both left and right zones'
+  icon_style: 'Small flat circular line-icons (globe, share/like hand, camera) marking KPI row-groups in the digital-analysis table'
+  chart_treatments: 'No charts; data presented as a structured comparison table and a bubble-plot-style 2x2 framework diagram'
+candidate_block_schemas:
+  - 'navy-header-white-body panel: solid dark header bar with panel title, white content area below — reused for both the customer-insight box and, structurally, the digital-analysis table'
+  - 'chevron progress strip: 5 arrow-shaped labels in sequence, active one inverted to white fill/dark text'
+  - 'sized-bubble 2x2 quadrant: axis-labeled grid with variable-diameter circles per quadrant plus a size legend'
+family_hints:
+  - 'Consulting-blue palette (dark navy + light-blue tints + white) with red used only for tactical emphasis/annotation'
+  - 'Chevron deck-navigation motif appears identically across body slides'
+  - 'Flat circular line-icons used as row/category markers rather than decorative illustration'
+quality_flags:
+  - 'reclassified-from-problem-framing-customer-persona'

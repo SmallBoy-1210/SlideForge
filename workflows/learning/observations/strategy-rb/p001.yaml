@@ -1,0 +1,85 @@
+observation_id: 'obs.strategy-rb.p001'
+source_id: 'src.strategy-rb'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.93
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: textbook deck opener. Central circular badge names the competition (''GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose''), magenta banners give team name (''Lucknow Nawabs''), three member names, and institution (''IIM Lucknow''); Reckitt sponsor logo top-right. Decorative lightbulb hero graphic, no argument/body content. Confidence trimmed slightly from pass-1''s 0.95 only because the ''title'' vs event-badge text is a graphic circle rather than a conventional headline — still unambiguous.'
+sections:
+  - section_id: 'sec-event-badge'
+    section_name: 'Competition name badge'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center'
+    section_purpose: 'States the competition/case name and theme that frames the whole deck.'
+    expected_content_type: 'short kicker (competition name) + subtitle line (theme), set inside a circular badge graphic'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Badge is a large white circle overlapping two accent-color circles (magenta, gold) rather than a text banner — the display-title anatomy of blk.split-band-bookend.001 is satisfied by the circle graphic, not a rectangular banner.'
+  - section_id: 'sec-team-credits'
+    section_name: 'Team name, members and institution banners'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-strip (full-width, scattered: team name top-center, 3 member bars center-right, institution bottom-left)'
+    section_purpose: 'Identifies the presenting team, its individual members, and their institution for the competition record.'
+    expected_content_type: 'plain-text name labels, one per magenta bar (team name, 3 members, institution) — no photos/portraits'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Count of member-name bars flexes with team size (3 shown here); institution and team-name bars are always present regardless of member count.'
+      - 'All bars share identical magenta fill + white bold serif text — a single repeated component, not distinct treatments per name.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Brands the slide with the competition sponsor (Reckitt).'
+    expected_content_type: 'single sponsor wordmark/logo image'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Only one logo image present (Reckitt) — no paired institution logo image, so blk.dual-logo-header.001 (which requires an institution+sponsor pair of logo images) is rejected; ''IIM Lucknow'' appears only as a text banner in sec-team-credits, not a logo mark.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Lightbulb wireframe illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-third'
+    section_purpose: 'Sets an innovation/idea tone for the deck; purely decorative, carries no data or label.'
+    expected_content_type: 'large low-poly wireframe illustration (lightbulb) with scattered triangle/dot accents'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Three small line-art accent icons (mindset/profile head, coin-with-plant growth icon, dashed-circle lightbulb icon) scattered near the badge/circle cluster are decorative-only and attach to this section rather than forming their own zone, per taxonomy rule on decorative elements.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: sponsor logo | top-center: team-name banner | center-right: circular competition badge (overlapping magenta/gold accent circles) | left-third: lightbulb hero illustration | center-bottom-right: 3 stacked member-name bars + small line icons | bottom-left: institution banner'
+  reading_flow: 'Eye lands on the high-contrast magenta/white circular badge first (competition name), then reads the team-name banner directly above it, drifts down-right through the member-name bars, and finally to the institution banner bottom-left and sponsor logo top-right corner.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta/pink (brand accent, banners + badge)' }
+    - { hex: '#D9DEE3', name: 'light blue-grey background' }
+    - { hex: '#2E3B4A', name: 'dark navy (subtitle chip fill)' }
+    - { hex: '#FFC72C', name: 'gold accent circle' }
+    - { hex: '#5B3A78', name: 'purple wireframe swirl accent' }
+  font_tendencies: 'Serif bold for all name/label banners (team name, members, institution) in white-on-magenta; the badge headline (''GLOBAL CHALLENGE 2022'') is bold condensed sans-serif in magenta on white; subtitle (''Entrepreneurs with Purpose'') is regular sans-serif white-on-navy. Strong weight contrast between display badge text and body banners.'
+  spacing_rhythm: 'Banners are irregularly scattered rather than gridded — asymmetric, collage-like composition typical of a bespoke title slide rather than a repeated template grid.'
+  icon_style: 'Thin single-color line-art icons (mindset profile, coin-with-plant, dashed-circle lightbulb), no fill, decorative accents near the hero graphic and badge.'
+  chart_treatments: 'None — no data visualization on this slide.'
+candidate_block_schemas:
+  - 'Circular overlapping-color-field competition badge (white disc + magenta disc + gold disc, bold wordmark inside) as the display-title device — distinct from a rectangular banner; not yet a named block.'
+family_hints:
+  - 'Magenta/pink + gold + navy accent palette with light blue-grey base — likely a sponsor (Reckitt) brand palette rather than a generic consulting-deck palette.'
+  - 'Serif banner typography paired with bold sans display badge text is a mixed-type-family signal worth tracking for family clustering.'
+  - 'Scattered/collage banner placement (vs. gridded/aligned) is a distinct family trait from more structured title templates seen elsewhere in the corpus.'
+quality_flags: []

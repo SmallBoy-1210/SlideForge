@@ -1,0 +1,122 @@
+observation_id: obs.finance-idfc-fame-2024.p005
+source_id: src.finance-idfc-fame-2024
+page: 5
+slide_archetype: process
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Continues Big Idea 1 with three payment methods (FAStag PIN offline, Bank App, IDFC Hub) showing detailed mechanisms and market expansion strategy. Flow-oriented with step sequences.'
+sections:
+  - section_id: sec-header
+    section_name: 'Page header'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band'
+    section_purpose: 'Signal this page continues Big Idea 1 with methods 3 and 4'
+    expected_content_type: 'FASTag logo + bold maroon title ("(Contd.)") + FAME logo'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-method3-flow
+    section_name: 'Method 3: FASTag pin (offline) mechanism'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'left-column (top)'
+    section_purpose: 'Walk through the two-step PIN verification path including its decline/confirm branches'
+    expected_content_type: 'vertical flowchart of process steps with two parallel decline/confirm branch pairs'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-how-why-boxes
+    section_name: 'How this helps and why it is necessary'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: process
+    relative_position: 'center-column (top)'
+    section_purpose: 'Justify the value and necessity of the PIN-based method'
+    expected_content_type: 'two dashed-border boxes, each a bulleted list under a red header'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-idfc-hub-diagram
+    section_name: 'IDFC FASTag Hub connectivity diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'right-column (top)'
+    section_purpose: 'Show the hub as the central switch connecting all payment channels and endpoints'
+    expected_content_type: 'hub-and-spoke diagram: central cloud/hub icon connected to WhatsApp, bank, UPI, FASTag, EV, and parking icons'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-hub-explainer
+    section_name: 'Hub role explainer'
+    section_archetype: insight-card
+    parent_slide_archetype: process
+    relative_position: 'right-column (mid)'
+    section_purpose: 'Summarize the hub''s function as switch, data store, and extensibility point'
+    expected_content_type: 'single lavender-filled bordered box with a 3-item bold bulleted list'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-method4-flow
+    section_name: 'Method 4: FASTag payment through IDFC Bank app'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'bottom-left'
+    section_purpose: 'Lay out the 4-step in-app payment sequence and confirm its outcome'
+    expected_content_type: '4-cell horizontal step row (scan / receive-verify / push-notify / confirm) followed by a 2-column "Payment successful" bulleted benefits list; small phone-screenshot thumbnail alongside'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-market-expansion
+    section_name: 'Market expansion strategy'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: process
+    relative_position: 'bottom-right'
+    section_purpose: 'Connect the payment methods back to the broader go-to-market/partnership opportunity'
+    expected_content_type: 'short paragraph blocks at varying indents describing partnership and expansion levers'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-footer
+    section_name: 'Team/institution footer'
+    section_archetype: team-attribution
+    parent_slide_archetype: process
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck branding footer'
+    expected_content_type: 'maroon bar with team name (left) and institution (right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: FASTag logo, title "BIG IDEA 1 (Contd.): ...", FAME logo
+    left-column: Method 3 (FASTag pin) vertical flowchart
+    center-column (upper): "How does this help?" / "Why is it necessary?" dashed boxes
+    right-column (upper): IDFC FASTag Hub diagram + purple hub-explainer box
+    bottom-left: Method 4 (bank app) step row + payment-successful bullets + small phone thumbnail
+    bottom-right: Market expansion strategy paragraphs
+    bottom-strip: team/institution footer bar
+  reading_flow: 'title -> left flowchart (Method 3) in parallel with center rationale boxes and right hub diagram -> down to Method 4 step row and market expansion text'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#8C1D2B', name: 'deep maroon-red', usage: 'header bars, method step boxes, flow arrows' }
+    - { hex: '#E9D7F5', name: 'light lavender', usage: 'hub-explainer box fill' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'page background' }
+    - { hex: '#1A1A1A', name: 'near-black', usage: 'flowchart body text' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'bold red sub-headers ("How does this help?", "Why is it necessary?") vs. regular bulleted body text; hub-explainer text is bold throughout for emphasis'
+    notes: 'flowchart step text is centered and unboxed, relying on arrows alone to show sequence, distinct from the boxed steps used in Method 4'
+  spacing_rhythm: 'four roughly equal quadrants divided by thin dashed maroon rules; bottom row is busier (step boxes + two bullet columns) than the top row'
+  icon_style: 'simple flat line icons for hub-and-spoke connections (WhatsApp, UPI, car, FASTag, parking); no icons within the flowchart or rationale boxes'
+  chart_treatments: 'none - this page is flow/diagram-led rather than chart-led'
+candidate_block_schemas:
+  - 'hub-and-spoke diagram: central hub icon with labeled lines radiating to 5-6 endpoint icons'
+  - 'colored insight box (lavender fill, bold bulleted text, no header bar) for a single consolidated explainer'
+  - 'horizontal step-cell row (pink-tinted cells) feeding into a two-column outcome bullet list, labeled "<Outcome> successful"'
+family_hints:
+  - 'maroon flowchart/arrow styling continues from p003/p004, reinforcing the process-diagram family across Big Idea 1 pages'
+  - 'the pink-tinted step-cell row here echoes the pink-tinted numbered caption blocks on p003, suggesting a shared "light pink accent panel" component'
+  - 'hub-and-spoke diagram style differs from the swimlane sequence diagram on p004, showing the deck uses more than one diagram convention for backend mechanics'

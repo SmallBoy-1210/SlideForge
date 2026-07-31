@@ -1,0 +1,77 @@
+observation_id: obs.marketing-itc-interrobang-2024.p012
+source_id: src.marketing-itc-interrobang-2024
+page: 12
+slide_archetype: section-divider
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Section divider slide clearly labeled ''APPENDICES''. Minimal content, sparse design, signals transition to appendix material. Marks the beginning of backup/detailed material in the deck.'
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26 boundary rule: a bare APPENDIX/ANNEXURE card carries no backup material and is structurally a divider. See docs/slide-archetype-taxonomy.md.'
+  verification_note: 'Sonnet-pass2 verified against render p012.png: bare centered black bold ''APPENDICES'' on white canvas, orange top band with dual logos, dark-orange bottom band with a third logo mark. No backup tables, photos, or dense content present on this page itself (that content begins at p021). Boundary-rule reclassification confirmed correct, no further change.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendices divider title'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: center
+    section_purpose: 'Announce the boundary into the deck''s backup/appendix section; carries no argument or evidence of its own.'
+    expected_content_type: 'single word or short heading (''APPENDICES'')'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Text is a bare noun label, not a claim sentence — do not tag as key-message-banner.'
+      - 'Large bold black sans-serif, centered both axes on an otherwise empty white canvas.'
+      - 'Same master template reused at p022 (''THANK YOU'') with only the title text changed — orange/white/dark-red band structure and logo positions identical, confirming blk.split-band-bookend.001''s one-master-multiple-beats replication rule in this deck too.'
+  - section_id: sec-logo-top
+    section_name: 'Top corner logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: section-divider
+    relative_position: 'top-band'
+    section_purpose: 'Persistent deck chrome branding institution (ITC) and competition (InterroBang) identity.'
+    expected_content_type: 'two logo marks, one per top corner, on a solid orange band'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Positions pixel-stable with other slides in the deck (ITC crest top-left, InterroBang wordmark top-right) — deck chrome, not slide-specific content.'
+  - section_id: sec-logo-bottom
+    section_name: 'Bottom band logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: section-divider
+    relative_position: 'bottom-strip'
+    section_purpose: 'Secondary chrome band closing the divider template, reinforcing competition branding.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Footer-band variant of the dual-logo lockup (compare test4 footer-strip variant) rather than a distinct new block.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (solid orange, dual logos) / center (white, large centered bold black title, vertically mid-canvas) / bottom-strip (dark burnt-orange band, single logo mark bottom-right)'
+  reading_flow: 'top logos (peripheral) -> center title (sole focal point) -> bottom band (peripheral close)'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'top band orange' }
+    - { hex: '#C1421D', name: 'bottom band burnt orange/red' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+    - { hex: '#000000', name: 'title black' }
+  font_tendencies: 'Bold, heavy-weight sans-serif for the display title; no serif anywhere; strong weight contrast vs. no body text present to compare.'
+  spacing_rhythm: 'Extreme whitespace — single centered text block on an otherwise empty canvas; top/bottom chrome bands are the only other content.'
+  icon_style: 'None — only wordmark/crest logos, no pictogram icons.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Orange/white bookend-style divider chrome (thick color bands top+bottom, bold black centered title) — matches blk.split-band-bookend.001''s template role (title/divider/closer beats sharing one master); confirmed here via the identical p022 closer beat.'
+quality_flags:
+  - sparse
+  - appendix-divider-boundary

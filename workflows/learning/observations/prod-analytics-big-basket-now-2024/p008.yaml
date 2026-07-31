@@ -1,0 +1,85 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p008
+source_id: src.prod-analytics-big-basket-now-2024
+page: 8
+slide_archetype: implementation
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: Textbook implementation slide showing Gantt chart with development phases
+    (Jan 2024 - July 2024) and detailed task bars, plus workflow phases below (Brainstorming
+    → Feasibility Check → Development → Internal Testing → QA Intensive Regression
+    Testing → Feedback Incorporation). Phase rows with team member assignments and
+    owner-responsibility labels.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Implementation Plan'
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: 'top-band, centered'
+  section_purpose: 'Names the slide topic; a plain label, not a claim sentence.'
+  expected_content_type: 'short topic headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 recorded this as key-message-banner; the text is a bare topic label ("Implementation Plan"), not a complete-sentence takeaway, so it is re-classified slide-title.'
+  - 'Small bb now logo badge sits top-left corner; decorative, attached to this title zone rather than forming its own section.'
+- section_id: sec-gantt-timeline
+  section_name: 'V1/V2 development Gantt chart'
+  section_archetype: timeline-band
+  parent_slide_archetype: implementation
+  relative_position: 'center-upper, full width'
+  section_purpose: 'Shows the dated schedule of 20 development, testing and rollout activities across V1 and V2 from Jan to Jul 2024.'
+  expected_content_type: 'row labels (activity names) + horizontal colored bars positioned along a shared date axis (7 dated tick marks)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Darker green bars denote V1-track rows; lighter green bars denote the equivalent V2-track rows, visually pairing the two release tracks.'
+- section_id: sec-phase-chevrons
+  section_name: 'Twelve-step workflow chevron flow'
+  section_archetype: phase-row
+  parent_slide_archetype: implementation
+  relative_position: 'center-lower, full width, two stacked rows of 6'
+  section_purpose: 'Names the 12 discrete stages of the delivery workflow (Brainstorming through Production rollout) that the Gantt chart above schedules in time.'
+  expected_content_type: '12 chevron/arrow shapes, 6 per row, each labeled with a stage name'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'An "Improvements" feedback loop arrow connects the end of the first row back to the "Development" chevron, showing an iteration loop.'
+- section_id: sec-owner-captions
+  section_name: 'Per-stage team composition captions'
+  section_archetype: owner-responsibility-box
+  parent_slide_archetype: implementation
+  relative_position: 'directly beneath each chevron'
+  section_purpose: 'States who (team size/role) is responsible for each of the 12 workflow stages.'
+  expected_content_type: 'small caption line per stage, e.g. "6 team members", "2 data analysts / 2 user researchers"'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Tightly coupled to sec-phase-chevrons (one caption per chevron) but rendered as a visually distinct sub-layer in a smaller, lighter typeface.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Title band top; upper ~55% of the body is the Gantt chart (row labels left column, dated bars right ~85% width); lower ~40% is two stacked rows of 6 chevrons each, with a small role/count caption beneath every chevron.'
+  reading_flow: 'Title, then down the Gantt row labels while scanning left-to-right along the date axis for each bar, then down into the chevron-flow rows read left-to-right, each read together with its owner caption underneath.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#6B9B37 darker green (V1 bars/chevrons)'
+  - '#B7D693 lighter green (V2 bars/chevrons)'
+  - '#2F5233 dark-green text'
+  - '#F5F6F1 near-white background'
+  font_tendencies: 'Bold rounded sans for title and chevron labels; small regular sans for date-axis ticks and owner captions.'
+  spacing_rhythm: 'Gantt rows are tightly stacked with equal row height; chevron row has even horizontal spacing between the 6 shapes per row.'
+  icon_style: 'None — this slide is chart/chevron only, no icons.'
+  chart_treatments: 'Gantt bar chart with solid-fill horizontal bars against a shared date axis; two-tone color coding distinguishes the V1 and V2 release tracks.'
+candidate_block_schemas:
+- 'Gantt bar row: label + one or more colored horizontal bars positioned along a shared date axis.'
+- 'Chevron/arrow stage block with a stage name and a small owner/role caption beneath it.'
+family_hints:
+- 'Two-tone bar color (darker green = V1, lighter green = V2) mirrors the deck''s general convention of using a lighter tint of the same green to denote a "later" version/iteration (also seen in the p005 roadmap''s V1/V2 labeling).'
+- 'Chevron flow block matches the customer-journey chevrons on p003 — likely the same underlying block schema reused across process-like and plan-like sections.'
+quality_flags:
+- 'pass1-content-mismatch-corrected'

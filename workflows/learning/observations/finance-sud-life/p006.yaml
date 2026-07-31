@@ -1,0 +1,102 @@
+observation_id: 'obs.finance-sud-life.p006'
+source_id: 'src.finance-sud-life'
+page: 6
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.78
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'ui-wireframe'
+  rationale: 'Primary archetype confirmed on render (no disagreement): the slide''s key message is an architecture/rollout decision ("Integration Strategy: Dual-App Model"), backed by a stakeholder-workstream breakdown (Employees/Partners/Distributors, each with current tools and use cases) and a bottom "Adoption" plan (friction-reduction, incentives, SUD gains) — an implementation framing. Secondary archetype revised from solution-overview to ui-wireframe: the "Three User Logins" row of 4 annotated phone-frame mockups with red leader-line callouts to named UI features is the same wireframe-sequence pattern as p004 and is now better captured by the canonical ui-wireframe archetype (promoted 2026-07-26) than by the more generic solution-overview label pass-1 used before that promotion.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Dual-app integration strategy headline'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band'
+    section_purpose: 'State the architectural decision — two separate apps, one for customers and one for the SUD ecosystem'
+    expected_content_type: 'single-line bold red/navy headline, small SUD Life logo top-right'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-architecture-rationale'
+    section_name: 'Two-app rationale and risk callouts'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-band (full-width)'
+    section_purpose: 'Justify the dual-app decision by naming the two apps and the risks a single container app would carry'
+    expected_content_type: '"You Matter" and "You Matter SUD Ecosystem" labeled boxes plus a "Why 2 Apps" strip of 4 icon + risk-name + short description callouts (data security, compliance, ops, architecture scalability)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-value-prop-statement'
+    section_name: 'Super-app value proposition statement'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-middle band (full-width)'
+    section_purpose: 'Condense the integration strategy''s purpose into one sentence before detailing stakeholder use cases'
+    expected_content_type: 'single-line italic/bold statement inside a dashed rounded border'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-stakeholder-use-cases'
+    section_name: 'Stakeholder use-case columns'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'middle-band (full-width, 3-col)'
+    section_purpose: 'Show what each of the three stakeholder groups needs from the ecosystem app and what tool they currently use instead'
+    expected_content_type: '3 columns (Employees, Partners, Distributors), each with an icon, a bulleted use-case list, and a "Current" sub-box showing today''s fragmented tool logos'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-login-wireframes'
+    section_name: 'Role-based login wireframe sequence'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'lower-middle band (full-width)'
+    section_purpose: 'Demonstrate the role-based-access design decision concretely by showing each login''s actual screen and annotating its key features'
+    expected_content_type: '4 phone-frame mockups (blank unified login + Employee/Partner/Distributor role logins) each with 3-5 red leader-line callouts to bolded feature captions'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'First phone (unified login) has no role-specific callouts — only generic UX notes (role-based access, unified branding, minimal input fields) — establishing shared chrome before the three role variants'
+      - 'Same red leader-line-to-bolded-caption convention as p004''s wireframe row'
+  - section_id: 'sec-adoption-plan'
+    section_name: 'Adoption plan'
+    section_archetype: 'next-step-callout'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-band (full-width, dashed border)'
+    section_purpose: 'Lay out how friction will be reduced and usage incentivized for each stakeholder group post-launch, plus the resulting benefit to SUD'
+    expected_content_type: '3-column list (Reducing Friction, Incentivizing Usage, SUD Gains), each column with role-tagged bullet lines'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: headline | upper-band: two-app boxes + "Why 2 Apps" risk strip | upper-middle band: super-app value-prop statement | middle-band: 3-col stakeholder use-case columns (Employees/Partners/Distributors) with "Current" tool logos | lower-middle band: 4-phone role-based login wireframe row | bottom-band: 3-col adoption plan (Reducing Friction/Incentivizing Usage/SUD Gains)'
+  reading_flow: 'headline -> two-app rationale and risks -> value-prop statement -> stakeholder use-case columns left-to-right -> login wireframes left-to-right -> adoption plan left-to-right'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#C0392B', name: 'dark red', usage: 'headline text, "Why 2 Apps" risk icons' }
+    - { hex: '#1B3A6B', name: 'navy', usage: 'section headers ("Stakeholders", login-role banners), dashed-border accents' }
+    - { hex: '#D9E4F5', name: 'pale blue', usage: 'stakeholder-column and login-row background fills' }
+    - { hex: '#F2C94C', name: 'gold', usage: '"Stakeholders" section-header chip' }
+    - { hex: '#2E86C1', name: 'strong blue', usage: 'leader-line callouts on the phone mockups, "Employee Login/Partners Login/Distributors Login" banner fills' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate — bold red/navy headers vs. regular-weight body bullets, consistent with rest of deck'
+  spacing_rhythm: 'four stacked horizontal bands (rationale, use cases, wireframes, adoption) each internally gridded; more breathing room than p003/p007 but still tightly packed'
+  icon_style: 'flat line icons for risks and stakeholder roles (shield, gear, warning triangle, recycle icon, person silhouettes); phone mockups use realistic in-app UI chrome, same register as p004'
+  chart_treatments: 'none — no charts, all evidence is boxed text/logo panels or phone-screen mockups'
+candidate_block_schemas:
+  - 'risk callout: icon + bold risk name + short description, repeated 4x in a horizontal strip'
+  - 'stakeholder use-case column: icon + bulleted use-case list + "Current" fragmented-tool logo sub-box, repeated 3x'
+  - 'role-login phone mockup: black device frame + role-specific screen UI + blue leader-line callouts to bolded feature captions, repeated 4x (1 generic + 3 role variants)'
+  - 'adoption 3-column plan: role-tagged bullet list under Reducing-Friction / Incentivizing-Usage / SUD-Gains headers'
+family_hints:
+  - 'second deck instance (with p004) of the annotated black-frame phone-mockup-with-leader-line-callout treatment — confirms this as a recurring block across at least 2 slides, not a one-off'
+  - 'gold accent chip ("Stakeholders") echoes the gold "Policy Conversion" phase highlight on p004, suggesting gold is reserved deck-wide for a single emphasized label per slide'
+  - 'dashed-border framing (value-prop statement, adoption plan) continues the deck-wide convention of marking synthesized/forward-looking statements distinctly from raw evidence boxes'
+quality_flags:
+  - 'dense'

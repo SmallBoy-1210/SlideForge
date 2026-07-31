@@ -1,0 +1,95 @@
+observation_id: obs.others-renew.p008
+source_id: src.others-renew
+page: 8
+slide_archetype: implementation
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: 'Verified against render p008.png (nav: Capitalization Plan / EcoManage both active, printed page "7"). This is the content pass-1 originally filed as p007.yaml (one-page-late shift, see p003.yaml note). Key-message-banner frames EcoManage as a natural addition to ReNew''s offerings; body splits into a current-offerings-to-new-addition rationale, a 5-phase execution roadmap with per-phase cost/revenue figures (the primary structural device), and a dense financial-analysis block (pricing assumptions + a 2-way sensitivity table + value-created summary). Phases dominate the layout and the slide''s organizing logic even though the bottom third is financial-projection-heavy -- kept as pass-1''s original read (implementation primary, financial-projection secondary), confidence held near 0.80-0.85.'
+coarse_sections:
+  - 'top-center: key-message-banner'
+  - 'center-left: recommendation-panel'
+  - 'center-right: phase-row'
+  - 'bottom: chart-zone'
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "Capitalization Plan" and "EcoManage" both active.'
+    expected_content_type: '7-segment chevron strip (fixed root + 6 phases, 2 concurrently highlighted) + brand wordmark'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+  - section_id: sec-key-message-banner
+    section_name: 'EcoManage business-fit claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'States that EcoManage fits ReNew''s existing business and capitalizes on green-growth trends.'
+    expected_content_type: 'one italicized full-sentence claim, full width'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-business-relevance
+    section_name: 'Business relevance for ReNew'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: 'left-third'
+    section_purpose: 'Shows how EcoManage extends ReNew''s current offerings, justifying the new addition.'
+    expected_content_type: '4 icon+label current-offering items, connected by a dashed arrow to one "New Addition" callout box + summary oval tag'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.icon-label-list.001]
+  - section_id: sec-execution-roadmap
+    section_name: 'Execution roadmap (5 phases)'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'center-right (upper)'
+    section_purpose: 'Lays out the 5 sequential phases to bring EcoManage to market, each annotated with its cost and expected revenue.'
+    expected_content_type: '5 numbered arrow/chevron stages (R&D through Scaling & Optimization), each with a cost box and a revenue box beneath'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Cost boxes use a grey gradient fill, revenue/benefit boxes use green fill -- a cost-vs-benefit color convention distinct from, but functionally adjacent to, blk.cost-benefit-badge-pair.001 (that block is a footer badge-pair device; this is embedded per-phase in a roadmap, not linked directly)'
+  - section_id: sec-financial-analysis
+    section_name: 'Financial analysis'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: bottom-band
+    section_purpose: 'Substantiates the EcoManage business case with pricing assumptions, a sensitivity table, and a headline value-created figure.'
+    expected_content_type: '9-row pricing assumption table + explanatory paragraph + 2 cost callouts, alongside a large 2-axis ($-value) sensitivity matrix + 3 summary stat rows + 1 icon+figure value-created callout'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The "Benefits for the clients" panel is a dense multi-variable data matrix (emissions-reduction % rows x electricity-reduction % columns, dollar values in every cell) rather than a bar/line chart -- a native-table sensitivity-analysis idiom, not a chart_treatment'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); banner strip; upper band split left (Business Relevance) / center-right (5-phase Execution Roadmap); full-width Financial Analysis band across the bottom (pricing table + value-creation text left, sensitivity matrix + stat callouts right)'
+  reading_flow: 'top nav, banner claim, then left-to-right across the upper band, then left-to-right across the bottom Financial Analysis band'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'grey gradient cost-box fill'
+    - 'mid-green revenue-box fill'
+    - 'pale mint table alternating fill, approx #DCEBD3'
+    - 'white background'
+    - 'black / dark-green text'
+  typography: 'bold sans header chips; bold green sans for the key-message banner; regular sans body and table text; bold black numerals throughout the financial tables'
+  spacing_rhythm: 'dashed-border grouping around Business Relevance / Execution Roadmap / Financial Analysis as 3 distinct zones'
+  icon_style: 'small flat monochrome icons in the Current Offerings row (award ribbon, solar panel, digital/touch icon, lightbulb); a briefcase+plant icon beside the value-created callout'
+  chart_treatment: 'none -- all quantitative content is native tables, not charts'
+candidate_block_schemas:
+  - '5-phase execution roadmap with per-phase cost (grey) / revenue (green) box pairing beneath each arrow stage'
+  - 'dense 2-axis dollar-value sensitivity matrix table (emissions-reduction % x electricity-reduction %)'
+family_hints:
+  - 'dashed-border zone grouping, consistent deck-wide'
+  - 'cost/revenue color convention (grey vs green) echoes the cost-vs-benefit framing seen in blk.cost-benefit-badge-pair.001 elsewhere in the corpus, though implemented as an embedded roadmap annotation here rather than a footer badge pair'
+quality_flags: [pass1-content-mismatch-corrected]

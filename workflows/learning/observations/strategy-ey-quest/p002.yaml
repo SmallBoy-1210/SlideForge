@@ -1,0 +1,167 @@
+observation_id: obs.strategy-ey-quest.p002
+source_id: src.strategy-ey-quest
+page: 2
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Analysis of current situation with research evidence. Signals: user
+    journey showing pain points, problem statement analysis with statistics (60%+
+    commutes, 70%+ lack proper documentation), validation through primary research
+    with persona quotes, competitive landscape showing existing players. Diagnosis
+    of informal transport inefficiencies. Confirmed by sonnet-pass2 against render;
+    confidence raised slightly (0.80->0.85) given the unusually complete evidence
+    stack (journey map + stats + verbatim quotes + competitor scan all on one slide).'
+sections:
+- section_id: sec-slide-title
+  section_name: Slide title + deck chrome
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: Name the slide topic (research validation of the gap/opportunity).
+  expected_content_type: topic-label headline, no asserted claim
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  section_specific_rules:
+  - 'CORRECTED from pass-1 coarse label "key-message-banner": "Identifying Gaps and
+    Opportunity: Primary & Secondary Research" is a topic/kicker label, not a claim
+    sentence (no asserted so-what) — reclassified slide-title per taxonomy rule.'
+  - Flanked by "Quest EY" wordmark (top-left) and EY Parthenon logo (top-right) —
+    the same fixed corner-pair chrome recurs on every content slide in this deck,
+    matching blk.dual-logo-header.001.
+- section_id: sec-user-journey
+  section_name: User journey in informal transport
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: top-band (full-width, below title)
+  section_purpose: Walk through the 5-stage user journey to surface pain points at
+    each step.
+  expected_content_type: 5 sequential red-bordered stage boxes chained by chevron
+    arrows, each with a stage name, a first-person quote, and a labeled pain point
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - Stage count (5) is content-driven, not fixed by the block — treat as repeated-variable.
+- section_id: sec-wait-time-chart
+  section_name: City-wise wait time / vehicle count line chart
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: top-right
+  section_purpose: Quantify variability in wait times and vehicle availability across
+    8 cities.
+  expected_content_type: multi-series line chart (avg. wait time, no. of autos, no.
+    of e-rickshaws) with axis labels for 8 cities
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-problem-stats
+  section_name: Unavailability-of-information stat trio
+  section_archetype: stat-cluster
+  parent_slide_archetype: diagnosis
+  relative_position: center-left
+  section_purpose: Quantify the core problem with three headline statistics.
+  expected_content_type: 3x (oversized red percentage + short caption + parenthetical
+    source code)
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+- section_id: sec-scenario-vignette
+  section_name: Illustrated "what you lack now" scenario
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-left
+  section_purpose: Dramatize the problem with a relatable anecdote (a stranded commuter's
+    unanswered questions).
+  expected_content_type: cartoon persona illustration + 4 thought-bubble questions
+    + a bold framing sentence
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-pain-points-icons
+  section_name: Key pain points icon row
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-left (below scenario vignette)
+  section_purpose: Enumerate the five recurring pain points as a scannable icon row.
+  expected_content_type: 5x (flat icon + 2-3 line caption)
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  section_archetype_original: icon-label-list
+- section_id: sec-research-quotes
+  section_name: Primary research validation quotes
+  section_archetype: quote-block
+  parent_slide_archetype: diagnosis
+  relative_position: center (cols 2-3)
+  section_purpose: Corroborate the diagnosis with verbatim voice-of-customer quotes
+    from named respondents.
+  expected_content_type: 2x2 grid of speech-bubble quotes, each with a circular avatar,
+    first name, age, gender, occupation
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+- section_id: sec-competitive-landscape
+  section_name: Adjacent-category competitor logo grid
+  section_archetype: logo-strip
+  parent_slide_archetype: diagnosis
+  relative_position: right-third
+  section_purpose: Show that no direct competitor exists in informal-transport info,
+    only adjacent-category players.
+  expected_content_type: framing sentences + a loose grid of 6 competitor/adjacent-tool
+    logos + a bold first-mover-advantage claim
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos; upper band: 5-stage journey chevron flow (full-width)
+    with the line chart in the top-right corner; center-left: 3 problem stats; center:
+    2x2 primary-research quote grid; right-third: competitive-landscape logo grid;
+    bottom-left: scenario vignette + 5-icon pain-points row, all separated by dashed
+    blue rule lines into quadrant-like panels.'
+  reading_flow: top-down through the journey band first, then left-to-right / top-to-bottom
+    across the three lower dashed-line panels (problem/scenario, research validation,
+    competitive landscape).
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#1C75BC (section-header chip blue, dashed divider blue)'
+  - '#ED1C24 (pain-point / problem red text and borders)'
+  - '#231F20 (body text near-black)'
+  fonts: sans-serif throughout; bold white-on-blue chip headers, bold red emphasis
+    for stats and pain points, regular weight for body/quotes.
+  spacing_rhythm: tight modular grid, quadrant panels separated by dashed blue rule
+    lines; little whitespace given the section count.
+  icon_style: flat single-color icon glyphs for the pain-point row (phone, seated
+    figure, auto-rickshaw, info symbol, clock); cartoon-illustration style for the
+    scenario vignette; circular photographic avatars for the quote grid — three distinct
+    icon registers on one slide.
+  chart_treatments: one native-style multi-series line chart with a simple legend;
+    no custom chart styling beyond default PowerPoint palette.
+candidate_block_schemas:
+- 'Chevron-chained journey-stage box: red-bordered rectangle with bold stage name,
+  italic first-person quote, and a labeled pain-point line, connected to the next
+  stage by a solid red chevron arrow.'
+- Quote-bubble + circular-avatar persona quote card, deployed in a 2x2 grid with alternating
+  background tints.
+family_hints:
+- 'EY blue/red/yellow research-dashboard treatment: blue section chips, red problem/pain
+  emphasis, dashed blue rules segmenting the canvas into quadrants.'
+quality_flags:
+- pass1-content-mismatch-corrected

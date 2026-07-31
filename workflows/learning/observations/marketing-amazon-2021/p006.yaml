@@ -1,0 +1,143 @@
+observation_id: obs.marketing-amazon-2021.p006
+source_id: src.marketing-amazon-2021
+page: 6
+slide_archetype: kpi-dashboard
+classification:
+  confidence: 0.8
+  classified_by: haiku-pass1
+  rationale: 'Metrics panel showing campaign performance KPIs (137M+ Reach, 41M Users,
+    411K Users, 412 orders), budget allocation pie charts across channels for each
+    funnel phase, and success-realization financial metrics (Rs 11.3M earnings on
+    Rs 10M spend). Confirmed against render: a purple funnel diagram with attached
+    green stat-callout boxes runs down the left third, an orange-headed ''Metrics''
+    glossary sits center, three stacked donut charts (one per funnel phase) sit center-right,
+    and two yellow dashed callout boxes (''Challenges'' and ''Campaign Success Realization'')
+    stack on the right edge. No overlapping-text defects on this slide.'
+sections:
+- section_id: sec-funnel-diagram
+  section_name: Awareness-Consideration-Conversion funnel with stat callouts
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: kpi-dashboard
+  relative_position: left-band
+  section_purpose: Visualizes the drop-off from market volume through reach, engaged
+    users, and orders across the three funnel phases.
+  expected_content_type: purple funnel/triangle shape labeled Awareness/Consideration/Conversion,
+    flanked by green rounded stat-callout boxes (market volume, reach, users, orders)
+    linked by curved percent-labeled arrows
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Conversion percentages (30%, 1%, 0.1%) are attached directly to the curved connector
+    arrows between funnel stages.
+- section_id: sec-metrics-list
+  section_name: Metrics glossary
+  section_archetype: evidence-block
+  parent_slide_archetype: kpi-dashboard
+  relative_position: center-band
+  section_purpose: Lists the specific metrics tracked at each funnel stage to justify
+    the KPI figures shown.
+  expected_content_type: orange-headed box with a bulleted metric-name list, split
+    into two tiers by a dashed rule
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Bold used to flag primary KPIs (Reach, Viewability, CTR) within an otherwise plain
+    bulleted list.
+- section_id: sec-budget-pies
+  section_name: Per-phase channel-budget donut chart triplet
+  section_archetype: chart-zone
+  parent_slide_archetype: kpi-dashboard
+  relative_position: center-right band
+  section_purpose: Shows how media budget was split across channels within each of
+    the three funnel phases.
+  expected_content_type: 3 stacked donut charts (Awareness, Consideration, Conversion
+    channel-budget shares), slice-percent labels
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Same channel-color palette reused across all three donuts for direct visual comparison.
+- section_id: sec-challenges
+  section_name: Challenges callout
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: kpi-dashboard
+  relative_position: top-right
+  section_purpose: Names the execution risks/caveats behind the campaign's results
+    (decision complexity, media wastage, short duration, overlapping audiences, brand-fit
+    perception).
+  expected_content_type: yellow dashed box, bulleted challenge list, no paired mitigation
+    text (challenges-only variant)
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - No explicit mitigation is paired with each challenge -- matches the risk-mitigation-box's
+    broadened challenges/caveats-only variant.
+- section_id: sec-campaign-success
+  section_name: Campaign Success Realization callout
+  section_archetype: next-step-callout
+  parent_slide_archetype: kpi-dashboard
+  relative_position: bottom-right
+  section_purpose: Translates the order/revenue figures into an ROI narrative and
+    recommends continuing the campaign as an always-on effort.
+  expected_content_type: yellow dashed box with an ROI-math paragraph and a bold forward-looking
+    recommendation sentence
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Uses the same yellow dashed-box container as sec-challenges directly above it,
+    differentiated only by heading and content role.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Left third: purple funnel diagram (Awareness/Consideration/Conversion)
+    flanked by green rounded stat-callout boxes (market volume, reach, users, orders)
+    and grey curved arrow connectors showing conversion percent. Center: orange-headed
+    ''Metrics'' box with a bulleted metrics glossary split into two tiers by a dashed
+    horizontal rule. Center-right: 3 stacked donut charts, one per funnel phase, each
+    showing channel-budget share. Right column: two yellow dashed callout boxes stacked
+    -- ''Challenges'' on top, ''Campaign Success Realization'' below.'
+  reading_flow: top-left market-volume callout -> down the funnel (Awareness, then
+    Consideration, then Conversion) reading attached stat boxes -> across to the Metrics
+    glossary -> across to the matching donut chart per phase -> right column Challenges
+    then Campaign Success Realization
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#B9AEDD'
+    name: purple funnel fill
+  - hex: '#2E7D5B'
+    name: green stat-box text/border on pale mint fill
+  - hex: '#F0A94E'
+    name: orange Metrics header
+  - hex: '#FCEFC7'
+    name: yellow dashed callout fill
+  font_tendencies: Bold navy numerals for headline stats inside the green boxes (137M+,
+    41M, 411K); regular sans body for the metrics list with bold flags on primary
+    KPIs; underlined bold headers for callout titles (Challenges, Campaign Success
+    Realization).
+  spacing_rhythm: Left funnel column loosely spaced with connector arrows; center
+    metrics list dense and tightly leaded; right-column callouts generously padded
+    within their dashed borders.
+  icon_style: None beyond curved directional arrows used as the funnel-stage connectors.
+  chart_treatments: One funnel/triangle diagram; three donut charts (one per phase)
+    with slice-percent labels placed outside the ring.
+candidate_block_schemas:
+- Green dashed rounded stat-callout box (bold headline number plus short caption),
+  chained along a funnel via curved percent-labeled arrows.
+- Yellow dashed callout box used for both 'Challenges' (risk list) and 'Campaign Success
+  Realization' (forward-looking recap) -- same container, different content role.
+- Stacked donut-chart triplet, one per funnel phase, sharing one channel-color palette
+  across all three.
+family_hints:
+- Yellow dashed callout container reappears here (Challenges/Campaign Success) and
+  on p002 (primary-research highlight box), suggesting a deck-wide 'sidebar note'
+  block.
+- Green mint stat-callout style is unique to this slide within the sampled batch --
+  likely a kpi-dashboard-specific sub-family.
+- Third slide (after p004, p005) reusing the Awareness/Consideration/Conversion phase
+  spine, here rendered as a funnel rather than a row or rail.
+quality_flags:
+- duplicate-of:obs.test2.p006

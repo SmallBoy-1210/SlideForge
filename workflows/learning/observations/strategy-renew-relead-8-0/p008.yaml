@@ -1,0 +1,114 @@
+observation_id: obs.strategy-renew-relead-8-0.p008
+source_id: src.strategy-renew-relead-8-0
+page: 8
+slide_archetype: recommendation
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  secondary_archetype: implementation
+  rationale: 'Confirmed against render: "Growth Strategy 1 - Short Term" title with a claim subtitle, a value-chain phase row marking where ReNew should focus (primary/JV/new-partner color coding), four dashed action-item boxes, a possible-partners logo grid, and partner success criteria. Recommendation primary (the "refocus value chain" claim + specific action prescriptions per stage) with implementation secondary (concrete partner names and execution criteria) — unchanged from pass-1, only section granularity added.'
+sections:
+  - section_id: sec-title
+    section_name: 'Growth Strategy 1 - Short Term title'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Name the strategy being recommended and its time horizon.'
+    expected_content_type: 'short topic label'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message
+    section_name: 'Refocus-value-chain claim subtitle'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width, below title)'
+    section_purpose: 'State the so-what: refocus the value chain to raise cost efficiency and revenue from existing sources.'
+    expected_content_type: 'one-line claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-value-chain-phase-row
+    section_name: 'Value chain focus row'
+    section_archetype: phase-row
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width, upper-middle)'
+    section_purpose: 'Show which of the 8 value-chain stages ReNew should treat as primary-presence, existing-JV, or new-partner focus areas.'
+    expected_content_type: '8 color-coded stage boxes (solid green / dashed light-green / grey) + one italicized banner statement beneath, framed by a diamond-tipped axis line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Same value-chain-stage-row device as p006, now recoded to a 3-way status legend (primary presence / existing with JVs / new partners) instead of p006''s player-logo annotation — a strategic (forward-looking) variant of the same descriptive (as-is) chart.'
+  - section_id: sec-action-items
+    section_name: 'Per-stage action item boxes'
+    section_archetype: implementation-step
+    parent_slide_archetype: recommendation
+    relative_position: 'center-band (full-width, below the phase row)'
+    section_purpose: 'Specify the concrete actions for each of the 4 highlighted focus areas (Manufacturing, Supply/Generation, Storage & EMS, O&M).'
+    expected_content_type: '4 dashed-red-border boxes, each a 4-5 item bullet list, connected upward by dashed arrows to their value-chain stage'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'Deployed as an aligned grid of exactly 4 equal dashed cards — matches blk.insight-card.001''s parallel-grid rule (unlike p003''s single lone Debt Restructuring card, which was rejected for that reason).'
+      - 'Each card is connected to its stage box above by a dashed arrow/connector — an annotation-layer-style linkage layered on top of the card grid.'
+  - section_id: sec-possible-partners
+    section_name: 'Possible Partners logo grid'
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left'
+    section_purpose: 'Name candidate external partners (infrastructure, storage, grid, hydrogen) to support the short-term strategy.'
+    expected_content_type: '6 company logos in a loose grid, no accompanying descriptions'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Multi-company partner logo grid, distinct from blk.dual-logo-header.001 (fixed institution+sponsor chrome) — no exact library block; recorded as a candidate.'
+  - section_id: sec-success-criteria
+    section_name: 'Success Criteria for Partners'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-right'
+    section_purpose: 'Explain the criteria ReNew will use to evaluate and select the possible partners named alongside it.'
+    expected_content_type: 'single bordered box, 4 checkmark-prefixed bold-lead + sentence items'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-legend-key
+    section_name: 'Presence-status color legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-strip (left, above the footer bar)'
+    section_purpose: 'Decode the 3 fill colors used on the value-chain phase row (primary presence, existing with JVs, new partners).'
+    expected_content_type: '3 small colored swatches, each with a 1-3 word caption'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top-left title + full-width claim subtitle; upper-middle band = 8-box value-chain phase row (color-coded) over an italic capability statement and diamond-tipped axis line; center band = 4 dashed-red action-item boxes connected upward to their stage; bottom band splits into "Possible Partners" logo grid (left) and "Success Criteria for Partners" checklist (right); a small color legend sits above the thin decorative footer bar.'
+  reading_flow: 'Title -> claim subtitle -> value-chain phase row left-to-right -> down into the 4 action-item boxes below their respective stages -> Possible Partners (left) alongside Success Criteria (right) -> legend key.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (primary-presence stage boxes, banner headers)' }
+    - { hex: '#E8F5E0', name: 'pale green dashed (existing-with-JVs stage boxes)' }
+    - { hex: '#D9D9D9', name: 'grey (new-partner stage boxes)' }
+    - { hex: '#E53935', name: 'red (dashed action-item card borders)' }
+    - { hex: '#FFFFFF', name: 'canvas/card background' }
+  font_tendencies: 'Sans-serif throughout; bold black/white labels on stage boxes; italic for the capability-focus statement (consistent with the deck''s italic-for-claims convention); bold inline emphasis on key terms within action-item bullets and success-criteria leads.'
+  spacing_rhythm: 'Even 8-column grid for the phase row; 4-column even grid for the action-item cards beneath it — strong vertical alignment between stage and action card, reinforcing the connector relationship.'
+  icon_style: 'No icons — pure text boxes, checkmarks (✓) prefix the Success Criteria items.'
+  chart_treatments: 'No charts on this slide.'
+candidate_block_schemas:
+  - 'Multi-company "possible partners" logo grid (Seamec, KEI, L&T, Green Hydrogen Systems, Amara Raja, Roxtec) with no per-logo description — distinct from blk.dual-logo-header.001''s fixed two-corner branding role; worth a dedicated block if this recurs.'
+  - '3-swatch color-coded status legend (primary presence / existing with JVs / new partners) explaining a phase-row''s fill colors — filed as candidate:legend-key per current guidance.'
+family_hints:
+  - 'Reuses the exact value-chain-row device from p006 but repurposed from as-is competitive mapping to forward-looking strategic focus — the same chart type serving both diagnosis and recommendation archetypes in this deck.'
+  - 'Dashed-red action-item cards echo the dashed-red annotation callouts on p007 — a consistent "red dashed = attention/action" color-coding convention across this deck''s families.'
+quality_flags: []

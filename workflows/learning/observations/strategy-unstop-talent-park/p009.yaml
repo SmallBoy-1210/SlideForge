@@ -1,0 +1,82 @@
+observation_id: obs.strategy-unstop-talent-park.p009
+source_id: src.strategy-unstop-talent-park
+page: 9
+slide_archetype: roadmap
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.83
+  rationale: Six-month execution roadmap with strategic sequencing over time. Shows
+    phases (Foundation and Strategic Planning, Engagement and Outreach Initiatives,
+    Review and Scale) mapped to months 1-6 with specific milestones and activities
+    per phase.
+sections:
+  - section_id: sec-title
+    section_name: Slide topic label
+    section_archetype: slide-title
+    parent_slide_archetype: roadmap
+    relative_position: top-band
+    section_purpose: Name the roadmap''s horizon and nature (6-month execution plan).
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; "6 Month Execution Roadmap" is a topic label with no claim sentence, so slide-title.'
+  - section_id: sec-logo
+    section_name: Unstop Talent Park corner mark
+    section_archetype: logo-strip
+    parent_slide_archetype: roadmap
+    relative_position: top-right
+    section_purpose: Persistent competition-brand identification.
+    expected_content_type: small logo image
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-timeline-band
+    section_name: Six-month axis
+    section_archetype: timeline-band
+    parent_slide_archetype: roadmap
+    relative_position: 'center (thin horizontal band, mid-page)'
+    section_purpose: Anchor each phase box to its start month on a shared chronological spine.
+    expected_content_type: horizontal line with 6 circular node markers labeled "1st Month" through "6th Month"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-phase-boxes
+    section_name: Six execution phases
+    section_archetype: phase-row
+    parent_slide_archetype: roadmap
+    relative_position: 'above and below the timeline (3 upper, 3 lower dashed boxes)'
+    section_purpose: Detail what happens in each 1-month slice of the roadmap.
+    expected_content_type: 6 dashed boxes, each a gold chip title + 1-3 numbered action lines with green/orange bold-emphasis spans
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Each box is connected to its start-month node by a short red vertical leader line, alternating above/below the timeline for legibility — a fourth distinct timeline/step-sequence construction in this deck (after p003''s solid-line nodes, p004''s arrow-chained badges, and p006''s zigzag dotted-arrows).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top yellow title band with corner logo. Full-width horizontal timeline at vertical center with 6 month markers. 3 phase boxes above the line (months 1, 3, 5), 3 below (months 2, 4, 6), each connected to its month by a short red leader line.'
+  reading_flow: 'Title, then left-to-right along the timeline, alternating attention up and down to each phase box in month order.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#F5C518', name: 'gold phase-box title chips (deck-consistent)' }
+    - { hex: '#1F3A66', name: 'navy timeline line and month labels' }
+    - { hex: '#D6202C', name: 'red leader lines and node outlines' }
+    - { hex: '#2E8B57', name: 'green bold numerals and phrase emphasis (new to this page)' }
+    - { hex: '#C0622A', name: 'burnt-orange bold phrase emphasis (deck-consistent)' }
+  fonts:
+    heading: 'sans-serif bold on gold chip fills'
+    body: 'sans-serif regular with two-color bold emphasis (green numerals/phrases plus orange phrases) inside each phase box'
+  spacing_rhythm: 'even 6-way horizontal rhythm; consistent dashed-box sizing across all 6 phases'
+  icon_style: 'none on this slide — purely typographic/diagrammatic'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Alternating above/below phase-box timeline with short leader lines to month nodes — a fourth step-sequence/timeline variant in this deck; worth tracking as a family of "sequence device" treatments rather than one block, since none of the four match each other exactly.'
+family_hints:
+  - 'Gold/navy palette continues; introduces green as a second emphasis color alongside the deck-standard orange'
+  - 'This is the only page in the deck with no illustrative icons at all — purely typographic'
+quality_flags: []

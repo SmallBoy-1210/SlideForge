@@ -1,0 +1,80 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p018
+source_id: src.finance-exchequer-iima-netmeds
+page: 18
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  rationale: 'Title ''NETWORK MARKET CHARACTERISTICS'', detailed analytical table with
+    four structural characteristics (Natural Monopoly, Multi-homing Costs, Network
+    Effects, Demand for Differentiated Service) across Description, Industry Evidence,
+    Past and Present columns, closing with an explicit conclusion (''Market is not
+    WTA''). Analyzes network-market dynamics and evolution — diagnosis confirmed
+    on review.'
+coarse_sections:
+- 'header: key-message-banner'
+- 'analysis-table: framework-diagram-zone'
+- 'table-data: evidence-block'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows current position in the deck flow.'
+  expected_content_type: '7 chevron labels + tri-colour underline + logo badge'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-title-banner
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Names the slide topic (''Network Market Characteristics'').'
+  expected_content_type: 'title phrase, white on teal band'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-characteristics-table
+  section_name: 'Structural characteristics analysis table'
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: center, spanning full width
+  section_purpose: 'Lays out four structural characteristics of a networked market with descriptive, evidentiary, and past-vs-present comparison columns, building the case for the market''s dynamics.'
+  expected_content_type: '4-row x 5-column (Present split into SUG/DUG sub-columns) data table with a teal header row'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrects pass-1''s coarse label (framework-diagram-zone): this is a plain data grid, not a geometric relationship diagram (no 2x2/funnel/pyramid/Venn structure), so evidence-block is the better-fitting archetype.'
+- section_id: sec-conclusion-caption
+  section_name: 'Market-structure conclusion'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-center
+  section_purpose: 'States the analytical conclusion drawn from the table: the ePharmacy market is not winner-take-all.'
+  expected_content_type: 'single large centred sentence'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; below: title banner; body: full-bleed 4-row characteristics table with teal header and alternating row shading; bottom-center: large standalone conclusion sentence.'
+  reading_flow: 'top-to-bottom through the 4 characteristic rows, left-to-right across Description → Industry Evidence → Past → Present(SUG/DUG); then down to the closing conclusion line'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'table header row teal: approx #2C9C93'
+  - 'alternating row shading: white / light grey approx #F2F2F2 and pale mint approx #E3F3EF'
+  - 'row-label text: dark green approx #1F6B4A'
+  font_tendencies: 'small sans-serif body text in cells; conclusion line set larger/plain black for emphasis by size alone, not colour'
+  spacing_rhythm: 'tight cell padding typical of dense analytical tables'
+  icon_style: 'none'
+  chart_treatments: 'none — pure tabular treatment'
+candidate_block_schemas:
+- 'characteristics analysis table: label column + description + evidence + before/after comparison sub-columns, closed by a standalone large-text conclusion line'
+family_hints:
+- 'same teal header/banner system as p13-17'
+- 'large centred plain-text conclusion line pattern also appears conceptually similar to executive-takeaway treatments seen elsewhere in the deck'
+quality_flags: []

@@ -1,0 +1,88 @@
+observation_id: obs.strategy-lodha.p015
+source_id: src.strategy-lodha
+page: 15
+slide_archetype: recommendation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  rationale: 'Sustainability strategy recommendation slide with heading: "Suggesting
+    techniques to improve granularity, accuracy and update frequency while keeping
+    the model bias low." Presents three pillars of sustainability approach (Environmental,
+    Social, Governance). Each pillar outlines specific recommendations with target
+    metrics and implementation flows. Render-verified by Sonnet pass-2: no disagreement.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Sustainability recommendation headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the recommended approach to improving sustainability-data quality.'
+    expected_content_type: 'one-sentence claim'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with SUSTAINABILITY STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-env-pillar
+    section_name: 'Environmental Pillar (E)'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third'
+    section_purpose: 'Recommend 7 environmental initiatives and state a measurable target.'
+    expected_content_type: 'gold-header card, 7 bold-term bullets + 1 gray target box'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Key terms (e.g. LEED, GRIHA, renewable energy) are bolded green inline within each bullet.'
+  - section_id: sec-social-pillar
+    section_name: 'Social Pillar (S)'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'center-third'
+    section_purpose: 'Recommend 5 social initiatives, an Engage-Employ-Train mini-flow, and state a measurable target.'
+    expected_content_type: 'gold-header card, 5 bold-term bullets + 3-step icon flow + 1 gray target box'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.insight-card.001, blk.icon-label-list.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-gov-pillar
+    section_name: 'Governance Pillar (G)'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third'
+    section_purpose: 'Recommend 5 governance initiatives, a Measure-Communicate-Mitigate mini-flow, and state a measurable target.'
+    expected_content_type: 'gold-header card, 5 bold-term bullets + 3-step icon flow + 1 gray target box'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.insight-card.001, blk.icon-label-list.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip and headline. Three equal-width dashed-border pillar panels side by side (Environmental / Social / Governance), each with a gold header chip, a bulleted recommendation list, an optional 3-step icon flow, and a gray gradient target box at the bottom.'
+  reading_flow: 'Headline, then left-to-right across the three pillar panels, each read top (recommendations) to bottom (target).'
+  density: dense
+token_readings:
+  dominant_colors: ['#A9822E gold header chips', '#EDEDE8 light-gray panel background', '#2F7D3F green bolded key-term text', '#1A1A1A charcoal body text']
+  fonts: 'Bold sans-serif headers; regular sans-serif bullets with green-bolded key terms; bold serif-free target-box text on a gray gradient.'
+  spacing_rhythm: 'Perfectly even 3-column layout, consistent internal padding across all three panels.'
+  icon_style: 'Flat duotone icons for the Engage/Employ/Train and Measure/Communicate/Mitigate mini-flows, connected by simple gray arrows.'
+  chart_treatments: 'n/a (no charts; two small icon-flow diagrams instead)'
+candidate_block_schemas: []
+family_hints:
+  - 'Gray-gradient "Target:" box is a distinct recurring closing device across all three pillar panels -- worth tracking as a possible micro-block if repeated elsewhere.'
+quality_flags: []

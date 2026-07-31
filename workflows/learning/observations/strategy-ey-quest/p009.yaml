@@ -1,0 +1,87 @@
+observation_id: obs.strategy-ey-quest.p009
+source_id: src.strategy-ey-quest
+page: 9
+slide_archetype: roadmap
+classification:
+  confidence: 0.7
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Product feature-expansion roadmap. Title: "Scalability Roadmap - Expanding
+    Features for Enhanced User Experience." Six feature cards in a 2x3 grid (Real-Time
+    Driver Tracking, Crowdsourced Fare Suggestions, Discover Nearby Places, Auto Stands
+    Directory, Carpooling Feature, Digitize Informal Travel), each with a yellow chevron
+    header, description, and supporting mockup/illustration. Reads as a forward-looking
+    feature list rather than a phased/horizon plan (no Horizon 1/2/3 or quarter/year
+    bands are shown), so the roadmap signal is title-level rather than structural
+    — kept as primary given the explicit "Roadmap" framing, with solution-overview
+    as a genuine secondary reading (it is equally a feature-pitch grid). Confidence
+    held at the 0.70 usable floor because of this structural/title tension.'
+  escalation_reason: REBUILT from render. Pass-1 had stored this content one page
+    position earlier (its own "p008" record) due to a page-index shift spanning p006-p010;
+    that record is otherwise reused here since its content assessment held up against
+    the correctly-numbered render.
+sections:
+- section_id: sec-slide-title
+  section_name: Slide title + deck chrome
+  section_archetype: slide-title
+  parent_slide_archetype: roadmap
+  relative_position: top-band
+  section_purpose: Name the feature-expansion roadmap.
+  expected_content_type: topic-label headline
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  section_specific_rules:
+  - 'CORRECTED from pass-1 coarse label "key-message-banner": descriptive topic label,
+    not a claim sentence — reclassified slide-title.'
+- section_id: sec-feature-cards
+  section_name: Six-feature expansion grid
+  section_archetype: insight-card
+  parent_slide_archetype: roadmap
+  relative_position: full-bleed (2x3 grid)
+  section_purpose: Pitch six future feature additions in parallel, each self-contained.
+  expected_content_type: 6x (yellow chevron header + description paragraph + supporting
+    mockup/illustration + benefit bullets), arranged 2 rows x 3 columns
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  section_specific_rules:
+  - 3 of the 6 cards embed a phone-mockup illustration as supporting art within the
+    card body, matching blk.product-mockup-flow.001 anatomy at a sub-component level
+    — not linked directly since the section's own archetype is insight-card, not product-mockup.
+  - The "Digitize Informal Travel" card (bottom-right) additionally embeds a 2-column
+    before/after mini-flow (Current Customer Journey vs. Journey via Here You Go,
+    3 steps each) — richer internal structure than the other 5 cards.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title + logos; body: 2x3 grid of equal-size feature cards separated
+    by thin rule lines.'
+  reading_flow: top title, then the grid read left-to-right, top-to-bottom.
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#FFFFFF (background)'
+  - '#FFC72C (yellow chevron card headers)'
+  - '#1C75BC (highlighted feature text within card bodies)'
+  fonts: sans-serif; bold white-on-yellow chevron headers; bold blue inline emphasis
+    in body copy.
+  spacing_rhythm: strict 2x3 grid, equal card sizes, thin rule-line separators.
+  icon_style: 'mixed: phone mockups, stock illustration/photography (QR poster, driver
+    photo), and simple blue-arrow flow diagrams within individual cards.'
+  chart_treatments: none.
+candidate_block_schemas: []
+family_hints:
+- Yellow chevron-header card grid reused from the p004-p008 sub-sequence's step-header
+  style, now applied to a feature-pitch grid instead of a process explainer.
+quality_flags:
+- pass1-content-mismatch-corrected
+- 'coherence-reviewed-accepted: legitimate roadmap WITHOUT a timeline-band/phase-row/milestone-row.
+  A 2x3 grid of six unordered feature cards, title-framed as a scalability roadmap.
+  Render-verified 2026-07-29: nothing was dropped in extraction, the page genuinely
+  has no temporal zone. This is a FEATURE roadmap as distinct from a TIME roadmap
+  — an accepted variant, not a defect.'

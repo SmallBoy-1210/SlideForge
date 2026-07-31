@@ -1,0 +1,82 @@
+observation_id: obs.strategy-ashok-leyland.p002
+source_id: src.strategy-ashok-leyland
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.84
+  classified_by: haiku-pass1
+  rationale: 'Render-confirmed: title bar ''PROPOSED PRODUCT CONCEPT''. Left column names the product (''CareCruiser'' logo lockup with Ashok Leyland mark) and tagline ''Mobile Healthcare Units (Trucks) - by Ashok Leyland'', below which a weighted word-cloud of potential customer segments (Hospitals largest, then Corporate CSR, Remote Construction Sites, Defence forces, Nursing home, State Govt., Central Govt.). Right two-thirds is a large illustrated cutaway rendering of the truck with medical staff around it. No chevron nav-strip on this page (it begins on p003). Pass-1''s ''bottom-left: framework-diagram-zone'' was not observed on render — that zone is the word-cloud list, not a diagram; corrected below.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (proposed product concept)'
+    expected_content_type: 'centered bold serif heading, 3-4 words'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-product-identity
+    section_name: 'Product name and tagline lockup'
+    section_archetype: hero-visual
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third, upper'
+    section_purpose: 'Introduce the product''s brand name and one-line positioning tagline'
+    expected_content_type: 'small logo lockup image + 1-2 line tagline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Logo lockup pairs the product mark with the Ashok Leyland wordmark — treat as a brand-identity unit, not a header chip']
+  - section_id: sec-customer-cloud
+    section_name: 'Potential customer segment word-cloud'
+    section_archetype: 'candidate:customer-segment-cloud'
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third, lower'
+    section_purpose: 'Enumerate potential customer segments, with font size signalling relative importance (Hospitals largest)'
+    expected_content_type: '6-8 short labels at varying font sizes/colors, no icons or borders'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['No existing taxonomy entry matches a weighted text-cloud device — flagged as a new candidate for orchestrator review']
+  - section_id: sec-product-mockup
+    section_name: 'Illustrated product hero rendering'
+    section_archetype: hero-visual
+    parent_slide_archetype: solution-overview
+    relative_position: 'right two-thirds'
+    section_purpose: 'Visualize the physical truck concept in use, with medical staff around it'
+    expected_content_type: 'large illustrated cutaway/exterior rendering of the vehicle'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['This is a physical-product illustration, not a UI/app mockup — does not qualify as product-mockup (device-frame/screenshot archetype)']
+  - section_id: sec-footer
+    section_name: 'Team + institution + sponsor footer band'
+    section_archetype: team-attribution
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome crediting team and sponsor on every content slide'
+    expected_content_type: 'team name + member names + institution + sponsor logo, one line'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Footer-strip lockup variant — recurs verbatim on every content slide in this deck (p002-p014)']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; left-third: product identity + customer word-cloud; right two-thirds: hero truck illustration; bottom-strip: team/sponsor footer'
+  reading_flow: 'top title -> left product identity -> left customer list -> right hero visual -> footer'
+  density: moderate
+token_readings:
+  dominant_colors: ['navy-blue serif title text (~#1B3E6F)', 'teal-green tagline/customer-label text (~#0FA36B)', 'white canvas background', 'thin green rule under title (~#1F9E5A)', 'solid mid-blue footer band (~#3D5AA5)']
+  fonts: 'Bold serif small-caps for the slide title; sans-serif (Calibri-like) for body/tagline/customer labels'
+  spacing_rhythm: 'Loose, left-aligned stacked labels of increasing size for the word-cloud; generous negative space around the hero illustration'
+  icon_style: 'none in this zone beyond the product logo mark'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Weighted text word-cloud for customer-segment enumeration (font size = relative importance), no icons/borders — candidate:customer-segment-cloud'
+  - 'Product name + logo + tagline brand-identity lockup, distinct from a bordered insight-card (no border observed)'
+family_hints:
+  - 'AI-generated/illustrative technical-style product renderings (not stock photography) recur as this deck''s hero-visual treatment'
+  - 'Persistent footer band (team + sponsor) appears identically from this page through p014'
+quality_flags: ['pass1-content-mismatch-corrected']

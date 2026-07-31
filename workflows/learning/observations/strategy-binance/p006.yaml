@@ -1,0 +1,79 @@
+observation_id: obs.strategy-binance.p006
+source_id: src.strategy-binance
+page: 6
+slide_archetype: implementation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Clear phased roadmap with four execution phases (Research & Development, Awareness & Engagement, User Acquisition & Partnership, Retention & Evaluation), each with detailed activities, owners, deliverables, and timelines (week numbers). Textbook implementation slide. Verified against render: confirmed, no change.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'top-band'
+    section_purpose: 'Names the roadmap.'
+    expected_content_type: 'headline + one-line subtitle'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-phase-row
+    section_name: 'Three-phase execution row'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (3-column row)'
+    section_purpose: 'Sequences the first three roadmap phases, each with a goal statement and 3 icon-labeled workstreams.'
+    expected_content_type: 'gray header bar + dashed goal box + 3 icon+heading+bullet items, repeated 3x (weeks 1-4, 5-8, 9-14)'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-retention-chart
+    section_name: 'Retention-tactic preference bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-left-third'
+    section_purpose: 'Ranks which retention tactics matter most to users, ordering the phase-4 activities.'
+    expected_content_type: 'horizontal bar chart, 5 categories, descending percentages'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bars descend monotonically (40/30/10/10/10%), visually funnel-like, but this is a genuine horizontal bar chart (native chart object, equal-height bars of differing length) - not a tapering trapezoid construction, so blk.funnel-diagram.001 is not linked here.'
+  - section_id: sec-retention-flow
+    section_name: 'Retention -> review -> feedback flow'
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-right-third'
+    section_purpose: 'Shows the sequential logic of phase 4 (retain users, then review performance, then capture feedback).'
+    expected_content_type: '3 solid-color boxes connected by arrows, one short description each'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orients the viewer within the deck; ''Implementation Roadmap'' is active.'
+    expected_content_type: '6 tab segments, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: slide-title; upper two-thirds: 3-column phase row (Research & Development / Awareness & Engagement / User Acquisition & Partnership), each with a hero illustration; bottom band ''4 Retention & Evaluation'': bar chart (left) + 3-box arrow flow (right); bottom-strip: 6-tab chevron nav, ''Implementation Roadmap'' active.'
+  reading_flow: 'title -> phase row left-to-right -> retention bar chart -> retention flow left-to-right -> nav strip'
+  density: dense
+token_readings:
+  dominant_colors: ['#F0B90B (gold numbered badges + active nav tab)', '#EDEDED (gray phase-header bars)', '#1A6B3B (dark green retention-incentive box)', '#1B9E7A (teal performance-review box)', '#2E9BD6 (blue feedback box + chart bars)']
+  fonts: 'sans-serif; bold phase headers, regular activity descriptions, dashed-box goal statements in a lighter weight'
+  spacing_rhythm: 'even 3-column phase grid; bottom band splits roughly 40/60 chart-to-flow'
+  icon_style: 'flat duotone circular icon badges (heartbeat/magnifier, handshake, brain-gears) plus full-color illustrative hero images for phases 2 and 3'
+  chart_treatments: 'single-hue horizontal bar chart, native and simply labeled - consistent with the deck''s data-viz blue elsewhere'
+candidate_block_schemas: []
+family_hints:
+  - 'circled numeral section banners (''1''-''4'') again used to sequence sub-zones, consistent with p003/p004.'
+  - '3-box arrow-connected flow (retention -> review -> feedback) is a lightweight implementation-step pattern, distinct from the deck''s icon-label-list convention used elsewhere.'
+quality_flags: ['pass1-content-mismatch-corrected']

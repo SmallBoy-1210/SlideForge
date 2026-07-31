@@ -1,0 +1,71 @@
+observation_id: obs.test4.p009
+source_id: src.test4
+page: 9
+slide_archetype: implementation
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  secondary_archetype: roadmap
+  rationale: Two Gantt-style implementation charts showing phases, owners/workstreams, and timeline bands across Oct 2022 - May 2023 for Flipkart Friends and Flipkart Stars features; color-coded phases indicate sequential task progression
+sections:
+  - section_id: sec-gantt-banner
+    section_name: '"Implementation Gantt charts" section banner'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-center
+    section_purpose: Labels the slide's topic as a short section heading
+    expected_content_type: "short bold label on a yellow rounded banner"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-gantt-chart
+    section_name: Feature implementation Gantt table
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: "left-half / right-half"
+    section_purpose: Shows the phased development schedule for each feature
+    expected_content_type: "7-row task list x 8 month-column colored-cell schedule table, one per feature"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Left = Flipkart Friends schedule, right = Flipkart Stars schedule, both spanning Oct 2022-May 2023"
+      - "Each task row uses a distinct pastel fill color per phase (green=concept, gray=approvals/mockups, peach=development, blue-gray=beta testing, tan/orange=launch/promotion)"
+
+  - section_id: sec-footer-branding
+    section_name: Deck footer lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: bottom-strip
+    section_purpose: Persistent deck branding
+    expected_content_type: "WIRED + Power-of-1 logo lockup on an orange bar"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top-center banner, two mirrored Gantt tables side by side filling the middle ~60% of canvas height, generous white margin below before the footer strip"
+  reading_flow: "banner first, then the left Gantt table top-to-bottom, then the right Gantt table top-to-bottom"
+  density: moderate
+
+token_readings:
+  dominant_colors:
+    - "#FFFFFF white background"
+    - "#FFC220 yellow banner"
+    - "navy/black table borders and header text"
+    - "pastel task-phase fills: green, gray, peach, blue-gray, tan/orange"
+    - "#F2662A orange footer strip"
+  font_tendencies: "Bold table header text; regular task-name cells; bold parenthetical sub-descriptions beneath each task name"
+  spacing_rhythm: "Much more whitespace than pp3-5/8 — one of the cleanest content slides in the deck"
+  icon_style: "None"
+  chart_treatments: "Colored-cell Gantt table (identical token to p5's implementation timeline) — no native chart objects used"
+
+candidate_block_schemas:
+  - "Task x month colored-cell Gantt table, phase-color-coded, repeated per workstream"
+
+family_hints:
+  - "Confirms the colored-cell Gantt as a reusable block shared with p5's implementation timeline — likely the canonical 'implementation' family treatment for this deck"
+
+quality_flags: []

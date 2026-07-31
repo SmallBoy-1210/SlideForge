@@ -1,0 +1,81 @@
+observation_id: 'obs.others-mv-cityspace.p013'
+source_id: 'src.others-mv-cityspace'
+page: 13
+slide_archetype: 'appendix'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Titled ''Appendix'' with dense backup detail. Left side contains bulleted reference URLs; right side shows supplementary data visualization (India map of EV charging stations distribution by state, plus a bar chart of registered EVs by state). Reduced design care typical of appendix material; supports main deck argument with sources and supplementary charts.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Appendix title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-center'
+    section_purpose: 'Mark the slide as backup/supporting material'
+    expected_content_type: 'short bold topic label'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Institute and authority logo strip'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-band (both corners)'
+    section_purpose: 'Identify the presenting institute and the client authority'
+    expected_content_type: '2 institutional crest logos'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-reference-list'
+    section_name: 'Source URL list'
+    section_archetype: 'reference-list'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'left ~55%'
+    section_purpose: 'List source URLs supporting claims made earlier in the deck'
+    expected_content_type: '9 bulleted hyperlinked citations, some with long tracking-parameter URLs'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-charging-map'
+    section_name: 'India EV charging station map'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'right, upper'
+    section_purpose: 'Show the geographic distribution of public EV charging stations by Indian state'
+    expected_content_type: 'choropleth/annotated India map with per-state counts'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-ev-registration-bar'
+    section_name: 'Registered EVs by state bar chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'right, lower'
+    section_purpose: 'Compare total registered EVs (by vehicle segment) across the five leading states'
+    expected_content_type: 'stacked horizontal bar chart, 5 states x 3 segments, with a source citation'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Full-width title band; body split left (dense bulleted reference-link list, ~55% width) / right (two stacked supplementary charts: an India choropleth map above a horizontal bar chart)'
+  reading_flow: 'Title, then left reference list (top-to-bottom) in parallel with the right-hand map-then-bar-chart stack'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#4B1E73 (title, chart title accents)'
+    - '#D8B8E8-ish lavender-to-magenta choropleth fill'
+    - '#FFFFFF'
+    - 'Blue hyperlink-underline text for citations'
+  font_tendencies: 'Bold purple title; plain black/blue underlined body text for the reference list (visibly lower design polish than earlier slides, consistent with reduced appendix design care); small sans-serif chart labels'
+  spacing_rhythm: 'Left list is plain unstyled bullets (no card borders/icons, unlike the main deck); right charts are dense with small state-level labels'
+  icon_style: 'None on the reference-list side; standard map-and-bar-chart chrome on the right'
+  chart_treatments: 'Choropleth map with per-state numeric callouts; segmented horizontal bar chart with a small ''Source: Ministry of Power, Vahan Dashboard'' citation'
+candidate_block_schemas:
+  - 'Plain bulleted hyperlink citation list (reference-list), unstyled relative to the rest of the deck'
+family_hints:
+  - 'Marked drop in visual polish (no icons/card borders/color fills on the reference list) versus every other page in this deck — consistent with appendix''s ''reduced design care'' taxonomy signal'
+  - 'Charts here reuse the deck''s purple/lavender palette even in supplementary material'
+quality_flags:
+  - 'classification-boundary-checked: this page carries a dense reference list and two supplementary charts (not a bare ''Appendix'' title card), so the 2026-07-26 section-divider/appendix boundary ruling does not reclassify it — appendix confirmed'

@@ -1,0 +1,173 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p007
+source_id: src.prod-analytics-winzoboss5-national
+page: 7
+slide_archetype: solution-overview
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: ui-wireframe
+  rationale: 'Verified against render. Pass-1''s solution-overview (0.82) primary read holds: the slide is framed and titled as ''Uber Level Solution 1: Revamp Perception'' with an explicit recommendation paragraph proposing a targeted set of product/UI/UX initiatives. Sonnet-pass2 adds ui-wireframe as secondary (pass-1 did not record one): 3 of the 5 sub-strategies (GeoAdaptive UI, Play/Grow/Prove, Optimize Skill-Match UX) are demonstrated almost entirely through multiple annotated device-frame screens with red pointer-line callouts naming features -- the same grammar as the canonical ui-wireframe pattern, just embedded inside a solution-pitch slide rather than standing alone. Confidence held at 0.75 (solid, not escalation-required) since the recommendation framing at the top of the slide is unambiguous.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-part structure and highlight the current section (Solution).'
+    expected_content_type: '8 chevron segments, 1 highlighted'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-slide-title
+    section_name: 'Solution 1 title chip'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (left)'
+    section_purpose: 'Name this slide as the first of the solution pillars: perception revamp.'
+    expected_content_type: 'header chip, 2-line title'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-context-claim
+    section_name: 'Current perception context paragraph'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (right of title)'
+    section_purpose: 'Explain why WinZO''s current hyper-casual positioning under-serves urban Tier-1 gamers, motivating the solution.'
+    expected_content_type: '1 boxed paragraph (3-4 sentences)'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-recommendation
+    section_name: 'Proposed repositioning recommendation'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (full width, second row)'
+    section_purpose: 'State the recommended action: a targeted set of product, UI/UX, and experiential enhancements to reposition WinZO for Tier-1 while retaining existing segments.'
+    expected_content_type: '1 boxed paragraph (3-4 sentences)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-performance-refinement
+    section_name: 'Performance refinement rationale and cascade diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Argue the business impact of latency issues via a cause-to-consequence cascade from ''Laggy Experience'' down to ''Revenue Decline''.'
+    expected_content_type: 'header chip + rationale paragraph + 8-node cascading flow with elbow connectors'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.issue-tree.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Flows consequence-downward from one root cause rather than decomposing a question into contributing branches -- a directional variant of blk.issue-tree.001 (previously zero corpus evidence); orchestrator should judge whether a cause-cascade counts as grounding evidence.']
+  - section_id: sec-skillmatch-ux
+    section_name: 'Optimize Skill-Match UX rationale and mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Show the proposed skill-matching screen (opponent comparison, calibration gauges) as evidence for the UX-fairness improvement.'
+    expected_content_type: 'header chip + rationale paragraph + 1 annotated phone mockup'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Single hero mockup with side rationale text -- matches the ''single hero mockup with side callouts'' variant (test7).']
+  - section_id: sec-geoadaptive-ui
+    section_name: 'GeoAdaptive UI onboarding screen flow'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-left (upper)'
+    section_purpose: 'Walk through a 4-screen geo-adaptive onboarding flow (location welcome, session length, skill zones, preferences) with feature callouts explaining each design choice.'
+    expected_content_type: 'header chip + rec banner + 4 sequential phone mockups + 4 pointer-line callouts'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Strong match for the ''screen-flow chain with arrows'' variant of blk.product-mockup-flow.001.']
+  - section_id: sec-expand-portfolio
+    section_name: 'Expand Tier-1 game portfolio ideas'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-left (lower)'
+    section_purpose: 'Propose 3 new game concepts (time-bound crosswords/sudoku, nostalgia titles like Mario/Duck Hunt, trivia/quizzing) to fill the identified Tier-1 portfolio gap.'
+    expected_content_type: 'header chip + rec banner + 3 icon/image + caption cards'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-playgrowprove
+    section_name: 'Play, Grow, Prove app screen showcase'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Show the ladder/home, week-in-review, and performance screens with 5 pointer-line callouts explaining engagement mechanics (instant skill matching, curated skill zones, tournaments, adaptive-AI skill development, engagement nudges).'
+    expected_content_type: 'header chip + 3-4 phone mockups + 5 pointer-line callouts'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Matches the ''screen-flow chain with arrows'' variant, extending it to a non-onboarding, feature-showcase use case.']
+  - section_id: sec-badge-system
+    section_name: 'Badge/achievement system callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Tie the Badge Details and Quiz Master mockups to a rationale that Tier-1 gamers engage more with verifiable, shareable achievement systems than with low-stake play alone.'
+    expected_content_type: '2 additional phone mockups + 1 tagline callout + 1 rationale paragraph, connected by a pointer arrow'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-footer-logo
+    section_name: 'Footer brand watermark'
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Persistent WinZo brand watermark in the footer.'
+    expected_content_type: '1 logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip. Below it, a title+context row, then a full-width recommendation-panel row. Below that, 3 columns: left (Performance refinement cascade diagram above, Optimize Skill-Match UX mockup below), center-left (GeoAdaptive UI 4-screen flow above, Expand Portfolio idea cards below), right (Play/Grow/Prove mockup showcase above, badge-system callout below). Bottom-strip footer with center watermark and left team tag.'
+  reading_flow: 'top nav -> title/context/recommendation -> left column top-to-bottom -> center-left column top-to-bottom -> right column top-to-bottom -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#E63946 to #F4A261 (red-orange gradient sub-strategy header chips)', '#4B2E83 (purple context/rationale paragraph boxes)', '#1E3A8A (dark blue callout/rationale boxes)', '#0D1117 (near-black phone-mockup app screens)', '#FF5722 (orange in-app accent within mockups)', '#DC2626 (red pointer-line arrows)']
+  font_tendencies: 'Bold sans-serif for header chips and titles; regular sans-serif white-on-dark for mockup screen UI text; regular sans-serif white-on-blue for callout captions.'
+  spacing_rhythm: 'Three-column dense tiling with stacked sub-panels per column; mockups butted edge-to-edge with minimal gaps; callout captions placed in a dedicated right-side lane per mockup group.'
+  icon_style: 'In-app iconography (category tiles for Mind Games/Strategy/Sports/Esports, toggle switches, gauges) rendered inside the mockups themselves rather than as external decoration; nostalgia game imagery (Mario) used literally as a content icon.'
+  chart_treatments: 'One cascading cause-effect flow diagram (elbow connectors); one calibration gauge/dial inside a mockup; no traditional bar/line/pie charts on this slide.'
+candidate_block_schemas:
+  - 'Cause-to-consequence cascade flow (8 nodes, single root branching then reconverging) -- directly relevant evidence for blk.issue-tree.001, run in the opposite semantic direction (effects, not causes).'
+  - 'Idea card with representative icon/image + caption paragraph, no numeric heading -- a lighter insight-card variant used for brainstormed feature/game concepts.'
+family_hints:
+  - 'Sub-strategy header chips shift to a red-orange gradient (vs. the magenta-orange of p006 and pure orange-red of p002-p005) -- confirms a per-nav-tab or per-content-type color variation worth checking deck-wide.'
+  - 'Dark-mode phone-mockup screens (near-black UI) contrast sharply with the light overall deck background -- a deliberate device-realism convention.'
+  - 'Pointer-line callouts consistently rendered as red arrows from a blue caption box to a specific mockup element, repeated across all 3 mockup zones on this slide.'
+quality_flags: ['secondary-archetype-added-sonnet-pass2']

@@ -1,0 +1,81 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p011
+source_id: src.finance-exchequer-iima-netmeds
+page: 11
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  reasoning: 'Continuation of Porter''s 5 Forces: ''3b. Bargaining Power of Buy Side
+    Customers'' and ''4. Threat of Substitutes - High''. Two detailed analytical tables
+    analyzing buyer power and substitutes. Part of ongoing competitive structure diagnosis.'
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows which deck section this slide belongs to via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' remains the active label; this is page 3 of the 4-page Porter''s Five Forces sub-series.'
+- section_id: sec-key-message
+  section_name: 'Porter''s Five Forces banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Labels the recurring sub-series subject, identical text to p009/p010/p012.'
+  expected_content_type: 'full-width banner headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-force-table-buy-customers
+  section_name: 'Bargaining Power of Buy-Side Customers table'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: top-half
+  section_purpose: 'Concludes scoring the third force (buy-side customers) across buyer count, price sensitivity, and differentiation.'
+  expected_content_type: '4-column table (Parameter, Measurement, Facts, Attractiveness), 3 rows'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Introduced by sub-heading ''3b. Bargaining Power of Buy Side Customers - High'', which wraps to two lines and overlaps the table''s header row — same authoring defect seen on p009/p010.'
+- section_id: sec-force-table-substitutes
+  section_name: 'Threat of Substitutes table'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-half
+  section_purpose: 'Scores the fourth force (Threat of Substitutes) across price-performance tradeoffs and substitute count.'
+  expected_content_type: '4-column table (Parameter, Measurement, Facts, Attractiveness), 2 rows'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Introduced by sub-heading ''4. Threat of Substitutes - High'', which sits cleanly above its table with no overlap — unlike the two tables above it on this page.'
+  - 'Fits fully within the canvas; no overflow on this second table.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip plus banner; upper-body: sub-heading plus a 3-row force table (Buy-Side Customers); lower-body: second sub-heading plus a 2-row force table (Substitutes), both fitting within the canvas'
+  reading_flow: 'banner, then top-to-bottom through table one, then table two'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'teal #2CA9A6 (table header rows)'
+  - 'dark green #2E6B4F (bold left-column labels)'
+  - 'black body text'
+  fonts: 'sans-serif; bold dark-green row labels; regular black facts text'
+  spacing_rhythm: 'two shorter tables stacked with a cleaner gap than p010, reducing overflow risk'
+  icon_style: 'round bullet dots inside Facts cells'
+  chart_treatments: 'none (tables only)'
+candidate_block_schemas:
+- '4-column attractiveness-table: teal header row, bold left-label cells, bulleted facts cell, right-aligned Attractive/Unattractive verdict cell — same schema as p009/p010, reused twice on this page'
+family_hints:
+- 'multi-page repeated-table analytical block (shared with p009, p010, p012)'
+- 'two-tables-per-page pattern, here with only a partial recurrence of the overlap defect (first table only)'
+- 'breadcrumb-chevron-navigation strip (shared with p004 and onward)'
+quality_flags:
+- 'subheading-table-overlap'

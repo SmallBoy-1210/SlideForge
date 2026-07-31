@@ -1,0 +1,137 @@
+observation_id: obs.strategy-vodafone-2020.p002
+source_id: src.strategy-vodafone-2020
+page: 2
+slide_archetype: solution-overview
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  rationale: Presents VOIS (Vodafone Intelligent Solutions) with markets (26 countries),
+    offerings (standardization, transformation tech, IT/ITE processes, value creation,
+    employee management), and customer metrics. Big-idea pitch of the solution before
+    detail. Mixed diagnostic signals (problems to be solved section) but primary purpose
+    is solution overview.
+  secondary_archetype: diagnosis
+sections:
+  - section_id: sec-title
+    section_name: Slide title
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Name the entity/solution being introduced.
+    expected_content_type: headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: VOIS wordmark
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: top-right
+    section_purpose: Brand the slide with the entity being described.
+    expected_content_type: small wordmark on solid-fill tab
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-markets-diagram
+    section_name: VOIS geographic footprint
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: left-column (upper)
+    section_purpose: Show the scale and structure of VOIS''s market presence.
+    expected_content_type: root/hub network diagram (4 named countries + a "26 Countries Globally" hub, bidirectional arrows) plus 3 caption strips
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Not a clean issue-tree: arrows run both from the header down to the 4 countries AND from the countries back up/across to the summary hub node, so it reconverges rather than only branching — a hub-and-spoke network read, not linked to blk.issue-tree.001.'
+  - section_id: sec-offerings-list
+    section_name: VOIS service offerings
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: center-column (upper)
+    section_purpose: Pitch VOIS''s core service offerings paired with their business benefit.
+    expected_content_type: 4 rows, each a left chevron label + center icon badge + right chevron benefit label
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Paired feature-icon-benefit chevron row, not a bordered card — an icon-label-list variant rather than a classic bordered insight-card.'
+  - section_id: sec-stat-cluster
+    section_name: VOIS scale metrics
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: right-column (upper)
+    section_purpose: Quantify VOIS''s current operating scale as credibility evidence.
+    expected_content_type: 4 icon + colored-box + bold-numeral stats (enterprise customers, end users, employees, monthly transactions)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rectangular icon+numeral badges, not circular rings — a distinct stat-cluster treatment from blk.stat-ring-badge.001''s ring/circle anatomy; not linked as a direct match.'
+  - section_id: sec-objectives
+    section_name: Objectives of VOIS
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-left
+    section_purpose: State VOIS''s own strategic objectives underpinning the solution pitch.
+    expected_content_type: 6-item bullet list under a dark-red chip header
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+  - section_id: sec-value-addition
+    section_name: Value addition to Vodafone
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-center
+    section_purpose: Enumerate the functional domains where VOIS adds value to Vodafone.
+    expected_content_type: 8-cell grid (2 columns x 4 rows), each a bold-lead-in term + short description
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+  - section_id: sec-problems
+    section_name: Problems to be solved
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-right
+    section_purpose: Name the operational problems the rest of the deck''s recommendation must address — the diagnosis-flavored counterweight to the pitch.
+    expected_content_type: 4-item bullet list under a dark-red chip header
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'This is the section carrying the slide''s secondary diagnosis signal (pass-1''s hybrid flag) — root-cause-flavored problem statements, not solution content; the other 7/8 of the slide is solution-overview, so the hybrid is real but not 50/50.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top band: title left, VOIS wordmark tab right. Row 1 (three columns): markets network diagram | offerings chevron list | scale-metric stat cluster. Row 2 (three columns, divided by dotted verticals): objectives bullet list | value-addition 8-cell grid | problems-to-be-solved bullet list.'
+  reading_flow: 'Title, then left-to-right across row 1 (markets -> offerings -> stats), then left-to-right across row 2 (objectives -> value addition -> problems).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#7A0C0C', name: 'deep maroon banner/chip fill (VOIS brand red)' }
+    - { hex: '#C8102E', name: 'brighter red accent (icon badges, arrows)' }
+    - { hex: '#F7D9D9', name: 'pale pink box fills throughout' }
+    - { hex: '#FFFFFF', name: 'white canvas and banner text' }
+  fonts:
+    heading: 'sans-serif bold, white on maroon chip fills'
+    body: 'sans-serif regular; bold lead-in terms in the value-addition grid'
+  spacing_rhythm: 'tight grid, dotted vertical rules separating the three row-2 columns'
+  icon_style: 'small flat duotone icons in circular red badges (globe, currency, robot, person) — consistent single-hue icon treatment'
+  chart_treatments: 'none; all data presented as labeled boxes/badges, no axis charts'
+candidate_block_schemas:
+  - 'Hub-and-spoke network diagram (header -> 4 named nodes -> reconverging summary hub, bidirectional arrows) — no existing block matches; structurally distinct from the issue-tree''s one-way branching.'
+  - 'Rectangular icon+colored-box+bold-numeral stat badge (non-circular) — a stat-cluster treatment not covered by blk.stat-ring-badge.001''s ring anatomy; possible second stat block variant if it recurs.'
+family_hints:
+  - 'VOIS brand maroon/pink-tint palette, distinct from both the unstop deck (navy/gold) and this deck''s own team-intro red (p001 uses a darker, more saturated red field)'
+  - 'Dark-red solid chip headers used as the uniform zone-label device across a 6-zone grid slide'
+quality_flags: []

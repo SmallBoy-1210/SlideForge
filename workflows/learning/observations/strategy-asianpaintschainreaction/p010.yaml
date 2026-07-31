@@ -1,0 +1,66 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p010'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 10
+slide_archetype: 'appendix'
+classification:
+  confidence: 0.93
+  classified_by: 'sonnet-pass2'
+  rationale: 'Render confirms dense backup detail (two side-by-side costing-method tables reproducing and extending p008''s cost-model figures) in a visibly lower-design-care register: plain black-text title and thin dashed-black boxes replace the deck''s usual gradient banners and purple chrome. Not a bare divider (per the appendix-vs-section-divider ruling) — substantial calculation content is present throughout. Pass-1 label and confidence retained.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Appendix topic heading'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'top-center'
+    section_purpose: 'Label the page as backup calculations/comparison material.'
+    expected_content_type: 'plain bold text, 2 lines ("Appendix" / "Calculations / Comparison")'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Plain black bold centered text with no gradient fill or dashed-purple frame — a deliberate design-care drop from the body-slide title banner grammar (p002-p008), consistent with appendix register.'
+  - section_id: 'sec-cpt-method-table'
+    section_name: 'CPT method cost tables'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'left-half'
+    section_purpose: 'Show the full calculation backing the old cost-per-tonnage method and its annual cost/saving figures, extending p008''s summary with complete workings.'
+    expected_content_type: 'dashed-border label + 3 stacked purple-header tables (parameters, volume split, cost per KG) + red-dashed highlighted freight-cost and saving figures'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Data is a superset of p008''s "Current Cost Structure of DP" panel — this page is that panel''s full backup, a standard appendix behavior (detail the main deck only summarizes).'
+      - 'Purple table-header fill is retained from the body-slide token set even though the surrounding chrome is stripped — color is reserved for functional table structure, not decoration, in this register.'
+  - section_id: 'sec-cpkm-method-table'
+    section_name: 'CPKm method comparison table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'appendix'
+    relative_position: 'right-half'
+    section_purpose: 'Show the full per-vehicle-type workings for the new cost-per-KM method over a 200KM area, and the resulting ~10% saving versus the CPT method.'
+    expected_content_type: 'dashed-border label + vehicle-type x metric table (capacity, trips, KM/day, price/trip) + red-dashed highlighted result figures + a boxed "Approx. 10% saving" callout + a caveat note + data-source tag'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Red dashed connector links the two methods'' result cells directly to the "Approx. 10% saving" box — the same cross-reference-by-color/connector convention seen throughout this deck (p003, p005, p007).'
+      - 'Small "excluded other cost like Vendor Support Cost" caveat and "Excel Sheet" source tag are minor annotation notes attached to this table, not separate sections.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Deck-wide chrome retained (top tick strip, brand lockup, bottom dot/gear strip); plain black two-line title (top-center); left half CPT-method table stack; right half CPKm-method table + saving callout + notes.'
+  reading_flow: 'Title -> left CPT-method tables (top-down) -> right CPKm-method table -> red-dashed connector to the 10% saving callout -> caveat/source notes.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2683', name: 'purple (table header rows only)' }
+    - { hex: '#E63329', name: 'red (dashed highlight/connector boxes)' }
+    - { hex: '#1B1B1B', name: 'black (title text, dashed-border labels)' }
+    - { hex: '#FFFFFF', name: 'white (background)' }
+  font_tendencies: 'Plain bold black sans for the title (no gradient chrome); bold sans table headers; regular sans table body; italic grey for parenthetical unit notes.'
+  spacing_rhythm: 'Two clear side-by-side column blocks with generous internal table row spacing; noticeably more whitespace than the body-slide equivalents.'
+  icon_style: 'None — no icons on this page, consistent with reduced appendix design care.'
+  chart_treatments: 'None — tables only.'
+candidate_block_schemas: []
+family_hints:
+  - 'Appendix register drops the deck''s purple/orange gradient banner and dashed-purple corp frame entirely, keeping only functional purple table headers and red highlight boxes — a clear, deck-wide low-design-care signal for backup pages.'
+quality_flags: []

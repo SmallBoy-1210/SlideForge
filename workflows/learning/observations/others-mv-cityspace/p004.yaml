@@ -1,0 +1,60 @@
+observation_id: 'obs.others-mv-cityspace.p004'
+source_id: 'src.others-mv-cityspace'
+page: 4
+slide_archetype: 'candidate:global-benchmark-showcase'
+classification:
+  confidence: 0.55
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'competitive-landscape'
+  rationale: 'Presents six national/city case studies (Norway, Shenzhen, Pittsburgh, Berlin, Copenhagen, Barcelona) as external precedent/best-practice benchmarks that later solution slides draw on; each card names a policy/technology model, lists supporting initiatives, and closes with a boxed takeaway sentence.'
+  escalation_reason: 'No literal competitors, positioning map, or feature-comparison table is present, so competitive-landscape is only a loose analog (pass-1 chose it at 0.80 but the taxonomy signals it lists — 2x2 maps, competitor logo grids, feature tables — do not actually appear). The slide''s real purpose is precedent-setting via global case studies feeding a later solution pitch, which no current archetype names directly. Proposing candidate:global-benchmark-showcase for orchestrator review; worth checking whether this pattern recurs elsewhere in the corpus (case-study-grid slides are common in case-competition decks).'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Global Innovations in Mobility title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'candidate:global-benchmark-showcase'
+    relative_position: 'top, full-width'
+    section_purpose: 'Name the slide''s topic'
+    expected_content_type: 'short bold topic label'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'No corner logos visible on this page, unlike most other slides in the deck'
+  - section_id: 'sec-benchmark-grid'
+    section_name: 'Six-country mobility case-study grid'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'candidate:global-benchmark-showcase'
+    relative_position: 'full-canvas 3x2 grid'
+    section_purpose: 'Present one global city/country mobility case study per card as precedent for the team''s own solution design'
+    expected_content_type: 'flag icon + city/country name banner + underlined strategy headline + 4 icon bullets + a boxed italic takeaway sentence, x6'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Cards: Norway, Shenzhen (China), Pittsburgh (USA) on row 1; Berlin (Germany), Copenhagen (Denmark), Barcelona (Spain) on row 2'
+      - 'Each card ends with a bordered, bold-italic ''so-what'' takeaway sentence'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: '3-column x 2-row grid of equally sized bordered cards beneath a full-width title band; each card internally stacks a flag+name header, headline, bullet list, and a bottom takeaway box'
+  reading_flow: 'Left-to-right, top-to-bottom across the 6 cards (Norway, Shenzhen, Pittsburgh / Berlin, Copenhagen, Barcelona)'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#4B1E73 (purple card-header banners)'
+    - '#EDE3F5 (card body fill)'
+    - '#FFFFFF (canvas)'
+    - 'National flag colors as per-card accents'
+  font_tendencies: 'Bold purple banner labels, underlined bold-italic strategy headlines, black bullet body text, bold italic takeaway sentences in bottom boxes'
+  spacing_rhythm: 'Uniform 3x2 card grid with consistent internal padding and a thin purple rule separating rows/columns'
+  icon_style: 'National flag thumbnails plus one representative line/flat icon per card; small bullet icons for each sub-point'
+  chart_treatments: 'None'
+candidate_block_schemas:
+  - 'Flag + jurisdiction-name banner + headline + 4 bullets + boxed takeaway sentence, repeated card'
+family_hints:
+  - 'Consistent purple-bordered card grid also used for pillar/workstream slides elsewhere in the deck'
+  - 'Boxed italicized takeaway sentence is a recurring ''so-what'' micro-pattern inside cards'
+quality_flags:
+  - 'candidate-archetype-proposed'
+  - 'escalate-to-orchestrator'
+  - 'pass1-content-mismatch-corrected: top section coarse-labeled key-message-banner for the plain descriptive title ''Global Innovations in Mobility: What the World Has Done''; corrected to slide-title'

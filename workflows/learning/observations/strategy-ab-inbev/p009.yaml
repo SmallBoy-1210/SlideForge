@@ -1,0 +1,99 @@
+observation_id: obs.strategy-ab-inbev.p009
+source_id: src.strategy-ab-inbev
+page: 9
+slide_archetype: 'candidate:sustainability-strategy'
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.6
+  secondary_archetype: recommendation
+  rationale: 'Verified against render: four ESG pillars (Smart Agriculture, Circular Packaging, Water Stewardship, Climate Action), each with initiative sub-cards and a competitor-benchmark ''USE CASE'' footer. No archetype in docs/slide-archetype-taxonomy.md fits cleanly: it is not phased/owner-based (rules out implementation), not root-cause analysis (rules out diagnosis), and not a single named product pitch (rules out solution-overview). Content is closest to a set of recommended CSR initiatives, so `recommendation` is recorded as secondary. Pass-1 independently proposed the same candidate slug at 0.65 confidence — I agree with the fit assessment and the sub-0.70 score; this stays below threshold and is escalated rather than forced into an ill-fitting canonical archetype.'
+  escalation_reason: 'Sonnet confidence (0.6) below 0.70 threshold and a new candidate: archetype is proposed — per CLAUDE.md escalation ladder, routed to orchestrator for a taxonomy decision (promote candidate:sustainability-strategy, or fold into an existing archetype with a documented rationale).'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide topic band'
+    section_archetype: slide-title
+    parent_slide_archetype: 'candidate:sustainability-strategy'
+    relative_position: top-band
+    section_purpose: 'Name the slide topic (four pillars of sustainability) as a plain numbered label.'
+    expected_content_type: 'short bold title text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s key-message-banner: topic label, not a claim sentence; fits slide-title.'
+  - section_id: sec-pillar-smart-agriculture
+    section_name: 'Smart Agriculture pillar'
+    section_archetype: insight-card
+    parent_slide_archetype: 'candidate:sustainability-strategy'
+    relative_position: r1c1
+    section_purpose: 'Present the Smart Agriculture pillar''s initiatives (farmer engagement, sustainable sourcing) and a competitor use-case benchmark.'
+    expected_content_type: 'pill header + icon + 2 initiative sub-boxes + colored USE CASE footer strip'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Contains a small triangular Farmers-Industries-Government relationship diagram with bidirectional arrows — a mutual-relationship sketch, structurally distinct from the arc-based flywheel block; not linked.'
+  - section_id: sec-pillar-circular-packaging
+    section_name: 'Circular Packaging pillar'
+    section_archetype: insight-card
+    parent_slide_archetype: 'candidate:sustainability-strategy'
+    relative_position: r1c2
+    section_purpose: 'Present the Circular Packaging pillar''s initiatives (sustainable materials, reuse/return scheme) and a competitor use-case benchmark.'
+    expected_content_type: 'pill header + icon + 2 initiative sub-boxes + colored USE CASE footer strip'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-pillar-water-stewardship
+    section_name: 'Water Stewardship pillar'
+    section_archetype: insight-card
+    parent_slide_archetype: 'candidate:sustainability-strategy'
+    relative_position: r2c1
+    section_purpose: 'Present the Water Stewardship pillar''s initiatives (conservation, water-efficient production) and a competitor use-case benchmark.'
+    expected_content_type: 'pill header + icon + 2 initiative sub-boxes + colored USE CASE footer strip'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-pillar-climate-action
+    section_name: 'Climate Action pillar'
+    section_archetype: insight-card
+    parent_slide_archetype: 'candidate:sustainability-strategy'
+    relative_position: r2c2
+    section_purpose: 'Present the Climate Action pillar''s initiatives (renewable energy, carbon-neutral production) and a competitor use-case benchmark.'
+    expected_content_type: 'pill header + icon + 2 initiative sub-boxes + colored USE CASE footer strip'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: '2x2 grid of equal quadrants (r1c1 Smart Agriculture, r1c2 Circular Packaging, r2c1 Water Stewardship, r2c2 Climate Action), divided by one full-height vertical rule and one full-width horizontal rule'
+  reading_flow: 'top-band title, then left-to-right, top-to-bottom across the four quadrants (Z-pattern)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    quadrant_green: '#4C7A3D'
+    quadrant_peach: '#F2C9A0'
+    quadrant_blue: '#2F6FB0'
+    quadrant_gold: '#C9A227'
+  typography: 'Sans-serif; italic pill headers per quadrant; bold colored keyword emphasis in body paragraphs.'
+  spacing_rhythm: 'Strict 2x2 quadrant grid with a literal cross-line divider, each quadrant internally subdivided into header + 2 sub-boxes + footer strip.'
+  icon_style: 'Flat colorful stock icons per pillar (harvest basket, cans, water droplet cycle, globe/thermometer) plus small illustration vignettes (farmer photo, recycling bins, EV charging, carbon-neutral seal).'
+  chart_treatments: 'none — this page is icon/card-led, not chart-led.'
+candidate_block_schemas:
+  - 'Small triangular Farmers-Industries-Government relationship diagram with bidirectional arrows nested inside the Smart Agriculture quadrant.'
+family_hints:
+  - 'The whole-slide 2x2 grid (one vertical + one horizontal divider) visually resembles blk.two-by-two-matrix.001''s quadrant construction, but there are no axis-end labels (no low/high poles) — the quadrants are four independent category pillars, not a positioning matrix. NOT linked, in contrast to the genuine BCG-style matrix confirmed on p014.'
+quality_flags:
+  - 'section-label-corrected: key-message-banner -> slide-title (topic label, no claim sentence)'
+  - 'escalate-to-orchestrator: candidate:sustainability-strategy proposed, confidence 0.6 (resolves pass-1''s 0.65 flag by confirming the same fit assessment, not by clearing the threshold)'

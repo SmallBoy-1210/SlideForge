@@ -1,0 +1,126 @@
+observation_id: obs.finance-idfc-fame-2024.p002
+source_id: src.finance-idfc-fame-2024
+page: 2
+slide_archetype: problem-framing
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: diagnosis
+  rationale: 'Resolving the 0.68 pass-1 flag on render evidence. The slide is a genuine dual-purpose page (market-research findings + case setup), but its structural backbone is the full-width "CASE BACKGROUND" band at the bottom - a literal FASTag Overview -> Key Challenges -> Case Objective triad - which is the textbook problem-framing signature (restates/reframes the case problem and context, situational data without formal diagnosis). All of the upper-canvas content (highlights, interviews, pain points, user categories, competitive landscape) functions as situational evidence feeding that framing rather than a rigorous root-cause analysis, so problem-framing is primary. diagnosis is kept as secondary because the Pain Points list and interview quotes do explain *why* passenger-vehicle adoption lags (the closest thing to a driver analysis on the page). Confidence set to 0.72 (just above the usable threshold) to reflect that this is a considered call on a genuinely mixed slide, not a clean textbook match; flagging in quality_flags for visibility rather than escalating, since a decision was reached.'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'FASTag and FAME program logos'
+    section_archetype: logo-strip
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-band (left and right corners)'
+    section_purpose: 'Brand the page with the FASTag product mark and the FAME competition mark'
+    expected_content_type: 'two small logo lockups flanking the header title'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Page header'
+    section_archetype: slide-title
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-band (center)'
+    section_purpose: 'Name the page as the market research and case deliverables summary'
+    expected_content_type: 'single bold centered line, maroon serif/sans caps text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-highlights
+    section_name: 'IDFC Bank and FASTag India highlights'
+    section_archetype: stat-cluster
+    parent_slide_archetype: problem-framing
+    relative_position: 'left-third (top)'
+    section_purpose: 'Ground the case in current market scale (share, transaction volume, issuance, per-tag revenue)'
+    expected_content_type: '4 oversized numeral pairs joined by "=" to a derived metric, plus a small India map icon'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-user-categories
+    section_name: 'Passenger vs. commercial vehicle usage split'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'left-third (mid)'
+    section_purpose: 'Explain the two user segments and their differing FASTag revenue contribution'
+    expected_content_type: 'FASTag logo branching into two labeled paths (car icon + cross, truck icon + check) with a caption line under each'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-competitive-landscape
+    section_name: 'Competitive landscape logo grid'
+    section_archetype: logo-strip
+    parent_slide_archetype: problem-framing
+    relative_position: 'left-third (bottom)'
+    section_purpose: 'Show the density of competing bank issuers in the FASTag market'
+    expected_content_type: '7 bank logos in a grid plus a callout stat ("38 banks are Live on NETC")'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-interview-quotes
+    section_name: 'In-person interview reveals'
+    section_archetype: quote-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'center-column (top)'
+    section_purpose: 'Give voice-of-customer evidence for low passenger-vehicle FASTag engagement'
+    expected_content_type: 'grey circular avatar icon + italicized quote + bold name/role/city attribution, repeated 2x'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-pain-points
+    section_name: 'Pain points list'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'right-third (top)'
+    section_purpose: 'Enumerate the concrete user-reported issues that suppress usage'
+    expected_content_type: '7-item bulleted list with chevron markers'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-case-background
+    section_name: 'FASTag overview, key challenges, case objective'
+    section_archetype: insight-card
+    parent_slide_archetype: problem-framing
+    relative_position: 'bottom-strip (full width)'
+    section_purpose: 'State the case background, the core imbalance problem, and the objective the team must solve'
+    expected_content_type: '3 bordered rounded-rect cards (Overview / Key Challenges / Objective), each with a maroon header bar and a paragraph of orange body text, linked by red arrow icons'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'This triad is the slide''s structural climax: it is the only zone with a full-width band and explicit left-to-right arrow connectors, marking it as the intended takeaway'
+quality_flags:
+  - 'classification-hybrid-resolved-see-rationale'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: FASTag logo (left) + slide title (center) + FAME logo (right)
+    left-third: Highlights stat block -> User Categories diagram -> Competitive Landscape logo grid, stacked top-to-bottom, separated by maroon header bars
+    center-third: In-person Interview Reveals (2 quote cards)
+    right-third: Pain Points bulleted list
+    bottom-strip (full width): CASE BACKGROUND band with 3 linked cards (FASTag Overview / Key Challenges / Case Objective)
+  reading_flow: 'title -> left column top-to-bottom (highlights -> user categories -> competitive landscape) in parallel with center (interview quotes) and right (pain points) -> bottom full-width case-background triad read left to right'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#8C1D2B', name: 'deep maroon-red', usage: 'section header bars, dashed divider rules, title text' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'page background and card fills' }
+    - { hex: '#F58220', name: 'brand orange', usage: 'FASTag logo, case-background card body text, some stat numerals' }
+    - { hex: '#1A1A1A', name: 'near-black', usage: 'pain-points and highlights body text' }
+  typography:
+    family: 'sans-serif throughout (headers bold caps on maroon bars, body text regular weight)'
+    weight_contrast: 'moderate - bold maroon header labels vs. regular-weight bulleted/paragraph body text'
+    notes: 'quote text is italicized within the quote cards; case-background paragraphs are set in colored (orange/red) body text rather than black'
+  spacing_rhythm: 'tight 3-column grid separated by dashed maroon vertical rules; each content group is capped with its own solid maroon header bar'
+  icon_style: 'mix of flat colorful pictograms (car/truck/checkmark-cross icons, India map, red bullseye target) and generic grey silhouette avatar icons for the interview quotes'
+  chart_treatments: 'no charts on this page - stats are presented as bare oversized numerals rather than plotted data'
+candidate_block_schemas:
+  - 'maroon header-bar + white content-panel card, reused for every content group on the page'
+  - 'big-numeral stat pair connected by an "=" sign to a derived metric (e.g., 63cr / 19M+ = Rs33)'
+  - 'quote card: grey circular avatar icon + italic quote + bold name/role/city attribution, on a light-grey fill'
+  - 'red-arrow-linked 3-card narrative sequence (Overview -> Challenges -> Objective)'
+family_hints:
+  - 'the same deep-maroon header-bar treatment reappears as the "BIG IDEA" banners on p003-p008, suggesting a deck-wide family signature'
+  - 'dashed maroon rules are used as column/section dividers throughout the deck'
+  - 'flat colorful pictogram icon set is distinct from the generic grey line-avatar used only for person quotes'

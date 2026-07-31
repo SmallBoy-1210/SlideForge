@@ -1,0 +1,76 @@
+observation_id: 'obs.marketing-rebel-foods.p001'
+source_id: 'src.marketing-rebel-foods'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook title slide: sponsor/client brand lockup (Rebel Foods presents EatSure Cloud), italic case title and team name, host-institution logo, and two team-member photo cards. Render-verified against p001.png — no argument or data content present. Archetype and confidence confirmed unchanged from pass-1.'
+sections:
+  - section_id: 'sec-brand-lockup'
+    section_name: 'Rebel Foods / EatSure Cloud sponsor lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-center'
+    section_purpose: 'Identify the case sponsor and client brand (Rebel Foods presenting the EatSure Cloud case) before the case title'
+    expected_content_type: 'stacked sponsor + product logo lockup with a thin ''Presents'' divider rule'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Largest, most saturated-color element on the slide (bright green EatSure Cloud wordmark against solid purple field) — reads as the visual focal point ahead of the case-title text below it'
+  - section_id: 'sec-slide-title'
+    section_name: 'Case title and team name'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center'
+    section_purpose: 'State the case title and the presenting team/institution'
+    expected_content_type: 'one italic sentence-case headline plus one bold all-caps team/institution line, separated by a thin horizontal rule above them'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-institution-logo'
+    section_name: 'Host institution logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-left'
+    section_purpose: 'Identify the presenting institution (IIM Lucknow)'
+    expected_content_type: 'small circular crest logo'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-team-personas'
+    section_name: 'Team member photo cards'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-center'
+    section_purpose: 'Introduce the two presenting team members by face and name'
+    expected_content_type: 'circular cropped headshot photo + name label, repeated per member'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Pass-1 coarse label called this zone ''team-intro'' — a slide-archetype term, not a valid section archetype. Corrected to persona-card because portraits are present; per taxonomy, team-attribution is reserved for the no-portrait variant'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: institution logo | top-center: sponsor/client brand lockup | center: case title + team name | bottom-center: two circular team-member photo cards with name labels'
+  reading_flow: 'top-down, center-anchored: brand lockup, then title/team line, then team photos'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#4B3FA8 solid indigo-purple background fill'
+    - '#FFFFFF white logo wordmark and body text'
+    - '#39B54A bright green EatSure Cloud accent'
+    - '#B9C2F2 pale lavender for italic title/team text'
+  font_tendencies: 'Sans-serif throughout; italic bold for the case-title sentence, upright bold all-caps for the team/institution line and member names — no serif use observed'
+  spacing_rhythm: 'Generous vertical whitespace; content vertically stacked and centered with wide margins on both sides'
+  icon_style: 'None — only photographic headshots and vector logos present on this slide'
+  chart_treatments: 'n/a — no charts on this slide'
+candidate_block_schemas:
+  - 'Stacked sponsor+client logo lockup on a solid color field, divided by a thin rule labeled ''Presents'''
+  - 'Circular cropped headshot + name label pair, repeated per team member'
+family_hints:
+  - 'Solid indigo-purple full-bleed background with light-lavender display type is the deck''s title-slide-only palette; content slides switch to a white body / purple header-band system starting p002'
+quality_flags: []

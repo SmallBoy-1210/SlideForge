@@ -1,0 +1,82 @@
+observation_id: 'obs.marketing-asian-paints-canvas-2021.p006'
+source_id: 'src.marketing-asian-paints-canvas-2021'
+page: 6
+slide_archetype: 'customer-persona'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Central focus on "Consumer Persona" with three detailed persona cards (Simran Dash, 25yo, Bhubaneswar; Raj Malhotra, 31yo, Bangalore; Dharam Vir, 42yo, Mumbai). Each persona has demographics, DIY pattern, motivation, and occasion sections. Lower section adds "Product Trends - House Decor" with Spray Paints and Wallpaper Sticks usage patterns and market signals. Verified against render: matches exactly; no correction needed.'
+sections:
+  - section_id: 'sec-deck-nav'
+    section_name: 'Four-part deck section tabs'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band'
+    section_purpose: 'Shows deck position with "Marketing Strategy" highlighted.'
+    expected_content_type: '4 chevron-shaped tab labels, one highlighted'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-consumer-persona-banner'
+    section_name: 'Consumer Persona banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'top-band (row 2, full-width)'
+    section_purpose: 'Titles the slide and signals the persona-card content that follows.'
+    expected_content_type: 'short bold red banner label'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-persona-cards'
+    section_name: 'Three named consumer personas'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'center (upper two-thirds)'
+    section_purpose: 'Profiles three distinct named DIY customers (Simran, Raj, Dharam) across demographics, DIY pattern, motivation, and occasion, illustrating segment diversity.'
+    expected_content_type: 'avatar icon + name/age/city + 4 attribute rows, repeated per person'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-product-trends-banner'
+    section_name: 'Product Trends - House Decor banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-third (band header)'
+    section_purpose: 'Introduces a secondary zone on emerging product-usage trends among the profiled personas.'
+    expected_content_type: 'short bold gold banner label'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-product-trends-detail'
+    section_name: 'Spray Paints / Wallpaper Sticks usage trends'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'customer-persona'
+    relative_position: 'bottom-third'
+    section_purpose: 'Describes two emerging product-usage patterns (spray paints for graffiti/customization, wallpaper sticks for themed decor) with supporting product imagery.'
+    expected_content_type: 'two side-by-side boxed insights, each with a product image + "Use" label + bullet description'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip; row 2: "Consumer Persona" banner; center (upper two-thirds): 3 persona cards side by side, each with a demographics icon then 4 stacked attribute rows; bottom-third: "Product Trends" banner then 2 side-by-side product-insight boxes'
+  reading_flow: 'Top-down through nav and title, then left-to-right across the three persona columns reading each top-to-bottom (avatar -> demographics -> DIY pattern -> motivation -> occasion), then down into the two product-trend boxes at the bottom.'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - '#E8354A (crimson red -- Consumer Persona banner, active nav tab)'
+    - '#F2A900 (mustard gold -- Product Trends banner, table header fills)'
+    - '#FCE8A0 (pale yellow -- product-trend "Use" cell fill)'
+    - '#2B1B4E (deep purple/navy -- row-label cells)'
+    - '#FFFFFF (background/card fill)'
+  font_tendencies: 'Sans-serif; bold white text on colored banners; bold black lead-in phrases within bullets (e.g. "Simran Dash, 25 years old"); regular weight for supporting descriptive bullets.'
+  spacing_rhythm: 'Even 3-column grid for the personas with consistent row heights per attribute category; the product-trends zone below uses a simpler 2-column split with more internal padding than the dense pages before it.'
+  icon_style: 'Flat colored circular avatar icons (one per persona, differentiated by hair/skin tone) plus small category icons (person pair, checklist, motivation figure, calendar/occasion icon) reused identically across the three persona columns.'
+  chart_treatment: 'None; page is card-and-table driven, with real product photography (spray-paint cans, wallpaper sticker pack) rather than charts.'
+candidate_block_schemas:
+  - 'Persona-card row: avatar icon + name/age/city header, followed by 4 fixed attribute-category rows (Demographics/DIY Pattern/Motivation/Occasion), repeated 3x'
+  - 'Product-insight pair: product photo + "Use" label chip + bullet description, repeated 2x'
+family_hints:
+  - 'Persona avatar icon style (flat colored circular head silhouettes) is distinct from the social/e-commerce icon set on p001 and p004 -- likely a separate icon subset reserved for persona/people content'
+  - 'Consistent red/gold banner-header convention for section labels continues from prior pages'
+quality_flags: []

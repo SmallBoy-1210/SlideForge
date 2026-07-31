@@ -1,0 +1,90 @@
+observation_id: 'obs.prod-analytics-isb-analytics-strategy.p001'
+source_id: 'src.prod-analytics-isb-analytics-strategy'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.96
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook case-competition title slide with ADVAITA 2024 logo, competition name (Analytics Strategy Challenge), ProcDNA branding with a DNA-helix mark, ISB logo, a thematic data-analytics illustration, team name (pgp39478), and team-member introductions with circular photos. All title-slide signals present. Re-verified against render p001.png -- content and archetype confirmed, no change.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Competition name and presenter kicker'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'center-left'
+    section_purpose: 'Names the competition (Analytics Strategy Challenge) under a ''ProcDNA presents'' kicker and DNA-helix brand mark.'
+    expected_content_type: 'kicker logo + ''presents'' text + large serif headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Headline rendered in a large bold navy serif face, distinct from the sans-serif body text used elsewhere on the slide.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Data-analytics team illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right, right-of-title'
+    section_purpose: 'Sets a data/finance-analytics tone via a flat-illustration scene of figures working with charts, percentages, and currency.'
+    expected_content_type: 'large decorative illustration'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-logo-strip'
+    section_name: 'Competition and institution logos'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'scattered corners and center (top-left, top-right, center)'
+    section_purpose: 'Credits the competition brand (ADVAITA 2024, top-left), host school (ISB, top-right), and participating institute (IIM Lucknow crest, center).'
+    expected_content_type: '3 logos at fixed but non-adjacent positions'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Unlike a typical single-row logo-strip, these 3 marks are scattered across the canvas rather than aligned in one row; grouped as one section by shared credit-giving purpose.'
+  - section_id: 'sec-team-attribution'
+    section_name: 'Team name line'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'title'
+    relative_position: 'center, below the IIM Lucknow crest'
+    section_purpose: 'States the team''s competition entry code as plain italic text, separate from the persona cards below.'
+    expected_content_type: 'single bold italic line (''Team Name: pgp39478'')'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-persona-cards'
+    section_name: 'Team member photo row'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'title'
+    relative_position: 'bottom-band'
+    section_purpose: 'Introduces the three team members with circular headshots and names.'
+    expected_content_type: 'circular photo + bold name caption, x3'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 3 (Rohit Shrivastava, Anshul Verma, Parth Khandar); no role or descriptor beyond the name, but the presence of portraits routes this to persona-card rather than team-attribution per the taxonomy''s own portrait rule -- distinct from deck A''s p001, which uses team-attribution because it has no portraits at all.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: ADVAITA 2024 logo; top-center: ProcDNA ''presents'' kicker + DNA-helix mark; center-left: ''Analytics Strategy Challenge'' headline; top-right: data-analytics hero illustration; far-top-right corner: ISB logo; center: IIM Lucknow crest; below crest: team-name line; bottom-band: 3 circular team-member photos with name captions.'
+  reading_flow: 'top row of logos scanned first, then the centered headline, then down through the IIM Lucknow crest and team-name line to the bottom row of member photos; the hero illustration is read opportunistically to the right of the headline.'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - 'navy #17335C (headline text, team-name text)'
+    - 'forest green #1F5C33 (ADVAITA logo mark)'
+    - 'white #FFFFFF background'
+    - 'multi-colour flat-illustration palette (orange/blue/purple figures and bar chart) in the hero visual'
+  font_tendencies: 'bold serif for the main headline (''Analytics Strategy Challenge''); sans-serif for ''presents'', team-name, and member-name captions; italic used for the team-name line and headline together, an unusual serif-italic combination.'
+  spacing_rhythm: 'logos and marks placed at fixed corner/center anchor points rather than one aligned strip; generous vertical whitespace between the headline block and the photo row.'
+  icon_style: 'photographic circular headshots for personas; vector flat-illustration style (not icon-badge) for the hero visual; vector logos otherwise.'
+  chart_treatment: 'not applicable -- the bar/line/pie shapes in the hero illustration are decorative scene props, not a data chart.'
+candidate_block_schemas:
+  - 'multi-logo title header: 2-3 sponsor/institution logos placed at fixed but non-aligned canvas anchor points (not a single row), paired with a centered serif headline.'
+  - 'persona photo row: circular headshot + bold name caption, evenly spaced, no role/descriptor text.'
+family_hints:
+  - 'Serif-italic headline treatment paired with sans-serif body text is a distinctive typographic signature -- contrasts with deck A''s all-sans-serif title slide.'
+  - 'Navy is this deck''s primary brand color, echoed in both the headline and (as seen in later pages) full-width title banners.'
+  - 'Portrait-bearing persona-card team intro (vs. deck A''s portrait-less team-attribution) suggests team-level style choice varies even within the same case-competition corpus.'
+quality_flags: []

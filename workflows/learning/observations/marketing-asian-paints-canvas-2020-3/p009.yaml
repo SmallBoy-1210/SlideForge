@@ -1,0 +1,99 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p009
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 9
+slide_archetype: go-to-market
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on pass-2 render inspection: slide shows two named campaign case studies (#PaintYourImaginationAtHome online/offline tactics; the festive campaign tagged ''Khushiyon ke rang, Asian ke sang'') plus a bottom band explaining the repeat-purchase mechanism (external triggers, digital channels, subscription-box investment). Corrected from the stored pass-1 text, which conflated this slide''s festive campaign with ''Har Ghar Rangeen'' — that name belongs to p008''s campaign list, not this page. Archetype fit (go-to-market: channel mix, campaign phases) stands; only the campaign-name detail needed fixing.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck progress chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits in the deck''s fixed narrative flow and highlights the current section.'
+    expected_content_type: '5 fixed chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape) with the current one highlighted'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Chevrons are red arrow-shapes pointing right; the current step (''Marketing Strategy'') is recolored gold/yellow, all others stay red.'
+  - section_id: sec-campaign-card-paint-imagination
+    section_name: 'PaintYourImaginationAtHome campaign case study'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-left'
+    section_purpose: 'Demonstrates a concrete online/offline campaign built around a customer-generated hashtag and post-COVID home-decor behavior.'
+    expected_content_type: 'dashed-border box: italic bold campaign hashtag heading + Instagram testimonial screenshot + two-column bullet list (Online tactics / Offline post-COVID tactics)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Heading sits inside its own small dashed-border strip above the card, distinct from the card''s outer dashed border.'
+      - 'Bullet content is split into two sub-headed columns (''Online'', ''Offline (Post COVID)'') rather than one flat list.'
+  - section_id: sec-campaign-card-khushiyon
+    section_name: 'Khushiyon ke rang festive campaign case study'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-right'
+    section_purpose: 'Demonstrates a festive-season campaign angle tied to at-home celebration behavior during the pandemic.'
+    expected_content_type: 'dashed-border box: italic bold campaign tagline heading + festive home-interior lifestyle photo + 3 bullet insights on festival-driven engagement and DIY discounts'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'One phrase (''Highest Customer involvement'') is colored blue for emphasis within an otherwise black bullet line.'
+      - 'Brand logo and ''CANVAS 2020'' wordmark badge sit in the top-right corner just above this card, not inside its border.'
+  - section_id: sec-external-triggers-box
+    section_name: 'External triggers driving repeat purchase'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-left (left half of bottom band)'
+    section_purpose: 'Explains the channel and behavioral triggers (brand message, festive/offline campaigns, experience rooms) that feed the repeat-purchase loop.'
+    expected_content_type: 'vertical blue rotated label tag (''EXTERNAL TRIGGERS'') + heading sentence + two nested bulleted sub-lists (Channels/Campaigns; Post COVID) + inline row of digital-channel icons (SEO/SEM, Google, Instagram, Facebook, Twitter, Snapchat)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A wider red rotated tab (''REPEAT PURCHASE'') spans the full bottom band, with this box''s narrower blue tab (''EXTERNAL TRIGGERS'') nested inside it on the left.'
+      - 'Box has a red dashed outer border, matching the paired Investment box on the right.'
+  - section_id: sec-investment-subscription-box
+    section_name: 'Investment / subscription-box tactic'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-right (right half of bottom band)'
+    section_purpose: 'Proposes the specific subscription-box mechanic used to keep DIY-enthusiast customers engaged and invested in repeat purchases.'
+    expected_content_type: 'vertical blue rotated label tag (''INVESTMENT'') + heading sentence with 2 emphasized blue keywords + bold sub-heading (''Subscription Box Model'') + bulleted mechanics list + inline social-icon row'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Shares the same red rotated ''REPEAT PURCHASE'' band tag as the External Triggers box; the two form a paired left/right unit under one label.'
+      - 'Keywords ''Engagement'' and ''Invest'' are colored blue mid-sentence, matching the emphasis convention used in the Khushiyon card above.'
+      - 'A faded stacked paint-can product photo sits behind/between the two bottom boxes as a low-opacity background texture, not a separate content section.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band: red/gold chevron nav (5 steps, current = Marketing Strategy) with logo top-right. Upper half: red ''CAMPAIGNS'' rotated tab on the far left labels a two-column row of dashed-border campaign case-study cards (#PaintYourImaginationAtHome left, Khushiyon ke rang right). Lower half: red ''REPEAT PURCHASE'' rotated tab on the far left labels a full-width band split into two dashed-red-bordered boxes — left ''EXTERNAL TRIGGERS'' (blue inner tab) and right ''INVESTMENT'' (blue inner tab) — with a faded product-photo texture behind the gutter between them.'
+  reading_flow: 'Nav chevron (left to right, landing on gold ''Marketing Strategy'') -> top-left campaign card -> top-right campaign card -> down to bottom-left External Triggers box -> across to bottom-right Investment box.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'red (approx #C0202D) — nav chevrons, rotated sidebar tabs, dashed card borders'
+    - 'gold/yellow (approx #F2B705) — current-step chevron highlight'
+    - 'blue (approx #1F4FCC) — rotated inner label tags, emphasized keywords mid-sentence'
+    - 'light blue-gray (approx #D9E2F3) — small heading strips above each campaign card'
+    - 'white (#FFFFFF) — canvas background'
+  font_tendencies: 'Sans-serif throughout; bold italic for campaign hashtag/tagline headings; bold for sub-heads (''Online'', ''Offline (Post COVID)'', ''Subscription Box Model''); regular weight for bullet body copy; rotated vertical tab labels in bold white-on-color.'
+  spacing_rhythm: 'Two-column symmetric layout in the upper half, mirrored two-box layout in the lower half; dashed borders consistently mark self-contained content units; rotated sidebar tabs create a hard left margin per band.'
+  icon_style: 'Flat, full-color brand social-media glyphs (Google, Instagram, Facebook, Twitter, Snapchat) used inline within bullet text, not as standalone decorative icons.'
+  chart_treatment: 'No charts on this slide — purely image, text, and icon content.'
+candidate_block_schemas:
+  - 'campaign case-study card: dashed-border box, italic bold hashtag/tagline heading in its own strip, photo/screenshot, sub-headed bullet columns'
+  - 'rotated vertical sidebar label tab spanning a horizontal content band (e.g. CAMPAIGNS, REPEAT PURCHASE), sometimes nesting a second narrower tab (EXTERNAL TRIGGERS, INVESTMENT) inside it'
+  - 'paired dashed-bordered tactic box with inline social/digital-channel icon row'
+family_hints:
+  - 'Red/gold/white palette and chevron deck-nav with gold current-step highlight matches the deck-wide brand lock seen elsewhere in this source.'
+  - 'Rotated vertical sidebar tabs used to label content bands recur across this deck (also seen on p012/p013), a likely family-level structural signature.'
+  - 'Dashed-border boxes as the default content-unit container is a consistent deck convention.'
+quality_flags: []

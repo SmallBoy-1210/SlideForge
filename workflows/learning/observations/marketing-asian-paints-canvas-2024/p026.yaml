@@ -1,0 +1,114 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p026
+source_id: src.marketing-asian-paints-canvas-2024
+page: 26
+slide_archetype: appendix
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.9
+  rationale: '"APPENDIX 4/4: CUSTOMER TOUCHPOINTS IMPACT ON DECISION MAKING" — explicit
+    appendix label, dense 5x7 heatmap matrix showing customer journey stages vs. touchpoints
+    with color-coded impact levels (high/low). Textbook appendix structure. Verified against
+    render during sonnet-pass2 extraction: grid is exactly 5 rows by 7 columns (3 Online + 2
+    Online+Offline + 2 Offline touchpoints), matching the stated 5x7 reading; no correction
+    needed.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Appendix banner title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Labels this as the final backup slide (4 of 4) in the appendix run and
+      names the specific analysis (touchpoint impact on decision making).'
+    expected_content_type: 'single-line bold italic uppercase headline with an explicit
+      appendix sequence tag'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full-width orange-red banner spans the entire top edge; white bold italic uppercase
+        text, matching the banner treatment on p025.'
+      - 'Carries an explicit "APPENDIX 4/4:" sequence tag.'
+  - section_id: sec-heatmap-matrix
+    section_name: 'Customer touchpoint impact heatmap (journey stage x touchpoint)'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'center'
+    section_purpose: 'Shows, for each customer-journey stage, how strongly each of seven
+      online/offline touchpoints influences decision-making, via a color-coded impact
+      matrix.'
+    expected_content_type: '5 purple row-label chips (Need Recognition, Information Search,
+      Evaluation of Alternatives, Purchase Decision, Post-Purchase Behaviour) x 7 solid-color
+      grid columns grouped under 3 purple channel-group headers (Online, Online+Offline,
+      Offline), with 7 purple column-label chips underneath naming each touchpoint (Visual
+      Content, VR Tools, Comm. Inspo, Prod. Info., Consultation, VR Exp., Kiosks)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Grid is exactly 5 rows by 7 columns (35 cells); each cell is a single flat color with
+        a thin black border, no numeric value overlaid.'
+      - 'Row and column headers are solid purple (~#5A2D82) chip bars with bold white
+        uppercase text, visually matching the axis-label chips used on p025''s Venn diagram.'
+      - 'Column-group headers (Online / Online+Offline / Offline) sit above the grid and span
+        multiple columns each, unevenly (3 / 2 / 2).'
+  - section_id: sec-impact-legend
+    section_name: 'Impact color-scale legend'
+    section_archetype: annotation-layer
+    parent_slide_archetype: appendix
+    relative_position: 'right-edge, upper-middle height'
+    section_purpose: 'Decodes the heatmap''s four-tone color scale from Low to High impact so
+      the matrix can be read without embedded numbers.'
+    expected_content_type: 'small vertical key: "IMPACT" label over four stacked color swatches
+      labeled Low (top, yellow) to High (bottom, red-coral)'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Compact, isolated from the main grid by whitespace; only present to make the
+        chart-zone legible, not an independent argument.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: orange-red slide-title banner (full width) | upper-center-right: three
+    purple channel-group header bars (Online, Online+Offline, Offline) sitting above the grid
+    | left column: five purple row-label bars (Need Recognition ... Post-Purchase Behaviour)
+    | center: 5x7 grid of solid-color heatmap cells | bottom: seven purple column-label bars
+    naming each touchpoint | far right, mid-height: small vertical "Impact" legend with four
+    color swatches (Low to High) | a thin red border frames the entire canvas edge'
+  reading_flow: 'Title banner first, then top-down through the row labels while scanning
+    left-to-right across each row''s seven cells (Online sub-columns, then Online+Offline,
+    then Offline), reinforced by the channel-group headers above and the touchpoint labels
+    below; the Impact legend on the right is consulted to decode cell colors, typically
+    referenced on demand rather than read in strict sequence.'
+  density: dense
+token_readings:
+  dominant_colors: ['#F03A1E banner/border orange-red', '#5A2D82 purple row/column label chips',
+    '#FFF200 yellow (Low impact cells)', '#F5C77F light tan (low-mid impact cells)', '#E0812F
+    dark orange (mid-high impact cells)', '#F0524B red-coral (High impact cells)', '#FFFFFF
+    background']
+  font_style: 'sans-serif throughout; banner title bold italic uppercase; all row/column/legend
+    labels bold uppercase, white text on purple chips or black text on colored cells where
+    used'
+  spacing_rhythm: 'tight, uniform grid cells with equal column widths and row heights,
+    separated by thin black borders; consistent chip heights for row and column label bars'
+  icon_style: 'none present on this slide — purely a labeled color-grid, contrasting with the
+    illustration-heavy treatment on p025'
+  chart_treatment: 'color-coded heatmap matrix using a 4-tone sequential scale (yellow to tan
+    to dark orange to red-coral); meaning conveyed purely through fill color, decoded via a
+    compact corner legend; rows and columns are labeled through solid purple chip bars rather
+    than a plotted numeric axis'
+candidate_block_schemas:
+  - 'candidate: 5-row x 7-column color-coded heatmap matrix with purple chip-style row and
+    column headers and grouped multi-column category bands (Online / Online+Offline /
+    Offline)'
+  - 'candidate: compact vertical impact/severity legend key with stacked color swatches labeled
+    low-to-high'
+family_hints:
+  - 'Reuses the same border/banner motifs as p025: thin red canvas border, orange-red
+    full-bleed banner, white bold italic uppercase title, explicit "APPENDIX N/4" sequence
+    tag.'
+  - 'Purple chip-bar labeling is reused from p025''s axis labels, suggesting a deck-wide
+    "purple label chip" component used for structural labels distinct from headline
+    banners.'
+  - 'This appendix slide is icon-free and illustration-free, a density-driven style shift from
+    the decorative-illustration treatment on p025 within the same appendix run.'
+quality_flags: []

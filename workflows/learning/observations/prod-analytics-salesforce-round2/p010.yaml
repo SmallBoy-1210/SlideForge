@@ -1,0 +1,87 @@
+observation_id: 'obs.prod-analytics-salesforce-round2.p010'
+source_id: 'src.prod-analytics-salesforce-round2'
+page: 10
+slide_archetype: 'process'
+classification:
+  confidence: 0.72
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'risk-mitigation'
+  rationale: 'PAGE-SHIFT CORRECTION: this content (Einstein Trust Layer, Atlas Reasoning Engine, HIPAA compliance, audit-trail architecture) was previously filed one page earlier, under p009, where it did not match that render (a wireframe appointment-booking flow). Verified directly against the p010.png render: title ''Compliance and Trust''. Left half describes AI-safety/compliance controls (supporting rationale); right half is a serpentine step-by-step audit-trail flow diagram -- a mechanism explanation, matching process. Secondary risk-mitigation recorded because the entire page''s purpose is establishing controls that de-risk AI trust and regulatory compliance, even though it is not laid out as an explicit risk-matrix or paired risk-to-mitigation rows. This is a confident hybrid (primary just above the 0.70 threshold with secondary recorded), not a 50/50 tie, so no orchestrator escalation is required, but flagging given the page-shift context.'
+sections:
+  - section_id: 'sec-header'
+    section_name: 'Title + one-line takeaway subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band'
+    section_purpose: 'Name the compliance/trust topic and its framing subtitle.'
+    expected_content_type: 'bold azure headline + one-line black subtitle sentence + thin gradient accent rule beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-trust-guardrails'
+    section_name: 'Agent trust and guardrails technology cards'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'process'
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Describe the two core AI-safety technology components underpinning agent trustworthiness.'
+    expected_content_type: 'navy header bar + 2 side-by-side icon+heading+2-bullet cards (Einstein Trust Layer, Atlas Reasoning Engine)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-compliance-box'
+    section_name: 'HIPAA regulatory requirements'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'process'
+    relative_position: 'left-half (lower)'
+    section_purpose: 'Detail the specific regulatory framework (HIPAA) the solution must satisfy and its concrete audit/consent obligations.'
+    expected_content_type: 'badge icon + heading + 3-bullet regulatory requirement list'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-audit-trail-diagram'
+    section_name: 'Audit trail architecture flow'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'process'
+    relative_position: 'right-half (full height)'
+    section_purpose: 'Visualize the step-by-step secure data flow and audit-logging sequence between the CRM, the AI model, and compliance safeguards.'
+    expected_content_type: 'serpentine 8-node icon flow with alternating left/right text labels (heading+description) per node'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Nodes are connected by a continuous thick wavy ribbon rather than straight arrows, encoding a back-and-forth (request out, response back) flow.'
+      - 'Paired heading+description text sits beside (not inside) each icon node.'
+  - section_id: 'sec-nav'
+    section_name: 'Deck progress breadcrumb'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Show where this slide sits within the deck''s 9-part structure.'
+    expected_content_type: '9 chevron labels with the current stage highlighted + a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header. vertical dotted divider splits the canvas into left/right halves. left-upper: 2-column trust-tech cards. left-lower: single compliance card. right (full height): large audit-trail flow diagram in a light-blue rounded panel. footer: nav strip.'
+  reading_flow: 'header, then the left column top-to-bottom (trust tech, then compliance) in parallel with the right column''s flow diagram read via its zig-zag path top-to-bottom, then footer nav.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'content box fills: light-blue tint, approx #DCEEFC'
+    - 'header bars: navy, approx #0B2E5C to #16325C'
+    - 'audit-trail panel background: powder blue, approx #CFE8FB'
+    - 'flow-node icon badges: dark slate-blue, approx #43536B'
+    - 'HIPAA badge: standard blue-shield-with-red-cross compliance art'
+  font_tendencies: 'Sans-serif throughout; bold white-on-navy header bars; regular black body bullets.'
+  spacing_rhythm: 'Vertical dotted divider splits the canvas into two independently paced halves; consistent padding within both left-side cards.'
+  icon_style: 'Flat white line-icons inside dark circular badges on both the left-side headers and the right-side flow nodes (monitor-check, chat bubble, brain-chip, lock-grid, tag+shield, alert-phone, alert-monitor, face-ID, shield-magnifier, document).'
+  chart_treatments: 'none (diagram, not a literal chart)'
+candidate_block_schemas:
+  - 'dual-tech-card: icon+heading navy header + bullet list, paired side-by-side under a section header bar'
+  - 'serpentine-flow-diagram: alternating left/right text blocks paired with circular icon nodes connected by a continuous thick wavy connector ribbon'
+family_hints:
+  - 'Dark circular icon-badge convention (white line icon on a solid dark navy/slate circle) recurs across trust/compliance and process-flow contexts, distinct from the lighter blue circle badges used in p004''s patient-journey icons.'
+  - 'Vertical dotted divider splitting the canvas into two independent thematic halves recurs as a layout convention in this deck (also seen on p006).'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

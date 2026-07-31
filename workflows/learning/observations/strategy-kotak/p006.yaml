@@ -1,0 +1,115 @@
+observation_id: obs.strategy-kotak.p006
+source_id: src.strategy-kotak
+page: 6
+slide_archetype: recommendation
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Title states an imperative recommendation (''Hybrid phygital strategy essential for Indian life insurance, balancing customer and agent [needs]''), backed by a China case study (12,000 policyholders/12 firms), a boxed statement of the recommended channel model (repeats p004''s digital/agent swimlane as THE chosen design), a KPI/OKR framework with weighted metrics, and a reforms bullet list. Textbook recommendation; confidence raised slightly from pass-1''s 0.80 given the explicit case-study evidence and named metric weights.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Recommendation claim line'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band'
+    section_purpose: 'States the recommended hybrid phygital strategy.'
+    expected_content_type: 'one imperative claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-chevron-nav
+    section_name: 'Customer-journey stage nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (qualifier: below key message)'
+    section_purpose: 'Same 4-stage journey nav reused from p004/p005.'
+    expected_content_type: '4-segment chevron strip'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    section_specific_rules:
+      - 'Same active-index reading uncertainty as p004/p005.'
+  - section_id: sec-channel-recommendation
+    section_name: 'Agent-enabled digital channel model'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'left two-thirds (upper)'
+    section_purpose: 'Presents the boxed statement of the chosen channel design: a customer rail feeding parallel digital and agent-driven onboarding bands into underwriting.'
+    expected_content_type: 'labeled swimlane diagram (same visual device as p004''s process swimlane, now framed as the recommendation itself)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Visually identical to the process swimlane on p004 — here it functions as recommendation-panel because the slide''s purpose is prescriptive (''this channel model is what we recommend''), while on p004 the same diagram served process (''this is how it works''). Confirms that section archetype depends on communicative purpose, not visual form alone.'
+  - section_id: sec-okr-gauge
+    section_name: 'Portfolio-quality OKR gauge'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left two-thirds (lower-left)'
+    section_purpose: 'Visualizes the North Star portfolio-quality score across 4 bands, reused from p004.'
+    expected_content_type: 'semi-circular gauge chart with needle'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-metrics-table
+    section_name: 'Weighted KPI metrics table'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'left two-thirds (lower-right)'
+    section_purpose: 'Backs the recommendation with a concrete, weighted KPI scheme (CSAT 30%, Promoter 30%, Payout Efficiency 10%, First Contact Solution 15%, Time to Solution 15%).'
+    expected_content_type: '2-column table: metric name + weight percentage'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A genuine data table, not a chart — kept as evidence-block rather than chart-zone (avoids the corpus''s known table/chart-zone conflation defect).'
+  - section_id: sec-case-study
+    section_name: 'China case-study callout'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Provides external precedent (12,000 policyholders/12 firms in China) supporting the phygital recommendation.'
+    expected_content_type: 'header bar + highlights paragraph with bold key phrases'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    section_specific_rules:
+      - 'Solid navy header bar matches blk.section-header-chip.001''s label-on-solid-fill grammar.'
+  - section_id: sec-reforms-list
+    section_name: 'Short-term vs long-term reforms'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-third (lower)'
+    section_purpose: 'Lists the mindset/process reforms needed to execute the recommendation, split conceptually into short-term challenges and long-term opportunities.'
+    expected_content_type: 'bulleted list with bold lead phrases'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: key message + chevron nav | left two-thirds: channel recommendation-panel + gauge + metrics table | right-third: case study + reforms list'
+  reading_flow: 'top claim -> left recommended model + KPI proof -> right external precedent + reform actions'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B3A6B (navy)'
+    - '#C21F26 (red — digital channel band, bold emphasis text)'
+    - '#F2C230 (gold — gauge Legacy band)'
+    - '#8B1A2B (maroon — case-study header bar, gauge Foundation band)'
+    - '#FFFFFF'
+  fonts: 'consistent navy-bold-header system; case-study box uses a solid navy header bar matching blk.section-header-chip.001''s grammar.'
+  spacing_rhythm: 'moderate-tight; slightly less crowded than p004/p005 due to fewer independent modules'
+  icon_style: 'flat monochrome navy icons (hub/network glyph, clipboard)'
+  chart_treatments: 'semi-circular gauge/dial chart (repeat of p004''s)'
+candidate_block_schemas:
+  - 'Solid navy header-bar callout box (''CASE STUDY: ...'') matches blk.section-header-chip.001''s label-on-solid-fill grammar — linking as a variant.'
+family_hints:
+  - 'Same process-diagram visual family as p004/p005; this page additionally reuses p004''s swimlane and gauge verbatim, confirming asset reuse across the deck.'
+quality_flags:
+  - very-dense
+  - source-text-overlap

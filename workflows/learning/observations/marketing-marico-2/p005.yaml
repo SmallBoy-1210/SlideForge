@@ -1,0 +1,123 @@
+observation_id: 'obs.marketing-marico-2.p005'
+source_id: 'src.marketing-marico-2'
+page: 5
+slide_archetype: 'financial-projection'
+classification:
+  classified_by: 'haiku-pass1'
+  confidence: 0.9
+  secondary_archetype: 'implementation'
+  rationale: 'Sonnet-pass2 verification: confirmed against the render — no disagreement. Page is a clean financial-projection slide: Key Assumptions table, a 4-year Estimated P&L Statement, a Consolidated Projections trend chart, and Key Insights, closing with an Execution Plan phase timeline. The financial forecast dominates by area and by the slide''s own header (''Financial Analysis''); the execution-plan band is real but secondary, matching the recorded secondary_archetype well. Confidence and classified_by left unchanged; pass-1''s coarse_sections ''center: chart-zone'' was a known-defect mislabel — the actual center zone holds two tables (Key Assumptions, P&L), not a chart; the real chart sits center-right and was folded into pass-1''s generic ''right: supporting-rationale'' label along with the Key Insights callout. Corrected in full below. Cross-deck corroboration: obs.test8.p006 (see quality_flags ''duplicate-of'' note) independently reached the identical primary/secondary pair (financial-projection / implementation) at confidence 0.82, with a near-identical section breakdown (assumption-note, evidence-block, chart-zone, executive-takeaway, phase-row) — treated as internal-consistency confirmation given the suspected shared origin of the two source files, not as independent corroboration.'
+sections:
+  - section_id: 'sec-financial-header'
+    section_name: 'Financial Analysis title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-band (center)'
+    section_purpose: 'Labels the slide''s overall subject, spanning the full canvas width.'
+    expected_content_type: 'short centered bold title'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 defect corrected: originally labeled key-message-banner; content (''Financial Analysis'') is a plain topic label, so re-labeled slide-title.'
+      - 'Unlike most other pages in this deck, this is a genuine whole-canvas-width title rather than a zone-scoped header.'
+  - section_id: 'sec-key-assumptions-table'
+    section_name: 'Key Assumptions table'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Exposes the demographic/penetration assumptions driving the revenue model.'
+    expected_content_type: 'multi-row table: metro/tier-1 city counts and penetration/segment percentages across 4 year columns'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 defect corrected: this zone was folded into the coarse ''center: chart-zone'' mislabel; it is a table, not a chart.'
+  - section_id: 'sec-pnl-table'
+    section_name: 'Estimated Profit and Loss Statement'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'center-left (upper, wide)'
+    section_purpose: 'Details the projected revenue, expense, and profit line items across 4 years as the primary quantitative evidence for the financial case.'
+    expected_content_type: 'line-item financial statement table (Revenue, Total Expense, Profit Before Tax, Tax, Cumulative PBT) x 4 year columns'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 defect corrected: this table was the actual content behind the coarse ''center: chart-zone'' label — a table, not a chart; the real chart is sec-consolidated-projections-chart on the right.'
+      - 'Color-coded rows: gold/amber for Total Expense, green for Profit Before Tax and Cumulative PBT.'
+  - section_id: 'sec-consolidated-projections-chart'
+    section_name: 'Consolidated Projections trend chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Visualizes the multi-year Revenue/Cost/Profit trend implied by the P&L table.'
+    expected_content_type: 'layered/stacked area chart with 3 labeled series and per-year value callouts'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 gap corrected: this chart had no distinct coarse_sections entry — it was implicitly merged into the generic ''right: supporting-rationale'' label alongside Key Insights.'
+  - section_id: 'sec-key-insights'
+    section_name: 'Key Insights callout'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'right-third (center)'
+    section_purpose: 'Distills the financial model into bottom-line takeaways (break-even timing, investment needs, penetration assumption).'
+    expected_content_type: 'boxed bullet list, 3 bold-lead-in sentences'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-execution-plan'
+    section_name: 'Execution Plan phases'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-band'
+    section_purpose: 'Sequences the go-to-market rollout into 3 phases with paired activity descriptions, giving the financial projection an operational backbone — the section carrying the secondary implementation archetype.'
+    expected_content_type: '3 phase markers on a horizontal timeline, each with 2 paired activity-description boxes above/below'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Phase markers use checkered-flag and running-figure icons at the transition points.'
+  - section_id: 'sec-source-footnote'
+    section_name: 'Sources & Details footnote'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cites the basis for the financial calculations.'
+    expected_content_type: 'small italic text line with underlined source name'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width title band. Upper zone within a dashed frame splits into 3 columns: Key Assumptions table (left), P&L statement (center, widest), and a stacked Consolidated Projections chart + Key Insights box (right). A separate dashed-bordered lower band spans the full width with the Execution Plan phase timeline. Footnote strip along the bottom edge.'
+  reading_flow: 'Title anchors the subject; eye moves left-to-right across assumptions -> P&L detail -> trend chart -> distilled insights, then drops to the execution-plan timeline as the closing ''how we get there'' band.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'Deep blue, approx #1B4F9C'
+    - 'White canvas background'
+    - 'Gold/amber highlighted rows (Total Expense), approx #C9971A'
+    - 'Green highlighted rows (Profit Before Tax, Cumulative PBT), approx #4CAF50'
+    - 'Red/gold/green chart series (Revenue/Cost/Profit)'
+  fonts: 'Sans-serif throughout; bold caps section headers and table header rows; regular numeric data; bold-lead-in sentences in the Key Insights box.'
+  spacing_rhythm: 'Dense tabular grid in the upper zone; more open, evenly spaced markers in the bottom execution-plan timeline — a denser/lighter contrast within one page.'
+  icon_style: 'Checkered-flag and running-figure icons mark timeline phase transitions; no icons within the financial tables themselves.'
+  chart_treatments: 'Layered/stacked area chart with 3 labeled series (Revenue, Cost, Profit) and per-year value callouts; no visible axis ticks.'
+candidate_block_schemas:
+  - 'Financial-statement table: multi-row line-item table with color-coded subtotal/total rows (gold=expense total, green=profit).'
+  - 'Stacked-area trend chart: 3-series area chart with per-point value labels, no visible axis.'
+  - 'Boxed key-insights list: bordered box, bold heading + bold-lead-in bullet insights.'
+  - 'Phase timeline with paired activities: horizontal timeline with phase markers, each annotated by 2 stacked activity-description boxes above and below the line.'
+family_hints:
+  - 'This is the only page in the deck with a true full-width whole-slide title, unlike the zone-scoped headers used on p003/p004 — worth checking whether title presence correlates with single- vs. multi-topic zone count when synthesizing the family spec.'
+  - 'Color-coded total/profit table rows (gold=expense, green=profit) is a distinct financial-table convention not seen on the deck''s earlier, more infographic-style pages.'
+quality_flags:
+  - 'dense'
+  - 'pass1-content-mismatch-corrected'
+  - 'watermark-present'
+  - 'duplicate-of:obs.test8.p006'

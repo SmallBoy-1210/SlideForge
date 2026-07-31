@@ -1,0 +1,68 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p040
+source_id: src.finance-exchequer-iima-netmeds
+page: 40
+slide_archetype: risk-mitigation
+classification:
+  confidence: 0.9
+  classified_by: haiku-pass1
+  rationale: 'Continuation of risk/challenge analysis showing "Catch-22 problem" with demand/supply impacts and mitigation strategies (including promotional imagery and help menu). Paired risk-mitigation pattern consistent with p039. Sonnet pass-2 review agrees.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck navigation tab strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'top-band'
+    section_purpose: 'Confirms deck position within the Network Mobilization section.'
+    expected_content_type: '7 section labels with chevron separators + 3-segment colour progress bar'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-title
+    section_name: 'Risk-analysis title banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'top-band'
+    section_purpose: 'State the topic scope of the section-level risk analysis as a full-width banner heading, identical wording to the rest of the p039-046 sequence.'
+    expected_content_type: 'Single-line, full-sentence topic headline in white text on a solid teal band'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-risk-table
+    section_name: 'Risk/mitigation matrix'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'center'
+    section_purpose: 'Present the "Catch-22 problem" (demand and supply side users each waiting on the other before joining) alongside severity reads and a paired mitigation-strategy row.'
+    expected_content_type: '2-row x 5-column grid: risk name, demand-side impact text, supply-side impact text, two colour-coded severity cells (Low/Medium/High), then a mitigation row repeating the same column structure'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A vertical rotated pill tag ("External") sits to the left of the table, matching the External/Internal taxonomy used across p039-046'
+      - 'Severity cells: Low (recent years) / High (initial years), same heat-scale fill as p039'
+      - 'Mitigation row embeds two side-by-side app-menu screenshots (Order Enquiry / Delivery / Payments... and Promotions / Business opportunities...) illustrating the "harness virality" tactic'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; top-band: full-width teal title banner; body: bordered 5-column matrix table with a rotated category-tag pill to its left'
+  reading_flow: 'Nav strip, then title banner, then left-to-right across the table header row, then top-to-bottom through the risk row and the mitigation row'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1AA3A3 (title band + table header teal)'
+    - '#E8607A (high-impact red/coral)'
+    - '#F2C230 (medium-impact amber/gold)'
+    - '#FBE9A6 (low-impact pale cream-yellow)'
+    - '#D8F1F0 (mitigation-row pale-mint fill)'
+    - '#FFFFFF (risk-row white fill)'
+  fonts: 'Sans-serif throughout; bold for the table header row and the risk name, regular weight for narrative cells'
+  spacing_rhythm: 'Table cells use generous internal padding; two-row structure separated only by fill-colour change'
+  icon_style: 'None beyond the embedded app-menu screenshots'
+  chart_treatments: 'Severity communicated purely through solid cell-fill colour (a mini heat-map), no chart/axis'
+candidate_block_schemas:
+  - 'Risk/mitigation matrix block (same as p039)'
+  - 'Rotated vertical category-pill tag (External/Internal) placed left of the table'
+  - 'Paired side-by-side app-menu screenshots embedded within the mitigation cell'
+family_hints:
+  - 'Same dominant risk-mitigation matrix family as p039/p041-046'
+quality_flags:
+  - 'content-overlap - the two embedded app-menu screenshots visually overlap and truncate the demand-side mitigation sentence, which reads as cut off mid-word ("...a") in the render'

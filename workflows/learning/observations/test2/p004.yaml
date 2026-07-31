@@ -1,0 +1,78 @@
+observation_id: obs.test2.p004
+source_id: src.test2
+page: 4
+slide_archetype: process
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: "Customer journey map showing flow through 6 sequential stages (Problem->Exploration->Choice->Compare->Take Action->Review) with parallel columns capturing concerns, thinking, touchpoints, and opportunities at each step. Confirmed against render: a canonical consulting customer-journey-map framework with a 3-phase colored header (Awareness/Consideration/Conversion) subdividing into 6 stage columns, and 4 horizontal swimlane rows (Concerns/Thinking/Touchpoints/Opportunity) cutting across them -- raised confidence from 0.80 given the unambiguous framework structure and explicit stage labels."
+
+sections:
+  - section_id: sec-slide-title
+    section_name: "'Customer Journey Map' headline + persona subtitle"
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: "Names the framework shown and scopes it to a specific target persona (health-conscious families, 25-60)."
+    expected_content_type: "bold centered title + italic centered subtitle line naming the persona"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-stage-header
+    section_name: "Awareness/Consideration/Conversion phase + 6-stage header"
+    section_archetype: phase-row
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: "Establishes the sequential journey stages that structure the rest of the slide."
+    expected_content_type: "3 colored phase-group header cells (pale blue/green/peach) over 6 individually colored stage-name cells (Problem, Exploration, Choice, Compare, Take Action, Review)"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Two-tier header: outer row groups stages into 3 funnel phases, inner row names the 6 individual stages -- both rows share the same column grid as the swimlanes below."
+
+  - section_id: sec-journey-grid
+    section_name: "Concerns / Thinking / Touchpoints / Opportunity swimlanes"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: center
+    section_purpose: "Maps what the customer feels, thinks, touches, and where the brand can intervene at each stage of the journey."
+    expected_content_type: "4 row x 6 column grid: 3 rows of grey text cells (concerns/thinking/opportunity) + 1 row of a connected touchpoint-bubble diagram"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Row labels sit in a left-edge label column ('Concerns', 'Thinking', 'Touchpoints', 'Opportunity'), consistent with a swimlane/workstream-lane convention even though the archetype content is a consulting framework rather than a project plan."
+      - "The Touchpoints row breaks from the plain-text-cell pattern of the other 3 rows: it renders as pill-shaped node labels (Social Media, Google, KOL Recommendations, Amazon, etc.) connected by dashed lines/arrows, forming a mini flow diagram within the row."
+      - "'Thinking' row cells use quotation-mark-styled first-person text ('Are air-purifiers effective?') to represent voice-of-customer."
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top: centered title+subtitle. Below: 2-tier phase/stage header spanning full width. Body: 4 stacked swimlane rows (grey text rows x3, diagram row x1) sharing the 6-column grid, with a left label column."
+  reading_flow: "top title -> left-to-right across 6 stages -> top-to-bottom through the 4 swimlane rows for each stage"
+  density: dense
+
+token_readings:
+  dominant_colors:
+    - "#ADE0EA (pale blue Awareness phase header)"
+    - "#C9E4C5 (pale green Consideration phase header)"
+    - "#F6D9B6 (peach Conversion phase header)"
+    - "#00A99D (teal Exploration stage header)"
+    - "#4472C4 (blue Compare stage header)"
+    - "#6C6C6C (grey text-cell fill)"
+  fonts: "Bold black sans-serif title; italic grey subtitle; white bold caps on colored stage headers; standard-weight body sans-serif in grid cells."
+  spacing_rhythm: "Uniform 6-column grid with thin white gutters between cells; row heights vary (touchpoints row taller to fit the node diagram)."
+  icon_style: "None in header/text rows; touchpoints row uses rounded pill 'chips' rather than icons to represent channels."
+  chart_treatments: "n/a (framework/table diagram, no charts)"
+
+candidate_block_schemas:
+  - "2-tier phase-over-stage header row (repeatable journey/roadmap header block)"
+  - "Grey text cell with quotation-styled voice-of-customer copy"
+  - "Connected pill-node touchpoint diagram row"
+
+family_hints:
+  - "Same dense dashboard-infographic family as p002/p003 (bold caps headline, flat color-coded header bands, grid-based composition)."
+  - "This is the deck's clearest instance of a full-width labeled-grid framework -- a strong candidate for a reusable 'journey-map' block distinct from simpler 2x2/funnel framework-diagram-zones elsewhere in the deck."
+
+quality_flags: []

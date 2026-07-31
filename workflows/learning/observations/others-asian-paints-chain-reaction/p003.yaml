@@ -1,0 +1,102 @@
+observation_id: 'obs.others-asian-paints-chain-reaction.p003'
+source_id: 'src.others-asian-paints-chain-reaction'
+page: 3
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.82
+  classified_by: 'haiku-pass1'
+  rationale: 'States what should be done (adopt VMI model at dealer/distributor level) with supporting specifications, benefits, and rationale. Clear recommendation elaboration, supporting evidence, and adoption drivers. Confirmed against render; matches recommendation archetype.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band (left-aligned, 2 lines)'
+    section_purpose: 'Names the specific recommended model: VMI at dealer and distributor level.'
+    expected_content_type: 'short all-caps title, wraps to 2 lines'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-right corner'
+    section_purpose: 'Displays the sponsoring brand and competition identity.'
+    expected_content_type: 'two-part logo lockup'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-specifications-panel'
+    section_name: 'VMI Specifications Panel'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-third'
+    section_purpose: 'Operationalizes the recommended VMI model: forecasting cadence, weekly allotment display, and the reduction rule for over-projected inventory.'
+    expected_content_type: '3 detailed bullet points (some phrases bolded) describing the mechanics dealers/distributors will operate under'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Box uses the deck''s hand-drawn/sketchy border plus light-blue fill treatment.'
+      - 'Pass-1 filed this as evidence-block; re-read shows it is the operative statement of the recommended model''s rules rather than sourced evidence, corrected to recommendation-panel.'
+  - section_id: 'sec-meme-cards'
+    section_name: 'Behavior-Contrast Illustration Cards'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'center (stacked pair)'
+    section_purpose: 'Illustrates, via a two-panel meme, the behavioral contrast between a dealer ordering to their own estimate (risking stockout) versus AP-managed VMI ordering.'
+    expected_content_type: 'image plus short caption, repeated twice (formal-pose / casual-pose panels)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Pass-1 filed this zone as annotation-layer; the images are standalone illustrative captioned cards, not callouts layered on a chart, corrected to insight-card.'
+  - section_id: 'sec-benefits-panel'
+    section_name: 'Benefits Panel'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-third'
+    section_purpose: 'Explains why the VMI model benefits the business: service-level, fill-rate, sales, and demand-fluctuation improvements.'
+    expected_content_type: '4 bolded-lead-in bullet points'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same sketchy-border light-blue box treatment as the Specifications panel.'
+  - section_id: 'sec-dealer-value-prop'
+    section_name: 'Dealer/Distributor Value Proposition'
+    section_archetype: 'executive-takeaway'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-strip (left label plus right bullet list)'
+    section_purpose: 'Condenses the pitch directly to dealers/distributors on why they should adopt the model (reduced stockout risk, return provisions, discount incentive).'
+    expected_content_type: 'boxed red all-caps label plus a 3-bullet list'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 filed this as next-step-callout; there is no forward CTA/next-step imperative here, it is a bottom-of-slide condensed rationale summary aimed at the dealer audience, corrected to executive-takeaway.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 2-line title (left) plus logo (right) | body upper: 3-column band (Specifications, meme cards, Benefits) | bottom-strip: boxed label plus bullet value-proposition list'
+  reading_flow: 'title, then left Specifications, then center meme illustration, then right Benefits, then bottom value-prop strip'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 background gradient'
+    - '#000000 body text'
+    - 'bold red label text'
+    - '#D9E1F2 sketchy-border light-blue boxes'
+  fonts: 'bold black 2-line all-caps title; bold lead-in phrases within bullets for emphasis; red bold caps for the bottom label box'
+  spacing: 'three-column band with even gutters; bottom strip has a narrower left label than the right bullet column'
+  icon_style: 'no icons in this slide besides the meme illustration, which is a found/stock image rather than part of a consistent icon system'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'sketchy-border benefit/spec panel (header plus bullets with bolded lead-in phrases)'
+  - 'two-panel meme/illustration-with-caption insight card'
+  - 'boxed red-label plus bullet-list bottom strip (value proposition aimed at an external audience)'
+family_hints:
+  - 'sketchy hand-drawn border plus light-blue fill recurs (p001, p003)'
+  - 'bold lead-in phrase bullets (bolded key term then explanatory text) used for both Specifications and Benefits panels'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

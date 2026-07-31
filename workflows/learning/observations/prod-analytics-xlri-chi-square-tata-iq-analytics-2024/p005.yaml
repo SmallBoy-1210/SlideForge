@@ -1,0 +1,107 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p005
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 5
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Multi-dimensional stratification analysis examining property type prevalence and credit quality across US states. Approach section outlines 4-step methodology. Prevalence of Property Types section shows heatmap visualization stratifying property types (CO, CP, MH, PU, SF) across all US states with findings about state concentration patterns (California, Florida, Texas). Average Credit Quality section displays scatter plot of credit scores by state with key observations (28 states below average, California highest, Guam lowest). Signals: geographic and categorical stratification, anomaly detection (below-average states), comparative ranking.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problems 3a and 3c title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the two combined sub-problems under investigation (topic label, not a claim).'
+    expected_content_type: 'single-line bold headline, centered'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'title-banner-blindness corrected: pass-1 coarse_sections omitted the title entirely, starting at "top: framework-diagram-zone". The render clearly shows a centered "Problems 3a & 3c" headline above the Approach row — added back as sec-slide-title.'
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered method (bar-plot counts by state, filter defaults, plot average credit scores, overlay overall average) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 collapsed this chevron row into the same "top: framework-diagram-zone" label that should have been the title; corrected to phase-row, consistent with p002-p004.'
+  - section_id: sec-property-type-chart
+    section_name: 'Property type x state small-multiple bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (full-width)'
+    section_purpose: 'Show the relative count of each property type (CO, CP, MH, PU, SF) across every US state.'
+    expected_content_type: 'grid chart: 5 property-type rows x ~55 state columns, bar height per cell'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected description: pass-1 rationale called this a "heatmap"; the render shows small bars of varying height per cell, not a color-gradient heatmap fill — still chart-zone, but noting the visual-treatment correction for token accuracy.'
+  - section_id: sec-property-type-findings
+    section_name: 'Property type prevalence findings row'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (below chart)'
+    section_purpose: 'State the per-state and per-type observations read off the chart above.'
+    expected_content_type: '5 short text tiles, 1-2 sentences each'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-credit-quality-chart
+    section_name: 'Average credit quality by state scatter plot'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-left'
+    section_purpose: 'Visualize average credit score per state against the overall average line.'
+    expected_content_type: 'scatter plot with dashed horizontal average-reference line'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-credit-quality-findings
+    section_name: 'Credit quality stats and rankings'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right'
+    section_purpose: 'Provide the sourced figures and extremes (below-average state count, overall average, highest/lowest state) backing the chart.'
+    expected_content_type: '2-bullet stat summary + 3 short stat tiles (avg. score, highest state, lowest state)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+quality_flags:
+  - 'pass1-content-mismatch-corrected: title-banner-blindness — pass-1 coarse_sections had no slide-title entry for this page; restored.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title; below: 4-chevron approach row; center: property-type x state chart; below: 5 finding tiles; bottom-left: credit-quality scatter; bottom-right: stat bullets + 3 tiles; bottom corners: footer logos'
+  reading_flow: 'title -> approach chevrons -> property-type chart -> findings row -> credit-quality chart (left) -> stats/rankings (right)'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons, chart bars/dots, table header)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, finding tiles, stat tiles)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+  fonts:
+    - 'Bold green sans-serif for headings, consistent with p002-p004'
+    - 'Regular dark-grey/black sans-serif for body/chart text'
+  spacing_rhythm: 'Same stacked-band rhythm; center chart spans full width uninterrupted, an unusually wide chart-zone versus earlier pages'
+  icon_style: 'None present on this page'
+  chart_treatments: 'Small-multiple bar-height grid (property type x state) and a dashed-average-line scatter plot, both single-hue green'
+candidate_block_schemas: []
+family_hints:
+  - 'Same recurring evidence-tile pattern seen in p004 (plain text cells with an embedded stat, no icon/border) — reinforces this as a deck-specific recurring micro-pattern worth a dedicated candidate block once more pages confirm it.'

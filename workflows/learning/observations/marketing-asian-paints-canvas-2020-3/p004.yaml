@@ -1,0 +1,132 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p004
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 4
+slide_archetype: customer-persona
+classification:
+  confidence: 0.88
+  classified_by: sonnet-pass2
+  rationale: 'Confirms pass-1. Render shows two clearly labeled zones under a shared ''Insights'' deck-nav position: a left ''DIY Consumer Profile'' panel (Social/Basics attribute lists, an emotional-significance note, and a Corporates/Individuals x Simple/Complex targeting matrix) and a right ''Consumer Persona'' panel with two named, photographed individuals (Sapna, Srikanth) each carrying DIY Pattern / Motivation / Occasion attribute rows. The named, photo-anchored persona cards are the textbook customer-persona signal and dominate the slide''s right half; confidence raised slightly from pass-1''s 0.85 given how cleanly the two named personas are isolated with parallel attribute structure.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck progress chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits in the deck''s fixed narrative flow and highlights the current section.'
+    expected_content_type: '5 fixed chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape) with the current one highlighted'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '''Insights'' remains the gold-highlighted step, consistent with p002/p003.'
+  - section_id: sec-logo
+    section_name: 'Brand and competition logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: customer-persona
+    relative_position: 'top-right'
+    section_purpose: 'Persistent brand/competition identification in the deck''s fixed corner slot.'
+    expected_content_type: 'stacked logo images: company brand mark + competition/edition wordmark'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Asian Paints logo above a red ''CANVAS 2020'' wordmark badge, top-right corner, consistent placement across the deck.'
+  - section_id: sec-social-basics
+    section_name: 'DIY consumer profile: Social and Basics attributes'
+    section_archetype: evidence-block
+    parent_slide_archetype: customer-persona
+    relative_position: 'left-half, upper band'
+    section_purpose: 'Establishes the demographic and social-behavioral profile shared by the DIY consumer segment before drilling into named individuals.'
+    expected_content_type: 'red header bar (''DIY Consumer Profile'') + a generic-people icon + two side-by-side bullet columns (Social, Basics)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Two ''Social'' bullets are colored teal/bold to flag them as the standout traits versus plain-black text for the rest.'
+      - 'A generic three-person silhouette icon sits between the two red header bars, shared visually as a segment marker rather than owned by either column.'
+  - section_id: sec-home-values
+    section_name: 'Home as an emotional asset'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: customer-persona
+    relative_position: 'left-third, middle band'
+    section_purpose: 'Explains why the home is a high-involvement, emotionally significant context for this consumer segment, motivating the persona detail that follows.'
+    expected_content_type: 'rotated ''Home'' side label + one bolded teal lead-in line + 3 supporting bullets'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A rotated vertical black ''Home'' label runs along the left edge of this band, echoing the rotated sidebar-tag convention seen elsewhere in the deck (compare p013''s ''COMPETITOR INSIGHTS''/''ADDITIONS'' tags).'
+  - section_id: sec-tg-matrix
+    section_name: 'Target-group matrix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-left'
+    section_purpose: 'Segments the addressable target group along two axes to justify which quadrant the named personas represent.'
+    expected_content_type: '2x2 grid (Corporates/Individuals x Simple/Complex) with 2 labeled, green-filled cells (Early DIY Adaptors/COVID Health TG, DIY Enthusiast/Influencers) and 2 blank gray cells'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A rotated vertical ''TG Matrix'' label runs down the far-left edge, labeling the grid the same way ''Home'' labels the band above it.'
+      - 'Only the Individuals row is filled in with named segments (both cells green); the Corporates row cells are gray placeholders marked with an ''x'', signaling corporates are out of scope for this persona set.'
+  - section_id: sec-persona-sapna
+    section_name: 'Sapna persona card'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'right-half, left column'
+    section_purpose: 'Profiles a named nascent DIY-enthusiast homemaker persona with concrete behavioral detail.'
+    expected_content_type: 'circular photo + name/age/occupation/location/segment bullets, followed by DIY Pattern / Motivation / Occasion bullet rows shared with the paired persona'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bullets use small red ring/dot markers throughout, distinct from the black bullet dots used in the left-half evidence lists.'
+      - 'Shares three cross-cutting attribute rows (DIY Pattern, Motivation, Occasion) with sec-persona-srikanth, each introduced by a bold red centered sub-header with a small icon and a horizontal dotted rule.'
+  - section_id: sec-persona-srikanth
+    section_name: 'Srikanth persona card'
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: 'right-half, right column'
+    section_purpose: 'Profiles a second named persona -- a COVID-motivated urban working professional -- to contrast against the nascent-enthusiast persona.'
+    expected_content_type: 'circular photo + name/age/occupation/location/segment bullets, followed by DIY Pattern / Motivation / Occasion bullet rows shared with the paired persona'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A vertical dotted rule separates this column from sec-persona-sapna, with the three shared sub-header rows (DIY Pattern, Motivation, Occasion) spanning both columns as unified full-width labels.'
+      - 'Photo uses a silhouette-style circular frame matching Sapna''s, keeping visual parity between the two personas despite differing photo content.'
+  - section_id: sec-source-footnote
+    section_name: 'Research methodology and source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: customer-persona
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Discloses the underlying research basis for the profile and persona claims above.'
+    expected_content_type: 'single italic blue line naming reports, survey n-size, interview counts, and FGD composition'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Verbatim-identical footnote text to p002/p003, confirming one shared methodology disclosure covers the whole Insights section.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band: chevron nav plus logo. Left half splits into an upper Social/Basics evidence pair, a middle Home rationale band (rotated side label), and a bottom TG Matrix 2x2 (rotated side label). A thin red dashed vertical rule separates left half from right half. Right half holds two mirrored persona columns (Sapna, Srikanth) separated by a dotted rule, each with photo/attributes on top and three shared full-width sub-header rows (DIY Pattern, Motivation, Occasion) beneath. Source footnote spans the bottom edge.'
+  reading_flow: 'Top nav -> left DIY Consumer Profile header -> Social/Basics columns -> Home rationale -> TG Matrix; in parallel, right Consumer Persona header -> Sapna vs. Srikanth top attributes -> shared DIY Pattern row -> Motivation row -> Occasion row -> bottom source footnote.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'red (approx #C0202D) -- section header bars, sub-header labels, bullet markers'
+    - 'teal (approx #1E7D6B) -- standout ''Social'' and ''Home'' lead-in bullets'
+    - 'green (approx #8FCB7A) -- filled TG Matrix segment cells'
+    - 'purple (approx #5B2E91) -- rotated axis/side labels (Home, TG Matrix)'
+    - 'white/gray (#FFFFFF / #D9D9D9) -- background and placeholder matrix cells'
+  font_tendencies: 'Sans-serif throughout; bold red header bars in white text; bold teal for standout emotional/social claims; bold centered red sub-headers for the three shared persona-attribute rows; plain weight for routine bullet detail.'
+  spacing_rhythm: 'Left half uses a tight two-column bullet grid over a matrix; right half uses a mirrored two-column persona layout with horizontal dotted rules marking each shared attribute row -- both halves keep consistent left-indent bullet alignment.'
+  icon_style: 'Small flat single-color pictograms mark each shared attribute row (an abacus/loom-like icon for DIY Pattern, a raised-arms figure for Motivation, a clock for Occasion); a generic three-person silhouette marks the profile header.'
+  chart_treatment: 'One 2x2 framework grid (TG Matrix) with two axis labels and color-filled cells of interest; no data charts on this page.'
+candidate_block_schemas:
+  - 'Two-column mirrored persona-card block: photo + attribute bullets per person, unified by shared full-width sub-header rows beneath (attribute-row template reusable for any number of paired personas).'
+  - 'Rotated vertical side-label tag spanning a content band (seen twice here: Home, TG Matrix), matching the rotated-tab convention used elsewhere in the deck.'
+family_hints:
+  - 'Rotated vertical side-label tags (Home, TG Matrix) reinforce the same structural device seen in p013''s rotated ''COMPETITOR INSIGHTS''/''ADDITIONS'' sidebar tags -- likely a deck-wide row-labeling convention.'
+  - 'Shared full-width sub-header rows spanning two persona columns is a distinctive way of avoiding attribute duplication; worth checking other persona slides in this deck for the same device.'
+quality_flags: []

@@ -1,0 +1,74 @@
+observation_id: obs.others-renew-2.p005
+source_id: src.others-renew-2
+page: 5
+slide_archetype: solution-overview
+classification:
+  confidence: 0.8
+  classified_by: haiku-pass1
+  rationale: 'Verified against render p005.png. ''Digital Renewable Solutions Tool
+    (2/3)'' - shows the CEMS technical architecture (layered system diagram) and
+    the underlying technologies (blockchain, cloud, AI, IoT) that implement it.
+    Still part of the big-idea pitch sequence, not yet an execution plan.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: solution-overview
+  relative_position: top-band
+  section_purpose: 'Name the slide as an architecture exploration of CEMS.'
+  expected_content_type: 'bold header label + one italic descriptive phrase'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Exploring the architecture of Carbon and Energy Management Tool(CEMS)'' is a gerund/noun phrase with no claim, so it is a topic descriptor, not a so-what banner (pass1-content-mismatch-corrected).'
+- section_id: sec-architecture-diagram
+  section_name: 'CEMS architecture diagram'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: solution-overview
+  relative_position: left (~2/3 width)
+  section_purpose: 'Show how CEMS''s layers and modules connect end to end.'
+  expected_content_type: 'boxes-and-arrows layered system diagram (dashboards, modules, 5-layer stack, data sources)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Layers are equal-width stacked boxes (not tapering), so this does NOT match blk.pyramid-diagram.001 or blk.funnel-diagram.001 - it is a generic layered architecture flow, left unlinked to any parametric block.'
+- section_id: sec-underlying-technologies
+  section_name: 'Underlying technologies card stack'
+  section_archetype: insight-card
+  parent_slide_archetype: solution-overview
+  relative_position: right (~1/3 width)
+  section_purpose: 'Name the four core technologies (Blockchain, Cloud, AI, IoT) powering the architecture.'
+  expected_content_type: '4 stacked icon+heading+2-bullet cards'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.icon-label-list.001
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Title band; left 2/3 = boxes-and-arrows architecture diagram (dotted-outline sub-groups); right 1/3 = 4-card technology stack, separated by a vertical dotted rule.'
+  reading_flow: 'Title -> architecture diagram (top-to-bottom following arrows) -> technology cards top-to-bottom on the right.'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - header chips, title bar)'
+  - '#cfe2f5 (pale blue boxes in the architecture diagram)'
+  - '#dbead2 (pale green boxes/dashed groupings)'
+  - '#ffffff (page background)'
+  font_tendencies: 'Bold sans-serif chip headers, regular sans body, underlined labels inside the technology descriptions for emphasis.'
+  spacing_rhythm: 'Diagram boxes connected by thin dark-green arrow lines within dashed-outline groupings; right column keeps the deck''s dashed-border card rhythm.'
+  icon_style: 'Small black monoline technology icons (document/blockchain glyph, cloud, AI chip, IoT signal) one per underlying-technology card.'
+  chart_treatments: 'None - purely a boxes-and-arrows system diagram, not a data chart.'
+candidate_block_schemas:
+- 'Layered architecture/system-flow diagram: equal-width stacked layer boxes connected by directional arrows, with dashed-outline module groupings feeding into/out of the stack - a distinct diagram pattern from the five existing parametric blocks, worth considering as a future block if corroborated elsewhere.'
+family_hints:
+- 'Underlying-technologies stack reuses the deck''s icon+heading+bullet card pattern seen elsewhere (p002-p004).'
+quality_flags:
+- pass1-content-mismatch-corrected

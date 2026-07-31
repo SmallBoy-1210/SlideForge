@@ -1,0 +1,65 @@
+observation_id: obs.strategy-lodha.p017
+source_id: src.strategy-lodha
+page: 17
+slide_archetype: financial-projection
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.85
+  rationale: 'Render-verified: single gold-header table titled "P&L FOR DIFFERENT OFFERINGS" under the deck nav strip, giving FSI/area assumptions and a full cost-to-profit build (land purchase, construction, contingency, infra, sales & marketing, liaison, admin overhead -> total cost -> selling price -> profit -> profit margin 32-40%) for four offering types. Matches financial-projection cleanly (unit economics, margin math). Two pass-1 defects corrected: the gold "P&L FOR DIFFERENT OFFERINGS" banner is a plain topic label, not a claim sentence, so it is re-tagged slide-title rather than key-message-banner; and the table body is re-tagged evidence-block rather than chart-zone since it is a native table with no axes/bars.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with P&L & PRICING STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-title
+    section_name: 'P&L for different offerings title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (full-width, below nav)'
+    section_purpose: 'Name the zone as the per-offering-type P&L build.'
+    expected_content_type: 'short gold-banner topic label'
+    visual_priority: 3
+    linked_block_schema_ids: [blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-pnl-table
+    section_name: 'Per-offering P&L build table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'center (full-width, below title)'
+    section_purpose: 'Build cost, selling price, profit and profit margin for each of the four offering types from FSI/area assumptions through to margin.'
+    expected_content_type: 'multi-row x 4-column financial table with COST / SELLING PRICE / PROFITS banded sub-headers'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Sub-section rows (COST / SELLING PRICE / PROFITS) are shaded in a lighter tan band as internal dividers within the single table -- no separate chip per sub-section.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip; below it a full-width gold title banner; below that one large financial table spanning the remaining canvas, four offering-type columns against row labels, with three tan-banded sub-section header rows (COST, SELLING PRICE, PROFITS).'
+  reading_flow: 'Nav strip, title banner, then top-to-bottom down the table rows, reading each of the four columns left to right for comparison.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#A9822E gold title banner and COST/SELLING PRICE/PROFITS band'
+    - '#D8CBA3 tan column-header row (Plot Type 1/2 etc.)'
+    - '#FFFFFF white table body background'
+    - '#1A1A1A charcoal numeral text'
+  fonts: 'Bold sans-serif gold-banner title; bold sans-serif column headers on tan fill; regular sans-serif row labels; right-aligned tabular-figure numerals in the body.'
+  spacing_rhythm: 'Even row height throughout; column widths fixed to the four offering types; tan band rows used purely as visual dividers between cost/price/profit groups.'
+  icon_style: 'None.'
+  chart_treatments: 'n/a -- native table, no chart objects.'
+candidate_block_schemas: []
+family_hints:
+  - 'Same gold section-header-chip and khaki table-header treatment as p016 and other P&L pages -- consistent family chrome across the P&L & Pricing Strategy section of the deck.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

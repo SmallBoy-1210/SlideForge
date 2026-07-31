@@ -1,0 +1,101 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p005'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 5
+slide_archetype: 'comparison'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Detailed evaluation matrix comparing six potential acquisition targets (Barry''s, Freshgreen Harvest, Almino, XCL Foods, True Nature, Slim & Flex) across company profile, operations, and financial parameters. Color-coded financial cells indicate performance levels. Multi-dimensional option comparison against explicit criteria.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Evaluation of potential targets title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'top-band'
+    section_purpose: 'Frame the slide as an evaluation of acquisition targets against product, digital, and financial criteria.'
+    expected_content_type: 'two-tone bold headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-criterion-labels'
+    section_name: 'Grouped criterion labels'
+    section_archetype: 'comparison-criterion-row'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'left-rail'
+    section_purpose: 'Group and label the evaluation criteria applied to every candidate.'
+    expected_content_type: 'vertical grouped labels (Company Profile, Operations, Financials) plus individual row names'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Three stacked navy vertical group-label bands span their respective row clusters on the far left.'
+  - section_id: 'sec-target-columns'
+    section_name: 'Acquisition target columns'
+    section_archetype: 'option-column'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'center-grid, six columns'
+    section_purpose: 'Present each candidate''s qualitative profile (founding year, presence, growth stage, portfolio, distribution, e-commerce, market share).'
+    expected_content_type: 'logo header + qualitative attribute cells per candidate'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Six logo-headed columns; the Barry''s column is highlighted with a dashed-border emphasis box distinguishing it as the eventual pick.'
+  - section_id: 'sec-financial-heatmap'
+    section_name: 'Financial metrics heat-map rows'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'center-grid, lower rows'
+    section_purpose: 'Quantify and rank candidates on revenue, growth, and profitability.'
+    expected_content_type: 'red-yellow-green heat-mapped numeric cells (Revenue, Revenue CAGR, Net Profit, Net Profit CAGR)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Cell fill color follows a red (low) to green (high) gradient legend shown in the footer.'
+  - section_id: 'sec-acquisition-rating'
+    section_name: 'Acquisition potential rating row'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'bottom row of grid'
+    section_purpose: 'Summarize an overall acquisition-attractiveness verdict per candidate.'
+    expected_content_type: 'quarter/half/full-filled pie icon per column'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Uses the same pie-fill Low-High scale as p2 and p3.'
+  - section_id: 'sec-footnote'
+    section_name: 'Notes, sources, and legends'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'comparison'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Disclose data-year assumptions, cite sources, and explain both rating legends.'
+    expected_content_type: 'small note text plus two legends (pie-icon scale, color-gradient scale)'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top: title bar. Header row: 6 acquisition-target logos as column headers, with Barry''s emphasized in a dashed-border highlight box. Left rail: navy vertical group labels (Company Profile / Operations / Financials) spanning row clusters. Body grid: qualitative attribute rows per target, followed by red-yellow-green heat-mapped financial metric rows, ending in a pie-icon "Acquisition Potential" summary row. Footer: notes, sources, and two legends (pie-icon Low-High scale, color-gradient Low-High scale).'
+  reading_flow: 'Left-to-right across each row for all 6 targets; top-to-bottom through qualitative rows into financial heat-map rows, ending at the acquisition-potential rating row.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - '#1B4F72 navy (rail labels, headers)'
+    - '#E74C3C to #58D68D red-to-green heat-map gradient (financial cells)'
+    - '#EAF2F8 pale blue (banded row shading)'
+  fonts: 'Bold sans-serif for headers and group labels; regular sans-serif for table values.'
+  spacing_rhythm: 'Dense uniform six-column grid; minimal cell padding to fit the very tall row count.'
+  icon_style: 'Brand logos of small challenger companies used as column headers; pie-fill icons for the rating row; no illustrative icons elsewhere.'
+  chart_treatments: 'Heat-map color coding substitutes for a chart - no literal chart objects on this slide.'
+candidate_block_schemas:
+  - 'Red-yellow-green heat-mapped financial data cell (reused table treatment).'
+  - 'Dashed-border emphasis box highlighting the selected/chosen option column in a comparison matrix.'
+  - 'Vertical grouped row-label rail (Company Profile / Operations / Financials), the same device as p3''s "Customer behaviour" rail.'
+family_hints:
+  - 'Heat-map financial coloring recurs identically in p8 and p9''s financial-model tables - shared "financial-detail-table" block family.'
+  - 'The dashed highlight box around the eventual recommendation echoes forward into p6''s dedicated Barry''s profile slide - visual continuity signaling the chosen option across the deck.'
+quality_flags: []

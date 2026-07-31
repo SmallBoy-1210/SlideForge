@@ -1,0 +1,137 @@
+observation_id: obs.strategy-renew-relead-8-0.p007
+source_id: src.strategy-renew-relead-8-0
+page: 7
+slide_archetype: diagnosis
+classification:
+  confidence: 0.88
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: full-width claim banner ("ReNew''s needs to maximise revenue... while managing operational costs & debts") followed by four chart clusters (sales/COGS trend, margin benchmarking, PPA counterparty breakdown, debt-structure donuts), each with dashed-border annotation callouts calling out the so-what. Genuine key-message-banner this time (unlike p002/p003''s plain topic-label banners) — pass-1''s coarse labeling was accurate here; only completeness (enumerating each chart/annotation pair) needed adding.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Revenue-vs-cost claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the so-what for the whole slide: ReNew must maximize revenue from existing assets/PPAs while managing costs and debt.'
+    expected_content_type: 'one bold full-width claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-sales-cogs-chart
+    section_name: 'Increasing sales but with higher COGS'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-left (quadrant)'
+    section_purpose: 'Show the 2021-2024 sales growth trend alongside a rising cost-of-goods-sold ratio.'
+    expected_content_type: 'combo bar (sales) + line (COGS % of sales) chart, dual y-axis, 4 year categories'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-plf-annotation
+    section_name: 'PLF callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-center (between the two top charts)'
+    section_purpose: 'Explain the operational driver (subdued plant load factors) behind the COGS trend shown in sec-sales-cogs-chart.'
+    expected_content_type: 'red dashed-border text box, connected by a dashed bracket to the chart'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-margins-benchmark-chart
+    section_name: 'ReNew stands better the average, but scope to improve'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-right (quadrant)'
+    section_purpose: 'Benchmark ReNew''s EBITDA margin and capex/sales ratio against the industry average and named competitors.'
+    expected_content_type: 'combo bar (EBITDA margin) + line (Capex/Sales %) chart across 5 categories, with ReNew''s bar circled/highlighted'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'ReNew''s own data point is ringed with a dashed red highlight to visually separate it from peer/average bars — a recurring emphasis device worth tracking.'
+  - section_id: sec-margins-annotation
+    section_name: 'Margins-gap callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (between the two top charts, lower)'
+    section_purpose: 'Interpret the benchmark chart: ReNew lags leaders on margins, implying a need for operational efficiency and more capex.'
+    expected_content_type: 'red dashed-border text box, connected by a dashed bracket spanning both top charts'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-ppa-breakdown
+    section_name: 'Longterm PPAs: Boon or Bane?'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-left (quadrant)'
+    section_purpose: 'Break down long-term PPA counterparty exposure by type (Center/State/Corporates) and technology (Wind/Solar) in GW.'
+    expected_content_type: 'stacked bar chart, 3 categories, 2 series (Wind, Solar), values labeled in GW'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-ppa-annotations
+    section_name: 'PPA counterparty callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-center-left (beside the PPA chart)'
+    section_purpose: 'Interpret the State and Corporates bars: weak discom credit/payment risk, and untapped corporate PPA opportunity to diversify.'
+    expected_content_type: '2 green rounded speech-bubble callouts, each with a dashed arrow leader line pointing to a specific bar'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rounded speech-bubble style is a distinct annotation treatment from the red dashed-rectangle callouts used elsewhere on this same slide — two different annotation conventions coexisting, worth noting for family clustering.'
+  - section_id: sec-debt-structure
+    section_name: 'Overleveraged Debt Structure donuts'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right (two-thirds width)'
+    section_purpose: 'Break down ReNew''s debt composition by project type, maturity, and repayment structure to ground the "overleveraged" claim.'
+    expected_content_type: '3 donut charts with center totals absent (segment % labels only), each with a colored legend key'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-debt-annotations
+    section_name: 'Debt-structure implication callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-right (beneath each donut)'
+    section_purpose: 'State the financial-risk implication of each debt-structure cut (capex need, refinancing exposure, cash-flow impact).'
+    expected_content_type: '3 red dashed-border text boxes, one beneath each donut'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-footnote
+    section_name: 'Data source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (left, above the footer bar)'
+    section_purpose: 'Cite the data source for all charts on the slide.'
+    expected_content_type: 'single italic line ("Source: Renew integrated Report 2025, Attached Excel Sheet")'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: '2x2 grid of bordered chart panels (Sales/COGS top-left, Margin benchmark top-right, PPA breakdown bottom-left, Debt-structure donuts bottom-right — the last spanning wider than a quarter), each under its own dark-green banner title; dashed-border/speech-bubble annotation callouts threaded between and beneath the charts; source footnote and thin decorative footer bar at the very bottom.'
+  reading_flow: 'Claim banner -> top-left chart + its annotation -> top-right chart + its annotation (the two top annotations bridge both charts) -> bottom-left PPA chart + its two callouts -> bottom-right debt donuts + their three callouts -> source footnote.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (panel title banners)' }
+    - { hex: '#2E7D32', name: 'olive-dark green (chart bar/donut fills)' }
+    - { hex: '#8D9A6B', name: 'muted sage green (secondary chart line/segment)' }
+    - { hex: '#E53935', name: 'red (dashed annotation borders/highlights)' }
+    - { hex: '#DCEDC8', name: 'pale green (rounded speech-bubble callouts)' }
+    - { hex: '#F5A623', name: 'gold/amber (one donut segment, maturity chart)' }
+  font_tendencies: 'Sans-serif throughout; bold white on dark-green banners; small chart data-labels in black/white boxes with thin borders; italic reserved for the source footnote.'
+  spacing_rhythm: 'Four roughly equal bordered chart panels in a loose 2x2 grid, each with its own thin black border rule — a more literal "boxed chart" grid than the borderless banner system on earlier pages.'
+  icon_style: 'No icons on this slide — pure chart/annotation content.'
+  chart_treatments: 'Combo bar+line dual-axis charts (sales/COGS, EBITDA margin/capex); stacked bar chart (PPA counterparty); donut charts with segment % labels and legend swatches (no center-total callout); consistent dark-green/olive/sage palette across all chart series; red dashed-rectangle callouts and green rounded speech-bubble callouts both used as annotation styles on the same slide.'
+candidate_block_schemas:
+  - 'Rounded pale-green speech-bubble annotation with a dashed arrow leader line pointing at a specific chart bar — a distinct annotation-layer treatment from the red dashed-rectangle callouts elsewhere on the slide; no exact library block, closest conceptual cousin is blk.funnel-diagram.001''s noted "curved leader-line annotations" variant but that block itself does not apply here (no funnel/taper shape present).'
+  - 'Dashed-red circle/oval highlight ringing a single data point (ReNew''s own bar) within a benchmark chart to visually separate "us" from peers/average — a recurring emphasis device worth tracking across the deck.'
+family_hints:
+  - 'First page in this deck built as a literal bordered 2x2 chart-panel grid rather than the nested colored-banner dashboard style of p002/p003/p005/p006 — a distinct, more traditional "analytics slide" family within the same deck.'
+  - 'Two coexisting annotation styles (red dashed rectangle vs. green rounded speech bubble) on one slide — likely a deliberate visual distinction between "risk/gap" callouts (red) and "opportunity" callouts (green), worth testing against later slides.'
+quality_flags: []

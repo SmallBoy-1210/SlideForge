@@ -1,0 +1,67 @@
+observation_id: obs.strategy-renew-relead-8-0.p015
+source_id: src.strategy-renew-relead-8-0
+page: 15
+slide_archetype: section-divider
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Section divider slide with "Appendix" title and underline, minimal content.
+    Right side features hero global visualization (globe network graphic). Signals
+    start of appendix material with reduced design emphasis per archetype definition.'
+  pre_boundary_rule_archetype: appendix
+  boundary_rule_note: 'Reclassified appendix -> section-divider under the 2026-07-26
+    boundary rule: a bare APPENDIX/ANNEXURE card carries no backup material and is
+    structurally a divider. See docs/slide-archetype-taxonomy.md.'
+  verification_note: 'Render confirms: single bold underlined "Appendix" word on an
+    otherwise empty white canvas, plus a purely decorative hero globe graphic - no
+    backup tables, data, or dense content of any kind. Boundary-rule reclassification
+    to section-divider stands (sonnet-pass2 re-verified 2026-07-27, no disagreement).'
+coarse_sections: []
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix label'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: left-half (center-left, vertically mid)
+    section_purpose: 'Announces the deck boundary into backup/appendix material - carries no argument of its own.'
+    expected_content_type: 'single word, bold, underlined'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Thin green rule directly under the word is the only decoration - no banner background, unlike this deck''s key-message-banner treatment on content slides.'
+  - section_id: sec-hero-visual
+    section_name: 'Globe network graphic'
+    section_archetype: hero-visual
+    parent_slide_archetype: section-divider
+    relative_position: right-half
+    section_purpose: 'Sets a global/connectivity tone decoratively; carries no data or labels.'
+    expected_content_type: 'decorative illustration (rounded-rect teal panel + globe-and-network graphic) with a small offset accent square above'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Two-tone teal squares stacked behind the globe panel echo the deck''s green/teal palette rather than introducing new hues.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left-half: title text block, vertically centered. right-half: rounded dark-teal panel containing a green globe-and-network illustration, with a small solid teal square offset above it.'
+  reading_flow: 'left title read first, right hero visual as decorative counterweight - no argument flow'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#0E5E4A', name: 'dark teal (hero panel fill)', approx: true }
+    - { hex: '#1B5E36', name: 'dark green (title text)', approx: true }
+    - { hex: '#2ECC8F', name: 'mid teal-green (globe continents / accent square)', approx: true }
+    - { hex: '#7AC943', name: 'light green (underline rule)', approx: true }
+    - { hex: '#FFFFFF', name: 'white canvas', approx: true }
+  font_tendencies: 'bold sans-serif, large scale for the single title word - largest single text element observed in the deck so far'
+  spacing_rhythm: 'extremely sparse - only two elements on the entire canvas, generous negative space'
+  icon_style: 'none (hero illustration is a stock-style vector graphic, not an icon)'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'this divider reuses the deck''s green/teal palette rather than switching to a distinct bookend treatment - lighter-weight than the corpus''s typical split-band-bookend template (no logo lockup, no team credits, no full-bleed photo)'
+quality_flags:
+  - appendix-divider-boundary

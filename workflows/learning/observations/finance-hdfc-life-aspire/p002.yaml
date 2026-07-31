@@ -1,0 +1,126 @@
+observation_id: obs.finance-hdfc-life-aspire.p002
+source_id: src.finance-hdfc-life-aspire
+page: 2
+slide_archetype: problem-framing
+classification:
+  confidence: 0.92
+  classified_by: sonnet-pass2
+  rationale: 'Visual check confirms pass-1: header ''PROBLEM STATEMENT'' followed by a boxed restatement of the case problem, then a labeled ''Context and Understanding'' zone with four situational quadrants (current scenario, current efforts, challenges, improvement areas) and a supporting density chart. No root-cause diagnosis or prescriptive recommendation is attempted yet - this is context-setting ahead of the diagnosis slide that follows.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem Statement header'
+    section_archetype: slide-title
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-left'
+    section_purpose: 'Labels the slide''s function within the deck flow.'
+    expected_content_type: 'short bold header text, blue, with HDFC Life logo top-right'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message-banner
+    section_name: 'Boxed problem statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-band, full-width'
+    section_purpose: 'States the case problem verbatim/near-verbatim as the single framing sentence for the rest of the deck.'
+    expected_content_type: 'one bold sentence in a thin-bordered rectangle (''Enhance awareness, customer retention and increase penetration of Life Insurance in Gen-Z segment in India'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-context-scenario
+    section_name: 'Context and Current Scenario'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'r1c1 of a 2x2 body grid'
+    section_purpose: 'Establishes background facts about the industry and protection gap relevant to the problem.'
+    expected_content_type: 'icon + bold-lead-in + sentence, 3 bullets, includes a sourced statistic (''83%'' protection gap, SwissRe)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Header bar uses the lighter of two blue shades used across the four quadrants, consistently applied to the two ''context/analysis'' quadrants.'
+  - section_id: sec-current-efforts
+    section_name: 'Current Efforts'
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: 'r1c2 of a 2x2 body grid'
+    section_purpose: 'Summarizes what HDFC Life is already doing, to frame the gap that remains.'
+    expected_content_type: 'icon + bold-lead-in + sentence, 3 bullets covering perception, promotion spend, and stagnant Gen-Z sales'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-identified-challenges
+    section_name: 'Identified Challenges'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: problem-framing
+    relative_position: 'r2c1 of a 2x2 body grid'
+    section_purpose: 'Lists structural obstacles to solving the problem, without paired mitigations - the caveat-list variant.'
+    expected_content_type: 'icon + bold-lead-in + sentence, 4 bullets (onboarding, premium size, GenZ education, customer quality)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'No mitigation column is paired with these challenges - matches the mitigation-less variant of risk-mitigation-box per the taxonomy''s 2026-07-15 broadening.'
+  - section_id: sec-key-areas-improvement
+    section_name: 'Key Areas for Improvement'
+    section_archetype: next-step-callout
+    parent_slide_archetype: problem-framing
+    relative_position: 'r2c2 of a 2x2 body grid'
+    section_purpose: 'Previews the forward-looking focus areas the eventual recommendation will need to address.'
+    expected_content_type: 'icon + bold-lead-in + sentence, 3 bullets phrased prescriptively (product design, hassle-free onboarding, customer segmentation)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Content reads as forward/prescriptive rather than purely factual, distinguishing it from the two ''context'' quadrants above it.'
+  - section_id: sec-density-chart
+    section_name: 'Life Insurance Density bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: problem-framing
+    relative_position: 'right column, full body height'
+    section_purpose: 'Quantifies India''s low insurance density versus regional peers as supporting evidence for the problem.'
+    expected_content_type: 'horizontal bar chart, 12 countries, India''s bar dashed-outlined and circled for emphasis, values labeled at bar end'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-density-annotation
+    section_name: 'Low density callout'
+    section_archetype: annotation-layer
+    parent_slide_archetype: problem-framing
+    relative_position: 'right column, mid-height, overlapping the chart'
+    section_purpose: 'Explains the cause behind India''s low bar value directly on the chart.'
+    expected_content_type: 'yellow speech-bubble box, italic text, pointing at the India bar (''Low insurance density due to lack of awareness & product complexity'')'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-brand-logo
+    section_name: 'HDFC Life logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: problem-framing
+    relative_position: 'top-right corner'
+    section_purpose: 'Persistent brand mark.'
+    expected_content_type: 'small HDFC Life logo lockup'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title; top-right: logo; full-width band below: boxed key-message sentence; full-width blue banner: ''Problem Statement Appreciation''; body below split into a bordered container holding a left 2x2 grid of quadrants (Context/Efforts/Challenges/Improvement) and a right column chart with an overlapping annotation bubble.'
+  reading_flow: 'Top-down through title -> key message -> section banner, then left-to-right/top-to-bottom across the 2x2 quadrant grid, then across to the right-column chart as supporting evidence.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (banner/header blue)'
+    - '#7FB2DB (lighter quadrant-header blue)'
+    - '#F5C242 (yellow annotation bubble)'
+    - '#000000 (body text)'
+    - '#FFFFFF (background)'
+  fonts: 'Sans-serif; bold blue for the header and banner; bold black lead-in phrases within bullets followed by regular-weight sentences; italic used in the annotation bubble.'
+  spacing: 'Even 2x2 grid with consistent icon-left, text-right bullet alignment; thin black outer border frames the whole body area, visually separating it from the title zone above.'
+  icon_style: 'Flat, multi-colored (blue/green/gold) illustrative icons, one per bullet, mixing literal (umbrella, megaphone) and conceptual (bar-chart-with-magnifier) motifs.'
+  chart_treatment: 'Simple horizontal bar chart, single blue color, with one bar dashed-outlined and circled in red for emphasis; a yellow annotation bubble supplies the interpretive takeaway.'
+candidate_block_schemas:
+  - 'Icon + bold-lead-in + sentence bullet row, repeated 3-4x within a colored-header quadrant panel (recurs across multiple slides in this deck).'
+  - '2x2 quadrant grid inside a single bordered outer container, each quadrant with its own header bar.'
+  - 'Yellow speech-bubble annotation pointing at a specific chart data point.'
+quality_flags: []

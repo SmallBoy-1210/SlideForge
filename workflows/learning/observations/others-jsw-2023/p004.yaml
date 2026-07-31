@@ -1,0 +1,62 @@
+observation_id: obs.others-jsw-2023.p004
+source_id: src.others-jsw-2023
+page: 4
+slide_archetype: implementation
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render, confirms pass-1''s primary archetype: title is imperative (''Implement strategies across key operational levers'') and the right panel gives concrete intervention actions (cross-training, sequential rollout, on-ground assistance team). Confidence nudged down slightly from 0.83 to 0.78 versus pass-1: the slide has no explicit phase/timeline/owner structure typical of implementation -- it reads as change-management strategy paired with a framework diagram, closer to the boundary with process, though still clearly execution-oriented rather than mechanism-only.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Full-slide takeaway banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: implementation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the takeaway: implement technology-adoption strategies with cross-training, sequencing, and on-ground assistance to protect employees'
+    expected_content_type: 'multi-line bold claim sentence with inline yellow-underline accent rule'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same bold-sentence-plus-yellow-rule treatment as p002/p003, but here the sentence wraps to 3 lines and visibly overlaps the framework-diagram header directly beneath it in the render -- this is a source-file text-overflow defect (title text box not resized for its content), not a deliberate design choice.'
+  - section_id: sec-transition-framework
+    section_name: 'Transition framework for technology introduction'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'left-half'
+    section_purpose: 'Diagnose how technology introduction affects employees and which intervention areas produce the desired behavior change'
+    expected_content_type: 'labelled row-band diagram (Impact on employees -> Key intervention areas -> Result of intervention -> Organizational & individual improvement) with a circular arrow sub-diagram of 4 intervention levers'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['4 stacked grey-labelled rows down the left edge act as row headers for the framework; center band contains a small circular-arrow diagram of 4 levers (Social Factors, Physical Setting, Technology, Organizational Arrangements).']
+  - section_id: sec-strategies
+    section_name: 'Strategies for intervention'
+    section_archetype: implementation-step
+    parent_slide_archetype: implementation
+    relative_position: 'right-half'
+    section_purpose: 'Give concrete action steps for each intervention lever named in the left-side framework'
+    expected_content_type: 'icon-headed category block, each containing a short 2-step arrow micro-flow (e.g., identify -> cross-train)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed 3 categories intended (Social Factors, Physical Setting, Technology), each preceded by a labelled chevron header (e.g., ''Cross training'') and an icon; heavy text overlap in the render (overlapping boxes and truncated words in the lower two-thirds of this panel) makes several caption fragments illegible -- treat exact wording as low-confidence and re-verify against the source PPTX if this record is used for synthesis.'
+      - 'pass1-content-mismatch-corrected: pass-1''s coarse label for this zone was ''supporting-rationale''; the render shows concrete numbered action items (identify -> cross-train, etc.) rather than prose reasoning, so this is re-typed as implementation-step.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band key-message banner (overflowing into body); body splits left-half (framework diagram with row headers) vs right-half (3 stacked strategy categories)'
+  reading_flow: 'banner -> left framework (diagnose impact/intervention areas top-to-bottom) -> right strategies (one category at a time, top-to-bottom)'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#7A2E22 (maroon header bars/rules)', '#F6D9C4 (peach fill for framework body)', '#000000 (black header bars)', '#D96A2B (orange/rust arrow icons)']
+  fonts: 'sans-serif; bold black title, bold maroon/black section headers, regular-weight body captions -- consistent with p002/p003'
+  spacing_rhythm: 'very tight, worsened by the text-overflow defect; row-band diagram and right-column strategy blocks both packed edge-to-edge with minimal gutter'
+  icon_style: 'flat 2-3 color icons (lightbulb, worker, fist, hand with X; factory, gear-brain, people-group) consistent with the deck''s icon family'
+  chart_treatment: 'none -- no plotted charts on this page'
+candidate_block_schemas:
+  - 'row-header framework diagram: grey label column down the left edge paired with a wide content band per row'
+  - 'category block with chevron header + icon + short arrow micro-flow, repeated per intervention lever'
+family_hints:
+  - 'maroon/peach/orange JSW palette and flat icon family, consistent with p002-p003'
+quality_flags: ['render-text-overlap', 'pass1-content-mismatch-corrected']

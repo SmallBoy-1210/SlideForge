@@ -1,0 +1,88 @@
+observation_id: 'obs.marketing-asian-paints-canvas-round-2.p009'
+source_id: 'src.marketing-asian-paints-canvas-round-2'
+page: 9
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.72
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'financial-projection'
+  rationale: 'Pass-1 called this financial-projection on the strength of the "Cost of influencers" table and a claimed "multi-year forecast structure ... visible through language of future investment," but the render shows only a single-period cost estimate (cost per post, influencer counts, follower/conversion metrics) -- there is no multi-year figure, payback math, or chart anywhere on the slide, so the core financial-projection signals are actually absent. The slide is built as two stacked halves under matching orange sub-banners: "Business Model & Financial Estimates" (a TRUST-hub relationship diagram plus the influencer cost table, functioning as supporting rationale/evidence) and "Way Forward" (three icon-plus-caption cards recommending concrete next actions: more M&A in the home-decor segment, an AR "try on" feature delivered via a named startup partner, and broader brand promotions/user engagement). The "Way Forward" half is the slide''s actionable so-what and is the second, red-highlighted clause of the title, so recommendation fits the primary communicative purpose better than financial-projection. The influencer cost table is real evidence but single-period only, so financial-projection is kept as a secondary signal rather than the primary archetype.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Two-clause slide title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'Names the slide''s two-part subject: the influencer program''s estimated cost and the broader forward-looking actions being recommended for Asian Paints.'
+    expected_content_type: 'two-clause bold headline (purple then red) separated by a vertical pipe, on a solid orange chevron-notched banner'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Title is bisected by a vertical pipe into two independently-colored clauses, foreshadowing the slide''s two stacked content halves below.'
+  - section_id: 'sec-trust-framework'
+    section_name: 'Trust business-model diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left half, upper-middle band'
+    section_purpose: 'Explains the trust-building business model across dealers and customers that the influencer investment (and the "Way Forward" actions) are meant to reinforce.'
+    expected_content_type: 'intro paragraph with a bolded claim, plus four green-outlined pillar boxes flanking a central bold "TRUST" wordmark, linked by two curved double-headed orange arrows'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Preceded by the orange "Business Model & Financial Estimates" sub-header banner shared with the cost table on the right.'
+      - 'The four pillar boxes (data sharing with retailers, price fairness across channels, phygital + experience centres, personalized customization) sit two-left/two-right of the TRUST hub rather than in a strict 2x2 grid.'
+  - section_id: 'sec-cost-table'
+    section_name: 'Influencer cost estimate table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right half, upper-middle band'
+    section_purpose: 'Grounds the slide in a concrete single-period cost estimate for running an influencer marketing program, as evidence for continued investment.'
+    expected_content_type: '"Cost of influencers" header over a metric/value table (cost per post, influencer count, posts per influencer, avg followers, overlap percentages, conversion rate) beside a narrower influencer-count-by-language table (Hindi, Tamil, Telugu, Malayalam, Others)'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Two visually distinct tables share one bordered zone and one orange header band; read the left metric table first, then the right language-count table.'
+  - section_id: 'sec-way-forward'
+    section_name: 'Way Forward action cards'
+    section_archetype: 'next-step-callout'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom band'
+    section_purpose: 'States three concrete forward-looking actions Asian Paints should pursue: more home-decor M&A, an AR "try on" feature via an external startup partner, and broader brand promotions/user engagement.'
+    expected_content_type: 'flat black line-art icon plus a light-gray rounded-rectangle caption box, repeated three times in an even row'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Preceded by the orange "Way Forward" sub-header banner spanning the full canvas width.'
+      - 'Middle card additionally names an external delivery partner ("Startup - InnoDesigns") in bold text -- the only one of the three cards with a named partner attribution.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top: orange chevron-notched title banner spanning the full width (two-tone purple + red text). Below it: a plain rectangular orange sub-banner "Business Model & Financial Estimates" (purple + red text). Body split left/right: left holds an intro paragraph plus a TRUST-hub diagram (four green-outlined boxes linked to a central "TRUST" wordmark by two curved double-headed arrows); right holds an orange-headed "Cost of influencers" table paired with a narrower influencer-count-by-language table. Below that: a second plain orange sub-banner "Way Forward" (purple + red text). Bottom row: three side-by-side icon-plus-caption cards on light-gray rounded-rectangle backgrounds.'
+  reading_flow: 'Top-down: main title, then "Business Model & Financial Estimates" banner, then left-to-right across the TRUST framework and cost table, then the "Way Forward" banner, then left-to-right across the three action cards.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#F5A623 orange (banner fills)'
+    - '#6B2FBF purple (title/header text)'
+    - '#E8262B red (secondary title/header text)'
+    - '#1B5E3C dark green (framework box outlines)'
+    - '#EDEDED light gray (table row banding, icon-card backgrounds)'
+    - '#1A1A1A near-black (icon line-art, body text)'
+  font_tendencies: 'Bold sans-serif for banners and headers (two-tone purple + red); regular sans-serif for body and table text; bold used for key phrases inside paragraphs and for the card attribution line.'
+  spacing_rhythm: 'Three stacked orange banners partition the canvas into two content halves; each half uses a consistent left/right or three-column even split with matching card/box padding.'
+  icon_style: 'Thin black line-art icons (handshake with coin, AR phone, dollar sign with arrows), flat monochrome, one icon per "Way Forward" card.'
+  chart_treatments: 'No charts; only a labeled relationship diagram (TRUST hub with curved double-arrows) and two data tables with no bars or axes.'
+candidate_block_schemas:
+  - 'Orange chevron-notched title banner with two-tone (purple + red) bold text, reused as a plain rectangular sub-banner (no chevron) for internal section headers.'
+  - 'Four boxes surrounding a central bold wordmark, connected by curved double-headed arrows (relationship/trust-loop diagram).'
+  - 'Two-part data table: left block of stacked metric-value rows, right block of category-count rows, sharing one bordered header.'
+  - 'Icon plus caption card on a light-gray rounded-rectangle background, arranged in an even row of three ("Way Forward" action cards).'
+family_hints:
+  - 'Purple-plus-red two-tone banner text on a solid orange fill is this page''s title treatment; it contrasts with the plain white-background purple title treatment used on this same deck''s appendix pages p011/p012 (render-verified this batch), suggesting two distinct design registers within the deck -- core-argument slides versus appendix slides.'
+  - 'Light-gray rounded-rectangle icon-plus-caption card is a strong reusable block candidate; check whether it recurs on this deck''s other process/solution pages.'
+  - 'Green-outlined (not orange) boxes in the TRUST diagram break from the slide''s dominant orange/purple palette -- possibly a one-off accent reserved for business-model framework diagrams.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

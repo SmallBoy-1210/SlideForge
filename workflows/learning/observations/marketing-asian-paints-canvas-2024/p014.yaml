@@ -1,0 +1,117 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p014
+source_id: src.marketing-asian-paints-canvas-2024
+page: 14
+slide_archetype: solution-overview
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: go-to-market
+  rationale: 'Reclassified from recommendation on render review. Title reads ''IDEA 4/4:
+    Bringing Art to Homes Through Artists'' — the fourth and final entry in the same
+    ''IDEA N/4'' naming sequence as p009/p011/p013, opening with an elevator-pitch statement and
+    an illustrated ''how does this reflect?'' narrative that dramatizes the concept, matching
+    solution-overview''s idea-pitch signals rather than an imperative recommended-action
+    framing. Kept go-to-market as secondary because roughly half the canvas (the art-institute
+    partnership map and hiring pipeline) is a sourcing/channel mechanism, mirroring p013''s
+    fused pitch-plus-mechanism structure since Idea 4 also has no separate ''Contd'' slide. The
+    stored pass-1 coarse label of the right-hand zone as ''logo-strip'' was also inaccurate — it
+    is a labeled India map of partner art colleges (framework-diagram-zone), not a row of logos;
+    corrected during extraction.'
+sections:
+  - section_id: sec-idea-title
+    section_name: 'Idea name banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Names concept 4 of 4, the final idea in the sequence.'
+    expected_content_type: 'short bold-italic title phrase with idea counter (''IDEA 4/4: ...'')'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same white bold italic on red-orange banner treatment as sibling idea slides.'
+  - section_id: sec-key-message
+    section_name: 'Idea elevator-pitch statement'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: 'upper-left (below title)'
+    section_purpose: 'States the single-sentence concept: hiring art students to recreate famous paintings on customers'' walls as a personalized design service.'
+    expected_content_type: 'one full-width-of-column sentence in a red-bordered box'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Red-outlined rectangular box on a white background, distinct from p013''s purple-bordered equivalent.'
+  - section_id: sec-reflection-narrative
+    section_name: '''How does this reflect?'' concept narrative'
+    section_archetype: implementation-step
+    parent_slide_archetype: solution-overview
+    relative_position: middle-left
+    section_purpose: 'Dramatizes the idea in action: a customer imagining a favorite painting on their wall, an art student executing it, and the finished result.'
+    expected_content_type: '3 linked panels (painting + wondering persona with quote, illustrated art-student character, photoreal finished-room mockup) joined by red arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Mixes a real artwork reference image, a line-art cartoon character (''Gattu, Art Student''), and a photoreal final render in one sequence.'
+  - section_id: sec-stakeholder-benefits
+    section_name: '''What''s in it for all?'' stakeholder table'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-left
+    section_purpose: 'Breaks the value proposition down by the three stakeholders the idea depends on.'
+    expected_content_type: '3 columns (Customers / Artists / Asian Paints), each a colored header plus a 1-2 line benefit caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Always 3 columns, one per stakeholder, each with its own header color (purple / mustard / red).'
+  - section_id: sec-institute-partnership-map
+    section_name: 'Art-institute sourcing map'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: right-column
+    section_purpose: 'Shows the geographic footprint of art colleges targeted as a hiring pipeline for artist-students.'
+    expected_content_type: 'India outline map with 9 labeled college markers plus a callout stating ''9 Primary Colleges to Target for Hiring'''
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Map regions are color-coded per marked city/state; graduation-cap icons mark each college location with leader lines to text labels.'
+  - section_id: sec-hiring-pipeline
+    section_name: 'Partnership-to-bonus hiring pipeline'
+    section_archetype: phase-row
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-right
+    section_purpose: 'Lays out the operational steps for converting college partnerships into a working artist pipeline.'
+    expected_content_type: '3 arrow-linked stages: Partner with Art Colleges / Internship Program / Performance-based Bonus System, each in its own bordered box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Boxes are italic red text on white with thin red borders, linked by solid red arrows, sitting inside the same dashed outer frame as the map above it.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: idea title (full width); left half stacked top-to-bottom: elevator pitch, reflection narrative, stakeholder table; right half: institute map above a 3-stage hiring pipeline, both inside a dashed frame'
+  reading_flow: 'top-to-bottom down the left column, then top-to-bottom down the right column'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#EE3A21 (title banner and pitch-box border red)'
+    - '#5B1F8C (customers-column header purple)'
+    - '#B8860B (artists-column header mustard)'
+    - '#E8443D (Asian Paints-column header and hiring-pipeline arrows, map callout)'
+  fonts: 'sans-serif throughout; bold italic uppercase title banner and section headers, italic serif-leaning quote text in the reflection narrative, regular sans body captions'
+  spacing_rhythm: 'left column is a tight vertical stack of three unequal-height blocks; right column splits evenly between map (upper) and pipeline (lower)'
+  icon_style: 'line-art cartoon character for the art student; graduation-cap pin icons on the map; no icons in the stakeholder table or pipeline (text-only)'
+  chart_treatments: 'not applicable — no charts on this page; the India map is a labeled geographic diagram, not a data map'
+candidate_block_schemas:
+  - '3-column stakeholder-benefit table: colored header + caption per column, fixed at 3 columns'
+  - 'labeled geographic sourcing map: outline map with color-coded regions, pin icons, and leader-line labels'
+  - 'dashed-frame combo unit: geographic diagram stacked above a linear process chevron inside one shared dashed border'
+family_hints:
+  - 'Final idea-pitch slide in the sequence departs from the persona-quote-cluster pattern of Ideas 1-2, instead pairing a stakeholder table with a sourcing map — a distinct sub-family for supply/partnership-dependent ideas'
+  - 'Dashed red border used to group a multi-part diagram, matching the dashed-frame convention seen in p013''s narrative strip'
+quality_flags:
+  - classification-revised-sonnet-pass2
+  - pass1-content-mismatch-corrected

@@ -1,0 +1,94 @@
+observation_id: obs.others-jsw-2023.p003
+source_id: src.others-jsw-2023
+page: 3
+slide_archetype: solution-overview
+classification:
+  confidence: 0.80
+  classified_by: sonnet-pass2
+  secondary_archetype: risk-mitigation
+  rationale: 'Verified against render, confirms pass-1: big-idea pitch (Green Hydrogen route for steel) with named technology-partner logos and technical specs (solution-overview signals), plus an explicit bottom-right ''Limitations'' block that is a mitigation-less risk/caveat list (risk-mitigation-box variant). Confidence held at ~0.80 rather than pass-1''s 0.82: two placeholder/blank image boxes in the render (see quality_flags) leave some ambiguity about what content the right panel originally carried.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Full-slide takeaway banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the slide''s single takeaway: partnering with tech enablers to decarbonize crude-steel capacity via solar-powered green hydrogen'
+    expected_content_type: 'one- to two-line bold claim sentence with inline yellow-underline accent rule'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Same bold-sentence-plus-yellow-rule title treatment as p002/p004.']
+  - section_id: sec-tech-enablers
+    section_name: 'Key technology enabler logos'
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-third'
+    section_purpose: 'Establish credibility for the solution by naming real technology/supply partners across three enabler categories'
+    expected_content_type: 'grouped company logo grid under category labels'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['3 sub-groups, each in its own light-grey panel: Solar/Wind Energy Equip. Providers (Saatvik, Adani Renewables, Siemens Gamesa, Suzlon), Hydrogen Suppliers (Reliance, NTPC, Hero Future Energies, GAIL), Electrolyser Provider (Ohmium, Avaada, Cummins) -- logo count per group is not fixed.']
+  - section_id: sec-solution-process
+    section_name: 'Green hydrogen production-to-steel process'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-two-thirds (upper)'
+    section_purpose: 'Explain the technical conversion chain from solar power through electrolysis to green-hydrogen steelmaking'
+    expected_content_type: 'left-to-right icon chain (solar panel -> electrolyzer -> H2 molecule -> steel beam) with labelled arrows and supporting fact bullets'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Two placeholder boxes (one plain grey, one solid maroon) sit to the left of the process icons where an image/graphic likely failed to embed in the source file or render -- treat as a render/asset gap, not a deliberate blank-space design choice.']
+  - section_id: sec-capacity-stats
+    section_name: 'Capacity conversion figures'
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-two-thirds (center)'
+    section_purpose: 'Quantify the solar-to-steel conversion at scale (plant size, electricity, hydrogen, and resulting crude-steel output)'
+    expected_content_type: '4 oversized numerals in a row, each with a short caption'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 4 values: 10 GW solar plant, 36500 GWh electricity annually, 0.83 MT hydrogen annually, 16.6 MT crude steel annually -- boxed in thin maroon-rule cells.']
+  - section_id: sec-potentials
+    section_name: 'Potentials of H2 in steelmaking'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-left'
+    section_purpose: 'List the upside benefits of the hydrogen route'
+    expected_content_type: 'icon + heading + 1-2 line caption, repeated in a row'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 4 cards: Lower Emissions, Energy Efficient, Residue O2, High-Quality Steel; each on a peach card fill with a flat icon.']
+  - section_id: sec-limitations
+    section_name: 'Limitations of H2 in steelmaking'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-right'
+    section_purpose: 'Name the caveats/challenges of the hydrogen route without pairing each to an explicit mitigation'
+    expected_content_type: 'icon + heading + 1-2 line caption, repeated in a row'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Mitigation-less variant: fixed 4 cards (High Input Cost, Infra. Challenges, Safe Handling, Water Requirement) with no paired mitigation text -- matches the risk-mitigation-box challenges/caveats-list variant, not the two-part risk-to-mitigation form.']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band key-message banner; body splits left-third (logo panel) vs right-two-thirds (process diagram + stat row); bottom strip splits again into potentials (left) and limitations (right)'
+  reading_flow: 'banner -> left logo credibility panel -> right process-and-stats explanation -> bottom potentials/limitations pair read left-to-right'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#7A2E22 (maroon rule borders/banner fill)', '#F6D9C4 (peach card fill)', '#000000 (black header text/bars)', '#D96A2B (orange numerals)']
+  fonts: 'sans-serif; bold black title sentence, bold maroon/orange numerals, bold black card headings over regular-weight captions'
+  spacing_rhythm: 'tight, grid-like; thin maroon rules delineate every panel with minimal whitespace between cards'
+  icon_style: 'flat 2-3 color line-and-fill icons (solar/wind, H2 tank, electrolyzer, steel beam, CO2 cloud) -- consistent icon family with p002/p004'
+  chart_treatment: 'no plotted charts; all quantification via stat callouts'
+candidate_block_schemas:
+  - 'grouped-logo credibility panel with category sub-headers, variable logo count per group'
+  - 'paired potentials/limitations card rows (benefits vs. caveats) using identical card shape but different accent tone'
+  - '4-value stat row with maroon-rule cell borders'
+family_hints:
+  - 'maroon/peach/orange JSW palette consistent with p002; same flat icon family'
+quality_flags: ['possible-missing-image-asset']

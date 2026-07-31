@@ -1,0 +1,97 @@
+observation_id: obs.strategy-unstop-talent-park.p008
+source_id: src.strategy-unstop-talent-park
+page: 8
+slide_archetype: implementation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Making a Scalable Platform: details technical implementation across
+    three dimensions (Infrastructure Upgrade, Efficiency Optimization, Robust Testing).
+    Shows execution plan for cloud migration, database optimization, and testing strategy
+    with one-time and annual costs.'
+sections:
+  - section_id: sec-title
+    section_name: Slide topic label
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: Name the technical scaling initiative this slide covers.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; "Making a Scalable Platform" is a topic label with no claim sentence, so slide-title.'
+  - section_id: sec-logo
+    section_name: Unstop Talent Park corner mark
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: top-right
+    section_purpose: Persistent competition-brand identification.
+    expected_content_type: small logo image
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-workstream-lanes
+    section_name: Scalability workstreams
+    section_archetype: workstream-lane
+    parent_slide_archetype: implementation
+    relative_position: 'center (full-width, 3-column band)'
+    section_purpose: Lay out the three parallel technical tracks needed to scale the platform, each as an ordered 3-step chain.
+    expected_content_type: 3 lanes (Infrastructure Upgrade / Efficiency Optimization / Robust Testing), each 3 dashed boxes chained top-to-bottom by yellow down-arrows, icon + bold step name + description per box
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Each lane is internally sequential (arrow-chained), and the 3 lanes run in parallel — a genuine workstream-lane (parallel tracks with ordered internal steps), distinct from the single-sequence implementation-step devices used on p003/p004/p006.'
+  - section_id: sec-key-factors
+    section_name: Key factors to watch
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: implementation
+    relative_position: 'bottom band (full-width, 4-column row)'
+    section_purpose: Flag operational risks/considerations (security, compliance, backup, responsiveness) the scaling plan must not neglect.
+    expected_content_type: 4 icon + bold-label + short-paragraph caveat callouts
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Caveat-list variant of risk-mitigation-box (no paired mitigation column, just factors to monitor), matching the taxonomy''s broadened 2026-07-15 definition.'
+  - section_id: sec-cost-tables
+    section_name: One-time and annual cost tables
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: right-column
+    section_purpose: Quantify the scaling initiative''s one-time build cost and its ongoing annual run cost, each with a total.
+    expected_content_type: two stacked 2-column tables (One-time Cost, Annual Cost), each ending in a highlighted total row
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top yellow title band with corner logo. Center: 3-lane workstream band, each lane an arrow-chained 3-step column. Bottom band: 4-column "Key Factors to have an Eye" caveat row. Right column: One-time Cost table over Annual Cost table, each with a highlighted total row.'
+  reading_flow: 'Title, then left-to-right across the 3 workstream lanes (each read top-to-bottom), then the key-factors row, with the two cost tables read as a parallel right-column reference.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#F5C518', name: 'gold lane/section headers and "Annual Cost" chip (deck-consistent)' }
+    - { hex: '#FCE300', name: 'brighter yellow "One time Cost" chip (slightly distinct from the deck-standard gold)' }
+    - { hex: '#1F3A66', name: 'navy total-row fills and bold body headings' }
+    - { hex: '#F2A65A', name: 'orange down-arrows chaining the workstream steps' }
+  fonts:
+    heading: 'sans-serif bold on gold chip fills and navy total rows'
+    body: 'sans-serif regular; step names bolded in navy or orange within each dashed box'
+  spacing_rhythm: 'dense; dashed borders box every workstream step; generous line spacing in the right-column tables'
+  icon_style: 'flat multicolor tech-themed clipart icons (server rack, cloud, database cylinder, gear/checkmark, target, circular arrows) consistent with the deck''s illustration style'
+  chart_treatments: 'none; costs presented as tables, no charts'
+candidate_block_schemas:
+  - 'Two-tier cost table (One-time Cost / Annual Cost, each with a highlighted total row) — same "categorized cost ledger" family flagged on p003/p004/p007; recurring enough across this deck to warrant a real block once corroborated by another source.'
+family_hints:
+  - 'Gold/navy/orange palette and dashed-border box convention continue unbroken from p001-p007'
+  - 'This is the only page using two slightly different yellow tones (bright vs. gold) for adjacent header chips'
+quality_flags: []

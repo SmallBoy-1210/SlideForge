@@ -1,0 +1,178 @@
+observation_id: obs.strategy-renew-relead-8-0.p003
+source_id: src.strategy-renew-relead-8-0
+page: 3
+slide_archetype: executive-summary
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: "EXECUTIVE SUMMARY (2/2)" continuation slide condensing the full recommendation (short-term and long-term strategy pillars) plus a paired risks-and-challenges column — matches executive-summary''s dense multi-part condensation pattern. Slide-level call unchanged; coarse sections corrected (see quality_flags) — the top dark bar is a plain topic label (slide-title), while the two lighter green strategy banners underneath it are genuine key-message-banners (each carries a claim + so-what after a dash).'
+sections:
+  - section_id: sec-title-banner
+    section_name: 'Executive Summary title band'
+    section_archetype: slide-title
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide''s topic and sequence position ("2/2").'
+    expected_content_type: 'short topic label, no claim sentence'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-competition-logo
+    section_name: 'Re-lead competition logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band (right end)'
+    section_purpose: 'Brand the slide with the case-competition identity.'
+    expected_content_type: 'single wordmark logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-short-term-banner
+    section_name: 'Short Term Strategy claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: executive-summary
+    relative_position: 'top-band (below title, spans left ~85%)'
+    section_purpose: 'State the so-what for the upper half of the slide: what the short-term strategy is for.'
+    expected_content_type: 'one-line claim sentence ("Short Term Strategy - Restore financial resilience & capture near-term opportunities.")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-operational-efficiency
+    section_name: 'Operational Efficiency column'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: executive-summary
+    relative_position: 'left-third (upper-middle)'
+    section_purpose: 'Detail the operational-efficiency lever of the short-term strategy.'
+    expected_content_type: '3 dashed-border cards, each icon + bold lead phrase + 1-sentence elaboration'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'Dashed-border variant of blk.insight-card.001, deployed as a vertical stack of 3 rather than a grid — consistent with the corpus''s dashed = emphasis convention.'
+  - section_id: sec-debt-restructuring
+    section_name: 'Debt Restructuring column'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: executive-summary
+    relative_position: 'center-third (upper-middle)'
+    section_purpose: 'Detail the debt-restructuring lever of the short-term strategy.'
+    expected_content_type: 'single rounded callout box containing a 3-item checkmark bullet list, each bold lead phrase + elaboration'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A single bulleted callout box, not a parallel card grid — considered blk.insight-card.001 but rejected as a link since the block''s own rule notes "a lone card reads as a callout instead," which is exactly this shape.'
+  - section_id: sec-revenue-diversification
+    section_name: 'Revenue Diversification column'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: executive-summary
+    relative_position: 'right-third of left three-quarters (upper-middle)'
+    section_purpose: 'Detail the revenue-diversification lever of the short-term strategy.'
+    expected_content_type: 'single bordered box containing 3 icon + bold-label + sentence rows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Icon + text rows resemble blk.icon-label-list.001 structurally but each label runs a full sentence well past the block''s "≤ 6 words" constraint (same pattern as p002''s Macro Trends) — rejected as a link, noted as a recurring deck-wide extended variant.'
+  - section_id: sec-risks-short-term
+    section_name: 'Risks & Challenges (short-term)'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: executive-summary
+    relative_position: 'right-column (upper)'
+    section_purpose: 'Flag the risks attached specifically to the short-term strategy pillars.'
+    expected_content_type: '3 numbered items, each a bold key-phrase + sentence, no paired mitigation'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    section_specific_rules:
+      - 'Mitigation-less risk list; numbering uses large plain black numerals rather than circled/badge numerals, a looser match to blk.icon-label-list.001''s optional numbering slot but still the closest library block for a numbered short-item sequence.'
+  - section_id: sec-long-term-banner
+    section_name: 'Long Term Strategy claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: executive-summary
+    relative_position: 'center-band (below Short Term row, spans left ~85%)'
+    section_purpose: 'State the so-what for the lower half of the slide: ReNew''s long-term positioning ambition.'
+    expected_content_type: 'one-line claim sentence ("Long Term Strategy - Position ReNew as the decarbonisation system integrator of India.")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-green-hydrogen
+    section_name: 'Green Hydrogen Scale-Up column'
+    section_archetype: evidence-block
+    parent_slide_archetype: executive-summary
+    relative_position: 'left-third (lower-middle)'
+    section_purpose: 'Detail the green-hydrogen lever of the long-term strategy and quantify the market opportunity.'
+    expected_content_type: '2 solid dark-green cards (icon + bold lead + sentence) + 1 closing stat line with icon'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'Same solid-fill dark-green card treatment as p002''s Key Challenges stack — reuse of that card family within the same deck for a different (opportunity, not risk) purpose.'
+  - section_id: sec-localised-energy
+    section_name: 'Localised Energy Solutions column'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: executive-summary
+    relative_position: 'center-third (lower-middle)'
+    section_purpose: 'Detail the localised-energy-solutions lever of the long-term strategy across three customer segments.'
+    expected_content_type: '3 icon + bold-label + sentence rows on white rounded boxes over a green backing panel'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-ecosystem-sustainability
+    section_name: 'Ecosystem & Sustainability Leadership — tapering strategy cascade'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: executive-summary
+    relative_position: 'right-third of left three-quarters (lower-middle)'
+    section_purpose: 'Show how the long-term ecosystem strategy narrows from a broad enabling capability down to a specific end-state role.'
+    expected_content_type: '3 tapering arrow-shaped tiers (Biodiversity Innovation -> Partnership Model -> System Integrator Role), each with a supporting dashed-box detail'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.funnel-diagram.001
+    section_specific_rules:
+      - 'Three right-pointing arrow tiers, widest/darkest at top ("Biodiversity Innovation") narrowing to the smallest/lightest at bottom ("System Integrator Role") — taper direction (wide-top to narrow-bottom) and sequential-narrowing-of-scope semantics match blk.funnel-diagram.001 rather than blk.pyramid-diagram.001 (which widens toward the base/bottom); tiers are diagonally cascaded arrow shapes rather than centered trapezoids, a genuine family variant worth recording against the block.'
+  - section_id: sec-risks-long-term
+    section_name: 'Risks & Challenges (long-term)'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: executive-summary
+    relative_position: 'right-column (lower)'
+    section_purpose: 'Flag the risks attached specifically to the long-term strategy pillars, each connected by an arrow from its corresponding cascade tier.'
+    expected_content_type: '3 numbered items, each a bold key-phrase + sentence, no paired mitigation'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    section_specific_rules:
+      - 'Directly pointed to by the arrowheads of sec-ecosystem-sustainability''s three tiers — an explicit annotation-layer connector linking the two sections, not merely adjacent placement.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Full-width dark-green title band with logo top-right; below it a light-green "Short Term Strategy" claim band spanning the left ~85%, beside a "Risks & Challenges" header anchoring a right-hand column; three peach-headed columns (Operational Efficiency, Debt Restructuring, Revenue Diversification) beneath the claim band, with 3 numbered short-term risk items to their right; a medium-green "Long Term Strategy" claim band repeats the pattern below, over three more peach-headed columns (Green Hydrogen Scale-Up, Localised Energy Solutions, Ecosystem & Sustainability Leadership) and a second set of 3 numbered long-term risk items to their right; thin decorative green footer bar along the bottom edge.'
+  reading_flow: 'Title band -> Short Term claim banner -> left-to-right across the three short-term columns -> across to the short-term risks column -> Long Term claim banner -> left-to-right across the three long-term columns (with the third column''s cascade tiers pointing into) -> the long-term risks column.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (title band, solid opportunity/risk cards)' }
+    - { hex: '#8BC34A', name: 'mid green (Short/Long Term claim banners)' }
+    - { hex: '#F4DFC8', name: 'pale peach (column sub-headers)' }
+    - { hex: '#E8F5E0', name: 'pale green (Debt Restructuring / Localised Energy backing panels)' }
+    - { hex: '#DCE8F2', name: 'pale blue (Risks & Challenges header chip)' }
+    - { hex: '#FFFFFF', name: 'canvas/card background' }
+  font_tendencies: 'All-sans-serif; bold white text on green claim banners and column headers; body text black with inline bold emphasis on key figures/terms; large plain black numerals (not badged) for the risk-list ordinals.'
+  spacing_rhythm: 'Same tight, near-zero-gutter dashboard rhythm as p002; consistent peach sub-header band height and green card corner-radius reused verbatim across both slides.'
+  icon_style: 'Flat two-tone corporate pictograms (gear/digital-twin, hand/BoM, RTC bidding, JV/asset, people/network, server, building) — same family and weight as p002''s icon set, applied consistently.'
+  chart_treatments: 'No axes-based charts; all figures are bolded inline numerals; the one geometric device is the tapering arrow cascade (sec-ecosystem-sustainability), not a chart.'
+candidate_block_schemas:
+  - 'Single bulleted checkmark callout box (Debt Restructuring) — a lone-card variant explicitly outside blk.insight-card.001''s parallel-grid rule; worth a distinct block if this single-card-with-checkmarks form recurs.'
+  - 'Tapering right-pointing arrow cascade with per-tier dashed detail boxes and arrowhead connectors into an adjacent risk list — see sec-ecosystem-sustainability; richer than the base funnel-diagram anatomy (adds the cross-section annotation-layer connector) and worth noting as a variant in that block''s corpus evidence.'
+family_hints:
+  - 'This slide is the direct structural twin of p002: identical dark-green title band + logo, identical peach column-header treatment, identical solid-dark-green opportunity/risk card style — strong same-family, same-deck consistency across the exec-summary pair.'
+  - 'Recurring near-miss: icon + bold-lead + full-sentence rows (Revenue Diversification, Localised Energy Solutions, p002''s Macro Trends) consistently exceed blk.icon-label-list.001''s "≤ 6 words" label constraint — this deck''s house style may warrant an extended-label variant of that block if other decks corroborate.'
+quality_flags:
+  - pass1-content-mismatch-corrected

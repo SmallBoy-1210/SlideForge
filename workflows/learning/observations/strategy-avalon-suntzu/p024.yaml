@@ -1,0 +1,50 @@
+observation_id: obs.strategy-avalon-suntzu.p024
+source_id: src.strategy-avalon-suntzu
+page: 24
+slide_archetype: reference-list
+classification:
+  confidence: 0.95
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Textbook reference-list slide: title "REFERENCES" on the same red banner register as the appendix pages, body entirely a roman-numeral (I-X) bibliography mixing named reports (WHO/AMTZ, Drugs Controller General, India Brand Equity Foundation) and hyperlinked URLs (Deloitte, NITI, ExportGenius, Dr. Hempel Network, iKON Market, eInfochips, MarketsandMarkets). No recap or call-to-action text (rules out conclusion); no dense workings/tables (rules out appendix). Confirms pass-1 at the same confidence.'
+sections:
+  - section_id: sec-title
+    section_name: 'References title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: 'top-band'
+    section_purpose: 'Label the slide as the deck''s closing bibliography.'
+    expected_content_type: 'bold white title on full-width red banner, "REFERENCES", Avalon Consulting logo top-right'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-reference-list
+    section_name: 'Numbered bibliography'
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: 'center, full body'
+    section_purpose: 'Cite the external reports, government sources, and web articles that ground the deck''s market, regulatory, and financial claims.'
+    expected_content_type: '10 roman-numeral (I-X) list items, a mix of plain-text report/institution names and blue underlined hyperlink URLs, single left-aligned column'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Distinct from source-footnote-strip: this is the slide''s entire body content on a dedicated closing slide, not tiny bottom-edge text on a content slide.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: full-width red title banner reading "REFERENCES" with logo at right. Body: single left-aligned roman-numeral list of 10 citations filling the remaining canvas, generous top whitespace before the list begins.'
+  reading_flow: 'Title, then top-to-bottom through the numbered list.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#C0272D (red title banner)'
+    - '#111111 (black plain-text citations)'
+    - '#1155CC (blue underlined hyperlink citations)'
+  font_tendencies: 'Bold white sans-serif title; regular black sans-serif for named-source citations; regular blue underlined sans-serif for URL citations - standard hyperlink styling, no decorative treatment.'
+  spacing_rhythm: 'Even vertical list-item spacing with roman-numeral left margin; long URLs wrap to a second indented line.'
+  icon_style: 'None.'
+  chart_treatments: 'None on this slide.'
+candidate_block_schemas: []
+family_hints:
+  - 'Shares the red-banner-plus-Avalon-logo header with every appendix page (p018-p023), suggesting this is a deck-wide chrome convention for all backup/closing content pages, not appendix-specific.'
+  - 'Pure roman-numeral citation list with no source-footnote-strip elsewhere in the deck observed so far - all sourcing is concentrated on this single closing slide rather than distributed per-slide.'
+quality_flags: []

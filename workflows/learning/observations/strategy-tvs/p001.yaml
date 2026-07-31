@@ -1,0 +1,83 @@
+observation_id: obs.strategy-tvs.p001
+source_id: src.strategy-tvs
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title slide: TVS CREDIT and e.p.i.c logos at top (logo-strip), central "Strategy Challenge Round 2: Case Study Challenge" with lightbulb icon (slide-title), competing event branding "#BeEPIC", illustration of person at desk (hero-visual). Below: team name "Lucknow Nawabs", institution "IIM Lucknow", three team member names. Sparse layout, no body argument, display text and branding only.'
+coarse_sections:
+  - 'top: logo-strip'
+  - 'center: slide-title'
+  - 'center: hero-visual'
+  - 'bottom: team-attribution'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'Sponsor / competition logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: top-right
+    section_purpose: 'Brand the slide with sponsor (TVS CREDIT) and competition (e.p.i.c Season 4) identity, plus the campaign hashtag.'
+    expected_content_type: 'logo images + season badge + hashtag tag'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Positions read as fixed deck chrome (top-right corner); "#BeEPIC" hashtag is a decorative tag attached to this zone, not a separate section.'
+  - section_id: sec-hero-visual
+    section_name: 'Celebratory desk illustration'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: left-third
+    section_purpose: 'Set an energetic, achievement-oriented tone for the deck opener via decorative illustration; carries no data.'
+    expected_content_type: 'flat-style illustration (person celebrating at desk with growth chart) + confetti motif'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-slide-title
+    section_name: 'Challenge name and round'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: center
+    section_purpose: 'State the competition/challenge name and current round as the slide''s largest text.'
+    expected_content_type: 'icon badge + 2-line display headline ("Strategy Challenge" / "Round 2: Case Study Challenge")'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-team-attribution
+    section_name: 'Team and institution credits'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: bottom-band
+    section_purpose: 'Identify the presenting team, business school, and named members — no portraits.'
+    expected_content_type: 'team name + institution line + 3 member names, plain text'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right: logo cluster (TVS CREDIT + e.p.i.c + Season 4 + #BeEPIC); left-third: hero illustration; center-upper: icon + "Strategy Challenge" headline; center-mid: "Round 2: Case Study Challenge" subtitle on light highlight band; thin green divider rule; bottom-band: team name, institution, member names.'
+  reading_flow: 'Center icon/headline first (largest, mid-canvas), then illustration as supporting tone-setter, then bottom team credits; logo cluster read last as peripheral branding.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - 'background gradient light blue-gray, approx #E8F1F7 to #F3F8FB'
+    - 'navy icon-circle fill, approx #1B4F72'
+    - 'green accent text and divider rule, approx #2E8B3D'
+    - 'dark blue serif team text, approx #1B4D89'
+    - 'confetti accents: orange #E8A33D, red #D9534F, yellow #F0C419, blue #4A78C9 (decorative only, scattered)'
+  font_tendencies: 'Mixed pairing: bold serif for team-name/member-name block ("Lucknow Nawabs", names) vs. bold sans/display type for "Strategy Challenge" headline and "Round 2..." subtitle — a deliberate register split between branding text and credits text.'
+  spacing_rhythm: 'Generous vertical whitespace between the three content bands (logo/hero row, title block, credits block); thin green rule marks the boundary between the illustrated top zone and the plain credits zone below.'
+  icon_style: 'Flat, filled corporate icon (notebook + pencil + lightbulb) in a solid navy circle; hero illustration is flat vector-art style, not line icons.'
+  chart_treatments: 'None on this page.'
+candidate_block_schemas:
+  - 'Confetti-scattered flat-illustration hero panel paired with a solid-circle badge icon above the display title — decorative bookend dressing, not a data-bearing block.'
+family_hints:
+  - 'Bright, illustrated (non-corporate-stiff) title treatment with confetti motif — distinct from plainer corpus bookend templates.'
+  - 'Serif/sans font-pairing split between credits text and branding headline could be a family-level typography signal if repeated elsewhere in this deck.'
+  - 'Top-right dual/tri-logo cluster (institution-adjacent sponsor + competition brand + season badge) matches the dual-logo-header grammar closely.'
+quality_flags: []

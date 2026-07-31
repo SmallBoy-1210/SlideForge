@@ -1,0 +1,103 @@
+observation_id: obs.test8.p001
+source_id: src.test8
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: Textbook deck opener. Large display text with competition name (Over The Wall), team name (House Targaryen), 3 team members with photos, institution (JBIMS Mumbai), logos. Sparse content, no body argument. Clear title slide signals. Visually verified.
+sections:
+  - section_id: sec-competition-title
+    section_name: "Competition and team-name headline"
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: top-band
+    section_purpose: "State the case-competition name and the team's chosen house/team name as the deck's headline identity."
+    expected_content_type: "two-line stacked title: small competition tagline ('Over The Wall') over a large bold team name ('House Targaryen')"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Team name line is set noticeably larger/bolder than the competition tagline above it."
+  - section_id: sec-institute-logo
+    section_name: "JBIMS institution crest"
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: r1c1
+    section_purpose: "Brand the deck with the presenting institution's crest/logo."
+    expected_content_type: "single institution crest image with wordmark"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Repeats in the identical top-left position on p007 (annexure divider) and p021 (thank-you), a deck-wide brand anchor."
+  - section_id: sec-sponsor-logo
+    section_name: "Marico corporate logo"
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: r1c3
+    section_purpose: "Brand the deck with the case-sponsor's corporate logo."
+    expected_content_type: "single corporate wordmark/logo image"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Repeats in the identical top-right position on p007 and p021."
+  - section_id: sec-team-photos
+    section_name: "Team member portrait trio"
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: center
+    section_purpose: "Introduce the 3 presenting team members by face and name."
+    expected_content_type: "circular cropped headshot + name caption per member, no role/bio text"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 3 cards, evenly spaced in a single row; thin navy ring border on every photo."
+  - section_id: sec-institution-line
+    section_name: "Institution attribution line"
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: bottom-strip
+    section_purpose: "Credit the presenting institution beneath the team photos."
+    expected_content_type: "single centered institution name line flanked by short horizontal rules and diamond ornaments"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "No portraits here (portraits already used above in sec-team-photos) - this line is plain-text institution credit only."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top corners: institute logo (r1c1) and sponsor logo (r1c3). Top-band center: two-line
+    competition/team title. Center: 3 evenly spaced circular team-member photos with name
+    captions. Bottom-strip: centered institution line with decorative dividers. Whole canvas
+    framed by a thin navy rectangle over a photographic white-brick-wall background.
+  reading_flow: >-
+    Corner logos register sponsor/institution context first, then the large stacked title
+    draws the eye center-top, down to the 3 team photos, closing on the institution line at
+    the bottom.
+  density: sparse
+token_readings:
+  dominant_colors:
+    - "#F1F1F1 light-gray brick-texture background"
+    - "#1B3F82 navy blue title text and border"
+    - "#8DC63F Marico logo green accent"
+    - "#1A1A1A near-black photo-caption text"
+  font_tendencies: >-
+    Bold sans-serif caps for the competition/team title (heavy weight); regular-weight
+    sans-serif for names and institution line - strong weight/size contrast between headline
+    and captions.
+  spacing_rhythm: >-
+    Generous vertical spacing between title block, photo row, and institution line; thin navy
+    rule frames the entire canvas.
+  icon_style: "None decorative; small diamond/dash ornaments flank the institution line."
+  chart_treatments: "None on this slide."
+candidate_block_schemas:
+  - "circular-portrait-trio: 3 evenly spaced circular headshots with thin navy ring border, name caption centered below each"
+  - "dual-logo-header: institution crest top-left + sponsor wordmark top-right, repeats across bookend slides"
+  - "brick-texture-frame: photographic white-brick-wall background with a thin navy rectangle border, used only on title/divider/closer slides"
+family_hints:
+  - "Brick-wall textured background + thin navy border frame + dual-logo header forms a distinct 'bookend' visual family shared by p001 (title), p007 (annexure divider), and p021 (thank-you) - sparse, text-plus-photo only, contrasting with the dense infographic body slides (p002-p020)."
+quality_flags: []

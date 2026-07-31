@@ -1,0 +1,69 @@
+observation_id: 'obs.others-asian-paints-chain-reaction.p009'
+source_id: 'src.others-asian-paints-chain-reaction'
+page: 9
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.60
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'research-methodology'
+  rationale: 'Confirms pass-1''s hybrid read but lowers confidence: this page is a 4-item checklist of site-selection parameters with no explicit decision or action stated (the actual regional recommendation is made on the next page, p010). It reads as a decision-criteria/methodology page rather than a true recommendation in isolation. Neither ''recommendation'' (no action stated here) nor ''research-methodology'' (this is a site-selection framework, not an insight-gathering method) is a clean fit; kept recommendation as primary only because the page is prescriptive about what must be evaluated, consistent with pass-1, but this is a genuine judgment call.'
+  escalation_reason: 'True hybrid / possible taxonomy gap: this page and its sibling p010 form a two-slide pair (criteria checklist then applied decision). A ''decision-criteria'' or ''evaluation-framework'' section pattern may be worth considering if similar pairs recur elsewhere in the corpus; flagging rather than deciding.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Vertical Slide Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-column (rotated 90 degrees, vertical text running top-to-bottom along the right edge)'
+    section_purpose: 'Names the page''s topic: the key parameters to weigh before siting a new manufacturing unit.'
+    expected_content_type: 'single vertical title line'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 recorded this section as top-positioned; the render shows no top title bar at all, the title is rotated vertical text along the right edge, corrected here.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-right corner'
+    section_purpose: 'Displays the sponsoring brand and competition identity, positioned above the vertical title on this page.'
+    expected_content_type: 'two-part logo lockup'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-parameter-checklist'
+    section_name: 'Site-Selection Parameter Checklist'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'center (full-width, 4 stacked rows)'
+    section_purpose: 'Lists four site-selection parameters to evaluate before establishing a new manufacturing unit: distance to raw-material source, distance to depots, distance to estimated new distributors, and labor cost/tax availability.'
+    expected_content_type: '4 dotted-border rows, each pairing 2 icons (with a small distance marker in 3 of the 4 rows) with a one-line explanatory caption'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Icons are isometric-style 3D mini illustrations, a different icon treatment from the flat clip-art icons used elsewhere in the deck.'
+      - 'Rows 1-3 each contain a small internal distance-relationship diagram (icon, distance marker, icon); row 4 instead pairs a labor icon and a tax/cost icon with a plus sign.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'no top title band; the full canvas is a 4-row stacked checklist, each row dotted-bordered; the slide title runs vertically along the right edge beneath the logo'
+  reading_flow: 'top-right logo, then read down the 4 rows top-to-bottom, then the vertical title along the right edge confirms the page topic'
+  density: 'moderate (four evenly spaced rows with clear whitespace between)'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 background gradient'
+    - 'black dotted borders'
+    - 'isometric icon palette: navy factory, red-brick RM sack, orange/blue warehouse, blue money/tax icon'
+  fonts: 'plain black sans-serif body captions; vertical title in the same bold black style as other titles, just rotated'
+  spacing: 'even row height and consistent left icon-pair / right caption split across all 4 rows'
+  icon_style: 'isometric 3D mini-icon style, distinct from the flat/flaticon style used on p001/p006/p007, a clear icon-family inconsistency worth noting for token synthesis'
+  chart_treatments: 'none; small dotted distance-lines function as a lightweight relationship diagram within each row rather than a chart'
+candidate_block_schemas:
+  - 'dotted-border checklist row: icon-pair (with optional distance marker) plus right-aligned caption, repeated 4x'
+  - 'rotated vertical title treatment along a slide''s right edge'
+family_hints:
+  - 'isometric 3D icon style appears only on this page in the batch, possible different source/author for this slide'
+  - 'vertical rotated title placement is unique in this batch and may indicate a distinct sub-template within the deck'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'hybrid-escalated-to-orchestrator'

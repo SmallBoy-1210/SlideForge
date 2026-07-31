@@ -1,0 +1,80 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p001'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 1
+slide_archetype: 'team-intro'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook team introduction slide with institution name, three team member personas with photographs and names, clear team identity signals. IIM Lucknow branding and city imagery reinforce institutional context.'
+sections:
+  - section_id: 'sec-hero-visual'
+    section_name: 'Campus hero photograph'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'left-third'
+    section_purpose: 'Establish institutional identity and tone via a recognizable campus landmark image rather than data.'
+    expected_content_type: 'full-bleed photograph, no text overlay'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Full height of canvas, roughly one-third of canvas width, no crop-safe margin.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Competition logo lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'top-right corner'
+    section_purpose: 'Brand the deck with the competition/sponsor identity.'
+    expected_content_type: 'single logo lockup image'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-slide-title'
+    section_name: 'Team and institution title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'top-center-right'
+    section_purpose: 'State the team name and home institution.'
+    expected_content_type: 'two-line bold headline text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Line 1 = team name in large bold caps; line 2 = institution name, slightly smaller.'
+  - section_id: 'sec-persona-row'
+    section_name: 'Team member persona cards'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'center-right, spanning three columns'
+    section_purpose: 'Introduce each individual team member by name and face.'
+    expected_content_type: 'headshot photo + name label per card'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Arch-topped pill-shaped card, fill color alternates navy/gray/navy across the row.'
+      - 'Name text sits in the white/colored upper portion; cropped headshot photo anchored to the bottom.'
+      - 'Fixed count of three, one per team member, no scroll/overflow variant observed.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'left-third: full-bleed campus hero photo (IIM Lucknow monument); top-right corner: competition logo lockup; top-center-right: two-line team/institution title; center-right (3 columns): arch-topped persona cards alternating navy/gray fill, each with white name text over the top half and a headshot photo in the bottom half.'
+  reading_flow: 'Left hero image anchors attention first, then the eye moves to the top-right title, then scans the three persona cards left to right.'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - '#1B4F72 navy (persona-card fill, title text)'
+    - '#A6ACAF light gray (alternating persona-card fill)'
+    - '#FFFFFF white (background, name labels)'
+  fonts: 'Bold sans-serif for title and names; no serif use observed.'
+  spacing_rhythm: 'Even horizontal gutters between the three persona cards; generous whitespace on the white background half.'
+  icon_style: 'None observed - photographic content only (campus photo and real headshots).'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'Arch-topped pill card: rounded-top rectangle with solid navy or gray fill, white name text in the upper portion, cropped headshot photo bottom-anchored - repeats 3x with alternating fill color.'
+  - 'Corner logo lockup: small competition/sponsor logo pinned to the top-right corner, likely consistent across title-adjacent slides.'
+family_hints:
+  - 'Navy-and-gray alternating fill on a repeated card row is echoed later as panel-header banding in data slides.'
+  - 'Full-bleed real photography is used only on this title/team slide; all later slides in this deck are icon-and-chart based.'
+quality_flags:
+  - 'competition-watermark-visible'

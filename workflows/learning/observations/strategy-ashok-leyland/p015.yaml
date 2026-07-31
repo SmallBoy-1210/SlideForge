@@ -1,0 +1,79 @@
+observation_id: obs.strategy-ashok-leyland.p015
+source_id: src.strategy-ashok-leyland
+page: 15
+slide_archetype: conclusion
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Render-confirmed: reuses the exact p001 bookend template (same full-bleed ambulance/police light-bar photo, same italic serif ''Navigating New Horizons'' / ''Strategic Leap into New Markets'' title, same ''Team Luminaries'' / ''IIM Lucknow'' line) but drops the persona row and replaces the bottom blue band with a large ''Thank You!'' closing line. Single Ashok Leyland logo top-right only (no IIM Lucknow crest here, unlike p001). Recap + thanks in the final deck position confirms conclusion.'
+sections:
+  - section_id: sec-logo
+    section_name: 'Sponsor logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top-right corner'
+    section_purpose: 'Brand the closing slide with the case sponsor'
+    expected_content_type: '1 logo image'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Single logo only (Ashok Leyland) — unlike p001''s paired logos, does not qualify as blk.dual-logo-header.001']
+  - section_id: sec-display-title
+    section_name: 'Repeated case/deck display title'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: 'upper-center'
+    section_purpose: 'Recap the deck/case title as a closing bookend'
+    expected_content_type: 'italic serif 2-line display title + subtitle, identical to p001'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-team-attribution
+    section_name: 'Team name and institution line'
+    section_archetype: team-attribution
+    parent_slide_archetype: conclusion
+    relative_position: 'center, below subtitle'
+    section_purpose: 'Repeat the team/institution attribution'
+    expected_content_type: 'team name + institution, 2 short lines'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-hero-photo
+    section_name: 'Full-bleed thematic background photo'
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: 'full-bleed background, upper two-thirds'
+    section_purpose: 'Reuse the title slide''s emergency-response photo to bookend the deck visually'
+    expected_content_type: 'full-bleed photographic image, identical to p001'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-thank-you
+    section_name: '''Thank You!'' closing line'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-band'
+    section_purpose: 'Close the deck with a direct thanks, replacing the persona row from p001'
+    expected_content_type: 'large italic serif ''Thank You!'' on a solid dark-blue band'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right corner: sponsor logo; upper two-thirds: full-bleed hero photo with overlaid title/subtitle/team line; bottom third: solid blue band with large ''Thank You!'' text'
+  reading_flow: 'top-down: logo -> title -> subtitle -> team line -> thank-you band'
+  density: sparse
+token_readings:
+  dominant_colors: ['near-black photographic background (~#0B1220)', 'white display-title and thank-you text', 'pale powder-blue subtitle text (~#B9CBEE)', 'solid mid-blue footer band (~#2B4C8C)']
+  fonts: 'Same italic serif display font as p001, reused for ''Thank You!'''
+  spacing_rhythm: 'identical vertical stack to p001 for the title block; bottom band simplified to a single centered line'
+  icon_style: 'none — photographic imagery only'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Confirms the split-band-bookend template is reused verbatim across title (p001) and closer (p015) with only the bottom-band content swapped — replication rule: build once, reuse for every bookend beat'
+quality_flags: []

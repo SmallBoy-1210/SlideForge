@@ -1,0 +1,103 @@
+observation_id: obs.others-renew-2.p014
+source_id: src.others-renew-2
+page: 14
+slide_archetype: financial-projection
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  rationale: 'Verified against render p014.png. Titled ''Financial Analysis'' with subtitle
+    ''Investments and Costs''. Contains a 10-year cost breakdown table, a recurring-costs
+    summary table, and a ''Cost Estimates Rationale'' pair of bordered cards explaining
+    initial investments and operational costs. Matches financial-projection cleanly.'
+sections:
+- section_id: sec-title
+  section_name: 'Title bar + subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: financial-projection
+  relative_position: top-band
+  section_purpose: 'Name the slide as the financial analysis of investments and costs.'
+  expected_content_type: 'bold header chip label + italic descriptive subtitle'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Financial Analysis / Investments and
+    Costs'' is a topic label with no claim clause, matching slide-title not key-message-banner
+    (pass1-content-mismatch-corrected).'
+- section_id: sec-costs-table
+  section_name: '10-year cost breakdown table'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'upper-left (cols 1-4, two-thirds width)'
+  section_purpose: 'Break down development, cloud, hardware, and recurring costs across
+    a 10-year horizon and total their present value.'
+  expected_content_type: '10-column year-by-year cost table with a highlighted PV-total
+    cell'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 chart-zone: this is a ruled data table, not an axes/bar/line/pie
+    chart (pass1-content-mismatch-corrected).'
+- section_id: sec-recurring-costs-table
+  section_name: 'Recurring costs summary table'
+  section_archetype: evidence-block
+  parent_slide_archetype: financial-projection
+  relative_position: 'upper-right third'
+  section_purpose: 'Summarize steady-state recurring cost lines (maintenance, cloud
+    subscription, software updates) and their total.'
+  expected_content_type: '4-row summary table with a highlighted total row'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-cost-rationale
+  section_name: 'Cost estimates rationale cards'
+  section_archetype: assumption-note
+  parent_slide_archetype: financial-projection
+  relative_position: 'bottom-band (full-width, 2-col row)'
+  section_purpose: 'Justify the cost-table figures with explicit line-item assumptions
+    for initial investments and ongoing operational costs.'
+  expected_content_type: 'two bordered cards, each a chip header + 2-3 numbered assumption
+    paragraphs'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected from pass-1''s split middle/bottom labels (assumption-note + supporting-rationale):
+    both ''Initial Investments'' and ''Operational Costs'' are the same bordered-card-with-chip-header
+    device applied twice, not two different section types (pass1-content-mismatch-corrected).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top title band with logo; upper-left: 10-year development/hardware/recurring
+    cost table; upper-right: recurring-costs summary table; bottom: ''Cost Estimates
+    Rationale'' label over two bordered cards (Initial Investments / Operational Costs),
+    each with a chip header and numbered assumption paragraphs.'
+  reading_flow: 'Title -> costs table (left) -> recurring-costs summary (right) -> cost-rationale
+    cards (bottom, left-to-right).'
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep green header/chip bars)'
+  - '#dbead2 (pale green table body fills)'
+  - '#8cc63f (light green footer band)'
+  - '#ffffff (white background)'
+  font_tendencies: 'Bold sans-serif chip headers and a bold black sub-heading (''Cost
+    Estimates Rationale''); regular sans-serif table and paragraph body text with inline
+    bold numbers/labels.'
+  spacing_rhythm: 'Two dense ruled tables stacked above a two-card rationale row; consistent
+    chip-header height across all header bars.'
+  icon_style: 'None.'
+  chart_treatments: 'No native charts; consistent with the deck''s table-first convention.'
+candidate_block_schemas: []
+family_hints:
+- 'Third consecutive slide (p011, p013, p014) using the identical deep-green chip-and-table
+  system with no native charts anywhere in the deck.'
+quality_flags:
+- pass1-content-mismatch-corrected

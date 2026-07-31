@@ -1,0 +1,109 @@
+observation_id: obs.finance-exchequer-iima-submission.p004
+source_id: src.finance-exchequer-iima-submission
+page: 4
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: Macro-level situational analysis using PEST framework (Political/Legal,
+    Economy, Social/Demographic, Technology/Environmental), Critical Success Factors
+    matrix addressing structure-choice dimensions (Focus, Governance, Technology,
+    Partnerships), and Porter's Five Forces industry attractiveness evaluation. Signals
+    analysis of competitive forces and business environment constraints. Purpose is
+    understanding industry dynamics and attractiveness.
+sections:
+- section_id: sec-deck-nav
+  section_name: Section-flow chevron banner
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: Shows the four-stage analysis flow that structures this run of
+    slides; identical banner to pp002-003.
+  expected_content_type: 4 chevron-shaped labels in sequence
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - No chevron is highlighted to mark the current slide; static section-flow banner
+    rather than a true position indicator.
+- section_id: sec-pest-framework
+  section_name: PEST macro analysis columns
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: middle, left half
+  section_purpose: Breaks the macro environment into Political/Legal, Economy, Social/Demographic,
+    and Technology/Environmental factors relevant to the industry diagnosis.
+  expected_content_type: 4 column headers each with 3-4 stacked factor labels beneath
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each of the 4 columns carries a bold dark/gradient header cell above 3-4 rounded-rectangle
+    factor cells; column 3 (Social/Demographic) uses a solid red header instead of
+    black/terracotta, breaking the pattern slightly.
+- section_id: sec-csf-matrix
+  section_name: Critical success factors - structure choices matrix
+  section_archetype: comparison-criterion-row
+  parent_slide_archetype: diagnosis
+  relative_position: middle, right half
+  section_purpose: Cuts across four structural-choice criteria (Focus, Governance,
+    Technology, Partnerships) showing the key question, the available choices, and
+    the resulting impact for each.
+  expected_content_type: '4-column x 4-row table: Context | Key questions addressed
+    | Choices | Impact'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-five-forces
+  section_name: Industry attractiveness evaluation (Porter's Five Forces)
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-band, full width
+  section_purpose: Evaluates industry attractiveness across the five competitive-forces
+    dimensions (entry, supplier power, substitutes, buyer power, rivalry).
+  expected_content_type: 5 dashed-border header labels each followed by 2 short italic
+    assessment lines, connected left-to-right by small red arrow glyphs
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Three horizontal bands: (1) top chevron nav; (2) split down the middle
+    - left half PEST 4-column framework, right half 4x4 critical-success-factors matrix
+    table; (3) bottom full-width Porter''s Five Forces, 5 columns with small connecting
+    arrows.'
+  reading_flow: Top-to-bottom through three bands; left-to-right across the 4 PEST
+    columns and across the 4-row matrix in band 2; left-to-right across the 5 forces
+    columns in band 3, following the small connector arrows.
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#C00000 (red headers)'
+  - '#3F3F3F (dark charcoal PEST header cells)'
+  - '#C0725A (terracotta-gradient PEST header cells)'
+  - '#F2C9BE (light coral factor-cell fill)'
+  - '#1A1A1A (body text)'
+  - '#FFFFFF (background)'
+  font_tendencies: Sans-serif throughout; bold white headers on dark/terracotta/red
+    fills, bold red italic emphasis phrases in the Five Forces band, regular black
+    body text elsewhere.
+  spacing_rhythm: Even 4-column grid in the PEST band, evenly-spaced 4x4 matrix in
+    the CSF band, and 5 evenly-spaced columns with small arrow connectors in the bottom
+    band.
+  icon_style: No icons on this slide; purely typographic framework blocks and a table.
+  chart_treatments: No charts on this slide; content is framework diagrams and a matrix
+    table.
+candidate_block_schemas:
+- 'framework-column-block: bold header cell (dark/terracotta gradient) stacked above
+  3-4 rounded rectangle item cells, repeated 4x (PEST)'
+- 'criteria-matrix-table: 4-column x 4-row table (Context | Key questions | Choices
+  | Impact) with teal-bordered cells'
+- 'five-forces-column-with-connector: dashed-border header + italic red/black bullet
+  text, connected by small red arrow icons between columns, repeated 5x'
+family_hints:
+- Same chevron nav + red banner system as pp002-003, confirming a single design family
+  for this run of the deck.
+- Terracotta-gradient header blocks in the PEST diagram are a one-off accent within
+  the otherwise red palette.
+quality_flags:
+- duplicate-of:obs.finance-exchequer-iima-round-1.p004

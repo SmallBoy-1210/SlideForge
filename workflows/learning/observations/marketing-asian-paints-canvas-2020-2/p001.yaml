@@ -1,0 +1,63 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-2.p001
+source_id: src.marketing-asian-paints-canvas-2020-2
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Classic deck opener with sparse content, large display text, company/team branding, no argument body. Title, competition label (CANVAS 2020), team names, institution, and product lineup showcase. Confirmed on visual check: no data, no claim, purely identity content.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Asian Paints CANVAS 2020 logo lockup'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-center'
+    section_purpose: 'States the brand and competition identity that anchors the whole deck.'
+    expected_content_type: 'stacked brand mark (AP infinity logo) + red "asianpaints" wordmark + red brushstroke-style "CANVAS 2020" banner text, centered'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Decorative purple/orange/red ribbon-swirl graphics with dot accents occupy both top corners; treated as ornamentation attached to this section, not an independent zone.'
+  - section_id: sec-team-attribution
+    section_name: 'Team and institution byline'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'center (below logo)'
+    section_purpose: 'Identifies the presenting team, its members, and their institution for the competition submission.'
+    expected_content_type: 'three centered plain-text lines: team name ("Worthy Crew"), pipe-separated member names (Abhinav Singla | Arooshi Bajaj | Kunal), institution name (Indian Institute of Management, Lucknow)'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-product-hero
+    section_name: 'Asian Paints EzyCr8 product lineup'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Sets the case-topic tone (DIY/EzyCr8 product range) with a photoreal product showcase rather than data.'
+    expected_content_type: 'photoreal row of roughly 11 product packages (paint cans, tubes, spray cans, a self-painting kit box) arranged left to right, cropped at the canvas edges'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Centered vertical stack (logo lockup, event banner, team byline) on a white canvas with purple/orange/red decorative ribbon swirls filling both top corners; a full-width photoreal product row anchors the bottom edge.'
+  reading_flow: 'Top-down along the center axis: brand mark and wordmark, event name banner, team name, member names, institution, then the eye drops to the product row at the bottom.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#5B2D82 (purple ribbon swirl)'
+    - '#F2A93B (gold/orange ribbon swirl)'
+    - '#D71A21 (red brushstroke CANVAS 2020 banner and wordmark)'
+    - '#FFFFFF (background)'
+  fonts: 'Sans-serif throughout; regular weight for team/member/institution lines; bold red brand wordmark; brushstroke/marker-style display lettering for the event name banner.'
+  spacing: 'Generous whitespace around a single centered column; even vertical rhythm between the three byline lines.'
+  icon_style: 'No icon set on this slide - identity marks only (brand logo) plus photoreal product renders.'
+  chart_treatment: 'None.'
+candidate_block_schemas:
+  - 'Centered stacked-logo title block: brand mark + wordmark + accent-color brushstroke event-name banner.'
+  - 'Full-bleed, bottom-anchored photoreal product-lineup hero row.'
+family_hints:
+  - 'Corner ribbon-swirl decorative graphic (purple/orange/red, dot accents) is a title-slide-specific ornament not seen on later content slides in this deck - likely a "Canvas 2020" competition template element rather than an Asian Paints brand-wide token.'
+  - 'Centered three-line team-attribution block (team name / members / institute) with no photos is a clean, minimal variant worth comparing against other case-competition title slides in the corpus.'
+quality_flags: []

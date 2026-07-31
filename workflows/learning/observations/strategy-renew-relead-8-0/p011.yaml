@@ -1,0 +1,139 @@
+observation_id: obs.strategy-renew-relead-8-0.p011
+source_id: src.strategy-renew-relead-8-0
+page: 11
+slide_archetype: recommendation
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render: "Sustainable Growth Strategy 2 – Long Term" title with a claim subtitle on night-time power, rationale/market/capability/competitor evidence across the upper band, a 5-step Next Action Steps sequence, a Desired Impact triplet, and a genuine paired Risks|Mitigation table — a complete recommendation composition. Unchanged from pass-1; refined a few coarse labels (see section notes) and corrected the Next Action Steps read from next-step-callout to implementation-step given its literal step-sequence-with-connector signal.'
+sections:
+  - section_id: sec-title
+    section_name: 'Sustainable Growth Strategy 2 title'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Name the strategy and its time horizon.'
+    expected_content_type: 'short topic label'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message
+    section_name: 'Night-time power claim subtitle'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width, below title)'
+    section_purpose: 'State the so-what: night-time demand + policy-driven peak power is a new growth path for ReNew.'
+    expected_content_type: 'one-line claim sentence'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-why-nighttime
+    section_name: 'Why "Night Time" Focus?'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-quarter (upper)'
+    section_purpose: 'Explain why night-time focus makes sense (demand/supply mismatch, Andhra proof point, wind+storage reliability).'
+    expected_content_type: '3 icon + paragraph rows on pale-green backgrounds'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Refined from pass-1''s "insight-card" coarse label to supporting-rationale: these are borderless colored-background reasoning rows ("why"), not bordered self-contained cards.'
+      - 'Icon + paragraph rows exceed blk.icon-label-list.001''s "≤ 6 words" constraint — same recurring deck-wide near-miss, not linked.'
+  - section_id: sec-market-scope
+    section_name: 'Market scope and opportunity'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'left-quarter (upper, second column)'
+    section_purpose: 'Ground the recommendation in specific market facts (Andhra hybrid replication, storage tenders, tariff arbitrage, integration demand).'
+    expected_content_type: 'solid dark-green card, 4 checkmark-prefixed bullet items'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-existing-capabilities
+    section_name: 'ReNew Power existing capabilities'
+    section_archetype: insight-card
+    parent_slide_archetype: recommendation
+    relative_position: 'center (upper)'
+    section_purpose: 'Establish ReNew Power''s current assets (hybrid template, manufacturing scale, digital/carbon tools) as the base to build the night-time strategy on.'
+    expected_content_type: 'sub-brand logo + "Existing capabilities" tag, over 3 stacked rounded-rect bold statements'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'Bordered, equal-size, vertically stacked group of exactly 3 — matches blk.insight-card.001''s parallel-deployment rule even without icons (bold heading-style lead line stands in for the block''s heading slot).'
+  - section_id: sec-competitors-nighttime
+    section_name: 'Competitors'' in night-time power'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right-quarter (upper)'
+    section_purpose: 'Benchmark ReNew against named competitors'' night-time/storage positions to size the competitive gap.'
+    expected_content_type: '3 dashed-border competitor blurbs + 1 grey "industry race for storage" takeaway box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-next-action-steps
+    section_name: 'Next Action Steps'
+    section_archetype: implementation-step
+    parent_slide_archetype: recommendation
+    relative_position: 'left-third (lower-middle)'
+    section_purpose: 'Sequence the concrete steps (scale hybrid portfolio, upstream integration, localized offerings, policy engagement, carbon credits) that operationalize the recommendation.'
+    expected_content_type: '5 green-bordered boxes, each bold-lead + description, each paired with a left-side icon, joined by one continuous dark-to-light gradient connector ribbon'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+    section_specific_rules:
+      - 'Corrected from pass-1''s "next-step-callout" coarse label: taxonomy ties next-step-callout to bottom-of-slide CTA placement, but this zone sits mid-slide as a genuine ordered sequence with connectors — matching implementation-step''s defining signal directly.'
+      - 'Connector ribbon is uniform-width (dark-to-light gradient, not tapering) — a sequencing/priority cue, not a funnel; blk.funnel-diagram.001 considered and rejected on anatomy grounds.'
+  - section_id: sec-desired-impact
+    section_name: 'Desired Impact'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right two-thirds (lower-middle)'
+    section_purpose: 'State the three outcome categories (decarbonisation, revenue capture, manufacturing/storage leadership) the strategy is meant to achieve.'
+    expected_content_type: '3 side-by-side bordered boxes, plain green text, no icons or heading chips'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Refined from pass-1''s "insight-card" coarse label: boxes carry plain statement text with no heading/icon, a simpler shape than the block''s defined anatomy — kept as supporting-rationale instead.'
+  - section_id: sec-risks-mitigation-table
+    section_name: 'Risks & Mitigation Strategies'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Pair each identified execution risk with its specific mitigation action.'
+    expected_content_type: '2-column x 4-row table (Risks | Mitigation), bold risk-name leads, alternating light-green row shading'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'The canonical paired risk->mitigation form of this archetype (unlike the mitigation-less caveat lists on p002/p005/p006) — a strong textbook match.'
+      - 'No existing library block covers a 2-column Risk|Mitigation table with alternating row shading; recorded as a candidate for a future dedicated block.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top-left title + full-width claim subtitle; upper band = 4 columns (Why Night Time Focus / Market scope and opportunity / ReNew Power existing capabilities / Competitors in night-time power), each under its own dark-green banner; lower band splits into Next Action Steps (left third, 5-step sequence with icon column and connector ribbon) and Desired Impact (right two-thirds, 3 boxes); full-width Risks & Mitigation table anchors the bottom.'
+  reading_flow: 'Title -> claim subtitle -> left-to-right across the 4 upper-band columns -> Next Action Steps top-to-bottom (left) in parallel with Desired Impact (right) -> Risks & Mitigation table at the bottom.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#1B5E20', name: 'dark forest green (section banners, Market scope card)' }
+    - { hex: '#E8F5E0', name: 'pale green (Why Night Time Focus rows, mitigation-column shading)' }
+    - { hex: '#D9D9D9', name: 'grey (industry-race takeaway box)' }
+    - { hex: '#DCE8F2', name: 'pale blue ("Risks"/"Mitigation" sub-header chips)' }
+    - { hex: '#FFFFFF', name: 'canvas/card background' }
+  font_tendencies: 'Sans-serif throughout; bold black leads within bullet/box text; bold white on dark-green banners; green-colored (not just black) text used for the Desired Impact statements, a distinct treatment from the rest of the deck.'
+  spacing_rhythm: 'Four-column even grid in the upper band; asymmetric lower band (1/3 + 2/3 split); ruled table grid for the closing Risks & Mitigation section — three different density textures stacked in one slide.'
+  icon_style: 'Flat, colorful pictograms for Why-Night-Time (cloud/coal, gear, wind turbine) and Next-Action-Steps (scale-arrow, robot/manufacturing, location pin, handshake, carbon-credit badge) — closer to the corporate two-tone icon set of p002/p003/p005 than to p010''s isometric illustration style.'
+  chart_treatments: 'No charts on this slide.'
+candidate_block_schemas:
+  - '2-column Risk | Mitigation table with bold risk-name leads and alternating light-green row shading — the deck''s cleanest paired risk-mitigation instance; a strong candidate for a dedicated future block distinct from the mitigation-less card/list variants seen elsewhere.'
+  - 'Uniform-width dark-to-light gradient connector ribbon threading through a vertical stack of stepped action boxes — a sequencing/priority visual cue, distinct from any tapering diagram block.'
+family_hints:
+  - 'Reintroduces the flat two-tone corporate icon register after p010''s isometric illustration style — confirms the deck alternates icon families between "dashboard overview" slides and "process/technical deep-dive" slides.'
+  - 'This is the first slide with a genuine paired risk-mitigation table (vs. the mitigation-less caveat lists everywhere else in this deck) — worth flagging if downstream synthesis treats risk-mitigation-box as a single uniform pattern.'
+quality_flags: []

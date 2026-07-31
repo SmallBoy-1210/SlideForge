@@ -1,0 +1,195 @@
+observation_id: obs.prod-analytics-winzoboss5-national.p009
+source_id: src.prod-analytics-winzoboss5-national
+page: 9
+slide_archetype: implementation
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  secondary_archetype: go-to-market
+  rationale: 'Verified against render (sonnet-pass2, no change). Execution detail dominates the slide -- SIVA repositioning framework, a phased A/B-testing plan (hypothesis/design/metric rows grouped into Phase 1-3 lanes), a North Star Metric definition, a day-by-day execution chevron timeline (Days 0-7 through 61-90), and an end-of-quarter scale-gate with explicit criteria -- all matching implementation''s ''phases, owners, workstreams'' signal set. The right-column Go-To-Market Strategy (road-metaphor Pre-Launch/Launch/Post-Launch stages with channel/campaign detail and a KPI-target table) is a genuine secondary purpose, kept as pass-1 recorded it. Note for context: the deck''s own nav tab reads ''Roadmap'', which could argue for the roadmap archetype instead, but roadmap per taxonomy is strategic horizon sequencing, whereas this slide''s granularity (specific hypotheses, metrics, gate thresholds) is execution-level, so implementation remains the better-fitting primary.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: implementation
+    relative_position: 'top-band'
+    section_purpose: 'Show the deck''s 8-part structure and highlight the current section (Roadmap).'
+    expected_content_type: '8 chevron segments, 1 highlighted'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-siva-title
+    section_name: 'SIVA framework topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'left-third (top)'
+    section_purpose: 'Name the SIVA (Solution-Information-Value-Access) repositioning framework used in place of the traditional 4P model.'
+    expected_content_type: 'header chip, short title'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-siva-framework
+    section_name: 'Solution / Information / Value / Access cards'
+    section_archetype: insight-card
+    parent_slide_archetype: implementation
+    relative_position: 'left-third (upper-mid)'
+    section_purpose: 'Detail each SIVA pillar with an icon, heading, and 3-4 supporting bullets specific to the WinZO repositioning strategy.'
+    expected_content_type: '4 icon + heading + bullet-list cards'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Each card uses a distinct accent color (teal, navy, red, maroon) rather than a single family hue -- a categorical-color variant.']
+  - section_id: sec-siva-claim
+    section_name: 'SIVA vs 4P closing claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: implementation
+    relative_position: 'left-third (bottom)'
+    section_purpose: 'Assert that SIVA produces a better marketing strategy than the traditional 4P model.'
+    expected_content_type: '1 full-width claim bar'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['Genuine claim sentence (not a topic label) -- correctly kept on key-message-banner.']
+  - section_id: sec-abtesting-title
+    section_name: 'A/B Testing topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (top)'
+    section_purpose: 'Name the topic of the phased testing plan below; a topic label, not a stated conclusion.'
+    expected_content_type: 'header chip, short title'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-abtesting-table
+    section_name: 'Phased hypothesis/design/metrics test plan'
+    section_archetype: workstream-lane
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (upper-mid)'
+    section_purpose: 'Lay out 6 A/B tests grouped into 3 execution phases (Revamp Perception, Virality & Proof, Community Gaming), each with hypothesis, design, and success metric.'
+    expected_content_type: '3 phase-label lanes x 2 rows each, 3-column table'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['Phase labels function as lane headers on the left, matching workstream-lane''s ''lane labels + bars/items within lanes'' signal.']
+  - section_id: sec-northstar-metric
+    section_name: 'North Star Metric definition'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (lower-mid, left)'
+    section_purpose: 'Define the Skill Engagement Index (SEI) as the composite metric the roadmap optimizes for.'
+    expected_content_type: '1 boxed formula/definition'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-execution-timeline
+    section_name: 'Day-by-day execution chevron timeline'
+    section_archetype: timeline-band
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (lower-mid, right)'
+    section_purpose: 'Sequence execution across 4 day-ranges (0-7, 8-30, 31-60, 61-90) with the activity running in each.'
+    expected_content_type: '4 chevron arrows, each with a day-range label and 1-2 line description'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Pastel chevron sequence rather than the corpus''s solid-hue nav strip -- a content-timeline reuse of the chevron shape rather than deck-navigation-tab.']
+  - section_id: sec-endofquarter-gate
+    section_name: 'Day-90 scale-decision gate'
+    section_archetype: milestone-row
+    parent_slide_archetype: implementation
+    relative_position: 'center-third (bottom)'
+    section_purpose: 'State the explicit criteria (retention uplift, SEI uplift, club actives, ARPPU, no latency/fairness degradation) required to scale to 100% Tier-1 rollout.'
+    expected_content_type: '1 gradient box with 4 threshold bullets'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-gtm-title
+    section_name: 'Go-To-Market Strategy topic header'
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (top)'
+    section_purpose: 'Name the topic of the launch-roadmap panel below.'
+    expected_content_type: 'header chip, short title'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-gtm-roadmap
+    section_name: 'Pre-Launch / Launch / Post-Launch road diagram'
+    section_archetype: phase-row
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (upper to mid)'
+    section_purpose: 'Sequence go-to-market activity across 3 stages (Reach, Act->Convert, Engage) along a winding-road visual metaphor, each with channel/campaign detail.'
+    expected_content_type: '3 stage stops on a road graphic, each with icon + heading + bullet list'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Winding-road visual metaphor is a distinctive phase-row treatment not seen elsewhere in this deck -- candidate family trait.']
+  - section_id: sec-gtm-kpi-table
+    section_name: 'Phase KPI targets table'
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'right-third (bottom)'
+    section_purpose: 'Quantify success targets (signups, activation rate, retention uplift, active clubs) for each go-to-market phase.'
+    expected_content_type: '3-row x 2-column table'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-footer-logo
+    section_name: 'Footer brand watermark'
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-strip (center)'
+    section_purpose: 'Persistent WinZo brand watermark in the footer.'
+    expected_content_type: '1 logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-team-footer
+    section_name: 'Team footer tag'
+    section_archetype: team-attribution
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-strip (left)'
+    section_purpose: 'Persistent deck-footer identifier naming the team and institution.'
+    expected_content_type: 'plain text: team name + institution'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band nav strip. Three vertical columns: left (SIVA title + 4-card framework + closing claim), center (A/B Testing title + phased test table + North Star metric + execution timeline + Day-90 gate), right (Go-To-Market title + road diagram + KPI table). Bottom-strip footer.'
+  reading_flow: 'top nav -> left column top-to-bottom -> center column top-to-bottom -> right column top-to-bottom -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#1BA098 (teal Solution card)', '#1E3A8A (navy Information card)', '#B91C1C (red Value card)', '#9D174D (maroon Access card)', '#6A3FA0 (purple phase-lane bars)', '#C0392B (red table header row)', '#2563EB (blue GTM stage boxes)']
+  font_tendencies: 'Bold sans-serif for header chips and stage headings; regular sans-serif for bullet and table content; bold numerals in KPI targets.'
+  spacing_rhythm: 'Three-column dense tiling; center column further subdivided into stacked sub-panels; right column follows a vertical road-graphic spine.'
+  icon_style: 'Duotone circular icons (lightbulb+hand, info ''i'', diamond+hand, lock) for SIVA; line icons (megaphone, laptop, notepad) along the road graphic; consistent with the deck''s duotone icon convention.'
+  chart_treatments: 'No traditional charts -- a lane-structured table, a chevron timeline, a road-metaphor phase diagram, and 2 data tables (test plan, KPI targets).'
+candidate_block_schemas:
+  - 'Winding-road phase diagram: 3 stage stops with icon + heading + bullet list along an S-curve road graphic -- a distinctive phase-row variant not elsewhere in the deck, candidate for a dedicated ''roadmap-road'' block if it recurs.'
+family_hints:
+  - 'Categorical (non-monochrome) accent coloring per card within a single framework (SIVA''s teal/navy/red/maroon) contrasts with the single-hue-per-zone convention on earlier pages.'
+  - 'Chevron shape reused here as a content timeline rather than deck navigation -- same shape vocabulary serving two different section archetypes within one deck.'
+quality_flags: []

@@ -1,0 +1,118 @@
+observation_id: obs.strategy-lodha.p012
+source_id: src.strategy-lodha
+page: 12
+slide_archetype: go-to-market
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  secondary_archetype: recommendation
+  rationale: '360-degree marketing campaign slide titled "360deg Campaign: Solidifying
+    TOMA through eccentric appeals via a holistic approach of integrating ATL & BTL
+    activities." Shows five psychographic personas with corresponding campaign themes
+    and value propositions. Three taglines target different segments. ATL (Television,
+    Radio, Newspaper, OOH) and BTL (Virtual tour, Personalized Invites, Airport Setup,
+    Influencer Marketing, SEO Ads, Data Analytics) tactics shown. Hybrid: primary
+    is GTM due to channel/media strategy, secondary is recommendation for campaign
+    approach. Render-verified by Sonnet pass-2: no disagreement; note the "Link Test"
+    chart is a genuine plotted 2x2 matrix, not a generic chart-zone or annotation-layer
+    -- corrected below.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with GTM STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-key-message
+    section_name: 'Campaign headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the 360-degree campaign''s positioning objective.'
+    expected_content_type: 'campaign name + one-sentence objective, key term bolded'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-target-segments
+    section_name: 'Target segments (demographic)'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Identify the primary and secondary demographic targets for the campaign.'
+    expected_content_type: '4 flat-icon avatars + labels, split into primary (dashed green box) and secondary (dashed gold box)'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-psychographics
+    section_name: 'Psychographic personas'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Describe 5 psychographic buyer profiles the campaign must speak to.'
+    expected_content_type: '5 tan pill cards, each icon + name + 1-2 line description'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001]
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-campaign-themes
+    section_name: 'Campaign themes (3 taglines)'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: 'center (upper)'
+    section_purpose: 'Present the three campaign taglines and the theme/audience each targets.'
+    expected_content_type: '3 pastel cards, each tagline + description + numbered badge'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001, blk.section-header-chip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-link-test
+    section_name: 'Link Test (persuade vs. break-clutter)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-third (upper)'
+    section_purpose: 'Position the 3 campaign themes on a persuasion-vs-clutter-breaking 2x2 to argue relative creative strength.'
+    expected_content_type: '2x2 scatter plot, 2 axis labels, 3 numbered plotted points'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.two-by-two-matrix.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plotted (not conceptual) variant of the 2x2 matrix: 3 labeled dots (matching the 3 campaign-theme badges) positioned by genuine relative judgment, not guessed data.'
+  - section_id: sec-atl-btl-ttl
+    section_name: 'ATL / BTL / TTL media matrix'
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'List the specific media tactics under each of the ATL/BTL/TTL tiers with example creative and a rationale note.'
+    expected_content_type: '3 rows x 4 tactic-image cells + rationale column'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip and campaign headline. Left column: Target segments (top) and 5 psychographic persona pills (bottom). Center: 3 campaign-theme cards with taglines. Right: Link Test 2x2 scatter plot. Bottom band, full-width: ATL/BTL/TTL media matrix with example creative thumbnails and a supporting sentence above it.'
+  reading_flow: 'Headline -> left demographic/psychographic targeting -> center campaign themes -> right Link Test validation -> bottom media-tactics matrix.'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#D9E8D3 pale-green campaign-theme card 1', '#F5E3B8 pale-gold campaign-theme card 2', '#E3D9F0 pale-lavender campaign-theme card 3', '#A9822E gold headers']
+  fonts: 'Bold sans-serif headline and card taglines (italic emphasis on taglines); regular sans-serif body text.'
+  spacing_rhythm: 'Three-column upper zone (left targeting / center themes / right Link Test) over a full-width tactic-matrix band.'
+  icon_style: 'Flat full-color persona icons; small circled numeral badges (1/2/3) linking themes to Link-Test dots; real platform/brand logo icons in the media matrix (TV, radio, social).'
+  chart_treatments: 'One 2x2 scatter/positioning chart with 3 plotted, numbered points -- the clearest plotted-variant evidence for the 2x2-matrix block found in this deck.'
+candidate_block_schemas: []
+family_hints:
+  - 'Pastel-card-with-numbered-badge pattern links the campaign-theme cards directly to their Link-Test dots -- a deliberate cross-referencing design device worth noting for family/company style.'
+quality_flags: []

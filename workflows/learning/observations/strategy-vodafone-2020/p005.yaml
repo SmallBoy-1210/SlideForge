@@ -1,0 +1,150 @@
+observation_id: obs.strategy-vodafone-2020.p005
+source_id: src.strategy-vodafone-2020
+page: 5
+slide_archetype: implementation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.88
+  rationale: 'Operating Plan: describes how consulting work and BAU will be managed.
+    Shows work cells organized by service line (BAU vs Consulting), consulting resource
+    management strategy, knowledge management, and continuous improvement approach.
+    Details organizational execution model.'
+sections:
+  - section_id: sec-title
+    section_name: Slide topic label
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: Name the slide''s topic before the recommendation banner states the operating claim.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; "Operating Plan" is a topic label, not a claim — same correction as p003/p004. The real claim lives in sec-proposed-solution-banner.'
+  - section_id: sec-logo
+    section_name: VOIS wordmark
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: top-right
+    section_purpose: Persistent sponsor-brand identification.
+    expected_content_type: small wordmark on solid-fill tab
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-workprofile-recap-chart
+    section_name: Consulting vs BAU work profile (recap)
+    section_archetype: chart-zone
+    parent_slide_archetype: implementation
+    relative_position: 'top-left (within Problem Statement band)'
+    section_purpose: Recap the consulting/BAU split as the operational problem this slide addresses.
+    expected_content_type: horizontal 2-color stacked bar chart, 7 service-line rows
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical chart to p004''s sec-workprofile-chart, recapped again in miniature — third instance of this deck reusing one hero visual across consecutive slides (see also the trajectory chart on p003/p004).'
+  - section_id: sec-problem-questions
+    section_name: Problem statement parameters
+    section_archetype: evidence-block
+    parent_slide_archetype: implementation
+    relative_position: 'top-right (within Problem Statement band)'
+    section_purpose: Restate this slide''s specific operating questions before proposing a solution.
+    expected_content_type: 4 tiled statements (manage consulting/BAU, resource availability, work-mapping question, utilization-maintenance question) under a dark-red chip header
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Same 2x2 tiling-without-axes pattern as p003/p004 — not linked to blk.two-by-two-matrix.001.'
+  - section_id: sec-proposed-solution-banner
+    section_name: Proposed solution statement
+    section_archetype: recommendation-panel
+    parent_slide_archetype: implementation
+    relative_position: 'top (full-width band, below Problem Statement)'
+    section_purpose: State the operating-model claim as a complete sentence.
+    expected_content_type: 'chip label ("Proposed Solution") + arrow + full-sentence claim ("Have work cells within Service Lines for Consulting ad BAU, which wouldn''t be water tight")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Third consecutive slide (p003-p005) using the identical grey-blue claim-banner device — a confirmed deck-wide replication rule, not a one-off.'
+  - section_id: sec-workcells-diagram
+    section_name: Work-cell split diagram
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-left (upper)'
+    section_purpose: Show the operating model splitting each service line into BAU and Consulting work cells.
+    expected_content_type: root box ("Service Line") branching into 2 child boxes (BAU, Consulting)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Clean 1-root/2-branch shape; too shallow (single level, only 2 branches, no sub-branches) to be strong standalone evidence for blk.issue-tree.001, but directionally consistent with it — noted, not linked.'
+  - section_id: sec-workcells-table
+    section_name: Work cell characteristics comparison
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: implementation
+    relative_position: 'bottom-left (lower)'
+    section_purpose: Compare BAU vs. Consulting work cells across five operating criteria.
+    expected_content_type: 5-criterion x 2-option table (Work Type, Benefit Potential, Benefit Frequency, Utilization Risk, Motivation Level) x (BAU, Consulting)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-resource-management-cards
+    section_name: Consulting resource management practices
+    section_archetype: insight-card
+    parent_slide_archetype: implementation
+    relative_position: center-column
+    section_purpose: Detail the four practices that keep consulting resourcing efficient.
+    expected_content_type: 2x2 grid of icon + bold heading + 2-bullet card (Projects for 5 Markets, Utilization Management, Knowledge Management, Continuous Improvement)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Genuine 2x2 grid of cards but with no axis lines or spatial-position argument — a parallel insight-card grid, not linked to blk.two-by-two-matrix.001.'
+  - section_id: sec-impact-milestones
+    section_name: Capability progression milestones
+    section_archetype: milestone-row
+    parent_slide_archetype: implementation
+    relative_position: 'right-column (upper)'
+    section_purpose: Show the maturity path from building new capabilities to becoming Vodafone''s preferred partner.
+    expected_content_type: ascending curved arrow with 4 dot markers, each labeled with a milestone, sponsor logo at the peak
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-impact-commentary
+    section_name: Impact commentary notes
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: 'right-column (lower)'
+    section_purpose: Explain why the capability-progression path matters strategically.
+    expected_content_type: 2-bullet commentary list
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top band: title left, VOIS wordmark tab right. Full-width Problem Statement band (recap chart left, 4 tiled question boxes right). Full-width Proposed Solution banner. Bottom area in 3 macro-columns divided by thin vertical rules: left (work-cell split diagram over a BAU/Consulting comparison table), center (2x2 resource-management practice cards), right (ascending milestone arrow plus commentary).'
+  reading_flow: 'Title, Problem Statement band, Proposed Solution banner (the claim), then left-to-right across the three bottom columns (work-cell structure -> resource-management practices -> capability-progression impact).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#7A0C0C', name: 'deep maroon chip/banner headers (deck-consistent)' }
+    - { hex: '#8C97A8', name: 'grey-blue claim banner (deck-consistent recommendation-panel marker)' }
+    - { hex: '#F0C4C4', name: 'light pink ascending-arrow shape in the milestone diagram' }
+    - { hex: '#C0392B / #F0B27A', name: 'dark-orange / peach bar-chart pair, reused again from p003/p004' }
+  fonts:
+    heading: 'sans-serif bold, white-on-maroon chips; bold black for the claim banner and card headings'
+    body: 'sans-serif regular bullets'
+  spacing_rhythm: 'very tight; thin vertical rules divide the 3 bottom macro-columns'
+  icon_style: 'flat duotone icons (globe, stopwatch, gear/document, upward arrows) for the resource-management cards; small red-and-white sponsor logo mark at the milestone arrow''s peak'
+  chart_treatments: 'one recapped 100%-stacked horizontal bar chart; the milestone arrow is a diagrammatic device, not a data chart'
+candidate_block_schemas:
+  - 'Ascending curved-arrow milestone path (4 dots, labels, logo at the peak) — no existing block matches this specific "growth-arc milestone" construction; distinct from timeline-band''s straight-line convention seen in the unstop deck.'
+family_hints:
+  - 'Third consecutive slide (p003-p005) with the identical Problem Statement -> Proposed Solution -> 3-column body macro-layout — this is this deck''s dominant page template, not a one-off.'
+  - 'Grey-blue claim banner vs. maroon label-chip convention holds for a third slide running.'
+quality_flags:
+  - pass1-content-mismatch-corrected

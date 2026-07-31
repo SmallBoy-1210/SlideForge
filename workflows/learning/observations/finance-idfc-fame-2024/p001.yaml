@@ -1,0 +1,102 @@
+observation_id: obs.finance-idfc-fame-2024.p001
+source_id: src.finance-idfc-fame-2024
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Clear title slide with competition name (FAME 4.0), track (Business Excellence Track 2), team credentials with photos, sparse layout signals deck opener.'
+sections:
+  - section_id: sec-hero-background
+    section_name: 'Tunnel/motion hero background photograph'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'full-bleed'
+    section_purpose: 'Set a dynamic, forward-motion tone (car dashboard/tunnel imagery) evoking speed and journey, tying visually to the FASTag/mobility theme without carrying data'
+    expected_content_type: 'full-canvas photographic image with translucent text bands overlaid'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Identical background image is reused on the closing p010 thank-you slide, bookending the deck'
+      - 'Horizontal translucent bands (grey, then dark blue) are laid over the photo to create legible text zones for the title and subtitle'
+  - section_id: sec-bank-logo
+    section_name: 'IDFC FIRST Bank logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-right'
+    section_purpose: 'Identify the sponsoring bank/competition host'
+    expected_content_type: 'single logo mark + wordmark on a solid maroon-red chip'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-competition-title
+    section_name: 'Competition name and track'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'center (upper-middle band)'
+    section_purpose: 'State the competition, its stage, and the specific track being addressed'
+    expected_content_type: '3-line stacked headline: competition name (large serif display), challenge name, track name'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - '"FAME 4.0" set in large bold italic serif display type, distinct from the sans-serif used everywhere else in the deck'
+      - '"Open Innovation Challenge" and "Business Excellence Track 2" set in a lighter serif, one white one dark, stacked below'
+  - section_id: sec-team-affiliation
+    section_name: 'Team name and institution'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'center (below title band)'
+    section_purpose: 'Attribute the deck to the submitting team and business school, no portraits attached to this line'
+    expected_content_type: 'two-line bold sans-serif text: team name, institution name'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-member-cards
+    section_name: 'Team member photo cards'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-strip'
+    section_purpose: 'Introduce the three individual team members and their professional credentials'
+    expected_content_type: 'rounded-square headshot photo + name + internship + prior-institution caption, repeated 3x'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Each card: dark-bordered rounded-square photo above a 3-line centered caption (name / "Intern: <company>" / "Ex: <college>")'
+      - 'Evenly spaced across the bottom third, no dividers between cards'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-right: bank logo chip
+    center (upper-middle band): competition title stack, over grey-then-navy translucent bands
+    center (below title): team name + institution line
+    bottom-strip: 3 member photo cards with captions
+    background (full-bleed): tunnel/motion photograph
+  reading_flow: 'bank logo (top-right) -> title stack (center) -> team/institution line -> left-to-right across the 3 member cards at the bottom'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#A6192E', name: 'deep maroon-red', usage: 'bank logo chip background' }
+    - { hex: '#1B3A5C', name: 'navy blue', usage: 'tunnel background photograph, lower translucent band' }
+    - { hex: '#C98850', name: 'warm amber glow', usage: 'tunnel lighting highlight, upper-left of background photo' }
+    - { hex: '#FFFFFF', name: 'white', usage: 'translucent text bands, subtitle text, member caption text' }
+    - { hex: '#1A1A1A', name: 'near-black', usage: 'title text, team name text' }
+  typography:
+    family: 'mixed: bold italic serif for the competition title stack; bold sans-serif for team name and member captions'
+    weight_contrast: 'high - large display serif title vs. small sans-serif captions'
+    notes: 'this serif display treatment is unique to the title/thank-you bookend slides; every other page in the deck uses sans-serif headers only'
+  spacing_rhythm: 'generous vertical stacking of three horizontal bands (logo, title, team line) with a separated bottom row of evenly spaced photo cards'
+  icon_style: 'none - this page is photography- and typography-led, no icons present'
+  chart_treatments: 'not applicable - no charts on this page'
+candidate_block_schemas:
+  - 'translucent horizontal text band over photographic background, stacked in two tones (light grey over title, darker blue over subtitle) for legibility'
+  - 'rounded-square headshot photo tile with a 3-line caption stack (name / internship / prior college) below it'
+  - 'top-right corner logo chip on a solid brand-color rectangle'
+family_hints:
+  - 'deep maroon-red (~#A6192E) bank-logo chip color recurs as the header-bar color throughout the deck (compare p002-p012 maroon banners)'
+  - 'tunnel/motion background photography is reused identically on the closing p010 thank-you slide - a deliberate deck bookend device'
+  - 'serif display title font contrasts with the sans-serif body typography used throughout the rest of the deck'
+  - 'rounded-square photo frames with thin dark borders are the persona-card treatment for this deck'
+quality_flags: []

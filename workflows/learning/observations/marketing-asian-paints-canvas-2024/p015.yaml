@@ -1,0 +1,64 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p015
+source_id: src.marketing-asian-paints-canvas-2024
+page: 15
+slide_archetype: risk-mitigation
+classification:
+  confidence: 0.82
+  classified_by: sonnet-pass2
+  rationale: 'Reclassified from diagnosis on render review. The title itself pairs identification
+    with resolution (''FURTHER PAIN POINTS IDENTIFIED & RESOLUTION''), and every one of the 5
+    rows is a paired issue-to-fix unit — a labeled pain point with a quantified severity
+    percentage and an illustrative customer quote, directly followed by 4 named resolution
+    options. This is a closer match to risk-mitigation''s broadened definition (paired
+    risk/caveat -> mitigation rows, repeated) than to diagnosis, which covers root-cause
+    analysis without a resolution pairing as part of its own definition.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: risk-mitigation
+    relative_position: top-band
+    section_purpose: 'Labels the slide as a continuation of pain-point research paired with proposed fixes.'
+    expected_content_type: 'short bold-italic title phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same white bold italic on red-orange banner treatment used deck-wide.'
+  - section_id: sec-pain-point-rows
+    section_name: 'Pain-point-to-resolution row stack'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: risk-mitigation
+    relative_position: 'body (full-width row stack)'
+    section_purpose: 'Pairs each identified customer pain point with quantified prevalence and a set of concrete resolution options, functioning as the slide''s entire argument.'
+    expected_content_type: '5 rows, each: icon, pain-point label + percentage chip, a quoted-complaint banner, and 4 resolution-option pill boxes'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Always exactly 5 rows (Overwhelming Choices 35%, Budget Constraints 28%, Difficulty in Visualization 30%, Style Inconsistency 22%, Space Constraints 25%), each enclosed in its own purple-bordered box.'
+      - 'Within each row, the quote banner is solid purple with italic white text; the 4 resolution pills are pale lavender/pink with black text. Bold styling is applied selectively and inconsistently across rows — 2 pills bolded in row 1 (''Curated collections'', ''Consultation services'') and row 4 (''Interactive Mood Boards'', ''Style Matching Algorithm''), 1 pill bolded in row 5 (''Exchange Policy''), and no bolding at all in rows 2 and 3 — verified against the render; this is not a clean one-standout-per-row rule.'
+      - 'A small gray icon illustration sits to the left of each row''s label, distinct per pain point.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title; body: 5 stacked purple-bordered rows, each icon + label/percentage on the left, quote banner + 4 resolution pills on the right'
+  reading_flow: 'top-to-bottom through the 5 rows, left-to-right within each row (icon -> label -> quote -> resolutions)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#EE3A21 (title banner red-orange)'
+    - '#5B1F8C (row borders and quote-banner purple)'
+    - '#E9D3F0 (resolution-pill lavender)'
+    - '#808080 (percentage-chip gray)'
+  fonts: 'sans-serif throughout; bold uppercase for pain-point labels, italic white for quote banners, bold for standout resolution options, regular weight for the rest'
+  spacing_rhythm: 'strict repeating row height with identical internal column proportions across all 5 rows'
+  icon_style: 'small flat-color illustrative icons per pain point (running figure, budget calculator, jigsaw puzzle, brain/color-spectrum, cramped-room person), not a uniform icon set'
+  chart_treatments: 'percentages shown as plain gray numeric chips, not as bars/gauges — no chart rendering on this page'
+candidate_block_schemas:
+  - 'pain-point-to-resolution row: icon + label/percentage chip, quote banner, and a fixed 4-up resolution-pill row, repeated 5x with 0-2 pills selectively bolded per row'
+family_hints:
+  - 'Purple-bordered repeating row is a distinct block family from the ''IDEA N/4'' pitch slides earlier in this deck — signals a research/evidence design family separate from the concept-pitch family'
+  - 'Selective bold-highlighting of 0-2 resolution pills per row recurs as a device for flagging apparently preferred options, though the count is not standardized row-to-row'
+quality_flags:
+  - classification-revised-sonnet-pass2
+  - pass1-content-mismatch-corrected

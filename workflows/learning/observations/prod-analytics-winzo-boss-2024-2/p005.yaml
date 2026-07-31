@@ -1,0 +1,137 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p005
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 5
+slide_archetype: solution-overview
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Verified against render and confirmed by the chevron nav (now highlighting "Proposed Solutions", one stage further than p003''s "Industry & Product"): three pillar columns (User Engagement, User Retention, Monetization Opportunities) each present named features with icons and descriptions, plus a fourth full-width "Solve For User Education" band with annotated UI mockups. Pillar structure pitching the team''s proposed features matches solution-overview cleanly; pass-1 rationale holds.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding; "Proposed Solutions" tab now highlighted, confirming the stage transition from p003'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-pillar-engagement-label
+    section_name: 'User Engagement pillar banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column-top'
+    section_purpose: 'Name the first solution pillar as a topic heading'
+    expected_content_type: 'icon + short phrase on a solid purple banner'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-pillar-engagement-content
+    section_name: 'User Engagement feature cards'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column'
+    section_purpose: 'Detail 3 concrete engagement features (community development, dynamic difficulty, UI enhancements) as pitched product ideas'
+    expected_content_type: '3 header-chip + dashed-border bullet boxes, each icon + heading + 2-3 bullets, one MVP tag'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001', 'blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Dashed-border bullet boxes match blk.insight-card.001''s dashed = emphasis/exception variant precisely'
+      - 'Small yellow "MVP" tag badge marks priority features - a recurring highlight device worth tracking across the deck'
+  - section_id: sec-pillar-retention-label
+    section_name: 'User Retention pillar banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-column-top'
+    section_purpose: 'Name the second solution pillar as a topic heading'
+    expected_content_type: 'icon + short phrase on a solid purple banner'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-pillar-retention-content
+    section_name: 'User Retention feature panels'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-column'
+    section_purpose: 'Detail 3 retention features (game portfolio update, badges, streak & alerts) with illustrative art'
+    expected_content_type: '3 header-chip panels, each prose + bullets + illustrative icon/image'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Rejected blk.insight-card.001 for these 3 sub-panels: no dashed or solid card border is visible around the bullet/prose content (unlike the engagement column), so only the header-chip link was kept, not the card block'
+      - 'Streak & Alerts panel has a small curved arrow connecting a streak badge icon to a trophy icon - a mini annotation-layer detail attached to this section rather than split out on its own'
+  - section_id: sec-pillar-monetization-label
+    section_name: 'Monetization Opportunities pillar banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-column-top'
+    section_purpose: 'Name the third solution pillar as a topic heading'
+    expected_content_type: 'icon + short phrase on a solid purple banner'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-pillar-monetization-content
+    section_name: 'Monetization feature panels'
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-column'
+    section_purpose: 'Detail 2 monetization features (paid in-game items, individual performance reward) with mockups'
+    expected_content_type: '2 header-chip panels, each prose + phone-mockup or icon, one MVP tag'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Rejected blk.insight-card.001, same reasoning as sec-pillar-retention-content - no card border present'
+  - section_id: sec-education-label
+    section_name: 'Solve For User Education banner'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-band-full-width'
+    section_purpose: 'Name the fourth solution pillar (user education) as a full-width topic heading'
+    expected_content_type: 'icon + short phrase on a solid purple full-width banner'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-education-content
+    section_name: 'User education mockup panels'
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-band'
+    section_purpose: 'Show 3 proposed onboarding/education features via annotated app mockups'
+    expected_content_type: '3 sub-panels, each prose + 1-2 phone-frame mockups + dashed-border callout boxes connected by arrows'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.section-header-chip.001', 'blk.product-mockup-flow.001']
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Dashed-border callout boxes with connector arrows pointing at specific mockup elements (red dashed circles highlighting UI regions) are an annotation-layer treatment layered onto these mockups - recorded here rather than as a separate section per the taxonomy''s attach-to-nearest rule'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; upper ~70%: 3 equal-width pillar columns (User Engagement / User Retention / Monetization Opportunities), each with its own purple header banner and 2-3 feature sub-panels; bottom ~30%: full-width "Solve For User Education" band split into 3 sub-panels with annotated mockups'
+  reading_flow: 'top nav, then left-to-right across the 3 pillar columns (each read top-to-bottom through its sub-features), then the full-width education band read left-to-right'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#5c2d91 purple pillar header banners (same hue as p003''s Primary Research banner)', '#c9a227 gold and #1a1a1a black dual-tone sub-feature header chips', '#f5e050 yellow MVP tag', '#ede4f7 lavender dashed-border card fill']
+  background_treatment: 'white canvas, vertical hairline rules dividing the 3 pillar columns, horizontal purple band separating the pillar rows from the education band'
+  font_tendencies: 'bold sans-serif white-on-purple for pillar titles; bold black/gold-chip sub-feature headers; regular sans body text; small bold caps for the MVP tag'
+  spacing_rhythm: 'very tight grid, dashed borders used as the primary internal grouping device in column 1, hairline column dividers elsewhere'
+  icon_style: 'colorful flat/duotone icons per feature (bulb, gear, monitor/UI glyph, coin stack) - the same duotone register as p002''s stat icons, distinct from p003''s flat black line-icon set; supports a working hypothesis that duotone icons mark pitch/feature content while flat black icons mark factual/mechanic content'
+  chart_treatments: 'none - no charts on this page, only icons, illustrative art, and phone-frame mockups'
+candidate_block_schemas:
+  - 'small yellow rounded-rect "MVP" priority tag badge, reused 4 times on this page alone - candidate recurring micro-block worth tracking across the deck'
+family_hints:
+  - 'purple pillar-header banner color (#5c2d91) matches p003''s Primary Research banner exactly - likely a consistent structural-chrome hue for this deck'
+  - 'dashed-border card styling inconsistent within one slide (present in column 1, absent in columns 2-3) - worth checking whether later pages standardize this'
+quality_flags: []

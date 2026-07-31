@@ -1,0 +1,132 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p022
+source_id: src.finance-exchequer-iima-netmeds
+page: 22
+slide_archetype: 'candidate:company-profile'
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.6
+  secondary_archetype: problem-framing
+  escalation_reason: 'Reclassified from pass-1''s ''solution-overview'' (0.75). Netmeds
+    already IS the case-study subject, not a new idea being pitched — there is no
+    proposal, imperative, or ''big idea'' being introduced; this slide (and the pattern
+    repeated on p23-p24 under the same ''Company Profile'' banner) is a factual company
+    background dossier: HQ/backers paragraph, mission/vision, founding-to-acquisition
+    timeline, employee-growth chart, market-share donut. ''problem-framing'' (context/background,
+    situational data without diagnosis) is the closest existing canonical archetype
+    but under-specifies the data-dense stat-cluster/evidence-block composition seen
+    here, which feels more like a dedicated ''company profile'' dossier pattern than
+    a case-problem reframing. Proposing candidate:company-profile as a new archetype;
+    confidence held at 0.60 (below the 0.70 usable threshold) pending orchestrator
+    review — this is a taxonomy-fit question, not something to decide unilaterally.'
+coarse_sections:
+- 'top: slide-title'
+- 'center-left: evidence-block'
+- 'center-right: evidence-block'
+- 'bottom: stat-cluster'
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck navigation strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: 'candidate:company-profile'
+  relative_position: top-band
+  section_purpose: 'Shows current position in the deck flow.'
+  expected_content_type: '7 chevron labels + tri-colour underline + logo badge'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-title-banner
+  section_name: 'Slide title band'
+  section_archetype: slide-title
+  parent_slide_archetype: 'candidate:company-profile'
+  relative_position: top-band
+  section_purpose: 'Names the slide as ''Company Profile'' (first of a 3-slide run under this same title).'
+  expected_content_type: 'title phrase, white on teal band'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-company-description
+  section_name: 'Company description paragraph'
+  section_archetype: evidence-block
+  parent_slide_archetype: 'candidate:company-profile'
+  relative_position: top-body band, full width, pale-cyan fill
+  section_purpose: 'Gives a factual paragraph description of the company: HQ location, customer proposition, key institutional backers, and a notable acquisition.'
+  expected_content_type: '3-line descriptive paragraph'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-mission
+  section_name: 'Mission statement'
+  section_archetype: insight-card
+  parent_slide_archetype: 'candidate:company-profile'
+  relative_position: center-left
+  section_purpose: 'States the company''s mission.'
+  expected_content_type: 'vertical rotated side-label (''Mission'') + dashed-border text box, 2-3 line statement'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-vision
+  section_name: 'Vision statement'
+  section_archetype: insight-card
+  parent_slide_archetype: 'candidate:company-profile'
+  relative_position: center-right
+  section_purpose: 'States the company''s vision.'
+  expected_content_type: 'vertical rotated side-label (''Vision'') + dashed-border text box, 1-2 line statement'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-journey-timeline
+  section_name: 'Journey so far'
+  section_archetype: timeline-band
+  parent_slide_archetype: 'candidate:company-profile'
+  relative_position: bottom-left third
+  section_purpose: 'Charts three key milestones in company history (founding, unicorn-adjacent milestone, acquisition).'
+  expected_content_type: 'dashed horizontal line, 3 circular markers each with a year below and an italic label above'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-employee-growth-chart
+  section_name: 'Employee growth'
+  section_archetype: chart-zone
+  parent_slide_archetype: 'candidate:company-profile'
+  relative_position: bottom-center third
+  section_purpose: 'Shows headcount growth trend over time as supporting evidence of company scale.'
+  expected_content_type: 'line chart with labelled y-axis (Employee Count) and quarterly x-axis'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-market-share-chart
+  section_name: 'Market share'
+  section_archetype: chart-zone
+  parent_slide_archetype: 'candidate:company-profile'
+  relative_position: bottom-right third
+  section_purpose: 'Shows the company''s market share relative to named competitors.'
+  expected_content_type: 'donut/ring chart with a percentage-labelled colour legend'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip; below: title banner; upper-body: full-width pale-cyan description paragraph; mid-body: twin dashed Mission/Vision boxes with vertical side labels; bottom third: 3-panel strip (Journey so far | Employee Growth | Market share), each panel topped by its own small pale-cyan sub-header bar.'
+  reading_flow: 'top-to-bottom (title, description, mission/vision, then the 3-panel bottom strip read left-to-right)'
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'title banner teal: approx #2C9C93'
+  - 'description-paragraph fill: pale cyan approx #DFF4F4'
+  - 'mission/vision box border: dashed teal approx #2CAFA6, white fill'
+  - 'sub-panel header bars: pale cyan approx #DFF4F4'
+  - 'donut chart segments: multi-colour (light blue, dark navy, coral, amber, tan, green)'
+  font_tendencies: 'sans-serif throughout; ''Mission''/''Vision'' side labels rotated 90 degrees; timeline years/labels in bold italic'
+  spacing_rhythm: 'clear 3-panel equal-width bottom strip separated by dashed vertical rules'
+  icon_style: 'none distinct — circular dot markers on the timeline'
+  chart_treatments: 'line chart (employee growth, markers on trend line) and donut/ring chart (market share, external leader lines to percentage labels)'
+candidate_block_schemas:
+- 'mission/vision twin box: vertical rotated label + dashed-border statement box, repeated 2x side by side'
+- 'dashed milestone timeline: horizontal dashed line + circular markers + year/label pairs (recurs identically on p24''s M&A Activity timeline)'
+- '3-panel labelled stat strip: sub-header bar + chart/timeline content, repeated 3x'
+family_hints:
+- 'pale-cyan sub-header bars used as mini-section titles within the body — a second, smaller header treatment distinct from the main teal slide-title banner, introduced on this ''Company Overview'' section of the deck'
+- 'dashed-line milestone timeline motif recurs on p24 (M&A Activity) — likely a reusable timeline-band block schema for this family'
+quality_flags:
+- 'slide-archetype-reclassified-from-pass1'
+- 'candidate-archetype-proposed'

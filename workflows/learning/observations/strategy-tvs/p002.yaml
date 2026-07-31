@@ -1,0 +1,158 @@
+observation_id: obs.strategy-tvs.p002
+source_id: src.strategy-tvs
+page: 2
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  secondary_archetype: roadmap
+  rationale: 'Primary recommendation: key-message banner at top states imperative "TVS Credit should focus on growth of the Portfolio Mix along with Market Penetration making it on track to achieve 5.3x AUM in next 5 years". Slide proposes strategic focus with rationale: Vision shows AUM growth trajectory (40% CAGR), Guiding Philosophies (5 pillars: Product Diversification, Geographical Expansion, Digital Growth, Asset Quality, Brand Development), Growth Strategy Overview (2x2 matrix), current-state data (pie chart). Secondary roadmap: 5-YEAR STRATEGIC ROADMAP section shows 2023-2027 phases with product portfolio evolution and execution initiatives. Hybrid reduces primary confidence to 0.80. Verified against render: genuine hybrid confirmed, upper band is pure evidence-for-recommendation, lower half is a literal year-by-year roadmap with its own lanes; 0.80/roadmap-secondary stands.'
+coarse_sections:
+  - 'top: key-message-banner'
+  - 'upper-middle: stat-cluster'
+  - 'upper-middle: chart-zone'
+  - 'middle: framework-diagram-zone'
+  - 'lower: phase-row'
+  - 'lower: annotation-layer'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Recommendation headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'State the full recommendation claim (focus areas + quantified target) as the slide''s so-what.'
+    expected_content_type: 'two-line bold serif headline sentence with an embedded figure (5.3x AUM)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo-strip
+    section_name: 'TVS Credit corporate logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: top-right
+    section_purpose: 'Brand the content slide with the client/sponsor wordmark.'
+    expected_content_type: 'single wordmark logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-vision-chart
+    section_name: 'AUM growth trajectory'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: r1c1
+    section_purpose: 'Quantify the AUM growth trajectory (2022-2027) and headline the 5.3x/40% CAGR target underpinning the vision.'
+    expected_content_type: 'annual bar chart (6 bars) + oversized "5.3x in 5 years" stat + CAGR callout, under a "Vision" header chip'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The "5.3x" and "CAGR: 40%" figures function as an embedded stat-cluster inside the chart zone rather than a separate section — they interpret the same bar-chart data, not a distinct claim.'
+  - section_id: sec-guiding-philosophies
+    section_name: 'Guiding philosophies list'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: r1c2
+    section_purpose: 'List the five strategic pillars underpinning the recommendation.'
+    expected_content_type: 'icon + label list, 5 items (Product Diversification, Geographical Expansion, Digital Growth, Asset Quality, Brand Development)'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.icon-label-list.001', 'blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Internally a fixed 5-item icon-label list; treat the 5-count as content-specific, not a structural constant.'
+  - section_id: sec-growth-strategy-matrix
+    section_name: 'Growth Strategy Overview (Ansoff-style 2x2)'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: r1c3
+    section_purpose: 'Position the growth options spatially across a Products (existing/new) x Markets (existing/new) grid to argue where the recommended focus areas sit.'
+    expected_content_type: '2x2 quadrant grid with axis labels (Existing/New Markets, Existing/New Products) and one short-label + 1-2 bullet description per quadrant (Market Penetration, Product Development, Market Development, Diversification)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.two-by-two-matrix.001', 'blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine conceptual (label-per-quadrant) 2x2 variant — axis-end labels present on both edges, one quadrant left visually anchored to the recommended focus (Market Penetration, top-left, pale-highlighted).'
+  - section_id: sec-current-state
+    section_name: 'Where we are today'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: r1c4
+    section_purpose: 'Establish the current portfolio composition and geographic concentration as the baseline the vision grows from.'
+    expected_content_type: 'two-category pie chart (Business/Personal Loans vs Vehicle Loans) + target-customer description + 38%-of-AUM stat callout'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-roadmap-header
+    section_name: '5-Year Strategic Roadmap year band'
+    section_archetype: phase-row
+    parent_slide_archetype: recommendation
+    relative_position: middle-band
+    section_purpose: 'Sequence the recommendation''s execution into five annual phases (2023-2027) as the spine for the lanes beneath.'
+    expected_content_type: 'full-width dark banner title + 5 chevron-arrow year segments, left-to-right gradient'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-roadmap-lanes
+    section_name: 'Product Portfolio / Marketing / People / Digital swimlanes'
+    section_archetype: workstream-lane
+    parent_slide_archetype: recommendation
+    relative_position: bottom-band
+    section_purpose: 'Detail what changes per track (product mix, marketing focus, people, digital enablement) in each of the five roadmap years.'
+    expected_content_type: 'per-year mini pie chart + bold "New Product" callout (Product Portfolio lane); per-year prose (Marketing lane); one green theme-tag chip per year; two full-width dashed-border prose bands (People, Digital)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Product Portfolio lane repeats a 2-category mini pie chart once per year column — same visual grammar as sec-current-state''s pie but miniature and paired with a short bold callout line.'
+      - 'Green solid chips ("Tier 2 Cities Foray", "SME Strategy", "SAATHi", "For every Individual", "Sustainable Step") are per-phase theme labels using the section-header-chip grammar, one per year column.'
+      - 'People and Digital lanes break the per-year column grid — each is a single full-width dashed-outline sentence spanning all five years, not repeated per column.'
+  - section_id: sec-footnotes
+    section_name: 'Source footnotes'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: recommendation
+    relative_position: bottom-left
+    section_purpose: 'Cite the two external data sources used for AUM and market figures.'
+    expected_content_type: 'two small italic citation lines'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-legend-key
+    section_name: 'Pie-chart color legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: recommendation
+    relative_position: bottom-right
+    section_purpose: 'Map the green/navy pie-slice colors to their categories (Business and Personal Loans vs Vehicle Loans) for every pie chart on the slide.'
+    expected_content_type: 'two color swatches + labels'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single legend serves all pie instances on the page (current-state pie + 5 roadmap mini pies) — do not duplicate per chart.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: key-message headline (full width) + small logo top-right; upper-quarter: 4-column band — Vision bar-chart | Guiding Philosophies icon-list | Growth Strategy 2x2 matrix | Where-we-are-today pie+stats; middle: full-width "5-YEAR STRATEGIC ROADMAP" chevron year header; bottom-half: stacked lanes (Product Portfolio pies, Marketing text, green theme chips, People band, Digital band), all under the 5 year columns; footer-left: source footnotes; footer-right: pie legend.'
+  reading_flow: 'Top claim first, then left-to-right across the 4 upper evidence panels, then down into the year-banded roadmap reading left-to-right across years and top-to-bottom within each lane, footnotes/legend last.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'deep navy for corporate/strategy chips and bars, approx #1B4F72'
+    - 'green for vision/growth-positive chips and chart segments, approx #2E8B3D'
+    - '2x2 quadrant pastel fills: mint #E4F2E0, lavender-blue #C9D6F0, pale olive #EAEFC8, light green #D3E6A6'
+    - 'gradient blue chevron year header, dark navy #1B4F72 fading to steel blue #6D93BE left-to-right'
+    - 'dashed teal outline boxes for People/Digital lanes, approx #1B8A7A'
+  font_tendencies: 'Bold serif for the top claim headline; sans-serif (bold for chip labels/headers, regular for body copy) everywhere else — same serif-for-emphasis-headline pattern as p001''s team-credits text.'
+  spacing_rhythm: 'Tight, grid-locked: four equal upper columns under matching solid-color header chips; roadmap band uses consistent per-year column widths carried through every lane beneath it.'
+  icon_style: 'Flat two-tone corporate icon set (hexagon, globe/leaf, mobile device, shield, price-tag) for the philosophies list — consistent stroke weight and palette across all 5 icons.'
+  chart_treatments: 'Simple navy vertical bar chart with value labels above bars (no gridlines); two-tone pies (green/navy) with in-slice percentage labels, repeated at two scales (one large current-state pie, five small per-year pies).'
+candidate_block_schemas:
+  - 'Repeated small two-category pie chart paired with a bold "New Product:" callout line, one instance per timeline-phase column — a per-phase composition snapshot device distinct from a single evidence-level pie.'
+family_hints:
+  - 'Dense, infographic-style analytical layout: uniform solid-color header chips label every panel (Vision/Guiding Philosophies/Growth Strategy Overview/Where we are today/5-Year Strategic Roadmap) — strong section-header-chip family signal.'
+  - 'Color coding is semantic and consistent: green = growth/vision-positive, navy = current-state/corporate baseline, reused across bar chart, pies, and chips alike.'
+  - 'Genuine Ansoff-style 2x2 matrix present — first corpus occurrence found for blk.two-by-two-matrix.001 (previously zero-evidence engineered block).'
+quality_flags: []

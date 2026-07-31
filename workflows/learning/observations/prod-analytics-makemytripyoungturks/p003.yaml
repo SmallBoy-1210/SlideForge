@@ -1,0 +1,138 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p003
+source_id: src.prod-analytics-makemytripyoungturks
+page: 3
+slide_archetype: solution-overview
+classification:
+  confidence: 0.65
+  classified_by: sonnet-pass2
+  secondary_archetype: customer-persona
+  rationale: 'Verified against render: the slide genuinely splits across three roughly
+    equal purposes — a left ''Challenges Impacting Adoption'' problem-framing card
+    (stats + funnel/bar charts), a center ''User Segments'' + right ''User Personas''
+    customer-persona pair, and a full-width bottom ''Transforming Trip Planning with
+    a Maps-First Experience'' before/after mockup band that pitches the solution.
+    The bottom band and its explicit product framing tips primary toward solution-overview,
+    but no single secondary purpose dominates the remainder.'
+  escalation_reason: 'True hybrid: problem-framing and customer-persona are comparably
+    prominent as secondary purposes, but the observation-record schema only allows
+    one secondary_archetype. customer-persona was chosen because its two card panels
+    (segments + personas) occupy more slide area than the challenges panel, but this
+    is a judgment call the orchestrator should confirm rather than a clean single-secondary
+    hybrid. Confidence lowered below 0.70 per confidence-rubric guidance for true
+    hybrids.'
+sections:
+- section_id: sec-title
+  section_name: Solution framing headline
+  section_archetype: key-message-banner
+  parent_slide_archetype: solution-overview
+  relative_position: top-band, full-width navy bar
+  section_purpose: States the value claim of the map-led solution direction
+  expected_content_type: single-line bold claim headline ('Leveraging Map-Led Intelligence
+    to Streamline Planning and Boost Bookings')
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-challenge-stats
+  section_name: Adoption-challenge statistics
+  section_archetype: stat-cluster
+  parent_slide_archetype: solution-overview
+  relative_position: left column, upper third, inside a cyan-bordered card
+  section_purpose: Quantifies the traveler-dissatisfaction problem the solution addresses
+  expected_content_type: 3 stat callouts, each with a ring/icon and a 1-2 line caption
+    (66%, 30%, 20 min)
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+- section_id: sec-challenge-charts
+  section_name: Adoption-challenge charts
+  section_archetype: chart-zone
+  parent_slide_archetype: solution-overview
+  relative_position: left column, lower two-thirds, inside the same cyan-bordered
+    card
+  section_purpose: Substantiates the adoption problem with funnel and comparison data
+  expected_content_type: a horizontal bar 'booking abandonment funnel' chart and a
+    vertical bar 'personalization expectation vs. reality' chart
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+- section_id: sec-user-segments
+  section_name: User segmentation lenses
+  section_archetype: persona-card
+  parent_slide_archetype: solution-overview
+  relative_position: center column, full height, inside a bordered card
+  section_purpose: Enumerates traveler segments across demographic, motivational,
+    and behavioral lenses
+  expected_content_type: 3 icon-labeled lens rows (Demographic, Motivation, Behavioral),
+    each paired with 4 segment-tag pills
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_archetype_original: customer-persona
+- section_id: sec-personas
+  section_name: Named user personas
+  section_archetype: persona-card
+  parent_slide_archetype: solution-overview
+  relative_position: right column of the top row, full height, inside a bordered card
+  section_purpose: Profiles 4 concrete personas the proposed solution must serve,
+    with needs/pain points/wants
+  expected_content_type: 4 persona cards, each with an icon avatar, name/descriptor
+    line, and Needs / Pain Points / Wants rows
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_archetype_original: customer-persona
+- section_id: sec-mockup-comparison
+  section_name: Current vs. proposed maps-first experience
+  section_archetype: product-mockup
+  parent_slide_archetype: solution-overview
+  relative_position: bottom band, full width, inside a bordered card
+  section_purpose: Contrasts today's app experience with the proposed maps-first experience
+    to pitch the solution
+  expected_content_type: 2 current-state phone screenshots + a chevron arrow + 2 proposed-state
+    phone screenshots, with explanatory captions on both sides
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: 16:9 (3000x1688 px render)
+  zone_map: 'top-band: navy title bar; body split into 3 vertical columns beneath
+    separate cyan-bordered card headers — left: ''Challenges Impacting Adoption''
+    (stats + charts), center: ''User Segments Driving Different Needs'' (3 lens rows
+    x segment tags), right (~40% width): ''User Personas Shaping Experience Design''
+    (4 persona cards); bottom band, full width: ''Transforming Trip Planning with
+    a ''Maps-First'' Experience'' (current-vs-proposed phone mockups with a center
+    arrow)'
+  reading_flow: left-to-right across the 3 top cards (problem, then segmentation,
+    then personas), then down to the full-width solution-mockup band at the bottom
+  density: very-dense
+token_readings:
+  dominant_colors: 'navy header bars approx #13234F; cyan/teal card outlines and header
+    fills approx #29ABE2; light-cyan tinted card backgrounds approx #EAF6FB; magenta/pink
+    accent ring on the 66% stat approx #C0348C; gray pill-tag backgrounds for segments
+    approx #E4E4E4'
+  fonts: bold sans-serif card headers on colored bands; regular sans-serif body text;
+    bold numerals for the stat callouts
+  spacing: tight card padding; dense grid of small tag pills in the segments column
+  icon_style: flat monochrome-black line icons (demographic/motivation/behavioral
+    head icons, clock, thumbs) plus simple outline avatar icons for the personas
+  chart_treatments: horizontal bar funnel chart with stage labels and right-aligned
+    percentages; simple 2-bar vertical comparison chart with data labels above bars;
+    donut/ring micro-charts on the 3 top stats
+candidate_block_schemas:
+- 3-stat ring-icon callout row (icon + % + caption)
+- labeled horizontal funnel bar chart with stage labels and right-aligned percentages
+- lens-icon + 4-tag segment grid, repeated 3x for Demographic/Motivation/Behavioral
+- 4-column persona card with Needs/Pain Points/Wants labeled rows
+- before/after phone-mockup comparison band with a center chevron arrow and flanking
+  caption text
+family_hints:
+- cyan-outlined card-with-header-band is this deck's standard container for grouped
+  content, reused across dashboard-style slides
+- consistent navy + cyan two-tone palette across header bars vs. card chrome
+- phone-mockup frames use plain black bezels with no notch ornamentation, a consistent
+  device-frame token across the deck's UI slides
+quality_flags:
+- 'hybrid-flagged-for-orchestrator: slide serves problem-framing, customer-persona,
+  and solution-overview purposes roughly equally; the schema''s single secondary_archetype
+  field forced a choice (customer-persona) even though problem-framing is comparably
+  prominent'

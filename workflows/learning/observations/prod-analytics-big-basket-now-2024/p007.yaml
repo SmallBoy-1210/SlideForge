@@ -1,0 +1,83 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p007
+source_id: src.prod-analytics-big-basket-now-2024
+page: 7
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.92
+  classified_by: sonnet-pass2
+  rationale: 'Render-verified: three iPhone-style mockup frames in a row (Quick Baskets
+    & Regional Favorites, Mini-Baskets, Saving The Basket as Mini-Basket), each captioned
+    above the frame and annotated with red leader-line callouts plus a direct red
+    highlight box drawn on one screenshot (around the Birthday Pack items). Same
+    canonical ui-wireframe signature as p006 — screen-by-screen feature walkthrough
+    rather than concept pitch (rules out solution-overview) or execution planning
+    (rules out implementation).'
+  original_candidate_slug: candidate:ui-wireframe-prototype
+  pre_promotion_confidence: 0.65
+  promotion_note: Re-scored on promotion of this archetype (checkpoint-5). The original
+    score measured the absence of a fitting archetype, not classifier uncertainty
+    about the slide's purpose.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Version 2 (Wireframes)'
+  section_archetype: slide-title
+  parent_slide_archetype: ui-wireframe
+  relative_position: 'top-band, centered'
+  section_purpose: 'Names the slide as the second wireframe version set.'
+  expected_content_type: 'short topic/version headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 recorded this as key-message-banner; the text is a bare version/topic label, not a takeaway sentence, so it is re-classified slide-title.'
+  - 'Small bb now logo badge sits top-left corner; decorative, attached to this title zone rather than forming its own section.'
+- section_id: sec-mockup-flow
+  section_name: 'Three-screen basket-feature mockup row'
+  section_archetype: product-mockup
+  parent_slide_archetype: ui-wireframe
+  relative_position: 'center row, three-across'
+  section_purpose: 'Displays three app screens implementing Quick Baskets & Regional Favorites, Mini-Baskets, and saving a basket as a mini-basket.'
+  expected_content_type: 'phone-bezel mockup frame with live-looking UI screenshot content, one per screen state'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Each mockup has its own bordered caption label directly above the phone frame naming the specific screen/feature shown.'
+  - 'Phone chrome is the same LG-style bezel with a green bb now status bar used on p006.'
+- section_id: sec-annotation-layer
+  section_name: 'Screen-element explanation callouts'
+  section_archetype: annotation-layer
+  parent_slide_archetype: ui-wireframe
+  relative_position: 'beneath and overlaid on the mockups'
+  section_purpose: 'Explains, via leader lines and a direct on-screen highlight, what specific screen elements do or mean.'
+  expected_content_type: 'boxed 1-2 sentence captions connected by red leader lines; one caption is paired with a red highlight box drawn directly on a screenshot region'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Not a 1:1 mapping here: 4 callout boxes serve 3 mockups — the middle (Mini-Baskets) mockup carries two annotations (one for the saved-date text, one for the highlighted Birthday Pack region), while the outer two mockups carry one each.'
+  - 'The middle mockup''s Birthday Pack region is additionally boxed in red directly on the screenshot — an on-image emphasis mark layered on top of the leader-line convention used elsewhere.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: '3-column row of phone mockups beneath a title band; annotation density is uneven, with the middle column carrying two stacked callouts against one each for the outer columns.'
+  reading_flow: 'Title, then left-to-right across the three mockup columns; the middle column requires an extra top-to-bottom pass to pick up its second callout and on-image highlight.'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#2C2C2C dark phone bezel'
+  - '#8DAE52 green in-app status bar / header'
+  - '#8B1E1E red leader-line and on-image highlight accent'
+  - '#F5F6F1 near-white canvas background'
+  font_tendencies: 'Bold rounded sans for caption labels and title; smaller regular sans mimicking real app UI type inside the mockups.'
+  spacing_rhythm: 'Three mockups evenly spaced in equal columns; callout box vertical alignment is less uniform than p006 because of the middle column''s extra annotation.'
+  icon_style: 'None distinct beyond in-app UI icons (basket, search) rendered inside the mockup screenshots themselves.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Phone-bezel mockup frame with bb-now-branded green status bar and screen content.'
+- 'Red leader-line callout connecting a UI element to a bordered explanatory text box.'
+- 'Red rectangle highlight drawn directly on a UI screenshot to emphasize a specific in-app element (used alongside the leader-line callout on the middle mockup).'
+family_hints:
+- 'Identical mockup + leader-line-callout block reused verbatim from p006 — strong signal these two pages share a family/template.'
+- 'On-image red-box emphasis mark echoes the same red-highlight convention used for "focus" rows/cards on p003 and p005.'
+quality_flags:
+- 'pass1-content-mismatch-corrected'

@@ -1,0 +1,107 @@
+observation_id: obs.prod-analytics-publicis-sapient-prod-spotlight.p001
+source_id: src.prod-analytics-publicis-sapient-prod-spotlight
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Confirmed against render. Textbook title/brand-cover slide: Publicis
+    Sapient logo top-left, ''PS PRODUCT Spotlight'' wordmark as the dominant center
+    element with a colorful swirl brand mark, tagline line below, decorative rainbow-ribbon
+    graphic bottom-right on a full-bleed blue background with faint world-map/candlestick-chart
+    texture. Sparse, no argument content. Pass-1 call upheld verbatim; only the coarse-section
+    labels are refined below.'
+  original_candidate_slug: candidate:brand-tagline-line
+sections:
+- section_id: sec-logo
+  section_name: Publicis Sapient logo
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: top-left
+  section_purpose: Brand identification of the presenting firm.
+  expected_content_type: wordmark logo image
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Rendered in white/reversed-out lockup against the blue background.
+- section_id: sec-wordmark
+  section_name: Product wordmark
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: center-left
+  section_purpose: States the deck/product name as the slide's focal content.
+  expected_content_type: 'large display wordmark: ''PS PRODUCT Spotlight'''
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Two-tier type treatment: ''PRODUCT'' set in a very heavy bold sans display face;
+    ''Spotlight'' set in a lighter, rounder companion face for contrast.'
+  - A multi-band swirl/ribbon brand mark (gold + teal-green stripes forming a torus)
+    sits directly to the left of the wordmark, functioning as a logo-mark rather than
+    an icon.
+- section_id: sec-tagline
+  section_name: Brand tagline line
+  section_archetype: candidate:tagline-strip
+  parent_slide_archetype: title
+  relative_position: center-left, below wordmark
+  section_purpose: Carries the firm's global brand slogan, not a slide-specific takeaway.
+  expected_content_type: single line, letter-spaced, all-caps slogan text
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Text reads 'THRIVE IN THE BRAVE PURSUIT OF NEXT' -- a corporate slogan, not a
+    claim about this deck's content, so it does not qualify as key-message-banner.
+  _orig: {}
+- section_id: sec-hero-graphic
+  section_name: Decorative ribbon graphic and background texture
+  section_archetype: hero-visual
+  parent_slide_archetype: title
+  relative_position: bottom-right + full-bleed background
+  section_purpose: Sets brand tone/mood; carries no data or argument.
+  expected_content_type: abstract rainbow-ribbon illustration over a faint world-map
+    dot pattern and candlestick/line-chart texture
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Same ribbon motif (in reduced form) and world-map texture recur on the conclusion
+    slide (p011), forming a bookend cover pair.
+layout:
+  canvas_aspect: widescreen 16:9
+  zone_map: 'top-left: logo; center-left: wordmark + tagline stacked; bottom-right:
+    decorative ribbon graphic; full-bleed background: faint world-map dot pattern
+    + candlestick/line-chart texture'
+  reading_flow: top-left logo -> center wordmark (largest, boldest element) -> tagline
+    directly below -> eye drawn last to the decorative ribbon graphic anchoring the
+    bottom-right corner
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#0A7FDD (field blue background)'
+  - '#F2C230 (gold ribbon band / swirl mark)'
+  - '#3F8F7A (teal-green ribbon band / swirl mark)'
+  - '#FFFFFF (logo, wordmark, tagline text)'
+  - rainbow gradient (red/orange/yellow/teal/near-black) in the bottom-right ribbon
+    graphic
+  font_tendencies: sans-serif throughout; strong weight contrast between the very
+    heavy bold 'PRODUCT' display word, the lighter rounded 'Spotlight' companion word,
+    and the light-weight letter-spaced tagline/logo text
+  spacing_rhythm: generous whitespace; single left-aligned text column carries all
+    copy, vertically centered
+  icon_style: abstract multi-band ribbon/swirl brand mark rather than a literal icon;
+    flat, no gradients within a single band
+  chart_treatments: none -- background chart/candlestick shapes are decorative texture
+    only, not data
+candidate_block_schemas:
+- 'Full-bleed brand-cover block: corner logo + center wordmark/tagline stack + corner
+  decorative ribbon graphic, on a solid brand-blue field with faint texture -- reused
+  (in closing form) on p011.'
+family_hints:
+- This brand-cover visual system (blue field, gold/teal swirl mark, rainbow ribbon,
+  world-map texture) is entirely distinct from the white/teal/orange analytical system
+  used on the interior case-analysis slides p002-p010 -- two visual families within
+  one source deck.
+quality_flags: []

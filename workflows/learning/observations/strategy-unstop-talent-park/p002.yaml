@@ -1,0 +1,138 @@
+observation_id: obs.strategy-unstop-talent-park.p002
+source_id: src.strategy-unstop-talent-park
+page: 2
+slide_archetype: problem-framing
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.78
+  rationale: Restates case problem (User Base Expansion Challenge) and business context
+    with segmentation, market analysis, competitive landscape, and situational data.
+    No root-cause diagnosis per se, but environmental framing.
+  secondary_archetype: diagnosis
+sections:
+  - section_id: sec-title
+    section_name: Slide topic label
+    section_archetype: slide-title
+    parent_slide_archetype: problem-framing
+    relative_position: top-band
+    section_purpose: Name the slide''s scope as company background, business environment, and case objective — a topic label, not a claim.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Reads as a plain topic label ("Company Background, Business Environment and Objective of the case"), not a so-what claim sentence — correctly slide-title, not key-message-banner.'
+  - section_id: sec-competition-logo
+    section_name: Unstop Talent Park corner mark
+    section_archetype: logo-strip
+    parent_slide_archetype: problem-framing
+    relative_position: top-right
+    section_purpose: Persistent competition-brand identification carried onto content slides.
+    expected_content_type: small logo image
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-user-base-stat
+    section_name: Unstop user base figure
+    section_archetype: stat-cluster
+    parent_slide_archetype: problem-framing
+    relative_position: left-column (upper)
+    section_purpose: Ground the case in the platform''s current scale before framing the expansion challenge.
+    expected_content_type: one oversized numeral (9 Mn+) plus 3 icon+label user-segment tags
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+  - section_id: sec-business-model-diagram
+    section_name: B2B/B2C business model
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: left-column (center)
+    section_purpose: Show the platform''s dual business model as overlapping customer segments.
+    expected_content_type: two-circle Venn diagram with icon figures
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+  - section_id: sec-revenue-streams
+    section_name: Revenue streams tags
+    section_archetype: supporting-rationale
+    parent_slide_archetype: problem-framing
+    relative_position: left-column (lower)
+    section_purpose: List how the platform currently monetizes, as context for the expansion objective.
+    expected_content_type: 3 bordered short-label tags
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+  - section_id: sec-case-objective
+    section_name: Objective of the case decomposition
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: problem-framing
+    relative_position: center (upper)
+    section_purpose: Decompose the single case objective into the four sub-goals the rest of the deck must address.
+    expected_content_type: root label + 4 colored branch boxes connected by elbow connectors
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine root-node-to-branches construction (one root rect, 4 child rects via orthogonal connector lines, single level, no sub-branches) — direct match for the issue-tree block''s anatomy.'
+    linked_block_schema_ids:
+      - blk.issue-tree.001
+      - blk.section-header-chip.001
+  - section_id: sec-user-segmentation
+    section_name: User base segmentation and insights grid
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: center (lower, full-width 4-column grid)
+    section_purpose: Back the expansion objective with demographic, psychographic, industry-trend, and competitor evidence.
+    expected_content_type: 4 parallel columns, each a labeled sub-header with 2-3 short evidentiary paragraphs and supporting icons/logos
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '4 fixed columns (Demographic / Psychographic / Industry Trends / Competitors); the Competitors column embeds a small competitor logo cluster (Byju''s, upGrad, Coursera) rather than prose.'
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+  - section_id: sec-other-factors
+    section_name: Other key factors
+    section_archetype: evidence-block
+    parent_slide_archetype: problem-framing
+    relative_position: right-column
+    section_purpose: Add macro-environmental evidence (urbanization, tech adoption, personalization trends) supporting the expansion case.
+    expected_content_type: icon + bold-lead-in + paragraph, repeated 3 times
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-width yellow title band (top) with corner brand logo. Below: three macro-columns — narrow left column (user-base stat, Venn business model, revenue tags), wide center column (objective decomposition tree over a 4-column segmentation/evidence grid), narrow right column (other-key-factors icon list). Thin navy footer rule at the very bottom.'
+  reading_flow: 'Title band, then down into the center objective tree (the answer to "what must this case achieve"), then across the segmentation grid below it; left and right side columns read as supporting context, roughly in parallel with the center.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#F5C518', name: 'gold/yellow header-chip fill (reused from title slide)' }
+    - { hex: '#1F3A66', name: 'navy — headings, connector lines, footer rule' }
+    - { hex: '#C0622A', name: 'burnt-orange — bold lead-in labels inside prose blocks' }
+    - { hex: '#FFFFFF', name: 'white canvas background' }
+  fonts:
+    heading: 'sans-serif bold, dark navy/black on gold chip fills'
+    body: 'sans-serif regular, small size given information density; orange bold used for lead-in phrases within paragraphs'
+  spacing_rhythm: 'tight, grid-ruled columns separated by dotted vertical rules; minimal margin given content volume'
+  icon_style: 'flat multicolor clipart-style illustrations (not a single-color icon set) — distinct from line-icon treatments seen elsewhere'
+  chart_treatments: 'none; diagrams are a Venn and a branching tree, no axis charts'
+candidate_block_schemas:
+  - 'Root-node objective tree (1 root + 4 colored branch boxes, orthogonal connectors) — strong corpus evidence for blk.issue-tree.001, previously engineered with zero corpus grounding.'
+  - 'Repeated gold rounded-rectangle zone-label header used 6 times on one slide (Unstop User Base / Business Model / Revenue Streams / Objective of the Case / User Base Segmentation and Insights / Other key factors) — all instances of blk.section-header-chip.001.'
+family_hints:
+  - 'Same yellow/navy/orange palette as the title slide, extended into content-slide chrome'
+  - 'Flat clipart illustration style for icons, not line-icon or duotone'
+  - 'Dotted vertical rules used as column separators in dense grids'
+quality_flags: []

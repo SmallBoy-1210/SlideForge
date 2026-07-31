@@ -1,0 +1,93 @@
+observation_id: obs.marketing-asian-paints-canvas.p005
+source_id: src.marketing-asian-paints-canvas
+page: 5
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.75
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'go-to-market'
+  rationale: 'Implementation slide showing phased rollout strategy (''On-ground Strategy: Synergy between AP Homes and Dealership Network to Decor E-commerce'') with three phases displayed on India maps (Phase I, II, III) showing geographic expansion from 4 AP Homes to an expanded dealer network to full décor e-commerce. Text boxes describe Current Model, AP Homes + Dealership expansion, and Décor E-commerce transition. Right section shows Dealership Incentives and the AP Retail Model. Clear signals: phases, geographic distribution, dealer/partner responsibilities. Secondary is go-to-market for channel/partnership strategy. Verified against the p005.png render: phase chevrons, pin-density maps, dealer-transformation paragraphs, incentives list, and the AP Retail Model bottom band all match.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Title banner: On-ground Strategy'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the phased channel-expansion strategy detailed below'
+    expected_content_type: 'short red-banner heading text'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-phase-row'
+    section_name: 'Three-phase geographic rollout (Current Model / AP Homes + Dealership / Décor E-commerce)'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'left roughly 58% of canvas, spans from just below the title to roughly 85% height'
+    section_purpose: 'Show three sequential rollout phases, each visualized as an India outline map with an increasing density of location pins plus a labeled caption box describing the phase'
+    expected_content_type: '3 chevron labels (Phase I/II/III) each paired with an India map (pin markers) and a black-banner captioned description box'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Chevrons are color-coded navy (Phase I), olive-green (Phase II), red (Phase III) - the same 3-hue coding convention used for the team nameplates on p001.'
+      - 'Pin density visually encodes geographic scale: roughly 3 pins (Phase I) growing to roughly 15 pins (Phase III).'
+  - section_id: 'sec-dealer-rationale'
+    section_name: 'Dealer transformation rationale and incentives'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'right column, roughly 62-100% width, top to roughly 70% height'
+    section_purpose: 'Explain the current independent-dealer state, the transformed ''AP Kalaakar'' dealer model, and the concrete incentives offered to dealers to support the phased rollout'
+    expected_content_type: 'two paragraph boxes linked by a downward arrow, plus a 5-item bulleted incentives list'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Each paragraph box is paired with a flat black icon (storefront, storefront-plus-businessman) matching the process-flow icon style introduced on p004.'
+  - section_id: 'sec-ap-retail-model'
+    section_name: 'AP Retail Model synthesis band'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Extend the rationale to a broader AP Retail Model spanning lifestyle outlets, furniture showrooms, and e-commerce, including sub-brand segmentation (AP Trends, AP Artist)'
+    expected_content_type: 'short black-banner label plus a long paragraph box plus a centered AP oval logo mark'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Corner logo marks'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'bottom corners'
+    section_purpose: 'Brand/institutional attribution (Asian Paints, XLRI)'
+    expected_content_type: '2 logo marks'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Full-width red title banner. Below it, a vertical divider splits the canvas into a left roughly 58% phase-row zone (3 chevron-labeled India maps with growing pin density and captioned model-description boxes) and a right roughly 38% column (two linked rationale paragraphs plus a dealership-incentives bullet list). A bottom strip spans the full width with the AP Retail Model label, an AP oval logo, and a closing paragraph; logos anchor the corners.'
+  reading_flow: 'Left-to-right through the three phase chevrons and their maps (following the green connector arrows between maps), then attention shifts right to the dealer-transformation paragraphs and incentives list, finishing with the full-width AP Retail Model synthesis at the bottom.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'brand red #C00000 (title banner and Phase III chevron)'
+    - 'navy blue (Phase I chevron)'
+    - 'olive green (Phase II chevron)'
+    - 'map green, approx #6FAE3E (India outline fill)'
+    - 'black (banners/borders/icons/text)'
+    - 'white background'
+  fonts: 'Sans-serif throughout; bold white caps on chevrons and black banners; regular black body text.'
+  spacing_rhythm: 'Even spacing between the three map-and-caption units; the right column stacks two paragraph boxes with a connecting arrow, then a denser bulleted list beneath.'
+  icon_style: 'Flat black line icons (storefront, storefront-plus-businessman, map pin) - consistent with the icon style introduced on p004.'
+  chart_treatments: 'Not applicable - no charts; India outline maps with pin markers substitute for a geographic data visualization.'
+candidate_block_schemas:
+  - 'Color-coded chevron phase label (navy/olive/red) directly above a corresponding content column - a reusable phase-row block.'
+  - 'India outline map with escalating pin-marker density to encode rollout scale across phases.'
+  - 'Black-banner label plus bordered paragraph box, the same compound block seen as ''Methodology & Actions'' on p001.'
+family_hints:
+  - 'Navy/olive/red 3-way color coding reappears from p001''s persona nameplates, now applied to phase chevrons - a confirmed cross-page color-coding convention for this family.'
+  - 'Black-banner-label-plus-box block recurs (p001, p005) - increasingly confident this is a core reusable block for the deck''s family.'
+  - 'Flat black icon style consistent with p004.'
+quality_flags:
+  - 'dense-layout'
+  - 'hybrid-slide'

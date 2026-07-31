@@ -1,0 +1,111 @@
+observation_id: obs.marketing-colgate-transcend-2025.p010
+source_id: src.marketing-colgate-transcend-2025
+page: 10
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  secondary_archetype: conclusion
+  rationale: 'Dense backup-detail slide labeled ''APPENDIX'' at top. Left column: ''MARKET RESEARCH'' header over 3 uncaptioned photographs of retail toothpaste shelves and a shopper, serving as photographic evidence for the primary-research claims to the right. Right column, upper: ''REFERENCES'' header over a dashed-border box listing 6 hyperlinked sources (Colgate website, Amazon website, Flipkart website, Economic times article, Colgate 2023-24 Annual Report, Oral Care Statista). Right column, lower: ''PRIMARY RESEARCH'' header over 8 bulleted findings (472 respondents; age-group, gender, shopping-pattern, decision-maker, purchase-discussion and toothpaste-familiarity percentage breakdowns). Thin strip above the footer: ''Financial Estimations Excel Sheet Link.'' Closing band: full-width ''THANK YOU'' banner. Pass-1''s rationale and coarse_sections were directionally correct but merged the references box and the Excel-link strip together as one ''center-lower: source-footnote-strip'' zone and mislabeled the closing ''THANK YOU'' banner as a second ''slide-title'' -- both corrected into distinct sections below. The classification itself (appendix) is confirmed: density is high and design care is reduced (uncaptioned photos, plain bullet lists) relative to the rest of the deck. Adding secondary_archetype: conclusion because this is also the deck''s final page and ends on a courtesy ''THANK YOU'' sign-off, a genuine deck-closer signal layered on top of the appendix content rather than a misclassification.'
+sections:
+  - section_id: sec-appendix-banner
+    section_name: 'Appendix top banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Labels the entire page as backup/appendix material, signalling that reduced-argument, reference-grade content follows.'
+    expected_content_type: 'single centered word title on a full-width red banner'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Uses the same full-width red banner treatment as the body sub-headers and the closing banner elsewhere on this slide.'
+  - section_id: sec-market-research
+    section_name: 'Market research photo evidence'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'left-column, upper-to-mid'
+    section_purpose: 'Provides photographic proof that in-store/shelf market research was actually conducted, backing the primary-research findings to its right.'
+    expected_content_type: '3 unlabeled photographs of retail toothpaste shelves and a shopper, stacked/overlapping in a single column'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Photos carry no captions or callout lines; they function as raw evidentiary support rather than an annotated walkthrough, distinguishing this from a product-mockup or ui-wireframe treatment.'
+  - section_id: sec-references
+    section_name: 'References source list'
+    section_archetype: reference-list
+    parent_slide_archetype: appendix
+    relative_position: 'right-column, upper band'
+    section_purpose: 'Lists the external sources consulted for market sizing and secondary research, inside a dashed-border callout box.'
+    expected_content_type: '6 hyperlinked source names in a 2-column x 3-row list (Colgate website, Amazon website, Flipkart website, Economic times article, Colgate 2023-24 Annual Report, Oral Care Statista)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Each entry is underlined link-style text with no numbering; distinct from the tiny-text source-footnote-strip convention used lower on this same slide.'
+  - section_id: sec-primary-research
+    section_name: 'Primary research findings list'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'right-column, lower band'
+    section_purpose: 'Documents the primary survey methodology and key findings (sample size, demographics, shopping behavior) underpinning the deck''s consumer claims.'
+    expected_content_type: '8 bullet points mixing sample-size statements and percentage breakdowns (respondent count, age group, gender, shopping pattern, decision maker, purchase-discussion habits, toothpaste familiarity)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Bullet count flexes with survey question count; percentages sit inline within each bullet rather than being pulled out as standalone stat numerals, distinguishing this from a stat-cluster treatment.'
+  - section_id: sec-excel-link
+    section_name: 'Financial model link strip'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-band, above the closing banner, full-width'
+    section_purpose: 'Points to the underlying financial-estimation workbook as backup for the numeric claims made elsewhere in the deck.'
+    expected_content_type: 'single centered underlined hyperlink line flanked by horizontal rules'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-thank-you
+    section_name: 'Thank you closing banner'
+    section_archetype: 'candidate:closing-banner'
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-band, full-width'
+    section_purpose: 'Closes the deck with a courtesy sign-off, reusing the deck''s red full-width banner motif as the very last visual element.'
+    expected_content_type: 'single centered short phrase (''THANK YOU'') on a full-width red banner'
+    visual_priority: 1
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No existing taxonomy entry cleanly covers a deck-closing courtesy banner distinct from a full conclusion slide''s executive-takeaway content; proposed as candidate:closing-banner for orchestrator review.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-band: full-width red ''APPENDIX'' banner; left-column (below top band, roughly left half): ''MARKET RESEARCH'' header over 3 stacked/overlapping shelf and shopper photographs; right-column upper: ''REFERENCES'' header over a dashed-border 2x3 hyperlink list; right-column lower: ''PRIMARY RESEARCH'' header over an 8-item bulleted findings list; thin full-width band above the footer: ''Financial Estimations Excel Sheet Link''; bottom-band: full-width red ''THANK YOU'' banner.'
+  reading_flow: 'Top banner first, then two parallel columns read top-to-bottom (photos on the left; references then primary-research bullets on the right), converging at the excel-link strip and closing at the thank-you banner.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'Colgate red #E4032B (approx) -- top/bottom banners, section header text and rules, dashed reference box'
+    - 'white #FFFFFF -- canvas background and banner text'
+    - 'slate blue-gray #3D5A73 (approx) -- hyperlinked reference and Excel-link text'
+    - 'black #000000 -- bulleted primary-research body text'
+  font_tendencies: 'Sans-serif throughout; bold all-caps red headers with a thin horizontal rule beneath (MARKET RESEARCH / REFERENCES / PRIMARY RESEARCH); regular-weight black body bullets; underlined link styling for all reference and Excel-link text.'
+  spacing_rhythm: 'Two-column layout with a generous left-right gutter; bulleted list uses tight single-line spacing between findings; dashed-border box around references mirrors the dashed grouping boxes seen on the preceding financial-projection slide.'
+  icon_style: 'No icons; photographs substitute for iconography in the evidence column.'
+  chart_treatments: 'None; all findings are text/percentage bullets, no charts or graphs.'
+  watermark_note: 'A diagonal ''Crack Tank'' watermark overlays the slide; this is a competition/repository artifact, not a deck design token.'
+candidate_block_schemas:
+  - 'Labeled evidence-photo stack: 2-3 uncaptioned photographs grouped under a bold red section header.'
+  - 'Dashed-border reference box: multi-column list of underlined hyperlink source names, no numbering.'
+  - 'Bulleted findings list: sample-size/demographic/behavioral percentages inline per bullet.'
+  - 'Thin rule-flanked single-line link strip (reused footnote/link pattern).'
+  - 'Full-width red banner reused at both the top (label) and bottom (closing) of the same slide.'
+family_hints:
+  - 'Same dashed red-outline grouping-box device as the preceding financial-projection slide''s cost-estimate and premium-returns blocks, here reused for the references list.'
+  - 'The full-width red banner is a deck-wide recurring container reused for slide labels, section headers, section subtotals, and closing sign-off alike.'
+  - 'Consistent all-caps bold red header plus thin horizontal-rule pattern for every sub-section label on this slide.'
+  - 'Link/reference text renders in the same muted blue-gray as hyperlinked content elsewhere in the deck.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'candidate-section-archetype-proposed'

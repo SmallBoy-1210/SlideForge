@@ -1,0 +1,118 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p008
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 8
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Data validation/anomaly detection investigating whether accounts with changed interest rates during loan tenure belong to Adjustable Rate Mortgage (ARM) type as expected. Approach section shows 4-step filtering workflow. Alteryx profile view shows 14,908 records with record count distribution. Alteryx pipeline diagram shows data processing. Insights section finds 14,908 accounts with interest rate changes, but upon validation, all belong to Fixed Rate Mortgage (FRM) type rather than ARM. Bar chart confirms predominance of FRM. Signals: data quality validation, expected-vs-actual mismatch discovery, profile data evidence. Lower confidence due to specific data-validation purpose not perfectly aligned with core diagnosis archetype, though finding genuinely investigates business anomaly.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem 5 title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the cross-check problem under investigation (topic label, not a claim), spanning two lines.'
+    expected_content_type: 'two-line bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered method (combine performance files, group by loan sequence, filter distinct-count > 1, check amortization type) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: corrected from "framework-diagram-zone" to phase-row, consistent with p002-p007.'
+  - section_id: sec-alteryx-profile
+    section_name: 'Alteryx data profile panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-third'
+    section_purpose: 'Show the raw field profile (record counts, distinct-count distribution) underlying the 14,908-account finding.'
+    expected_content_type: 'Alteryx "Profile" tool screenshot with field list and value-count bars'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-alteryx-pipeline
+    section_name: 'Alteryx pipeline for interest-rate-change detection'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center'
+    section_purpose: 'Show the data-processing workflow used to isolate accounts with multiple interest-rate changes, as methodological proof.'
+    expected_content_type: 'node-and-connector ETL canvas screenshot with a filter-condition annotation box and bold caption heading'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this "framework-diagram-zone"; corrected to evidence-block, consistent with the recurring Alteryx-screenshot treatment on p002/p003/p006.'
+  - section_id: sec-insights-findings
+    section_name: 'Insights bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-third'
+    section_purpose: 'Explain the validation finding: expected ARM accounts turned out to all be Fixed Rate Mortgage.'
+    expected_content_type: '4-bullet list, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-amortization-chart
+    section_name: 'Count of amortization type bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'lower-center'
+    section_purpose: 'Confirm quantitatively that all accounts fall under the FRM amortization type.'
+    expected_content_type: 'single horizontal bar chart, one bar labeled FRM, axis 0-14M, value label 12.85M'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-bottom-takeaway
+    section_name: 'Repeated merged-data conclusion'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (right)'
+    section_purpose: "Restate the slide's bottom-line conclusion in a boxed callout, verbatim-echoing the last Insights bullet for emphasis."
+    expected_content_type: '1-sentence bolded/plain paragraph, pale-green box'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this "annotation-layer" (chart callout), but there is no pointer/leader line to the chart — it is a boxed bottom-line restatement, matching the executive-takeaway pattern used on p002/p003.'
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: 2-line title; below: 4-chevron approach row; left-third: Alteryx profile panel; center: Alteryx pipeline; right-third: Insights bullets; lower-center: amortization bar chart; lower-right: takeaway box; bottom corners: footer logos'
+  reading_flow: 'title -> approach chevrons -> profile panel + pipeline (left/center) -> Insights bullets (right) -> amortization chart -> takeaway box'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons, chart bar, table accents)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, takeaway box)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+    - { hex: '#1560BD', name: 'Alteryx tool-chrome blue/purple icon accents (profile panel, pipeline nodes)' }
+  fonts:
+    - 'Bold green sans-serif for headings, consistent with earlier pages'
+    - 'Regular dark-grey/black sans-serif for bullets and chart text; native Alteryx UI font inside the screenshot panels'
+  spacing_rhythm: 'Same stacked-band rhythm; two vertical rules split the upper zone into profile / pipeline / insights thirds'
+  icon_style: 'Alteryx tool icons (DNA/browse/sum/filter/search glyphs) appear only inside the screenshot, not as deck iconography'
+  chart_treatments: 'Single horizontal bar chart, single-hue green, one category (FRM) with an explicit value label'
+candidate_block_schemas:
+  - 'Alteryx "Profile" panel screenshot (field list + distinct-value-count bars) — a second recurring tool-screenshot subtype alongside the pipeline-canvas screenshot already flagged on p002/p003.'
+family_hints:
+  - 'Fourth page (after p002/p003/p006) whose center-right zone is an Alteryx pipeline screenshot captioned in bold green — strengthens this as a stable deck-specific block candidate.'

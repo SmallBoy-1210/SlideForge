@@ -1,0 +1,109 @@
+observation_id: obs.test5.p001
+source_id: src.test5
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Deck opener with competition name (Supply Chain Domain), team name (Team Zeta Bugs), large
+    display text, team member photos in central grid, and deck contents navigation; sparse design elements;
+    visually verified: slide title at top, team-intro cards in center, deck navigation tabs at bottom
+    | orchestrator ruling 2026-07-17: embedded Contents box is an agenda signal (synthesis-decisions.md
+    #1)'
+  secondary_archetype: agenda
+sections:
+- section_id: sec-logo-strip
+  section_name: Institutional & sponsor logos
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: top-corners
+  section_purpose: Establishes institutional credibility (host institute and sponsor) framing the competition
+    entry.
+  expected_content_type: 2 institutional logos (NITIE crest, ITC Limited wordmark+icon)
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Logos pinned to opposite top corners, small scale, never competing with the hero brand mark
+- section_id: sec-hero-brand
+  section_name: Interrobang competition brand mark
+  section_archetype: hero-visual
+  parent_slide_archetype: title
+  relative_position: top-center
+  section_purpose: Sets the tone by branding the slide as part of the Interrobang Season 12 case competition.
+  expected_content_type: Large stylized wordmark logo ("interrobang" + "Season 12" tag) over a faint abstract
+    network/particle graphic
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Decorative network/node background graphic is faint and attaches to this section rather than standing
+    alone
+- section_id: sec-slide-title
+  section_name: Domain and team name
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: center-left
+  section_purpose: States the case domain and identifies the presenting team.
+  expected_content_type: Two-tier title — small kicker line + large arrow-banner team name
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Kicker ("Supply Chain Domain") in magenta sits above a bold green chevron/arrow banner carrying the
+    team name
+- section_id: sec-agenda-box
+  section_name: Contents preview box
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: title
+  relative_position: right-of-center, upper-mid
+  section_purpose: Previews the deck's flow and maps each section to a slide number.
+  expected_content_type: Dashed-border box with a "Contents" pill header and a 6-row list of section names
+    paired with slide numbers/ranges
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+- section_id: sec-team-personas
+  section_name: Team member photo row
+  section_archetype: persona-card
+  parent_slide_archetype: title
+  relative_position: bottom-band
+  section_purpose: Introduces the 5 team members by face and name.
+  expected_content_type: Headshot photo in a purple-bordered frame with a name label bar underneath
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Exactly 5 cards, evenly spaced in a single row; no role/title text, only name
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: NITIE logo | top-center: Interrobang brand mark over faint network graphic | top-right:
+    ITC Limited logo | upper-right-of-center: Contents agenda box | center-left: domain kicker + team-name
+    banner | bottom-band: 5-across persona card row'
+  reading_flow: top brand block first, then left kicker/team-name banner, then contents box (right), finally
+    bottom persona row scanned left to right
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#FFFFFF background'
+  - '#C0176B magenta kicker text'
+  - '#A4C639 green banner fill'
+  - '#6C2C91 purple team-name text and photo-frame borders'
+  - '#1B2A6B navy contents list text'
+  - '#F5F0DC cream contents-box fill'
+  font_family_display: rounded, bold geometric sans-serif for the team-name banner, matching the Interrobang
+    logo lettering
+  font_family_body: plain sans-serif for kicker, contents list, and persona name labels
+  weight_contrast: high — bold colored display text against a mostly white canvas
+  spacing_rhythm: generous whitespace; persona cards evenly gapped in one row; no grid lines elsewhere
+  icon_style: no functional icons; two vector institutional logos plus a decorative particle/network illustration
+  chart_treatment: none
+candidate_block_schemas:
+- 'Persona-card row: purple-framed headshot photo + name label bar, repeated identically 5x'
+- Chevron/arrow banner text block (colored fill, pointed right edge) used for the team name
+- Dashed-border "Contents" agenda box with pill header + 2-column (label, slide-number) list rows
+family_hints:
+- Event-brand identity (hot-pink/purple Interrobang wordmark, particle-network motif) is distinct from
+  the white analysis-template pages that follow — likely a title/closing-only sub-family
+- Purple-bordered persona-card framing recurs nowhere else in this deck, so it is a title-slide-only block
+quality_flags: []

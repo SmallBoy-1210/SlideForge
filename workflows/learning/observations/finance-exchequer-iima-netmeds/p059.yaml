@@ -1,0 +1,67 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p059
+source_id: src.finance-exchequer-iima-netmeds
+page: 59
+slide_archetype: section-divider
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.92
+  rationale: 'Render of p059.png does NOT match the stored record (which described
+    the MECE/ERRC Eliminate-Raise-Reduce-Create framework). The actual page shows
+    a near-empty canvas: nav breadcrumb + logo at top, a single large teal word
+    ''RECOMMENDATIONS'' left-mid, and a full-width solid teal accent banner beneath
+    it with no text — a textbook section-divider matching the canonical archetype''s
+    signals exactly (one large section name on a mostly empty canvas marking a deck-section
+    boundary, no argument/evidence/recommendation of its own).'
+  note: 'Reclassified from recommendation to section-divider. The MECE ERRC content
+    originally described for this page actually appears on p060.png; see that record.
+    This deck''s p058/p059/p060 observation rationales were shifted by one page
+    relative to the renders — all three corrected in this pass.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck section breadcrumb'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: section-divider
+    relative_position: top-band
+    section_purpose: 'Shows progress through the deck''s 7 major sections; ''Recommendations'' is the final item.'
+    expected_content_type: '7-item horizontal chevron breadcrumb + tri-color progress bar beneath'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-divider-title
+    section_name: 'Recommendations divider text'
+    section_archetype: slide-title
+    parent_slide_archetype: section-divider
+    relative_position: left-mid
+    section_purpose: 'Names the deck section the audience is about to enter.'
+    expected_content_type: 'Single large word/phrase (''RECOMMENDATIONS'') in accent-teal color, no supporting text'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-blank-accent-banner
+    section_name: 'Empty accent banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: section-divider
+    relative_position: bottom-band
+    section_purpose: 'Decorative full-width accent band; on content slides this container carries the key message, but here it is left empty as part of the divider''s stripped-down layout.'
+    expected_content_type: 'Full-width solid-teal drop-shadowed banner with no text'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Appears to reuse the same banner block/shape as the content-slide title banner (cf. p023/p024/p058), just emptied of text — evidence the divider layout is a stripped variant of the standard content-slide master.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav breadcrumb + logo; large blank whitespace; left-mid: big divider title text; lower: full-width empty teal accent banner'
+  reading_flow: 'top-down; eye lands on the large teal title text mid-page, banner below reinforces without adding content'
+  density: sparse
+token_readings:
+  dominant_colors: ['#2E9E96 (divider title teal)', '#3FB6AC (empty accent banner teal)', '#FFFFFF background']
+  font_tendencies: 'Same sans-serif family as rest of deck; divider title notably larger than any other title text seen in this batch, regular (non-bold) weight'
+  spacing_rhythm: 'Extreme — most of the canvas is intentionally blank, the defining signal of this archetype'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Stripped-down divider layout: nav strip + oversized single-word title + empty full-width accent banner, reusing the content-slide banner shape without text'
+family_hints:
+  - 'Divider title color (lighter teal, non-bold) is a distinct treatment from the bold white-on-teal content-slide titles on p023/p024/p058'
+quality_flags: ['pass1-content-mismatch-corrected']

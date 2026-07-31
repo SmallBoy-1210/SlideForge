@@ -1,0 +1,117 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p002
+source_id: src.finance-bikajifoods-stockpitch
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: executive-summary
+  rationale: 'Presents company brand and business dimensions (description, competitive moat, financial metrics, timeline). Could also read as executive summary (multi-part layout with problem-to-solution framing), but the ordering and emphasis on company/brand identity points primary to solution-overview. Timeline shows journey rather than pure data summary.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title and editorial subhead'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide topic and state its editorial angle in one italic line.'
+    expected_content_type: 'bold header ("Company Overview") plus italic subhead sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: 'top-right'
+    section_purpose: 'Carry the company brand mark on every content slide for identity reinforcement.'
+    expected_content_type: 'single oval brand logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-kpi-stack
+    section_name: 'Headline scale metrics column'
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column'
+    section_purpose: 'Establish the company''s scale at a glance via a small set of headline KPIs before any narrative.'
+    expected_content_type: '5 stacked bordered boxes, each a big red number plus a grey caption (revenue, retail coverage, capacity, EBITDA margin, country count)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Box count and metric choice vary slide to slide; this instance has 5.'
+  - section_id: sec-business-description
+    section_name: 'Business description panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-top'
+    section_purpose: 'State the company''s market position and product breadth as grounding facts.'
+    expected_content_type: 'red banner heading over a grey-filled bullet list (3 bullets)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-breakdown
+    section_name: 'Revenue breakdown donut chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'center-bottom'
+    section_purpose: 'Show how revenue splits across product segments to support the business description above it.'
+    expected_content_type: 'donut chart with 5-segment legend plus 2 supporting insight bullets alongside'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-competitive-moat
+    section_name: 'Competitive MOAT panel'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-column'
+    section_purpose: 'Substantiate the company''s competitive advantages across distribution reach and brand/manufacturing dimensions as parallel moat pillars.'
+    expected_content_type: 'red banner heading over two labeled sub-panels: icon-badge distribution stats, then ranked badges + factory icon + acquisition logo strip'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Nested acquisition logo row (THF, Hazelnut Factory, Ariba Foods) reads as a mini logo-strip inside the panel.'
+  - section_id: sec-timeline
+    section_name: 'Company milestone timeline'
+    section_archetype: timeline-band
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-band, full-width'
+    section_purpose: 'Show the company''s history and key milestones as a chronological journey.'
+    expected_content_type: 'horizontal axis with 9 dated gold circular markers, labels alternating above and below the line'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orient the reader within the deck''s 6-part structure and show the current page number.'
+    expected_content_type: 'row of 6 section labels with the current one filled gold, plus a page number at the right edge'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: title left, logo right / body split into 3 vertical zones - narrow left KPI stat column, center panel (business description over revenue-breakdown donut), right panel (competitive MOAT) / full-width milestone timeline beneath both panels / bottom deck-navigation strip'
+  reading_flow: 'title first, then left KPI column scanned top-to-bottom in parallel with the center and right panels (each read top-to-bottom), then the full-width timeline left-to-right, ending on the nav strip'
+  density: dense
+token_readings:
+  dominant_colors: 'brand red #E31E24 (banner headers, KPI numerals), gold #D4A017 (accent boxes, timeline dots, active nav tab), light grey #F2F2F2 (bullet-list fills), white background; donut chart in red/orange/blue/cream/purple'
+  fonts: 'bold red italic-caps banner headers; bold black subheadings within panels; regular sans body bullets; bold red numerals in the KPI stack'
+  spacing_rhythm: 'consistent ~40px red banner strip atop each content panel; grey bullet boxes with generous internal padding; KPI boxes stacked with small even gaps'
+  icon_style: 'flat solid-orange rounded-square icon badges (shopping bag / cart glyphs) with a white icon and a big white number beneath'
+  chart_treatments: 'donut chart with external percentage labels per wedge, thin white ring separators, no gridlines or data table'
+candidate_block_schemas:
+  - 'kpi-box-stack: bordered squares, big red number + grey caption, stacked vertically, variable count'
+  - 'banner-header-panel: full-width red banner title atop a bordered content panel, reused for every major content block'
+  - 'icon-stat-badge: orange rounded-square icon + big white number + white caption beneath'
+  - 'milestone-timeline: gold circle nodes on a horizontal line, alternating label position above/below'
+  - 'deck-nav-strip: row of section labels, current one filled gold, page number at the right edge'
+family_hints:
+  - 'red-banner + grey-bullet-box pairing as the standard content-panel treatment across the deck'
+  - 'gold accent reserved for chronology/current-state emphasis (timeline dots, active nav tab)'
+  - 'orange icon badges used specifically for distribution/reach stats'
+  - 'bordered squares used for standalone KPI callouts distinct from prose panels'
+quality_flags: []

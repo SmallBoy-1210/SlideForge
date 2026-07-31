@@ -1,0 +1,79 @@
+observation_id: obs.strategy-tatasteel.p008
+source_id: src.strategy-tatasteel
+page: 8
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: ''ANNEXURES'' title band (visually cropped — see quality_flags), reduced design care vs. the main body (plain white background, no purple infographic chrome, no chevron nav — consistent with the taxonomy''s appendix signal and with blk.chevron-nav-strip.001''s ''dropped past the main argument'' rule). Confirms pass-1''s appendix primary; adjusted confidence slightly down from 0.88 because this specific page is sparse (one interview + a source list) rather than the ''very dense'' appendix default, though still correctly archived as backup material.'
+sections:
+  - section_id: sec-title
+    section_name: 'ANNEXURES title band'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Mark this and following pages as backup/annex material.'
+    expected_content_type: 'single-word all-caps title on a solid purple bar'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Title text is visually clipped by the top canvas edge in the render (only the lower half of the letterforms is visible) — a genuine layout/export defect on this slide, not an extraction error; flagged in quality_flags.'
+  - section_id: sec-interview-screenshot
+    section_name: 'Interview video-call screenshot'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Provide primary-source proof that the Wendy Gu interview took place and cover its discussion topics.'
+    expected_content_type: 'screenshot of a video call (3 participants) alongside a shared Word document questionnaire'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Explicitly NOT ui-wireframe: this is a meeting-software screenshot documenting a research interview (evidence of process), not an annotated product/app mockup being pitched — no device frame, no feature callouts, no UI being demonstrated as content.'
+  - section_id: sec-persona-bio
+    section_name: 'Wendy Gu bio card'
+    section_archetype: persona-card
+    parent_slide_archetype: appendix
+    relative_position: 'left-half (lower)'
+    section_purpose: 'Credential the interviewee whose findings feed the deck''s primary research.'
+    expected_content_type: 'photo + name + title banner'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-secondary-sources
+    section_name: 'Secondary Sources list'
+    section_archetype: reference-list
+    parent_slide_archetype: appendix
+    relative_position: 'right-half'
+    section_purpose: 'List the external market-research URLs used as secondary evidence.'
+    expected_content_type: 'header + 4 plain hyperlinked URLs'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'This is the slide''s main body content (not a tiny bottom-edge citation strip), correctly reference-list rather than source-footnote-strip.'
+quality_flags: ['layout-defect-title-clipped']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top purple title band (clipped at the canvas top edge). Below, two columns: left = interview screenshot over a persona bio card; right = ''Secondary Sources'' header + 4 stacked URLs.'
+  reading_flow: 'Title -> left column (screenshot, then bio) -> right column (source list top-to-bottom).'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (title bar)'
+    - '#FFFFFF (page background)'
+    - '#2F4F4F (dark teal bio-card banner)'
+    - '#000000 (plain black body text)'
+  fonts: 'Bold sans-serif for the persona name/title and section headers; plain regular sans for URLs and captions — a plainer register than the main-body infographic pages.'
+  spacing_rhythm: 'Loose, plain two-column layout; no dashed-border framing device seen throughout the main body.'
+  icon_style: 'None — no pictogram icons on this appendix page.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Appendix pages abandon the main body''s purple/lavender infographic chrome (dashed borders, section-header-chip rails, chevron nav) for a plain white-background, text-and-screenshot register — consistent with the taxonomy''s ''reduced design care'' appendix signal and worth confirming across p009-p012.'

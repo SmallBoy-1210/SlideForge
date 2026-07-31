@@ -1,0 +1,135 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p004
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 4
+slide_archetype: comparison
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.90
+  rationale: 'Entire slide evaluates WINZO against named competitor platforms (Dream11, My11Circle, MPL, Howzat, etc.) across adoption, usage, NPS and qualitative drivers, split by Tier 1 vs Tier 2-5. Confirmed against render; corrected one mislabeled section (heatmap table tagged chart-zone).'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: comparison
+    relative_position: top-band
+    section_purpose: 'Deck wayfinding, "Consumer Comparison" highlighted.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-adoption-claim
+    section_name: 'Adoption comparison claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: comparison
+    relative_position: left-half-upper
+    section_purpose: 'State the so-what for the adoption table below: WINZO leads Tier 2-5 recall but trails Dream11 in Tier 1.'
+    expected_content_type: 'one boxed claim sentence with bolded figures'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-adoption-table
+    section_name: 'Platform adoption heatmap table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: left-half-upper
+    section_purpose: 'Compare all named platforms'' adoption count/share between Tier 1 and Tier 2-5 respondents.'
+    expected_content_type: 'row-per-platform table, count+percentage columns per tier, conditional-format heatmap cell fills'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Pass-1 tagged this zone chart-zone; render shows a literal data table with green-yellow-red heatmap cell shading, not a chart object — corrected to comparison-criterion-row.'
+      - 'Column-header bars ("Adoption"/"Tier 2-5"/"Tier 1") are solid-fill section-header-chip devices.'
+  - section_id: sec-usage-claim
+    section_name: 'Usage comparison claim'
+    section_archetype: key-message-banner
+    parent_slide_archetype: comparison
+    relative_position: left-half-lower
+    section_purpose: 'State the so-what for the usage table below: strong Tier 2-5 active usage vs weak Tier 1 active usage for WINZO.'
+    expected_content_type: 'one boxed claim sentence with bolded figures'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-usage-table
+    section_name: 'Platform usage-funnel heatmap table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: left-half-lower
+    section_purpose: 'Compare all named platforms'' have-not-used / have-used / currently-using funnel between Tier 1 and Tier 2-5.'
+    expected_content_type: 'row-per-platform table, 3-stage usage-funnel columns per tier, heatmap cell fills'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nps-tables
+    section_name: 'Churn vs existing-user NPS tables'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: right-half-upper
+    section_purpose: 'Compare platform NPS among churned users and among existing users to argue WINZO''s relative re-engagement/loyalty position.'
+    expected_content_type: 'two side-by-side row-per-platform NPS tables, heatmap cell fills'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-drivers-ratings
+    section_name: 'Key drivers for WINZO, rated'
+    section_archetype: evidence-block
+    parent_slide_archetype: comparison
+    relative_position: right-half-center-left
+    section_purpose: 'Back up WINZO''s Tier 2-5 strength with rated qualitative drivers (interface, contest variety, pricing, notifications).'
+    expected_content_type: 'icon + short label rows, each with a x/5 rating badge'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-key-drivers-wordcloud
+    section_name: 'Key driver word cloud'
+    section_archetype: evidence-block
+    parent_slide_archetype: comparison
+    relative_position: right-half-center-bottom
+    section_purpose: 'Visualize relative frequency of qualitative survey terms describing why users choose WINZO in Tier 2-5.'
+    expected_content_type: 'variable-size word cloud of short terms (Skill Based Gaming, Trust, Security, Tournaments, etc.)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-competitor-callouts
+    section_name: 'Competitor comparison callouts'
+    section_archetype: insight-card
+    parent_slide_archetype: comparison
+    relative_position: right-edge
+    section_purpose: 'Summarize one distinguishing NPS/behavior insight per named competitor (MPL, Vision11, Howzat, Dream11/My11Circle, MyTeam11).'
+    expected_content_type: '5 solid-color boxed callouts, bolded lead phrase + one supporting clause each'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - '"Click to see Analysis Sheet" hyperlink button with an Excel icon sits at the foot of this column — an interactive data-source link, not a separate section.'
+candidate_block_schemas:
+  - 'Heatmap-conditional-formatted comparison table (row-per-platform, green-yellow-red cell shading by value) recurs 4x on this single slide (adoption, usage, 2x NPS) — a strong, deck-internal repeatable pattern not yet in the block library.'
+family_hints:
+  - 'Conditional-format heatmap tables are this deck''s default device for multi-platform quantitative comparison, in place of bar/column charts.'
+  - 'Word-cloud treatment for qualitative survey findings is a distinct research-communication device from the icon-rating list used one panel over.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: chevron nav | left half, stacked: adoption claim+table, usage claim+table | right half, stacked: Bharat DNA header + 2 NPS tables, key-drivers rating list, word cloud, competitor callout column'
+  reading_flow: 'nav -> left column top-to-bottom (adoption then usage) -> right column top-to-bottom (NPS, drivers, word cloud) with competitor callouts read as a parallel right-edge rail'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'deep navy/purple panel headers, approx #2E1A5E'
+    - 'heatmap gradient: green (#8FCB6E-ish) - yellow (#F2E27A-ish) - red/salmon (#F19C82-ish) for conditional formatting'
+    - 'olive-green header chip for "Tier 2-5" columns, crimson-red header chip for "Tier 1" columns'
+  fonts: 'bold sans-serif headers and table headers; regular sans-serif table data; italic sans for claim banners'
+  weight_contrast: 'moderate; bold used for headers, key numerals and competitor names within callouts'
+  spacing_rhythm: 'tight, grid-locked tables with minimal row padding — dense research-readout rhythm'
+  icon_style: 'simple flat outline icons (easel, hashtag-bubble, dollar sign, bell) beside each rated driver row'
+  chart_treatments: 'no native charts; conditional-format heatmap tables and one word cloud substitute for charts throughout'
+quality_flags:
+  - pass1-content-mismatch-corrected

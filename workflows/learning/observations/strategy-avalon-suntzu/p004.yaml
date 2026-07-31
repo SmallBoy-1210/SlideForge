@@ -1,0 +1,94 @@
+observation_id: obs.strategy-avalon-suntzu.p004
+source_id: src.strategy-avalon-suntzu
+page: 4
+slide_archetype: diagnosis
+classification:
+  confidence: 0.78
+  classified_by: haiku-pass1
+  secondary_archetype: market-sizing
+  rationale: 'Verified against render. Under the deck''s "PRESENT SCENARIO" nav tab (part of a Market Research -> Present Scenario -> Issue Tree Hypothesis -> Key Segments Analysis -> Growth Strategy narrative). Presents current market size, export growth, industry trends, and structural tailwinds as-is description, without yet stating root causes or a recommendation. Confidence lowered from pass-1''s 0.85 and secondary_archetype market-sizing added because the page leans on sizing figures and trend evidence more than causal "why" analysis; kept as diagnosis primarily because the deck''s own nav labels this a Present Scenario beat feeding the Issue Tree Hypothesis that follows on p8.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Present Scenario" active.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-market-snapshot
+    section_name: 'Medical devices market snapshot'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, upper two-thirds'
+    section_purpose: 'Establish the current size and export trajectory of the Indian medical-devices market Life Guard competes in.'
+    expected_content_type: '3-stat headline row (4th / $11Bn / 80%) + export-projection bar chart with CAGR annotation + key-export-countries table'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1: coarse_sections labeled this zone "imports-left" and described "current imports data" - the chart here is an Export Projection (2022-2025, 104% CAGR) plus a key-export-countries table; there is no imports chart on this page. Actual imports data appears on p6 ("CURRENT IMPORTS SCENARIO"). Pass-1''s rationale text had bled across pages.'
+  - section_id: sec-growth-map
+    section_name: 'Industry-in-5-10-years growth map'
+    section_archetype: annotation-layer
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, bottom third'
+    section_purpose: 'Illustrate forward-looking growth themes for the industry, pinned to a decorative India-map graphic.'
+    expected_content_type: 'India outline with a stethoscope motif + 7 arrow callouts naming growth themes (AI Integration, Stable Govt. Support, 16-20% CAGR, Increased FDI Inflow, Advanced Tech, Sustainable Solutions, Intense Competition)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The decorative India-map graphic is not broken into its own section per library convention; the callouts are the content-bearing layer attached to it.'
+  - section_id: sec-notable-trends
+    section_name: 'Notable trends evidence panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, upper half'
+    section_purpose: 'Cite specific named companies, products, and regulations as evidence of where the industry is heading.'
+    expected_content_type: '3-4 stacked icon+paragraph items citing named entities (Medtronic, IBM, RGCI, Agappe, Godrej Appliances)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+    section_specific_rules:
+      - 'Body copy per item runs to full sentences/paragraphs, longer than blk.icon-label-list.001''s typical <=6-word label constraint - a long-form variant of the same icon+text grammar.'
+  - section_id: sec-advantage-india
+    section_name: 'Advantage India tailwinds panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, lower half'
+    section_purpose: 'Summarize four structural tailwinds (export demand, policy support, investment, domestic demand) supporting Life Guard''s market entry.'
+    expected_content_type: '4 numbered text blocks arranged around a 4-segment semicircular gauge + one highlighted policy callout box'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The gauge is a 4-segment semicircular dial keyed by number to the four surrounding text blocks, not a genuine two-independent-axis matrix - blk.two-by-two-matrix.001 is deliberately not linked here.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: 5-segment chevron nav strip with sponsor logo. Left column, top-to-bottom: market-snapshot panel (stats + chart + table), then India growth-map with radial callouts. Right column, top-to-bottom: Notable Trends evidence panel, then Advantage India panel with a segmented gauge and 4 text blocks.'
+  reading_flow: 'Nav strip first, then left column top-to-bottom, then right column top-to-bottom; the two columns are read somewhat independently as parallel evidence tracks.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red section-header bars and nav-strip active tab)'
+    - '#1F3864 (navy chart bars and callout borders)'
+    - '#CC1F2C (red India-map outline and callout lines)'
+    - '#FFFFFF (white panel backgrounds)'
+  font_tendencies: 'Bold sans-serif red section headers on white bars; regular sans-serif body text; bold red inline emphasis on named entities in the trends panel.'
+  spacing_rhythm: 'Four roughly equal quadrant panels, each with its own red or grey header bar, separated by thin white gutters.'
+  icon_style: 'Flat multicolor cartoon icons (cloud/database for Big Data, robot for Robotics, syringe icons) paired with each Notable Trends item.'
+  chart_treatments: 'Navy bar/line combo chart (Export Projection) with a red CAGR arrow annotation; a 4-segment semicircular gauge chart with numbered legend in Advantage India.'
+candidate_block_schemas:
+  - 'Four-segment semicircular gauge chart with numbered legend tying to four surrounding text blocks - no existing library block matches; candidate for a new "segmented-gauge-callout" block if it recurs elsewhere in the corpus.'
+family_hints:
+  - 'Red section-header bars over white bordered panels continue the visual system from pp2-3.'
+  - 'India-outline motif is reused decoratively here (annotation-layer) and functionally as a data-bearing cluster map on p7 within the same deck.'
+quality_flags:
+  - pass1-content-mismatch-corrected

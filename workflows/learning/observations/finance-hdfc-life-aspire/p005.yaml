@@ -1,0 +1,143 @@
+observation_id: obs.finance-hdfc-life-aspire.p005
+source_id: src.finance-hdfc-life-aspire
+page: 5
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.91
+  classified_by: sonnet-pass2
+  rationale: 'Visual check confirms pass-1: the slide combines a company-overview stat cluster with profitability, market-capitalization, and P/E comparisons across named peer insurers, plus a stock price/volume chart. The explicit peer benchmarking (HDFC Life boxed/circled against SBI Life, ICICI Pru Life, etc.) is the dominant purpose, matching competitive-landscape.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'HDFC Life Insurance header'
+    section_archetype: slide-title
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-left'
+    section_purpose: 'Names the company under review.'
+    expected_content_type: 'bold blue header text with HDFC Life logo top-right'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-message-banner
+    section_name: 'Company overview and competitive landscape banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band, full-width'
+    section_purpose: 'States the slide''s dual purpose: company overview and competitor positioning.'
+    expected_content_type: 'full-width solid-blue banner, white bold all-caps text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-key-stat-cluster
+    section_name: 'Key facts pertaining to HDFC Life'
+    section_archetype: stat-cluster
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band, below banner, full-width'
+    section_purpose: 'Grounds the competitive comparison with headline facts about HDFC Life itself.'
+    expected_content_type: '6 oversized blue figures (15.4%, 3rd, 6.6Cr, 113.8, 22%, 63k+Cr), each with a caption; dark navy ''KEY FACTS'' label box anchors the left edge'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-footnote
+    section_name: 'Key facts sources'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band, below the KEY FACTS box'
+    section_purpose: 'Attributes the six headline stats to their source.'
+    expected_content_type: 'small italic text: ''Sources: HDFC Life AR, IP'''
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-product-offerings
+    section_name: 'Product Offerings list'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'left column, upper'
+    section_purpose: 'Describes HDFC Life''s product range as context for the competitive comparison.'
+    expected_content_type: 'header bar + 4 plain-text product category lines (ULIPs, Retirement Plans, Term/Health, Par/Non-Par/Annuity)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-distribution-channels-list
+    section_name: 'Distribution Channels list'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'left column, upper, right of product offerings'
+    section_purpose: 'Describes HDFC Life''s go-to-market channels as company-overview context.'
+    expected_content_type: 'header bar + 4 bold-lead-in bullets (Bancassurance, Agency Network, Digital Platform, Corporate Sales)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-profitability-chart
+    section_name: 'Profitability Metrics line chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'center column, upper'
+    section_purpose: 'Compares HDFC Life''s ROCE/ROIC/NPM/OPM against 6 named peers plus a median.'
+    expected_content_type: 'multi-line chart, 4 series (ROCE/ROIC/NPM/OPM %), 7 x-axis company categories, bold takeaway caption beneath (''Highest ROIC and ROCE...'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-cap-chart
+    section_name: 'Market Capitalisation bar chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'right column, upper'
+    section_purpose: 'Positions HDFC Life''s market cap against the same peer set.'
+    expected_content_type: 'vertical bar chart, 7 companies, value labels in boxes above each bar, HDFC Life''s bar dashed-outlined for emphasis'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-pe-chart
+    section_name: 'LI Companies PE vs Industry PE'
+    section_archetype: chart-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'right column, mid'
+    section_purpose: 'Compares HDFC Life''s valuation multiple against peers and the industry average line.'
+    expected_content_type: 'combo bar + line chart (bars = company P/E, line = industry PE), HDFC Life''s value circled for emphasis'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stock-price-chart
+    section_name: 'Stock price/volume chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-left, full width of left+center columns'
+    section_purpose: 'Shows HDFC Life''s historical share-price trajectory and trading volume as market context.'
+    expected_content_type: 'combo volume-bar + dual-line (price on NSE, DMA200) chart, Jan 2022-Dec 2024, with a data-point tooltip callout'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-future-outlook
+    section_name: 'Future Outlook notes'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-right'
+    section_purpose: 'Explains why HDFC Life is expected to sustain/improve its competitive position.'
+    expected_content_type: 'dashed-border box, 4 bold-lead-in bullets (Growth Potential, Market Position, Robust Technology, Claims Settlement Efficiency)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + logo, banner, 6-stat KEY FACTS band with source; body split into a left column (product offerings + distribution channels, then stock chart spanning below), a center column (profitability line chart), and a right column (market cap bar chart, P/E combo chart, future outlook box).'
+  reading_flow: 'Top-down through title/banner/stats, then left-to-right across product/channel lists and profitability chart, then down the right column through market-cap and P/E charts, finishing on the wide stock chart and outlook box at the bottom.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (banner, chart blue)'
+    - '#0D2E4E (KEY FACTS navy)'
+    - '#8FC1E3 (light-blue chart fills)'
+    - '#7B6FD6 (purple stock-price line)'
+    - '#000000 (labels, text)'
+  fonts: 'Sans-serif; large bold blue stat numerals matching p3''s KEY FACTS treatment exactly; bold black lead-ins for bullet lists; small dense chart labels throughout.'
+  spacing: 'Three-column grid with thin vertical rule dividers; boxed value callouts on bar charts create a repeating ''number chip above bar'' pattern.'
+  icon_style: 'Icon-free - this slide is entirely chart- and text-driven, unlike the icon-heavy p2/p3.'
+  chart_treatment: 'Multi-line chart, vertical bar chart with boxed value labels, combo bar+line chart with a circled emphasis point, and a dual-axis volume+price line chart - four distinct chart types for peer benchmarking.'
+candidate_block_schemas:
+  - 'KEY FACTS stat-cluster block (navy label box + 6 large blue numerals + captions) - identical treatment to p3, confirming this is a reusable deck-wide block.'
+  - 'Boxed value-label chip positioned above/on a bar in a bar chart, used consistently across market-cap and P/E charts.'
+  - 'Dashed-outline emphasis highlighting one bar/series (HDFC Life) among several peer competitors, paired with a circled-value emphasis on a second chart.'
+family_hints:
+  - 'Confirms the KEY FACTS stat-cluster block first seen on p3 recurs verbatim here - strong candidate for promotion to a named reusable block schema in the design library.'
+  - 'This is the most chart-heavy, icon-free slide observed in the deck so far, contrasting with the icon-illustrated bullet style of p2/p3/p7 - may indicate a ''data-benchmark'' sub-family distinct from the ''narrative-framework'' sub-family.'
+quality_flags: []

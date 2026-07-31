@@ -1,0 +1,174 @@
+observation_id: obs.marketing-amazon-2021.p004
+source_id: src.marketing-amazon-2021
+page: 4
+slide_archetype: process
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Customer journey map showing sequential stages (Problem -> Exploration
+    -> Choice -> Compare -> Take Action -> Review) across three phases (Awareness,
+    Consideration, Conversion). Displays step sequences and input-to-output logic
+    (customer flow). Confirmed against render: a clean 4-row by 6-column matrix (row
+    labels rotated on the far left: Concerns, Thinking, Touchpoints, Opportunity)
+    sits beneath a two-tier phase/step header band; the Touchpoints row breaks from
+    plain text into a connected-node channel diagram. No overlapping-text defects
+    on this slide -- the italic subtitle shows a faint duplicate/shadow effect, which
+    is a minor stylistic drop-shadow rather than a content-obscuring artifact.'
+sections:
+- section_id: sec-title
+  section_name: Customer journey map title and audience subtitle
+  section_archetype: slide-title
+  parent_slide_archetype: process
+  relative_position: top-band
+  section_purpose: Names the mechanism being explained and the target audience it
+    describes.
+  expected_content_type: bold title + italic one-line audience descriptor
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Subtitle ('Health conscious families with young children or elderly parents (25-60)')
+    renders with a faint drop-shadow duplicate, a minor stylistic effect rather than
+    a legibility problem.
+- section_id: sec-phase-bands
+  section_name: Awareness / Consideration / Conversion phase header
+  section_archetype: phase-row
+  parent_slide_archetype: process
+  relative_position: top-band, below title
+  section_purpose: Groups the six granular steps beneath into the three broad funnel
+    phases.
+  expected_content_type: 3 wide color-coded header cells (light blue, light green,
+    light peach)
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Same 3-phase Awareness/Consideration/Conversion vocabulary and approximate color
+    coding recurs on p005 and p006.
+- section_id: sec-step-headers
+  section_name: Problem / Exploration / Choice / Compare / Take Action / Review step
+    header
+  section_archetype: phase-row
+  parent_slide_archetype: process
+  relative_position: top-band, second tier
+  section_purpose: Names the six granular steps of the journey that structure every
+    row of the matrix below.
+  expected_content_type: 6 solid-color header cells, each a single step name in bold
+    uppercase white text
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Each of the 6 columns is assigned its own accent color (grey, teal, cyan-blue,
+    blue, purple, dark-grey), consistently reused down every row of the matrix.
+- section_id: sec-concerns-row
+  section_name: Concerns row
+  section_archetype: evidence-block
+  parent_slide_archetype: process
+  relative_position: r1 of body matrix
+  section_purpose: States the customer's situational concern at each journey step.
+  expected_content_type: short descriptive sentence per column, selective bold on
+    key phrases
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Rotated row label 'CONCERNS' anchors the far-left edge of the row.
+- section_id: sec-thinking-row
+  section_name: Thinking row
+  section_archetype: quote-block
+  parent_slide_archetype: process
+  relative_position: r2 of body matrix
+  section_purpose: Voices the customer's internal questions at each journey step,
+    in first-person quoted form.
+  expected_content_type: one or more quoted questions per column, bold used on emphasized
+    fragments
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Rotated row label 'THINKING' anchors the far-left edge; all cell content is wrapped
+    in quotation marks.
+- section_id: sec-touchpoints-row
+  section_name: Touchpoints network diagram row
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: process
+  relative_position: r3 of body matrix
+  section_purpose: Maps which channels/touchpoints (search engines, social platforms,
+    KOL recommendations, Amazon, email) are active at each journey step and how they
+    connect across steps.
+  expected_content_type: pill/oval channel-name nodes grouped in dashed clusters,
+    linked by dotted connector lines across adjacent columns
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Breaks the matrix's rectangular-cell rhythm intentionally, signalling a diagram
+    rather than tabular text -- the single most visually complex zone on the slide.
+- section_id: sec-opportunity-row
+  section_name: Opportunity row
+  section_archetype: next-step-callout
+  parent_slide_archetype: process
+  relative_position: r4 of body matrix, bottom-band
+  section_purpose: Recommends the marketing action to take at each journey step (targeting
+    tactics, content formats, ad products).
+  expected_content_type: bulleted recommendation list per column, bold on key tactics/products
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Rotated row label 'OPPORTUNITY' anchors the far-left edge; content is forward/action-oriented,
+    distinguishing it from the descriptive Concerns row.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: title + italic subtitle. Below: a 3-cell phase band (Awareness/Consideration/Conversion)
+    sits atop a 6-cell step-header band (Problem/Exploration/Choice/Compare/Take Action/Review).
+    Body is a 4-row by 6-column matrix (row labels rotated on the far left: Concerns,
+    Thinking, Touchpoints, Opportunity) with alternating light-grey/white row backgrounds;
+    the Touchpoints row replaces plain text with a connected-node diagram.'
+  reading_flow: top title -> left-to-right across phase/step headers -> down through
+    each row (Concerns, then Thinking, then Touchpoints, then Opportunity), reading
+    each column top-to-bottom before moving to the next column -- an overall matrix/grid
+    reading pattern
+  density: dense
+token_readings:
+  dominant_colors:
+  - hex: '#CFE7F5'
+    name: light blue (Awareness phase band)
+  - hex: '#DCEEDA'
+    name: light green (Consideration phase band)
+  - hex: '#F7E2CB'
+    name: light peach (Conversion phase band)
+  - hex: '#00A99D'
+    name: teal (Exploration step header)
+  - hex: '#7A5EA8'
+    name: purple (Take Action step header)
+  - hex: '#4A4A4A'
+    name: dark grey (Problem/Review step headers)
+  font_tendencies: Bold white uppercase labels on colored header cells; body copy
+    in regular-weight sans throughout the matrix; bold used inline to emphasize key
+    terms within cells (e.g. 'efficiency', 'cost of filter'); the Thinking row additionally
+    uses quotation marks plus bold on emphasized fragments.
+  spacing_rhythm: Strict 6-column grid with equal column widths maintained across
+    every row; rotated row-label text on the far left acts as a consistent index;
+    the Touchpoints row uses dashed ovals rather than rectangular cells, deliberately
+    breaking the grid rhythm to read as a diagram.
+  icon_style: None beyond the pill/oval touchpoint nodes; no illustrative icon set
+    used on this slide.
+  chart_treatments: No charts -- the slide is composed entirely of a diagram row plus
+    tabular text rows.
+candidate_block_schemas:
+- 6-column journey-stage matrix with rotated left-edge row labels (Concerns/Thinking/Touchpoints/Opportunity).
+- 'Connected touchpoint-node diagram: pill-shaped channel names grouped in dashed
+  ovals with directional connector lines between adjacent steps.'
+- 'Two-tier phase header: a broad 3-phase color band stacked directly over a granular
+  6-step color band.'
+family_hints:
+- Clean strict-grid table family with no overlapping text -- contrasts with the overlap-artifact
+  family seen on p002 and p003, suggesting this slide was authored or cleaned up separately
+  from those.
+- Same Awareness/Consideration/Conversion 3-phase vocabulary and color coding reused
+  on p005's media-plan phase rail and p006's funnel stages, confirming a deck-wide
+  phase taxonomy.
+quality_flags:
+- duplicate-of:obs.test2.p004

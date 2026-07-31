@@ -1,0 +1,140 @@
+observation_id: 'obs.strategy-rb.p002'
+source_id: 'src.strategy-rb'
+page: 2
+slide_archetype: 'problem-framing'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified. Full-sentence key-message banner reframes the case problem (''growing need for focus on children & rural segment'') grounded in primary/secondary research data (survey/interview counts, percentages) rather than a root-cause driver analysis, which keeps this problem-framing rather than diagnosis; the research-methodology counts (87 respondents, 3 focus groups, 2 store visits, 12 depth interviews) justify the retained secondary_archetype.'
+  secondary_archetype: 'research-methodology'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Research-driven problem statement banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States the slide''s single takeaway: research shows a need to focus on children and rural segments plus specific features.'
+    expected_content_type: 'full claim sentence, bold, on solid accent-color band'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Green fill with bold yellow serif text — high contrast so this reads before any other zone.'
+  - section_id: 'sec-radial-framework'
+    section_name: 'Four-lobe problem/context radial diagram'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'left-half'
+    section_purpose: 'Lays out four framing topics (problem statement, focus areas, share/profitability challenge, need of proposition) as a labeled geometric structure around a central hub.'
+    expected_content_type: '4 filled circular lobes with white text, connected by teardrop/petal shapes to a central hub, each with an orange external label'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Rejected blk.flywheel-diagram.001: visually a radial cluster around a center like the flywheel block, but the 4 lobes read as independent topic categories (problem/focus/challenge/need), not a self-reinforcing cycle, and the connectors are solid teardrop petals rather than curved directional arrow arcs — no rotation/sequence is implied. Recorded instead as a new candidate_block_schema.'
+  - section_id: 'sec-research-sample-stats'
+    section_name: 'Primary research sample counts'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'r1c2 (upper-right third)'
+    section_purpose: 'Establishes research credibility via sample-size counts before presenting findings.'
+    expected_content_type: '4 bold numerals (87/3/2/12) each with a short label, under a dashed-outline header chip + icon'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Header chip (''Primary Research Sample'') is a dashed-outline box with orange text, not a solid fill — rejected as a blk.section-header-chip.001 match, which requires solid-fill chips; recorded as a distinct dashed-header treatment.'
+  - section_id: 'sec-primary-research-data'
+    section_name: 'Primary research findings'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'r2c2 (center-right)'
+    section_purpose: 'Backs the claim with three sourced percentage findings from primary research.'
+    expected_content_type: '3 bold percentage figures each paired with a 1-2 line supporting sentence'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Same dashed-outline header-chip treatment as sec-research-sample-stats; grouped by a horizontal dashed green rule above and below.'
+  - section_id: 'sec-secondary-research-data'
+    section_name: 'Secondary research findings'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'r3c2 (lower-center-right)'
+    section_purpose: 'Backs the claim with secondary-sourced market penetration figures (rural vs urban, education, herbal preference).'
+    expected_content_type: 'bulleted percentage stats + 2 supporting percentage callouts, icon-headed'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Icon (desktop/monitor line-art) marks this as secondary/desk research, distinguishing it visually from the people-icon primary-research header above.'
+  - section_id: 'sec-insights-segments'
+    section_name: 'Insights from research — segments and features to focus'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-right'
+    section_purpose: 'Synthesizes the research into the slide''s actionable conclusion: which segments and features to prioritize.'
+    expected_content_type: '2 solid navy header chips (''Segments to Focus'', ''Features to Focus'') each arrow-linked to 2 dashed-outline green-text result cards'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001', 'blk.insight-card.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Navy chips (solid fill, white bold text) match blk.section-header-chip.001; the 4 dashed-outline green-text result boxes match the dashed-border variant of blk.insight-card.001.'
+      - 'Orange solid-fill ''Insights from Research'' label above this cluster also matches blk.section-header-chip.001 (solid fill + white bold text), unlike the dashed research-tier headers above it.'
+  - section_id: 'sec-deck-footer-band'
+    section_name: 'Team/institution/competition footer strip'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Persistent deck chrome identifying the team, institution, and competition on every content slide.'
+    expected_content_type: '''TEAM LUCKNOW NAWABS'' text + ''IIM Lucknow'' navy box (left) + ''GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose'' text lockup (right)'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same wording/position expected on every content slide in this deck — deck chrome, not slide-specific content; watch subsequent pages to confirm verbatim repetition (candidate recurring-footer block, not yet in the library).'
+  - section_id: 'sec-logo-strip-header'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'problem-framing'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent sponsor branding (Reckitt).'
+    expected_content_type: 'single sponsor wordmark/logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Identical position/scale to p001''s logo — deck chrome.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: key-message banner (green/yellow) + Reckitt logo top-right corner | left-half: 4-lobe radial framework diagram | right-half: 3 stacked research-data tiers (sample stats / primary data / secondary data) then insights-from-research synthesis | bottom-strip: team/institution/competition footer'
+  reading_flow: 'Top banner claim, then left down through the radial diagram (problem statement circle first), then right column top-to-bottom through the three research tiers, ending at the insights synthesis bottom-right, with the footer band read last.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#2CA050', name: 'bright green (banner fill, diagram lobes, footer band)' }
+    - { hex: '#FFF200', name: 'bright yellow (banner headline text, diagram accent dots)' }
+    - { hex: '#F07F1B', name: 'orange (dashed-header text, insights chip fill)' }
+    - { hex: '#1F3A5F', name: 'navy (body text, stat numerals, segment chips)' }
+    - { hex: '#3D6FB4', name: 'mid-blue (diagram petal connectors)' }
+  font_tendencies: 'Serif throughout (headline, stats, body) — consistent with p001''s serif banners; bold used for numerals and headline, regular weight for supporting sentences. Strong weight contrast between bold numerals/headline and thin body prose.'
+  spacing_rhythm: 'Right column organized into 3 tiers separated by horizontal dashed green rules; a vertical dashed green rule separates the diagram column from the stats column — dashed rules are the slide''s primary structural device.'
+  icon_style: 'Small monochrome line-art icons (people/meeting, desktop monitor, magnifying-glass-with-bars) headed each research tier — flat black outline, no fill, distinct from p001''s pink icon set.'
+  chart_treatments: 'No charts — all figures presented as bold numerals + caption text, not plotted.'
+candidate_block_schemas:
+  - '4-lobe radial petal diagram: central hub with 4 teardrop/petal connectors in blue leading to filled circular lobes (green) containing white text, external orange labels, small yellow accent dots at petal tips — visually a flower/radial layout distinct from the directional flywheel block (no arrows/rotation implied).'
+  - 'Dashed-outline, unfilled header box with colored text (orange) as a lighter-weight alternative to the solid-fill section-header-chip — used for sub-tier labels (''Primary Research Sample'', ''Secondary Research Data'') vs. the solid-fill chip reserved for the concluding ''Insights from Research'' label.'
+  - 'Recurring footer band (team name + institution box + competition name/tagline) appearing identically positioned to p001''s bookend banners, suggesting deck-wide chrome — worth checking across all content pages for verbatim repetition.'
+family_hints:
+  - 'Green/yellow/orange/navy palette carries over from p001''s magenta/gold, suggesting this deck uses a broader multi-hue accent system rather than a single brand accent.'
+  - 'Dashed-rule structuring (both as dividers and as header-box outlines) is a distinctive family trait worth tracking against other decks'' solid-line or borderless structuring.'
+  - 'Serif-first typography (headline AND body, not just banners) is a stronger signal than p001 alone suggested — likely a deck-wide type choice, not a title-only display font.'
+quality_flags: []

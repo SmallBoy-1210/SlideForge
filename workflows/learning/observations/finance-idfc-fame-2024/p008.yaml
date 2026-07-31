@@ -1,0 +1,93 @@
+observation_id: obs.finance-idfc-fame-2024.p008
+source_id: src.finance-idfc-fame-2024
+page: 8
+slide_archetype: solution-overview
+classification:
+  confidence: 0.76
+  classified_by: haiku-pass1
+  rationale: 'Presents three big ideas (Big Ideas 4/5/6) on traffic management, subscription charging, and weighbridge integration. Multiple service additions shown with process flows and benefits. Primary is solution introduction.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Page header logo row'
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: 'Identify this as the combined Big Ideas 4/5/6 page: traffic, EV charging, weighbridge'
+    expected_content_type: 'FASTag logo (left) + italic bold maroon title ''BIG IDEA 4/5/6: TRAFFIC MANAGEMENT SYSTEM'' (center) + FAME logo (right), underscored by a thin gold rule'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-idea4-flow
+    section_name: 'Big Idea 4: traffic management via FASTag tracking'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column (upper)'
+    section_purpose: 'Explain how tracked FASTag movement can be used to detect and pre-empt traffic congestion'
+    expected_content_type: '''THE BIG IDEA 4'' maroon banner + intro sentence + ''How The System will Operate'' sub-header + horizontal 4-node icon flow (tower/car -> road junction -> control-room operator -> dashed ''Suitable Action'' example box), connected by red arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-idea5-flow
+    section_name: 'Big Idea 5: subscription-based EV charging access'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'left-column (lower)'
+    section_purpose: 'Explain how an EV owner links a FASTag account to a charging-station subscription and pays automatically'
+    expected_content_type: '''THE BIG IDEA 5'' maroon banner + intro sentence + ''How The System will Operate'' sub-header + horizontal 4-node icon flow (app enrollment -> charging station -> EV charging session -> automatic payment), with a caption under each icon'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-idea6-flow
+    section_name: 'Big Idea 6: NH weighbridge integration for automatic challans'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: 'right-column (full height)'
+    section_purpose: 'Explain the automated overload-detection, fining, and payment-deduction pipeline for commercial vehicles'
+    expected_content_type: '''THE BIG IDEA 6'' maroon banner (3-line title) + 2 bullet intro points + ''How The System will Operate'' sub-header + vertical 4-stage flow of tinted rounded cards (lavender weighbridge illustration -> green truck/violation icon -> blue challan-document icon -> pink phone/payment-confirmation icon), connected by red down-arrows'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-footer
+    section_name: 'Team/institution footer'
+    section_archetype: team-attribution
+    parent_slide_archetype: solution-overview
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck branding footer'
+    expected_content_type: 'maroon bar with team name (left) and institution (right)'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: |
+    top-band: FASTag logo + italic title + FAME logo
+    left-column (upper): Big Idea 4 - traffic management banner + intro + horizontal icon flow ending in a dashed example callout
+    left-column (lower): Big Idea 5 - EV charging subscription banner + intro + horizontal icon flow
+    right-column (full height): Big Idea 6 - weighbridge/challan banner + bullet intro + vertical 4-stage tinted-card flow
+    footer: team name / institution bar
+  reading_flow: 'title -> left column top-to-bottom (Idea 4 then Idea 5) in parallel with right column top-to-bottom (Idea 6) -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#8C1D2B', name: 'deep maroon', usage: 'banner backgrounds for all three idea headers' }
+    - { hex: '#E9D7F5', name: 'lavender', usage: 'Idea 6 stage-1 card background' }
+    - { hex: '#D9F2D9', name: 'pale green', usage: 'Idea 6 stage-2 card background (violation flag)' }
+    - { hex: '#D6EAF8', name: 'pale blue', usage: 'Idea 6 stage-3 card background (challan generation)' }
+    - { hex: '#FBD9E3', name: 'pale pink', usage: 'Idea 6 stage-4 card background (payment/fine deduction)' }
+    - { hex: '#C0392B', name: 'red', usage: 'connecting arrows across all three flows' }
+  typography:
+    family: 'sans-serif throughout, italic maroon for the page title'
+    weight_contrast: 'bold white caps on maroon banners; bold black intro sentences/bullets; plain regular-weight captions under flow icons'
+    notes: 'Idea 6''s stage text is bold throughout for emphasis, matching the hub-explainer bold-text convention seen on p005'
+  spacing_rhythm: 'page split into a left column (two stacked idea blocks) and a right column (one taller idea block), each internally organized as banner + intro + sub-header + icon-flow'
+  icon_style: 'flat multicolor icons throughout (radio tower, car, road junction, person-at-desk, dashed callout; phone app, EV charging station, plug-in car, mobile payment; weighbridge illustration, truck-with-X, challan document, phone-with-checkmark) -- consistent with the deck-wide flat icon vocabulary'
+  chart_treatments: 'none -- all three panels are icon-based process flows rather than charts'
+candidate_block_schemas:
+  - 'horizontal 4-node icon flow connected by red arrows, terminating in a dashed callout/example box (Idea 4 pattern)'
+  - 'horizontal 4-node icon flow with plain captions under each icon, no callout box (Idea 5 pattern)'
+  - 'vertical 4-stage tinted-card flow (lavender/green/blue/pink backgrounds) connected by red down-arrows, each pairing an icon illustration with a bold explanatory sentence (Idea 6 pattern)'
+family_hints:
+  - 'the lavender/green/blue/pink tinted-card palette on Idea 6 reuses the same colors seen in p005''s hub-explainer box and p008''s own sibling panels, reinforcing a shared "tinted explainer card" component across the deck'
+  - 'three parallel Big-Idea flows compressed onto one page (4, 5, 6) show this deck condenses multiple solution features per slide once ideas become simpler, unlike the single-idea-per-page treatment of p006/p007'
+  - 'red directional arrows are the consistent connector motif across every process/flow diagram observed so far (p005-p008)'
+quality_flags: []

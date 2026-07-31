@@ -1,0 +1,145 @@
+observation_id: obs.marketing-itc-interrobang-2024.p008
+source_id: src.marketing-itc-interrobang-2024
+page: 8
+slide_archetype: diagnosis
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Render-verified: QR-code concept-card field experiment in a Lucknow market (Hanuman Mandir, Hasanganj) with photographic evidence, a 3-step process, motive/interaction notes, an insight/conclusion pair, and a funnel-shaped key-findings stat sequence (60->35->20->5). Matches diagnosis (analyzing what happened and why, to justify an incentivize-shopkeepers recommendation). Pass-1 archetype/confidence confirmed; coarse_sections replaced with full extraction, which separates the mockup, annotated field photos, process steps, and stat findings that pass-1 had partly merged.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show current position in the deck (Concept Testing - 2 active).'
+    expected_content_type: '10-tab chevron strip, "Concept Testing - 2" tab in solid dark-maroon fill'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-key-message
+    section_name: 'Experiment purpose claim banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below nav, full-width)'
+    section_purpose: 'State what the QR experiment tested and the resulting incentive insight.'
+    expected_content_type: 'full sentence on yellow band summarizing the experiment location, purpose, and shopkeeper-incentive insight'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-section-title
+    section_name: 'Concept Testing - Idea 2 label'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (full-width, below banner)'
+    section_purpose: 'Label this slide as the second concept-testing writeup within the section.'
+    expected_content_type: 'full-width dark gradient bar, bold white centered text "CONCEPT TESTING – IDEA 2"'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain topic label, not a claim sentence — correctly slide-title rather than key-message-banner, per the deck''s recurring pattern of a full-sentence yellow banner followed by a short-label sub-title bar.'
+  - section_id: sec-concept-card-mockup
+    section_name: 'Mangaldeep concept card / app mockup'
+    section_archetype: product-mockup
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column (full-height)'
+    section_purpose: 'Show the actual concept-card artwork and app screen used in the field test.'
+    expected_content_type: 'illustrated deity artwork header + phone-frame app screenshot + QR code with "Scan me" label + caption text + Mangaldeep logo lockup, all on an orange textured panel'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Genuine device-frame app screenshot with a QR code — correctly product-mockup, distinct from the illustrated persona avatars and photographic personas elsewhere in the deck.'
+  - section_id: sec-field-photos
+    section_name: 'Annotated field-placement photos'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (upper)'
+    section_purpose: 'Prove the concept card was physically placed and used, with callouts identifying the key elements, plus location and timing context.'
+    expected_content_type: '2 shop-counter photos with 2 dashed callout boxes ("Placement of the Concept Card", "Payment Scanning QR code") connected by orange pointer-arrow lines, captions beneath, a location pin link, and a dark banner giving the experiment dates'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The dashed-callout + pointer-arrow overlay on the photos is a textbook annotation-layer treatment layered onto this evidence-block; kept as one section per the taxonomy rule that decorative/annotating elements attach to their nearest section rather than becoming independent zones.'
+  - section_id: sec-motive-interaction
+    section_name: 'Motive and shopkeeper interaction notes'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (lower-upper, 2-col)'
+    section_purpose: 'Explain why the experiment was run and how shopkeeper buy-in was secured.'
+    expected_content_type: '2 side-by-side dashed boxes: "Motive" paragraph + "Initial Interaction with the Shopkeeper" paragraph'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-process-steps
+    section_name: 'Experiment process steps'
+    section_archetype: implementation-step
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (lower-mid, 3-col row)'
+    section_purpose: 'Lay out the 3 sequential actions taken to run and observe the experiment.'
+    expected_content_type: '3 solid dark-maroon boxes connected by black arrows: "Placed the concept card...", "Observed the reactions...", "Gathered insights..."'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Sequential solid-arrow connector row without numerals — a simpler variant than the numbered icon-label-list steps seen elsewhere in the deck (e.g. p002''s objective/subjects/hypothesis/tests).'
+  - section_id: sec-insight-conclusion
+    section_name: 'Insight and conclusion'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'center (bottom, 2-col)'
+    section_purpose: 'State the measured conversion rate and the actionable conclusion for shopkeeper incentives.'
+    expected_content_type: '2 side-by-side dashed boxes with underlined bold labels: "Insight" (25% conversion) + "Conclusion" (incentivize shopkeepers to explain features)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-key-findings
+    section_name: 'Key findings funnel stats'
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column (full-height)'
+    section_purpose: 'Quantify the drop-off from foot traffic to app download as the experiment''s core evidence.'
+    expected_content_type: 'chip header "Key Findings" + 4 donut-ring badges (60, 35, 20, 5), each progressively less-filled, each paired with a dashed-border caption explaining the funnel stage'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+      - blk.stat-ring-badge.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Ring-fill proportion visually encodes the value (60 near-full ring down to 5 a thin sliver) — matches blk.stat-ring-badge.001''s "donut with center total callout" variant exactly, and functions as an implicit conversion funnel without using the tapering-trapezoid funnel-diagram construction.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | banner: yellow key-message sentence | sub-title bar: "Concept Testing – Idea 2" | left-column: concept-card/app mockup panel | center (upper): annotated field photos + location/date | center (lower): motive/interaction boxes, 3-step process row, insight/conclusion boxes | right-column: key-findings donut-stat stack'
+  reading_flow: 'nav -> yellow banner -> sub-title bar -> left mockup panel (read independently) in parallel with center column top-to-bottom (photos -> motive/interaction -> process steps -> insight/conclusion) -> right column donut stats read top-to-bottom alongside'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792B', name: 'bright orange (concept-card panel background)' }
+    - { hex: '#7A1F12', name: 'dark maroon (chip headers, donut-ring fills, process-step boxes)' }
+    - { hex: '#F2C230', name: 'yellow (key-message banner)' }
+    - { hex: '#D9A6A6', name: 'muted mauve/pink (unfilled donut-ring remainder)' }
+  fonts:
+    - 'bold sans-serif all-caps for chip/sub-title headers and field labels (MOTIVE, INSIGHT, CONCLUSION)'
+    - 'regular sans-serif body paragraphs; bold numerals inside donut rings'
+  spacing_rhythm: 'left mockup panel is a self-contained textured block; center column is tightly stacked dashed-box evidence; right column donut stats evenly spaced vertically'
+  icon_style: 'illustrated deity line-art (Krishna, Shiva, Devi) on the mockup panel; a single location-pin icon; no other iconography'
+  chart_treatments: 'donut/ring badges used as an implicit funnel (60->35->20->5) rather than a true funnel-diagram or bar/line chart'
+candidate_block_schemas: []
+family_hints:
+  - 'Second corpus occurrence of blk.stat-ring-badge.001''s donut variant (after p003''s ~3% oval), now used as a 4-step implicit funnel — strengthens that block''s evidence base.'
+  - 'Dashed-border evidence/insight boxes and solid chip headers remain the deck-wide grammar; a plain solid-arrow 3-step process row is a simpler sibling of the icon-label-list step pattern used elsewhere.'
+quality_flags:
+  - very-dense

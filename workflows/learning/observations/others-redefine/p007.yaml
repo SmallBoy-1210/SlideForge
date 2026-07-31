@@ -1,0 +1,83 @@
+observation_id: obs.others-redefine.p007
+source_id: src.others-redefine
+page: 7
+slide_archetype: process
+classification:
+  confidence: 0.65
+  classified_by: sonnet-pass2
+  secondary_archetype: implementation
+  rationale: 'Disagrees with pass-1''s primary=implementation/secondary=process at 0.75. Verified against render: there is no phase/timeline/owner structure typical of implementation (contrast with p008, the deck''s actual roadmap slide) -- instead the canvas is dominated by one large node-and-arrow network (manufacturing data gathering -> AI/ML analysis -> data warehouse -> supplier/consultancy outcomes) that explains HOW data flows and feeds downstream outcomes, which is closer to process. A secondary implementation flavor persists because some right-side callouts (''Attract More Business Partner Firms'' -> ''Establish as Industry Standard'') describe strategic next-steps rather than pure mechanism. This is a genuine 50/50-leaning hybrid: flagging for orchestrator review per the confidence rubric (Sonnet <0.70 + true hybrid).'
+  escalation_reason: 'True hybrid between process and implementation with no clean majority signal; also the densest, least-connected diagram in either sampled deck (quality_flags: sections-uncertain carried from pass-1). Recommend orchestrator review of both the archetype call and the section boundaries before this record feeds synthesis.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Section progress strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck position'
+    expected_content_type: 'row of 9 chevron tabs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Identical strip to p002-p006, though this instance has a visible typo (''Ingtegration'' for ''Integration'') in the S.C. Integration tab -- a source-deck error, not a render artifact.']
+  - section_id: sec-title
+    section_name: 'End-to-End Value Chain Integration and Collaboration'
+    section_archetype: slide-title
+    parent_slide_archetype: process
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'Label the slide''s topic as a plain phrase'
+    expected_content_type: 'short plain-text heading, no color highlight'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Unlike p003-p006, this title has no red key-phrase highlight and is a noun phrase rather than a claim sentence -- correctly typed slide-title, not key-message-banner (pass-1 got this one right).']
+  - section_id: sec-main-diagram
+    section_name: 'Manufacturing-to-analytics integration network'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: process
+    relative_position: 'left-two-thirds'
+    section_purpose: 'Show how manufacturing data gathering feeds a central AI/ML analysis hub that in turn drives internal efficiency and external data-warehouse outcomes'
+    expected_content_type: 'dense node-and-arrow network diagram spanning ~15 labelled boxes with a bordered ''Manufacturing Data Gathering Process'' sub-diagram at top-left'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Lowest-confidence section boundary in this record: individual node clusters (Manufacturing Data Gathering Process box; central ''Analysis (AI+ML)'' hub with Decision Making/Fine Tune/Result/Configuration/Deviation loop; Data Warehouse cluster with IoT/SaaS/PaaS labels) are visually distinguishable but not cleanly separated by rules/borders the way other slides in this deck are -- treat internal sub-groupings as approximate.']
+  - section_id: sec-side-callouts
+    section_name: 'Supplier and consultancy outcome callouts'
+    section_archetype: insight-card
+    parent_slide_archetype: process
+    relative_position: 'right-third'
+    section_purpose: 'Name specific downstream outcomes/targets the integration network is meant to produce'
+    expected_content_type: '3 free-floating rounded-rect callout boxes, 2 with bullet lists and 1 forming a small 3-box vertical flow'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: ['3 boxes: dark-blue ''Data Collection and Integration at Supplier Level'' (3 bullets), green ''Custom Supplier Targets'' (2 bullets), and a grey 3-box vertical mini-flow (Consultancy and Services Business -> Revenue Mix Change -> Consultancy) -- these read as annotations on the main diagram''s outcomes rather than a strictly independent section, but are large/distinct enough to warrant their own entry.']
+  - section_id: sec-esg-perf-chart
+    section_name: 'ESG performance vs. digitization effort'
+    section_archetype: chart-zone
+    parent_slide_archetype: process
+    relative_position: 'bottom-left'
+    section_purpose: 'Illustrate the expected long-run payoff curve of the integration effort from 2024 to 2040'
+    expected_content_type: 'small unlabelled-axis S-curve line chart with 2 annotated points'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['No numeric axis ticks -- axes are conceptual (''ESG Performance'' vs ''Time & Digitization Efforts''), with only 2 labelled points (XY Corp in 2024, XY Corp in 2040) on the curve; this is a schematic/conceptual chart rather than a data-accurate plot.']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'nav strip; plain title; body dominated by a dense left-two-thirds network diagram with a right-third column of 3 free-floating outcome callouts; a small schematic line chart sits bottom-left, partly below the main diagram'
+  reading_flow: 'unclear/non-linear -- nav and title read normally, but the main diagram has multiple entry points (top-left manufacturing box, central AI+ML hub) and the right-side callouts are not clearly sequenced relative to the diagram or each other; this is the hardest slide in either sampled deck to assign a confident reading order'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1B4B66 (nav strip)', '#CFE0D5 (pale-green process-step fill)', '#F4B183 (orange/peach outcome-node fill)', '#1B3A66 (dark-blue callout fill)', '#8BC34A (green callout fill)', '#CC0000 (red connector arrows throughout the diagram)']
+  fonts: 'sans-serif; plain-weight title (no highlight), bold black node labels on colored fills, bold white text on the black ''Analysis (AI+ML)'' and ''Platform as a Service'' nodes'
+  spacing_rhythm: 'irregular -- node boxes are unevenly sized and spaced compared to the tightly gridded layouts on p002-p006, consistent with this being a free-form diagram rather than a templated panel layout'
+  icon_style: 'no icons on this page -- purely text-in-shape nodes connected by red arrows'
+  chart_treatment: 'one small schematic (non-data-accurate) S-curve line chart with only 2 labelled points, no axis scale'
+candidate_block_schemas:
+  - 'free-floating rounded-rect outcome callout with bullet list, color-coded by owner (supplier=blue, targets=green, consultancy=grey)'
+  - 'dense multi-node network diagram with a bordered sub-process box embedded in one corner'
+family_hints:
+  - 'red arrow connectors, contrasting with the black arrows used in the value-chain diagram on p002 -- may indicate this diagram was authored/pasted from a different source template within the same deck'
+quality_flags: ['sections-uncertain', 'low-confidence-classification']

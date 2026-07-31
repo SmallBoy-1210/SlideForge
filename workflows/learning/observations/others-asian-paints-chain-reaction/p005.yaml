@@ -1,0 +1,88 @@
+observation_id: 'obs.others-asian-paints-chain-reaction.p005'
+source_id: 'src.others-asian-paints-chain-reaction'
+page: 5
+slide_archetype: 'process'
+classification:
+  confidence: 0.83
+  classified_by: 'haiku-pass1'
+  rationale: 'Explains the Stock Balance Run (SBR) mechanism/flow, not a plan. Describes a 4-step process for identifying and managing non-selling stock. Shows a process flow with sequential connectors and illustrative graphics. Confirmed against render; matches process archetype.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band (left-aligned)'
+    section_purpose: 'Names the mechanism being explained: the Stock Balance Run at depot/distributor level.'
+    expected_content_type: 'short all-caps title phrase'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-right corner'
+    section_purpose: 'Displays the sponsoring brand and competition identity.'
+    expected_content_type: 'two-part logo lockup'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-sbr-intro'
+    section_name: 'SBR Definition and Outlier Analysis Intro'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band (below title, full-width)'
+    section_purpose: 'States the definition and goal of the Stock Balance Run process and introduces Outlier Analysis as an alternate detection method.'
+    expected_content_type: 'one bold lead sentence plus a follow-on explanatory paragraph'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'First sentence rendered bold for emphasis, functioning as an implicit key message even though it is not on an accent-color banner.'
+  - section_id: 'sec-sbr-steps'
+    section_name: 'SBR Step Sequence'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'process'
+    relative_position: 'center (4-across chevron band)'
+    section_purpose: 'Walks through the 4 sequential actions of the SBR process: identify outliers, apply the SBR-ineligible threshold, return eligible stock to depot, and rebill.'
+    expected_content_type: '4 chevron labels (STEP 1-4) each paired with a short description'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same green-chevron/dashed-connector visual block reused from p004; pass-1 labeled this phase-row, corrected to implementation-step to match the process archetype''s step-mechanism framing (phase-row is reserved for multi-phase strategic sequencing, not a single how-to mechanism).'
+  - section_id: 'sec-people-illustration'
+    section_name: 'Decorative People Illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-left'
+    section_purpose: 'Decorative collage of small human figures performing varied retail/warehouse tasks; reinforces the people-and-operations tone of the SBR process without conveying specific data.'
+    expected_content_type: 'stock illustration collage, no captions'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 labeled this annotation-layer; there are no pointer lines/callouts tied to another element, it is a standalone decorative illustration, corrected to hero-visual.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title (left) plus logo (right) | upper-mid: 2-paragraph intro text, full width | center: 4-step chevron band | bottom-left: decorative people-illustration collage; bottom-right is empty whitespace'
+  reading_flow: 'title, then intro paragraphs, then left-to-right through STEP 1-4, then the decorative illustration at bottom (low reading demand)'
+  density: 'moderate (more whitespace than most pages in this deck)'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 background gradient'
+    - 'black text with first sentence bold'
+    - 'green chevrons'
+    - 'light multicolor stock-illustration palette'
+  fonts: 'bold intro sentence versus regular second paragraph, otherwise consistent with the deck sans-serif system'
+  spacing: 'generous vertical whitespace below the step band and to the right of the illustration, sparser than surrounding pages'
+  icon_style: 'chevron band has no icons; bottom illustration is a licensed flat-vector people/activity collage, stylistically distinct from the deck''s other flaticon-style icons'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - '4-step green chevron sequence band with dashed connectors (identical block reused p004)'
+  - 'bold-lead-sentence plus explanatory-paragraph intro pair beneath the title'
+family_hints:
+  - 'reused chevron-step block confirms a deck-wide fixed component for sequential process/implementation slides'
+  - 'this page is the sparsest/most whitespace-heavy of the batch, suggesting varying design care/density across authors'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

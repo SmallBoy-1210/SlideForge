@@ -1,0 +1,71 @@
+observation_id: obs.strategy-avalon-suntzu.p018
+source_id: src.strategy-avalon-suntzu
+page: 18
+slide_archetype: appendix
+classification:
+  confidence: 0.9
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render. Dense backup detail per the appendix boundary rule: a full-height, color-grouped cost-breakdown table (8 initiative categories x 5 years), two smaller revenue/cost/margin summary tables, and a profit-margin area chart, all under an explicit "APPENDIX A" title with reduced design polish (plain gridlines, no icons). Confirms pass-1''s classification; raised confidence slightly since the boundary rule for appendix vs. section-divider (dense backup material vs. bare divider card) is unambiguous here - this page is the former.'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix A title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Label the slide as backup financial detail and orient the reader to the currency/unit convention.'
+    expected_content_type: 'bold white title on full-width red gradient banner, "APPENDIX A: FINANCIAL PROJECTIONS AT A GLANCE", small "all prices are in INR Crore" note beneath, Avalon Consulting logo at top-right'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-cost-breakdown-table
+    section_name: 'Initiative cost breakdown table'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'left-column, full height'
+    section_purpose: 'Provide the detailed, line-item cost workings (by sub-activity and % weight) behind the 8 initiative categories introduced in the Year 1-5 roadmap (p016), across 2024-2028.'
+    expected_content_type: 'dense multi-row table, 8 pastel-colored row-groups (one per initiative category), each with 2-4 sub-line percentages and 5 year-columns of figures, totals row at bottom'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Row-group pastel fills likely correspond one-to-one with the 8 colored initiative header chips on p016 (2+3+2+1 initiatives across its 4 year-columns) - a probable cross-slide color-coding convention, not confirmed by identical hex values.'
+  - section_id: sec-financial-summary-tables
+    section_name: 'Revenue, cost and margin summary tables'
+    section_archetype: evidence-block
+    parent_slide_archetype: appendix
+    relative_position: 'right-column, upper half'
+    section_purpose: 'Roll the detailed cost workings up into a per-year revenue/cost/profit-margin summary.'
+    expected_content_type: 'two stacked tables: (1) Year x Revenue/Manufacturing/Pricing/Supply Chain/R&D/Expansion costs; (2) Marketing/Partnerships/Tech Investment/Total Costs/Profit Margin %, red header rows'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-profit-chart
+    section_name: 'Profit projection chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'right-column, lower half'
+    section_purpose: 'Visualize the profit-margin trend (20% to 40%) implied by the summary tables above it.'
+    expected_content_type: 'solid red-filled area chart, "Profit Projection" title, y-axis 0-45%, x-axis 2024-2028'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: full-width red gradient title banner with logo at right. Left column (full height below banner): dense color-grouped cost-breakdown table. Right column: two stacked summary tables (upper) and a red area "Profit Projection" chart (lower).'
+  reading_flow: 'Title, then left table top-to-bottom by category group, in parallel with right column top-to-bottom (summary tables, then chart).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red gradient title banner, table header rows, area-chart fill)'
+    - 'pastel red, pink, green, lavender, light blue, peach, blue, grey (8 row-group fills in the left table, one per initiative category)'
+    - '#FFFFFF / #111111 (white table backgrounds, black data text)'
+  font_tendencies: 'Bold white sans-serif on the title banner and table header rows; bold black sans-serif for row-group category labels; regular black sans-serif for numeric data cells - a plain, spreadsheet-native register with none of the deck''s decorative chevrons/icons.'
+  spacing_rhythm: 'Uniform table-grid spacing throughout; row-group color bands substitute for row spacing as the primary grouping device; totals row bolded and full-width at the table foot.'
+  icon_style: 'None - purely tabular and chart content, consistent with reduced design care in appendix material.'
+  chart_treatments: 'Single solid-fill area chart (no gridback pattern, no data labels) - simpler treatment than the body-deck''s annotated stacked-bar/funnel charts (e.g. p9), reinforcing the appendix''s lower design investment.'
+candidate_block_schemas:
+  - 'Category-color-grouped budget table (8 pastel row-groups, 2-4 sub-rows each, %-weighted, 5 year-columns) - distinct from blk.colored-cell-gantt.001 (which shades by time-phase, not by content category); no existing block matches this "categorical row-group" table convention.'
+family_hints:
+  - 'Row-group pastel palette plausibly mirrors the 8 initiative colors from p016''s Year 1-5 roadmap - appendix content is built to trace back to specific body-deck claims, a deck-wide backup convention worth checking across p019/p020 too.'
+  - 'Appendix register drops all icons/chevrons/dashed-borders seen in body content, using plain tables and a single solid-fill chart instead - consistent, deliberate register shift rather than inconsistency.'
+quality_flags: []

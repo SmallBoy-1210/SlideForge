@@ -1,0 +1,83 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p008
+source_id: src.finance-exchequer-iima-netmeds
+page: 8
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.75
+  reasoning: Title 'MACRO ANALYSIS – PESTLE', PESTLE framework with four columns (Political/Legal,
+    Economy, Social/Demographic, Technological/Environmental), each containing factor
+    boxes. Structured environmental analysis — fits diagnosis archetype with framework-diagram-zone.
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows which deck section this slide belongs to via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' remains the active label.'
+- section_id: sec-key-message
+  section_name: 'Section title banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Labels the slide subject: PESTLE macro analysis.'
+  expected_content_type: 'full-width banner headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-pestle-framework
+  section_name: 'PESTLE four-column framework'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: center-full
+  section_purpose: 'Structures the macro-environment analysis into 4 canonical PESTLE dimensions, each with 3-4 named factors.'
+  expected_content_type: '4 labeled columns, each holding 3-4 short colored factor tags'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Each of the 4 dimensions gets its own accent color for its factor tags, all sitting inside a shared light-grey column card.'
+  - 'Column order fixed: Political/Legal, Economy, Social/Demographic, Technological/Environmental.'
+- section_id: sec-annex-tag
+  section_name: 'Appendix pointer'
+  section_archetype: annex-reference-tag
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-right
+  section_purpose: 'Points the reader to a deeper backup analysis held in the deck''s Appendix section.'
+  expected_content_type: 'small italic hyperlink phrase'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Reclassified from source-footnote-strip (pass-1) to annex-reference-tag: the link points inward to the deck''s own Appendix section rather than to an external citation, matching the taxonomy''s distinguishing rule for this archetype.'
+  - 'Italic green hyperlink text reading "Detailed analysis in Appendix", bottom-right corner.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip plus banner; body: 4 vertical framework columns (Political/Legal, Economy, Social/Demographic, Technological/Environmental), each a grey card holding 3-4 colored pill/tag boxes; bottom-right: small italic hyperlink note'
+  reading_flow: 'banner, then left-to-right across the 4 columns, top-to-bottom within each column, ending at the bottom-right appendix pointer'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - 'steel-blue #6E93B5 (political/legal tags)'
+  - 'sea-green/teal #3AAFA0 (economy tags)'
+  - 'sky-blue #2196C4 (social/demographic tags)'
+  - 'navy #1B2A4A (technological/environmental tags)'
+  - 'light-grey #E4E7EA (column card fill)'
+  fonts: 'sans-serif; bold column headers in black; white text on colored pill tags; italic green hyperlink text for the appendix pointer'
+  spacing_rhythm: 'even 4-column grid, generous vertical gaps between stacked tags within a column'
+  icon_style: 'none — color-coding substitutes for icons here'
+  chart_treatments: 'none (framework grid, not a chart)'
+candidate_block_schemas:
+- 'framework-column-card: light-grey rounded card with a bold header and 3-4 stacked colored pill/tag boxes, one card per PESTLE dimension'
+family_hints:
+- 'color-coded 4-column framework grid (each dimension carries a distinct accent color rather than one shared color)'
+- 'annex-reference-tag pattern: small italic hyperlink bottom-right pointing to backup material elsewhere in the deck'
+- 'breadcrumb-chevron-navigation strip (shared with p004 and onward)'
+quality_flags: []

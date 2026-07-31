@@ -1,0 +1,55 @@
+observation_id: obs.strategy-tatasteel.p010
+source_id: src.strategy-tatasteel
+page: 10
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  secondary_archetype: comparison
+  rationale: 'Verified against render, confirming pass-1: ''ANNEXURES'' backup placement (appendix primary) with a full criterion x segment comparison matrix (''Target Market Segments'': Justification/Example Players/WAAM Value Proposition/Adoption Readiness/Engagement Strategy/Sustainability Impact rows across 4 customer-segment columns) substantial enough to warrant the comparison secondary. No changes from pass-1.'
+sections:
+  - section_id: sec-title
+    section_name: 'ANNEXURES title + subtitle'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Mark this page as backup material and name its content (target market segmentation).'
+    expected_content_type: 'all-caps title bar + centered subtitle line'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same recurring top-edge title-clipping defect as p008/p009.'
+  - section_id: sec-segment-table
+    section_name: 'Target Market Segments matrix'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: appendix
+    relative_position: 'center (full-width table)'
+    section_purpose: 'Compare 4 target customer segments (EV OEMs, Tier-1 Suppliers, Industrial Automation/Tooling, Rail/Defense/Heavy Vehicles) across 6 go-to-market attributes.'
+    expected_content_type: '6-row x 4-column table with alternating lavender row shading'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Criterion rows (left-labeled) cut across all 4 segment columns — the primary comparison-criterion-row reading; each column could equally be read as an option-column, but the row-label-driven layout makes comparison-criterion-row the better single-archetype fit per section-taxonomy guidance.'
+quality_flags: ['layout-defect-title-clipped']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top purple title band (clipped), centered subtitle below, then a single full-width native table occupying the upper half of the canvas; lower half is empty white space.'
+  reading_flow: 'Title -> subtitle -> table top-to-bottom, row by row.'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (title bar)'
+    - '#E8D4F5 (alternating lavender table rows)'
+    - '#FFFFFF (page background, alternating rows)'
+    - '#000000 (body text)'
+  fonts: 'Bold sans-serif for row labels and column headers; regular sans for cell content.'
+  spacing_rhythm: 'Plain native table, alternating row shading for readability; generous unused white space below — much sparser than the main-body infographic pages.'
+  icon_style: 'None.'
+  chart_treatments: 'None — pure table.'
+candidate_block_schemas: []
+family_hints:
+  - 'Third consecutive appendix page (p008-p010) confirming the plain white-background, no-chrome, no-nav appendix register distinct from the purple/lavender/dashed-border main-body family.'

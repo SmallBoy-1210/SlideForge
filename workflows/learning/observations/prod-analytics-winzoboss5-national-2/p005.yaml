@@ -1,0 +1,130 @@
+observation_id: obs.prod-analytics-winzoboss5-national-2.p005
+source_id: src.prod-analytics-winzoboss5-national-2
+page: 5
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.68
+  secondary_archetype: ui-wireframe
+  rationale: 'Genuine three-way hybrid: (1) recommendation — 5 specific product/feature modifications argued from perception-gap evidence, plus an explicit 8-item "Solution Set"; (2) ui-wireframe — 5 paired before/after annotated app-screen mockups with arrows and highlight borders dominate the top half; (3) solution-overview — the pillar-organized 8-solution list echoes a big-idea/pillar structure. No single purpose clearly subordinates the other two, so confidence sits below the usable threshold.'
+  escalation_reason: 'Pass-1 called this recommendation/solution-overview at 0.82; on render inspection the top-half visual weight is dominated by annotated device-screen before/after pairs (a strong ui-wireframe signal), not just supporting evidence for a recommendation. Escalating for an orchestrator ruling on primary vs secondary among recommendation / ui-wireframe / solution-overview, and whether this pattern (evidence-driven UI-modification recommendation) warrants its own candidate archetype.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Deck section chevron nav'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Deck wayfinding, "Solution Stack" highlighted.'
+    expected_content_type: '5-segment chevron strip, one highlighted'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-ab-header
+    section_name: 'A/B testing band label'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: upper-band
+    section_purpose: 'Label the top band as an A/B perception-gap analysis between Tier 1 and Tier 2-5 users.'
+    expected_content_type: 'one-line topic label'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-legend-state
+    section_name: 'Current-state vs modification legend'
+    section_archetype: 'candidate:legend-key'
+    parent_slide_archetype: recommendation
+    relative_position: top-right-corner
+    section_purpose: 'Define the green "Current State" vs red "Modification for Tier 1" border-color convention used across all 5 mockup pairs below.'
+    expected_content_type: '2 small bordered color-key labels'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-perception-claims
+    section_name: 'Perception-gap claim row'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: upper-middle-band
+    section_purpose: 'State the specific Tier 1 vs Tier 2-5 perception gap that motivates each of the 5 proposed UI modifications.'
+    expected_content_type: '5 bordered one-sentence claim boxes, one per column, bolded key phrases'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-perception-mockups
+    section_name: 'Before/after app-screen mockup pairs'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: middle-band
+    section_purpose: 'Show the current WINZO app screen alongside its proposed Tier-1-targeted modification for each of 5 features (benefits ladder, withdrawal alert, spin wheel, social login, team/celebrity card).'
+    expected_content_type: '5 paired device-screen screenshots (current + red-bordered modified) connected by a directional arrow'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Consistent red-border = modified-for-Tier-1 convention across all 5 pairs, matching the legend defined in sec-legend-state.'
+  - section_id: sec-perception-recommendations
+    section_name: 'Per-feature modification recommendations'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: lower-middle-band
+    section_purpose: 'State the concrete recommended change for each of the 5 features, directly beneath its mockup pair.'
+    expected_content_type: '5 solid dark-red boxes, one imperative recommendation sentence each'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-solution-set
+    section_name: 'Solution set list'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: bottom-left
+    section_purpose: 'Enumerate the 8 recommended solutions (organized under 4 pillars: Product Innovation, Retention Drivers, Engagement Loop, Personalization) that retain "Bharat DNA" while modernizing the product.'
+    expected_content_type: 'numbered 2-column table: pillar/solution-name label + one-line description, 8 rows'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.icon-label-list.001
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Left-edge pillar labels group multiple numbered solution rows (e.g. Product Innovation spans items 1-2) — a category+item nesting, not a strict 1:1 icon-label pairing.'
+  - section_id: sec-priority-matrix
+    section_name: 'Impact vs complexity priority matrix'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: bottom-right
+    section_purpose: 'Prioritize the 8 solutions by plotting Impact on Tier 1 Adoption against Complexity Level, with bubble size encoding Impact on WinZO.'
+    expected_content_type: 'XY bubble/scatter chart, 8 numbered bubbles, continuous (non-quadrant) axes + size legend note'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Near-miss for blk.two-by-two-matrix.001 rejected: this chart has continuous ranked axes (not axis-end pole labels) and no drawn center cross-line dividing it into 4 quadrants — it is a genuine XY bubble scatter, not a quadrant matrix, despite the "impact vs complexity" framing being a classic 2x2 prioritization concept. Do not link the engineered block without the actual quadrant construction.'
+candidate_block_schemas:
+  - 'Before/after paired app-screen mockup with connecting arrow and border-color state legend (green=current, red=modified) — a specific variant of product-mockup-flow worth noting as a distinct sub-pattern (comparison mockup, not sequential flow).'
+family_hints:
+  - 'Dark-red solid recommendation boxes recur as the deck''s "so-what/prescription" container color, distinct from the navy/purple structural chrome used for headers and nav.'
+  - 'Circled-arrow bullet icon for row/category labels (seen on p002''s characteristics matrix and here in the solution set) is a repeating deck-wide device.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: chevron nav | band: A/B testing header + current-state/modification legend | row of 5: perception-gap claims | row of 5: before/after mockup pairs with arrows | row of 5: modification recommendation boxes | bottom-left: solution-set table | bottom-right: priority bubble matrix'
+  reading_flow: 'nav -> A/B header -> left-to-right across the 5 claim/mockup/recommendation columns -> bottom-left solution list -> bottom-right priority matrix'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'deep navy/purple structural chrome, approx #2E1A5E'
+    - 'dark crimson-red solid boxes for recommendations, approx #7A1F1F'
+    - 'gold/olive active-nav and italic header accents, approx #C9A227'
+    - 'lavender-purple bubbles in the priority matrix'
+  fonts: 'bold sans-serif for headers/claims; italic sans for panel topic labels; regular sans for table body text'
+  weight_contrast: 'high in the claim/recommendation boxes (bold phrases inline); moderate elsewhere'
+  spacing_rhythm: '5-column grid dominates the top two-thirds; bottom third splits into an uneven 60/40 table-vs-chart layout'
+  icon_style: 'circled right-arrow bullets for category/row labels; real in-app UI iconography inside the mockup screenshots themselves'
+  chart_treatments: 'one XY bubble/scatter prioritization chart with a numeric bubble-size legend note'
+quality_flags: []

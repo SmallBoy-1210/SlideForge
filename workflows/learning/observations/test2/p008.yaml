@@ -1,0 +1,97 @@
+observation_id: obs.test2.p008
+source_id: src.test2
+page: 8
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: "Competitor snapshot analyzing 200+ active brands, market leader spend (Philips 30 Cr INR Q4), and competitor claims/positioning across three dimensions (Efficiency, Virus/Health, Leadership). Confirmed against render: 3-column gallery of real competitor ad screenshots grouped by claim type, closed by a competitor logo strip -- classic competitive-landscape content even though the slide also carries an 'Appendix' badge (this deck files its competitive-analysis backup inside the appendix section but the content itself is still best classified by its competitive-landscape purpose, per taxonomy guidance to classify appendix slides by their actual content)."
+
+sections:
+  - section_id: sec-appendix-tag
+    section_name: "'Appendix' section badge"
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: top-left
+    section_purpose: "Marks this slide's position within the deck's backup/appendix section."
+    expected_content_type: "small dashed-outline rounded rectangle, bold navy 'Appendix' label"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Identical badge (position, style, wording) recurs on every appendix page (p008-p014) in this deck -- a stable deck-navigation marker rather than page-specific content."
+
+  - section_id: sec-slide-title
+    section_name: "'Competition Snapshot - I' headline"
+    section_archetype: slide-title
+    parent_slide_archetype: competitive-landscape
+    relative_position: top-band
+    section_purpose: "Names the specific competitive-analysis exhibit and its sequence number within a multi-part series."
+    expected_content_type: "bold centered navy caps title"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-key-message-banner
+    section_name: "Market context statement banner"
+    section_archetype: key-message-banner
+    parent_slide_archetype: competitive-landscape
+    relative_position: top-band
+    section_purpose: "States the so-what of the exhibit: market fragmentation and the leader's spend level."
+    expected_content_type: "full-width teal banner, single bold white caps sentence"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-claims-columns
+    section_name: "Efficiency / Virus-Health / Leadership claim columns"
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: center
+    section_purpose: "Groups real competitor ad creative as evidence of how rivals position themselves across three recurring claim types."
+    expected_content_type: "3 labeled columns, each containing 2-4 competitor ad/social-post screenshot clippings"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Column separators are thin dashed vertical rules; each column header is a plain italicized quoted phrase ('Efficiency' Claims) rather than a colored box."
+
+  - section_id: sec-logo-strip
+    section_name: "Competitor brand logo row"
+    section_archetype: logo-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: bottom-strip
+    section_purpose: "Establishes the full competitive set at a glance beyond the brands featured in the ad clippings above."
+    expected_content_type: "9 evenly-spaced competitor wordmark logos (Philips, Mi, Sharp, Cuckoo, Molekule, Blueair, Honeywell, Coway, Dyson)"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "Top-left: Appendix badge. Top-center: title. Full-width teal statement banner below title. Center: 3-column screenshot gallery. Bottom: full-width logo strip."
+  reading_flow: "appendix badge -> title -> banner statement -> left-to-right across 3 claim columns -> bottom logo strip"
+  density: moderate
+
+token_readings:
+  dominant_colors:
+    - "#1B3A6B (navy title/badge text)"
+    - "#4A8B96 (teal statement banner)"
+    - "#FFFFFF (background)"
+    - "brand-native colors within each ad screenshot (not deck-controlled)"
+  fonts: "Bold navy caps title matching other appendix pages; white bold caps sentence in the teal banner; column headers in italic serif-leaning quoted style, distinct from the sans-serif used elsewhere in the deck."
+  spacing_rhythm: "Generous white margins around the screenshot gallery; screenshots are irregularly sized (real ad crops), not a uniform grid."
+  icon_style: "none -- content is entirely photographic ad-screenshot evidence plus wordmark logos."
+  chart_treatments: "n/a"
+
+candidate_block_schemas:
+  - "Dashed-outline 'Appendix' badge (recurs p008-p014)"
+  - "Full-width teal statement banner beneath a centered title (competitive-snapshot header block)"
+  - "Labeled column of raw competitor ad-screenshot clippings"
+  - "Evenly-spaced wordmark-only competitor logo strip"
+
+family_hints:
+  - "Distinct 'evidence gallery' sub-family within the appendix section -- uses real screenshots rather than the flat charts/icons of the p002-p006 dashboard family."
+  - "Teal statement-banner-under-title header pattern may be a reusable key-message-banner treatment worth comparing against p011's banner (if present) during synthesis."
+
+quality_flags: []

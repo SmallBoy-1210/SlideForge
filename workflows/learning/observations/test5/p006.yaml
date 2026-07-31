@@ -1,0 +1,96 @@
+observation_id: obs.test5.p006
+source_id: src.test5
+page: 6
+slide_archetype: diagnosis
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'AS-IS scenario (16+8) analysis showing current network configuration with hub and warehouse locations; cost analysis ($80.8 crores total) with breakdown (pie chart) and production timeline; diagnoses current state for comparison; visually verified: key-message-banner at top, framework-diagram-zone (network map) on left-third, r2c1: chart-zone (production timeline), r2c2: stat-cluster (cost pie chart with callouts)'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section tab strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: Orients the audience within the deck flow, highlighting "Scenario Analysis" as the active section.
+    expected_content_type: 6-tab horizontal strip; active tab lighter fill
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-as-is-scenario
+    section_name: AS-IS scenario network and predicted locations
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: left-top
+    section_purpose: Establishes the AS-IS (16+8) network configuration as the baseline for scenario comparison.
+    expected_content_type: Small icon-flow diagram + full India bubble map with facility pins (Converters/Hubs/WHs legend) + 4 bullets
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-transportation-cost-table
+    section_name: AS-IS transportation cost by leg
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: bottom-left
+    section_purpose: Breaks down the AS-IS transportation cost across each network leg.
+    expected_content_type: 5-row horizontal bar table (leg name vs. cost) + 3 supporting bullets
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-production-over-time
+    section_name: Production trend over time
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: right-top
+    section_purpose: Shows how production volume trends across periods per hub/converter, evidencing the southern-India production skew.
+    expected_content_type: Multi-line trend chart + 2 bullets
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-storage-in-hubs
+    section_name: Anticipation inventory storage trend
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: right-mid
+    section_purpose: Shows anticipation-inventory buildup across hubs over the 13-period horizon.
+    expected_content_type: Multi-line trend chart (in millions) + 2 bullets
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-capacity-cost-summary
+    section_name: Facility rental / capacity cost summary
+    section_archetype: stat-cluster
+    parent_slide_archetype: diagnosis
+    relative_position: right-bottom
+    section_purpose: Quantifies the AS-IS total facility rental cost and its fixed/variable split.
+    expected_content_type: Donut chart (total cost center label) + 4 bullets
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: 6-tab nav strip | left-top: network flow + India bubble map | left-bottom: transportation cost bar table | right column, 3 stacked zones: production-over-time line chart, storage-in-hubs line chart, capacity-cost donut'
+  reading_flow: 'nav strip, then left column top-to-bottom, then right column top-to-bottom through the 3 results sub-blocks'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0176B magenta pill header ("AS IS scenario (16+8)")'
+    - '#12235A navy pill header ("Results")'
+    - '#4EA72E green pill header ("Cost Considerations"-style bottom-left divider)'
+    - '#29ABE2 cyan divider lines'
+    - '#F5A623 orange/gold bubble-map markers (Converters)'
+    - '#D32F2F red bubble-map markers (Hubs)'
+    - '#4CAF50 green bubble-map markers (WHs)'
+  font_family_body: 'plain sans-serif; bold spans for key figures'
+  font_family_display: 'bold sans-serif pill headers, consistent with other pages'
+  weight_contrast: 'high — bold white pill-header text and bold inline figures against regular body copy'
+  spacing_rhythm: 'dense quadrant grid with dashed connector lines; right column stacks 3 result sub-sections with thin rule separators'
+  icon_style: 'flat corporate icon set for the small flow diagram; circular color-coded map pin icons (converters/hubs/WHs) on the bubble map'
+  chart_treatment: 'India bubble map with legend; multi-line trend charts; multi-ring donut with center total-cost label; horizontal bar mini-table'
+candidate_block_schemas:
+  - 'India bubble map with colored facility-type pin legend (recurs pp6,7,9,10)'
+  - 'Multi-ring donut with center total-cost figure (recurs pp2,6,8,9,11)'
+  - 'Stacked "Results" right-column pattern: chart + 1-3 bullets per sub-block, separated by thin rules'
+family_hints:
+  - 'Same pink-border/nav-tab/pill-header chassis as pp2-3; introduces the India bubble map block that recurs through the scenario-comparison sequence (pp6-10)'
+quality_flags: []

@@ -1,0 +1,130 @@
+observation_id: obs.test8.p002
+source_id: src.test8
+page: 2
+slide_archetype: customer-persona
+classification:
+  confidence: 0.72
+  classified_by: haiku-pass1
+  secondary_archetype: problem-framing
+  rationale: Hybrid slide with primary focus on 5 detailed customer personas (Jitesh, Eshaani, Aditiee, Arjun, Sayali) showing names, demographics, motivation, needs/wants, and verbatim quotes displayed at bottom. Secondary purpose is problem-framing via market context (Saffola Next Stop opportunity/capability, market evaluation with market sizing, primary research stats). Visual confirms both purposes are substantial. Visually verified.
+sections:
+  - section_id: sec-product-portfolio
+    section_name: "Saffola Next Stop existing-product row"
+    section_archetype: logo-strip
+    parent_slide_archetype: customer-persona
+    relative_position: top-band
+    section_purpose: "Establish the existing Saffola 'healthy' product portfolio as the brand-extension starting point."
+    expected_content_type: "row of 8 product packshot images each with a short label"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Zone header 'SAFFOLA NEXT STOP' sits above the row, scoped to this panel only (not a whole-slide title)."
+  - section_id: sec-opportunity-capability
+    section_name: "Opportunity + Capability framing"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: customer-persona
+    relative_position: top-right
+    section_purpose: "Frame the brand-extension logic as the intersection of a rising market opportunity and Marico's existing capability."
+    expected_content_type: "two stacked labeled boxes ('Opportunity', 'Capability') joined by a plus sign, each with a one-line supporting stat, plus a lightbulb icon and arrow"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-market-evaluation-stats
+    section_name: "Market sizing stat circles"
+    section_archetype: stat-cluster
+    parent_slide_archetype: customer-persona
+    relative_position: center-left
+    section_purpose: "Quantify the addressable market size and growth rate underpinning the opportunity."
+    expected_content_type: "2 large filled circles with big currency figures (crore) + CAGR% arrow annotations + 2 supporting one-line stats"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-primary-research-stats
+    section_name: "Primary research findings"
+    section_archetype: evidence-block
+    parent_slide_archetype: customer-persona
+    relative_position: center-right
+    section_purpose: "Substantiate consumer demand for the new product concept with primary-research percentages."
+    expected_content_type: "4 stacked rows, each a bold percentage figure in a filled rectangle beside a one-line finding"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-pain-points
+    section_name: "Consumer pain-point call-outs"
+    section_archetype: insight-card
+    parent_slide_archetype: customer-persona
+    relative_position: bottom-left
+    section_purpose: "Ground the market opportunity in specific consumer pain points, each attributed to a named persona."
+    expected_content_type: "cartoon speech-bubble containing a pain-point phrase, paired with a small persona icon + name/descriptor caption"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "4 bubbles at varied heights/sizes around a central 'PAIN POINTS' label - irregular, not a uniform grid."
+  - section_id: sec-target-personas
+    section_name: "Target-group persona trio"
+    section_archetype: persona-card
+    parent_slide_archetype: customer-persona
+    relative_position: bottom-right
+    section_purpose: "Profile the 3 target-group segments (by age) with motivation and a verbatim need/want quote each."
+    expected_content_type: "photo + age-range label + 'Motivation' heading + 'Needs & Wants' verbatim quote with named/aged attribution, repeated 3x"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Header line 'TARGET GROUP: Tier-1 & 2 Cities, Disposable income > 6L' spans above the trio as shared context."
+  - section_id: sec-source-footnote
+    section_name: "Sources citation strip"
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: customer-persona
+    relative_position: bottom-strip
+    section_purpose: "Disclose the data sources backing the market and research figures."
+    expected_content_type: "small italic one-line citation list"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Three horizontal bands inside a light-blue-bordered outer frame, separated by dashed
+    sage-green rules. Band 1 (top): product-portfolio row (~75% width, left) + opportunity/
+    capability box (~25%, right). Band 2 (middle): market-evaluation stat circles (left) +
+    primary-research stat rows (right), split by a vertical dashed divider. Band 3 (bottom):
+    pain-point speech bubbles (left) + target-group persona trio (right), split by a vertical
+    dashed divider. Footer: source citation strip, bottom-left.
+  reading_flow: >-
+    Top band anchors the existing brand portfolio then pivots to an opportunity+capability
+    logic; middle band supplies market-size and research-validated demand numbers; bottom band
+    grounds the opportunity in named personas' pain points and quotes; footer closes with
+    sourcing.
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#9DBE8B dashed sage-green zone dividers"
+    - "#1B4F91 navy-blue filled boxes/circles with white text"
+    - "#DCEBF9 light-blue tint panels for research stat rows"
+    - "#1A1A1A black body text"
+  font_tendencies: >-
+    Sans-serif throughout; bold caps for section headers ('SAFFOLA NEXT STOP', 'MARKET
+    EVALUATION', 'PAIN POINTS'); bold numerals for stats; regular weight for supporting text -
+    strong size contrast between headline stat numerals and captions.
+  spacing_rhythm: "Tight, grid-packed panels within dashed zones; minimal whitespace - dense infographic layout."
+  icon_style: >-
+    Flat colored line icons (lightbulb, money bag, muscle/heart, speech-bubble personas) paired
+    1:1 with each stat/insight block.
+  chart_treatments: >-
+    Two proportionally-scaled navy filled circles used as a "stat-bubble" callout for market
+    sizing (not a true axis chart), with hand-drawn-style CAGR arrow annotations.
+candidate_block_schemas:
+  - "icon-stat-circle: large navy filled circle containing a bold figure + label, paired with a small hand-drawn CAGR arrow annotation"
+  - "percentage-bar-row: bold percentage figure in a filled rectangle beside a one-line research finding, stacked in a list"
+  - "speech-bubble-pain-point: cartoon speech bubble containing a pain-point phrase, paired with a small persona icon/name caption below"
+  - "persona-trio-card: photo + 'Motivation' heading + 'Needs & Wants' quote block, repeated 3x for named target-group segments"
+family_hints:
+  - "Dashed sage-green zone dividers inside a light-blue outer border frame is the recurring 'infographic poster' family for body/content slides (p002-p006), visually distinct from the brick-textured bookend slides (p001/p007/p021) and the plain-white appendix slides (p008-p020)."
+  - "Navy-filled circle stat callouts paired with hand-drawn-style CAGR arrows recur wherever market-sizing figures appear in this family (also p006 P&L insights, p009/p010 appendix)."
+  - "Bold-lead-in-phrase-then-regular-explanation sentence pattern recurs across body copy in this family (also seen p003, p004 rationale text)."
+quality_flags: []

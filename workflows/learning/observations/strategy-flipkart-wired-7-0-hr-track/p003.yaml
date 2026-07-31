@@ -1,0 +1,134 @@
+observation_id: obs.strategy-flipkart-wired-7-0-hr-track.p003
+source_id: src.strategy-flipkart-wired-7-0-hr-track
+page: 3
+slide_archetype: research-methodology
+classification:
+  archetype: research-methodology
+  confidence: 0.85
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render: documents interview methodology (4 numbered roles),
+    the resulting reward-structure taxonomy, a Maslow-hierarchy personalization matrix, an
+    improvement-framework ring diagram, and a policy-feedback flowchart — all framed as ''how
+    we researched/structured this'' rather than a single diagnosed conclusion. Pass-1 archetype
+    confirmed; nav-strip section and several archetype/block mismatches corrected on
+    re-extraction.'
+coarse_sections: []
+sections:
+- section_id: sec-nav-strip
+  section_name: 'Deck section chevron strip'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: research-methodology
+  relative_position: 'top-band (full-width)'
+  section_purpose: 'Orient the reader within the 8-part deck flow; ''Research'' highlighted as current section.'
+  expected_content_type: '8 chevron tabs, 1 highlighted'
+  visual_priority: 4
+  linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Identical strip to p002 with the active tab advanced one step — confirms the block persists across every content slide.'
+- section_id: sec-primary-research
+  section_name: 'Primary research interview roles'
+  section_archetype: evidence-block
+  parent_slide_archetype: research-methodology
+  relative_position: 'top-left'
+  section_purpose: 'Document the methodology basis (telephonic interviews) and the role coverage behind the analysis.'
+  expected_content_type: '4 numbered items, circled numeral + role label'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.icon-label-list.001', 'blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Circled gold numeral badges (1-4) prefacing each role match blk.icon-label-list.001''s optional numbering slot for sequences.'
+- section_id: sec-reward-structure
+  section_name: 'Total reward structure categories'
+  section_archetype: insight-card
+  parent_slide_archetype: research-methodology
+  relative_position: 'center-left'
+  section_purpose: 'Enumerate the 5 reward-structure pillars (Pay, ESOP, Recognition, Benefits, Wellness) that the rest of the analysis builds on.'
+  expected_content_type: '5 parallel columns: gold pill header + 2-3 line description'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Rejected blk.insight-card.001 as the container block: that block requires a bordered card; these 5 columns are borderless pill-header + open text, so only the header-chip block is linked, not the card block.'
+- section_id: sec-personalization-table
+  section_name: 'Personalization levels vs. Maslow hierarchy matrix'
+  section_archetype: evidence-block
+  parent_slide_archetype: research-methodology
+  relative_position: 'bottom-left (below center)'
+  section_purpose: 'Map 7 personalization levels against 8 factors and Maslow''s needs hierarchy to justify a graduated reward-design approach.'
+  expected_content_type: 'native table, 7 rows x 9 columns, checkmarks/dashes'
+  visual_priority: 1
+  linked_block_schema_ids: []
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'This is a native table, not a chart — kept as evidence-block, not chart-zone.'
+  - 'Rejected blk.pyramid-diagram.001: the content conceptually invokes Maslow''s hierarchy (a pyramid), but the slide renders it as a flat table with a highlighted row range, not an actual tiered trapezoid-stack shape — no real pyramid geometry to link.'
+  - 'Yellow outline box around rows 4-5 is an annotation-layer cue (highlighting the ''Love & Belonging / Esteem'' band) attached to this table rather than broken out as its own section.'
+- section_id: sec-areas-of-improvement
+  section_name: 'Flipkart areas of improvement ring diagram'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: research-methodology
+  relative_position: 'top-right'
+  section_purpose: 'Frame the 3 pillars (implementation strategy, feedback mechanism, transparency/confidentiality) that together define ''best HR policies'' as a balanced, mutually reinforcing set.'
+  expected_content_type: '3-segment colored ring around a central hub label, plus a balance-scale motif and explanatory caption'
+  visual_priority: 2
+  linked_block_schema_ids: ['blk.flywheel-diagram.001']
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Segmented ring (green/maroon/gold) around the ''BEST HR POLICIES'' hub label matches blk.flywheel-diagram.001''s N-segments-around-a-center-label anatomy; no explicit rotation arrows are drawn, but the ring+hub structure and 3 categorical hues are a genuine match, not a forced one.'
+  - 'Balance-scale icon and italic caption are decorative/explanatory annotation attached to this same zone, not a separate section.'
+- section_id: sec-policy-flowchart
+  section_name: 'Policy implementation and feedback flowchart'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: research-methodology
+  relative_position: 'bottom-right'
+  section_purpose: 'Show the operational logic for rolling out and continuously validating reward policy decisions, including a confidentiality-breach contingency path.'
+  expected_content_type: 'flowchart: 7 rectangular process/decision nodes, solid yellow arrows, dashed feedback-loop arrows, Yes/No branch labels'
+  visual_priority: 1
+  linked_block_schema_ids: ['blk.section-header-chip.001']
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Rejected blk.issue-tree.001: this is a sequential decision flow with Yes/No branching and a dashed feedback loop back to an earlier node, not a one-directional root-to-branches MECE decomposition — issue-tree has no loops.'
+  - 'Vertical green pill label ''POLICY IMPLEMENTATION & FEEDBACK'' running along the left edge of this box is a rotated section-header-chip variant; linked as an additional occurrence of blk.section-header-chip.001.'
+- section_id: sec-footer-strip
+  section_name: 'Footer confidentiality and source line'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: research-methodology
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Cite the academic source for the reward-structure framework and disclose the flowchart''s primary-research basis.'
+  expected_content_type: '''Flipkart Confidential'' + citation + flowchart-source note + small logo'
+  visual_priority: 5
+  linked_block_schema_ids: []
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Two footnote lines this time (source citation + flowchart-inspiration note) vs. one on p002 — footer strip flexes its content count, still same fixed position/style.'
+layout:
+  canvas_aspect: '16:9 (widescreen)'
+  zone_map: 'Top chevron nav strip; left column stacked 3-high (primary research / reward structure / personalization table); right column stacked 2-high (areas-of-improvement ring / policy flowchart); footer strip.'
+  reading_flow: 'Nav strip -> primary research -> reward structure -> personalization table (left column, top-to-bottom) in parallel with areas-of-improvement -> policy flowchart (right column, top-to-bottom) -> footer'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - { hex: '#1464B4', name: 'deep blue canvas background' }
+  - { hex: '#FFCB05', name: 'accent yellow (arrows, header chip, table header)' }
+  - { hex: '#8DC63F', name: 'section-header green pill' }
+  - { hex: '#C1272D', name: 'maroon/red ring segment' }
+  - { hex: '#D4A017', name: 'gold oval pill (reward pillars, numbered badges)' }
+  font_tendencies: 'Bold sans-serif headers and node labels throughout; italic sans-serif for explanatory captions (''Conducted telephonic interviews...'', ''The right balance'' block) — italics consistently mark explanatory/supporting prose rather than headings or data.'
+  spacing_rhythm: 'Same dashed-border modular box grid as p002; boxes vary in aspect ratio to fit content (table box is widest, flowchart box is tallest) rather than a uniform grid.'
+  icon_style: 'Minimal here — a single flat balance-scale icon; numbered circle badges function as icon-adjacent devices rather than pictograms.'
+  chart_treatments: 'Native data table with a hand-drawn-style yellow highlight box for row emphasis; segmented ring/donut framework diagram; flowchart with solid arrows for the main path and dashed arrows for feedback loops.'
+candidate_block_schemas:
+- 'Rounded-rectangle flowchart node + yellow elbow-connector arrows + dashed feedback-loop arrows, used for a cyclical decision process (distinct from the issue-tree and flywheel blocks already in the library) — not yet linkable to an existing block; flagging as a possible future candidate block if repeated elsewhere in this deck or corpus.'
+family_hints:
+- 'Numbered gold circle badges reused as a lightweight step-numbering device outside of a formal implementation-step section.'
+- 'Second occurrence of the green/gold pill section-header-chip convention in this deck, now including a rotated vertical variant — reinforces family consistency with p002.'
+quality_flags:
+- pass1-content-mismatch-corrected

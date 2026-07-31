@@ -1,0 +1,87 @@
+observation_id: obs.prod-analytics-product-decipher-iim-sambalpur-2024.p001
+source_id: src.prod-analytics-product-decipher-iim-sambalpur-2024
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2): textbook title slide. Large bold uppercase display title ''PRODUCT DECIPHER ETHOS 2024'' over a full-bleed dark-teal architecture-photo background with a diagonal teal ribbon cut and a white wedge; single hexagon crest logo top-left; team name ''Team ProdEnthusiasts'' + ''IIM Lucknow'' bottom-left. Sparse content, no body argument. Pass-1 rationale and coarse sections confirmed accurate; no disagreement.'
+sections:
+  - section_id: sec-hero-visual
+    section_name: 'Full-bleed architecture-photo background with diagonal ribbon and dot texture'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'full-bleed'
+    section_purpose: 'Set a corporate/tech tone for the deck opener via decorative photography and geometric accents; carries no data or argument.'
+    expected_content_type: 'background photo/texture + decorative geometric shapes (diagonal ribbon, scatter-dot pattern)'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dark teal duotone photo occupies left ~65% of canvas; a diagonal teal ribbon cuts from top-right to a white wedge that opens the right third; a scatter-dot texture (teal dots, density gradient) sits bottom-right on the white ground.'
+  - section_id: sec-slide-title
+    section_name: 'Deck/competition title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'left-third (upper-middle)'
+    section_purpose: 'Name the competition/deck: the slide''s single required piece of information.'
+    expected_content_type: 'display title, 2 lines, all caps'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold geometric sans-serif, all caps, two weight-matched lines (''PRODUCT DECIPHER'' / ''ETHOS 2024''), white on dark teal photo for contrast.'
+  - section_id: sec-team-attribution
+    section_name: 'Team name and institution'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Identify the submitting team and institution as required by competition submission conventions.'
+    expected_content_type: 'team name (bold) + institution name (regular), 2 lines, no portraits'
+    visual_priority: 3
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold ''Team ProdEnthusiasts'' over lighter-weight ''IIM Lucknow'' — weight contrast substitutes for a heading/body split; no photos (distinguishes from persona-card).'
+  - section_id: sec-logo-strip
+    section_name: 'Institution/event crest logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-left'
+    section_purpose: 'Brand the deck with a single institutional or event crest mark.'
+    expected_content_type: 'single small icon-mark logo, no wordmark pairing'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single white/mint hexagonal crest icon (cube-in-hexagon motif) — a solo mark, not the corpus''s more common dual-logo corner pair (blk.dual-logo-header.001 does not apply here, only one mark present).'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed dark-teal photo background spans left ~65% of canvas; diagonal teal ribbon/white wedge divides it from an open white right-third; logo top-left corner; title centered in left-third upper-middle; team credit left-third lower area; scatter-dot texture bottom-right on white ground.'
+  reading_flow: 'Top-left logo mark to center-left title block to bottom-left team credit; right side is pure decorative visual with no reading demand.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#0E3B3D', name: 'dark teal (photo duotone)' }
+    - { hex: '#1E8A82', name: 'accent teal (ribbon/dots)' }
+    - { hex: '#FFFFFF', name: 'white (title text, wedge ground)' }
+    - { hex: '#BFE3DD', name: 'pale mint (logo inner facet)' }
+  fonts:
+    heading: 'bold geometric sans-serif, all caps, tight tracking'
+    body: 'same sans family, regular weight, sentence case'
+    weight_contrast: 'high (bold display title/team name vs. regular institution line)'
+  spacing_rhythm: 'generous left margin, title and credit block stacked with a large vertical gap between them, asymmetric composition weighted left'
+  icon_style: 'single flat-line geometric crest mark (cube-in-hexagon), duotone teal/white/mint'
+  chart_treatments: 'none on this slide'
+candidate_block_schemas:
+  - 'Diagonal ribbon-cut + white wedge divider used as the sole graphic device separating photo background from open canvas — a distinct bookend treatment vs. corpus split-band variants already in blk.split-band-bookend.001 (see family_hints).'
+family_hints:
+  - 'Dark-teal architecture-photo hero with diagonal ribbon cut and scatter-dot accent is a new split-band-bookend variant, alongside the corpus''s white-over-navy/gradient/brick-texture forms.'
+  - 'Single hexagon crest logo mark (not a dual-logo lockup) — differs from the corpus''s more common institution+sponsor corner pair.'
+quality_flags: []

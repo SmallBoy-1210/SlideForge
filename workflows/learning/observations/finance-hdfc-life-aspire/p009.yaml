@@ -1,0 +1,103 @@
+observation_id: obs.finance-hdfc-life-aspire.p009
+source_id: src.finance-hdfc-life-aspire
+page: 9
+slide_archetype: recommendation
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  secondary_archetype: solution-overview
+  rationale: 'Titled ''Why Cross-Bundling & Platform Modernization?''. Visual check confirms this is the detailed elaboration of the Bancassurance panel introduced on p8: a large dashed box holds cross-bundling rationale (credit-card, loan, savings, mutual-fund tie-ins) around a central HDFC Life brand lockup, a Payment Solutions panel on the right, and a bottom band with tiered-coverage tables plus a Platform Reforms panel. Primary purpose is still proposing concrete cross-bundling and platform features (recommendation), with solution-overview as secondary since it pitches specific new offerings in detail; the ''Why'' framing supplies rationale rather than changing the slide''s core purpose.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Why Cross-Bundling & Platform Modernization header'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Poses the rationale question the slide answers: why pursue cross-bundling and platform modernization.'
+    expected_content_type: 'bold blue header text with HDFC Life logo top-right and a dashed rule beneath'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-hero-brand-lockup
+    section_name: 'HDFC Life brand lockup'
+    section_archetype: hero-visual
+    parent_slide_archetype: recommendation
+    relative_position: 'center, within the Bancassurance Strategy box'
+    section_purpose: 'Anchors the slide visually around the HDFC Life brand while the four surrounding boxes carry the actual argument.'
+    expected_content_type: 'HDFC Life logo + ''Sar utha ke jiyo!'' tagline, no data or labels'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-credit-loan-bundling
+    section_name: 'Credit card & loan cross-bundling rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'upper-left column, within the Bancassurance Strategy box'
+    section_purpose: 'Explains how credit-card and loan cross-bundling would work, giving the rationale for the Bancassurance strategy proposed on p8.'
+    expected_content_type: 'two orange-pill-header boxes (Coverage for Credit Card Holders; Coverage for Loans), each with 2 bold-lead-in bullets and a paired icon column'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-savings-mutualfund-bundling
+    section_name: 'Savings & mutual-fund cross-bundling rationale'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'upper-center column, below the Cross-Bundling banner and hero lockup'
+    section_purpose: 'Explains how savings-account and mutual-fund cross-bundling would work, extending the Bancassurance rationale.'
+    expected_content_type: 'two orange-pill-header boxes (Savings Accounts Benefits; Mutual Funds), each with 2 bold-lead-in bullets and a paired icon column'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-payment-solutions
+    section_name: 'Payment Solutions panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'upper-right column'
+    section_purpose: 'Proposes specific payment-linked micro-insurance product features as part of platform modernization.'
+    expected_content_type: 'dark-blue-header box with 3 icon + bold-title + caption items (Payment Aggregator Benefits, Extended coverage option, Zero Premium Policies)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-coverage-tables
+    section_name: 'Tiered coverage tables'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left, roughly 55% width'
+    section_purpose: 'Gives the concrete tiered-coverage numbers underlying the cross-bundling proposal, by savings balance and by credit-card spend.'
+    expected_content_type: 'two 4-row data tables (Average Monthly Balance -> Coverage; Annual Spending -> Coverage) under a rotated ''Coverage Structure'' side label'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-platform-reforms
+    section_name: 'Platform Reforms panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-right, roughly 45% width'
+    section_purpose: 'Proposes the platform-modernization initiatives that support the cross-bundling offers.'
+    expected_content_type: 'dark-blue-header box with 3 icon + bold-title + caption items (Quick Policy Issuance, 24/7 AI User Chatbots, Blockchain Transparency)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left: title + logo. Upper ~65% is one large dashed box: left column (Coverage for Credit Card Holders / Coverage for Loans), center column (Cross-Bundling banner + HDFC Life hero lockup, then Savings Accounts Benefits / Mutual Funds below), separated by a vertical dashed rule from the right column (Payment Solutions). Bottom ~35% is a second dashed box split into Coverage Structure tables (left) and Platform Reforms (right).'
+  reading_flow: 'Top-to-bottom title first, then left-to-right across the top box (credit/loan -> cross-bundling hero -> savings/mutual funds -> payment solutions), then left-to-right across the bottom box (coverage tables -> platform reforms).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 (title, body headings)'
+    - '#E8926C approx (orange sub-header pills: Coverage for Credit Card Holders, Coverage for Loans, Savings Accounts Benefits, Mutual Funds)'
+    - '#2E5FA3 (dark-blue solid header bars: Bancassurance Strategy, Cross-Bundling, Payment Solutions, Platform Reforms)'
+    - '#C8102E / white (HDFC Life logo + red tagline text)'
+  fonts: 'Sans-serif; bold italic sub-headers inside the orange pills; bold white text on dark-blue solid bars; bold-lead-in phrase followed by regular text within bullets, matching deck convention.'
+  spacing: 'Nested layout: one large outer dashed box containing several inner bordered sub-boxes, each with its own pill or bar header; bottom box similarly split into two inner zones; icon column sits beside each bullet list rather than inline with the text.'
+  icon_style: 'More illustrative/rounded flat icons than p8 (advisor-at-screen, wrench-person, clock-with-percent, gift box, phone-with-people, heart-with-cross) - softer, slightly ''storyset''-style characters versus p8''s simpler flat icons; Platform Reforms icons (clock, chat-bot, blockchain nodes) are flatter and closer to p8''s style.'
+  chart_treatment: 'No charts on this slide; two data tables (Tiered Coverage for Savings A/C, Tiered Coverage for Credit Cards) with dark-blue header rows and plain white body rows.'
+candidate_block_schemas:
+  - 'Orange-pill-header info box (Coverage for Credit Card Holders/Loans/Savings/Mutual Funds) paired with an icon column - a variant of the header-bar-topped box family, using orange instead of the deck-standard dark blue.'
+  - 'Icon + heading + caption item repeated 3x in a bordered box - Payment Solutions and Platform Reforms panels reuse the pattern first seen on p8.'
+  - 'Two-column data table with a shared rotated vertical side-label (''Coverage Structure'') spanning both tables - a tabular block not seen on earlier pages.'
+family_hints:
+  - 'Orange sub-header pill introduces a second accent header color (alongside the deck-standard dark blue and the recurring green) specifically for ''coverage'' sub-categories - may indicate a semantic color convention forming (blue = strategy/platform, orange = coverage tier, green = partner/positive).'
+  - 'Center hero lockup of the brand logo + tagline used purely as a visual anchor rather than as content - first clear occurrence of a hero-visual role in this deck.'
+quality_flags: []

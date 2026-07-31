@@ -1,0 +1,151 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p063
+source_id: src.finance-exchequer-iima-netmeds
+page: 63
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: Macro-factor analysis slide with multiple evidence blocks (charts + data)
+    and supporting-rationale callouts backing analysis of government schemes and EOODB
+    ranking impacts on pharma sector.
+sections:
+- section_id: sec-slide-title
+  section_name: 'Macro Factors banner'
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band'
+  section_purpose: 'Name the macro-driver category under analysis on this slide.'
+  expected_content_type: 'short category label ("MACRO FACTORS")'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Solid teal banner, full width, white bold sans-serif text, drop shadow, left-aligned.'
+  - 'Unlike the sibling pages (p064 "MACRO FACTORS - ECONOMIC", p066/p067 "- SOCIAL", p068 "- TECHNOLOGICAL"), this page''s banner omits a category suffix even though its content (government schemes, ease of doing business) reads as the political/regulatory category — a content inconsistency worth flagging, not a classification issue.'
+  - 'A fixed tri-color accent stripe sits directly above this banner, identical across p061-p068 — decorative brand chrome, not its own section.'
+- section_id: sec-logo-strip
+  section_name: 'Netmeds corner logo'
+  section_archetype: logo-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-right corner'
+  section_purpose: 'Brand identification/attribution.'
+  expected_content_type: 'single company logo mark'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-chart-left
+  section_name: 'Government Schemes chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, upper-half'
+  section_purpose: 'Show pharma net-sales growth as evidence tied to government scheme timing.'
+  expected_content_type: 'bold column subheading ("Government Schemes") + single-series line chart, FY17-FY21'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Native chart-tool line chart (not an image), plain gridlines, minimal styling.'
+- section_id: sec-annotation-left
+  section_name: 'Policy-scheme annotation chain'
+  section_archetype: annotation-layer
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, lower-mid, beneath the chart'
+  section_purpose: 'Tie specific government policy names to the years on the chart above via connector arrows.'
+  expected_content_type: '5 grey rounded label boxes (scheme names) with vertical connector arrows pointing up into chart years'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Labels stack in two staggered rows to avoid overlap; bottom-most label ("Bulk Drugs Park Scheme") crowds the rationale callout beneath it.'
+- section_id: sec-rationale-left
+  section_name: 'Government schemes takeaway'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'left-column, bottom-band'
+  section_purpose: 'State the so-what for the government-schemes evidence.'
+  expected_content_type: 'white-on-teal takeaway text, 1-2 lines'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Two stacked teal callout boxes appear here rather than the single box seen elsewhere in the series ("healthy growth rate" message, then "span of drugs under price control" message).'
+  - 'Rendering defect observed: the second callout''s text ("...resulted in an increase in import dependency for pharma raw materials") is clipped/overlapped at the bottom edge, running into the source-footnote line below — a template overflow bug, not a one-off content error given similar clipping recurs on other pages in this series.'
+- section_id: sec-chart-right
+  section_name: 'Ease of Doing Business chart'
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, upper-half'
+  section_purpose: 'Show EODB ranking trend against PE/M&A pharma deal volume as evidence.'
+  expected_content_type: 'bold column subheading ("Ease of Doing Business") + dual-axis bar+line combo chart with legend, 2013-2018'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Dual y-axes (EODB Ranking left, Pharma deals right); legend below chart ("EODB", "Deals").'
+- section_id: sec-assumption-right
+  section_name: 'PE-deals definition note'
+  section_archetype: assumption-note
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, below chart'
+  section_purpose: 'Clarify what counts as a "deal" in the chart above.'
+  expected_content_type: 'one italicized caveat line'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Italic small text, no box/fill, directly under the chart legend.'
+- section_id: sec-rationale-right
+  section_name: 'EODB takeaway'
+  section_archetype: supporting-rationale
+  parent_slide_archetype: diagnosis
+  relative_position: 'right-column, bottom-band'
+  section_purpose: 'State the so-what for the EODB/deals evidence.'
+  expected_content_type: 'white-on-teal takeaway text, 1-2 lines, centered'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Single teal callout box, centered text, unlike the left column''s stacked pair.'
+- section_id: sec-footnote
+  section_name: 'Source citations and page number'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: diagnosis
+  relative_position: 'bottom-band'
+  section_purpose: 'Attribute chart data sources; orient the reader in the deck.'
+  expected_content_type: 'small grey "Source:" text under each column + page number bottom-right'
+  visual_priority: 5
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Left citation text ("Source: Crisil Research Datasets; Annual Reports; Medi...") is clipped by the slide''s bottom edge — a second recurring template overflow bug on this page.'
+  - 'Right citation ("Source: World Bank; VCCEdge Database") renders fully; page number "63" sits bottom-right in small blue text.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-right logo; top-band tri-stripe + teal title banner; two-column body (left: subheading+chart+annotation-chain+stacked callouts; right: subheading+chart+assumption note+single callout); bottom-band split source citations + page number.'
+  reading_flow: 'Banner sets topic, then left-to-right, top-to-bottom scan of each column: subheading, chart, supporting annotation/notes, teal takeaway callout, source line.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#2AA8A6 (title banner and callout fills)'
+  - '#29ABE2 (chart bar/line default blue)'
+  - '#1F5C99 (secondary chart line, darker blue)'
+  - '#D9D9D9 (annotation label fill, light grey)'
+  - '#FFFFFF (background)'
+  font_tendencies: 'Sans-serif throughout; bold for subheadings and banner, regular weight for body/callout text, italic for the assumption note; chart-native font is a close but slightly different sans-serif to the slide body text (default chart-tool styling left untouched).'
+  spacing_rhythm: 'Two-column grid with a center gutter; each column''s vertical rhythm is subheading -> chart -> supporting note -> full-width teal callout, tight enough that content collides at the bottom edge in this instance.'
+  icon_style: 'none observed'
+  chart_treatment: 'Left: single-series line chart on a plain axis. Right: dual-axis bar+line combo chart with legend — the deck''s standard "trend vs driver" comparison pattern.'
+candidate_block_schemas:
+- 'Two-column macro-factor block: bold subheading + native dual-axis/line chart + teal-filled insight callout (core repeatable unit of this six-page series).'
+- 'Annotation callout chain: chart data point referenced by a grey rounded label box via a vertical connector arrow, stacked in staggered rows.'
+- 'Italicized assumption/caveat line placed directly under a chart legend, above the source line.'
+- 'Bottom-band source citation strip, small sans-serif grey text, occasionally clipped by the slide edge.'
+family_hints:
+- 'Netmeds brand palette: teal/cyan/green triad used consistently for header banner, accent stripe, and callout fills.'
+- 'PESTEL-style macro-factor mini-series (p063-p068) sharing an identical two-column analytical template.'
+- 'Recurring text-clipping/overflow defect in source-footnote and stacked-callout text — appears systemic to the template rather than a one-off authoring slip.'
+quality_flags:
+- 'left-callout-text-clipped'
+- 'source-footnote-clipped-left'
+- 'title-banner-missing-category-suffix-vs-series'

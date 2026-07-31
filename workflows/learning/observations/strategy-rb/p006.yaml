@@ -1,0 +1,116 @@
+observation_id: 'obs.strategy-rb.p006'
+source_id: 'src.strategy-rb'
+page: 6
+slide_archetype: 'financial-projection'
+classification:
+  confidence: 0.92
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified. Clear multi-year revenue/cost table, unit economics (PPU earnings, contribution margin, breakeven), a market-sizing growth equation, and ROI framing — textbook financial-projection anatomy. Confidence raised slightly from 0.90 on render confirmation.'
+sections:
+  - section_id: 'sec-key-message'
+    section_name: 'Revenue promise claim banner'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'States the takeaway: projections show a promising, profitable market for the tablet handwash launch.'
+    expected_content_type: 'full claim sentence, bold, on solid accent-color band'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-logo-strip-header'
+    section_name: 'Sponsor logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent sponsor branding (Reckitt).'
+    expected_content_type: 'single sponsor wordmark/logo image'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-revenue-assumptions'
+    section_name: 'Unit-economics assumptions'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'left-column'
+    section_purpose: 'States the per-unit financial assumptions (earnings, margin, breakeven timing) underlying the projection table.'
+    expected_content_type: '3 dashed-outline boxes, each a label=value line (PPU earnings, contribution margin, breakeven month)'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - '''Revenue Projections'' solid orange header matches blk.section-header-chip.001; the 3 boxes themselves are single label=value lines rather than multi-line cards, so blk.insight-card.001 is not linked here.'
+  - section_id: 'sec-financial-table'
+    section_name: 'Multi-year revenue/cost projection table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'center (cols 2-6)'
+    section_purpose: 'Presents the sourced financial model backing the slide''s claim: market sizing, 5-year revenue targets, cost lines, and net profit.'
+    expected_content_type: 'native table: header row (Market size/Penetration/Frequency/WAC/Price), revenue rows, Year 1-5 columns of targets/market share/costs/net profit, green-shaded header and summary rows'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s coarse ''chart-zone'' label: this is a native data table (rows/columns of figures), not a chart with axes/bars/lines — reclassified to evidence-block per the taxonomy''s explicit ''mini-table'' signal. Flagged pass1-content-mismatch-corrected.'
+      - 'Rejected blk.colored-cell-gantt.001: shaded header/summary rows resemble the Gantt block''s colored-cell idiom, but this table has no task/phase rows against time-period columns — it is a P&L model, not a schedule.'
+  - section_id: 'sec-growth-assumption-footnote'
+    section_name: 'Market-share growth footnote'
+    section_archetype: 'assumption-note'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'center-right (below table)'
+    section_purpose: 'Discloses the YoY market-share growth assumption used to derive the 5-year table.'
+    expected_content_type: 'single small italic sentence (''*Assuming 30% growth in market share YoY'')'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-growth-equation-diagram'
+    section_name: 'Growth equation chain'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-band (full-width)'
+    section_purpose: 'Decomposes the headline revenue figure into its multiplicative drivers (users x penetration x frequency x price).'
+    expected_content_type: '5 black-filled, green-outlined ellipses (Growth Equation total, Users, Penetration, Frequency, Price) connected by ''='' and ''x'' operator glyphs'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Does not match any existing parametric diagram block (not a funnel/pyramid/2x2/issue-tree/flywheel) — recorded as a new candidate_block_schema (''equation-chain diagram'').'
+  - section_id: 'sec-deck-footer-band'
+    section_name: 'Team/institution/competition footer strip'
+    section_archetype: 'team-attribution'
+    parent_slide_archetype: 'financial-projection'
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'Persistent deck chrome identifying the team, institution, and competition.'
+    expected_content_type: '''TEAM LUCKNOW NAWABS'' text + ''IIM Lucknow'' navy box (left) + ''GLOBAL CHALLENGE 2022 / Entrepreneurs with Purpose'' lockup (right)'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: key-message banner + Reckitt logo top-right | left-column: Revenue Projections chip + 3 assumption boxes | center (cols 2-6): multi-year financial table + growth-assumption footnote below it | bottom-band: 5-node growth-equation chain | bottom-strip: team/institution/competition footer'
+  reading_flow: 'Top banner claim, then left assumptions column, then left-to-right and top-to-bottom through the financial table (market sizing row, then yearly projections, then net profit row), the small footnote beneath it, and finally the growth-equation chain at the very bottom before the footer.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#2CA050', name: 'bright green (banner fill, table header/summary row shading, equation-node outlines)' }
+    - { hex: '#FFF200', name: 'bright yellow (headline text)' }
+    - { hex: '#F07F1B', name: 'orange (''Revenue Projections'' chip)' }
+    - { hex: '#000000', name: 'black (growth-equation ellipse fills — new to this slide)' }
+    - { hex: '#1F4E9C', name: 'blue (assumption box values/labels)' }
+  font_tendencies: 'Serif deck-wide continues; the financial table itself uses a plain serif/regular numeral set with bold row labels — no italic emphasis convention here, a shift from p003/p005''s bold-italic lead-ins.'
+  spacing_rhythm: 'Dense grid table dominates the canvas; the growth-equation row below it uses wide even spacing between 5 equal-size ellipses joined by small operator glyphs.'
+  icon_style: 'No icons present on this slide — the first content slide in the deck without any icon or illustration, a density/register shift toward pure numeric/table content.'
+  chart_treatments: 'No chart objects — the entire financial argument is carried by a native shaded-row table (green header/summary rows, white data rows) plus a black-and-green equation-chain diagram; consistent with the corpus-wide preference for editable tables over chart objects.'
+candidate_block_schemas:
+  - 'Equation-chain diagram: N black-filled, colored-outline ellipses connected left-to-right by ''='' and ''x'' operator glyphs, decomposing a headline figure into multiplicative drivers — not covered by any of the 5 existing parametric diagram blocks.'
+  - 'Shaded-row financial P&L table: green-filled header and summary rows alternating with white data rows across a multi-year column set — distinct from blk.colored-cell-gantt.001 (which shades cells by task/phase against time, not by row role in a P&L).'
+family_hints:
+  - 'Green/yellow/orange palette holds for a 6th consecutive slide; black is introduced only for the equation-node fills, still outlined in the deck''s green accent.'
+  - 'First slide with zero icons — track whether financial/data-heavy slides in this deck consistently drop icon decoration in favor of dense tabular content.'
+quality_flags: ['pass1-content-mismatch-corrected']

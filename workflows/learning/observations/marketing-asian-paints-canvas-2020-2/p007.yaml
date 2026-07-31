@@ -1,0 +1,110 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-2.p007
+source_id: src.marketing-asian-paints-canvas-2020-2
+page: 7
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: financial-projection
+  rationale: 'Bottom two-thirds of the slide is a three-industry competitor benchmark (Paints: Nerolac/Berger/Dulux; Craft & Decor: Faber Castell/Itsy Bitsy; DIY Furniture: IKEA) with named competitors, social-post/lifestyle screenshots, and forward-looking "ADDITIONS" recommendations per industry - this is the visually dominant, and title-nav-confirmed ("Market Landscape" tab is gold-highlighted alongside "Product Mix"), content of the slide. The top strip is a smaller product-mix financial table and an India-vs-China macro comparison.'
+  escalation_reason: 'Corrected from pass-1, which set financial-projection as primary and competitive-landscape as secondary based on the top-of-canvas position of the financial table. On visual re-check, the competitor-benchmark section occupies roughly two-thirds of the canvas height and the deck-nav chevron highlights both "Product Mix" and "Market Landscape" as active for this slide - the two topics are closely balanced (a genuine hybrid), so primary/secondary have been swapped and confidence set to 0.72, just above the review threshold. Also corrected two coarse_sections labels that did not match the render: the "Product Mix Financials" zone is a plain data table (not a chart-zone, no axes/bars/pie), and the "India vs China" zone is a small comparison table (not an oversized-numeral stat-cluster) - both re-labeled evidence-block.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-section deck navigation chevron'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Orients the reader within the deck flow, marking this slide as bridging the Product Mix and Market Landscape sections.'
+    expected_content_type: 'five arrow-chevron labels with "Product Mix" and "Market Landscape" both highlighted gold and the rest red'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Two simultaneously highlighted tabs (rather than the usual single tab) signal this slide closes out Product Mix financials while opening Market Landscape content.'
+  - section_id: sec-financials-table
+    section_name: 'Product Mix Financials table'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-left (~55% width)'
+    section_purpose: 'Closes out the Product Mix section with year-1 revenue, profit, and cash-block projections and a sourcing note per product idea.'
+    expected_content_type: 'red vertical "PRODUCT MIX FINANCIALS" tab beside an 8-row table (Product / Revenue Yr.1 / Profits Yr.1 / Cash Block / Comments) plus a linked-spreadsheet icon'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-india-china-comparison
+    section_name: 'India vs China adoption-lag comparison'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-right'
+    section_purpose: 'Argues India''s DIY/e-commerce market is roughly a decade behind China''s on the same maturity curve, implying imminent growth.'
+    expected_content_type: 'small 2-column x 4-row table (GDP Growth Rate, Internet Penetration, Smartphone Penetration, IT & BPM Growth Rate for India 2018 vs China 2008) plus 2 bullet takeaways'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-competitor-benchmarks
+    section_name: 'Paints / Craft & Decor / DIY Furniture competitor columns'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom two-thirds, full-width (3-column row)'
+    section_purpose: 'Benchmarks named competitors in each of the three relevant industries against Asian Paints'' planned DIY offering, using real social-media and marketing examples.'
+    expected_content_type: 'three columns (Paints Industry: Nerolac/Berger/Dulux; Craft & Decor: Faber Castell/Itsy Bitsy; DIY Furniture: IKEA), each headed by a "Key Competitors" line and containing 1-3 screenshot/photo examples of competitor content'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Red vertical "COMPETITOR INSIGHTS" tab anchors the left edge of this whole zone, matching the tab device used on p003/p005/p006.'
+  - section_id: sec-craft-market-stat
+    section_name: 'Global arts & crafts market-size stat'
+    section_archetype: stat-cluster
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'center-bottom (within the Craft & Decor column)'
+    section_purpose: 'Adds a quantified market-growth signal to support entry into the craft/DIY content space.'
+    expected_content_type: 'bold figure "USD 54530mn by 2026" with a small ascending bar-chart icon and "CAGR(2020-26) ~21.5%" caption'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-strategic-additions
+    section_name: 'ADDITIONS recommendation callouts'
+    section_archetype: insight-card
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-edge, full-width (beneath the competitor columns)'
+    section_purpose: 'Converts each competitor-benchmark observation into a specific recommended action for Asian Paints'' own DIY marketing.'
+    expected_content_type: 'red vertical "ADDITIONS" tab beside four dashed-orange-border callouts (Contests on Social Media, Build DIY community, DIY Content - social media, Penetration into furniture) each with a blue underlined sub-heading and 2-3 bullets'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-source-footnote
+    section_name: 'Data basis and source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-edge'
+    section_purpose: 'Discloses the currency/units basis for the financial table and the source of the craft-market projection.'
+    expected_content_type: 'small italic note ("*All values in INR Cr.; Cost and Market size working is available in excel sheet shared.") on the left and a blue italic source citation ("Source: Investyadnya Report 2020, Analysis of top paint stocks in India") on the right'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top strip (~30% height): PRODUCT MIX FINANCIALS table (left ~55%) and an India-vs-China comparison table with bullets (right). Bottom two-thirds: three competitor-benchmark columns (Paints Industry, Craft & Decor, DIY Furniture) under a "COMPETITOR INSIGHTS" vertical tab, each paired with a dashed-border "ADDITIONS" recommendation callout along the bottom edge. A source/units footnote runs along the very bottom.'
+  reading_flow: 'Top-left to top-right across the two financial/macro tables, then down and left-to-right across the three competitor-benchmark columns, then down into each column''s ADDITIONS callout, ending at the bottom footnote.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red vertical tab labels: PRODUCT MIX FINANCIALS, COMPETITOR INSIGHTS, ADDITIONS)'
+    - '#F2A900 (gold financial-table header row)'
+    - '#FDF2CC / #D9D9D9 (alternating pale-yellow and gray row banding in the two top tables)'
+    - '#ED7D31 (dashed-orange ADDITIONS callout borders)'
+  fonts: 'Sans-serif throughout; bold table headers; regular table body text; blue underlined sub-headings within ADDITIONS callouts; small italic blue source footnote.'
+  spacing: 'Dense multi-table, multi-image grid; red vertical tabs consistently anchor the left edge of each major zone, matching the device used on p003/p005/p006.'
+  icon_style: 'Mostly screenshot/photo-based competitor evidence rather than illustrated icons; a small gold medal icon and a small ascending bar-chart icon appear once each in the Craft & Decor column.'
+  chart_treatment: 'No full chart-zones; one small embedded bar-chart icon supports a single CAGR stat, otherwise all data is tabular.'
+candidate_block_schemas:
+  - 'Three-column "Key Competitors" benchmark row: named competitor list + 1-3 real social-media/marketing screenshots per industry.'
+  - 'Dashed-orange "recommendation" callout with a blue underlined sub-heading, paired one-to-one beneath each competitor-benchmark column.'
+  - 'Two-line closing footnote pattern: left-aligned units/basis note + right-aligned source citation.'
+family_hints:
+  - 'Red vertical rotated tab device (PRODUCT MIX FINANCIALS / COMPETITOR INSIGHTS / ADDITIONS) is the same recurring divider seen on p003, p005, and p006 - a confirmed deck-wide family signature.'
+  - 'Dual-highlighted deck-nav chevron (two gold tabs at once) is unique to this slide among the batch and marks a section-bridging slide - worth checking whether this recurs elsewhere in the corpus as a transition-slide signal.'
+quality_flags:
+  - 'pass1-content-mismatch-corrected: pass-1 labeled the top-left table as chart-zone and the top-right table as stat-cluster; both are plain data tables on visual check (no axes/bars/pies, no oversized standalone numerals), and have been re-labeled evidence-block.'
+  - 'Slide is a genuine primary/secondary hybrid (competitive-landscape vs financial-projection); confidence set at 0.72, just above the review threshold - flagging for orchestrator awareness given the close balance.'

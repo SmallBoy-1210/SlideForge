@@ -1,0 +1,101 @@
+observation_id: obs.strategy-natwest-2022.p001
+source_id: src.strategy-natwest-2022
+page: 1
+slide_archetype: title
+classification:
+  primary: title
+  confidence: 0.93
+  classified_by: haiku-pass1
+  rationale: 'Verified against render. Textbook title slide: competition name ''NATWEST
+    CASE STUDY CHALLENGE 2022'' in large bold white uppercase display text over a
+    diagonal purple-to-lavender split band, with a translucent double-exposed photo
+    of a NatWest storefront sign filling the right two-thirds. Small NatWest logo
+    badge bottom-right. No body argument, sparse content, deck opener. Pass-1 rationale
+    confirmed accurate; confidence nudged from 0.92 to 0.93 given the unambiguous
+    match to the corpus split-band-bookend title pattern.'
+sections:
+- section_id: sec-slide-title
+  section_name: Deck title
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: left-half, vertically centered upper-third
+  section_purpose: State the competition/case name that opens the deck.
+  expected_content_type: 2-line display headline
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.split-band-bookend.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Bold uppercase sans-serif, left-aligned, sits inside/beside a thin white open-bracket
+    decorative frame motif.'
+  - 'White text only works because it sits on the darker (left) half of the diagonal
+    split; do not reuse over the lighter photo half.'
+- section_id: sec-hero-visual
+  section_name: Storefront hero photo
+  section_archetype: hero-visual
+  parent_slide_archetype: title
+  relative_position: right two-thirds, full-bleed, diagonal split from top-center
+    to bottom-right-of-center
+  section_purpose: Set brand tone/context with thematic NatWest storefront imagery
+    rather than carry data.
+  expected_content_type: full-bleed photograph, double-exposed with a faint wordmark
+    watermark
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.split-band-bookend.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Diagonal edge (not vertical/horizontal) separates hero photo from the title
+    band -- a distinguishing geometry cue for this family.'
+  - 'Photo is tinted/blended with the same purple hue as the title band so the two
+    halves read as one composition, not a collage.'
+- section_id: sec-logo-strip
+  section_name: NatWest logo badge
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: bottom-right corner
+  section_purpose: Brand attribution for the sponsoring institution.
+  expected_content_type: single small logo lockup on a solid purple tile
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Only one logo present on this page (NatWest) -- not a dual-logo lockup; do not
+    force-link blk.dual-logo-header.001 without a second (institution/team) mark
+    visible.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left-third: title text over solid deep-purple field; right two-thirds:
+    diagonal-cut hero photo with translucent wordmark; bottom-right corner: small
+    NatWest logo tile.'
+  reading_flow: 'title text (top-left) -> diagonal hero photo (sweeps eye right)
+    -> logo badge (bottom-right) as final brand confirmation.'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - 'deep plum/purple #4B2E5B (title band fill)'
+  - 'light lavender-pink gradient #D8C9DC (lower-left fade)'
+  - 'white #FFFFFF (title text, bracket motif)'
+  - 'NatWest red #C8102E (logo mark accent)'
+  font_tendencies: 'Bold, wide-tracked sans-serif in all-caps for the display title;
+    no serif present.'
+  spacing_rhythm: 'Very generous whitespace; single content block plus logo, large
+    unused canvas area lower-left.'
+  icon_style: 'One geometric line-art open-bracket/frame motif beside the title --
+    minimal, architectural, not part of a numbered icon system.'
+  chart_treatments: 'None on this page.'
+candidate_block_schemas:
+- 'Diagonal split-band title template: solid color band (left) + double-exposed
+  full-bleed photo (right) + corner logo -- matches blk.split-band-bookend.001 anatomy
+  (full-bleed background treatment, large display title, logo lockup) closely enough
+  to link directly rather than describe as new.'
+family_hints:
+- 'Diagonal (not horizontal/vertical) split geometry distinguishes this family from
+  the corpus''s observed horizontal/vertical split-band variants.'
+- 'Corporate purple palette with photographic double-exposure treatment on the hero
+  half.'
+- 'Bracket/frame line motif recurs as a possible deck-wide graphic device -- watch
+  for repetition on later pages.'
+quality_flags: []

@@ -1,0 +1,86 @@
+observation_id: obs.test8.p014
+source_id: src.test8
+page: 14
+slide_archetype: comparison
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Comparison slide "Why Quinoa?: Quinoa vs Chia Seeds" - page 1 of 3.
+    Evaluates quinoa against chia seeds using side-by-side comparison format. Sections
+    on "Calories and Carbs" (text + macro ratios table), "Dietary Fiber" (text box),
+    "Sugar" (text box). Text-based comparative analysis with specific numerical comparisons
+    supporting quinoa superiority claim. Visually verified.'
+sections:
+- section_id: sec-slide-title
+  section_name: Why Quinoa vs Chia Seeds series title
+  section_archetype: slide-title
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: Frame this page as part 1 of a 3-page prose-comparison series justifying
+    quinoa over chia seeds.
+  expected_content_type: short centered bold title, constant across the 3-page series
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-nutrient-insight-cards
+  section_name: Calories/Carbs/Fiber/Sugar comparison cards
+  section_archetype: insight-card
+  parent_slide_archetype: comparison
+  relative_position: full-bleed
+  section_purpose: Present a grid of topic-labeled comparison cards, each covering
+    one nutrient dimension between quinoa and chia seeds with a bolded comparative
+    claim.
+  expected_content_type: 'bordered card: small-caps category label (optional) + topic
+    heading + 2-3 sentence bolded-claim prose, one card embeds a 2-column mini data
+    table'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 4 cards this page (Calories, Carbohydrates, Dietary Fiber, Sugar), asymmetric
+    grid sized by content length, not a uniform matrix.
+  - A bold lead-in clause states the comparative claim; the remainder of the sentence
+    is regular weight.
+  - Only the first sub-topic group carries a small gray category label ('CALORIES
+    AND CARBS') above it.
+  linked_block_schema_ids:
+  - blk.insight-card.001
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: centered bold series title. Below: a small gray category label
+    over a 2-column top row of cards (Calories with embedded table, Carbohydrates)
+    and a 2-column bottom row of cards (Dietary Fiber, Sugar), all thin-bordered rounded
+    rectangles on white.'
+  reading_flow: Title establishes series subject; cards read left-to-right, top-to-bottom
+    by nutrient topic.
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#FFFFFF background'
+  - '#A9C9E8 light-blue outer border'
+  - '#1A1A1A black bold title/lead-in text'
+  - '#6E6E6E gray secondary body text and category labels'
+  - '#B0B0B0 thin gray card borders'
+  font_tendencies: Sans-serif; bold black card headings; bold lead-in clause + regular-weight
+    remainder within body sentences; small-caps gray category labels.
+  spacing_rhythm: Card-grid layout with visible card borders and moderate internal
+    padding; noticeable empty whitespace at the bottom of the canvas.
+  icon_style: None - relies on card borders and typographic hierarchy only, no icons.
+  chart_treatments: None - one card embeds a small 2-column macro-ratio data table,
+    not a chart.
+candidate_block_schemas:
+- 'labeled-insight-card-grid: thin-bordered cards with a heading + bold-lead-in prose,
+  arranged in an asymmetric grid under an optional small-caps category label'
+family_hints:
+- Plain-white insight-card comparison sub-family (p014-p016) - no icons, no dashed
+  zones, relies purely on card borders and bold/regular text-weight contrast, distinct
+  from both the icon-heavy infographic family (p002-p006) and the pure-table family
+  (p011-p013).
+- Bold-lead-in-then-regular-explanation sentence convention recurs here too, consistent
+  with p002-p004.
+quality_flags:
+- 'coherence-reviewed-accepted: legitimate comparison WITHOUT a criterion-row/option-column.
+  A card-grid comparison — bordered insight-cards grouped under nutrient-category
+  labels, each pairing a topic heading with a comparative claim in prose. Render-verified
+  2026-07-29. The published family comparison--insight-card-grid describes exactly
+  this structure; the criterion-row signature covers the ruled-matrix variant only.'

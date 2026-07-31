@@ -1,0 +1,106 @@
+observation_id: 'obs.marketing-rebel-foods.p011'
+source_id: 'src.marketing-rebel-foods'
+page: 11
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.8
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'solution-overview'
+  rationale: 'Recommends competitive differentiation strategy through quality, delivery, marketing, and subscription programs. Proposes how EatSure positions itself as a major player via multiple strategic initiatives (Premium Quality, Faster Delivery, Creative Marketing, etc.). Secondary solution-overview element frames the overall positioning strategy. Verified against the p011.png render: the title asks "How can EatSure position itself as a major player" and the body pairs a USP claim with a Strategy action across 6 initiatives -- a recommendation-panel + supporting-rationale pattern -- confirming the primary call; kept unchanged.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Positioning question title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'Poses the framing question the slide answers -- how EatSure can position itself as a major player.'
+    expected_content_type: 'left-aligned bold single-line title'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same purple full-bleed band treatment as pp009-010; phrased as a question rather than carrying a "(n/4)" sequence marker.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud brand lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-right'
+    section_purpose: 'Persistent brand identification (EatSure Cloud) repeated on every content slide of the deck.'
+    expected_content_type: 'EatSure "Cloud" wordmark logo'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-key-message'
+    section_name: 'Differentiation claim beneath the title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'upper-band'
+    section_purpose: 'States the answer to the title''s question: differentiation via quality, exclusivity, and personalized service positions EatSure as a major player.'
+    expected_content_type: 'italic full-sentence claim spanning the slide width'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Same family treatment as the italic subtitles on pp009-010.'
+  - section_id: 'sec-usp-strategy-panels'
+    section_name: 'USP + Strategy differentiator panels'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'r1c1-r1c3 and r2c1-r2c3 (6 of the 8 grid cells)'
+    section_purpose: 'Presents six differentiation levers (Premium Quality Assurance, Faster & Reliable Delivery, Creative Marketing, Subscription Programs, Bulk Order Discounts, Transparency in Ingredients), each paired with its rationale and its concrete execution strategy.'
+    expected_content_type: 'purple header bar + green-dashed "USP:" box + blue-dashed "Strategy:" box, repeated per lever'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Every panel shares the identical two-part internal anatomy: a green USP box (the differentiator claim, functioning as supporting-rationale) stacked above a blue Strategy box (the concrete recommended action).'
+      - 'Bold inline emphasis is used inside Strategy boxes to call out target segments (e.g. "college parties, office events & community gatherings").'
+  - section_id: 'sec-value-icons'
+    section_name: 'Why to go for EatSure-Rebel Foods cell'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'r1c4'
+    section_purpose: 'Lists four platform-level value propositions (sustainable packaging, personalized AI recommendations, one-stop platform, flexible payment options) reinforcing the positioning argument.'
+    expected_content_type: '2x2 grid of line icon + caption'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Identical icon-plus-caption anatomy and icon set to p010''s r1c4 cell of the same name -- this is a recurring value-proposition block reused verbatim across the two slides.'
+  - section_id: 'sec-brand-showcase'
+    section_name: 'Advertise USP of Rebel Foods Brands cell'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'r2c4'
+    section_purpose: 'Showcases four Rebel Foods sub-brands (Faasos, Behrouz, Oven Story, Mandarin Oak) with a one-line positioning tagline each.'
+    expected_content_type: '2x2 grid of brand logo + bold 1-2 line tagline'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Identical cell to p010''s r2c4 -- brand logos substitute for icons in an otherwise standard insight-card anatomy; this pair of cells (r1c4/r2c4) is reused verbatim across pp010-011.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: purple bar with left-aligned question title and right-aligned logo; below it: italic subtitle line; body: a 4-column by 2-row grid separated by thin dashed vertical/horizontal rules -- columns 1-3 in both rows hold a purple header bar over a green "USP:" box and a blue "Strategy:" box; column 4 holds two icon/logo-plus-caption showcase cells (value props on row 1, sub-brand taglines on row 2); small page-number "11" bottom-right corner.'
+  reading_flow: 'Top-down for the title/subtitle, then left-to-right across columns 1-3 reading USP-then-Strategy within each cell, with column 4 read as a separate 2x2 showcase grid on each row.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - 'header bars solid purple approx #453E90 with white bold text'
+    - 'USP boxes pale green fill approx #D9EAD3 with dark green dashed borders'
+    - 'Strategy boxes pale blue fill approx #DCEEF9 with dark green dashed borders'
+    - 'value-prop icons solid purple approx #4B3F91; brand logos in each sub-brand''s own native colors (Faasos gold, Behrouz black/gold, Oven Story maroon, Mandarin Oak red)'
+  font_tendencies: 'Sans-serif throughout; bold underlined "USP:" and "Strategy:" micro-labels; regular weight body copy with occasional bold emphasis on key phrases.'
+  spacing_rhythm: 'Even 4-column grid with matched row heights; USP/Strategy sub-boxes are stacked with a small consistent gap within each cell.'
+  icon_style: 'Simple purple outline glyphs (globe, laptop, lightbulb-head, coin stack) in the r1c4 cell; real brand logos (not icons) in the r2c4 cell.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+  - 'two-part differentiator panel: purple header + green "USP" box + blue "Strategy" box'
+  - '2x2 icon-plus-caption value-proposition grid'
+  - '2x2 brand-logo-plus-tagline showcase grid'
+family_hints:
+  - 'Green/blue dashed-box pairing (USP vs Strategy) is a distinct two-tone convention from the single-tone dotted boxes on pp009-010 -- likely marks an "argument vs action" split within the same visual family.'
+  - 'The r1c4/r2c4 showcase cells are reused verbatim between p010 and p011, suggesting they are a fixed recurring block in this deck''s template rather than one-off content.'
+  - 'Consistent purple header-bar + dashed-border-box vocabulary across pp009-011 confirms one cohesive design family for this deck''s "Solution" slide run.'
+quality_flags: []

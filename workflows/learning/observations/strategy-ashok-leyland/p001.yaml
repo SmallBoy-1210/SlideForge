@@ -1,0 +1,84 @@
+observation_id: obs.strategy-ashok-leyland.p001
+source_id: src.strategy-ashok-leyland
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  secondary_archetype: 'team-intro'
+  rationale: 'Render-confirmed: full-bleed photographic background (police/ambulance light bar, foreshadowing the emergency-vehicle product), italic serif display title ''Navigating New Horizons'' with subtitle ''Strategic Leap into New Markets'', team name ''Team Luminaries'' and institution ''IIM Lucknow'' centered beneath. IIM Lucknow crest top-left and Ashok Leyland logo top-right. Bottom third is a solid blue band carrying 4 team-member photo tiles with name + summer-internship + prior-experience captions. Sparse argument content confirms title as primary; the persona row fully satisfies team-intro''s typical sections, so recorded as secondary_archetype rather than a hybrid escalation.'
+sections:
+  - section_id: sec-logo-strip
+    section_name: 'Institution + sponsor logo pair'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'top-band (corners)'
+    section_purpose: 'Brand the submission with host-institution and case-sponsor identity'
+    expected_content_type: '2 logo images, one per top corner'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Corner positions are pixel-stable; IIM Lucknow crest left, Ashok Leyland wordmark right']
+  - section_id: sec-display-title
+    section_name: 'Case/deck display title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'upper-center'
+    section_purpose: 'State the deck/case name and its strategic framing subtitle'
+    expected_content_type: 'italic serif 2-line display title + sans-serif subtitle line'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-team-attribution
+    section_name: 'Team name and institution line'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'center, below subtitle'
+    section_purpose: 'Attribute the submission to its team and institution'
+    expected_content_type: 'team name + institution, 2 short lines, no portraits'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-hero-photo
+    section_name: 'Full-bleed thematic background photo'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'full-bleed background, upper two-thirds'
+    section_purpose: 'Set an evocative emergency-response tone behind the title, foreshadowing the mobile-healthcare product'
+    expected_content_type: 'full-bleed photographic image (vehicle light bar, night scene)'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-persona-row
+    section_name: 'Team member credential tiles'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-band'
+    section_purpose: 'Introduce each team member with a photo and internship/prior-experience credentials'
+    expected_content_type: 'photo + name + 2-line credential caption, repeated x4'
+    visual_priority: 3
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Exactly 4 equal-size rounded-square photo tiles evenly spaced on a solid blue footer band']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band corners: dual logos; upper two-thirds: full-bleed hero photo with overlaid display title, subtitle, team/institution text; bottom third: solid blue band with 4 persona photo tiles + captions'
+  reading_flow: 'top-down: logos -> display title -> subtitle -> team/institution -> persona row'
+  density: sparse
+token_readings:
+  dominant_colors: ['near-black photographic background (~#0B1220)', 'pale powder-blue subtitle text (~#B9CBEE)', 'white display-title text (~#FFFFFF)', 'solid mid-blue footer band (~#2B4C8C)', 'warm red/amber light-bar glow (~#D3402B)']
+  fonts: 'Display title and subtitle in an italic serif (Georgia/Cambria-like); team-name and captions in a rounded sans-serif'
+  spacing_rhythm: 'generous vertical whitespace stacking title -> subtitle -> team/institution; persona tiles evenly gapped along the bottom band'
+  icon_style: 'none — photographic and portrait imagery only'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Full-bleed photographic title/bookend template with overlaid serif display title and a bottom persona-credential band'
+family_hints:
+  - 'Serif display title over full-bleed photographic background is a distinct register from the sans-serif infographic body slides — bookend vs. body is a two-register family split in this deck'
+  - 'Corner logo pair (institution left, sponsor right) recurs at fixed positions across bookends'
+quality_flags: []

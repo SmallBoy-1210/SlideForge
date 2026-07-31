@@ -1,0 +1,91 @@
+observation_id: obs.strategy-lodha.p001
+source_id: src.strategy-lodha
+page: 1
+slide_archetype: title
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Textbook title slide with sparse content, large display text (EDITION
+    10, SOAR FOR MORE), team member portraits with names, logos (Lodha, IIM), and
+    tagline. No body argument or dense data. Render-verified by Sonnet pass-2: no
+    disagreement.'
+sections:
+  - section_id: sec-title
+    section_name: 'Deck title lockup'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-band (left-half, upper third)'
+    section_purpose: 'State the competition edition and deck tagline as the opening display headline.'
+    expected_content_type: 'two-line display headline (kicker + title)'
+    visual_priority: 1
+    linked_block_schema_ids: [blk.split-band-bookend.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Kicker line (''EDITION 10'') sits above the larger bold title (''SOAR FOR MORE'') in the same block.'
+  - section_id: sec-hero-visual
+    section_name: 'Collage hero art'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: 'top-band (right two-thirds), full-bleed'
+    section_purpose: 'Set a creative/ideation tone (torn-paper hands cupping a glowing lightbulb) rather than carry data.'
+    expected_content_type: 'decorative illustrated/photographic collage'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.split-band-bookend.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No labels or data inside this zone -- purely thematic.'
+  - section_id: sec-team-portraits
+    section_name: 'Team member portrait row'
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'bottom-strip (left two-thirds)'
+    section_purpose: 'Introduce the four team members by photo and name.'
+    expected_content_type: 'circular photo + first/last name caption, x4'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 4 portraits, evenly spaced, identical gold-ring photo treatment.'
+  - section_id: sec-logo-strip
+    section_name: 'Institution + sponsor logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'bottom-strip (right third, upper)'
+    section_purpose: 'Brand the submission with the case sponsor (Lodha) and host institution (IIM Lucknow) marks.'
+    expected_content_type: '2 logo marks side by side'
+    visual_priority: 3
+    linked_block_schema_ids: [blk.dual-logo-header.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Footer-cluster placement (both logos together, not opposite corners) -- matches the footer-strip variant of blk.dual-logo-header.001 rather than the corner-pair variant.'
+  - section_id: sec-team-attribution
+    section_name: 'Team name banner'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: 'bottom-strip (right third, lower)'
+    section_purpose: 'Name the team and state its one-line positioning tagline.'
+    expected_content_type: 'team name + short tagline in a rounded gold banner'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top ~65% height: full-bleed halftone paper-texture collage hero with large display title (EDITION 10 / SOAR FOR MORE) left-of-center, decorative torn-paper hands+lightbulb graphic right side; thin gray-and-gold accent bar spans the very top edge. Bottom ~35%: white band containing 4 circular team-member photo portraits with name captions in a left-aligned row, and at far right a dual-logo lockup (Lodha + IIM Lucknow) stacked above a rounded gold banner reading ''Team HellGoats'' / tagline.'
+  reading_flow: 'Top accent bar -> hero collage/title (primary read) -> left-to-right along the bottom portrait row -> right-aligned logo + team-name banner as closing beat.'
+  density: sparse
+token_readings:
+  dominant_colors: ['#F4F1EA cream/paper background', '#1A1A1A near-black title text', '#C9962E gold accent bar and team-name banner', '#C9962E gold circle portrait rings']
+  fonts: 'Bold wide-tracked sans-serif for the display title (EDITION 10 / SOAR FOR MORE); regular sans-serif for names and tagline; no serif observed anywhere on this page.'
+  spacing_rhythm: 'Generous full-bleed hero with large negative space; bottom band uses even horizontal spacing between the 4 portrait roundels.'
+  icon_style: 'None -- hero art is a photographic/halftone illustrated collage (paper texture, hands, lightbulb), not the icon vocabulary used elsewhere in the deck.'
+  chart_treatments: 'n/a (no data on this slide)'
+candidate_block_schemas:
+  - 'Full-bleed collage-hero bookend template matching blk.split-band-bookend.001 anatomy (background art + display title + logo lockup + team credits) -- linked rather than re-described.'
+family_hints:
+  - 'Gold/mustard-and-charcoal consulting palette established here recurs as the deck chrome color on every subsequent content slide (nav strip, header chips).'
+  - 'Circular gold-ringed portrait photos for the team-intro row -- distinct treatment from the plain-icon persona cards used later (p6), useful for family clustering by portrait-vs-icon persona style.'
+quality_flags: []

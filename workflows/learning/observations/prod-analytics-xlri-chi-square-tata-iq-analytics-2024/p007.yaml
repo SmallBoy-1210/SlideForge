@@ -1,0 +1,105 @@
+observation_id: obs.prod-analytics-xlri-chi-square-tata-iq-analytics-2024.p007
+source_id: src.prod-analytics-xlri-chi-square-tata-iq-analytics-2024
+page: 7
+slide_archetype: diagnosis
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Time-series anomaly detection analysis investigating spikes in loan delinquency rates. Approach section shows 4-step filtering and grouping workflow. Analysis section presents: line chart of Month-over-Month Average Delinquency Status showing spike in Q2 2020; three supporting time-series charts (Debt-to-Income Ratio, customer loan-to-value, Loans without Mortgage Insurance) all showing correlated spike patterns; findings text explaining root causes (two financial ratios exceeded thresholds, large number of uninsured loans). References provided. Signals: anomaly detection in time-series, multi-factor root cause analysis, temporal anomaly investigation.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Problem 4 title'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Name the delinquency-spike-detection problem under investigation (topic label, not a claim).'
+    expected_content_type: 'single-line bold headline'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-approach-steps
+    section_name: 'Approach 4-step chevron row'
+    section_archetype: phase-row
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band (below title)'
+    section_purpose: 'Lay out the ordered method (filter RA values, convert datatype, group and average by payment date, plot delinquency rates) before showing results.'
+    expected_content_type: '4 sequential chevron-arrow shapes, each with 1-2 sentences of method text'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: corrected from "framework-diagram-zone" to phase-row, consistent with p002-p006.'
+  - section_id: sec-delinquency-chart
+    section_name: 'MoM average delinquency status line chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'center-left'
+    section_purpose: 'Show the time-series spike in delinquency status around Q2 2020.'
+    expected_content_type: 'single line chart, dense monthly x-axis (201802-202305), y-axis 0-0.14'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-analysis-findings
+    section_name: 'Root-cause analysis bullets'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: diagnosis
+    relative_position: 'center-right'
+    section_purpose: 'Explain the root causes behind the delinquency spike (DSY/LTV ratio thresholds, uninsured loans outside CARES Act coverage).'
+    expected_content_type: '3-bullet list, 1-2 sentences each'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-trend-charts
+    section_name: 'DTI / CLTV / uninsured-loans trend charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip (3-panel row)'
+    section_purpose: 'Corroborate the delinquency spike with three correlated financial-ratio and volume trends over the same period.'
+    expected_content_type: '3 side-by-side line charts, each with dense monthly x-axis labels'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-references
+    section_name: 'References list'
+    section_archetype: reference-list
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite the external articles supporting the CARES Act / mortgage-delinquency claims made in the analysis.'
+    expected_content_type: 'bold "References" heading + 2 bulleted hyperlinked URLs'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: pass-1 tagged this "source-footnote-strip", but the text is regular body size under a styled heading matching other section headers on the slide (not tiny bottom-edge text) — corrected to reference-list per the taxonomy distinction.'
+  - section_id: sec-footer-logos
+    section_name: 'Footer brand marks'
+    section_archetype: logo-strip
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent brand chrome carried onto content slides.'
+    expected_content_type: 'small circular Chi Square mark (bottom-left) + DARVIX/Tata Insights lockup (bottom-right)'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+quality_flags: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title; below: 4-chevron approach row; center-left: delinquency line chart; center-right: analysis bullets; bottom-strip: 3-panel trend chart row; very-bottom: references list + footer logos'
+  reading_flow: 'title -> approach chevrons -> delinquency chart (left) + analysis bullets (right) -> 3 corroborating trend charts -> references'
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: '#3F8F3F', name: 'deck green (headings, chevrons, chart lines)' }
+    - { hex: '#E7F2E2', name: 'pale green fill (chevron boxes, references box)' }
+    - { hex: '#FFFFFF', name: 'white canvas' }
+    - { hex: '#1155CC', name: 'hyperlink blue (reference URLs)' }
+  fonts:
+    - 'Bold green sans-serif for headings, consistent with earlier pages'
+    - 'Regular dark-grey/black sans-serif for body/bullets/chart text'
+  spacing_rhythm: 'Same stacked-band rhythm; vertical rule separates the two upper analysis columns and the three lower trend-chart panels'
+  icon_style: 'None present on this page'
+  chart_treatments: 'Four single-hue green line charts sharing the same dense monthly x-axis tick style, visually reinforcing the correlated-spike argument'
+candidate_block_schemas: []
+family_hints:
+  - 'Consistent title -> chevron-approach -> chart+bullets -> corroborating charts -> references rhythm; references-as-bulleted-heading (not tiny footnote) recurs distinctly from the single-line "Reference:" seen on p004.'

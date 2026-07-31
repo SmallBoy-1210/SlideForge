@@ -1,0 +1,102 @@
+observation_id: obs.strategy-lodha.p010
+source_id: src.strategy-lodha
+page: 10
+slide_archetype: go-to-market
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Distribution/Go-to-market strategy slide with headline: "Affluent Seek
+    Exclusivity via Direct Sales, Young Professionals Favor Digital & Corporate Tie-ups."
+    Shows sales channels by customer type and their respective channel-wise focus
+    or targets. Two customer segments (Affluent Individuals & Families vs. Young
+    Professionals & Entrepreneurs) each with distinct channels. Render-verified by
+    Sonnet pass-2: no disagreement.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'GTM headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width, below nav)'
+    section_purpose: 'State which channel each customer segment favors.'
+    expected_content_type: 'one-sentence claim with the two segment names highlighted in color'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Segment names ("Affluent", "Young Professionals") are colored inline to match each column below.'
+  - section_id: sec-nav
+    section_name: 'Deck section nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress with DISTRIBUTION STRATEGY active.'
+    expected_content_type: '10 short section-name chevrons, one active'
+    visual_priority: 4
+    linked_block_schema_ids: [blk.chevron-nav-strip.001]
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-segment-left
+    section_name: 'Affluent Individuals & Families channel column'
+    section_archetype: option-column
+    parent_slide_archetype: go-to-market
+    relative_position: 'left-half'
+    section_purpose: 'Detail the 3 recommended channels for the affluent segment.'
+    expected_content_type: 'intro paragraph + 3 dashed channel cards, each icon/logo + "MUST HAVE" tag + description'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001, blk.icon-label-list.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Each channel card carries a small green "MUST HAVE" speech-bubble badge in its top-right corner.'
+  - section_id: sec-segment-right
+    section_name: 'Young Professionals & Entrepreneurs channel column'
+    section_archetype: option-column
+    parent_slide_archetype: go-to-market
+    relative_position: 'right-half'
+    section_purpose: 'Detail the 3 recommended channels for the young-professional segment.'
+    expected_content_type: 'intro paragraph + 3 dashed channel cards, each icon/logo + "MUST HAVE" tag + description'
+    visual_priority: 2
+    linked_block_schema_ids: [blk.insight-card.001, blk.icon-label-list.001]
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same "MUST HAVE" badge convention as the left column.'
+  - section_id: sec-channel-focus-left
+    section_name: 'Channel focus (Affluent)'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-left'
+    section_purpose: 'Give 3 tactical guidance statements for executing the affluent-segment channel strategy.'
+    expected_content_type: '3 rounded-pill bullet statements'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-channel-focus-right
+    section_name: 'Channel focus (Young Professionals)'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-right'
+    section_purpose: 'Give 3 tactical guidance statements for executing the young-professional channel strategy.'
+    expected_content_type: '3 rounded-pill bullet statements'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top nav strip, then a centered key-message headline. Below, a vertical divider splits the slide into two mirrored halves (Affluent left, Young Professionals right), each with an intro paragraph, a "How to reach them?" subheader, 3 dashed channel cards with logos and MUST HAVE badges, and a gray "Channel focus" side-label with 3 pill bullets at the bottom.'
+  reading_flow: 'Headline first, then left column top-to-bottom, then right column top-to-bottom (or side-by-side comparison of the two halves).'
+  density: dense
+token_readings:
+  dominant_colors: ['#A9822E gold dashed card borders', '#D6CBB0 tan "Channel focus" pill fill', '#7FBF8F green "MUST HAVE" badge', '#1A1A1A charcoal text']
+  fonts: 'Bold sans-serif headline and subheaders; regular sans-serif card body text; small caps "MUST HAVE" badge label.'
+  spacing_rhythm: 'Strict left/right mirror symmetry with a thin vertical rule divider.'
+  icon_style: 'Flat full-color illustration icons (person avatars) plus real third-party brand logos (Sotheby''s, Knight Frank, Julius Bar, Kotak) inside the channel cards.'
+  chart_treatments: 'n/a (no charts on this page)'
+candidate_block_schemas:
+  - 'Green speech-bubble "MUST HAVE" corner badge on channel cards -- a small recurring emphasis device (also on p11); candidate new micro-block if corroborated elsewhere.'
+family_hints:
+  - 'Mirrored two-column option-column layout with a vertical rule divider recurs identically on p11 -- a strong within-deck family signal for GTM/channel-strategy pages.'
+quality_flags: []

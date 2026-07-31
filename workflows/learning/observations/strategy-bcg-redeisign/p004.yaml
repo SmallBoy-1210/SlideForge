@@ -1,0 +1,167 @@
+observation_id: 'obs.strategy-bcg-redeisign.p004'
+source_id: 'src.strategy-bcg-redeisign'
+page: 4
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.92
+  classified_by: 'haiku-pass1'
+  rationale: 'Verified against render p004.png. Deep dive into one recommendation: "Workforce
+    initiative deep dive: Boosting employability..." States what should be done (10%
+    representation, skill development, safe working environment), rationale (1% GDP
+    loss), operating model with five pillars, partnerships, and a detailed KPI framework.
+    Classic recommendation: imperative headline, chosen action, supporting logic, implementation
+    roadmap.'
+sections:
+- section_id: sec-title
+  section_name: 'Governing headline'
+  section_archetype: key-message-banner
+  parent_slide_archetype: 'recommendation'
+  relative_position: top-band
+  section_purpose: 'State the specific recommendation: boosting workforce employability,
+    employment opportunities, and safe working environment for LGBTQ+ individuals.'
+  expected_content_type: 'two-line bold headline'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-impact-stat
+  section_name: 'GDP-loss stat'
+  section_archetype: stat-cluster
+  parent_slide_archetype: 'recommendation'
+  relative_position: 'top-right'
+  section_purpose: 'Justify the recommendation''s urgency with the estimated GDP loss
+    from non-integration.'
+  expected_content_type: 'large red numeral + down-arrow icon + caption'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-strategic-priorities
+  section_name: 'Strategic priorities panel'
+  section_archetype: recommendation-panel
+  parent_slide_archetype: 'recommendation'
+  relative_position: 'left-third (upper)'
+  section_purpose: 'State the three chosen strategic actions that make up the workforce
+    recommendation.'
+  expected_content_type: 'chip header + 3 icon-boxes, each a bold sub-heading and 2-4
+    bullet actions'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  - blk.insight-card.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Corrected from pass-1''s single ''left-upper: recommendation-panel'' label: this
+    zone alone is the recommendation-panel; the budget and partnership zones beneath
+    it are separate sections pass-1 did not distinguish (pass1-content-mismatch-corrected).'
+- section_id: sec-budget-allocation
+  section_name: 'Budget allocation block'
+  section_archetype: evidence-block
+  parent_slide_archetype: 'recommendation'
+  relative_position: 'left-third (middle)'
+  section_purpose: 'Back the recommendation with its budget figure and the programs
+    it funds.'
+  expected_content_type: 'chip header + large currency figure + 5-item bullet list'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-partnerships
+  section_name: 'Partnerships logo block'
+  section_archetype: logo-strip
+  parent_slide_archetype: 'recommendation'
+  relative_position: 'left-third (lower)'
+  section_purpose: 'Show the ministry and NGO/global-body partners who would co-deliver
+    the recommendation.'
+  expected_content_type: 'chip header + 2 ministry logos + 4 partner-organization logos'
+  visual_priority: 3
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Missing from pass-1''s coarse section list entirely - added at extraction (pass1-content-mismatch-corrected).'
+- section_id: sec-operating-model-diagram
+  section_name: 'Operating-model radial diagram'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: 'recommendation'
+  relative_position: 'center (cols 2-4)'
+  section_purpose: 'Show how the recommendation would be operationalized across five
+    functional pillars around a central operating-model hub.'
+  expected_content_type: 'central semicircular hub icon + 5 radiating colored arrow-ribbons
+    to labeled callout boxes, each with 2-4 bullets'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Structurally a radial hub-and-spoke diagram, not a closed rotational cycle, so
+    blk.flywheel-diagram.001 (which requires a closed circle of arcs in one rotation
+    direction) is NOT linked despite the superficial center-and-segments similarity
+    - flagged as a genuinely new framework-diagram pattern, not forced onto an existing
+    block.'
+- section_id: sec-kpi-framework
+  section_name: 'KPI tracking table'
+  section_archetype: evidence-block
+  parent_slide_archetype: 'recommendation'
+  relative_position: 'bottom-strip (full-width)'
+  section_purpose: 'Give the KPI targets, baselines, and 3-year progress tracking for
+    each strategic priority.'
+  expected_content_type: 'row-per-priority table: KPI list + target/baseline columns
+    + year-by-year ring-progress icons'
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  - blk.stat-ring-badge.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Year-by-year "Progress on target" icons are partial-fill ring badges matching
+    blk.stat-ring-badge.001, embedded inside a data table rather than used standalone.'
+- section_id: sec-source-footnote
+  section_name: 'Source citation'
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: 'recommendation'
+  relative_position: 'bottom-left corner'
+  section_purpose: 'Cite the research sources behind the deep-dive.'
+  expected_content_type: 'tiny source citation line'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: bold two-line headline with a top-right red GDP-loss stat; thin rainbow
+    gradient rule; left column (3 stacked chip-headed zones): Strategic Priorities,
+    Budget allocation, Partnerships; center: radial Operating-model diagram (hub + 5
+    spoke callouts); bottom-strip: KPI framework table; bottom-left: source line.'
+  reading_flow: 'Headline -> top-right stat -> left column top-to-bottom (priorities
+    -> budget -> partnerships) -> center radial diagram -> bottom KPI table.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#1c4faa (bold blue headline, chip headers)'
+  - '#1a9e96 (teal hub + icon circles)'
+  - '#e02020 (red GDP stat + down-arrow)'
+  - '#e8e8e8 (gray callout-box fills)'
+  - '#ffffff (background)'
+  font_tendencies: 'Bold blue sans-serif headline and chip headers; regular sans-serif
+    bullet body with bold inline key terms; bold white text on chip/pill fills.'
+  spacing_rhythm: 'Three evenly stacked left-column zones; five spoke callouts symmetrically
+    arranged around the center hub; dense KPI table rows with consistent column widths.'
+  icon_style: 'Flat teal-outlined circular icons (tools, people, scales) in the left
+    column; flat outline icons (document, gear-cluster, bank column, chart) in the
+    spoke callouts - consistently denotative, one per concept.'
+  chart_treatments: 'Small partial-fill ring "progress" icons embedded in the KPI table
+    (Y1/Y2/Y3 per row); no bar/line/pie charts elsewhere on this page.'
+candidate_block_schemas:
+- 'Radial hub-and-spoke "operating model" diagram: central semicircular hub icon with
+  5 colored arrow-ribbons fanning out to labeled gray callout boxes - distinct from
+  blk.flywheel-diagram.001 (closed rotational cycle) and from blk.issue-tree.001 (root/branch
+  decomposition, no radial fan); a genuinely new framework-diagram pattern, not yet
+  in the block library, worth proposing if corroborated elsewhere.'
+family_hints:
+- 'Same bold-blue + teal-accent + rainbow-rule system as p002/p003, plus a first use
+  of a radial/hub diagram device not seen on the earlier pages of this deck.'
+quality_flags:
+- pass1-content-mismatch-corrected

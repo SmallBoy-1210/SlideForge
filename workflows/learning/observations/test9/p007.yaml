@@ -1,0 +1,113 @@
+observation_id: obs.test9.p007
+source_id: src.test9
+page: 7
+slide_archetype: solution-overview
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  secondary_archetype: process
+  rationale: Pitches IDEA 3 (AR virtual-makeup platform) with feature/competitive boxes and cost/benefit; center demonstrates the selection-trial-purchase flow through app mockups.
+sections:
+  - section_id: sec-slide-title
+    section_name: "IDEA 3: Augmented Reality virtual-makeup title banner"
+    section_archetype: slide-title
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Names and describes the pitched idea as a lead-in sentence continued by the three boxes below.
+    expected_content_type: full-sentence title phrase
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Purple rounded-pill banner, white bold centered text; unlike p2/p5 the title text is a complete sentence fragment continued/completed by the 3 boxes beneath it via down-arrows; \"PROBLEM 4\" reference pill attaches right; pink \"Category: Cosmetics\" tag attaches left."
+  - section_id: sec-feature-highlights
+    section_name: AR platform capability boxes
+    section_archetype: insight-card
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: Completes the title's pitch sentence with the platform's core capabilities and competitive rationale (virtual try-on, celebrity/influencer routing, competing with Amazon/L'Oreal).
+    expected_content_type: purple-outline rounded box, 1-3 lines of bolded-keyword prose
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 3 boxes (fewer than the 4 on p2/p5), each connected to the title by a down-arrow; the 3rd box carries Amazon/L'Oreal competitor logo marks."
+  - section_id: sec-flow-stage-labels
+    section_name: Product selection / trial / purchase chevron
+    section_archetype: phase-row
+    parent_slide_archetype: solution-overview
+    relative_position: center-upper
+    section_purpose: Names the three high-level stages of the AR shopping flow that the mockup row beneath it walks through.
+    expected_content_type: 3 purple pill labels chained by pink arrows
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Sits directly above the app-flow mockups as a captioning header for that section; not present in this exact form on p3/p5, which instead label each screen individually."
+  - section_id: sec-app-flow
+    section_name: AR try-on app-screen flow
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: center-lower
+    section_purpose: Demonstrates the AR virtual-makeup try-on experience across four connected app/product states (product page, Myntra Beauty landing, try-on mode picker, live AR try-on result).
+    expected_content_type: phone-frame/app-screen screenshot with status bar chrome, connected by pink arrows and dashed callout lines
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "4 screens/frames; includes a full-face live-camera try-on result (not just a phone list screen) with shade-swatch selector; short captions sit beneath each frame; a purple \"OR\" branch label appears between two entry paths."
+  - section_id: sec-cost-benefit-cluster
+    section_name: Cost / Benefit figure cluster
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: Quantifies the AR feature's cost breakdown and projected financial benefit.
+    expected_content_type: pink circle label ("Cost"/"Benefit") + branching dashed-line list of figures/sourced values
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Exactly 2 clusters (Cost, Benefit); line items include team-size/cost detail and inline hyperlinked source citations."
+  - section_id: sec-footnote
+    section_name: Appendix reference footnote
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip
+    section_purpose: Points to backup detail for the cost figures.
+    expected_content_type: 'tiny numbered footnote text ("1: Appendix")'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >
+    top-band: title banner (sentence-style) with 3 feature boxes beneath it. A thin
+    chevron/phase-row caption strip (Product selection -> Trial -> Purchase)
+    introduces the center zone, which holds 4 app/AR-screen mockups chained by pink
+    arrows. bottom-strip: cost/benefit circle clusters with a tiny footnote.
+  reading_flow: "title sentence -> 3 feature boxes left-to-right -> phase-row caption strip -> app-flow mockups left-to-right ending in the live AR try-on result -> bottom cost/benefit figures."
+  density: moderate
+token_readings:
+  dominant_colors:
+    - hex: "#5B2C8C"
+      name: deep purple (title banner, box outlines, phase-row pills)
+    - hex: "#EC1279"
+      name: myntra pink (category tag, cost/benefit circles, arrow connectors, try-on UI accents)
+    - hex: "#FFFFFF"
+      name: white canvas
+    - hex: "#1A1A1A"
+      name: near-black body text
+  font_tendencies: "Sans-serif; bold white text on purple pill elements; regular captions under each mockup; bolded keywords inside feature boxes (\"virtual look\", \"celebrity/influencers\", \"strong POD\")."
+  spacing_rhythm: "3 feature boxes slightly wider-gapped than the 4-box rows on p2/p5 (fewer items); mockup row uses varied frame sizes (phone frames plus a full-bleed face photo), breaking the uniform phone-grid rhythm seen on p3/p5."
+  icon_style: "Real in-app/AR UI iconography (camera, upload, live-mode icons) plus small brand logo marks (Amazon, L'Oreal)."
+  chart_treatments: "No charts; cost/benefit shown as dashed-line branching label clusters, consistent with p2/p5."
+candidate_block_schemas:
+  - "Purple-outline feature box connected to a sentence-style title by a down-arrow, here repeated 3x (variant of the p2/p5 4-box block)."
+  - "3-stage purple pill chevron/phase-row caption strip preceding a mockup row."
+  - "Phone/app-screen mockup chained by pink arrows, including a non-phone full-bleed AR result frame — an extended variant of the p3/p5 product-mockup block."
+  - "Pink circular \"Cost\"/\"Benefit\" anchor node with dashed branch lines (shared with p2/p5)."
+family_hints:
+  - "Idea-pitch template holds (title -> feature boxes -> mockup flow -> cost/benefit -> footnote) but with a variable feature-box count (3 vs 4) and an extra phase-row caption strip not seen on p2/p5 — worth flagging for family variant clustering rather than assuming one rigid family."
+  - "Product-mockup block here mixes phone frames with a full-bleed face/AR-result frame, suggesting the block schema should allow non-phone device frames."
+quality_flags: []

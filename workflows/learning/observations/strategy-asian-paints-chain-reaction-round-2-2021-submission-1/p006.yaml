@@ -1,0 +1,109 @@
+observation_id: 'obs.strategy-asian-paints-chain-reaction-round-2-2021-submission-1.p006'
+source_id: 'src.strategy-asian-paints-chain-reaction-round-2-2021-submission-1'
+page: 6
+slide_archetype: 'process'
+classification:
+  confidence: 0.82
+  classified_by: 'haiku-pass1'
+  rationale: 'Title ''STOCK BALANCE RUN AT DEPOT/DISTRIBUTOR LEVEL'' explains a mechanism. Two paragraphs describe SBR process objective and outlier methodology. Four-step sequential flow with green chevron boxes shows the mechanism steps. Yellow logic box provides decision rules/conditions. Focuses on explaining a mechanism/flow rather than recommending action. Verified against render on sonnet-pass2 extraction; no reclassification needed.'
+sections:
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-right corner'
+    section_purpose: 'Recurring deck-chrome branding, present on this content slide as on the title slide.'
+    expected_content_type: 'two-mark logo lockup: asianpaints swirl mark plus wordmark beside the Chain Reaction wordmark'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Position moves to top-right on content slides versus top-left on the p001 title slide; the two marks still travel together as a single lockup, not opposite corners.'
+  - section_id: 'sec-title'
+    section_name: 'Slide Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band (left-aligned)'
+    section_purpose: 'Names the mechanism being explained (Stock Balance Run at depot/distributor level).'
+    expected_content_type: 'short all-caps topic phrase'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 tagged this zone key-message-banner, but the text is a plain topic label (no claim/so-what sentence, no accent-color banner treatment) — corrected to slide-title.'
+  - section_id: 'sec-supporting-rationale'
+    section_name: 'SBR Objective and Outlier-Method Explanation'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'process'
+    relative_position: 'top-band (below title, full-width)'
+    section_purpose: 'Explains why the SBR process exists and introduces outlier analysis as an alternate identification method, grounding the step sequence that follows.'
+    expected_content_type: 'two prose paragraphs, first bolded'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'First paragraph is bold (the core claim sentence); second paragraph is regular weight, describing the alternate methodology.'
+  - section_id: 'sec-implementation-step'
+    section_name: 'Four-Step SBR Sequence'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'process'
+    relative_position: 'center (full-width, 4-column row)'
+    section_purpose: 'Lays out the ordered mechanism steps that operationalize the SBR process.'
+    expected_content_type: 'chevron label (STEP N) plus 1-3 line caption beneath, x4'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    linked_block_schema_ids: []
+    section_specific_rules:
+      - 'Green right-pointing chevron/arrow shapes hold the STEP N label; navy dashed connector lines link consecutive chevrons.'
+      - 'Fixed 4-step count on this slide; caption length varies 1-3 lines per step.'
+  - section_id: 'sec-evidence-logic'
+    section_name: 'Outlier Logic Formula'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-right'
+    section_purpose: 'Backs Step 1''s outlier identification with the explicit conditional formula and worked threshold examples.'
+    expected_content_type: 'italic ''Logic:'' label + conditional formula text + 2 worked examples'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pale-yellow fill rounded-rectangle box, distinguishing formula/logic content from the plain-background prose above.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Stock/Inventory Clipart Collage'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'process'
+    relative_position: 'bottom-left'
+    section_purpose: 'Decorative illustration evoking retail stock/SKU diversity; sets tone rather than encoding any data.'
+    expected_content_type: 'grid of flat clipart figures/objects (shoppers, goods, appliances)'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'No individual captions or labels on any icon within the collage — purely decorative, not an icon-label-list.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title (left) plus logo lockup (right); below title: two-paragraph explanation | center: 4-step chevron sequence | bottom-strip: clipart collage (left) plus yellow logic box (right)'
+  reading_flow: 'title, then explanatory paragraphs, then left-to-right through the 4 chevron steps, then down to the supporting collage and logic box'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#EDEDED to #FFFFFF light gray-to-white background gradient'
+    - '#000000 title and body text'
+    - '#8DC63F green chevron/arrow fill'
+    - '#1B3B6F navy dashed connector line'
+    - '#FDF3D0 pale-yellow logic-box fill'
+  fonts: 'sans-serif throughout; title bold all-caps ~24-28pt; body regular/bold mixed ~16-18pt; chevron labels bold white ~14pt; logic box uses italic for the ''Logic:'' lead-in'
+  spacing: 'four chevron segments evenly spaced with matched-width dashed connectors; caption blocks beneath each chevron are equal height'
+  icon_style: 'flat colorful clip-art figures (shoppers, appliances, goods) of inconsistent stroke weight, appearing sourced from a stock icon pack rather than a custom set — consistent with p001 of the canonical sibling deck'
+  chart_treatments: 'no charts; the mechanism is conveyed via the chevron step sequence and the logic-box formula text, not a chart'
+candidate_block_schemas:
+  - '4-segment green chevron/arrow step-sequence with dashed connector lines and a caption block beneath each step — distinct from blk.chevron-nav-strip.001, which encodes deck-section navigation with an active-index highlight; this row instead encodes ordered process-method steps with unique per-step captions and no ''current position'' semantics, so it is not linked to that block'
+  - 'pale-yellow rounded-rectangle logic/formula callout box (italic lead-in + conditional formula + worked threshold examples)'
+family_hints:
+  - 'green chevron/arrow shape for process-step sequences (distinct hue from the yellow logic-box register)'
+  - 'pale-yellow fill reserved for formula/logic content, separate from the light-gray general background'
+  - 'stock clip-art figures reused as decorative filler alongside data/logic content'
+  - 'top-right logo lockup position on content slides (vs. top-left on the title slide)'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

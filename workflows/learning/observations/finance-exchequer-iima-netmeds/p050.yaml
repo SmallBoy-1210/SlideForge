@@ -1,0 +1,110 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p050
+source_id: src.finance-exchequer-iima-netmeds
+page: 50
+slide_archetype: 'candidate:business-model-canvas'
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.55
+  secondary_archetype: 'diagnosis'
+  rationale: 'Business Model Canvas (2/3): single-question header (''How do we create
+    value?'') over a 2-column canvas (Key Partners+Value Proposition / Channels).
+    Same as-is description pattern as p049 and p051; not a new-idea pitch, not a
+    root-cause analysis.'
+  escalation_reason: 'Same taxonomy gap as p049/p051 - proposing candidate:business-model-canvas
+    for orchestrator review. Pass-1 scored solution-overview at 0.70 (borderline);
+    re-scored down after visual verification.'
+sections:
+- section_id: sec-deck-nav
+  section_name: 'Deck navigation breadcrumb + progress bar'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: top-band
+  section_purpose: 'Shows deck-wide progress via chevron breadcrumb and tri-color
+    progress bar, identical treatment to the other Business Model pages.'
+  expected_content_type: 'chevron strip of 7 section names + tri-color progress
+    bar + small corner logo'
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+- section_id: sec-slide-title
+  section_name: 'Business Model Canvas + Morris (2/3) banner'
+  section_archetype: slide-title
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: top-band
+  section_purpose: 'Names the framework and its position (2/3) in the sequence,
+    keeping the ''Morris'' keyword highlighted in accent color.'
+  expected_content_type: 'single-line heading text with one color-highlighted keyword
+    and a \"(n/3)\" pagination suffix'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-question-subheader
+  section_name: '''How do we create value?'' question band'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: upper-band
+  section_purpose: 'Poses the single strategic question this canvas half answers,
+    spanning the full table width above the two body columns.'
+  expected_content_type: 'centered bold gold-text question on a teal band'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-canvas-columns
+  section_name: 'Key Partners / Value Proposition / Channels columns'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: body-full
+  section_purpose: 'Structures the value-creation answer into a left column (Key
+    Partners) and a right column split into Value Proposition (top) and Channels
+    (bottom, Online/Offline sub-lists).'
+  expected_content_type: 'bordered 2-column table with a horizontal rule splitting
+    the right column'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-evidence-cells
+  section_name: 'Canvas cell bullet content'
+  section_archetype: evidence-block
+  parent_slide_archetype: 'candidate:business-model-canvas'
+  relative_position: body-full
+  section_purpose: 'Supplies the sourced facts (partner counts, value-prop claims,
+    channel names) inside each cell as bold sub-heading + bullet/numbered list.'
+  expected_content_type: 'bold sub-heading followed by 4-9 short bullet or numbered
+    facts'
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'row 1: deck-nav chevron strip + progress bar + logo; row 2: teal slide-title
+    banner; row 3: single-question teal sub-header (''How do we create value?'');
+    body: 2-column bordered table, left column ''Key Partners'' full height, right
+    column split by a rule into ''Value Proposition'' (top) and ''Channels'' (bottom).'
+  reading_flow: 'top-to-bottom through nav/title/question band, then left column
+    top-to-bottom, then right column top cell then bottom cell.'
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#1E9C98 (teal banner/header fill)'
+  - '#F5A623 (gold accent text for the question label)'
+  - '#FFFFFF (canvas background)'
+  - '#111111 (near-black body text)'
+  font_tendencies: 'sans-serif throughout; bold weight for cell sub-headings (Key
+    Partners, Value Proposition, Channels, Online, Offline); regular weight for
+    list body copy.'
+  spacing_rhythm: 'looser than p049 - fewer, longer bullets with more line-height;
+    a horizontal rule cleanly separates the two right-column sub-cells.'
+  icon_style: 'none observed'
+  chart_treatments: 'not applicable'
+candidate_block_schemas:
+- 'bmc-single-question-header-row: full-width teal band with one centered bold
+  gold-text question spanning the whole table'
+- 'bmc-cell-bullet-list: bordered table cell with a bold black sub-heading followed
+  by a numbered or bulleted fact list (same block family as p049/p051)'
+family_hints:
+- 'teal-and-gold Netmeds corporate palette continues from p049'
+- 'canvas column count varies by page (3 on p049, 2 here, 2 on p051) while the header-row
+  + bullet-cell block pattern stays constant - a strong signal this is one parametric
+  block family, not three different layouts'
+quality_flags:
+- 'taxonomy-gap: same candidate:business-model-canvas escalation as p049/p051'

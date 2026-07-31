@@ -1,0 +1,137 @@
+observation_id: obs.test4.p005
+source_id: src.test4
+page: 5
+slide_archetype: go-to-market
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  secondary_archetype: financial-projection
+  rationale: Campaign launch strategy ("Pehla Kadam Utha") targeting Indian women with channel mix (TV, offline activation, social media), implementation timeline, and comprehensive financial metrics (campaign cost, impressions, ROI)
+sections:
+  - section_id: sec-campaign-title-banner
+    section_name: Marketing campaign title banner
+    section_archetype: key-message-banner
+    parent_slide_archetype: go-to-market
+    relative_position: top-band, full-width
+    section_purpose: Names the campaign and states its core behavioral goal
+    expected_content_type: "yellow full-width banner headline + 1-sentence subtitle claim"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-campaign-key-message
+    section_name: Campaign key message & goals
+    section_archetype: supporting-rationale
+    parent_slide_archetype: go-to-market
+    relative_position: left-third, upper
+    section_purpose: Explains the campaign's core message and the underlying strategic aims
+    expected_content_type: "boxed 'Key message' tagline + AIM bullet list + campaign goals checklist"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-audience-stats
+    section_name: Target audience stat callouts
+    section_archetype: stat-cluster
+    parent_slide_archetype: go-to-market
+    relative_position: left-third, mid
+    section_purpose: Quantifies the target segment and their attitudes to justify the campaign angle
+    expected_content_type: "3 mixed-format stats (pie icon, ring-badge %, icon-row count) with captions"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+
+  - section_id: sec-tvc-storyboard
+    section_name: TVC & YouTube storyboard
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: left-third/center, lower
+    section_purpose: Walks through the ad narrative concept scene by scene
+    expected_content_type: "3 photo + caption panels connected by arrows, plus a supporting line about the media plan"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-offline-social-cards
+    section_name: Offline & social activation idea cards
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: "bottom-left / bottom-center"
+    section_purpose: Presents two supporting channel-activation concepts
+    expected_content_type: "2 bordered boxes, each with a heading + short description + optional image"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+
+  - section_id: sec-implementation-timeline
+    section_name: Campaign implementation timeline
+    section_archetype: timeline-band
+    parent_slide_archetype: go-to-market
+    relative_position: top-right
+    section_purpose: Shows the phased rollout schedule for each channel
+    expected_content_type: "3-row x monthly-column colored-cell schedule (Oct 2022-Apr 2023)"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-financial-impact-panel
+    section_name: Financial impact tables
+    section_archetype: evidence-block
+    parent_slide_archetype: go-to-market
+    relative_position: right-third, mid
+    section_purpose: Quantifies campaign cost, reach, and revenue
+    expected_content_type: "3 stacked mini-tables: marketing cost, impressions, revenue"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-roi-callout
+    section_name: Campaign ROI badge
+    section_archetype: stat-cluster
+    parent_slide_archetype: go-to-market
+    relative_position: right-third, bottom
+    section_purpose: Delivers the single headline payoff number for the whole campaign
+    expected_content_type: "large bold 'ROI of Campaign: 4.42' on a highlighted bar"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+
+  - section_id: sec-footer-branding
+    section_name: Deck footer lockup + annexure notes
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-strip
+    section_purpose: Persistent branding plus pointers to backup detail
+    expected_content_type: "two italic footnote lines + WIRED/Power-of-1 logo lockup"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: "top band: campaign title banner spans ~70% width, implementation timeline occupies the remaining top-right ~30%; left third stacked top-to-bottom: key message -> audience stats -> TVC storyboard -> offline/social cards; right third stacked: financial impact tables -> ROI badge; bottom strip: footnotes + logos"
+  reading_flow: "top banner first, then the left column read top-to-bottom (message -> evidence -> creative) with the right column (timeline -> financials -> ROI) read in parallel"
+  density: very-dense
+
+token_readings:
+  dominant_colors:
+    - "#FFC220 yellow banners"
+    - "#FFFFFF white content background"
+    - "#16357A navy table headers and highlight bars"
+    - "#F2662A orange footer strip"
+    - "pastel Gantt-cell colors (green/blue-gray/peach/tan) in the timeline"
+  font_tendencies: "Bold caps yellow banner headers; bold navy text on highlighted total/ROI rows; regular body text; italic footnotes"
+  spacing_rhythm: "Dotted-border sub-boxes group AIM/goals bullets; tight table rows; among the densest layouts in the deck"
+  icon_style: "Pie-slice icon, ring-badge percentage, person-icon crowd row, arrow connectors in the storyboard"
+  chart_treatments: "Colored-cell month-by-task timeline (same pattern as p9's Gantt) instead of a native chart; financials shown as plain tables with bold highlighted total rows"
+
+candidate_block_schemas:
+  - "Colored-cell Gantt/timeline table (task rows x month columns)"
+  - "Stacked financial mini-table set culminating in a bold highlighted ROI/total bar"
+  - "Dotted-border sub-box grouping a labeled bullet list (AIM, Goals)"
+
+family_hints:
+  - "Timeline-band token (colored monthly cells) matches the Gantt treatment on p9 — a strong shared block across implementation-flavored slides"
+  - "ROI/total-bar highlight styling (bold navy fill, white bold text) recurs wherever the deck needs a single headline financial payoff (also p8)"
+
+quality_flags: []

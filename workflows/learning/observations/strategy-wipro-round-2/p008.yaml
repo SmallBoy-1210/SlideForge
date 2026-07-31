@@ -1,0 +1,67 @@
+observation_id: 'obs.strategy-wipro-round-2.p008'
+source_id: 'src.strategy-wipro-round-2'
+page: 8
+slide_archetype: 'reference-list'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Bibliography slide with "References" title and categorized URL list (Pain points, Insurance, Banking, Neobank). Entire body is source citations and hyperlinks on mostly empty canvas; no recap or call-to-action (rules out conclusion), no dense backup tables (rules out appendix). Matches canonical reference-list archetype signals exactly.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'References'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'reference-list'
+    relative_position: 'top-left'
+    section_purpose: 'Labels this as the deck''s bibliography slide.'
+    expected_content_type: 'plain word title with vertical accent bar'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-reference-list'
+    section_name: 'Categorized source citations'
+    section_archetype: 'reference-list'
+    parent_slide_archetype: 'reference-list'
+    relative_position: 'center (full body)'
+    section_purpose: 'Cites all external sources used across the deck, grouped by the topic they support (Pain points, Insurance, Banking, Neobank).'
+    expected_content_type: '4 category labels, each followed by 1-5 hyperlinked URLs'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Categories correspond directly to earlier slides'' topics (pain points p003, insurance/banking/neobank comparisons across p002-p006) — a research trail back through the deck.'
+  - section_id: 'sec-footer'
+    section_name: 'Deck footer'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'reference-list'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Carries the persistent B-PRO 2.0 footer brand and multicolor accent stripe; Wipro logo repeats top-right.'
+    expected_content_type: 'bold competition-name footer + thin multicolor stripe'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-left: title; top-right: Wipro logo; center: 4 categorized citation groups stacked top-to-bottom; bottom-strip: footer'
+  reading_flow: 'title, then top-to-bottom through the 4 citation categories'
+  density: 'moderate'
+token_readings:
+  dominant_colors:
+    - 'approx #2E1A47 (deep purple) — title accent bar, category labels'
+    - 'approx #1155CC (blue) — underlined hyperlink text'
+    - 'white background'
+  fonts:
+    - 'sans-serif throughout'
+    - 'plain-weight category labels (Pain points/Insurance/Banking/Neobank)'
+    - 'underlined blue hyperlink URLs, smaller than body text'
+  spacing_rhythm: 'generous vertical spacing between the 4 category groups; long URLs wrap across 2 lines'
+  icon_style: 'none'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Long raw URLs (including tracking fragments/anchors) left unformatted/unshortened — consistent with a working-draft citation style rather than a polished bibliography.'
+quality_flags: []

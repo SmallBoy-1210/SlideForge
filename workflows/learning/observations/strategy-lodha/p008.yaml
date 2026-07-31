@@ -1,0 +1,100 @@
+observation_id: obs.strategy-lodha.p008
+source_id: src.strategy-lodha
+page: 8
+slide_archetype: recommendation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Recommendation slide with imperative headline: "To address growing
+    demand Lodha group should offer a mix of plots & Villas." States the recommended
+    action (mix of products) with supporting product specifications. Includes Plot
+    Type 1 & 2 specifications with dimensions, floor divisions, and descriptions.
+    Villa Type 1 & 2 similar detail. Common features section lists amenities. Render-verified
+    by Sonnet pass-2: no disagreement; pass-1''s coarse_sections mislabeled the plot/villa
+    spec panels as recommendation-panel and framework-diagram-zone -- these are architectural
+    spec/evidence zones, corrected below, with only the top headline carrying the
+    recommendation-panel/key-message-banner role.'
+sections:
+  - section_id: sec-key-message
+    section_name: 'Recommendation headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'State the core recommendation: offer a mix of plots and villas to meet demand.'
+    expected_content_type: 'one-sentence claim with a highlighted key phrase'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Key phrase ("mix of plots & Villas") is rendered in a contrasting gold color inline within the black headline sentence.'
+  - section_id: sec-plot-type1
+    section_name: 'Plot Type 1 specification'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left third'
+    section_purpose: 'Give the dimensioned spec for the first plot product.'
+    expected_content_type: 'dimensioned rectangle diagram + 3 area figures + rationale text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-plot-type2
+    section_name: 'Plot Type 2 specification'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'top-right third'
+    section_purpose: 'Give the dimensioned spec for the second plot product.'
+    expected_content_type: 'dimensioned rectangle diagram + 3 area figures'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-villa-type1
+    section_name: 'Villa Type 1 specification'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'middle-left'
+    section_purpose: 'Give the floor-by-floor room breakdown and footprint diagrams for the first villa product.'
+    expected_content_type: 'floor-division data table + 2 footprint diagrams'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-villa-type2
+    section_name: 'Villa Type 2 specification'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'middle-right'
+    section_purpose: 'Give the floor-by-floor room breakdown and footprint diagrams for the second villa product.'
+    expected_content_type: 'floor-division data table + 2 footprint diagrams'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-common-features
+    section_name: 'Common Features'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'middle-center'
+    section_purpose: 'List the amenity features shared across both villa types.'
+    expected_content_type: '8 short feature labels in a 4x2 grid'
+    visual_priority: 3
+    linked_block_schema_ids: [blk.icon-label-list.001]
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Nav strip is absent from this render capture at the very top edge only in the sense that it is present but the headline sits directly beneath it. Top: full-width key-message headline. Below: 4 architectural spec panels in a loose 2x2 arrangement (Plot Type 1, Plot Type 2 on top row; Villa Type 1, Villa Type 2 below), each with a dimensioned floor-plan diagram beside its data table, plus a centered Common Features box between the two villa panels.'
+  reading_flow: 'Headline claim first, then left-to-right/top-to-bottom through the four product-spec panels, with Common Features read as a bridging aside between the two villa panels.'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#A9822E gold section labels and dashed borders', '#BFD8E8 pale-blue plot/floor-plan fill', '#F2D6D6 pale-pink plot-type-2 fill', '#1A1A1A charcoal text']
+  fonts: 'Bold sans-serif for headline and panel titles; regular sans-serif, small size, for dense table rows.'
+  spacing_rhythm: 'Four large panels each internally split into a data table + technical diagram, minimal white space given the volume of dimensioned detail.'
+  icon_style: 'None -- purely technical/architectural diagrams and tables.'
+  chart_treatments: 'Dimensioned floor-plan/footprint line diagrams (not charts) -- an architectural-drawing convention distinct from the deck''s framework diagrams and data charts.'
+candidate_block_schemas:
+  - 'Dimensioned footprint/floor-plan diagram paired with a floor-division data table -- a recurring architectural-spec device (also appears on p16''s site plan) that does not match any existing corpus block; worth flagging as a candidate new "architectural-spec-diagram" block if corroborated by other real-estate decks.'
+family_hints: []
+quality_flags: []

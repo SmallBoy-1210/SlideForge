@@ -1,0 +1,172 @@
+observation_id: obs.strategy-tatasteel.p003
+source_id: src.strategy-tatasteel
+page: 3
+slide_archetype: market-sizing
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: comparison
+  rationale: 'Verified: left panel establishes TAM/CAGR ($0.16Bn to $1.04Bn, 45.4% CAGR, material-share pie, consolidation-maturity spectrum) and a quantified impact breakdown (4-5 MT addressable tonnage split India/Europe) — clear market-sizing. Added secondary comparison (not present in pass-1) because the right-upper zone is a full criterion-by-criterion matrix (Giga-casting vs WAAM vs SLM across 5 criteria) occupying roughly a quarter of the canvas — too substantial a comparison structure to fold silently into market-sizing''s supporting evidence.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress; second tab (''Market & Tech Dynamics'') active.'
+    expected_content_type: '6-segment chevron strip, 1 active'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-market-size-stats
+    section_name: 'Market size & CAGR stats'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'top-left'
+    section_purpose: 'Quantify the giga-casting market''s current and projected size and growth rate.'
+    expected_content_type: '2025/2030 currency values + CAGR percentage'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Plain bold numerals with small icon accents (donut icon, up-arrow chart icon) — no ring/circle outline around the figures, so not a match for blk.stat-ring-badge.001 here (see the genuine match on sec-giga-impact-flow below).'
+  - section_id: sec-material-share-chart
+    section_name: 'Material share pie chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third (mid)'
+    section_purpose: 'Show the current Aluminium vs. Magnesium split of material share.'
+    expected_content_type: 'pie chart, 2 segments with % labels'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-consolidation-spectrum
+    section_name: 'Consolidation maturity gradient'
+    section_archetype: 'candidate:maturity-spectrum-bar'
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third (mid, adjacent to pie chart)'
+    section_purpose: 'Position Giga-casting vs Additive Mfg. on a single fragmented-to-consolidated maturity axis, with projected 2030 share.'
+    expected_content_type: 'vertical color gradient bar + 2 pointer labels + projection figure'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single-axis gradient spectrum (red=consolidated to green=fragmented), not a 2-axis grid — considered and rejected blk.two-by-two-matrix.001: that block requires two independent axes forming 4 quadrants, this is one axis with two pointer labels.'
+  - section_id: sec-material-process-notes
+    section_name: 'Aluminium vs Magnesium process notes'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third (lower-upper)'
+    section_purpose: 'Explain what each competing material process delivers.'
+    expected_content_type: 'two side-by-side labeled paragraphs'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-drivers-limitations
+    section_name: 'Drivers / Limitations of Giga Casting'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third (lower)'
+    section_purpose: 'List adoption drivers and constraints for Giga Casting.'
+    expected_content_type: 'two labeled bullet columns'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-leading-companies
+    section_name: 'Leading Companies in India'
+    section_archetype: logo-strip
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-left'
+    section_purpose: 'Ground the market claim with named local industry players.'
+    expected_content_type: '4 company logos in a row'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules: []
+  - section_id: sec-method-comparison-table
+    section_name: 'Giga-Casting vs Steel AM Methods table'
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: market-sizing
+    relative_position: 'right-half (upper)'
+    section_purpose: 'Compare Aluminium Giga-casting, WAAM, and SLM across 5 criteria plus an automotive-adoption example note.'
+    expected_content_type: '3-row x 5-criterion table with icon column headers'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Criterion-by-criterion tabular comparison, not spatial positioning — correctly a table, not blk.two-by-two-matrix.001.'
+      - 'Column-header icons are full-color flat pictograms, a different icon treatment from the monochrome-purple icons used elsewhere in this deck (see family_hints).'
+  - section_id: sec-giga-impact-flow
+    section_name: 'Potential Giga-Casting Impact breakdown'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'right-half (lower-left)'
+    section_purpose: 'Break TATA Steel''s total production/deliveries down into an addressable giga-casting tonnage, split by India and Europe.'
+    expected_content_type: 'stat labels + bracket connector + ring-badged total + 2 branch stat boxes + explanatory notes'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.stat-ring-badge.001
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The ''4-5 MT'' figure sits inside a bold purple-outlined oval — a genuine match for blk.stat-ring-badge.001 (oversized numeral inside a ring/circle).'
+      - 'Considered blk.issue-tree.001 for the bracket-then-branch structure (production stats -> 4-5MT -> India/Europe) but rejected: the root node is a numeric total (not a stated central question) and the split is a quantity segmentation, not an argumentative root-cause decomposition — a structural near-miss, not a content-fit match.'
+  - section_id: sec-conclusion-box
+    section_name: 'Conclusion callout'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: market-sizing
+    relative_position: 'right-half (bottom)'
+    section_purpose: 'State the bounded scope of Giga-casting''s advantage vs. 3D printing''s flexibility.'
+    expected_content_type: 'boxed 2-3 sentence conclusion'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-sources
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: market-sizing
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite external market-research and consulting reports.'
+    expected_content_type: 'small hyperlinked source labels'
+    visual_priority: 5
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+quality_flags: ['pass1-content-mismatch-corrected']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Chevron nav top. Left half: market-outlook stack (size/CAGR stats, pie chart + maturity spectrum side-by-side, material process notes, drivers/limitations, leading-company logos). Right half: method-comparison table (upper) and Giga-Casting Impact breakdown + conclusion box (lower). Source footnote across the bottom.'
+  reading_flow: 'Nav -> left column top-to-bottom (size -> share -> process detail -> drivers/limitations -> companies) -> right column top-to-bottom (method table -> impact breakdown -> conclusion).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (panel header purple)'
+    - '#8E44AD (pie chart / accent purple)'
+    - '#C9A6E8 (light lavender fill boxes)'
+    - '#FFFFFF (background)'
+  fonts: 'Bold sans-serif headers on solid purple bars; regular sans body text; italic sub-labels for process names.'
+  spacing_rhythm: 'Dashed-border sub-boxes throughout, consistent with p002; tight packing typical of a data-dense infographic slide.'
+  icon_style: 'Mixed: monochrome purple pictograms (donut, chart-arrow icons in the stat cluster) vs. full-color flat pictograms in the comparison-table column headers — an inconsistency worth tracking at family level.'
+  chart_treatments: 'One pie chart (2-segment, % labeled); one linear color-gradient spectrum bar (non-chart, positioning device).'
+candidate_block_schemas:
+  - 'Bracket-and-branch quantity breakdown: multiple stat lines merge via a curly bracket into one ring-badged total, which then arrow-branches into 2 labeled regional sub-totals with adjoining notes.'
+  - 'Vertical color-gradient positioning bar with two pointer labels and a projected-share callout (single-axis maturity spectrum).'
+family_hints:
+  - 'Continues the purple/white/dashed-border grammar from p002; deck-consistent chevron nav and section-header-chip styling.'
+  - 'Full-color flat icons appear only in this slide''s comparison-table headers, breaking from the monochrome-purple icon convention used elsewhere — flag for family review (icon-style consistency).'

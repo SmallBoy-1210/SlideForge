@@ -1,0 +1,85 @@
+observation_id: obs.marketing-asian-paints-canvas-2024.p019
+source_id: src.marketing-asian-paints-canvas-2024
+page: 19
+slide_archetype: go-to-market
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  rationale: 'Details promotional channels and strategies - APP (customer notifications and exclusive offers), Traffic Signals (eye-catching visuals for commuters), Airport Visual Boards (targeting high-purchasing-power travelers). Channel mix with targeting logic.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: top-band
+    section_purpose: 'States the slide topic and its position in a two-part series (Promotional Plans 2/2).'
+    expected_content_type: 'short title phrase with pagination marker'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-app-channel
+    section_name: 'AP Beautiful Homes App card'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: left-third
+    section_purpose: 'Pitches an in-app notification and exclusive-offer channel targeting existing customers.'
+    expected_content_type: 'purple header, phone mockup image, two stacked text boxes (outline then filled)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Body stacks two text panels per card: an outlined box stating the targeting rationale, then a solid-red-fill box stating the expected impact.'
+  - section_id: sec-traffic-signal-channel
+    section_name: 'Traffic Signals card'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: center-third
+    section_purpose: 'Pitches billboard advertising at traffic signals to capture commuter attention.'
+    expected_content_type: 'purple header, street/billboard photo, two stacked text boxes (outline then filled)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-airport-channel
+    section_name: 'Airport Visual Boards card'
+    section_archetype: insight-card
+    parent_slide_archetype: go-to-market
+    relative_position: right-third
+    section_purpose: 'Pitches airport digital boards to reach travelers with higher purchasing power during long dwell times.'
+    expected_content_type: 'purple header, airport lounge render photo, two stacked text boxes (outline then filled)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-tracking-callout
+    section_name: 'Cross-channel tracking takeaway'
+    section_archetype: next-step-callout
+    parent_slide_archetype: go-to-market
+    relative_position: bottom-strip
+    section_purpose: 'Instructs the team to track performance across the three channels and adjust strategy using engagement data.'
+    expected_content_type: 'full-width italic bold sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full-width red-outlined strip spanning the bottom edge in italic bold red text - a wrap-up action prompt rather than a fourth card.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band title; 3-column card row; full-width footer strip'
+  reading_flow: 'left-to-right across the three cards, then down to the footer takeaway'
+  density: moderate
+token_readings:
+  dominant_colors:
+    - '#F03C1E (banner)'
+    - '#9B30FF (card header purple)'
+    - '#FF4D4D (solid impact box)'
+    - '#FFFFFF with red outline (rationale box)'
+  fonts: 'sans-serif; bold italic red for the footer takeaway, black regular for card body copy'
+  spacing_rhythm: '3 equal columns with generous internal vertical stacking (image, then two text panels)'
+  icon_style: 'photographic scene imagery per column (phone app screenshot, traffic/billboard photo, airport lounge render); no icon glyphs'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'insight-card-3-column: purple header plus hero photo plus two stacked text panels (outline box then solid-fill box)'
+  - 'next-step-callout-footer-strip: full-width outlined italic red text bar'
+family_hints:
+  - 'Same purple header plus red accent family as p018'
+  - 'Two-tier text-box pattern (outline box then solid-fill box) recurring within cards - worth checking against the p018 card style for a shared block-schema variant'
+quality_flags: []

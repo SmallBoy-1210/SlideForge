@@ -1,0 +1,52 @@
+observation_id: obs.finance-hdfc-life-aspire.p012
+source_id: src.finance-hdfc-life-aspire
+page: 12
+slide_archetype: conclusion
+classification:
+  confidence: 0.96
+  classified_by: haiku-pass1
+  rationale: 'Visual check confirms: deck closer with a large white all-caps ''THANK YOU'' centered inside a solid blue banner occupying the upper-middle band of the canvas, red angular corner-cut accents top-right and bottom-left, and three brand-credibility badges (a ''Superbrands 2023-24'' award seal, a ''24 Years Protecting India with Pride'' anniversary badge, and the HDFC Life logo) evenly spaced along the bottom edge. No recap or detailed CTA, minimal content, final position - matches the conclusion archetype''s sign-off signals.'
+sections:
+  - section_id: sec-thankyou-banner
+    section_name: 'Thank You banner'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: 'upper-middle band, roughly 55% width, left-of-center'
+    section_purpose: 'Delivers the deck''s final closing statement/gesture rather than a data conclusion or recap.'
+    expected_content_type: 'large white all-caps ''THANK YOU'' centered within a solid blue rectangle banner'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'No bullet recap, no CTA text - functions purely as a sign-off; nearest taxonomy fit is executive-takeaway even though it is not a condensed argument conclusion in the usual sense.'
+  - section_id: sec-brand-badges
+    section_name: 'Brand credibility badges'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom band'
+    section_purpose: 'Closes with brand credibility marks: an award seal, an anniversary badge, and the HDFC Life logo.'
+    expected_content_type: '3 evenly spaced badge/logo images (Superbrands 2023-24 seal, ''24 Years Protecting India with Pride'' badge, HDFC Life logo)'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Upper-middle band (roughly y=5%-70%, x=0%-90%): solid blue ''THANK YOU'' banner with red angular corner-cut accents top-right and bottom-left overlapping its edges. Bottom band: 3 badges/logos evenly spaced left-to-right (award seal, anniversary badge, HDFC Life logo). Rest of canvas is white space.'
+  reading_flow: 'Single focal read on the THANK YOU banner, then eye drops to the bottom badge row.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#1B6FB5 / #0F5FA8 (large banner fill)'
+    - '#FFFFFF (banner text)'
+    - '#C8102E (red angular corner-cut accents and HDFC Life logo mark)'
+  fonts: 'Large bold sans-serif display type, all-caps, for ''THANK YOU''; small sans-serif/serif mixed text within the two badge graphics.'
+  spacing: 'Single full-width banner positioned in the upper-middle third with substantial white space below; bottom badge row uses generous even spacing across the full canvas width.'
+  icon_style: 'No line/flat icons - only pre-made badge and logo graphics (award seal, anniversary badge, brand logo).'
+  chart_treatment: 'None - no charts on this slide.'
+candidate_block_schemas:
+  - 'Full-bleed accent-color rectangle banner with large centered display text - the deck''s title/closing-statement block, visually similar to a section-divider treatment.'
+  - 'Bottom-aligned row of 3 badges/logos (award seal, anniversary badge, brand logo) evenly spaced - a logo-strip block likely shared with the deck''s title slide.'
+family_hints:
+  - 'Angular red corner-cut accent shapes (top-right and bottom-left) reappear here as a recurring brand motif - worth checking against p1 (title slide) for a shared decorative block.'
+  - 'This closing slide''s blue-banner-plus-badges layout closely mirrors what a title slide would need, suggesting a shared container block between the title and conclusion archetypes in this deck/family.'
+quality_flags: []

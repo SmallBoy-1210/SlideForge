@@ -1,0 +1,74 @@
+observation_id: obs.strategy-binance.p012
+source_id: src.strategy-binance
+page: 12
+slide_archetype: appendix
+classification:
+  confidence: 0.85
+  classified_by: haiku-pass1
+  rationale: 'Appendix slide with dense research data visualizations: Most Trusted Platforms stacked bar, Content Preference scatter/line chart, Reasons for Interest bar chart, Triggers to Start Investing bar chart. High density backup detail. Verified against render: confirmed, no change.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: 'top-band'
+    section_purpose: 'Labels the slide as appendix backup material.'
+    expected_content_type: 'single-word headline (''Appendix'')'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-trusted-platforms
+    section_name: 'Most trusted platforms'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'top-left'
+    section_purpose: 'Ranks exchange/platform trust by relative share of respondent mentions.'
+    expected_content_type: 'proportional segmented bar (marimekko-style), 6 categories, color-swatch legend'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-content-pref
+    section_name: 'Content preference to learn about crypto'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'top-right'
+    section_purpose: 'Ranks preferred content formats for crypto education.'
+    expected_content_type: 'descending dot/Pareto-style chart, 8 categories'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-reasons-bar
+    section_name: 'Reasons for interest in crypto'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-left'
+    section_purpose: 'Ranks the stated motivations for crypto interest.'
+    expected_content_type: 'vertical bar chart, 5 categories'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-triggers-bar
+    section_name: 'Triggers to start investing'
+    section_archetype: chart-zone
+    parent_slide_archetype: appendix
+    relative_position: 'bottom-right'
+    section_purpose: 'Ranks the conditions that would prompt respondents to begin investing.'
+    expected_content_type: 'horizontal bar chart, 4 categories'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: ''Appendix'' title; 2x2 grid of dashed-border chart boxes: Most Trusted Platforms (top-left), Content Preference to learn about Crypto (top-right), Reasons for interest in Crypto (bottom-left), Triggers to start investing (bottom-right); no nav strip.'
+  reading_flow: 'title -> top-left -> top-right -> bottom-left -> bottom-right'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#0E5C73 (dark teal ''CoinDCX'' segment)', '#2E9BD6 (data-viz blue - bars, markers)', '#1F3864 (navy dashed borders)']
+  fonts: 'sans-serif throughout; chart titles in medium-gray, axis/category labels smaller and lighter'
+  spacing_rhythm: 'even 2x2 grid, each quadrant roughly equal area'
+  icon_style: 'none - purely chart-based content'
+  chart_treatments: 'four distinct native chart types on one slide (proportional segmented bar, dot/Pareto plot, vertical bar, horizontal bar) - the deck''s most chart-type-diverse single slide'
+candidate_block_schemas: []
+family_hints:
+  - 'same dashed-border chart-container convention as p011 - consistent appendix-register treatment across both survey pages.'
+quality_flags: []

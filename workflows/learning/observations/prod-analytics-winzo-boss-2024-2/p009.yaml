@@ -1,0 +1,137 @@
+observation_id: obs.prod-analytics-winzo-boss-2024-2.p009
+source_id: src.prod-analytics-winzo-boss-2024-2
+page: 9
+slide_archetype: recommendation
+classification:
+  confidence: 0.83
+  classified_by: sonnet-pass2
+  secondary_archetype: solution-overview
+  rationale: 'Rebuilt from the actual render for this filename (the record previously stored here described content belonging to render p010.png). Content: two more feature briefs (Paying for In-Game Items; Clubbing of Game Cards & Stepwise User Assistance), each with mechanism flows, supporting tables, a monetisation funnel with revenue math, and annotated before/after mockups. Same recommendation-with-solution-overview-secondary pattern as p008, continuing the "Solution Brief" nav stage.'
+coarse_sections: []
+sections:
+  - section_id: sec-nav-chevron
+    section_name: 'Deck-wide chevron navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band'
+    section_purpose: 'Show deck wayfinding; "Solution Brief" tab highlighted (same stage as p007/p008)'
+    expected_content_type: '7 chevron segments, 1 highlighted, sponsor logo at far right'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-iap-label
+    section_name: 'Paying for In-Game Items banner'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column-top'
+    section_purpose: 'Name the in-app-purchase feature brief as a topic heading'
+    expected_content_type: 'short phrase on a solid purple full-column-width banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-iap-flows
+    section_name: 'Purchase and redemption flow steps'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column, upper'
+    section_purpose: 'Specify the mechanical steps for purchasing and redeeming in-app items'
+    expected_content_type: 'two numbered step sequences (4 steps, then 2 steps), each a green circled numeral above a dashed-border box'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'Circled green numeral badges above each dashed box match blk.icon-label-list.001''s numbered-variant content slot exactly'
+  - section_id: sec-iap-considerations
+    section_name: 'Additional considerations'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column, mid'
+    section_purpose: 'Note secondary implementation considerations (targeted marketing, purchase-history visibility)'
+    expected_content_type: '2 bullet points'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-iap-purchases-table
+    section_name: 'Potential in-app purchases table'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column, lower'
+    section_purpose: 'List candidate purchasable items per game to ground the feature in concrete SKUs'
+    expected_content_type: '2-column table (Game, Potential In-App Purchases), 8 rows'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-iap-monetization-funnel
+    section_name: 'Monetisation opportunity funnel'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-column-bottom'
+    section_purpose: 'Show the drop-off from total WinZo users to actual in-app purchasers and quantify the resulting revenue opportunity'
+    expected_content_type: '4-tier tapering funnel (Winzo Users -> DAU -> World War Players -> In-App Purchasers) with a value at each tier, plus an assumptions box and a revenue-math box'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.funnel-diagram.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Strong match for blk.funnel-diagram.001: 4 tapering trapezoid-like tiers, one label+value per tier, narrowing top-to-bottom by cumulative drop-off - a second real occurrence for a block previously grounded on a single source'
+  - section_id: sec-clubbing-label
+    section_name: 'Clubbing of Game Cards & Stepwise User Assistance banner'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'right-column-top'
+    section_purpose: 'Name the second feature brief as a topic heading'
+    expected_content_type: 'short phrase on a solid purple full-column-width banner'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-clubbing-mockups
+    section_name: 'Before/after game-card clubbing mockups'
+    section_archetype: product-mockup
+    parent_slide_archetype: recommendation
+    relative_position: 'right-column, upper-to-mid'
+    section_purpose: 'Show how clubbing same-game cards together changes the World War home screen, with pooled-parameter callouts'
+    expected_content_type: '2 phone-frame UI screenshots (before/after) linked by dotted connector arrows + one callout box listing pooled parameters'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Dotted purple/teal connector arrows tie matching game cards across the two screens - an annotation-layer treatment layered onto this product-mockup section rather than split out separately'
+  - section_id: sec-clubbing-benefits
+    section_name: 'Clubbing benefits list'
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'right-column-bottom'
+    section_purpose: 'Enumerate secondary benefits of the clubbing feature beyond the primary navigation fix'
+    expected_content_type: '2x2 grid of short lavender pill-badge phrases'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Same single-phrase lavender chip idiom as p003''s "Key Insights" grid - reinforces that lighter-weight chip pattern as a recurring deck micro-convention'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: chevron nav; left half: Paying for In-Game Items brief (banner, purchase/redemption flow steps, considerations, purchases table, monetisation funnel); right half: Clubbing/Stepwise-Assistance brief (banner, before/after mockups with pooled-param callout, benefits grid)'
+  reading_flow: 'top nav, then left column top-to-bottom through the purchase-flow-to-funnel chain, in parallel with the right column top-to-bottom through mockups-to-benefits'
+  density: very-dense
+token_readings:
+  dominant_colors: ['#5c2d91 purple feature-brief banners', '#c9a227 gold and #1a1a1a black sub-header chips', '#8bc34a green circled step-numeral badges', '#ede4f7 lavender pill-badge fills', 'purple/teal dotted connector arrows over the mockup screens']
+  background_treatment: 'white canvas, vertical hairline divider between the two feature briefs'
+  font_tendencies: 'bold sans-serif white-on-purple banners; bold black/gold-chip sub-headers; regular sans body paragraphs; bold black table and funnel-tier figures'
+  spacing_rhythm: 'very tight, dashed-border boxes for flow steps, hairline table rules'
+  icon_style: 'green circled numeral badges for step sequences; colorful in-situ app-UI screenshots for the mockup pair (not flat icons)'
+  chart_treatments: 'tapering 4-tier funnel diagram for the monetisation drop-off - no bar/line/pie charts on this page'
+candidate_block_schemas: []
+family_hints:
+  - 'second real occurrence of a tapering funnel diagram (blk.funnel-diagram.001), reinforcing it beyond its original single-source grounding'
+  - 'green circled numeral step-badge convention recurs from no prior page in this batch - worth checking earlier/later pages in the same deck for consistency'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'
+  - 'page-shift-corrected'

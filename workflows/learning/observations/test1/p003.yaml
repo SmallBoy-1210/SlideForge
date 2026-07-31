@@ -1,0 +1,100 @@
+observation_id: obs.test1.p003
+source_id: src.test1
+page: 3
+slide_archetype: roadmap
+classification:
+  confidence: 0.92
+  classified_by: sonnet-pass2
+  rationale: >
+    Confirmed on render - textbook strategic roadmap. Phase 1/2/3 header boxes sit above a
+    single arrow-shaped timeline spanning 2022-2030 in single-year segments, and 7 labeled
+    dimension lanes (Customer Segments, Business Model, Consumer Personas, Capability
+    Development, Power Supply, Location, Energy Portfolio) each evolve across the three
+    phase-columns. No competing purpose signals; confidence kept high.
+sections:
+  - section_id: sec-nav-tabs
+    section_name: Deck section navigation strip
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: roadmap
+    relative_position: top-band
+    section_purpose: Show where this slide sits in the deck's 5-part narrative arc
+    expected_content_type: 5 short section-name labels in chevron segments, current one highlighted
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "'Implementation Roadmap' tab is highlighted"
+  - section_id: sec-key-message
+    section_name: Key message headline
+    section_archetype: key-message-banner
+    parent_slide_archetype: roadmap
+    relative_position: top-band
+    section_purpose: State the slide's single takeaway - phased evolution of the business model to meet 2030 policy targets
+    expected_content_type: two-line bold claim sentence
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-phase-headers
+    section_name: Phase 1/2/3 header row
+    section_archetype: phase-row
+    parent_slide_archetype: roadmap
+    relative_position: "center (r1, directly above the timeline band)"
+    section_purpose: Group the 2022-2030 timeline into three named strategic phases
+    expected_content_type: 3 bordered "PHASE 1/2/3" labels, each spanning 3 years
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-year-timeline
+    section_name: 2022-2030 year timeline arrow
+    section_archetype: timeline-band
+    parent_slide_archetype: roadmap
+    relative_position: "center (r2, full-width arrow band)"
+    section_purpose: Anchor every lane below to a concrete year-by-year horizon
+    expected_content_type: single rightward arrow shape divided into 9 year segments (2022-2030)
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-dimension-lanes
+    section_name: Dimension evolution lanes
+    section_archetype: workstream-lane
+    parent_slide_archetype: roadmap
+    relative_position: "center (r3-r9, full-width, stacked beneath the timeline)"
+    section_purpose: Show how 7 business dimensions evolve across the three phases
+    expected_content_type: purple row-label chip (left) + 3 phase-column cells per row; cell content varies by row (icon trio, plain text, two/three-segment proportion bar, or percentage + label)
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Always 7 lanes in this deck: Customer Segments, Business Model, Consumer Personas, Capability Development, Power Supply, Location, Energy Portfolio"
+      - "Alternating light-grey / white row shading for scan-ability"
+      - "Vertical dotted rules at each phase boundary align every lane to the timeline above"
+layout:
+  canvas_aspect: "16:9 widescreen"
+  zone_map: |
+    top-band: nav strip + key-message headline
+    upper-center: 3 Phase-label boxes over a 9-segment (2022-2030) arrow timeline, grouped 3 years per phase
+    center, full-width lane grid: 7 stacked dimension lanes, each split into 3 phase-columns aligned to the timeline above
+  reading_flow: "nav -> headline -> timeline/phase band left-to-right -> down through the 7 lanes, reading each lane left-to-right across the 3 phases"
+  density: dense
+token_readings:
+  dominant_colors:
+    - { hex: "#6B2FA0", name: "deep purple", usage: "nav strip, phase/timeline fills, lane label chips, row borders" }
+    - { hex: "#E6E6E6", name: "light grey", usage: "alternating lane row shading" }
+    - { hex: "#7C97B5", name: "muted blue-grey", usage: "left segment of proportion bars (e.g. 'Innovators', 'Fossil Fuels', 'Fuel Supply')" }
+    - { hex: "#9BC17C", name: "sage green", usage: "right/positive segment of proportion bars ('Green', 'Renewables', 'EV Charging')" }
+    - { hex: "#231F20", name: "near-black charcoal", usage: "headline and lane body text" }
+  typography:
+    family: sans-serif (same corporate sans as p1-p2)
+    weight_contrast: "moderate - bold white phase/lane labels on purple fills vs. regular dark body text in lane cells; large purple '~50%/~20%/~0%' figures stand out in the Capability Development lane"
+  spacing_rhythm: "strict grid alignment - every lane cell is bounded to the same 3 phase-columns as the timeline above, giving a rigid table-like rhythm despite varied cell content types"
+  icon_style: "simple black-outline circular pictograms (rickshaw, car, bus) used only in the Customer Segments lane; all other lanes are text or bar-based, no icons"
+  chart_treatments: "inline horizontal proportion/segment bars (2-3 segments, no axis) used within lane cells to show a qualitative mix shift across phases - not a standalone chart-zone"
+candidate_block_schemas:
+  - "phase-timeline header: 3 phase-label boxes anchored above a single segmented arrow timeline"
+  - "attribute-lane row: purple label chip (left) + 3 phase-column cells; cell content varies row-to-row (icon row / plain text / proportion bar / percentage figure)"
+  - "inline proportion bar: 2-3 color-coded segments with text labels overlaid, used to show a qualitative mix shift"
+family_hints:
+  - "corporate purple/violet palette consistent with p1-p2"
+  - "purple label-chip + white/grey cell table structure reused as the deck's default way to present a multi-dimension matrix"
+  - "5-tab chevron deck-navigation strip present, consistent with prior pages"
+quality_flags: []

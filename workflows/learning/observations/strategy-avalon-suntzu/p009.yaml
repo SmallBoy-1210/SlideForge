@@ -1,0 +1,101 @@
+observation_id: obs.strategy-avalon-suntzu.p009
+source_id: src.strategy-avalon-suntzu
+page: 9
+slide_archetype: diagnosis
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  secondary_archetype: market-sizing
+  rationale: 'Verified against render. Under the "KEY SEGMENTS ANALYSIS" nav tab (Market Research section). Left half defines four medical-device industry segments as numbered category cards; right half is a 5-tier revenue-bracket funnel of India''s 750 manufacturing firms plus a historical/projected stacked-bar chart and a growth-implication callout. Kept as diagnosis (as-is market-structure description feeding the deck''s Market Research narrative) but added market-sizing as secondary: the funnel + big currency figures (USD 18bn by 2026, USD 33.6bn contribution) are textbook market-sizing signals (funnel shape, top-down math, currency scale) per docs/slide-archetype-taxonomy.md. Confidence trimmed from pass-1''s 0.85 to reflect this genuine hybrid.'
+sections:
+  - section_id: sec-nav-strip
+    section_name: 'Deck navigation chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Show progress through the Market Research narrative with "Key Segments Analysis" active; Avalon Consulting logo sits at the far top-right corner of the strip.'
+    expected_content_type: '5-segment chevron strip, one segment highlighted red, small logo mark at the right end'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+  - section_id: sec-segments-grid
+    section_name: 'Medical devices industry segments grid'
+    section_archetype: insight-card
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, upper-half'
+    section_purpose: 'Define the four medical-device industry segments (Consumables & Implants, Diagnostics & Imaging, Surgical Instruments, Patient Aids) as parallel numbered category descriptions.'
+    expected_content_type: '2x2 grid of 4 numbered (01-04) icon + heading + descriptive-paragraph cards, each on a distinct pastel fill, enclosed by a red dashed border'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.insight-card.001
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Re-classified from pass-1''s framework-diagram-zone: the section-archetype taxonomy''s own insight-card definition ("icon + heading + 1-2 lines, parallel grid of 2-4") is a closer literal match than a framework diagram, which implies encoded relationships/axes rather than a flat category list.'
+      - 'Numbered badges (01-04) are an icon-label-list-style sequencing cue layered on top of the insight-card grid structure.'
+  - section_id: sec-performance-chart
+    section_name: 'Historical and projected market performance chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'left-column, lower-half'
+    section_purpose: 'Show the medical devices market growing from 2014 through 2020 to a projected 2026 value, broken down by the same four segments.'
+    expected_content_type: '3-bar stacked chart (2014/2020/2026) with 4 segment-colored stacks and in-bar data labels, plus 2 growth-rate ovals and 1 arrow-linked callout bubble stating the ~17% CAGR to USD 18 billion'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Growth-rate ovals and the red speech-bubble callout function as an annotation-layer overlay on the chart; kept as one section per the taxonomy rule that decorative/annotation elements attach to the nearest section rather than becoming their own.'
+  - section_id: sec-funnel-structure
+    section_name: 'Manufacturing industry structure funnel'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'right-column, majority'
+    section_purpose: 'Segment India''s 750 medical-device manufacturing firms by revenue bracket, narrowing from the largest count of small-revenue firms to the smallest count of large-revenue firms.'
+    expected_content_type: '5-tier gradient-tapered funnel (teal to pink), each tier labeled with a bold percentage + revenue-range figure and paired with a side paragraph describing that tier''s player composition'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.funnel-diagram.001
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Near-textbook match for blk.funnel-diagram.001: 5 tapering tiers, one label + figure per tier, dashed tier separators, external side-text annotations mirroring the block''s "external stat callouts" variant.'
+      - 'Second corpus occurrence for this block (previously single-source from src.test2 p6) - strengthens the case for raising its confidence on synthesis.'
+  - section_id: sec-implication-callout
+    section_name: 'Global-contribution implication callout'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-band, right two-thirds'
+    section_purpose: 'Quantify India''s expected contribution to incremental global market growth as a consequence of the industry-structure funnel above.'
+    expected_content_type: 'full-width red-dashed-border paragraph with 2 embedded currency/percentage figures, fed by an arrow pointing up into the funnel'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top: nav strip with logo at right end. Left column: red-chip-headed 2x2 segment-card grid (upper half), red-chip-headed stacked bar chart with growth annotations (lower half). Right column: red-chip-headed funnel diagram (majority of height) with side-text annotations, and a dashed-border implication callout spanning the bottom of the right two-thirds.'
+  reading_flow: 'Nav strip, then left column top-to-bottom (segments -> historical performance) roughly in parallel with right column top-to-bottom (funnel -> implication callout).'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#C0272D (red section-header chips and nav-strip active tab)'
+    - '#2E8B84 (teal top funnel tier)'
+    - '#F4A9A0 and #F2C9A0 (salmon/peach mid funnel tiers)'
+    - '#E0C46E and #D45C8A (khaki and magenta lower funnel tiers)'
+    - 'pastel yellow/blue/peach/green (segment-card fills)'
+    - 'brown-tone gradient (stacked bar chart segments)'
+  font_tendencies: 'Bold white sans-serif on red header chips; large bold brown numerals (01-04) as card badges; regular sans-serif body paragraphs in cards and side-annotations; bold red text for percentages and the "750 medical device manufacturing firms" line.'
+  spacing_rhythm: 'Red dashed border frames the whole segment-card group as one unit; dashed horizontal rules separate funnel-tier annotation rows; consistent red-chip header banding repeats across all three zones (segments, performance, structure).'
+  icon_style: 'Multi-color flat medical icons (stethoscope, cross-kit, MRI scanner, ribbon) on the segment cards - a stylistic departure from the black-line icon set used for the root-problem icons on p8, worth flagging for family clustering as a possible in-deck inconsistency.'
+  chart_treatments: 'Stacked bar chart with in-bar value labels and separate growth-rate ovals/arrow callout; gradient-tapered funnel chart with per-tier bold percentage + range labels and external descriptive text - both native, editable-shape treatments, no photographic/flattened charts.'
+candidate_block_schemas: []
+family_hints:
+  - 'Segment-card grid (numbered, pastel-filled, icon+heading+paragraph) is a strong repeat of the insight-card grid grammar already seen in this deck''s p7/p8 dashed-border callouts.'
+  - 'Funnel diagram is the second corpus occurrence of blk.funnel-diagram.001 after src.test2 p6, and structurally close (gradient tiers, tier labels, external annotation) - meaningful corroboration for a block that started single-source.'
+  - 'Red dashed-border framing device (around the segment grid, and around the implication callout) recurs as this deck''s house convention for "grouped/derived" content, distinct from solid-border cards.'
+quality_flags: []

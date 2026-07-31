@@ -1,0 +1,143 @@
+observation_id: obs.marketing-asian-paints-canvas-2020-3.p013
+source_id: src.marketing-asian-paints-canvas-2020-3
+page: 13
+slide_archetype: competitive-landscape
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on pass-2 render inspection: slide maps named competitors (Nerolac, Berger, Dulux vs. Faber Castell, Itsy Bitsy) across two market segments (Paints Industry, Craft & Decor), backing each with competitor social-media/blog screenshot evidence and deriving marketing-strategy insights and a market-growth stat from the comparison. Matches competitive-landscape signals (competitor mapping, segment-by-segment positioning) better than diagnosis or go-to-market since the title band and layout foreground competitor identification over a single strategic recommendation. No genuine fit for either canonical addition (section-divider, ui-wireframe): this slide is dense, argument-bearing, and carries no product-UI content, so pass-1 label stands with a small confidence bump for the clean two-segment structure.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck progress chevron strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-band'
+    section_purpose: 'Shows where this slide sits in the deck''s fixed narrative flow and highlights the current section.'
+    expected_content_type: '5 fixed chevron labels (Research, Insights, Product Mix, Marketing Strategy, Market Landscape) with the current one highlighted'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Chevrons are red arrow-shapes pointing right; the current step (''Market Landscape'') is recolored gold/yellow to mark position, all others stay red.'
+      - 'Label set is fixed at 5 items and recurs identically across the deck''s body slides.'
+  - section_id: sec-logo-strip
+    section_name: 'Brand and competition logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'top-right'
+    section_purpose: 'Persistent brand/competition identification in the deck''s fixed corner slot.'
+    expected_content_type: 'stacked logo images: company brand mark + competition/edition wordmark'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Asian Paints logo above a red ''CANVAS 2020'' wordmark badge, top-right corner, consistent placement across the deck.'
+  - section_id: sec-paints-industry-evidence
+    section_name: 'Paints Industry competitor evidence'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'left-half, upper-middle band'
+    section_purpose: 'Documents named paints-category competitors and shows sourced screenshot evidence of their social-media/content strategy.'
+    expected_content_type: 'segment header + bold ''Key Competitors'' line naming brands + 2 screenshot images (Instagram post, blog text excerpt)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'A rotated red vertical sidebar tab reading ''COMPETITOR INSIGHTS'' runs along the left edge of this row, labeling both evidence columns together.'
+      - 'One line of the blog screenshot is circled in orange to flag the specific claim the insight below draws on.'
+      - 'A thin red dashed vertical rule separates this column from the Craft & Decor column.'
+  - section_id: sec-craft-decor-evidence
+    section_name: 'Craft & Decor competitor evidence'
+    section_archetype: evidence-block
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'right-half, upper-middle band'
+    section_purpose: 'Documents named craft/decor-category competitors and shows sourced screenshot evidence of their content and following.'
+    expected_content_type: 'segment header + bold ''Key Competitors'' line naming brands + 2 screenshot images (blog homepage, Instagram post)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Shares the same rotated ''COMPETITOR INSIGHTS'' sidebar tag as the Paints Industry column; the two evidence blocks form one labeled band.'
+      - 'Screenshots vary in aspect ratio (wide blog banner vs. three small thumbnails vs. tall Instagram post) but are aligned to a common top edge.'
+  - section_id: sec-itsybitsy-highlight
+    section_name: 'Itsy Bitsy ranking callout'
+    section_archetype: insight-card
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'far-right, mid-height'
+    section_purpose: 'Surfaces one standalone third-party credibility signal for a named competitor.'
+    expected_content_type: 'gold medal/award icon + 2-3 line bolded stat sentence'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Gold circular medal-ribbon icon sits above the text block rather than beside it, unlike a typical inline icon+caption card.'
+      - 'Key phrase (''Top 100 DIY'') is bolded within an otherwise plain-weight sentence.'
+  - section_id: sec-additions-row
+    section_name: 'Strategic additions / recommended actions'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-left, spanning ~3/5 width'
+    section_purpose: 'Translates the competitor evidence above into three concrete marketing-strategy recommendations.'
+    expected_content_type: 'underlined bold heading + 2-3 bullet points, repeated 3 times'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'A rotated red vertical sidebar tag reading ''ADDITIONS'' labels this entire band, mirroring the ''COMPETITOR INSIGHTS'' tag above it.'
+      - 'Orange arrows connect two of the three boxes upward to the specific screenshots that motivated them, functioning as evidence-to-insight annotation.'
+      - 'Headings are underlined and rendered in blue, visually distinct from the red competitor-segment headers above.'
+  - section_id: sec-market-stat
+    section_name: 'Craft/DIY market growth stat'
+    section_archetype: stat-cluster
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-right'
+    section_purpose: 'Grounds the competitive read in an external market-size growth figure.'
+    expected_content_type: '2 supporting bullets + oversized CAGR percentage figure + small decorative bar-trend icon'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Enclosed in a dashed brown/orange border, visually separating it as a distinct callout box from the additions row beside it.'
+      - 'The small ascending-bar icon is a flat decorative glyph, not an axis-labeled chart.'
+      - 'CAGR figure (''~21.5%'') is the largest text on the slide after the nav chevrons.'
+  - section_id: sec-source-footnote
+    section_name: 'Units and source citation'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: competitive-landscape
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Discloses units/working-file caveat and the external data source for the market stat.'
+    expected_content_type: 'two short italic lines: currency/units note (left) and source citation (right)'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Left line (black italic) covers units/currency and an excel-working-file pointer; right line (blue italic) is the data source citation — both bottom-anchored but not merged into one string.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top band: full-width red/gold chevron nav (5 steps) with logo stacked top-right. Below nav: a rotated red ''COMPETITOR INSIGHTS'' sidebar tag runs down the far-left edge, labeling a two-column row of competitor evidence (Paints Industry left-half, Craft & Decor right-half, separated by a dashed vertical rule), with the Itsy Bitsy medal callout floating in the far-right margin of that row. Below that: a second rotated red ''ADDITIONS'' sidebar tag labels a bottom row split into three narrow rationale boxes (left ~3/5 width) plus a dashed-border market-stat box (right ~2/5 width). A two-line source/units footnote spans the very bottom edge.'
+  reading_flow: 'Top nav chevron (left to right, landing on gold ''Market Landscape'') -> left ''COMPETITOR INSIGHTS'' tag -> Paints Industry evidence column -> Craft & Decor evidence column -> Itsy Bitsy callout -> down via orange arrows into the ''ADDITIONS'' row (left to right across 3 boxes) -> market-stat box -> bottom source footnote.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'red (approx #C0202D) — nav chevrons, sidebar tabs, competitor-segment headers'
+    - 'gold/yellow (approx #F2B705) — current-step chevron highlight, medal icon'
+    - 'white (#FFFFFF) — canvas background'
+    - 'blue (approx #1F4FCC) — underlined ADDITIONS headings and source-citation text'
+    - 'burnt-orange (approx #C46A2E) — dashed callout border and annotation arrows'
+    - 'navy (approx #16215C) — decorative bar-chart icon'
+  font_tendencies: 'Sans-serif throughout (Arial/Calibri-style); bold heavy weight for nav labels, segment headers and ''Key Competitors'' lines; regular weight for bullet body copy; italic for the bottom source/units strip; underline used as an emphasis device on the ADDITIONS headings rather than italics.'
+  spacing_rhythm: 'Tight vertical stacking within each screenshot cluster, moderate horizontal gutters between the two evidence columns, consistent left-indent for bullet lists under each ADDITIONS heading; rotated sidebar tabs create a hard left margin that all content aligns to.'
+  icon_style: 'Flat, single-color glyphs (gold medal/ribbon award icon, navy ascending-bar trend icon) — simple silhouette style, not line-art or 3D.'
+  chart_treatment: 'No true chart with axes; the bar-trend graphic is a decorative ascending-bar icon paired with a headline CAGR percentage rather than a plotted data series.'
+candidate_block_schemas:
+  - 'two-column competitor-evidence block: segment header (bold black) + red ''Key Competitors'' line + 2 screenshot thumbnails of varying aspect ratio'
+  - 'three-box insight-bullet block: underlined blue heading + 2-3 bullets, optionally connected by an orange arrow to a source screenshot above'
+  - 'dashed-border stat callout box: 2 bullets + oversized percentage figure + small decorative icon'
+  - 'rotated vertical red sidebar tab spanning a horizontal content band, used twice on this slide to label ''COMPETITOR INSIGHTS'' and ''ADDITIONS'' rows'
+  - 'deck-progress chevron strip: 5 fixed arrow-shaped labels, current step recolored gold'
+family_hints:
+  - 'Asian Paints Canvas red/gold/white palette matches the logo-strip branding, suggesting a deck-wide brand-locked family.'
+  - 'Chevron deck-nav with gold current-step highlight recurs as a fixed header element across this deck''s body slides.'
+  - 'Rotated vertical red sidebar tabs are used as a recurring row-labeling convention (seen here twice on one slide), likely a family-level structural signature.'
+  - 'Dashed burnt-orange border is this deck''s convention for a secondary/supporting stat callout, distinct from the solid-red primary elements.'
+quality_flags: []

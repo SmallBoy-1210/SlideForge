@@ -1,0 +1,81 @@
+observation_id: obs.prod-analytics-makemytripyoungturks.p005
+source_id: src.prod-analytics-makemytripyoungturks
+page: 5
+slide_archetype: ui-wireframe
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  rationale: 'Verified against render: 6 numbered phone-mockup screens grouped into 3 stage-columns (Pre Booking-Smart Exploration: 2 screens; Booking-Visual Discovery & Easy Comparison: 3 screens; Post-Booking-Tailored Insights: 1 screen), each with a bold feature-name caption and short benefit description. Matches ui-wireframe''s canonical signal of multiple device frames in sequence with callout labels tied to screens rather than to an argument. No change to archetype.'
+  original_candidate_slug: 'candidate:ui-prototype-walkthrough'
+  pre_promotion_confidence: 0.72
+  promotion_note: 'Re-scored on promotion of this archetype (checkpoint-5). The original score measured the absence of a fitting archetype, not classifier uncertainty about the slide''s purpose. ui-wireframe is canonical since 2026-07-26 and is not domain-restricted.'
+sections:
+  - section_id: sec-title
+    section_name: 'Solution-interface claim headline'
+    section_archetype: key-message-banner
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top-band, full-width navy bar'
+    section_purpose: 'Asserts that the map-led interface is the integrated solution spanning the whole journey'
+    expected_content_type: 'single-line bold claim headline (''Map Led Interface: Integrated Solution from Discovery to Local Guidance'')'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-stage-headers
+    section_name: 'Journey-stage column headers'
+    section_archetype: phase-row
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'top of body, 3 unequal-width navy header bars'
+    section_purpose: 'Labels the 3 journey stages that group the mockups shown below'
+    expected_content_type: '3 navy header bars (Pre Booking-Smart Exploration / Booking-Visual Discovery & Easy Comparison / Post-Booking-Tailored Insights)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-prebooking-mockups
+    section_name: 'Pre-booking exploration screens'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'left column, ~30% width'
+    section_purpose: 'Demonstrates the smart-exploration pre-booking screens (destination discovery and itinerary route planner)'
+    expected_content_type: '2 numbered phone-mockup screens, each with a bold underlined feature name and short benefit caption'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-booking-mockups
+    section_name: 'Booking-stage discovery/comparison screens'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'center column, ~45% width, widest column'
+    section_purpose: 'Demonstrates the map-led visual-discovery and comparison booking screens'
+    expected_content_type: '3 numbered phone-mockup screens (city-level vibe filters, hyperlocal heatmap, price-pin comparison), each with a bold feature name and caption'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-postbooking-mockup
+    section_name: 'Post-booking tailored-insight screen'
+    section_archetype: product-mockup
+    parent_slide_archetype: ui-wireframe
+    relative_position: 'right column, ~25% width'
+    section_purpose: 'Demonstrates the post-booking confirmation/GoLocal recommendation screen'
+    expected_content_type: '1 numbered phone-mockup with a bold feature name and a longer descriptive caption'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9 (3000x1688 px render)'
+  zone_map: 'top: key-message banner; below it 3 navy column-header bars spanning unequal widths (~30/45/25%) labeling Pre-Booking/Booking/Post-Booking; beneath each header, numbered (1-6) phone-mockup frames with adjacent bold underlined feature-name + caption text, on a light-blue card background per column'
+  reading_flow: 'left-to-right across the 3 stage columns following the numbered sequence 1 through 6, each mockup paired with its caption read immediately after'
+  density: dense
+token_readings:
+  dominant_colors: 'navy header bars approx #13234F; light-blue card backgrounds approx #DCEEF7 per column; red numbered circle badges; blue underlined feature-name captions; black body copy'
+  fonts: 'bold sans-serif feature names (underlined, colored blue/navy); regular sans-serif descriptive captions'
+  spacing: 'even 3-column grid with consistent phone-frame sizing'
+  icon_style: 'realistic phone-chrome mockups (rounded bezel, notch) containing in-app UI screenshots (maps, sliders, cards)'
+  chart_treatments: 'none beyond the in-app heatmap/slider visuals shown inside the mockup screenshots'
+candidate_block_schemas:
+  - 'numbered red-circle badge + phone-bezel mockup + bold underlined feature-name + caption, repeated x6'
+  - '3-unequal-width stage-header row (phase-row) grouping mockups beneath it'
+  - 'in-app filter-slider UI pattern (Nearby Buzz/Commute Ease/Eating Options) shown inside a mockup screenshot'
+family_hints:
+  - 'numbered red-circle sequence badges recur between this slide and the appendix workflow diagram (p012), suggesting a deck-wide ''step sequence'' token'
+  - 'light-blue tinted card panels as column containers match the cyan-card convention seen on p003'
+quality_flags: []

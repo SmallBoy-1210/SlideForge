@@ -1,0 +1,88 @@
+observation_id: obs.marketing-drl-ac-dc.p001
+source_id: src.marketing-drl-ac-dc
+page: 1
+slide_archetype: title
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.95
+  rationale: 'Verified against render: sparse cover slide (team/track/competition-ID info, no argument, no data) with a large display title and hero illustration - textbook title-archetype signals. Pass-1 classification confirmed, no change.'
+sections:
+- section_id: sec-brand-header
+  section_name: 'Sponsor logo + campaign hashtag strip'
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: 'top-band (logo top-left, hashtag top-right)'
+  section_purpose: 'Brand the cover slide with the sponsoring company mark and its campaign hashtag.'
+  expected_content_type: 'two logo/wordmark marks'
+  visual_priority: 4
+  linked_block_schema_ids:
+  - blk.dual-logo-header.001
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Positions are pixel-stable top-left/top-right, matching the dual-logo-header convention.'
+  - 'The hashtag (#GoodHealthCantWait) substitutes here for the "Destination Dr. Reddy''s" wordmark used in the same top-right corner on every interior page.'
+- section_id: sec-slide-title
+  section_name: 'Deck title and track subtitle'
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: 'top-left, upper-third'
+  section_purpose: 'State the competition deck''s title and the team''s assigned functional track.'
+  expected_content_type: 'display headline + one-line subtitle'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Title uses a duplicated cyan-tinted "ghost" copy offset slightly behind the main white glyphs for a glow/blur effect.'
+  - 'Carries no claim or argument - purely identifies the deck and track, consistent with the title archetype.'
+- section_id: sec-team-attribution
+  section_name: 'Team name, ID and member list'
+  section_archetype: team-attribution
+  parent_slide_archetype: title
+  relative_position: 'left column, lower-half'
+  section_purpose: 'Identify the submitting team for the competition organizers.'
+  expected_content_type: 'label:value pairs (Team Name, Team ID) followed by a plain member-name list'
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'No portraits are used - plain text only, so this is team-attribution rather than persona-card.'
+  - 'Each member name is suffixed with a degree credential ("MBA").'
+- section_id: sec-hero-visual
+  section_name: 'Telescope-explorer illustration'
+  section_archetype: hero-visual
+  parent_slide_archetype: title
+  relative_position: 'center-right, full-height, bleeding off the bottom edge'
+  section_purpose: 'Set an aspirational/exploratory tone for the cover rather than carry data or argument.'
+  expected_content_type: 'decorative flat illustration, no text'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Illustration sits on a large lime-green circular backdrop and bleeds off the bottom edge of the canvas.'
+  - 'Palette (pink figure, lime disc, white line-art, cyan tablet edge) is unique to this cover and is not reused on the interior analytical pages.'
+layout:
+  canvas_aspect: '16:9 widescreen (3000x1688px render)'
+  zone_map: 'Top strip: sponsor logo (left) / campaign hashtag (right). Left half: title block, subtitle, and team-info list stacked top-to-bottom. Right half: full-bleed hero illustration on a lime-green disc, bleeding off the bottom edge.'
+  reading_flow: 'Top-left title -> subtitle -> team name/ID -> member list, then the eye is drawn right to the large hero illustration.'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '~#3D2170 deep-violet page background with a subtle darker radial sunburst pattern'
+  - '~#FFFFFF white display type'
+  - '~#C6E80A lime-green accent disc behind the illustration'
+  - '~#F0609A hot-pink illustrated figure'
+  - '~#38C6E8 cyan accent on the tablet/phone shape and the title''s ghost-copy glow'
+  font_tendencies: 'Bold geometric sans throughout; title set in a large display weight with a duplicated cyan-tinted ghost copy behind the main white glyphs for a glow effect; body/team lines use a lighter but still bold sans weight.'
+  spacing_rhythm: 'Generous left-margin gutter; consistent vertical line-gaps stacking title, subtitle, and team-info blocks.'
+  icon_style: 'None - this page is illustration-only, no discrete icon glyphs.'
+  chart_treatments: 'None present.'
+candidate_block_schemas:
+- 'Cover hero illustration on a radial-sunburst background'
+- 'Stacked label:value team-info list (Team Name / Team ID / member names with credential suffix)'
+- 'Duplicated-ghost-copy title glow effect'
+family_hints:
+- 'Deep-violet sunburst cover background is distinct from the white/lavender interior-page background used from p002 onward - likely a dedicated cover treatment within this family.'
+- 'Campaign hashtag substitutes for the recurring "Destination Dr. Reddy''s" wordmark seen in the same corner on every interior page.'
+- 'Flat isometric character illustration style is not reused on the later analytical/table-heavy pages observed in this batch (p002-p007).'
+quality_flags: []

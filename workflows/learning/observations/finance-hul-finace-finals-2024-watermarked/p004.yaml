@@ -1,0 +1,78 @@
+observation_id: 'obs.finance-hul-finace-finals-2024-watermarked.p004'
+source_id: 'src.finance-hul-finace-finals-2024-watermarked'
+page: 4
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.90
+  classified_by: 'haiku-pass1'
+  rationale: 'Clear recommendation message with an imperative headline. Left side structures three numbered rationales (Competitiveness & Market share, Enter new industry, Early realization of CFs). Right side provides concrete evidence via a comparable-deals table showing precedent acquisitions. Supporting-rationale and evidence-block structure is evident.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Growth rationale title'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'State the recommended growth path: acquisition of a premium brand.'
+    expected_content_type: 'two-tone bold headline'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-rationale'
+    section_name: 'Rationale for acquisition'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half'
+    section_purpose: 'Justify why acquisition is the right growth mechanism, in three ordered reasons.'
+    expected_content_type: 'circled number + icon + bold heading + bullet list, three times'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Teal "Rationale for acquisition" header bar sits above three stacked light-blue rounded boxes.'
+      - 'Each box is prefixed by a circled sequential number (1, 2, 3) outside its top-left corner.'
+  - section_id: 'sec-comparable-deals'
+    section_name: 'Comparable deals table'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-half'
+    section_purpose: 'Provide precedent-transaction evidence that similar acquisitions have delivered strategic gains.'
+    expected_content_type: 'table: acquirer logo, year, target logo, transaction amount, stake, strategic-gains bullets'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+    section_specific_rules:
+      - 'Teal "Comparable deals in breakfast cereals" header bar above three precedent-deal rows.'
+      - 'Row count flexes with the number of comparable deals cited (three shown here).'
+  - section_id: 'sec-footnote'
+    section_name: 'Source citation strip'
+    section_archetype: 'source-footnote-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Cite the sources for the comparable-deals data.'
+    expected_content_type: 'small gray citation text'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Top: title bar. Left half: teal "Rationale for acquisition" header over 3 stacked circled-number rationale boxes (icon + bold heading + bullets, light-blue fill). Right half: teal "Comparable deals in breakfast cereals" header over a 3-row precedent-transaction table with logo marks, deal terms and strategic-gains bullets. A vertical dashed divider separates the two halves. Footer: source citation.'
+  reading_flow: 'Top title first, then the left column top-to-bottom through the 3 numbered rationale boxes, then the right column top-to-bottom through the deals table rows.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#1B4F72 dark teal (panel headers)'
+    - '#D6EAF8 pale blue (rationale box fill)'
+    - '#FFFFFF white (table background)'
+  fonts: 'Bold sans-serif headers; regular sans-serif body with bold inline keyword emphasis inside bullets.'
+  spacing_rhythm: 'Two-column half-and-half layout with a vertical dashed rule as the seam; consistent vertical stacking within each half.'
+  icon_style: 'Flat line icons in circular badges (pie chart, gift-box "NEW", recycling-arrows) paired with each rationale heading.'
+  chart_treatments: 'None - this slide is table- and bullet-based, no charts.'
+candidate_block_schemas:
+  - 'Circled sequential number badge (1/2/3) paired with an icon-topped light-blue box heading+bullets, reused for ordered rationale lists.'
+  - 'Precedent-deal table row: acquirer logo, year, target logo, amount, stake %, gains bullets.'
+family_hints:
+  - 'Teal panel-header bars are used consistently to title sub-sections within a slide (same device as p2, p3, p10).'
+  - 'Circled numeric badges reappear on p8 and p9 as assumption-callout numbering - shared numbering-badge family.'
+quality_flags: []

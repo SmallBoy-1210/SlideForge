@@ -1,0 +1,72 @@
+observation_id: obs.marketing-itc-interrobang-2024.p022
+source_id: src.marketing-itc-interrobang-2024
+page: 22
+slide_archetype: conclusion
+classification:
+  confidence: 0.98
+  classified_by: haiku-pass1
+  rationale: 'Clear deck-closer with "THANK YOU" message centered on clean background. Textbook conclusion/closing slide with company logos (ITC Limited, InterroBang).'
+  verification_note: 'Sonnet-pass2 verified against render p022.png: bare centered black bold ''THANK YOU'' on white canvas with orange top band (dual logos) and dark burnt-orange bottom band (single logo) — pixel-identical chrome to the p012 ''APPENDICES'' divider, only the center text differs. Confirms one shared bookend master reused across both beats. No change to archetype or confidence.'
+sections:
+  - section_id: sec-title
+    section_name: 'Thank You closing message'
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: center
+    section_purpose: 'Close the deck with a plain sign-off; carries no recap, summary, or CTA of its own.'
+    expected_content_type: 'single short closing phrase (''THANK YOU'')'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'A plain sign-off phrase, not a condensed conclusion/bottom-line — so this is slide-title rather than executive-takeaway; no recap content or next-step-callout is present anywhere on the slide.'
+      - 'Large bold black sans-serif, centered both axes on an otherwise empty white canvas — identical typographic treatment to p012''s ''APPENDICES''.'
+  - section_id: sec-logo-top
+    section_name: 'Top corner logo lockup'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'top-band'
+    section_purpose: 'Persistent deck chrome branding institution (ITC) and competition (InterroBang) identity.'
+    expected_content_type: 'two logo marks, one per top corner, on a solid orange band'
+    visual_priority: 4
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Pixel-identical position/size to every other slide in the deck (ITC crest top-left, InterroBang wordmark top-right).'
+  - section_id: sec-logo-bottom
+    section_name: 'Bottom band logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: 'bottom-strip'
+    section_purpose: 'Secondary chrome band closing the bookend template, reinforcing competition branding.'
+    expected_content_type: 'single small logo mark on a dark-orange full-width band'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical band/position to p012 and to the wireframe run''s footer band — deck-wide chrome, not archetype-specific.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (solid orange, dual logos) / center (white, large centered bold black ''THANK YOU'', vertically mid-canvas) / bottom-strip (dark burnt-orange band, single logo mark bottom-right)'
+  reading_flow: 'top logos (peripheral) -> center closing message (sole focal point) -> bottom band (peripheral close)'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#E8792C', name: 'top band orange' }
+    - { hex: '#C1421D', name: 'bottom band burnt orange/red' }
+    - { hex: '#FFFFFF', name: 'canvas white' }
+    - { hex: '#000000', name: 'title black' }
+  font_tendencies: 'Bold, heavy-weight sans-serif display text, identical to p012; no serif anywhere.'
+  spacing_rhythm: 'Extreme whitespace — single centered text block on an otherwise empty canvas, identical rhythm to p012.'
+  icon_style: 'None — only wordmark/crest logos.'
+  chart_treatments: 'None.'
+candidate_block_schemas: []
+family_hints:
+  - 'Pixel-identical bookend template to p012 (only center text changed: ''APPENDICES'' -> ''THANK YOU'') — direct corpus confirmation of blk.split-band-bookend.001''s ''one master, three uses'' replication rule (here: divider + closer, title beat not present in this observed page range).'
+quality_flags: []

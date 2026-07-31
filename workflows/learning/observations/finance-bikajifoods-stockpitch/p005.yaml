@@ -1,0 +1,131 @@
+observation_id: obs.finance-bikajifoods-stockpitch.p005
+source_id: src.finance-bikajifoods-stockpitch
+page: 5
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Continuation of Investment Rationale (2/2), focusing on operational execution discipline and premium portfolio expansion. Multiple supporting data (cash conversion, capacity utilization, revenue diversification, factory expansion) justify the thesis. This is part 2 of the multi-slide recommendation and repeats the same chart-plus-callout composition as p004.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title and editorial subhead'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide as part 2 of 2 of the investment rationale and state its editorial claim.'
+    expected_content_type: 'bold header ("Investment Rationale (2/2)") plus italic subhead sentence'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-logo
+    section_name: 'Brand logo mark'
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: 'top-right'
+    section_purpose: 'Carry the company brand mark on every content slide for identity reinforcement.'
+    expected_content_type: 'single oval brand logo'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-cash-reach-charts
+    section_name: 'Cash conversion cycle and reach charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-panel, top-half'
+    section_purpose: 'Evidence improving working-capital discipline and expanding distribution reach.'
+    expected_content_type: '2 side-by-side bar charts (cash conversion cycle days; indirect vs direct reach) with 4 year points each'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-capacity-chart
+    section_name: 'Capacity utilisation combo chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-panel, bottom-left'
+    section_purpose: 'Evidence available capacity headroom as a driver of future margin/return expansion.'
+    expected_content_type: 'combo bar-plus-line chart (installed capacity bars, utilisation % line) across 2 actual years and 1 target year'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-operational-callout
+    section_name: 'Operational discipline interpretation'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-panel, bottom-right'
+    section_purpose: 'Translate the working-capital and capacity charts into an explicit return-expansion argument.'
+    expected_content_type: 'grey-filled box with 3 check-marked bullets, bold-highlighted key phrases in red'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-export-charts
+    section_name: 'Category revenue-growth and export-reach charts'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-panel, top-half'
+    section_purpose: 'Evidence premiumisation (category-wise revenue and growth) and international expansion (export country count).'
+    expected_content_type: '2 side-by-side charts: combo bar-plus-line (category revenue and growth %) and a bar chart (export country count, 4 years)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+  - section_id: sec-store-count-chart
+    section_name: 'Hazelnut factory store count chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-panel, bottom-left'
+    section_purpose: 'Evidence the scale-up of the premium confectionery retail format.'
+    expected_content_type: 'single bar chart, 4 year points (3 actual, 1 estimate)'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-premiumisation-callout
+    section_name: 'Premiumisation interpretation'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-panel, bottom-right'
+    section_purpose: 'Translate the premiumisation and store-count charts into an explicit realisation-uplift argument.'
+    expected_content_type: 'grey-filled box with 3 check-marked bullets, bold-highlighted key phrases in red'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-chevron-connectors
+    section_name: 'Panel-to-panel flow connectors'
+    section_archetype: annotation-layer
+    parent_slide_archetype: recommendation
+    relative_position: 'center, on the vertical divider'
+    section_purpose: 'Visually cue the reader to move from the operational-discipline panel into the premiumisation panel.'
+    expected_content_type: 'red circular chevron glyphs on the panel divider'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Appears twice on this slide, at the quadrant boundaries.'
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-strip'
+    section_purpose: 'Orient the reader within the deck''s 6-part structure and show the current page number.'
+    expected_content_type: 'row of 6 section labels with the current one filled gold, plus a page number at the right edge'
+    visual_priority: 4
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top band: title left, logo right / two outer bordered panels side by side ("Operational Discipline Driving Structural Upside" left, "Premiumisation Led Diversification" right), each split by a dashed line into a two-chart top quadrant and a chart+callout bottom quadrant, with chevron connectors on the central divider / bottom deck-navigation strip'
+  reading_flow: 'title first, then left panel top-to-bottom (2 charts, then chart+callout), then right panel top-to-bottom (2 charts, then chart+callout), ending on the nav strip'
+  density: dense
+token_readings:
+  dominant_colors: 'brand red #E31E24 (banner headers, bold callout phrases, one chart series), gold/orange #D4A017 (bar-chart fills, dual-axis line), light grey #F2F2F2 (callout box fills), white background'
+  fonts: 'bold red italic-caps banner headers; bold navy-blue chart titles; regular sans callout bullets with red bold emphasis spans; bold data labels above bars'
+  spacing_rhythm: 'two equal-width outer panels each internally quartered by a dashed horizontal rule; callout boxes match chart height for visual balance'
+  icon_style: 'red circular chevron connector, plus green check-mark glyphs prefixing each callout bullet'
+  chart_treatments: 'grouped and combo (bar+line) charts with dual y-axes where growth % accompanies absolute values; bold data labels above every bar; no gridlines'
+candidate_block_schemas:
+  - 'chart-plus-callout: a bar/combo chart paired with an adjacent grey interpretation box carrying check-mark bullets - identical composition to p004'
+  - 'dual-axis-combo-chart: bar series plus a secondary-axis line series (utilisation %, growth %) sharing one x-axis'
+  - 'circular-chevron-connector: red circle with white ">" glyph marking panel-to-panel flow'
+family_hints:
+  - 'this slide repeats p004''s exact 2x2 dashed-quadrant composition, confirming it as a deliberate template for the "Investment Rationale" pair'
+  - 'dual-axis combo charts recur wherever a rate/percentage is tracked alongside an absolute value'
+  - 'green check-mark bullet style continues from p004'
+quality_flags: []

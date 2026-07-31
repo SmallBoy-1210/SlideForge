@@ -1,0 +1,71 @@
+observation_id: obs.test9.p009
+source_id: src.test9
+page: 9
+slide_archetype: appendix
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: Explicit "Appendix" label; page is a plain list of hyperlinks to backup material (round 1 submission, cost-benefit analysis, Figma prototypes).
+sections:
+  - section_id: sec-slide-title
+    section_name: "Appendix: Prototype Testing & Cost benefit analysis title"
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: Labels the slide as backup/appendix material and names its contents.
+    expected_content_type: short title phrase
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Plain black centered title, no purple pill or category tag (reduced design care typical of appendix slides); thin orange rule spans below."
+  - section_id: sec-reference-list
+    section_name: Backup material link directory
+    section_archetype: reference-list
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: Directs the reader to external backup artifacts (Round 1 submission, cost-benefit detail, three Figma prototypes) rather than presenting content inline.
+    expected_content_type: bold label + blue hyperlinked URL, repeated per reference
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Intro line \"Click on the link for the access:\" precedes 5 labeled entries; each entry is a bold black label line followed by an underlined blue URL line; entries stack vertically down the left two-thirds of the canvas, plain text with no card/border treatment."
+  - section_id: sec-brand-logo
+    section_name: Myntra logo mark
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: bottom-right
+    section_purpose: Brand attribution watermark.
+    expected_content_type: single small logo mark
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >
+    top-band: plain title, no tags. Center-left: vertical stack of 5 labeled
+    hyperlink entries occupying roughly the left two-thirds of the canvas. Large
+    empty white space to the right and bottom. bottom-right corner: small logo.
+  reading_flow: "title -> intro line -> top-to-bottom through the 5 labeled link entries."
+  density: sparse
+token_readings:
+  dominant_colors:
+    - hex: "#1A1A1A"
+      name: near-black title/label text
+    - hex: "#1155CC"
+      name: standard hyperlink blue for URLs
+    - hex: "#FFFFFF"
+      name: white canvas (dominant — mostly empty)
+    - hex: "#D98F35"
+      name: thin gold/orange header rule (approx)
+  font_tendencies: "Sans-serif throughout; bold black labels above each link; regular-weight underlined blue hyperlink text; no italics or decorative type on this slide."
+  spacing_rhythm: "Generous, uniform vertical gaps between the 5 reference entries; no boxes, icons, or dividers — the sparsest, plainest slide in the deck."
+  icon_style: "None — no icons used on this slide."
+  chart_treatments: "None."
+candidate_block_schemas:
+  - "Reference-list entry: bold black label line + underlined blue hyperlink line, repeated vertically."
+family_hints:
+  - "Backup/appendix sub-family: drops the purple-pill banner and pink category tags used everywhere else in the deck, and uses plain text with no color-block treatment at all — a distinct 'low design care' visual mode reserved for this closing slide."
+quality_flags: []

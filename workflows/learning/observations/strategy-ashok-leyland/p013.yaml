@@ -1,0 +1,139 @@
+observation_id: obs.strategy-ashok-leyland.p013
+source_id: src.strategy-ashok-leyland
+page: 13
+slide_archetype: financial-projection
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  rationale: 'Render-confirmed: title ''PRODUCT PROFITABILITY & UNIT ECONOMICS'', nav strip with Financials active. Top row: Revenue Projection 3D bar chart (2024-2030) + dashed Assumptions box + Revenue-breakdown donut chart (92% truck sales / 8% other) + Growth Estimates table (Year 1-7 rates). Bottom row: Expense Projection 3D bar chart + dashed Expense Assumptions box + expense-breakdown donut chart (Manufacturing/SG&A/Others) + a vertical ''Unit Economics'' computed-figure panel (Revenue - Costs = Gross Profit per truck). Multi-year projections and unit economics confirm financial-projection.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (profitability and unit economics)'
+    expected_content_type: 'centered bold white heading on dark navy bar'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck-phase chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band, below title'
+    section_purpose: 'Show deck phase position (Financials active)'
+    expected_content_type: '6-segment chevron strip, one active'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-chart
+    section_name: 'Revenue projection chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-left'
+    section_purpose: 'Show projected revenue growth 2024-2030'
+    expected_content_type: '3D bar chart, 7 years'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-assumptions
+    section_name: 'Revenue assumptions box'
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-center-left'
+    section_purpose: 'State the market-size, price, and penetration assumptions behind the revenue projection'
+    expected_content_type: 'dashed-border box, 3-4 short assumption paragraphs'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-revenue-breakdown-chart
+    section_name: 'Revenue breakdown donut chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-center-right'
+    section_purpose: 'Split revenue between truck sales and other sales'
+    expected_content_type: 'donut chart, 2 segments with % labels'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-growth-table
+    section_name: 'Growth-estimate table'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-right'
+    section_purpose: 'List year-by-year growth-rate assumptions'
+    expected_content_type: '7-row x 2-column table (Year, Growth %)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: ['This is a data table, not a stat-cluster despite pass-1''s label']
+  - section_id: sec-expense-chart
+    section_name: 'Expense projection chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-left'
+    section_purpose: 'Show projected expense growth 2024-2030'
+    expected_content_type: '3D bar chart, 7 years'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-expense-assumptions
+    section_name: 'Expense assumptions box'
+    section_archetype: assumption-note
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-center-left'
+    section_purpose: 'State the per-truck cost assumptions behind the expense projection'
+    expected_content_type: 'dashed-border box, 4 short assumption lines'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.insight-card.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-expense-breakdown-chart
+    section_name: 'Expense breakdown donut chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-center-right'
+    section_purpose: 'Split total cost into manufacturing, SG&A, and other expense categories'
+    expected_content_type: 'donut chart, 3 segments with % labels'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-unit-economics
+    section_name: 'Unit economics computed panel'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-right'
+    section_purpose: 'Compute gross profit per truck from revenue minus total cost'
+    expected_content_type: 'vertical label rail + dashed box with a stepped computation'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-footer
+    section_name: 'Team + institution + sponsor footer band'
+    section_archetype: team-attribution
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome crediting team and sponsor'
+    expected_content_type: 'team name + members + institution + sponsor logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top row (4 panels): revenue chart / assumptions / revenue-breakdown donut / growth table; bottom row (4 panels): expense chart / assumptions / expense-breakdown donut / unit-economics panel; footer strip'
+  reading_flow: 'left-to-right across the top row, then left-to-right across the mirrored bottom row'
+  density: very-dense
+token_readings:
+  dominant_colors: ['3D orange-gradient bar charts (~#E07A2E)', 'blue rounded-rect section-header pills (~#5B93D0)', 'orange/blue donut-chart segments', 'dashed navy-bordered assumption boxes']
+  fonts: 'Bold serif title; serif for panel headings (''Revenue Projection'', ''Assumptions''); sans-serif for body numbers/text'
+  spacing_rhythm: 'strict 4-column x 2-row grid, each cell independently bordered/boxed'
+  icon_style: 'single flat trend-arrow icon inside the revenue-breakdown donut center; otherwise text/chart only'
+  chart_treatments: '3D bar charts for time-series projections; donut charts for compositional breakdowns — native chart objects throughout, consistent with editable-output bias'
+candidate_block_schemas: []
+family_hints:
+  - '4-column mirrored top/bottom financial-panel grid (chart + assumptions + breakdown + summary) recurs identically on p014'
+quality_flags: ['pass1-content-mismatch-corrected']

@@ -1,0 +1,72 @@
+observation_id: 'obs.strategy-sparsh-iimb-submission.p010'
+source_id: 'src.strategy-sparsh-iimb-submission'
+page: 10
+slide_archetype: 'conclusion'
+classification:
+  confidence: 0.85
+  classified_by: 'sonnet-pass2'
+  secondary_archetype: 'reference-list'
+  rationale: 'Render-verified deck closer: large ''Thank You'' display text with a graduation-themed illustration dominates the left (white) half; a lavender right-band lists 2 hyperlinked source citations under a ''References'' heading. ''Thank You'' is clearly the dominant visual element (largest text, primary hero visual, left-anchored reading position) so conclusion remains primary, but the reference list is substantial enough (half the canvas) to record as a formal secondary_archetype rather than leaving it as prose-only in the rationale, as pass-1 had done.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Thank You sign-off'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'left-half (upper-center)'
+    section_purpose: 'Closes the deck with a plain valediction.'
+    expected_content_type: 'large plain title text, 2 words'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.split-band-bookend.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Corrected from pass-1''s executive-takeaway tag: ''Thank You'' is a valediction/title phrase, not a condensed conclusion statement restating an argument — slide-title fits the definition better (largest text, title role) and executive-takeaway is reserved for an actual bottom-line claim.'
+  - section_id: 'sec-hero-visual'
+    section_name: 'Graduation illustration'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'left-half (lower)'
+    section_purpose: 'Reinforces the education theme decoratively at the deck''s close.'
+    expected_content_type: 'flat-illustration icon (graduation cap, diploma, book) inside a yellow circle badge'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-reference-list'
+    section_name: 'References'
+    section_archetype: 'reference-list'
+    parent_slide_archetype: 'conclusion'
+    relative_position: 'right-half'
+    section_purpose: 'Cites the 2 external sources (UNESCO GEM report, UNICEF education-participation report) used as evidence in the deck.'
+    expected_content_type: 'heading + 2 bulleted hyperlinked URLs'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Only 2 references for a 10-page deck — sparse relative to the reference-list archetype''s typical usage as a dedicated closing bibliography slide elsewhere in the corpus.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'left half (white bg): Thank You title over a graduation-illustration badge, with faceted diamond decorations top-left; right half (lavender bg): References heading + 2 URL bullets, with faceted gold/blue diamond decorations top-right and bottom-right'
+  reading_flow: 'left Thank You title read first, illustration second, then right-half references read last'
+  density: 'sparse'
+token_readings:
+  dominant_colors:
+    - 'approx #FFFFFF — left-half background'
+    - 'approx #DCE1F5 (pale lavender) — right-half background'
+    - 'approx #E8C773 / #C9A5D9 (gold/mauve) — decorative faceted diamond shapes'
+    - 'approx #2E5395 (blue) — hyperlink text'
+    - 'black plain-weight ''Thank You'' title'
+  fonts:
+    - 'sans-serif throughout'
+    - 'large regular-weight (not bold) title — a departure from the deck''s usual bold titles'
+    - 'regular black ''References'' heading; underlined blue hyperlink body text'
+  spacing_rhythm: 'generous whitespace on both halves; the split itself is the only structuring device'
+  icon_style: 'single flat-illustration graduation icon; faceted geometric diamond decorations (non-iconographic, purely ornamental)'
+  chart_treatments: 'none'
+candidate_block_schemas: []
+family_hints:
+  - 'Left-white/right-color split-band matches the bookend template family seen at p001, but with a flat color band here instead of a full illustration background — a second variant of blk.split-band-bookend.001 within the same deck.'
+  - 'Faceted diamond geometric ornament (top-left and both right corners) is a decoration style not seen on earlier pages of this deck — worth checking if it recurs as this deck''s bookend-only motif.'
+quality_flags: ['pass1-content-mismatch-corrected']

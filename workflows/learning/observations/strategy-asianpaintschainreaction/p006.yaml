@@ -1,0 +1,153 @@
+observation_id: 'obs.strategy-asianpaintschainreaction.p006'
+source_id: 'src.strategy-asianpaintschainreaction'
+page: 6
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.85
+  classified_by: 'sonnet-pass2'
+  rationale: 'Two-column layout each presenting a distinct, fully-resolved solution ("Idea 2", "Idea 3") with problem framing, an explicit boxed "Solutions" recommendation, mechanics, and outcome benefits — recommendation is clearly the primary purpose. Disagree with pass-1''s secondary_archetype "comparison": the two columns are parallel, self-contained recommendations addressing different sub-problems (order surges vs. peak-season storage), not alternatives evaluated against shared criteria — there is no comparison-criterion-row or scoring, so the comparison signal is absent. Secondary archetype dropped; confidence adjusted down slightly from pass-1''s 0.88 to reflect the two-idea layout is still a mild structural departure from a single-recommendation-panel slide.'
+sections:
+  - section_id: 'sec-idea2-title'
+    section_name: 'Idea 2 column banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band (left-half)'
+    section_purpose: 'Name the second solution idea (order consolidation / pre-order incentives) as this column''s topic.'
+    expected_content_type: 'headline text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Same gradient banner grammar as the deck''s main slide-titles, but scoped to half the canvas — each idea gets its own independent title banner.'
+  - section_id: 'sec-idea2-problem-diagram'
+    section_name: 'Idea 2 current-issue chain + consequence'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Show why current ordering behavior creates unpredictable demand surges, then trace that to depot inefficiency and low truck-fill rates.'
+    expected_content_type: 'icon-illustrated 3-box arrow chain + stat callout + funnel-shaped connector into 2 consequence tags'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The 3-box "Dealers order late -> System reacts instantly -> unpredictable surges" chain matches the recurring rectangular process-flow chain motif (plain rectangles + arrows, no loop-back) also seen on p003 — recorded again as evidence for that candidate block.'
+      - 'Grey funnel/triangle shape narrowing down to "Lower truck fill rates" / "Depot Inefficiency" is a connective diagram device, not a data funnel — too small and non-tiered to link to blk.funnel-diagram.001.'
+  - section_id: 'sec-idea2-solution'
+    section_name: 'Idea 2 boxed recommendation'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half (center)'
+    section_purpose: 'State the specific recommended action: a pre-booking system on the Awaaz app.'
+    expected_content_type: '"Solutions" label + 1-2 line imperative recommendation sentence'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Dashed-border label box + italic bold sentence is the lightest-weight recommendation-panel treatment seen in this deck so far (no color fill, unlike p008''s panels).'
+  - section_id: 'sec-idea2-steps'
+    section_name: 'Idea 2 action chain'
+    section_archetype: 'implementation-step'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half (lower-center)'
+    section_purpose: 'Trace the recommendation through to its logistics outcome: dealer action -> system planning -> depot efficiency -> logistics outcome.'
+    expected_content_type: 'bold lead-in word + 1-2 line description, x4, connected by dashed arrows'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Vertical dashed-arrow chain rather than a horizontal chevron — a family variant of implementation-step distinct from p004''s numbered-badge steps.'
+  - section_id: 'sec-idea2-mockup'
+    section_name: 'Awaaz app pre-booking mockup'
+    section_archetype: 'product-mockup'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half (bottom-right)'
+    section_purpose: 'Show the actual app screen dealers would use to place the pre-booked order.'
+    expected_content_type: 'single phone-frame device mockup with order-entry UI screenshot'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.product-mockup-flow.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-idea2-outcomes'
+    section_name: 'Idea 2 outcome checklist'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-half (bottom-left)'
+    section_purpose: 'State the two headline benefits of the recommendation as a quick-scan checklist.'
+    expected_content_type: 'icon + green checkmark + bold short phrase, x2'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Green-checkmark + icon + bold phrase format matches p002''s "Future-ready Urban Distribution Model" outcome checklist — a recurring positive-outcome convention in this deck.'
+  - section_id: 'sec-idea3-title'
+    section_name: 'Idea 3 column banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band (right-half)'
+    section_purpose: 'Name the third solution idea (shared storage at club/PC dealers) as this column''s topic.'
+    expected_content_type: 'headline text, 1 line'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-idea3-scope'
+    section_name: 'Shared storage scope + product evidence'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-half (upper)'
+    section_purpose: 'Define which SKUs and conditions the shared-storage recommendation applies to, grounded in real product photography.'
+    expected_content_type: 'dashed-border bullet list (3 criteria) + 2 real product photos + red bold annotation text (factory->dealer flow, peak season timing)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Bold red text ("Factory -> PC Dealer (4-5 SKUs only)", "Peak Season Time - Diwali, etc") reuses this deck''s red-emphasis convention (seen p003) for calling out critical constraints.'
+      - 'Real Asian Paints product photography (Wall Putty, Tractor Emulsion) grounds the "heavy-weight/highest-selling SKU" claim in tangible evidence, not abstract icons.'
+  - section_id: 'sec-idea3-mechanics'
+    section_name: 'Shared storage mechanics rows'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-half (center)'
+    section_purpose: 'Explain the three operating mechanics of the shared-storage hub: direct factory shipment, shared inventory visibility, and dual-purpose fulfillment.'
+    expected_content_type: 'icon + bold lead-in + 1-2 line description in a filled lavender rounded-rect row, x3'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-idea3-outcomes'
+    section_name: 'Idea 3 benefit chain'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-half (bottom-strip)'
+    section_purpose: 'Show the sequential benefits the shared-storage model unlocks, from cost to network agility.'
+    expected_content_type: '4 gradient-fill circular badges joined by arrows, one benefit phrase each'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Rejected blk.flywheel-diagram.001: these are 4 circles joined left-to-right by one-way arrows in a linear benefit chain, not a closed rotating cycle around a center — structurally a different (linear) shape, recorded as a new candidate instead.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Two independent full-height columns, each with its own gradient title banner (top-band) inside a dashed purple frame: left = Idea 2 (problem diagram, boxed solution, action chain, phone mockup, outcome checklist); right = Idea 3 (scope + product photos, mechanics rows, benefit-chain circles).'
+  reading_flow: 'Left column top-to-bottom (problem -> solution -> steps -> mockup -> outcomes), then right column top-to-bottom (scope -> mechanics -> benefit chain) — no cross-column comparison reading implied.'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#4B2683', name: 'purple (Idea 2 process-chain boxes, dashed frames)' }
+    - { hex: '#F7941E', name: 'orange (title banner gradients)' }
+    - { hex: '#E63329', name: 'red (warning icon, bold constraint text)' }
+    - { hex: '#8E7CC3', name: 'lavender (Idea 3 mechanics row fills)' }
+    - { hex: '#6C4BA6', name: 'purple-to-blue gradient (Idea 3 benefit-chain circles)' }
+    - { hex: '#2E9E4F', name: 'green (checkmarks)' }
+  font_tendencies: 'Bold sans headings throughout; italic bold for the recommendation sentence and peak-season annotation; regular sans for descriptive body text; bold red for critical constraint call-outs.'
+  spacing_rhythm: 'Each column internally dense but visually separated by a clear central gutter and independent dashed frames — a two-poster-side-by-side composition rather than a single unified grid.'
+  icon_style: 'Flat line/solid pictograms (clock, running figure, truck, depot, hub/molecule, network) plus two instances of real product photography (paint cans) on the right column.'
+  chart_treatments: 'None — process/benefit chains only, no axes or data charts.'
+candidate_block_schemas:
+  - 'Rectangular process-flow chain (3-box arrow sequence, no loop) recurs again on this page — second corpus instance strengthening the case for a dedicated block, still unmatched by the 5 existing diagram blocks.'
+  - 'Linear circular-badge benefit chain: N gradient-fill circles joined left-to-right by one-way arrows, each holding one benefit phrase — distinct from blk.flywheel-diagram.001 (which is a closed cyclical arc arrangement); not yet in the library.'
+family_hints:
+  - 'Two-column "Idea N" comparison-style layout (independent title banners, independent dashed frames) is a distinct composition from the single-focus diagnosis/solution slides seen on p002-p005.'
+  - 'Green-checkmark bold-phrase outcome lists recur (p002, p006) as this deck''s standard way to close a positive-outcome section.'
+  - 'Bold red text is consistently reserved for critical constraints/warnings across the deck (p003, p006).'
+quality_flags: []

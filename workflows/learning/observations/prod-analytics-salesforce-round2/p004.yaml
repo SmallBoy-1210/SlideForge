@@ -1,0 +1,87 @@
+observation_id: 'obs.prod-analytics-salesforce-round2.p004'
+source_id: 'src.prod-analytics-salesforce-round2'
+page: 4
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'problem-framing'
+  rationale: 'Verified against render: ''Current Patient Journey and Pain Points'' -- a top context row of the general clinical journey, a large bordered zone identifying the post-discharge journey''s specific steps and pain points (red flags), and a bottom impact row of downstream consequences. This is a root-cause/pain-point analysis, matching diagnosis, with a problem-framing flavor from the situational journey-mapping.'
+sections:
+  - section_id: 'sec-header'
+    section_name: 'Title + one-line takeaway subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide''s topic and its framing subtitle.'
+    expected_content_type: 'bold azure headline + one-line black subtitle sentence + thin gradient accent rule beneath'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-pretreatment-journey'
+    section_name: 'General clinical journey context row'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band (below header)'
+    section_purpose: 'Establish the overall pre-discharge patient journey as context before zooming into the post-discharge focus.'
+    expected_content_type: '6 icon-topped step boxes connected by arrows (Appointment through Discharge & Instructions)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-post-discharge-journey'
+    section_name: 'Post-discharge journey steps and pain points'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center (full-width band)'
+    section_purpose: 'Detail the post-discharge journey steps and the specific pain point diagnosed at each -- the slide''s core diagnostic content.'
+    expected_content_type: '6 icon-topped step boxes, each paired with a red-flagged pain-point caption beneath it'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each step icon pairs with a red exclamation-flagged pain-point box directly beneath it.'
+      - 'Red-tinted fill distinguishes problem callouts from the plain blue step boxes above.'
+  - section_id: 'sec-impact-row'
+    section_name: 'Downstream impact/consequence row'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-band'
+    section_purpose: 'Enumerate the downstream clinical/business consequences that follow from the diagnosed pain points.'
+    expected_content_type: 'vertical rotated label tab (''IMPACT'') + grid of icon+phrase consequence cards'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-variable'
+  - section_id: 'sec-nav'
+    section_name: 'Deck progress breadcrumb'
+    section_archetype: 'deck-navigation-tab'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-strip'
+    section_purpose: 'Show where this slide sits within the deck''s 9-part structure.'
+    expected_content_type: '9 chevron labels with the current stage highlighted + a circular page-number badge'
+    visual_priority: 5
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: header. upper band: 6-step general-journey row with connecting arrows. center: large bordered post-discharge journey box (6 icon steps each with a red pain-point flag beneath). bottom band: vertical ''IMPACT'' tab + grid of 7 consequence cards. footer: nav strip.'
+  reading_flow: 'header, then top journey row left-to-right, down into the post-discharge box, through its 6 steps left-to-right, then down into the impact row, then footer nav.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'step icon badges: light blue, approx #4FA8DF'
+    - 'step box borders/text: navy, approx #0B3D91'
+    - 'pain-point fill: pale pink, approx #FDE8E8, icon red approx #D3342D'
+    - 'impact cards: cream/tan, approx #FCEFD9, label tab navy approx #1B3A6B'
+  font_tendencies: 'Sans-serif bold navy caps for step labels; regular black text for pain-point and impact captions.'
+  spacing_rhythm: 'Even horizontal step rhythm with connecting arrows; equal box widths across both journey rows.'
+  icon_style: 'Flat line icons inside circular badges (calendar, clipboard, cup, doctor, diagnostics stand, walking figure for the top row; phone, medication, home, mobile, dollar-doc, family for the post-discharge row).'
+  chart_treatments: 'none (pure flow diagram with connecting arrows, no charts)'
+candidate_block_schemas:
+  - 'step-icon-box: circular icon badge above a bordered rectangular label, connected via arrow to the next step'
+  - 'pain-point-flag-box: red exclamation icon + red-tinted rectangle description, paired beneath a step box'
+  - 'impact-tab-row: vertical rotated navy label + row of icon+caption consequence cards in tan boxes'
+family_hints:
+  - 'Circular icon-badge-atop-labeled-box convention for process/journey steps recurs across multiple slide types in this deck.'
+  - 'Red-tinted callouts consistently signal ''problem/risk'' throughout the deck.'
+  - 'Tan/cream boxes consistently signal downstream consequence/impact framing.'
+quality_flags: []

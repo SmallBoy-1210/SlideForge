@@ -1,0 +1,75 @@
+observation_id: obs.test8.p015
+source_id: src.test8
+page: 15
+slide_archetype: comparison
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Continuation of "Why Quinoa?: Quinoa vs Chia Seeds" - page 2 of 3. Maintains
+    comparative analysis format. Sections on "Protein" (text comparison), "Fat" (Saturated
+    Fat and Trans Fat boxes with numerical comparisons), "Vitamins" (Vitamin C, Vitamin
+    A, Vitamin E cards with comparative text). Detailed nutrient-by-nutrient comparison
+    supporting quinoa selection. Visually verified.'
+sections:
+- section_id: sec-slide-title
+  section_name: Why Quinoa vs Chia Seeds series title
+  section_archetype: slide-title
+  parent_slide_archetype: comparison
+  relative_position: top-band
+  section_purpose: Frame this page as part 2 of the 3-page prose-comparison series
+    justifying quinoa over chia seeds.
+  expected_content_type: short centered bold title, identical wording to p014 and
+    p016
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+- section_id: sec-nutrient-insight-cards
+  section_name: Protein/Fat/Vitamins comparison cards
+  section_archetype: insight-card
+  parent_slide_archetype: comparison
+  relative_position: full-bleed
+  section_purpose: Continue the nutrient-by-nutrient comparison with cards covering
+    protein, fat sub-types, and 3 vitamins.
+  expected_content_type: 'bordered card: small-caps category label + topic heading
+    + bolded-claim prose, grouped in 3 sub-topic bands (Protein / Fat / Vitamins)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - '6 cards across 3 labeled bands: 1 wide Protein card, 2 Fat cards (Saturated/Trans),
+    3 Vitamin cards (C/A/E).'
+  - A thin horizontal rule separates the Fat band from the Vitamins band.
+  - Bold lead-in clause + regular-weight explanation convention continues from p014.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: centered bold series title. Below, 3 stacked labeled bands:
+    ''PROTEIN'' (1 wide card), ''FAT'' (2 cards side by side), then a thin divider
+    rule, ''VITAMINS'' (3 cards side by side).'
+  reading_flow: Title establishes series subject; bands read top-to-bottom, cards
+    within each band read left-to-right.
+  density: moderate
+token_readings:
+  dominant_colors:
+  - '#FFFFFF background'
+  - '#A9C9E8 light-blue outer border'
+  - '#1A1A1A black bold title/lead-in text'
+  - '#6E6E6E gray secondary body text and category labels'
+  - '#B0B0B0 thin gray card borders and divider rule'
+  font_tendencies: Sans-serif; bold black card headings; bold lead-in clause + regular-weight
+    remainder within body sentences; small-caps gray category labels.
+  spacing_rhythm: Card-grid layout grouped into 3 labeled bands with a thin divider
+    rule between Fat and Vitamins; moderate internal padding.
+  icon_style: None - text/border-only cards, consistent with p014.
+  chart_treatments: None on this page.
+candidate_block_schemas:
+- 'labeled-insight-card-grid: thin-bordered cards with a heading + bold-lead-in prose,
+  grouped under small-caps category labels - reused schema from p014'
+family_hints:
+- Second installment of the plain-white insight-card comparison sub-family (p014-p016),
+  maintaining identical title/card/no-icon treatment.
+quality_flags:
+- 'coherence-reviewed-accepted: legitimate comparison WITHOUT a criterion-row/option-column.
+  A card-grid comparison — bordered insight-cards grouped under nutrient-category
+  labels, each pairing a topic heading with a comparative claim in prose. Render-verified
+  2026-07-29. The published family comparison--insight-card-grid describes exactly
+  this structure; the criterion-row signature covers the ruled-matrix variant only.'

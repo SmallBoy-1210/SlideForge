@@ -1,0 +1,55 @@
+observation_id: obs.test8.p012
+source_id: src.test8
+page: 12
+slide_archetype: comparison
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: "Continuation of \"Why Quinoa?: Quinoa vs Millets\" - page 2 of 3. Maintains side-by-side comparative matrix format. \"Table 2: Comparison of the mineral content of millet and quinoa\" comparing calcium, iron, magnesium, phosphorous, potassium, zinc across quinoa and millet varieties. Dense comparison data supporting ingredient selection rationale. Visually verified."
+sections:
+  - section_id: sec-slide-title
+    section_name: "Why Quinoa vs Millets series title"
+    section_archetype: slide-title
+    parent_slide_archetype: comparison
+    relative_position: top-band
+    section_purpose: "Frame this page as part 2 of a 3-page macronutrient/mineral/vitamin comparison series justifying quinoa over millets."
+    expected_content_type: "short centered bold title, identical wording to p011 and p013"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nutrient-comparison-table
+    section_name: "Mineral comparison table"
+    section_archetype: comparison-criterion-row
+    parent_slide_archetype: comparison
+    relative_position: full-bleed
+    section_purpose: "Provide a data-dense reference table comparing quinoa's mineral profile against 4 millet varieties."
+    expected_content_type: "small gray table caption above a full-width data grid; whole-grain names as row labels, mineral measures (calcium/iron/magnesium/phosphorous/potassium/zinc) as column headers"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "5 rows (quinoa + 4 millet varieties); numeric values right-aligned per column."
+      - "No color-coding or cell highlighting applied in this table."
+      - "No source-footnote strip present, consistent with the rest of this comparison series."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Identical structure to p011: centered bold title, small gray table caption, full-width
+    bordered data grid in the upper-middle, generous empty whitespace below.
+  reading_flow: "Title establishes series context; caption names the table; grid delivers the mineral-content data."
+  density: moderate
+token_readings:
+  dominant_colors:
+    - "#FFFFFF background"
+    - "#A9C9E8 light-blue outer border"
+    - "#1A1A1A black table text/rules"
+    - "#6E6E6E gray caption text"
+  font_tendencies: "Sans-serif; bold black caps title; bold caps column headers; regular numeric data; light gray caption text."
+  spacing_rhythm: "Simple bordered grid with generous cell padding; large unused whitespace below the table."
+  icon_style: "None."
+  chart_treatments: "None - plain data table, not a chart."
+candidate_block_schemas:
+  - "captioned-comparison-grid: small gray 'Table N: ...' caption above a bordered data grid, row-labeled by option (grain) and column-labeled by criterion (nutrient) - identical schema reused from p011"
+family_hints:
+  - "Second installment of the plain-white 'Quinoa vs Millets' 3-page comparison-series template (p011-p013), identical layout to p011 with only the table content changed."
+quality_flags: []

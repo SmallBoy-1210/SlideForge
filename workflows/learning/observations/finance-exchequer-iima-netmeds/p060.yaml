@@ -1,0 +1,99 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p060
+source_id: src.finance-exchequer-iima-netmeds
+page: 60
+slide_archetype: recommendation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.85
+  rationale: 'Render of p060.png shows the MECE/4-Action (ERRC) Framework: a ''RECOMMENDATIONS''
+    title banner over a 2x2 grid of teal-headed panels — ELIMINATE, RAISE, REDUCE,
+    CREATE — each with an italicized guiding question and a bulleted list of concrete
+    recommendations. This matches the content the prior p059 record described, but
+    it is this page (p060), not p059, that actually shows it.'
+  note: 'Confirmed as recommendation; corrected only the cross-page rationale (prior
+    record called this a ''continuation or duplicate of p059'' — p059 is in fact
+    the section-divider, and this is the single, complete ERRC framework page, not
+    a duplicate).'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Deck section breadcrumb'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Shows progress through the deck''s 7 major sections, highlighting ''Recommendations''.'
+    expected_content_type: '7-item horizontal chevron breadcrumb + tri-color progress bar beneath'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-slide-title
+    section_name: 'Recommendations title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: 'Names the slide''s topic.'
+    expected_content_type: 'Short title text (''RECOMMENDATIONS'') on a full-width solid teal drop-shadowed banner'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-eliminate-panel
+    section_name: 'Eliminate panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: r1c1
+    section_purpose: 'States which long-competed-on industry factors should be eliminated.'
+    expected_content_type: 'Teal header ''ELIMINATE'' + italic guiding question + 3 bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Bullet text is cut off at the panel boundary (''implement high quality checks'' truncated), indicating content overflow in the source slide.'
+  - section_id: sec-raise-panel
+    section_name: 'Raise panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: r1c2
+    section_purpose: 'States which factors should be raised well above the industry standard.'
+    expected_content_type: 'Teal header ''RAISE'' + italic guiding question + bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Final bullet (''Enhanced knowledge to the customers for making informed decisions'') is cut off at the bottom edge of the panel.'
+  - section_id: sec-reduce-panel
+    section_name: 'Reduce panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: r2c1
+    section_purpose: 'States which factors should be reduced well below the industry standard.'
+    expected_content_type: 'Teal header ''REDUCE'' + italic guiding question + bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Final bullet (''...and thereby margins'') is cut off at the bottom slide edge.'
+  - section_id: sec-create-panel
+    section_name: 'Create panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: r2c2
+    section_purpose: 'States which factors should be newly created that the industry has never offered.'
+    expected_content_type: 'Teal header ''CREATE'' + italic guiding question + 3 bullet points'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav breadcrumb + logo; title banner; body: 2x2 grid of teal-header recommendation panels (Eliminate/Raise top row, Reduce/Create bottom row)'
+  reading_flow: 'top-down through nav/title, then left-to-right, top-to-bottom across the ERRC 2x2 grid'
+  density: dense
+token_readings:
+  dominant_colors: ['#1E8F8A (title banner + panel headers)', '#3FB6AC (panel header secondary teal)', '#FFFFFF panel bodies', '#000000 body text']
+  font_tendencies: 'Same sans-serif family; panel headers bold white-on-teal centered, italic guiding-question subheads, regular-weight bullet text ~18pt'
+  spacing_rhythm: 'Tight — bullet content overflows past the visible panel/slide boundary in at least 2 of the 4 panels'
+  icon_style: 'none — small square bullet markers only'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - '2x2 ERRC/MECE recommendation grid: 4 teal-header panels, each header + italic question + bullet list, a strong reusable block for ''recommendation'' slides built on a 4-Action Framework'
+family_hints:
+  - 'Panel header teal matches the divider-title teal on p059 and the content-title teal on p023/p024/p058, reinforcing one consistent brand palette across the whole deck'
+quality_flags: ['pass1-content-mismatch-corrected', 'content-overflow-cutoff']

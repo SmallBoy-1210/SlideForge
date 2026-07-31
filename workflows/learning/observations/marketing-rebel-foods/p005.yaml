@@ -1,0 +1,103 @@
+observation_id: 'obs.marketing-rebel-foods.p005'
+source_id: 'src.marketing-rebel-foods'
+page: 5
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Proposes a specific campus-ambassador tactic (Section Parties, Community Meetups, Leveraging Committee Parties) with a parallel scale-out column for other campuses, plus a proof-of-concept revenue build-up. Render-verified — imperative recommendation language (''Eatsure can capitalize...'', ''Eatsure can leverage AI...'') and an expected-impact calculation match recommendation cleanly. Confidence raised slightly from pass-1''s 0.80 given how directly the key-message line states the recommended action.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'College Parties Penetration title bar'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'Name the slide as the first of 4 numbered solution slides, covering college-party penetration'
+    expected_content_type: 'short topic kicker with a ''(1/4)'' solution-sequence tag, white bold text on solid purple bar'
+    visual_priority: 3
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 labeled this zone key-message-banner; corrected to slide-title (topic label + sequence tag, not a claim sentence) — flagged pass1-content-mismatch-corrected'
+  - section_id: 'sec-logo-strip'
+    section_name: 'EatSure Cloud header logo'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-right'
+    section_purpose: 'Recurring client-brand identification'
+    expected_content_type: 'small dual-line logo lockup on a white rounded tile'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules: []
+  - section_id: 'sec-key-message'
+    section_name: 'Campus-ambassador recommendation line'
+    section_archetype: 'key-message-banner'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band'
+    section_purpose: 'State the slide''s recommended action: EatSure can use campus ambassadors to drive orders at events and parties'
+    expected_content_type: 'one italic full-width sentence on white background, directly below the title bar'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Unlike p002-p004''s more descriptive subtitles, this line is an explicit imperative claim — the clearest key-message-banner instance so far in this deck'
+  - section_id: 'sec-connecting-dots'
+    section_name: 'Connecting Dots with IIM Lucknow'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left two-thirds'
+    section_purpose: 'Detail the 3 concrete campus-ambassador tactics at the home institution'
+    expected_content_type: '3 stacked rows, each a purple label tile + adjacent dashed-border tactic description'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Fixed at 3 rows: Section Parties, Community Meetups, Leveraging Committee Parties'
+  - section_id: 'sec-other-campuses'
+    section_name: 'Other Campuses scale-out column'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'right-third'
+    section_purpose: 'Mirror the 3 IIM Lucknow tactics as a condensed scale-out plan for other campuses'
+    expected_content_type: 'single tall dashed box with 3 short bullet groups, one per mirrored tactic'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Paired row-for-row with sec-connecting-dots (3 rows each); condensed/bulleted rather than full sentences'
+  - section_id: 'sec-proof-of-concept'
+    section_name: 'Proof of concept revenue build-up'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-band'
+    section_purpose: 'Quantify expected revenue from the campus-ambassador tactic as validation of the recommendation'
+    expected_content_type: 'left-to-right sequence of dashed boxes connected by arrows, building from student count to a final total-revenue figure with a money-hand icon'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Sequential funnel-style build-up (student count -> per-channel engagement -> per-channel revenue -> total revenue), not a plotted chart'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title bar + logo; below: italic key-message line; body: left ~65% width 3-row ''Connecting Dots'' tactic panel beside a narrower right-column ''Other Campuses'' mirrored bullet panel; bottom band: 5-stage revenue funnel with arrow connectors'
+  reading_flow: 'top-down through the 3 tactic rows (left detail, right scale-out per row), then left-to-right along the bottom revenue build-up'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#4B3FA8 purple header bars and tactic-label tiles'
+    - '#DCEBFB pale blue dashed-box fill'
+    - '#39B54A green logo accent'
+    - '#2E7D32 dark-green up/down arrow connectors in the revenue funnel'
+  font_tendencies: 'Sans-serif; bold caps for tactic-row labels and section headers, regular body text in description boxes, bold for revenue figures'
+  spacing_rhythm: 'Dense stacked-row rhythm in the body; tighter, evenly spaced boxes with arrow connectors in the bottom funnel'
+  icon_style: 'Single money-in-hand icon marking the final revenue total; green chevron/arrow icons connecting funnel stages'
+  chart_treatments: 'n/a — sequential build-up boxes with arrows, not an axis-based chart'
+candidate_block_schemas:
+  - 'Paired tactic column: detailed 3-row panel beside a condensed mirrored scale-out column covering the same 3 categories'
+  - 'Funnel-style revenue build-up: stacked boxes connected by arrows, terminating in a highlighted total figure with an icon'
+family_hints:
+  - 'Same purple-header / dashed-box / sky-blue-border template as p002-p004'
+  - 'First slide in the deck with an explicit imperative key-message line rather than a descriptive subtitle'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

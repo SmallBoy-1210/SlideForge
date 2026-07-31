@@ -1,0 +1,86 @@
+observation_id: obs.strategy-unstop-talent-park.p001
+source_id: src.strategy-unstop-talent-park
+page: 1
+slide_archetype: title
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.95
+  rationale: 'Confirmed on render: deck-opener composition (split yellow/navy full-bleed
+    background), competition brand mark, single presenter credential card, business-problem
+    headline, and institution logo. No argument or recommendation content. Pass-1 title
+    call was correct; re-classified only to update classified_by and add render-verified
+    rationale.'
+sections:
+  - section_id: sec-brand-mark
+    section_name: Unstop Talent Park competition logo
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: 'left-column (full-height, yellow circle field)'
+    section_purpose: Establish the competition/platform identity as the dominant visual anchor of the opening slide.
+    expected_content_type: logo image + wordmark
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.split-band-bookend.001
+    section_specific_rules:
+      - 'Occupies roughly the left 40% of the canvas as a full-bleed circular color field, not a small corner mark, so it reads as co-equal with the headline rather than as background chrome.'
+      - 'Confirmed (not just candidate) split-band-bookend instance: p010''s closing slide reuses this exact background/logo layout verbatim with only the message text changed, matching the block''s "one master, three uses" rule.'
+  - section_id: sec-problem-headline
+    section_name: Business problem statement headline
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: 'top-band (right two-thirds)'
+    section_purpose: State the case competition''s assigned problem statement as the framing line for the whole deck.
+    expected_content_type: two-line headline text
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-presenter-card
+    section_name: Presenter credential card
+    section_archetype: persona-card
+    parent_slide_archetype: title
+    relative_position: 'center-right (below headline)'
+    section_purpose: Identify the presenting participant with photo and academic credentials.
+    expected_content_type: circular photo + ribbon banner + name/degree lines
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Single-person variant of persona-card (solo submitter), not a repeated grid.'
+  - section_id: sec-institution-logo
+    section_name: IIM Lucknow institution logo
+    section_archetype: logo-strip
+    parent_slide_archetype: title
+    relative_position: bottom-right
+    section_purpose: Attribute the submission to its academic institution.
+    expected_content_type: small logo image + institution name
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids:
+      - blk.dual-logo-header.001
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Left column (~40% width): full-bleed yellow circle on navy field bearing the Unstop Talent Park logo. Right region: top-band headline text, center-right presenter card (photo ribbon + credential box), bottom-right institution logo.'
+  reading_flow: 'Left brand mark first (color draws the eye), then top-right headline, then down to presenter card, ending bottom-right at institution logo.'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - { hex: '#1F3A66', name: 'deep navy background' }
+    - { hex: '#F4C430', name: 'gold/yellow brand circle' }
+    - { hex: '#FFFFFF', name: 'white headline text and card fill' }
+    - { hex: '#C0622A', name: 'burnt-orange accent (IIM Lucknow label, card border)' }
+  fonts:
+    heading: 'sans-serif, regular weight, wide letter-spacing (headline)'
+    body: 'sans-serif, bold weight (presenter name/credentials)'
+  spacing_rhythm: 'generous whitespace; two-zone split composition with centered card'
+  icon_style: 'flat single-color illustrative icon (graduation cap) integrated into the wordmark'
+  chart_treatments: 'none on this slide'
+candidate_block_schemas:
+  - 'Split yellow/navy full-bleed color-field background used as the title-slide device — confirmed as blk.split-band-bookend.001 once p010''s closer was read (identical layout, text swapped only); see linked_block_schema_ids above.'
+  - 'Ribbon-banner photo frame + credential card (name, degree lines, orange-accent institution line) — no matching block in the current library; possible new persona-card variant.'
+family_hints:
+  - 'Yellow-and-navy brand palette with orange accent text for institution attribution'
+  - 'Sans-serif throughout, bold used for identity/credential text rather than argument text'
+quality_flags: []

@@ -1,0 +1,92 @@
+observation_id: obs.prod-analytics-big-basket-now-2024.p001
+source_id: src.prod-analytics-big-basket-now-2024
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: Textbook deck opener with competition name (DRISHTI 2024), solution title
+    (PROD-NOVA), logos (bnow, TATA Enterprise), and team member introductions with
+    photos. Clear title-slide signals throughout.
+sections:
+- section_id: sec-hero-visual
+  section_name: 'Grocery ingredient photography collage'
+  section_archetype: hero-visual
+  parent_slide_archetype: title
+  relative_position: 'left-half, full-bleed edge-to-edge, wrapping the lower edge'
+  section_purpose: 'Sets a fresh-grocery, food-forward tone for the deck opener without carrying any data or claim.'
+  expected_content_type: 'full-bleed lifestyle/product photography (salmon, nuts, eggs, peas, lentils)'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Image wraps around the left and lower edge of the canvas, framing the text block rather than sitting in a clean rectangle.'
+- section_id: sec-slide-title
+  section_name: 'Competition, solution name and school stack'
+  section_archetype: slide-title
+  parent_slide_archetype: title
+  relative_position: 'center-left, vertically centered'
+  section_purpose: 'States the competition (kicker), the solution/product name as the dominant display line, and the presenting school.'
+  expected_content_type: 'three stacked lines: kicker (DRISHTI 2024), large display name (PROD-NOVA), school (IIM Bangalore)'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'pass1-content-mismatch-corrected: pass-1 split this into a slide-title entry (DRISHTI 2024) and a separate key-message-banner entry (PROD-NOVA IIM Bangalore); the whole stack is one title zone and PROD-NOVA is a solution name, not a complete-sentence takeaway, so both lines are merged into a single slide-title section.'
+  - 'Solution name is set in a lighter accent green and roughly 2x the point size of the kicker/school lines, making it the true focal element of the stack.'
+- section_id: sec-partner-logo
+  section_name: 'bb now / TATA Enterprise logo lockup'
+  section_archetype: logo-strip
+  parent_slide_archetype: title
+  relative_position: 'top-center-right'
+  section_purpose: 'Establishes the client brand the solution is built for.'
+  expected_content_type: 'single logo lockup with sub-brand tag'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-team-attribution
+  section_name: 'Team name and institution'
+  section_archetype: team-attribution
+  parent_slide_archetype: title
+  relative_position: 'top-right'
+  section_purpose: 'Identifies the presenting team and their institution as plain text (no portraits at this position).'
+  expected_content_type: 'team name headline + institution sub-line'
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-team-photos
+  section_name: 'Team member photo roster'
+  section_archetype: persona-card
+  parent_slide_archetype: title
+  relative_position: 'right column, below team-attribution'
+  section_purpose: 'Introduces the three individual team members by face and name.'
+  expected_content_type: 'circular headshot photo + name, repeated vertically'
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Fixed at 3 members for this deck; photos are circular-cropped headshots, name set in the same dark green as body headings.'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: '2-column split: left ~55% width is full-bleed food photography wrapping the edges; right ~45% is a stacked text column (logo, team-attribution, 3-photo roster) with the title stack floating in the empty center-left gap between the two.'
+  reading_flow: 'The left food photography anchors the eye first as a color block, then reads left-to-right into the title stack, and finally up-and-down the team roster on the right.'
+  density: sparse
+token_readings:
+  dominant_colors:
+  - '#F5F6F1 near-white background'
+  - '#2F5233 dark forest green (headline/body text)'
+  - '#8DC63F accent lime green (solution name, sub-brand tag)'
+  font_tendencies: 'Bold rounded sans-serif for all display text; no serif use observed; heavy weight for names/headlines, no lighter body copy on this slide.'
+  spacing_rhythm: 'Wide asymmetric negative space in the slide center; right-hand text elements sit in a loose vertical stack with generous line spacing.'
+  icon_style: 'None observed — slide is photography- and typography-only.'
+  chart_treatments: 'None.'
+candidate_block_schemas:
+- 'Circular-cropped headshot + name label, stacked vertically (team roster block).'
+- 'Stacked kicker / display-name / sub-line title block (3 text sizes in one column).'
+family_hints:
+- 'Full-bleed lifestyle photography used as a framing device rather than a contained image box — distinct from the card-bordered treatments used elsewhere in the deck.'
+- 'Dark-forest-green + lime-green two-tone palette recurs across the whole deck (headers, banners, table fills).'
+quality_flags:
+- 'pass1-content-mismatch-corrected'

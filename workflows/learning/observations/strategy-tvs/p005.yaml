@@ -1,0 +1,91 @@
+observation_id: obs.strategy-tvs.p005
+source_id: src.strategy-tvs
+page: 5
+slide_archetype: appendix
+classification:
+  confidence: 0.90
+  classified_by: haiku-pass1
+  secondary_archetype: comparison
+  rationale: 'Appendix: titled "Appendix 2: Rationale of Targeting SMEs <10L Ticket Size". Comparison framework in 2x2 matrix: Access Status (Formal with Statements / Informal without Statements) x Credit Requirement Size (Small <1M Rs / Large >1M Rs). Each cell contains justification, market size, gap analysis. Secondary comparison due to multi-cell matrix format, but primary archetype appendix due to labeled backup placement and market-analysis detail. Verified against render: primary/secondary hold; the matrix is a genuine axis-labeled 2x2 positioning grid (not a criteria-vs-option comparison table) — corrected at section level below.'
+quality_flags:
+  - pass1-content-mismatch-corrected
+correction_note: >-
+  Pass-1 coarse_sections labeled the matrix `comparison-criterion-row` + `option-column`.
+  Re-read against render: this is a true 2x2 framework diagram — explicit axis labels on
+  both edges ("Transaction Size" with directional arrow across the top, "Credit Access
+  Status" rotated along the left) framing a MECE segmentation, not options being scored
+  against listed criteria. Corrected to `framework-diagram-zone` and linked to
+  blk.two-by-two-matrix.001 (previously zero-evidence engineered block — this is a genuine
+  corpus occurrence).
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: comparison-criterion-row'
+  - 'center: option-column'
+  - 'bottom: source-footnote-strip'
+sections:
+  - section_id: sec-title
+    section_name: 'Appendix 2 label'
+    section_archetype: slide-title
+    parent_slide_archetype: appendix
+    relative_position: top-band
+    section_purpose: 'Name and number this backup exhibit (SME targeting rationale).'
+    expected_content_type: 'single-line title on a solid-color banner'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-logo-strip
+    section_name: 'TVS Credit corporate logo'
+    section_archetype: logo-strip
+    parent_slide_archetype: appendix
+    relative_position: top-right
+    section_purpose: 'Brand the appendix page with the client wordmark.'
+    expected_content_type: 'single wordmark logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+  - section_id: sec-2x2-matrix
+    section_name: 'Credit access x transaction size segmentation grid'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: appendix
+    relative_position: center
+    section_purpose: 'Segment the SME lending market by credit-access formality and transaction size to justify targeting the informal, small-ticket quadrant.'
+    expected_content_type: 'table-styled 2x2 grid: axis label + arrow across the top (Transaction Size: Small <1M / Large >1M), rotated axis label on the left (Credit Access Status: Formal / Informal); each cell holds either a bullet list with market-gap figures or a short one-line status text'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.two-by-two-matrix.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Asymmetric quadrant population: both Small-Credit-Requirement cells carry full bullet-list content with named dollar-value gaps ($11Bn, $209Bn); both Large-Credit-Requirement cells carry only a single short status line — an uneven-detail 2x2 variant, not a bug.'
+      - 'Rendered as a bordered table (real header row + header column) rather than free-standing quadrant rectangles — a construction variant of the 2x2-matrix block worth recording.'
+  - section_id: sec-footnote
+    section_name: 'Credit-gap source citations'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: appendix
+    relative_position: bottom-band
+    section_purpose: 'Cite the two external reports the credit-gap figures are based on.'
+    expected_content_type: 'intro line + 2 numbered italic citations'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title banner + logo top-right; center: 2x2 segmentation table with top axis label+arrow and left rotated axis label; bottom: source citation lines.'
+  reading_flow: 'Title, then axis labels orient the grid, then row 1 (Formal) left-to-right across both columns, then row 2 (Informal) left-to-right, then footnote citations.'
+  density: dense
+token_readings:
+  dominant_colors:
+    - 'steel-blue title banner, approx #1C6EA4 (matches p004''s Appendix 1.1 banner)'
+    - 'green header row and row-label cells, approx #2E8B3D, white text'
+    - 'light gray fill for populated (Small Credit Requirement) cells, approx #D3D3D3'
+    - 'white fill for sparse (Large Credit Requirement) cells'
+    - 'blue axis-arrow accent, approx #4472C4'
+  font_tendencies: 'Serif typeface throughout table and footnote text, consistent with p004''s appendix register (distinct from the sans-serif body copy on p002/p003).'
+  spacing_rhythm: 'Single large centered table dominates the canvas with substantial surrounding whitespace above/below — sparser than p004''s stacked tables despite being the same appendix register.'
+  icon_style: 'None.'
+  chart_treatments: 'None — table-styled matrix, no chart objects.'
+candidate_block_schemas: []
+family_hints:
+  - 'Same steel-blue/green/serif appendix palette as p004 — confirms one consistent appendix sub-family within this deck.'
+  - 'Genuine 2x2 framework-diagram-zone occurrence with real axis labels on both edges — second such occurrence in this source after p002''s Ansoff matrix, strengthening blk.two-by-two-matrix.001 evidence.'

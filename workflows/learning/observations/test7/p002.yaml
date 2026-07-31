@@ -1,0 +1,191 @@
+observation_id: obs.test7.p002
+source_id: src.test7
+page: 2
+slide_archetype: solution-overview
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  secondary_archetype: executive-summary
+  rationale: >-
+    Title names and pitches the solution (360 PC model, app prototype, and 4-way reuse model
+    dominate the layout), but the slide also condenses the full argument (focus split,
+    footprint diagnosis, projected impact) as expected for this intentional summary-format
+    deck.
+sections:
+  - section_id: sec-challenge-logo-p2
+    section_name: "L'Oreal Sustainability Challenge badge (top-left)"
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: r1c1
+    section_purpose: "Anchor sponsor/competition branding at the top-left, consistent with p001."
+    expected_content_type: "single program badge logo"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-title-banner
+    section_name: "Model title and descriptor subtitle"
+    section_archetype: key-message-banner
+    parent_slide_archetype: solution-overview
+    relative_position: top-band
+    section_purpose: >-
+      State the named solution concept ("360 PC Model") and its one-line value proposition,
+      orienting the reader before the dense supporting detail below.
+    expected_content_type: "bold centered headline + smaller all-caps descriptor line"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Headline names the branded model; subtitle states the target outcome (consumer behavior change + emissions control)."
+  - section_id: sec-loreal-logo-p2
+    section_name: "L'Oreal corporate logo (top-right)"
+    section_archetype: logo-strip
+    parent_slide_archetype: solution-overview
+    relative_position: r1c3
+    section_purpose: "Repeat sponsor corporate branding, consistent with p001."
+    expected_content_type: "single logo lockup image"
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-focus-framework
+    section_name: "'Nudge the Plastic Away' segment-split framework"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: r2 (full-width band below title)
+    section_purpose: >-
+      Branch the single "Nudge the Plastic Away" idea into the two segments the model
+      addresses (B2C focus vs. B2B), setting scope before the detail sections below.
+    expected_content_type: "central label box with two downward arrows into two bordered segment-description boxes"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "B2C box is visually emphasized (green border, 'OUR MAJOR FOCUS' callout) vs. the plain-outlined B2B box, encoding primary vs. secondary scope."
+  - section_id: sec-carbon-footprint-stats
+    section_name: "Value chain carbon footprint stat cluster"
+    section_archetype: stat-cluster
+    parent_slide_archetype: solution-overview
+    relative_position: left-third (upper)
+    section_purpose: "Quantify where emissions concentrate across the value chain to justify which stage the solution targets."
+    expected_content_type: "5 labeled circular percentage badges in a horizontal row"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Dashed rectangle overlay + 'FOCUS AREA: 67%' caption highlights the Distribution+Consumption subset as an embedded annotation rather than a separate section."
+      - "Orange header bar labels the cluster ('VALUE CHAIN CARBON FOOTPRINT')."
+  - section_id: sec-eco-citizen-rationale
+    section_name: "'Introducing the Eco-Citizen' solution rationale"
+    section_archetype: supporting-rationale
+    parent_slide_archetype: solution-overview
+    relative_position: left-third (middle)
+    section_purpose: >-
+      Explain the mechanism behind the solution (new user behavior model + process redesigns +
+      logistics partner) that justifies the impact claims below.
+    expected_content_type: "green header bar + 3-item lettered bullet list (A/B/C), key terms bolded"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-projected-impact-evidence
+    section_name: "Overall projected impact"
+    section_archetype: evidence-block
+    parent_slide_archetype: solution-overview
+    relative_position: left-third (lower)
+    section_purpose: "State the projected quantitative outcomes of the model as evidence the recommendation is worth adopting."
+    expected_content_type: "green header bar + 4-item lettered bullet list (A-D) with bolded figures (%, Rs./month)"
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - "Figures are inline-bolded within prose bullets rather than presented as standalone big numerals, distinguishing this from the stat-cluster section above it."
+  - section_id: sec-app-prototype-mockup
+    section_name: "'L'Oreal Life' app prototype walkthrough"
+    section_archetype: product-mockup
+    parent_slide_archetype: solution-overview
+    relative_position: center (spans mid-canvas, full column width)
+    section_purpose: >-
+      Demonstrate the proposed "L'Oreal Life" app as the tangible artifact of the solution,
+      walking through its core screens and features.
+    expected_content_type: "3 phone device frames with UI screenshots, each paired with 2-4 short bold-green feature callouts"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Green header bar labels the zone ('OUR PROTOTYPE: PRESENTING THE L'Oreal Life APP')."
+      - "Callout text sits beside each phone rather than using pointer-lines/arrows - proximity-based annotation, not annotation-layer connectors."
+      - "Left phone (Activity feed) connects via a vertical double-headed arrow down to the reuse-model diagram below, tying the app to the physical process."
+  - section_id: sec-reuse-model-diagram
+    section_name: "4-directional 360 reuse model"
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: solution-overview
+    relative_position: bottom-strip (full width)
+    section_purpose: "Lay out the core operating model - 4 reuse pathways - as the structural backbone of the solution."
+    expected_content_type: "4 numbered circular flywheel diagrams in a row, each with USER/BUSINESS role-tagged action labels around the ring"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - "Each of the 4 cycles uses a distinct accent color (orange/gold/cyan/navy) to differentiate pathway identity at a glance."
+      - "Fixed count of exactly 4 - the model's name is literally '4-directional'."
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Top band (full width, ~10% height): badge logo (r1c1) - bold centered title + subtitle
+    (top-band center) - corporate logo (r1c3). Second band: full-width framework diagram
+    branching "Nudge the Plastic Away" into B2C (left, emphasized) and B2B (right) segment
+    boxes. Below that the canvas splits into a left column and a center/right zone for the
+    remaining ~75% height: left-third stacks 3 sections top-to-bottom (carbon-footprint
+    stat-cluster, eco-citizen rationale, projected-impact evidence), each preceded by a colored
+    header bar; center-to-right two-thirds holds the app-prototype product-mockup zone (3 phone
+    mockups + callouts) under its own green header bar. Bottom strip (full width, ~20% height)
+    holds the 4-panel reuse-model framework diagram under a final green header bar.
+  reading_flow: >-
+    Top band establishes brand and named model first; the framework band immediately scopes
+    the problem into B2C-focus vs. B2B; the eye then splits - left column reads top-to-bottom
+    through footprint data, rationale, and projected impact, while center/right holds on the
+    app mockup as the tangible proof point (linked back down to the process by a connecting
+    arrow); bottom strip closes by laying out the full 4-step operating model.
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - "#FFFFFF slide background (white, dense information layout)"
+    - "#DCEEDD light green watercolor wash (top-left corner only, echoes p001)"
+    - "#5FB94B mid-green header bars used as section dividers (repeated ~5x)"
+    - "#F0862B orange header bar and accent for the 'Value Chain Carbon Footprint' cluster"
+    - "#1F3864 navy outline for the B2B segment box"
+    - "#000000 bold black headline / section labels"
+    - "#2E8B57 green bold emphasis phrases within body bullet text"
+    - "multiple accent rings (orange/gold/cyan/navy) distinguishing the 4 reuse-model cycle diagrams"
+  font_tendencies: >-
+    Sans-serif throughout; strong weight contrast between all-caps bold section headers (black
+    or white-on-color bars) and regular-weight body bullets; selective bold+green coloring used
+    inline within bullets to highlight key figures/phrases instead of a separate stat-cluster
+    treatment.
+  spacing_rhythm: >-
+    Very tight, near-zero whitespace; colored horizontal header bars substitute for whitespace
+    as the section-separation device; content packed edge-to-edge across a
+    three-column-equivalent layout.
+  icon_style: >-
+    Mix of thin-line user/business role icons (person, truck, house, storefront) inside the 4
+    cycle diagrams, plus literal phone-device mockups (UI screenshots) rather than icon
+    abstractions in the app-prototype zone.
+  chart_treatments: >-
+    Ringed percentage badges (bold numeral inside a circle/partial-ring) used in place of true
+    donut charts for the 5-item carbon-footprint value chain; circular flywheel/cycle diagrams
+    (not axis-based charts) for the 4-directional reuse model; no bar/line/axis charts present.
+candidate_block_schemas:
+  - "colored-header-bar: solid green/orange horizontal bar preceding an all-caps section label, used to segment dense content into zones"
+  - "circular-percent-badge: bold percentage in a ring with a small 2-line label above, repeated as a value-chain sequence"
+  - "phone-mockup-with-side-callouts: device frame screenshot with 2-4 short green-bolded feature callouts on the adjacent side, connected by proximity rather than pointer lines"
+  - "flywheel-cycle-diagram: circular arrow diagram with role-tagged (USER/BUSINESS) action labels placed around the ring, numbered 1-4 in a repeated row"
+  - "dashed-focus-callout: dashed rectangle overlay highlighting a subset of stat-cluster items with a summary percentage label beneath"
+family_hints:
+  - >-
+    Extremely dense single-slide "infographic summary" format cramming a full deck's argument
+    (diagnosis + solution + impact + model) into one page - functions like an executive summary
+    despite the solution-overview title framing. Treat p001/p002 as a distinct 2-page density
+    exemplar (owner-confirmed intentional), not representative of typical per-slide density in
+    this corpus.
+  - "Consistent green/orange colored header-bar system used to chunk a dense canvas into 5+ subsections in lieu of whitespace separation."
+  - "Same L'Oreal Sustainability Challenge dual-logo header (badge left, corporate logo right) as p001, confirming a deck-level branding block reused across pages."
+  - "Role-tagged (USER/BUSINESS) circular process diagrams are a recurring framework-diagram-zone treatment worth watching for across other decks."
+quality_flags: []

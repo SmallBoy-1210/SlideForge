@@ -1,0 +1,93 @@
+observation_id: obs.strategy-unstop-talent-park.p005
+source_id: src.strategy-unstop-talent-park
+page: 5
+slide_archetype: implementation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.78
+  rationale: Plan 3 describes enhancement tactics (Personalize Communication, Introduce
+    Gamification, Analyse Data) with AI-driven chatbot implementation details and
+    app mockups. Execution plan for engagement features with user interaction flows.
+sections:
+  - section_id: sec-title
+    section_name: Plan 3 topic label
+    section_archetype: slide-title
+    parent_slide_archetype: implementation
+    relative_position: top-band
+    section_purpose: Name which engagement plan this slide covers.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; it is a bare plan-name topic label ("Plan 3: Enhance Existing User Engagement"), no claim sentence, so slide-title — consistent with the same correction on p003/p004.'
+  - section_id: sec-logo
+    section_name: Unstop Talent Park corner mark
+    section_archetype: logo-strip
+    parent_slide_archetype: implementation
+    relative_position: top-right
+    section_purpose: Persistent competition-brand identification.
+    expected_content_type: small logo image
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-tactics-row
+    section_name: Engagement tactics row
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: 'top (below title, full-width 3-column row)'
+    section_purpose: Introduce the three engagement levers before detailing the AI-chatbot mechanism.
+    expected_content_type: 3 columns, each a yellow chip heading + small icon + 2-line explanation
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+  - section_id: sec-ai-features-callout
+    section_name: AI chatbot capability callouts
+    section_archetype: supporting-rationale
+    parent_slide_archetype: implementation
+    relative_position: 'center-left (below the "Leveraging AI" sub-header)'
+    section_purpose: Explain what the AI chatbot does before showing the interaction flow.
+    expected_content_type: robot icon + 2 bold-lead-in bullet statements + small line illustration
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-product-mockup
+    section_name: Chatbot-to-course-recommendation screen flow
+    section_archetype: product-mockup
+    parent_slide_archetype: implementation
+    relative_position: 'bottom (full-width, spans center to right)'
+    section_purpose: Demonstrate the proposed AI chatbot feature end-to-end as a concrete UI walkthrough, from support conversation to an automatic course-page redirect.
+    expected_content_type: 4 phone-frame screenshots chained by red arrows, with 2 red annotation labels naming the transition
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.product-mockup-flow.001
+    section_specific_rules:
+      - 'Genuine device-frame screen-flow (4 real phone mockups chained by arrows, chatbot conversation progressing to a course-recommendation screen) — corpus evidence for blk.product-mockup-flow.001''s "screen-flow chain with arrows" variant, not a placeholder label.'
+      - 'Considered ui-wireframe for the whole slide but ruled it out: the slide''s primary purpose stays the Plan 3 execution argument (tactics row + AI rationale), and the phone flow serves as illustrative evidence within that plan rather than being the slide''s sole content, per the taxonomy''s implementation-vs-ui-wireframe distinction.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top yellow title band with corner logo. Below: full-width 3-column tactics row. Full-width navy sub-header "Leveraging AI for User Engagement and retention". Below: left-aligned AI-capability callouts with robot icon and small illustration; full-width bottom band with 4 chained phone-screen mockups plus red arrow connectors and red annotation labels.'
+  reading_flow: 'Title, then tactics row left-to-right, then the AI sub-header, then AI-capability callouts, then left-to-right through the 4 chained phone screens ending at the course-recommendation screen.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#F5C518', name: 'gold title band and tactic chip fills (deck-consistent)' }
+    - { hex: '#1F3A66', name: 'navy sub-header bar and phone UI accent' }
+    - { hex: '#0D1B2A', name: 'near-black phone bezel/status-bar chrome in the mockups' }
+    - { hex: '#D6202C', name: 'red flow arrows and annotation text' }
+  fonts:
+    heading: 'sans-serif bold on gold/navy fills'
+    body: 'sans-serif regular; orange/red bold spans for emphasis inline, consistent with earlier plan slides'
+  spacing_rhythm: 'dense upper rows, generous full-width band reserved for the phone-mockup sequence'
+  icon_style: 'flat multicolor icons (robot, gamification hand, analytics chart) plus a small flat-line walking-figure illustration; phone frames are photorealistic-style device mockups with in-app screenshots'
+  chart_treatments: 'none; a small analytics bar-chart icon appears only as a decorative pictogram, not a data chart'
+candidate_block_schemas:
+  - 'Confirmed occurrence of blk.product-mockup-flow.001''s screen-flow-chain-with-arrows variant (4 phones, chatbot conversation to course redirect) — adds a source outside the block''s existing test4/test7/test9 references.'
+family_hints:
+  - 'Gold/navy/orange palette continues; red introduced specifically for flow-arrow annotations'
+  - 'Realistic phone-bezel device frames (status bar, notch) used for product mockups in this deck'
+quality_flags: []

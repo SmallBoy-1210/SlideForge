@@ -1,0 +1,90 @@
+observation_id: obs.strategy-ashok-leyland.p009
+source_id: src.strategy-ashok-leyland
+page: 9
+slide_archetype: go-to-market
+classification:
+  confidence: 0.82
+  classified_by: haiku-pass1
+  rationale: 'Render-confirmed: title ''MARKET ENTRY PLAN & MODE OF ENTRY'', nav strip with Market Entry active. A root-and-branch decomposition tree (''Entry decision'' -> ''Country Analysis''/''Industry Analysis'' -> 3 and 4 sub-branches respectively with descriptive captions) concludes ''Ashok Leyland should go for Organic market Entry and Growth''. Below, a 3-part timeline (Year 1 / Year 2 / Beyond Year 2, each with Q1-Q4 columns) maps 4 sequential phases (Planning & Prototyping, Pilot Testing, Full-Scale Launch, Continuous Improvement), each illustrated with 2-3 icon+label activities in hexagonal dashed containers. Channel/launch strategy with phased rollout confirms go-to-market.'
+sections:
+  - section_id: sec-slide-title
+    section_name: 'Slide topic title'
+    section_archetype: slide-title
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band, full width'
+    section_purpose: 'Name the slide topic (market entry plan and mode of entry)'
+    expected_content_type: 'centered bold white heading on dark navy bar'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-nav-strip
+    section_name: 'Deck-phase chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: go-to-market
+    relative_position: 'top-band, below title'
+    section_purpose: 'Show deck phase position (Market Entry active)'
+    expected_content_type: '6-segment chevron strip, one active'
+    visual_priority: 4
+    linked_block_schema_ids: ['blk.chevron-nav-strip.001']
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-entry-decision-tree
+    section_name: 'Market-entry decision tree'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: go-to-market
+    relative_position: 'upper half, full width'
+    section_purpose: 'Decompose the entry-mode decision into country-level and industry-level analysis factors, concluding with the chosen mode'
+    expected_content_type: 'root node + 2 branches + 3-4 sub-branch factors each with a caption line'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.issue-tree.001']
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Second occurrence of the root->branch->caption tree construction in this deck (also p004) — reinforces blk.issue-tree.001 evidence']
+  - section_id: sec-entry-conclusion
+    section_name: 'Chosen entry-mode statement'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: go-to-market
+    relative_position: 'mid-band, full width'
+    section_purpose: 'State the concluded entry mode (organic entry and growth)'
+    expected_content_type: 'single bold sentence, full width'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-phase-timeline
+    section_name: '3-year quarterly implementation roadmap'
+    section_archetype: phase-row
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom half, full width'
+    section_purpose: 'Sequence the market-entry rollout into 4 phases across a Year1/Year2/Beyond-Year2 quarterly band'
+    expected_content_type: 'quarter-column header band + 4 phase containers, each with 2-3 icon+label activities'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Exactly 4 phases spanning 3 year-groups of quarters; dashed hexagon containers group each phase''s activities']
+  - section_id: sec-footer
+    section_name: 'Team + institution + sponsor footer band'
+    section_archetype: team-attribution
+    parent_slide_archetype: go-to-market
+    relative_position: 'bottom-strip'
+    section_purpose: 'Persistent deck-chrome crediting team and sponsor'
+    expected_content_type: 'team name + members + institution + sponsor logo'
+    visual_priority: 5
+    linked_block_schema_ids: ['blk.dual-logo-header.001']
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: title + nav; upper-mid: entry-decision tree; mid: bolded conclusion sentence; lower half: quarterly phase timeline with icon activity clusters'
+  reading_flow: 'top-down: title/nav -> decision tree -> conclusion -> phased timeline left-to-right'
+  density: dense
+token_readings:
+  dominant_colors: ['pale-yellow tree nodes (~#FCEAC2, orange border)', 'navy/blue quarter-header bands (~#0B1F4D, ~#1B6FC9)', 'pastel-green activity bubbles (~#C9E7C0)', 'orange conclusion text']
+  fonts: 'Bold serif title; sans-serif tree and timeline labels'
+  spacing_rhythm: 'symmetric 2-branch tree; strict 12-quarter grid for the timeline with even phase-hexagon widths'
+  icon_style: 'flat colorful icons (analytics dashboard, network of people, ambulance, thumbs up/down speech bubbles, hospital, map pins, magnifier, India map)'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Dashed hexagonal phase container grouping 2-3 icon-labeled activities per implementation phase, aligned under a quarterly header band'
+family_hints:
+  - 'Pale-yellow tree fill here differs from the orange tree fill on p004 — a family variation within the same construction, worth tracking at synthesis'
+quality_flags: []

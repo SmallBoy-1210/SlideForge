@@ -1,0 +1,98 @@
+observation_id: obs.strategy-tatasteel.p007
+source_id: src.strategy-tatasteel
+page: 7
+slide_archetype: financial-projection
+classification:
+  confidence: 0.92
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (sonnet-pass2 re-check, no disagreement): unambiguous financial-projection. Title ''FINANCIAL ANALYSIS (2025-2030 HORIZON)'', 6th/last nav tab (''Financials'') active and content-consistent, three scenario columns (Conservative/Baseline/Aggressive) run through every table (steel volume impact, revenue, EBITDA, CAPEX, payback), ending in a Final Decision band with color-coded EBITDA/Payback verdicts and an explicit ''Net Positive'' outcome. Textbook ROI/margin/multi-year horizon structure.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Section chevron navigation'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck progress; final (6th) tab (''Financials'') active — nav strip absent on no later page in this deck''s main body, consistent with blk.chevron-nav-strip.001''s replication rule.'
+    expected_content_type: '6-segment chevron strip, 1 active'
+    visual_priority: 5
+    linked_block_schema_ids:
+      - blk.chevron-nav-strip.001
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-title-banner
+    section_name: 'Financial analysis title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: financial-projection
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'Name the slide''s scope and time horizon.'
+    expected_content_type: 'single-line all-caps title on a solid purple bar'
+    visual_priority: 3
+    linked_block_schema_ids: []
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-steel-volume-tables
+    section_name: 'Giga-casting vs AM Shift steel-volume tables'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'upper-band (full-width, 2 side-by-side tables + 3-box note row)'
+    section_purpose: 'Lay out the scenario-by-scenario steel-volume, revenue, EBITDA, CAPEX, and payback figures underlying the recommendation.'
+    expected_content_type: '2 metric x scenario tables (Conservative/Baseline/Aggressive columns) + a 3-box sensitivity-driver note row'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''chart-zone'' label: this zone is entirely native tables (rows/columns of figures), not a chart with axes/bars — evidence-block is the correct fit.'
+      - 'Vertical rotated rail label ''Giga-casting Vs. AM Shift'' repeats the same block variant already linked on p002/p005/p006.'
+  - section_id: sec-financial-impact-summary
+    section_name: 'Projections for Adoption: financial impact & strategic implications'
+    section_archetype: evidence-block
+    parent_slide_archetype: financial-projection
+    relative_position: 'middle-band (full-width, 2 side-by-side tables)'
+    section_purpose: 'Quantify lost vs. AM revenue by scenario and translate each into a strategic-implication verdict.'
+    expected_content_type: 'formula-annotated metric table + dimension x scenario verdict table + a 3-bullet scenario-recap list'
+    visual_priority: 2
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Corrected from pass-1''s ''annotation-layer'' label: the right-hand bullet list restates/summarizes the adjacent table''s findings in prose (a so-what recap), not callouts pointing at a chart — kept within the same evidence-block zone rather than split into a separate annotation-layer.'
+      - 'Vertical rotated rail label ''Projections for Adoption'' repeats the section-header-chip vertical-rail variant.'
+  - section_id: sec-final-decision
+    section_name: 'Result: Final Decision'
+    section_archetype: executive-takeaway
+    parent_slide_archetype: financial-projection
+    relative_position: 'bottom-strip (full-width)'
+    section_purpose: 'State the bottom-line recommendation: AM adoption is net positive across all scenarios, with EBITDA/payback figures as proof.'
+    expected_content_type: 'Scenario x Assessment table (No Action vs AM If Adopted) + color-coded EBITDA/Payback cells + a 1-line overall verdict'
+    visual_priority: 1
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Vertical rail label ''Result'' + solid-purple ''Final Decision'' chip both match blk.section-header-chip.001; green-highlighted EBITDA/Payback cells give this band the highest color contrast on the slide, correctly signaling it as the terminal takeaway.'
+quality_flags: ['pass1-content-mismatch-corrected']
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Chevron nav top, title banner below. Body splits into 3 horizontal bands, each with a vertical rotated rail label on the far left (''Giga-casting Vs. AM Shift'', ''Projections for Adoption'', ''Result''): band 1 = 2 steel-volume tables + sensitivity note row; band 2 = financial-impact table + strategic-implication table/bullets; band 3 = final-decision table.'
+  reading_flow: 'Nav -> title -> band 1 (left table then right table) -> band 2 (left table then right table+bullets) -> band 3 (final decision, left-to-right).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#5B2C8C (title bar, rail labels)'
+    - '#B7E4A0 (Conservative/positive-outcome green)'
+    - '#F4A0A0 (Aggressive/high-risk red)'
+    - '#2E9E4F (Final Decision EBITDA/Payback dark-green highlight)'
+  fonts: 'Bold sans-serif for table headers and the title banner; regular sans for data rows; bold used inline for standout figures (₹ values, %).'
+  spacing_rhythm: 'Dense but strictly gridded tables; consistent purple rule lines between rows; the same dashed-outer-frame convention as prior pages, now enclosing 3 stacked bands instead of 2.'
+  icon_style: 'None on this slide — pure tabular/numeric content.'
+  chart_treatments: 'No charts at all despite the ''financial-projection'' archetype''s typical chart-zone expectation — every figure here is presented as native table cells, consistent with the deck''s editable-table-over-chart preference (see p003''s similar table-over-chart choice).'
+candidate_block_schemas: []
+family_hints:
+  - 'Third confirmed occurrence of the vertical rotated rail label device (p002, p005/p006, now p007) — a strong, deck-wide structural convention for grouping stacked bands, reinforcing blk.section-header-chip.001''s vertical-rail variant.'
+  - 'This deck consistently substitutes tables for charts even in a financial-projection archetype where taxonomy priors expect chart-zone (R) — a deck-level family trait worth noting at synthesis (native-table bias).'

@@ -1,0 +1,108 @@
+observation_id: obs.marketing-asian-paints-canvas.p001
+source_id: src.marketing-asian-paints-canvas
+page: 1
+slide_archetype: 'team-intro'
+classification:
+  confidence: 0.75
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'research-methodology'
+  rationale: 'Hybrid slide primarily introducing team (TEAM PHOENIX, XLRI) with three member photos and credentials (Pooja Patil/BCG, Roshan Desai/ITC, Saee Diwan/Reckitt). Also shows retail store images and methodology bullets describing research approach (customer surveys, interviews, persona mapping). Primary is team-intro per signals (photos, names, colleges). Secondary acknowledges substantial methodology content. Verified against the p001.png render: photo/name/company pairings, store photography, and the methodology bullet list all match; the title banner''s second line (''JAMSHEDPUR'') overflows below the red masthead and is partially obscured by the photo collage placed on top of it.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Team and institution title banner'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Identify the presenting team and business school for the deck opener slide'
+    expected_content_type: 'short team-name plus institution headline text (2 lines)'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Second title line (JAMSHEDPUR) overflows the red banner into the white canvas and is partially obscured by the photo collage placed on top - likely a source-file z-order defect rather than a rendering artifact.'
+  - section_id: 'sec-hero-photos-top'
+    section_name: 'Top-left retail store photo collage'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'top-left quadrant'
+    section_purpose: 'Provide authentic on-the-ground photographic evidence of paint-retail store shelving as backdrop context for the team''s fieldwork'
+    expected_content_type: 'raw, uncropped photographs of store shelves and aisles (2 stacked images)'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-persona-trio'
+    section_name: 'Team member persona cards (Pooja Patil/BCG, Roshan Desai/ITC, Saee Diwan/Reckitt)'
+    section_archetype: 'persona-card'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'top-right band, 3 across'
+    section_purpose: 'Introduce the three team members with photo, name, and current internship employer'
+    expected_content_type: 'circular headshot plus two-tier color-coded nameplate (name bar + company bar), x3'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each card uses a distinct accent color (navy, olive-green, red-orange) shared between the bold name bar and a lighter-tint company-tag bar beneath it.'
+      - 'Label ''Summer Interns at:'' sits to the left of the row as a shared caption for all three cards.'
+  - section_id: 'sec-store-photos-bottom'
+    section_name: 'Bottom-left retail store photo collage'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'bottom-left, 2 images (shelf close-up plus Ashoka Enterprises AP storefront/interior)'
+    section_purpose: 'Further photographic evidence of on-ground store visits supporting the methodology claims'
+    expected_content_type: 'raw photographs, one showing branded Asian Paints storefront signage'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-methodology-box'
+    section_name: 'Methodology and Actions bullet list'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'bottom-right, roughly 45% width by 55% height'
+    section_purpose: 'Summarize the research and design methodology (survey/interview counts, persona mapping, journey tracing, the Phygital concept, phased plan, promotional strategy) that justifies the rest of the deck'
+    expected_content_type: '7-bullet list under a black-banner heading'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Heading ''Methodology & Actions'' is rendered as white italic text on a black horizontal banner overlapping the top edge of a thin-bordered content box.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Footer logo strip'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'team-intro'
+    relative_position: 'bottom-band, full width'
+    section_purpose: 'Brand/institutional attribution (Asian Paints, Canvas competition, XLRI)'
+    expected_content_type: '3 aligned logo marks'
+    visual_priority: 5
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-variable'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'Full-width red masthead banner at top (title text overflows below it). Left column, top and bottom, holds two stacked raw photo collages of paint-retail store interiors. Right/center-right column, top, holds three circular-photo persona cards with color-coded nameplates under a shared ''Summer Interns at:'' label. Bottom-right holds a bordered ''Methodology & Actions'' bullet box. A footer strip across the bottom holds three logos (AP, Canvas, XLRI).'
+  reading_flow: 'Red masthead sets the topic, then eyes move to the three persona cards (top-right, the most visually prominent element), down to the methodology bullets (bottom-right), with the photo collages (left column) read as secondary supporting evidence; the footer logo strip anchors last.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - 'brand red #C8102E (masthead banner)'
+    - 'navy blue #1F3864 (nameplate 1)'
+    - 'olive green #556B2F (nameplate 2)'
+    - 'red-orange #E8432E (nameplate 3)'
+    - 'black (banner text/borders/body text)'
+    - 'white (background)'
+  fonts: 'Sans-serif throughout (Calibri/Segoe-like); bold white caps on the red masthead; bold caps on nameplates; italic white text on the black methodology heading; regular black body text for bullets.'
+  spacing_rhythm: 'Loose, airy top zone (title plus personas) contrasts with a tight bottom-right bullet box; thin black borders frame the methodology box; photo collage tiles butt against each other with no margin between them.'
+  icon_style: 'None on this page - pure photography plus logos.'
+  chart_treatments: 'Not applicable - no charts on this page.'
+candidate_block_schemas:
+  - 'Circular-cropped headshot plus two-tier color-coded nameplate (bold name bar over a lighter-tint role/company bar), repeated per team member.'
+  - 'Black horizontal banner sub-heading overlapping the top edge of a thin-bordered bullet box (''Methodology & Actions'').'
+  - 'Raw, unframed photographic collage tiles used as contextual evidence rather than polished stock imagery.'
+  - 'Bottom logo strip: left-aligned primary brand mark plus right-aligned partner/institution marks, no divider rules.'
+family_hints:
+  - 'Full-bleed red masthead banner reads as the deck''s primary brand signature.'
+  - 'Saturated 3-color coding trio (navy / olive-green / red-orange) used to differentiate parallel items - recurs later as the Phase I/II/III chevron coloring on p005.'
+  - 'Black-banner-plus-bordered-box heading treatment recurs on later pages (e.g. p005''s ''Current Model''/''AP Homes + Dealership''/''Décor E-commerce'' labels).'
+  - 'Authentic/raw photography (not stock) signals a fieldwork-driven design family.'
+quality_flags:
+  - 'title-text-overflow-obscured-by-image'
+  - 'dense-layout'
+  - 'hybrid-slide'

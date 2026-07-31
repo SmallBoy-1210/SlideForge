@@ -1,0 +1,231 @@
+observation_id: obs.marketing-marico-2.p003
+source_id: src.marketing-marico-2
+page: 3
+slide_archetype: implementation
+classification:
+  classified_by: sonnet-pass2
+  confidence: 0.72
+  secondary_archetype: competitive-landscape
+  rationale: 'Disagree with pass-1 (competitive-landscape, 0.75). The dominant content
+    by area (~55% of canvas) is the ''PRODUCTION & DISTRIBUTION'' region: a raw-material-to-factory-to-redistribution
+    supply-chain flow diagram explicitly labeled Phase 1/2/3, plus a full India map
+    with factory (F1-F5) and distribution-center (D1-D6) pins and market-tier legend
+    — this is execution/rollout planning, matching implementation''s signals (phases,
+    Gantt-like bands) far more directly than competitive-landscape''s (2x2 positioning
+    maps, competitor grids). The left column does carry real competitive signal (a
+    Competitive Price Index bar chart vs. 4 named rivals, plus a Porter''s Five Forces
+    industry-structure table), which is why competitive-landscape is retained as secondary
+    rather than dropped. A diagnosis-flavored reading of the left column (Porter''s
+    Five Forces as ''why the industry looks like this'') is also plausible and not
+    ruled out. This is a genuine three-way hybrid (product detail / implementation
+    / competitive context); initially held at confidence 0.60 pending review. Revised
+    to 0.72 after cross-deck corroboration: obs.test8.p004 (see quality_flags ''duplicate-of''
+    note) independently reached the same primary/secondary pair (implementation /
+    competitive-landscape) at confidence 0.75, using a near-identical section breakdown.
+    Because the two source files are suspected to share the same underlying submission
+    (see duplicate note), this is treated as internal-consistency confirmation of the
+    reading rather than a second independent data point, but it is still sufficient
+    to move the hybrid out of hard escalation — the orchestrator should still sanity-check
+    the primary/secondary order given how close the two purposes are.'
+sections:
+- section_id: sec-product-header
+  section_name: Product & Packaging header
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: top-band (left)
+  section_purpose: Labels the left-column product/packaging/competitive-context zone.
+  expected_content_type: short bold heading
+  visual_priority: 4
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Text is clipped by the render at 'PRODUCT & P'; almost certainly reads 'PRODUCT
+    & PACKAGING' given the section content, but the full word is not legible in the
+    render — recorded as uncertain rather than assumed.
+- section_id: sec-product-packaging
+  section_name: Flavors and packaging spec
+  section_archetype: evidence-block
+  parent_slide_archetype: implementation
+  relative_position: left-third (upper)
+  section_purpose: Presents the launch flavor lineup and an apparent packaging/dimension
+    spec table.
+  expected_content_type: 3 flavor photo+name pairs, plus a multi-row spec table
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - '3 flavors shown: Pavbhaji, Sambar, Chhole Bhature. Adjacent table (~5 rows x
+    3 columns, unit label ''cm3'' visible near its bottom edge, suggesting packaging
+    volume/dimensions) renders as solid black cells — most likely a broken/unembedded
+    image or fill in the source file rather than an intentional design choice; content
+    of that table is not verifiable from this render.'
+- section_id: sec-cpi-chart
+  section_name: Competitive Price Index chart
+  section_archetype: chart-zone
+  parent_slide_archetype: implementation
+  relative_position: left-third (center)
+  section_purpose: Compares per-gram pricing against named competitor brands to justify
+    the pricing strategy.
+  expected_content_type: horizontal pill/bar chart, 5 competitor labels with numeric
+    values
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Brands compared: Super Oats (0.45, boxed/emphasized as the subject brand), Yogabar
+    (0.49), Fast & Up, True Elements, Masala Oats; some numeric labels overlap/are
+    hard to fully disambiguate in the render (values in the 0.3-0.95 range) — treat
+    exact figures as approximate pending a clearer source.'
+- section_id: sec-porters-five-forces
+  section_name: Porter's Five Forces analysis
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: implementation
+  relative_position: left-third (lower)
+  section_purpose: Assesses industry structure/attractiveness using the canonical
+    Porter's Five Forces framework.
+  expected_content_type: 5-column table, each column a force name + a Low/Medium/High
+    rating
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Columns: Competition (Low), Threat of New Entrants (High), Threat of Substitutes
+    (Medium), Threat of Buyers (Medium), Power of Supplier (Low).'
+- section_id: sec-production-distribution-header
+  section_name: Production & Distribution header
+  section_archetype: slide-title
+  parent_slide_archetype: implementation
+  relative_position: right-two-thirds (upper)
+  section_purpose: Labels the dominant right-side execution/rollout region.
+  expected_content_type: short bold heading
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-supply-chain-flow
+  section_name: Raw material to distribution flow diagram
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: implementation
+  relative_position: right-two-thirds (upper-right)
+  section_purpose: Traces the physical flow from raw-material sourcing states through
+    factories to redistribution centers, staged across 3 phases.
+  expected_content_type: node-and-arrow flow diagram (state -> factory -> redistribution
+    center) with 3 phase labels beneath
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Source states: Uttarakhand, Rajasthan, Andhra Pradesh; factory nodes F/F2/F3/F4/F5;
+    redistribution nodes D1-D6; phase labels Phase 1/Phase 2/Phase 3 anchor the rollout
+    sequencing.'
+- section_id: sec-distribution-map
+  section_name: India production and distribution map
+  section_archetype: candidate:geo-distribution-map
+  parent_slide_archetype: implementation
+  relative_position: right-two-thirds (center, full height)
+  section_purpose: Plots factory and distribution-center locations and market-tier
+    regions geographically to make the rollout plan concrete.
+  expected_content_type: shaded India outline map with pin markers (factories, distribution
+    centers) and labeled market-tier zones
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Red pins = factories (F1-F5, matching a named list: Paldhi, Jalgaon, Pondicherry,
+    Perundurai, Dehradun); green pins = re-distribution centers (D1-D6, matching Bangalore,
+    Hyderabad, Kolkata, Indore, Jaipur, NCR); shaded regions distinguish primary/secondary
+    Quinoa-source areas from primary/secondary/tertiary Super Oats market areas.'
+  - No existing canonical section archetype (framework-diagram-zone, chart-zone, evidence-block)
+    cleanly covers a geographic pin-and-legend map; proposed as candidate:geo-distribution-map
+    — flagging for orchestrator review since this pattern (production/retail footprint
+    mapped onto a country outline) is plausible to recur across other decks.
+- section_id: sec-map-legend
+  section_name: Map color legend
+  section_archetype: candidate:legend-key
+  parent_slide_archetype: implementation
+  relative_position: right-third (lower)
+  section_purpose: Decodes the 5 shaded-region colors used on the distribution map.
+  expected_content_type: 5-item color-swatch + label list
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Legend items: Primary Source of Quinoa, Secondary Source of Quinoa, Primary Super
+    Oats Market, Secondary Super Oats Market, Tertiary Super Oats Market.'
+- section_id: sec-market-tier-scale
+  section_name: Primary/Secondary/Tertiary markets city list
+  section_archetype: evidence-block
+  parent_slide_archetype: implementation
+  relative_position: bottom-right
+  section_purpose: Lists the specific states grouped under each market tier shown
+    on the map.
+  expected_content_type: 3-column list of state names under Primary/Secondary/Tertiary
+    Markets headers
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-source-footnote
+  section_name: Sources & Details footnote
+  section_archetype: source-footnote-strip
+  parent_slide_archetype: implementation
+  relative_position: bottom-strip
+  section_purpose: Cites the data sources backing the pricing and sourcing information
+    above.
+  expected_content_type: small italic text line with underlined source names
+  visual_priority: 5
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Two dashed-bordered vertical panels: left (~35% width) stacks Product
+    & Packaging spec, Competitive Price Index chart, and Porter''s Five Forces table
+    top-to-bottom; right (~65% width, full height) is dominated by a large India map
+    with a supply-chain flow diagram in its upper-right corner and a legend/market-tier
+    list in its lower-right corner. Footnote strip along the bottom edge.'
+  reading_flow: Left column top-to-bottom (product detail -> pricing -> industry forces)
+    read largely independently of the right column, which reads flow-diagram-first
+    (upper right) then down into the map as its geographic elaboration.
+  density: dense
+token_readings:
+  dominant_colors:
+  - 'Deep blue, approx #1B4F9C'
+  - White canvas background
+  - 'Multi-tone green/blue map-region shading (approx #2E7D32 to #90CAF9 range across
+    5 tiers)'
+  - Red and green pin markers on the map
+  fonts: Sans-serif throughout; bold headers for each named region/table; consistent
+    with rest of the deck.
+  spacing_rhythm: Denser, more technical/diagram-heavy than p001-p002; less prose,
+    more tables/maps/flow-nodes packed edge to edge.
+  icon_style: Map pin icons (red/green) as the primary icon type on this page; no
+    other decorative icons observed.
+  chart_treatments: CPI chart uses rounded horizontal pill/bar shapes rather than
+    conventional rectangular bars; the India map functions as a geographic chart with
+    a discrete color-tier legend rather than continuous choropleth shading.
+candidate_block_schemas:
+- 'Geo-distribution map: shaded country/region outline with pin markers for two node
+  types (factories/distribution centers) plus a color-tier legend and a paired state-list
+  table — proposed candidate:geo-distribution-map block.'
+- Node-and-arrow supply-chain flow diagram staged across named phases (raw material
+  -> factory -> redistribution center, Phase 1/2/3).
+- Named-competitor pill/bar price-index chart with the subject brand visually boxed/emphasized
+  among rivals.
+- 'Five-column named-framework rating table (Porter''s Five Forces pattern: force
+  name + qualitative rating), reusable for other frameworks with the same shape.'
+family_hints:
+- First page in this deck to use a full geographic map visualization — a distinct,
+  more 'operational/logistics' visual register than the persona- and claim-card-heavy
+  earlier pages.
+- Shares the blue/white palette and bordered-box convention with the rest of the deck
+  despite the shift toward maps/diagrams.
+quality_flags:
+- dense
+- hybrid-slide
+- pass1-content-mismatch-corrected
+- candidate-section-archetype-proposed
+- watermark-present
+- partially-illegible-text
+- render-artifact-suspected
+- duplicate-of:obs.test8.p004

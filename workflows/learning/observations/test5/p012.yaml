@@ -1,0 +1,52 @@
+observation_id: obs.test5.p012
+source_id: src.test5
+page: 12
+slide_archetype: conclusion
+classification:
+  confidence: 0.96
+  classified_by: haiku-pass1
+  rationale: 'Deck closer with "Thank You" message and Internobang competition branding (Season 12); final position and closing gesture signaling end of main presentation; visually verified: Internobang logo and season branding at top, centered "Thank You" text as executive-takeaway'
+sections:
+  - section_id: sec-hero-brand
+    section_name: Closing brand banner
+    section_archetype: hero-visual
+    parent_slide_archetype: conclusion
+    relative_position: top-band (upper half)
+    section_purpose: Bookends the deck by repeating the competition's event branding seen on the title slide.
+    expected_content_type: Interrobang Season 12 wordmark logo on a pink/maroon gradient geometric background, with the ITC Limited logo in the top-right corner
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-thank-you
+    section_name: Thank-you message
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: bottom-band (lower half)
+    section_purpose: Delivers the deck's final closing gesture to the audience.
+    expected_content_type: Single large centered "Thank You" text on a plain white field
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top half: pink-gradient brand banner with Interrobang logo + ITC logo | bottom half: plain white field with centered "Thank You" text'
+  reading_flow: 'top brand banner first, then centered closing text below'
+  density: sparse
+token_readings:
+  dominant_colors:
+    - '#D5127A to #6E0B3E pink-to-maroon diagonal gradient (top half)'
+    - '#FFFFFF white (bottom half)'
+    - '#6C2C91 purple "Thank You" text'
+    - '#A4C639 green accent within the Interrobang logo'
+  font_family_display: 'bold serif/slab display font for "Thank You" — distinct from the sans-serif used throughout the rest of the deck, matching a more formal closing tone'
+  font_family_body: 'none — no body copy on this slide'
+  weight_contrast: 'high — single bold display phrase against a large empty white field'
+  spacing_rhythm: 'exactly two horizontal bands, generous whitespace below the brand banner'
+  icon_style: 'none beyond the two brand logos already described'
+  chart_treatment: 'none'
+candidate_block_schemas:
+  - 'Full-width brand-banner block reused identically from the title slide''s brand element'
+family_hints:
+  - 'Shares the pink/maroon event-brand gradient with p1, confirming a title/closing bookend sub-family distinct from the white internal-analysis template (pp2-11)'
+  - 'Uses a serif display font for "Thank You" not seen anywhere else in the deck — worth checking against other decks for a shared closing-slide convention'
+quality_flags: []

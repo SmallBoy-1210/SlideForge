@@ -1,0 +1,79 @@
+observation_id: obs.test3.p005
+source_id: src.test3
+page: 5
+slide_archetype: reference-list
+classification:
+  confidence: 0.85
+  classified_by: orchestrator
+  rationale: >
+    Render confirms a single-purpose bibliography slide: bold "Source" title, a plain
+    numbered list of 7 citations (two textbooks, five URLs), and a mostly empty canvas below
+    with only competition-branding dashed motifs and a top-right logo lockup. No recap
+    language, no call-to-action, no thank-you framing (rules out conclusion); density is
+    sparse with full design care applied, not the reduced-care high-density backup look of
+    appendix. No canonical archetype's discriminating signals (per
+    docs/slide-archetype-taxonomy.md) match "a slide whose entire content is a citation
+    list" — this is a distinct, recurring deck-closer pattern in consulting/case decks, so
+    candidate:reference-list remains warranted at high visual confidence.
+  escalation_reason: >
+    Escalated as a candidate:reference-list proposal (ladder rule 2). Resolved 2026-07-15:
+    orchestrator promoted reference-list into the canonical slide and section taxonomies
+    (see docs/slide-archetype-taxonomy.md "Promoted from candidates") and relabeled this
+    record from candidate:reference-list at Sonnet's 0.85 confidence.
+sections:
+  - section_id: sec-title
+    section_name: Source label
+    section_archetype: slide-title
+    parent_slide_archetype: reference-list
+    relative_position: top-band
+    section_purpose: Label the slide as the deck's source/bibliography list
+    expected_content_type: single bold word, "Source"
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-logo-strip
+    section_name: Header logo lockup
+    section_archetype: logo-strip
+    parent_slide_archetype: reference-list
+    relative_position: r1c3
+    section_purpose: Recurring brand/case identification
+    expected_content_type: small dual-logo lockup
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-reference-list
+    section_name: Numbered source list
+    section_archetype: reference-list
+    parent_slide_archetype: reference-list
+    relative_position: left-two-thirds
+    section_purpose: Enumerate the books, papers, and web sources cited across the deck
+    expected_content_type: numbered list of 7 items mixing plain-text book citations and hyperlinked URLs
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - Hyperlinked items are underlined in standard link-blue; count of items will vary by deck
+layout:
+  canvas_aspect: "16:9"
+  zone_map: "top-band: 'Source' title (left), logo lockup (right) | body upper-left ~60% width: numbered reference list | remaining canvas: empty white space with a faint decorative circular watermark (bottom-left) and dashed corner motifs"
+  reading_flow: "Top-down: title, then the numbered list read top-to-bottom"
+  density: sparse
+token_readings:
+  dominant_colors:
+    - "#000000 black body text"
+    - "#0563C1 hyperlink blue for URL items"
+    - "#D0202B red dashed corner motif"
+    - "faint pink/tan concentric-circle watermark bottom-left"
+    - "#FFFFFF dominant white background"
+  font_tendencies: Sans-serif; bold black title, regular-weight numbered-list body text
+  spacing_rhythm: Generous line spacing between list items; large deliberate negative space fills the lower two-thirds of the canvas
+  icon_style: No custom icon system; only the recurring decorative dashed-stripe motif
+  chart_treatments: none
+candidate_block_schemas:
+  - "Numbered citation/link list item: number + citation text or hyperlinked URL, single-level list"
+family_hints:
+  - "Deliberately sparse, full-design-care composition distinguishes this deck-closer from the dense, reduced-care appendix slide — supports keeping reference-list distinct from appendix"
+  - "Same corner dashed-motif + top-right logo lockup running header as all other slides in this deck"
+quality_flags: []

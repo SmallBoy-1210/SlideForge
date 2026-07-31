@@ -1,0 +1,171 @@
+observation_id: obs.strategy-kotak.p003
+source_id: src.strategy-kotak
+page: 3
+slide_archetype: diagnosis
+classification:
+  confidence: 0.75
+  classified_by: sonnet-pass2
+  secondary_archetype: research-methodology
+  rationale: 'Verified against render. Mirrors p002''s structure exactly but for the
+    agent side: claim line ''Agent Insights indicate Lack of domain knowledge, difficulty
+    in secondary lead-generation driving high attrition and low productivity among
+    agents'', same methodology rail, agent quote cards, a bottleneck multiplication-chain
+    diagram, and a bottom row of 7 numbered bottleneck factors. Primary purpose is
+    diagnosing agent-side root causes; methodology is secondary. Held at pass-1''s
+    0.75. Corrects pass-1 coarse_sections, which mislabeled the bottom row as comparison-criterion-row
+    — there are no options being compared against criteria, only a single parallel
+    list of bottleneck factors (slide/section archetype conflation, corrected here).'
+sections:
+- section_id: sec-deck-title
+  section_name: Persistent deck header
+  section_archetype: slide-title
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: Repeats the deck-wide theme header.
+  expected_content_type: headline text, ~10 words
+  visual_priority: 3
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - Identical text to p002's deck header.
+- section_id: sec-key-message
+  section_name: Agent-diagnosis claim line
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: 'top-band (qualifier: beneath deck title)'
+  section_purpose: States the specific agent-side finding this slide argues.
+  expected_content_type: one claim sentence with inline red-bold emphasis
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - Same inline red-bold-emphasis convention as p002.
+- section_id: sec-methodology-rail
+  section_name: Primary research methodology cards
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: left-third
+  section_purpose: Same evidentiary basis cards as p002 (Survey 50+, Callbacks 10,
+    Interviews 4), reused verbatim.
+  expected_content_type: icon + bold count + short caption, x3
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  linked_block_schema_ids:
+  - blk.stat-ring-badge.001
+  section_specific_rules:
+  - Identical to sec-methodology-rail on p002 — confirms this is a reused template
+    component across the two diagnosis pages.
+- section_id: sec-agent-charts
+  section_name: Agent awareness/churn chart cluster
+  section_archetype: chart-zone
+  parent_slide_archetype: diagnosis
+  relative_position: left-third (lower)
+  section_purpose: 'Quantifies agent-side funnel: awareness 85% down to 28% currently-own,
+    plus 1-year/3-year retention rate bars.'
+  expected_content_type: declining vertical bar chart + churn-rate bar chart
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-quote-cards
+  section_name: Voice-of-agent insight cards
+  section_archetype: insight-card
+  parent_slide_archetype: diagnosis
+  relative_position: top-right
+  section_purpose: Grounds the diagnosis in first-person agent quotes.
+  expected_content_type: circular photo + italic quote + name attribution, x3
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules: []
+- section_id: sec-bottleneck-chain
+  section_name: Attrition driver multiplication chain
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: center (cols 3-5)
+  section_purpose: Argues that Product Complexity x Lead Generation x Regulatory Changes
+    compound into high attrition and low motivation.
+  expected_content_type: 3 labeled boxes joined by multiplication operators, feeding
+    two outcome banners
+  visual_priority: 2
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules:
+  - Not a genuine issue-tree (no root-and-branch decomposition) — a linear multiplicative-cause
+    chain instead; do not link blk.issue-tree.001.
+- section_id: sec-trends-list
+  section_name: Emerging digital-native trends
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: right-third (upper)
+  section_purpose: Forward-looking evidence for agent-productivity technology (Reg-Tech,
+    AI underwriting, data-driven decisions).
+  expected_content_type: bulleted list, 3 items, bold lead phrases
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: repeated-variable
+  section_specific_rules: []
+- section_id: sec-help-callout
+  section_name: '''Agents need help after 1st year'' callout'
+  section_archetype: executive-takeaway
+  parent_slide_archetype: diagnosis
+  relative_position: right-third (lower)
+  section_purpose: Condenses the diagnosis into a single forward-pointing takeaway
+    sentence.
+  expected_content_type: italic sentence with bold key phrases
+  visual_priority: 3
+  required_or_optional: optional
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-bottlenecks-row
+  section_name: 7-factor digital-strategy bottleneck row
+  section_archetype: evidence-block
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-strip
+  section_purpose: Enumerates the 7 named bottlenecks blocking digital-strategy success
+    (complex product, principal-agent conflict, low awareness, agent dependency, channel
+    conflict, policy changes, lead generation).
+  expected_content_type: numbered circle badge + icon + short caption, x7
+  visual_priority: 2
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  linked_block_schema_ids:
+  - blk.icon-label-list.001
+  section_specific_rules:
+  - Numbered badges (1-7) match the icon-label-list 'numbered/badge variant for step
+    sequences' visual rule even though these are parallel factors, not sequential
+    steps — numbering here signals count/reference, not order.
+  section_archetype_original: icon-label-list
+layout:
+  canvas_aspect: 16:9 widescreen
+  zone_map: 'top-band: deck title + claim line | left-third: methodology cards over
+    awareness/churn charts | center: quote cards over bottleneck chain | right-third:
+    trends list + help callout | bottom-strip: 7-factor bottleneck row'
+  reading_flow: top claim -> left evidence base -> center agent voice/attrition logic
+    -> right trends/takeaway -> bottom bottleneck enumeration
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - '#1B3A6B (navy)'
+  - '#C21F26 (red — emphasis text, churn bars)'
+  - '#FFFFFF'
+  - '#D9D9D9 (light gray panel fill)'
+  fonts: identical system to p002 — bold navy headers, inline red-bold emphasis in
+    body text
+  spacing_rhythm: tight, overlapping text boxes in several zones
+  icon_style: flat monochrome navy/gray glyphs plus numbered circle badges for the
+    bottleneck row
+  chart_treatments: declining vertical bar chart, churn-rate bar chart, boxed multiplication
+    chain
+candidate_block_schemas:
+- Numbered 7-item bottleneck row reusing the icon-label-list grammar with circled
+  numerals — same device as p007's 'Relevant DigiLife Teams' legend.
+family_hints:
+- Same dense infographic-poster family as p002 — confirms this is a template pair,
+  not two independent designs.
+quality_flags:
+- very-dense
+- sections-uncertain
+- source-text-overlap
+- pass1-content-mismatch-corrected

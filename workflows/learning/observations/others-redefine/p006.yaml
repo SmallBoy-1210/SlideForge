@@ -1,0 +1,116 @@
+observation_id: obs.others-redefine.p006
+source_id: src.others-redefine
+page: 6
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Verified against render (2026-07-26, sonnet-pass2 re-check, no disagreement). Key-message banner recommends leveraging predictive analytics for emission reduction; left panel evidences the prediction with a chart and an explicit ''AI Recommendations for Reduction'' action box, right panel identifies hotspots via a heatmap with pointer callouts. Confidence held at 0.80: the slide is evidence-heavy (chart + heatmap) relative to a purely prescriptive slide, but the named recommendation box keeps it clearly in this archetype rather than diagnosis.'
+sections:
+  - section_id: sec-nav
+    section_name: 'Section progress strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Show deck position'
+    expected_content_type: 'row of 9 chevron tabs'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Identical strip to p002-p005.']
+  - section_id: sec-key-message
+    section_name: 'Full-slide takeaway banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band (below nav)'
+    section_purpose: 'State the recommendation to use predictive analytics for emission reduction'
+    expected_content_type: 'one-line claim sentence with a colored key-phrase highlight'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Here the red highlight covers the sentence''s opening phrase (''Leveraging Predictive Analytics'') rather than a mid-sentence phrase as on other slides -- minor variation on the deck-wide title pattern.']
+  - section_id: sec-emission-chart
+    section_name: 'ESG performance and emissions prediction chart'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'left-half (upper)'
+    section_purpose: 'Evidence the emissions trajectory and predicted reduction that justifies the recommendation'
+    expected_content_type: 'combo bar + line chart with legend, x-axis years, y-axis GHG emissions'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['Stacked-look grouped bars (Scope 1 blue, Scope 2 orange) for 23/24/30/50, overlaid with 2 line series (Total Scope 1&2 Emissions, Predicted Emissions) and a boxed legend, upper-right of the plot area.']
+  - section_id: sec-emission-rationale
+    section_name: 'Predictive analytics explanation'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'left-half (middle)'
+    section_purpose: 'Explain how AI/ML models generate the predictions shown in the chart above'
+    expected_content_type: 'paragraph text'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-ai-recommendations
+    section_name: 'AI recommendations for reduction'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'left-half (lower)'
+    section_purpose: 'State the concrete actions the system recommends to reduce emissions'
+    expected_content_type: 'bold heading + row of icon-labelled action items'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 3 action items (Process optimization, Improving energy efficiency, Renewable energy sources) each a small icon beside a bold label, flanked by 2 decorative ''AI'' atom-motif icons around the heading.']
+  - section_id: sec-actionable-insights-text
+    section_name: 'Actionable insights explanation'
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-half (upper)'
+    section_purpose: 'Explain how the system identifies high-emission hotspots across the value chain'
+    expected_content_type: 'bold sub-heading + 2 short paragraphs'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-hotspot-heatmap
+    section_name: 'Emission hotspot heatmap'
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-half (lower)'
+    section_purpose: 'Show which value-chain stages and years have the highest emission levels'
+    expected_content_type: 'color-graded heatmap grid, rows = value-chain stages, columns = years, with a color-scale legend'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: ['pass1-content-mismatch-corrected: pass-1''s coarse label called this zone ''evidence-block''; the render clearly shows a color-graded heatmap grid with a numeric color-scale legend on the right edge, which is a chart-zone (heatmap chart type), not a text/table evidence block.', '6 rows (Raw Materials, Manufacturing, Logistics, Suppliers, Assembly, Distribution, End-Use) x 4 year columns (23/24/30/50), numeric cell values with red-to-blue color scale.']
+  - section_id: sec-hotspot-annotations
+    section_name: 'Hotspot callouts'
+    section_archetype: annotation-layer
+    parent_slide_archetype: recommendation
+    relative_position: 'right-half (overlaid on heatmap, left edge)'
+    section_purpose: 'Point out specific recommended interventions tied to specific heatmap rows'
+    expected_content_type: 'thought-bubble callout shapes with connector lines to specific heatmap rows'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules: ['Fixed 3 cloud/thought-bubble callouts (Production Optimization, Use of EV, Switch to energy-efficient machinery), each with a small connector line pointing at a highlighted (red-outlined) heatmap row -- Manufacturing and Assembly rows are outlined in red as the flagged hotspots.']
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'nav strip; key-message banner; two-column body split ~50/50 -- left column stacks a chart, rationale paragraph, and recommendation panel top-to-bottom; right column stacks rationale text over an annotated heatmap'
+  reading_flow: 'nav -> banner -> left column top-to-bottom (evidence -> explanation -> recommended actions) -> right column top-to-bottom (explanation -> annotated hotspot heatmap)'
+  density: dense
+token_readings:
+  dominant_colors: ['#FFFFFF (background)', '#1B4B66 (nav strip)', '#E2231A (red key-phrase highlight)', '#2E5AAC (chart Scope 1 blue bars)', '#F0A93E (chart Scope 2 orange bars)', '#1B6FA8 (thought-bubble cloud fill)']
+  fonts: 'sans-serif; consistent black bold sub-headings, regular body paragraphs, axis-label-scale font on the chart/heatmap noticeably smaller than body text'
+  spacing_rhythm: 'moderate; a vertical rule-line divides the left and right halves; chart and heatmap both include their own internal axis/legend spacing'
+  icon_style: 'small flat icons for AI-recommendation items (gear-network, lightning-leaf, wind-turbine) plus an atom-motif ''AI'' icon pair; thought-bubble callout shapes for the annotation layer'
+  chart_treatment: 'two distinct chart types on one slide: a combo bar+line time series (left) and a color-graded heatmap grid with color-scale legend (right) -- notably, no chart type on this deck so far has used pie charts'
+candidate_block_schemas:
+  - 'combo bar+line emissions-vs-prediction chart with boxed legend'
+  - 'heatmap grid with color-scale legend and thought-bubble annotation callouts pointing at specific rows'
+  - 'boxed ''AI Recommendations'' action row, icon + label, flanked by decorative AI-motif icons'
+family_hints:
+  - 'black-header-bar panel labelling continues from earlier slides'
+  - 'thought-bubble annotation shape is a distinctive candidate block not seen elsewhere in either deck sampled so far'
+quality_flags: ['pass1-content-mismatch-corrected']

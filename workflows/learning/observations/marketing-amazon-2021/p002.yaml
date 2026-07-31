@@ -1,0 +1,143 @@
+observation_id: 'obs.marketing-amazon-2021.p002'
+source_id: 'src.marketing-amazon-2021'
+page: 2
+slide_archetype: 'diagnosis'
+classification:
+  confidence: 0.75
+  classified_by: 'haiku-pass1'
+  secondary_archetype: 'research-methodology'
+  rationale: 'Hybrid slide presenting research findings (Google Trends data, customer awareness facts, air quality impact data) to diagnose the problem, stacked above a second content block stating campaign objectives. Secondary archetype acknowledges explicit methodological signals (respondent counts, rating-distribution and demographic-split charts). CORRECTED against render: the top title band does not read as one continuous phrase ''CUSTOMER RESEARCH AND AWARENESS'' -- it shows two separate header strings visually colliding at the same position (''CUSTOMER RESEARCH AND'' in bold dark grey overlapping a fainter, larger-tracked ''OBJECTIVE''), matching a rotated two-tier left rail label (''CUSTOMER NEED AND RESEARCH'' in a purple-to-teal gradient band over ''OBJECTIVE'' in a navy band) that marks the slide as two stacked sub-sections sharing one canvas. This looks like a source-authoring artifact (two title placeholders left overlapping) rather than an intentional combined heading, and a second overlap recurs mid-slide where ''27% (25/92) of respondents are aware...'' collides with ''85% people believe... Almost NO...''.'
+sections:
+  - section_id: 'sec-zone-rail-labels'
+    section_name: 'Rotated two-tier left rail label'
+    section_archetype: 'candidate:zone-label-rail'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'left-edge-band'
+    section_purpose: 'Marks which of the slide''s two stacked sub-sections a given horizontal band belongs to (upper = customer need/research, lower = objective) -- functions like an in-slide kicker rather than a whole-deck navigation strip.'
+    expected_content_type: 'two stacked rotated (90-degree) text bars: ''CUSTOMER NEED AND RESEARCH'' on a purple-to-teal gradient fill, ''OBJECTIVE'' on a solid navy fill'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'No existing section archetype in the taxonomy cleanly covers a rotated in-slide zone-label rail; proposed as candidate:zone-label-rail for orchestrator review.'
+      - 'Colors match the gradient/solid fills seen nowhere else sampled in this batch, suggesting a slide-specific or section-specific token rather than a deck-wide one.'
+
+  - section_id: 'sec-title-band'
+    section_name: 'Overlapping dual section header'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'top-band'
+    section_purpose: 'Names the content of each stacked sub-section (research/awareness above, objective below), though both strings currently render at the same top position.'
+    expected_content_type: 'two overlapping short header phrases on a pale-grey full-width band'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Two title strings collide at the same coordinates instead of one sitting at the top and one nearer the objective sub-section -- treat as a rendering/authoring defect, not a deliberate double-heading design.'
+
+  - section_id: 'sec-research-evidence'
+    section_name: 'Google Trends map, WHO stat, and news-clipping evidence'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'upper-band'
+    section_purpose: 'Establishes the situational case for indoor-air-quality concern using third-party data and press coverage.'
+    expected_content_type: 'India sub-region interest map + ranked bar list (Google Trends), boxed WHO statistic paragraph, small collage of news-headline screenshots'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'News-headline screenshots substitute for formal citations -- an evidence-by-collage pattern rather than sourced footnotes.'
+
+  - section_id: 'sec-survey-charts'
+    section_name: 'Primary-research donut and bar chart cluster'
+    section_archetype: 'stat-cluster'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'center-band'
+    section_purpose: 'Quantifies respondent awareness and concern levels from the team''s own survey.'
+    expected_content_type: '2 donut charts (age-band split, particle-of-concern split), 2 bar charts (rating 1-10 distribution, mean responses by particle type), 2 large percentage callouts'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The ''27% (25/92) of respondents...'' and ''85% people believe... Almost NO...'' callouts visually overlap one another -- both are legible in fragments only; flagged as an overlapping-text artifact rather than a legitimate combined statistic.'
+
+  - section_id: 'sec-objective-text'
+    section_name: 'Campaign objective statement'
+    section_archetype: 'supporting-rationale'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-left'
+    section_purpose: 'States why the campaign will lean on the existing brand name and defines the primary and secondary objectives.'
+    expected_content_type: 'paragraph + ''PRIMARY OBJECTIVE'' / ''SECONDARY OBJECTIVE'' labeled statements'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'The ''PRIMARY''/''SECONDARY OBJECTIVE'' labels overlap their own descriptor text in the same manner as the title band and stat cluster -- a recurring authoring defect on this slide specifically.'
+
+  - section_id: 'sec-trend-chart'
+    section_name: 'Small embedded Google Trends line chart'
+    section_archetype: 'chart-zone'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-left'
+    section_purpose: 'Shows seasonal search-interest spikes for ''air purifier'' supporting the campaign timing rationale.'
+    expected_content_type: 'small multi-year line-chart screenshot with an annotated peak (''Nov 5-11, 2017 Air purifier 98'')'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Chart is screenshot-style (not native to the deck''s chart styling), consistent with the evidence-by-collage pattern above.'
+
+  - section_id: 'sec-right-place-time-message'
+    section_name: 'Right Place / Right Time / Right Message cards'
+    section_archetype: 'insight-card'
+    parent_slide_archetype: 'diagnosis'
+    relative_position: 'bottom-right'
+    section_purpose: 'Translates the research findings into three tactical takeaways that justify targeting choices.'
+    expected_content_type: '3 teal-gradient rounded rectangle cards, each with a bold heading and 2-3 lines of supporting text'
+    visual_priority: 2
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Cards are solid teal-gradient fills rather than the dashed-outline card style used elsewhere in the deck (e.g. p003).'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Two stacked content halves sharing one canvas: upper ~65% is the ''customer research and awareness'' half (rotated purple/teal rail label far-left; Google Trends map+bar top-left; WHO/impact stat callouts and news-clipping collage top-right; two donut charts plus two bar charts across the middle band with overlapping stat callouts). Lower ~35% is the ''objective'' half (navy rail label far-left; objective paragraph plus primary/secondary objective statements and a small Google Trends line chart bottom-left; three teal-gradient cards bottom-right). The top title band shows two overlapping header strings instead of a single clean heading.'
+  reading_flow: 'top band (garbled dual header) -> left research callouts -> center/right donut-and-bar chart cluster -> down to the bottom objective text -> right-hand tactical cards'
+  density: 'very-dense'
+
+token_readings:
+  dominant_colors:
+    - hex: '#6B4FA0'
+      name: 'purple (upper rail label gradient start)'
+    - hex: '#2FA6A6'
+      name: 'teal (upper rail label gradient end, and tactical-card fills)'
+    - hex: '#1F3A5F'
+      name: 'navy (lower rail label, PRIMARY/SECONDARY labels)'
+    - hex: '#DCEAF7'
+      name: 'pale-blue evidence-box background'
+    - hex: '#E8743B'
+      name: 'orange donut-slice / headline accent'
+    - hex: '#FCE9B0'
+      name: 'yellow highlight callout box'
+  font_tendencies: 'Sans-serif throughout; bold underlined sub-headers (''AWARENESS'', ''IMPACT OF BAD AIR AT HOME''); large bold black numerals for percentage callouts; mixed, inconsistent sizing overall producing a cramped hierarchy relative to other slides in the deck.'
+  spacing_rhythm: 'Extremely tight, near-zero margins between adjacent boxes; several text boxes visually collide rather than align to a shared grid -- the deck''s usual grid discipline breaks down specifically on this slide.'
+  icon_style: 'None; relies on screenshot clippings (news headlines, Google Trends UI) as evidence texture rather than iconography.'
+  chart_treatments: 'Two donut/pie charts (age-band and particle-type splits) with slice-percent labels placed outside the ring; two bar charts (ratings distribution 1-10, mean responses by particle type); one small embedded Google Trends line-chart screenshot.'
+
+candidate_block_schemas:
+  - 'Rotated vertical two-tier rail label distinguishing stacked sub-sections within one slide (candidate:zone-label-rail).'
+  - 'Donut chart with outside slice-percent callouts, used for demographic/response splits.'
+  - 'Screenshot-collage evidence strip (news-headline clippings) used as a citation substitute.'
+
+family_hints:
+  - 'Only slide in the reviewed batch where text boxes visibly overlap/collide -- suggests this slide was assembled from two separate source slides without cleanup, unlike the clean grid discipline on pp001, p004, p005, p006.'
+  - 'Teal-gradient rounded-rectangle insight-card style (Right Place/Right Time/Right Message) does not reappear elsewhere in this batch -- possibly a family marker for tactical-summary callouts specific to this slide.'
+  - 'Yellow dashed/filled highlight-box treatment recurs on p006 (Challenges, Campaign Success Realization), suggesting a shared deck-wide ''sidebar note'' token.'
+
+quality_flags:
+  - 'dense-layout'
+  - 'overlapping-text-artifact'
+  - 'sections-uncertain'
+  - 'pass1-content-mismatch-corrected'
+  - 'escalate-candidate-section-archetype: candidate:zone-label-rail proposed, needs orchestrator review'

@@ -1,0 +1,174 @@
+observation_id: obs.strategy-vodafone-2020.p003
+source_id: src.strategy-vodafone-2020
+page: 3
+slide_archetype: recommendation
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.85
+  rationale: 'Delivering Benefits: states what should be done (deliver €100Mn in 5
+    years from VOIS services). Shows problem statement, proposed solution, benefits
+    breakdown (hard/soft), and implementation roadmap with KPI tracking and financial
+    trajectory. Clear recommendation with rationale and expected impact.'
+sections:
+  - section_id: sec-title
+    section_name: Slide topic label
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: top-band
+    section_purpose: Name the slide''s topic before the recommendation banner states the actual claim.
+    expected_content_type: topic-label headline text
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'pass1-content-mismatch-corrected: coarse pass-1 tagged this key-message-banner; "Delivering Benefits" is a topic label with no claim, so slide-title. The genuine key-message/claim sentence lives lower on the slide in the Proposed Solution banner (sec-proposed-solution-banner).'
+  - section_id: sec-logo
+    section_name: VOIS wordmark
+    section_archetype: logo-strip
+    parent_slide_archetype: recommendation
+    relative_position: top-right
+    section_purpose: Persistent sponsor-brand identification.
+    expected_content_type: small wordmark on solid-fill tab
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-market-table
+    section_name: Market financial summary
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'top (left, within Problem Statement band)'
+    section_purpose: Ground the €100Mn target in Vodafone''s current market-level financials.
+    expected_content_type: 6-row x 4-column financial table (Market / Segment Revenue / Adjusted EBITDA / % Margin) with a total row
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-problem-questions
+    section_name: Problem statement parameters
+    section_archetype: evidence-block
+    parent_slide_archetype: recommendation
+    relative_position: 'top (right, within Problem Statement band)'
+    section_purpose: Restate the case''s given constraints before proposing a solution.
+    expected_content_type: 4 tiled statements (target value, duration, planning cadence question, service-split question) under a dark-red chip header
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.section-header-chip.001
+    section_specific_rules:
+      - 'Tiled 2x2 arrangement of 4 restated case-brief facts, not an axis-based positioning grid — no axis lines or pole labels, so not linked to blk.two-by-two-matrix.001 despite the 2x2 tiling.'
+  - section_id: sec-proposed-solution-banner
+    section_name: Proposed solution statement
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'top (full-width band, below Problem Statement)'
+    section_purpose: State the actual recommended approach as a complete claim sentence.
+    expected_content_type: 'chip label ("Proposed Solution") + arrow + full-sentence recommendation ("Define _VOIS level Compelling Business Needs and trickle down through OGSM")'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'This banner, not the slide-title, is where the genuine so-what claim lives — a complete directive sentence, matching key-message-banner''s signal but boxed as the slide''s recommendation-panel.'
+  - section_id: sec-benefits-tree
+    section_name: Benefits breakdown hierarchy
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left (upper)'
+    section_purpose: Decompose the €100Mn benefit target into hard/soft categories and their source service lines.
+    expected_content_type: root box ("Benefits") branching to 2 category boxes, each linked by dashed cross-lines to 3 shared service-line boxes, plus 2 definition captions below
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Considered blk.issue-tree.001: the root-to-2-branches level is a clean match, but the second level uses dashed cross-links from both branches into the same 3 boxes (many-to-many, not unique parent-child) — not a clean tree past level 1, so left unlinked rather than forced.'
+  - section_id: sec-benefits-split-chart
+    section_name: Hard vs soft benefit split by service line
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left (lower)'
+    section_purpose: Show how the hard/soft benefit split varies by service line.
+    expected_content_type: horizontal 100%-stacked bar chart, 8 service-line rows, 2-color legend
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-compelling-business-need
+    section_name: Compelling business need metrics
+    section_archetype: stat-cluster
+    parent_slide_archetype: recommendation
+    relative_position: 'center-column (upper, within Implementation)'
+    section_purpose: Frame the implementation mandate as four memorable numeric targets.
+    expected_content_type: 4 bold numerals in colored circular badges (1/5/0/95) each with a short caption
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids:
+      - blk.stat-ring-badge.001
+    section_specific_rules:
+      - 'Clean match to blk.stat-ring-badge.001''s ring/circle-badge anatomy, deployed here as a themed 4-badge cluster ("1 Voice / 5 Markets / 0 Loss / 95 Service") rather than a plain KPI row.'
+  - section_id: sec-ogsm-box
+    section_name: OGSM framework note
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'center-column (middle, within Implementation)'
+    section_purpose: Explain the cascade mechanism (Objectives, Goals, Strategies, Measures) that operationalizes the business need.
+    expected_content_type: framework acronym heading + 3-bullet explanation
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-benefit-target-chart
+    section_name: Benefit target split across service lines
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'center-column (lower, within Implementation)'
+    section_purpose: Allocate the illustrative €20Mn benefit target across service lines.
+    expected_content_type: horizontal bar chart, 8 service-line rows with € Mn value labels
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-potential-impact-chart
+    section_name: Five-year benefit trajectory
+    section_archetype: chart-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'right-column (upper, within Potential impact)'
+    section_purpose: Project the cumulative benefit delivery from 2021-2025 and its growth rate.
+    expected_content_type: 5-year stacked bar chart (soft/hard savings) with a "26% CAGR" arrow annotation
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'The CAGR arrow is an annotation-layer overlay on this chart-zone rather than a separate section.'
+  - section_id: sec-impact-commentary
+    section_name: Impact commentary notes
+    section_archetype: supporting-rationale
+    parent_slide_archetype: recommendation
+    relative_position: 'right-column (lower, within Potential impact)'
+    section_purpose: Add context (recharge rate, benchmark comparison) and caveats to the trajectory chart.
+    expected_content_type: italic contextual line + 2 bullet points
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top band: title left, VOIS wordmark tab right. Full-width Problem Statement band (financial table left, 4 tiled constraint boxes right). Full-width Proposed Solution banner. Bottom area in 3 macro-columns divided by thin vertical rules: left (benefits hierarchy over a hard/soft split bar chart), center (Implementation: stat-ring cluster, OGSM box, benefit-target bar chart), right (Potential impact: 5-year trajectory chart with CAGR annotation, plus commentary notes).'
+  reading_flow: 'Title, Problem Statement band, Proposed Solution banner (the actual claim), then left-to-right across the three bottom columns (benefits breakdown -> implementation mechanics -> projected impact).'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - { hex: '#7A0C0C', name: 'deep maroon chip/banner headers (VOIS brand red, deck-consistent)' }
+    - { hex: '#8C97A8', name: 'grey-blue "Proposed Solution" claim banner — distinct from the maroon headers, marking it as the key statement'}
+    - { hex: '#C0392B', name: 'dark orange/red — "Hard Benefits" bar-chart fill and stat-badge circles' }
+    - { hex: '#F0B27A', name: 'light peach — "Soft Benefits" bar-chart fill' }
+    - { hex: '#F7D9D9', name: 'pale pink box fills (deck-consistent)' }
+  fonts:
+    heading: 'sans-serif bold, white-on-maroon for section chips; larger bold black for the Proposed Solution claim sentence'
+    body: 'sans-serif regular; italic for definitional/contextual notes'
+  spacing_rhythm: 'very tight; thin vertical rules divide the 3 bottom macro-columns; consistent chip-header height across all sub-zones'
+  icon_style: 'no illustrative icons on this slide — purely charts, tables, and diagrams'
+  chart_treatments: 'two horizontal bar charts (one 100%-stacked, one absolute-value) and one vertical stacked-bar 5-year trajectory chart with a hand-drawn-style CAGR arrow annotation'
+candidate_block_schemas:
+  - 'Grey-blue "claim banner" distinguishing the actual recommendation sentence from maroon topic-chip headers elsewhere on the same slide — a deliberate color-coding convention (claim vs. label) worth tracking as a family trait.'
+  - 'Root-to-2-branches-then-dashed-cross-link hierarchy (Benefits diagram) is adjacent to, but not a clean instance of, blk.issue-tree.001 — flagging as a near-miss rather than linking.'
+family_hints:
+  - 'VOIS maroon/pink palette continues from p002, now paired with an orange/peach chart-color pair for hard vs. soft benefits'
+  - 'Distinct color used specifically to mark the slide''s one claim-bearing banner apart from its many label-only chip headers'
+quality_flags:
+  - pass1-content-mismatch-corrected

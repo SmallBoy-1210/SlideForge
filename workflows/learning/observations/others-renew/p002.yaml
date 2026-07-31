@@ -1,0 +1,169 @@
+observation_id: obs.others-renew.p002
+source_id: src.others-renew
+page: 2
+slide_archetype: market-sizing
+classification:
+  confidence: 0.78
+  classified_by: sonnet-pass2
+  rationale: 'Verified against render p002.png (nav active: Diversification). Left third frames the growth-avenue choice via an Ansoff Products x Markets 2x2 (Diversification selected, dashed-highlighted) plus two named diversification options (EV Batteries, EV Charging Infrastructure); the remaining two-thirds is pure market-sizing evidence for those two markets — Target Customers segmentation and an Industry Outlook panel (CAGR%, market-size $, growth chart, major-player logos) for each. Market-sizing signals (oversized CAGR/currency numerals, top-down quantification, source-footnote-strip) dominate the slide''s area and purpose, so kept as primary over a strategic-framing read; the Ansoff selection is recorded as evidence within its own section rather than as a secondary archetype.'
+coarse_sections:
+  - 'top: deck-navigation-tab'
+  - 'top-center: key-message-banner'
+  - 'center-left: framework-diagram-zone'
+  - 'center-center: stat-cluster'
+  - 'center-right: chart-zone'
+  - 'right: logo-strip'
+sections:
+  - section_id: sec-nav-tab
+    section_name: 'Deck navigation strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: market-sizing
+    relative_position: top-band
+    section_purpose: 'Shows deck progress with "Diversification" as the active stage among 7.'
+    expected_content_type: '7 chevron segment labels + active-segment highlight + brand wordmark'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    linked_block_schema_ids: [blk.chevron-nav-strip.001, blk.dual-logo-header.001]
+    section_specific_rules:
+      - 'Active segment shown in darkest green fill; earlier/later segments in light sage tint'
+      - 'ReNew wordmark anchored at the far right of the strip, functioning as a persistent brand mark on every content slide'
+  - section_id: sec-diversification-options
+    section_name: 'Diversification options'
+    section_archetype: option-column
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third (upper)'
+    section_purpose: 'Names the two candidate diversification avenues being evaluated before the market-sizing evidence.'
+    expected_content_type: '2 short-titled option boxes'
+    visual_priority: 3
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-ansoff-matrix
+    section_name: 'Ansoff growth matrix'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'left-third (lower)'
+    section_purpose: 'Positions "Diversification" as the selected growth strategy within the Products x Markets grid, ruling out the other three quadrants.'
+    expected_content_type: '2x2 quadrant grid with one quadrant highlighted + axis labels'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    linked_block_schema_ids: [blk.two-by-two-matrix.001]
+    section_specific_rules:
+      - 'Conceptual (label-per-quadrant) variant, not plotted'
+      - 'Selected quadrant marked with a dashed green outline rather than a color fill — a different selection convention from the fill/text-based recommendation callouts used on the 2x2 in p004'
+      - 'Axis arrow bars (New Markets/Existing Markets, dark-to-light gradient) reuse the deck''s recurring gradient-arrow motif'
+  - section_id: sec-target-customers-batteries
+    section_name: 'Target customers — EV batteries market'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: 'center (upper)'
+    section_purpose: 'Enumerates buyer segments for the EV Battery market to support the sizing claim.'
+    expected_content_type: '4 parallel segment cards, each a segment name plus a two-tier sub-buyer description'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-target-customers-charging
+    section_name: 'Target customers — charging infrastructure market'
+    section_archetype: evidence-block
+    parent_slide_archetype: market-sizing
+    relative_position: 'center (lower)'
+    section_purpose: 'Enumerates buyer segments for the EV Charging Infrastructure market to support the sizing claim.'
+    expected_content_type: '4 parallel segment cards, each a segment name plus a two-tier sub-buyer description'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-stat-outlook-batteries
+    section_name: 'Industry outlook stats — EV batteries'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'center-right (upper)'
+    section_purpose: 'Quantifies the EV battery market opportunity.'
+    expected_content_type: '2 oversized stat tiles (CAGR %, market size $)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-chart-outlook-batteries
+    section_name: 'Industry outlook chart — EV batteries'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'center-right (upper)'
+    section_purpose: 'Shows projected commercial EV battery demand growth, 2022-2030.'
+    expected_content_type: 'vertical bar chart, 3 bars'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-logos-outlook-batteries
+    section_name: 'Major players — EV batteries'
+    section_archetype: logo-strip
+    parent_slide_archetype: market-sizing
+    relative_position: 'right (upper)'
+    section_purpose: 'Names the major incumbent players in the EV battery market.'
+    expected_content_type: '4-5 company logos'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-stat-outlook-charging
+    section_name: 'Industry outlook stats — charging infrastructure'
+    section_archetype: stat-cluster
+    parent_slide_archetype: market-sizing
+    relative_position: 'center-right (lower)'
+    section_purpose: 'Quantifies the EV charging infrastructure market opportunity.'
+    expected_content_type: '2 oversized stat tiles (CAGR %, market size $)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+  - section_id: sec-chart-outlook-charging
+    section_name: 'Industry outlook chart — charging infrastructure'
+    section_archetype: chart-zone
+    parent_slide_archetype: market-sizing
+    relative_position: 'center-right (lower)'
+    section_purpose: 'Shows public EV charging stations by leading Indian state.'
+    expected_content_type: 'horizontal bar chart, ~10 bars'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-logos-outlook-charging
+    section_name: 'Major players — charging infrastructure'
+    section_archetype: logo-strip
+    parent_slide_archetype: market-sizing
+    relative_position: 'right (lower)'
+    section_purpose: 'Names major charging-infrastructure players.'
+    expected_content_type: '4-5 company logos'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+  - section_id: sec-source-footnote
+    section_name: 'Source footnote'
+    section_archetype: source-footnote-strip
+    parent_slide_archetype: market-sizing
+    relative_position: bottom-strip
+    section_purpose: 'Cites the external market-data sources.'
+    expected_content_type: 'tiny URL text, 2 citations'
+    visual_priority: 5
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band (nav strip); left-third split into upper (diversification option boxes) and lower (Ansoff 2x2 matrix); center column split into two stacked Target Customers panels (EV Batteries upper / Charging Infra lower); right column split into two stacked Industry Outlook panels, each with stat tiles + chart + logo row; bottom-strip (source footnote, page chrome)'
+  reading_flow: 'top nav first, then left-to-right across the three vertical zones, top-to-bottom within each (batteries market above, charging market below)'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - 'dark green header chip, approx #1D6E3F'
+    - 'mid sage card fill, approx #DCEBD3 / #C3DDBB'
+    - 'white background'
+    - 'black / dark-green text'
+    - 'olive-green chart bars'
+  typography: 'bold sans headers on dark-green chip bars; regular sans body; numerals bold and oversized in stat tiles'
+  spacing_rhythm: 'dashed-border rectangles group each of the three major zones — a corpus-wide chunking convention in this deck'
+  icon_style: 'none on this page (pure text/data)'
+  chart_treatment: 'simple native vertical/horizontal bar charts, single muted-green hue, thin axis lines, small labels, minimal gridlines'
+candidate_block_schemas:
+  - 'rectangular bold stat tile on pale-green fill (not a ring/circle) — CAGR%/market-size$ pairs stacked vertically'
+  - '4-column segment card grid with two-tier text (segment name row + sub-detail row) separated by thin vertical dividers, no borders or icons'
+family_hints:
+  - 'dashed-border rectangles used deck-wide to group each major content zone'
+  - 'dark-green solid header bars/chips for every zone title, matching blk.section-header-chip.001 grammar'
+  - 'gradient (dark-to-light green) arrow bars used as axis/flow indicators'
+quality_flags: []

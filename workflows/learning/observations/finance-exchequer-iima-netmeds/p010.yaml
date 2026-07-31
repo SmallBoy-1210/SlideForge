@@ -1,0 +1,83 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p010
+source_id: src.finance-exchequer-iima-netmeds
+page: 10
+slide_archetype: diagnosis
+classification:
+  classified_by: haiku-pass1
+  confidence: 0.8
+  reasoning: 'Continuation of Porter''s 5 Forces analysis: ''2. Bargaining Power of
+    Suppliers'' and ''3a: Bargaining Power of Supply Side Customers''. Detailed analytical
+    tables with parameters and findings. Part of structured competitive diagnosis.'
+sections:
+- section_id: sec-nav-tabs
+  section_name: 'Deck section breadcrumb'
+  section_archetype: deck-navigation-tab
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Shows which deck section this slide belongs to via one highlighted breadcrumb label.'
+  expected_content_type: '7-label chevron breadcrumb strip with one bold/dark active label'
+  visual_priority: 4
+  required_or_optional: optional
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - '''Industry overview'' remains the active label; this is page 2 of the 4-page Porter''s Five Forces sub-series.'
+- section_id: sec-key-message
+  section_name: 'Porter''s Five Forces banner'
+  section_archetype: key-message-banner
+  parent_slide_archetype: diagnosis
+  relative_position: top-band
+  section_purpose: 'Labels the recurring sub-series subject, identical text to p009/p011/p012.'
+  expected_content_type: 'full-width banner headline'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules: []
+- section_id: sec-force-table-suppliers
+  section_name: 'Bargaining Power of Suppliers table'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: top-half
+  section_purpose: 'Scores the second force (Bargaining Power of Suppliers) across 4 supplier types.'
+  expected_content_type: '4-column table (Supplier, Measurement, Reasons, Attractiveness), 4 rows'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Introduced by sub-heading ''2. Bargaining Power of Suppliers''; rows cover Application Platform, Cloud Service Providers, Tracking Services, Logistics Services.'
+  - 'Sub-heading wraps to two lines and its wrapped second line overlaps the table''s header row — same authoring defect seen on p009.'
+- section_id: sec-force-table-supply-customers
+  section_name: 'Bargaining Power of Supply-Side Customers table'
+  section_archetype: framework-diagram-zone
+  parent_slide_archetype: diagnosis
+  relative_position: bottom-half
+  section_purpose: 'Begins scoring the third force, split into supply-side customers, across number-of-suppliers and switching-cost parameters.'
+  expected_content_type: '4-column table (Parameter, Measurement, Evidence from the Industry, Attractiveness), partially shown'
+  visual_priority: 1
+  required_or_optional: required
+  repeat_behavior: repeated-variable
+  section_specific_rules:
+  - 'Introduced by sub-heading ''3a. Bargaining Power of Supply Side Customers - High'', which overlaps the last row of the table above it.'
+  - 'Table itself is cut off at the bottom slide edge after only 2 rows (No. of suppliers, Cost of Switching), another overflow instance consistent with p009.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav strip plus banner; upper-body: sub-heading plus a 4-row force table (Suppliers); lower-body: second sub-heading plus the start of a second force table (Supply-Side Customers), cut off at the bottom edge'
+  reading_flow: 'banner, then top-to-bottom through the first table, then top-to-bottom into the second (truncated) table'
+  density: very-dense
+token_readings:
+  dominant_colors:
+  - 'teal #2CA9A6 (table header rows)'
+  - 'dark green #2E6B4F (bold left-column labels)'
+  - 'black body text'
+  fonts: 'sans-serif; bold dark-green row labels; regular black facts/reasons text'
+  spacing_rhythm: 'two tables stacked with minimal gap, contributing to the overlap and overflow issues'
+  icon_style: 'round bullet dots inside Reasons/Evidence cells'
+  chart_treatments: 'none (tables only)'
+candidate_block_schemas:
+- '4-column attractiveness-table: teal header row, bold left-label cells, bulleted facts/reasons cell, right-aligned Attractive/Unattractive verdict cell — same schema as p009, reused twice on this page'
+family_hints:
+- 'multi-page repeated-table analytical block (shared with p009, p011, p012)'
+- 'two-tables-per-page compression pattern, the primary driver of the overlap/overflow defects on this page'
+- 'breadcrumb-chevron-navigation strip (shared with p004 and onward)'
+quality_flags:
+- 'subheading-table-overlap'
+- 'table-overflow-below-canvas'

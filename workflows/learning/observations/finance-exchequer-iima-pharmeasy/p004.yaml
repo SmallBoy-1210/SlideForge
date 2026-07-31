@@ -1,0 +1,118 @@
+observation_id: obs.finance-exchequer-iima-pharmeasy.p004
+source_id: src.finance-exchequer-iima-pharmeasy
+page: 4
+slide_archetype: diagnosis
+classification:
+  confidence: 0.75
+  classified_by: haiku-pass1
+  secondary_archetype: market-sizing
+  rationale: '''Industry Attractiveness'' section with multiple analyses of pharma market. Includes pharma value chain diagram (showing flow from manufacturing to end customers), market size and growth projections (CAGR 14%), growth drivers framework (Internet, E-healthcare, Insurance, FDI), industry attractiveness evaluation framework, and challenges list. Primary purpose is diagnosis of industry structure and attractiveness. Secondary market-sizing for explicit pharma sector size quantification visible.'
+sections:
+  - section_id: sec-deck-nav
+    section_name: 'Five-stage analysis nav strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: 'top-band'
+    section_purpose: 'Marks that this slide bridges the ''Industry Attractiveness'' and ''Growth & Attractiveness'' stages, with the latter highlighted as active.'
+    expected_content_type: 'five chevron labels; ''Industry Attractiveness'' bold, ''Growth & Attractiveness'' solid-filled active'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Two adjacent tabs carry emphasis here (one bold, one solid-fill), unlike the single-active-tab pattern on other slides, because this slide''s content spans both topics.'
+  - section_id: sec-value-chain
+    section_name: 'Pharma Value Chain diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'sub-header band, full-width'
+    section_purpose: 'Lays out the industry structure from manufacturer to customer before diagnosing attractiveness within it.'
+    expected_content_type: 'linear icon-node flow: Pharma Mfg. -> Distributor -> 4 numbered retailer types (Organized/Unorganized/Online Retailers/IPD Pharma) -> Customers, connected by arrows'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-market-size-chart
+    section_name: 'Pharma Sector Size and Growth Projections'
+    section_archetype: chart-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'mid-row, left-third'
+    section_purpose: 'Quantifies the pharma market''s historical and projected size to ground the growth-driven investment thesis.'
+    expected_content_type: 'horizontal bar chart, 2020-2025 values, with a hand-drawn-style CAGR arrow annotation and supporting stat paragraph below'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Bold red text calls out ''E-Pharmacy Sector to grow at a 3X rate'' directly beneath the chart as the key takeaway.'
+  - section_id: sec-growth-drivers
+    section_name: 'Growth Drivers for Online-Pharmacy Sector'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'mid-row, center-third'
+    section_purpose: 'Explains the structural forces behind the sector''s growth as diagnostic support.'
+    expected_content_type: '4 circular icon nodes (Internet Penetration, E-Healthcare Initiatives, Healthcare Insurance, FDI), each with a dashed-box checklist beneath'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed count of 4 driver nodes; each node''s supporting checklist has 2 bullets.'
+  - section_id: sec-healthcare-spend
+    section_name: 'Indian Healthcare Spend Split'
+    section_archetype: evidence-block
+    parent_slide_archetype: diagnosis
+    relative_position: 'mid-row, right sliver'
+    section_purpose: 'Contextualizes pharma spend as a share of total healthcare consumer spend.'
+    expected_content_type: 'short stat sentence (''Pharma Spends ~16% of consumer spends in Healthcare'') over a faint background chart watermark'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Background line-chart graphic is decorative/low-contrast, not a readable data chart - treat as watermark texture, not a second chart-zone.'
+  - section_id: sec-attractiveness-eval
+    section_name: 'Industry Attractiveness Evaluation'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-band, left ~60%'
+    section_purpose: 'Applies a structured evaluation (entry barriers, bargaining power, competition) to conclude on industry attractiveness.'
+    expected_content_type: '3 numbered dashed-box columns (Entry, Bargaining Power, Competition & Substitutes) with arrow connectors and bold-emphasis paragraph text beneath each'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Fixed count of 3 evaluation criteria, each numbered (1,2,3) and connected by a right-pointing arrow icon.'
+  - section_id: sec-challenges
+    section_name: 'Challenges for Retail Pharmacy'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: diagnosis
+    relative_position: 'bottom-band, right ~40%'
+    section_purpose: 'Lists structural weaknesses of the incumbent retail-pharmacy model, the mitigation-less caveat variant.'
+    expected_content_type: 'bulleted list of 3 challenges, each with a bold red keyword phrase followed by a descriptive sentence'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: repeated-variable
+    section_specific_rules:
+      - 'No paired mitigation column present - matches the mitigation-less risk-mitigation-box variant per the taxonomy''s 2026-07-15 broadening.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav chevrons (two adjacent tabs emphasized); sub-header band: Pharma Value Chain flow diagram; mid-row split into three: market-size bar chart (left), growth-drivers 4-node diagram (center), healthcare-spend stat box (right sliver); bottom band split into two: Industry Attractiveness Evaluation 3-column framework (left ~60%), Challenges for Retail Pharmacy bullet list (right ~40%)'
+  reading_flow: 'Top-down: value-chain framing first, then left-to-right across the three mid-row analyses, then bottom-left-to-right across the evaluation framework and challenges list.'
+  density: very-dense
+token_readings:
+  dominant_colors:
+    - '#EDEAE4 (light gray-beige value-chain band)'
+    - '#ED1C33 (red section headers, bold callouts)'
+    - '#F5A38C (salmon-red circular growth-driver nodes)'
+    - '#000000 (body text, icons)'
+  fonts: 'Sans-serif; bold red for keywords/CAGR figures and challenge lead-ins; regular black body text; italic used for driver-node descriptors.'
+  spacing: 'Tight small-multiple panel grid, evenly divided thirds and halves; thin borders and dashed red rules recur as separators.'
+  icon_style: 'Monochrome black line icons matching the deck''s established set (factory, delivery van/kiosk, storefront, mobile phone, hospital building), plus salmon-filled circular nodes unique to the growth-drivers panel.'
+  chart_treatment: 'Simple horizontal bar chart with a hand-drawn-style arrow annotation and red CAGR label; a faint decorative line-chart watermark sits behind the healthcare-spend stat box.'
+candidate_block_schemas:
+  - 'Linear value-chain diagram: icon nodes connected by arrows, with numbered sub-modes bracketed together.'
+  - 'Circular icon node + dashed checklist box beneath it (growth-driver unit, repeats x4).'
+  - 'Numbered dashed-box framework column with arrow connector (evaluation-criterion unit, repeats x3).'
+  - 'Bold-keyword-lead bullet for a challenge/risk item with no paired mitigation (repeats x3).'
+family_hints:
+  - 'Same red/black/white palette and dashed red border language as pp2-3, confirming a deck-wide visual system.'
+  - 'Circular icon nodes with a salmon fill are a distinct recurring element not seen elsewhere yet - candidate family marker for framework-diagram-zone treatments.'
+  - 'Numbered badge + arrow-connector pattern reused across both the value-chain and evaluation-framework sections.'
+quality_flags:
+  - 'dense'

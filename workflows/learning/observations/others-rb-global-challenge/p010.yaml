@@ -1,0 +1,93 @@
+observation_id: 'obs.others-rb-global-challenge.p010'
+source_id: 'src.others-rb-global-challenge'
+page: 10
+slide_archetype: 'go-to-market'
+classification:
+  confidence: 0.85
+  classified_by: 'haiku-pass1'
+  rationale: 'Render-verified: identifies rollout venues by institution type and states a phased test-marketing plan (Phase 1 pilot, Tier 1 test market, expected user takeaway) — textbook go-to-market. Confidence held at pass-1''s 0.85.'
+sections:
+  - section_id: 'sec-slide-title'
+    section_name: 'Topic banner: Dettol ProtecDoor - Test Marketing'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-band (full-width)'
+    section_purpose: 'Names the topic without asserting a claim.'
+    expected_content_type: 'topic label, bold white on gradient bar'
+    visual_priority: 2
+    linked_block_schema_ids: ['blk.section-header-chip.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-venue-categories'
+    section_name: 'Four institution-type venue clusters'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'four corners (2x2 arrangement: top-left, top-right, bottom-left, bottom-right)'
+    section_purpose: 'Identifies the specific installation points within each institution type where the product would be rolled out, grounding the go-to-market plan in concrete locations.'
+    expected_content_type: '4 rounded-outline boxes (Hospitals/Clinics, Schools/Colleges, Offices/Workplaces, General Public Places), each with a bold category header and 3 icon+label venue items'
+    visual_priority: 1
+    linked_block_schema_ids: ['blk.icon-label-list.001']
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Each box''s 3 icon+label rows match blk.icon-label-list.001''s anatomy directly (consistent icon size/alignment, ≤6-word labels); the 4 boxes together form a parallel grid, echoing the earlier p004 stat-cluster layout but with venue labels instead of quantified figures.'
+      - 'All 12 icons share one uniform solid-plum flat style — the most internally consistent icon treatment observed in this deck so far (contrast with the 5+ mixed icon families noted on p004/p005/p006/p009).'
+  - section_id: 'sec-phase-header'
+    section_name: 'Phase 1 - Pilot Testing label'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'center (top, blue-outlined pill)'
+    section_purpose: 'Names the current rollout phase, framing the details below as a first-phase pilot rather than full launch.'
+    expected_content_type: 'single bold phase label (''Phase 1 - PILOT TESTING'') in an outlined pill'
+    visual_priority: 2
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Only one phase is visible on this slide (no Phase 2/3 shown) — recorded as phase-row on the strength of the explicit ''Phase 1'' labeling signal, but this instance does not itself demonstrate the ''discrete stages in sequence'' pattern; later pages in this deck may reveal whether further phases appear elsewhere.'
+  - section_id: 'sec-test-market-details'
+    section_name: 'Test market and user takeaway detail box'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'center (below phase header, thin-outlined box)'
+    section_purpose: 'Specifies the concrete test-market criteria and the expected user-side benefit for the pilot phase.'
+    expected_content_type: '2 label:description rows (Test Market: Tier 1 city rationale; User Takeaway: ease-of-use and prevention benefit)'
+    visual_priority: 1
+    linked_block_schema_ids: []
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Directly paired with sec-phase-header (same bordered vertical group) — the phase label and its supporting detail box are visually one unit but recorded as two sections since they carry distinct archetypal purposes (phase naming vs. evidence detail).'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor logo + competition brand footer'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'go-to-market'
+    relative_position: 'top-right corner + bottom-right corner'
+    section_purpose: 'Persistent sponsor and competition branding, identical position and content to p002-p009.'
+    expected_content_type: 'rb logo mark (top-right) + small ''Global Challenge 2020 / Entrepreneurs with purpose'' text lockup (bottom-right) above a thin navy footer rule'
+    visual_priority: 4
+    linked_block_schema_ids: []
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: gradient title bar | top-right corner: rb logo | four corners: venue-category boxes (Hospitals top-left, Offices top-right, Schools bottom-left, General Public Places bottom-right) | center: Phase 1 pill + test-market/user-takeaway detail box | bottom-right corner: competition brand text + footer rule'
+  reading_flow: 'Title sets the topic; eye scans the four corner venue clusters (roughly Z-pattern: top-left, top-right, bottom-left, bottom-right), then settles on the center column for the phase framing and test-market specifics.'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#E5197D', name: 'magenta (title-bar gradient start)' }
+    - { hex: '#4B2D72', name: 'deep purple (title-bar gradient end)' }
+    - { hex: '#7030A0', name: 'plum (uniform venue-icon fill)' }
+    - { hex: '#000000', name: 'black (venue-box outlines and category-label text)' }
+    - { hex: '#2E75B6', name: 'blue (phase-pill outline)' }
+    - { hex: '#3B4652', name: 'dark slate (footer rule)' }
+  font_tendencies: 'Bold sans all-caps for category headers and venue labels (black); bold sans for ''Phase 1 - PILOT TESTING'' and the ''TEST MARKET''/''USER TAKEAWAY'' row labels; regular sans with selective bold emphasis for descriptions — consistent deck-wide sans system.'
+  spacing_rhythm: 'Symmetric 2x2 corner arrangement framing a vertically-stacked center column — the most geometrically balanced layout in the deck so far.'
+  icon_style: 'Uniform solid-plum flat pictogram set (medical bag, toilet, radiation symbol, people group, microscope, gym figure, office buildings, sandwich, filing cabinet, cinema/restaurant building, factory, shopping cart) — internally consistent within this slide, though still a different color/style from every other icon family seen elsewhere in the deck.'
+  chart_treatments: 'None — no charts on this slide.'
+candidate_block_schemas: []
+family_hints:
+  - 'This is the most internally consistent single-slide icon treatment in the deck (one color, one style, 12 instances) even though it does not match any of the ~5 other icon families used elsewhere in the same deck — supports the earlier hint that icons are sourced per-slide rather than from one shared custom set.'
+  - 'Black-outlined rounded rectangles (venue boxes) introduce a third border-color convention (black) alongside the deck''s established blue and magenta/dashed-magenta borders — worth tracking whether border color carries consistent meaning across the deck (e.g., black = categorization grouping vs. magenta = emphasis/takeaway).'
+quality_flags: []

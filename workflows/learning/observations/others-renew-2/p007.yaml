@@ -1,0 +1,98 @@
+observation_id: obs.others-renew-2.p007
+source_id: src.others-renew-2
+page: 7
+slide_archetype: risk-mitigation
+classification:
+  confidence: 0.8
+  classified_by: haiku-pass1
+  rationale: Verified against render p007.png. 'CEMS - Leveraging Key and Pacing Technologies'
+    presents 6 risk categories (Business, Technical, Financial, Indian Market, External,
+    Legal) each as a bulleted/diagrammed challenge list. Matches risk-mitigation cleanly;
+    note no explicit "mitigation" text is shown anywhere on this slide (mitigation-less
+    variant per taxonomy).
+sections:
+- section_id: sec-title
+  section_name: Title bar + subtitle
+  section_archetype: slide-title
+  parent_slide_archetype: risk-mitigation
+  relative_position: top-band
+  section_purpose: Name the slide as a risk analysis of CEMS for ReNew.
+  expected_content_type: bold header label + one italic descriptive phrase
+  visual_priority: 2
+  linked_block_schema_ids:
+  - blk.section-header-chip.001
+  required_or_optional: required
+  repeat_behavior: unique
+  section_specific_rules:
+  - 'Corrected from pass-1 key-message-banner: ''Analysis of risks for Renew and Carbon
+    and Energy Management Tool (CEMS Tool)'' is a noun phrase with no claim clause
+    (pass1-content-mismatch-corrected).'
+- section_id: sec-risk-categories
+  section_name: 6-category risk grid
+  section_archetype: risk-mitigation-box
+  parent_slide_archetype: risk-mitigation
+  relative_position: body (2x3 grid, full width/height below title)
+  section_purpose: Enumerate business, technical, financial, market, external, and
+    legal risks facing CEMS adoption.
+  expected_content_type: '6 header-chip cards, each with a different internal treatment:
+    pie-icon+labels, colored tag rows, column stats, stepped-arrow flow, curved-arrow
+    cycle, gear cycle'
+  visual_priority: 1
+  linked_block_schema_ids:
+  - blk.insight-card.001
+  - blk.section-header-chip.001
+  - blk.icon-label-list.001
+  required_or_optional: required
+  repeat_behavior: repeated-fixed
+  section_specific_rules:
+  - 'Mitigation-less variant: every cell lists risks/challenges only; no paired mitigation
+    column or text appears anywhere on the slide, despite pass-1''s rationale claiming
+    ''paired risk boxes and potential mitigations'' (pass1-content-mismatch-corrected).'
+  - Two of the six cells (External Uncertainties; Legal Risks) use a 3-node curved-arrow/gear
+    cycle motif structurally matching blk.flywheel-diagram.001, even though the underlying
+    content is a categorical list rather than a genuine reinforcing loop - flagged
+    for orchestrator judgment on whether this counts as clean corpus evidence or a
+    decorative reuse of the motif.
+  - Two cells reuse a 3-arc/3-gear cyclical ICON without labelling any individual
+    arc or gear, listing their risk items as an ordinary bullet list beside it. That
+    is decorative icon reuse, not a flywheel — the same deck's p003 uses the identical
+    gear graphic WITH each gear individually labelled, which is a genuine one. blk.flywheel-diagram.001
+    link removed 2026-07-29 after render verification; per-node labelling is the block's
+    defining discriminator.
+layout:
+  canvas_aspect: '16:9'
+  zone_map: Title band; 2x3 grid of risk-category cards, each using a different internal
+    micro-layout (icon+labels, colored tag list, column stats, stepped flow, arc cycle,
+    gear cycle).
+  reading_flow: Title -> left-to-right across row 1 -> left-to-right across row 2.
+  density: dense
+token_readings:
+  dominant_colors:
+  - '#1c5e37 (deep forest green - header chips, title bar)'
+  - '#e8734a (burnt orange - Climate tag, External Uncertainties arc)'
+  - '#8cc63f (lime green - Supply Chain tag, cycle arcs)'
+  - '#cfe2f5 (pale blue - Overhead Expenses column, Upgrade tag)'
+  - '#ffffff (page background)'
+  font_tendencies: Bold sans-serif chip/tag headers, regular sans body descriptions;
+    short bolded category tags (AWARENESS, CLIMATE, ERRORS, FAILURE, UPGRADE) act
+    as mini labels.
+  spacing_rhythm: Dashed dark-green borders around all 6 cards, consistent internal
+    padding; each internal micro-diagram uses its own spacing convention.
+  icon_style: 'Mixed: 3-slice donut/pie icon, plain colored tag rectangles, plain
+    colored column headers, grey stepped arrows, and two curved-arrow/gear cycles
+    (orange/olive/green; light-green/green/navy).'
+  chart_treatments: None - the donut icon is decorative (equal thirds, no data values),
+    not a data pie chart.
+candidate_block_schemas: []
+family_hints:
+- Curved-arrow/gear cycle motif appears a third time in this deck (after two instances
+  on p003) - each instance depicts a categorical list rather than a true reinforcing
+  loop, a recurring stylistic choice worth flagging to the orchestrator when assessing
+  blk.flywheel-diagram.001 confidence.
+- 6-cell risk grid reuses the same dashed-card + section-header-chip vocabulary as
+  every other content slide in this deck.
+quality_flags:
+- pass1-content-mismatch-corrected
+- 'block-link-corrected: flywheel-diagram unlinked from sec-risk-categories (decorative
+  icon reuse, no per-node labels); section archetype risk-mitigation-box is correct
+  and unchanged'

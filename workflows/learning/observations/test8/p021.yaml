@@ -1,0 +1,74 @@
+observation_id: obs.test8.p021
+source_id: src.test8
+page: 21
+slide_archetype: conclusion
+classification:
+  confidence: 0.96
+  classified_by: haiku-pass1
+  rationale: Deck closer and conclusion slide. Large "THANK YOU" message centrally displayed on minimal background. Signals end of presentation with closing courtesy. Sparse content, final position, thank you phrasing, contact/branding area. Clear textbook conclusion slide signals. Visually verified.
+sections:
+  - section_id: sec-thankyou-title
+    section_name: "Thank You closing message"
+    section_archetype: executive-takeaway
+    parent_slide_archetype: conclusion
+    relative_position: center
+    section_purpose: "Deliver the deck's final closing courtesy message, ending the presentation on a simple, uncluttered note."
+    expected_content_type: "single large centered 'THANK YOU' phrase, no body text"
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-competition-kicker
+    section_name: "Competition kicker line"
+    section_archetype: slide-title
+    parent_slide_archetype: conclusion
+    relative_position: top-band
+    section_purpose: "Keep the competition name visible through to the deck's final slide."
+    expected_content_type: "small centered caps text ('Over The Wall')"
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - "Identical wording/position to the kicker line on p001 and p007."
+  - section_id: sec-institute-logo
+    section_name: "JBIMS institution crest"
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: r1c1
+    section_purpose: "Maintain the deck-wide brand anchor through the closing slide."
+    expected_content_type: "single institution crest image with wordmark"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+  - section_id: sec-sponsor-logo
+    section_name: "Marico corporate logo"
+    section_archetype: logo-strip
+    parent_slide_archetype: conclusion
+    relative_position: r1c3
+    section_purpose: "Maintain the deck-wide sponsor brand anchor through the closing slide."
+    expected_content_type: "single corporate wordmark/logo image"
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: unique
+layout:
+  canvas_aspect: "16:9"
+  zone_map: >-
+    Identical frame to p001/p007: top corners hold institute/sponsor logos, top-band center
+    holds the small competition-kicker line, and center-left holds the large "THANK YOU"
+    closing message on empty brick texture.
+  reading_flow: "Logos register brand context first, then the eye lands on the large closing message."
+  density: sparse
+token_readings:
+  dominant_colors:
+    - "#F1F1F1 light-gray brick-texture background"
+    - "#1B3F82 navy blue title text and border"
+    - "#8DC63F Marico logo green accent"
+  font_tendencies: "Bold sans-serif caps for 'THANK YOU'; smaller regular-weight caps for the competition kicker line."
+  spacing_rhythm: "Very open - large negative space around the closing message, consistent with the other bookend slides."
+  icon_style: "None."
+  chart_treatments: "None on this slide."
+candidate_block_schemas:
+  - "brick-texture-frame: photographic white-brick-wall background with a thin navy rectangle border, reused from p001/p007"
+  - "dual-logo-header: institution crest top-left + sponsor wordmark top-right, reused from p001/p007"
+family_hints:
+  - "Completes the 'bookend' brick-texture family (p001, p007, p021): identical title-block/logo template reused as opener, section-divider, and closer, with only the large central word changing."
+quality_flags: []

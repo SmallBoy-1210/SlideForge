@@ -1,0 +1,71 @@
+observation_id: obs.finance-exchequer-iima-netmeds.p025
+source_id: src.finance-exchequer-iima-netmeds
+page: 25
+slide_archetype: diagnosis
+classification:
+  confidence: 0.72
+  classified_by: sonnet-pass2
+  secondary_archetype: competitive-landscape
+  rationale: 'Reclassified from pass-1 competitive-landscape. The slide is a Value Net framework (customers, complements, suppliers, competitors radiating from Netmeds) mapping the company''s full stakeholder ecosystem as an as-is business-structure analysis, not a competitor-benchmarking matrix. Competitors occupy only one of four quadrants and no 2x2 positioning map, competitor logo grid, or feature table is present (the discriminating signals for competitive-landscape). The as-is stakeholder-mapping purpose, delivered via a labeled geometric framework diagram, matches diagnosis more closely, and is consistent with sibling slides in this same deck section (p032 value chain, p036 network effects) also classified diagnosis. competitive-landscape is retained as secondary given the explicit competitors quadrant.'
+coarse_sections:
+  - 'top: slide-title'
+  - 'center: framework-diagram-zone'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck section breadcrumb strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'Show progress through the deck''s seven named sections, highlighting the current one (Company overview) so the reader stays oriented.'
+    expected_content_type: '7 chevron-shaped section labels with one greyed/highlighted, a two-tone progress bar beneath, and the Netmeds logo at top-right'
+    visual_priority: 5
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Identical strip recurs on every slide in this batch (p025-p036) with Company overview highlighted throughout.'
+      - 'Netmeds logo (small, top-right) is a decorative element attached to this strip rather than its own section.'
+  - section_id: sec-slide-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: diagnosis
+    relative_position: top-band
+    section_purpose: 'State the slide topic (Company Value Net) as a short kicker line.'
+    expected_content_type: 'short all-caps headline text'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Full-width teal banner with drop shadow, white bold all-caps text, left-aligned.'
+  - section_id: sec-value-net-diagram
+    section_name: 'Value net radial diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: diagnosis
+    relative_position: center
+    section_purpose: 'Visualize Netmeds'' stakeholder ecosystem (customers, complements, suppliers, competitors) as a value-net analysis of the company''s current business environment.'
+    expected_content_type: 'radial 4-quadrant wheel with a central brand-label ellipse, each quadrant paired with a rounded-rectangle callout box containing a bullet list'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Exactly 4 quadrants (Customers, Complements, Suppliers, Competitors), each a solid teal wedge with curved white uppercase label text.'
+      - 'Center ellipse is filled green and holds the company wordmark (NETMEDS).'
+      - 'Each quadrant pairs with one white rounded-rectangle bordered box (teal outline) placed diagonally outward containing a plain bullet list.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top: nav-tabs strip + title banner (2 stacked full-width bands) | center: single radial 4-quadrant diagram with 4 satellite callout boxes | bottom: empty white space'
+  reading_flow: 'Title read first, then eyes drawn to central green NETMEDS hub, tracing outward clockwise from Customers (top-left) through Complements, Competitors, to Suppliers (bottom-left), reading each satellite box in turn.'
+  density: moderate
+token_readings:
+  dominant_colors: 'Teal/turquoise (~#2AA9A0) for banner and diagram wedges, green (~#8DC63F) for center hub ellipse, white background, black body text, white banner/label text.'
+  font_tendencies: 'Sans-serif throughout (Calibri-like); title bold white all-caps in banner; body bullet text regular weight black; diagram wedge labels bold white uppercase set on a curve.'
+  spacing_rhythm: 'Generous internal padding within callout boxes; diagram centered with symmetric quadrant spacing; wide margins around the whole composition leaving bottom third empty.'
+  icon_style: 'None — pure flat geometric shapes (circle wedges, ellipse, rounded rectangles), no pictorial icons on this slide.'
+  chart_treatments: 'Not applicable; this is a labeled framework diagram, not a data chart.'
+candidate_block_schemas:
+  - 'Radial 4-quadrant value-net diagram: center-label ellipse surrounded by 4 colored pie wedges with curved uppercase labels, each paired with a bordered rounded-rectangle callout box holding a bullet list.'
+  - 'Deck navigation breadcrumb strip: chevron-shaped section tabs + dual-tone progress bar + corner logo, recurring identically across the deck.'
+family_hints:
+  - 'Teal/turquoise + green two-tone brand palette consistent with banner styling seen across the whole company-overview section.'
+  - 'Rounded-rectangle bordered callout boxes (thin teal outline, white fill) recur as the deck''s default text-container treatment for framework diagrams.'
+quality_flags:
+  - 'reclassified-from-pass1: slide_archetype changed competitive-landscape -> diagnosis; see classification.rationale'

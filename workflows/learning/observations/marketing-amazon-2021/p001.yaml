@@ -1,0 +1,80 @@
+observation_id: 'obs.marketing-amazon-2021.p001'
+source_id: 'src.marketing-amazon-2021'
+page: 1
+slide_archetype: 'title'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Textbook title slide with large display text (''Healthier Air, Stronger Relationships''), subtitle, hero cityscape background, no body argument. Signals: sparse content, large text, minimal data. Confirmed against render: full-bleed daytime aerial cityscape photo (green boulevard bisecting high-rise towers under a partly cloudy blue sky), bold white two-line headline left-center, mint/pale-teal three-line subtitle ''Submission for Amazon Advertising S.M.A.R.T Challenge 2021'' beneath it, small circular navy/yellow ''SW'' team-or-tool badge top-right corner. No other text or data on the canvas.'
+sections:
+  - section_id: 'sec-hero-background'
+    section_name: 'Full-bleed aerial cityscape hero photograph'
+    section_archetype: 'hero-visual'
+    parent_slide_archetype: 'title'
+    relative_position: 'full-bleed'
+    section_purpose: 'Sets an aspirational, sky/air-themed tone for the deck opener via large atmospheric photography rather than carrying data.'
+    expected_content_type: 'full-bleed background photograph (aerial daytime cityscape, blue sky with clouds), no overlay wash visible'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Photo is left largely unfiltered (bright, high-key) rather than dark-overlaid, so white headline text relies on the sky region for contrast.'
+      - 'Same photographic bookend treatment (different city image, dusk-toned) reused on the closing slide (p007), forming a matched cover/close pair.'
+
+  - section_id: 'sec-slide-title'
+    section_name: 'Deck title and submission subtitle'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'title'
+    relative_position: 'left-center'
+    section_purpose: 'States the campaign concept name and the competition submission it belongs to.'
+    expected_content_type: '2-line bold display headline + 3-line lighter subtitle'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Headline in heavy bold sans-serif, white, set across two stacked lines (''Healthier Air,'' / ''Stronger Relationships'').'
+      - 'Subtitle in a lighter weight, pale mint/teal color for contrast against the white headline and blue sky background.'
+
+  - section_id: 'sec-logo-strip'
+    section_name: 'Team/sponsor circular logo badge'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'title'
+    relative_position: 'top-right'
+    section_purpose: 'Marks the submission with a small identifying badge (team or tool mark).'
+    expected_content_type: 'single small circular badge, navy fill with yellow ''SW'' lettering'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Single-mark badge rather than a multi-logo strip; fixed top-right corner placement reused identically on p007.'
+
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Full-bleed aerial cityscape photo background; small circular badge top-right corner; bold white headline plus mint subtitle stacked left-center to left-lower-third, wide left margin.'
+  reading_flow: 'top-right badge (minor) -> large left-center headline -> subtitle beneath it'
+  density: 'sparse'
+
+token_readings:
+  dominant_colors:
+    - hex: '#4E7DA8'
+      name: 'daytime sky blue (background photo)'
+    - hex: '#FFFFFF'
+      name: 'headline white'
+    - hex: '#C7EBD9'
+      name: 'mint/pale-teal subtitle accent'
+    - hex: '#1B2A6B'
+      name: 'navy circular badge fill'
+  font_tendencies: 'Bold, heavy-weight sans-serif for the headline at large display size, tight leading between the two stacked lines; subtitle in the same family at a much lighter weight and smaller size, producing strong weight contrast typical of a cover slide.'
+  spacing_rhythm: 'Generous full-bleed whitespace with no competing content; text block left-aligned with a wide left margin; badge isolated in the top-right corner with its own clear-space.'
+  icon_style: 'None beyond the small circular team/sponsor badge; otherwise fully photographic, no iconography.'
+  chart_treatments: 'n/a'
+
+candidate_block_schemas:
+  - 'Full-bleed color-toned aerial cityscape photograph background block, reused as a matched cover/closer bookend pair (p001/p007) with the same text-overlay treatment.'
+  - 'Small circular sponsor/team logo badge fixed to the top-right corner, repeated identically on the closer slide.'
+
+family_hints:
+  - 'Photographic hero-background family reserved for the title/closer bookend slides only, distinct from the flat white infographic-and-chart body-slide family used on pp002-006 and p009.'
+  - 'Bold rounded-weight display sans typeface appears only on the two hero slides (p001, p007); body slides use a plainer utility sans for headings.'
+
+quality_flags: []

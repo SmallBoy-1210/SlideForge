@@ -1,0 +1,99 @@
+observation_id: 'obs.others-asian-paints-chain-reaction.p008'
+source_id: 'src.others-asian-paints-chain-reaction'
+page: 8
+slide_archetype: 'recommendation'
+classification:
+  confidence: 0.80
+  classified_by: 'haiku-pass1'
+  rationale: 'Proposes a fulfillment strategy solution (make-to-stock vs make-to-order) for the direct-to-construction-site channel. Left side shows the challenge, right side presents the proposed model with benefits, and a bottom panel recommends the specific fulfilment split. Confirmed against render; clear recommendation structure with supporting rationale.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Slide Title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-band (left-aligned)'
+    section_purpose: 'Names the topic: demand forecasting and fulfilment for the direct-to-construction-site model.'
+    expected_content_type: 'short title phrase'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Rendered in sentence case rather than the deck''s usual all-caps title treatment, an inconsistency worth flagging for token synthesis.'
+  - section_id: 'sec-logo-strip'
+    section_name: 'Sponsor/Competition Logo Lockup'
+    section_archetype: 'logo-strip'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'top-right corner'
+    section_purpose: 'Displays the sponsoring brand and competition identity.'
+    expected_content_type: 'two-part logo lockup'
+    visual_priority: 4
+    required_or_optional: 'optional'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-challenge-callouts'
+    section_name: 'Direct-to-Site Fulfilment Challenges'
+    section_archetype: 'evidence-block'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'left-third (upper)'
+    section_purpose: 'States the two challenges of direct-to-construction-site fulfilment: short lead-time expectations and high stockout/overstock risk from forecast error.'
+    expected_content_type: '2 gray chevron-shaped statements'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-proposed-model-diagram'
+    section_name: 'Make-to-Stock / Make-to-Order Diagrams'
+    section_archetype: 'framework-diagram-zone'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'center-right (upper)'
+    section_purpose: 'Diagrams the two candidate fulfilment models for this channel: Make-to-Stock (forecast-driven, factory to warehouse to customer) and Make-to-Order (order-driven, factory to customer directly).'
+    expected_content_type: 'two stacked labeled icon-flow diagrams'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-benefit-annotations'
+    section_name: 'Benefit Callouts'
+    section_archetype: 'annotation-layer'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'far-right'
+    section_purpose: 'Leader-lines from each flow diagram to a supporting benefit statement: B2B opportunity identification (Make-to-Stock demand data) and better production/inventory planning with less over/understocking (Make-to-Order).'
+    expected_content_type: '3 short callout text blocks plus 2 checkmark bullets, connected by thin leader lines to the diagrams'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Pass-1 filed this as supporting-rationale; the leader-line connection from each text block to a specific diagram element is a clear annotation-layer signal, corrected accordingly.'
+  - section_id: 'sec-fulfilment-strategy-panel'
+    section_name: 'Fulfilment Strategy Recommendation Panel'
+    section_archetype: 'recommendation-panel'
+    parent_slide_archetype: 'recommendation'
+    relative_position: 'bottom-left (below divider, blue fill)'
+    section_purpose: 'Recommends splitting fulfilment between direct-to-site dispatch and nearest-depot fulfilment to cut transportation cost and lead time.'
+    expected_content_type: 'two labeled icon-flow routes plus 2 benefit bullets'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+    section_specific_rules:
+      - 'Entirely missing from the pass-1 coarse_sections; roughly 30% of the canvas area was unrecorded. Added during extraction.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: title (left, sentence-case unlike deck norm) plus logo (right) | upper two-thirds split by a dashed vertical divider: challenge callouts (far-left), Make-to-Stock/Make-to-Order diagrams (center), leader-lined benefit callouts (far-right) | bottom third, below a horizontal divider: blue Fulfilment-strategy recommendation panel spanning most of the width'
+  reading_flow: 'title, then left challenge callouts, then center flow diagrams (top to bottom: Make to Stock, then Make to Order), then right leader-lined benefits, then down to the bottom fulfilment-strategy panel'
+  density: 'dense'
+token_readings:
+  dominant_colors:
+    - '#F0F1F5 background gradient'
+    - 'gray chevron challenge boxes'
+    - 'white outline-boxed flow diagrams with black connecting arrows'
+    - 'thin brown/rust leader lines'
+    - 'blue fulfilment-strategy panel fill'
+  fonts: 'title in sentence case rather than the deck''s usual all-caps, an inconsistency worth flagging for token synthesis'
+  spacing: 'clear 3-column upper zone separated by dashed rules; bottom panel visually distinct via solid blue fill and rounded corners'
+  icon_style: 'isometric-flavored flat icons (factory with smokestacks, warehouse, hard-hat figures, truck) consistent with p001''s supply-chain icon set'
+  chart_treatments: 'none; all comparative content via icon-flow diagrams'
+candidate_block_schemas:
+  - 'stacked pair of labeled icon-flow diagrams (Make to Stock / Make to Order) with leader-lined benefit callouts'
+  - 'blue-fill rounded-rectangle recommendation panel containing 2 parallel icon-flow routes plus a benefit bullet list (structurally similar to the VMI hierarchy panel on p002)'
+family_hints:
+  - 'this is the one title in the batch not rendered in all-caps, possibly a late edit or different author'
+  - 'leader-line annotation pattern (thin rust/brown line from label to diagram element) recurs across p006, p007, p008 as a consistent annotation-layer treatment'
+quality_flags:
+  - 'pass1-content-mismatch-corrected'

@@ -1,0 +1,128 @@
+observation_id: obs.marketing-asian-paints-canvas-2018.p005
+source_id: src.marketing-asian-paints-canvas-2018
+page: 5
+slide_archetype: process
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  rationale: 'Confirmed on render: explains the customer-journey mechanism as five sequential stages (Need Recognition -> Information Search -> Evaluation of Objectives -> Purchase -> Post Purchase) connected by directional arrows in a boustrophedon (S-shaped) flow, each stage carrying tactical bullet detail. This is flow-based process logic, not a dated/time-based schedule. Pass-1 rationale matches the render; no changes made.'
+sections:
+  - section_id: sec-nav-tabs
+    section_name: 'Deck Section Navigation Strip'
+    section_archetype: deck-navigation-tab
+    parent_slide_archetype: process
+    relative_position: top-band
+    section_purpose: 'Show where this slide sits within the deck''s 5-part flow'
+    expected_content_type: '5 chevron-shaped labels in sequence, current section highlighted'
+    visual_priority: 4
+    required_or_optional: optional
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - '''Phygital Experience'' shown highlighted, continuing the nav strip''s lockstep advance with deck content'
+  - section_id: sec-key-message
+    section_name: 'Key Message Banner'
+    section_archetype: key-message-banner
+    parent_slide_archetype: process
+    relative_position: 'top, below nav strip'
+    section_purpose: 'State the mechanism''s overall goal before walking through its steps'
+    expected_content_type: 'One bold black sentence, left-aligned, no container fill'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules: []
+  - section_id: sec-step-need-recognition
+    section_name: 'Step 1 - Need Recognition'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'top-row, left'
+    section_purpose: 'Depict the first customer-journey stage (Awareness) and its tactics'
+    expected_content_type: 'Clip-art icon + stage-name header bar + function-label sub-bar + 2-3 bullet tactics'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Stages are connected by bold teal arrows forming an S-shaped (boustrophedon) flow: left-to-right across the top row, then dropping down to continue right-to-left across the bottom row'
+      - 'Each card top header states the journey stage name; a secondary blue bar states the marketing-function label (here, ''Awareness'')'
+      - 'A flat vector clip-art icon of a stick-figure person with a thought/speech bubble sits above each card, signaling the psychological state of that stage (question mark here)'
+  - section_id: sec-step-information-search
+    section_name: 'Step 2 - Information Search'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'top-row, center'
+    section_purpose: 'Depict the second customer-journey stage (Customer Entry) and its tactics'
+    expected_content_type: 'Clip-art icon + stage-name header bar + function-label sub-bar + 3 bullet tactics'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'BeautifulHomes.com logo appears inline at the top-right of this card''s header'
+  - section_id: sec-step-evaluation
+    section_name: 'Step 3 - Evaluation of Objectives'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'top-row, right'
+    section_purpose: 'Depict the third customer-journey stage (Customer Value Extraction) and its tactics'
+    expected_content_type: 'Clip-art icon + stage-name header bar + function-label sub-bar + 4 bullet tactics'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-step-purchase
+    section_name: 'Step 4 - Purchase'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'bottom-row, right'
+    section_purpose: 'Depict the fourth customer-journey stage (Transaction Experience) and its tactics'
+    expected_content_type: 'Clip-art icon + stage-name header bar + function-label sub-bar + 3 bullet tactics'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Connector arrow into this card drops down from Step 3 above it, marking the row transition in the S-shaped flow'
+  - section_id: sec-step-post-purchase
+    section_name: 'Step 5 - Post Purchase'
+    section_archetype: implementation-step
+    parent_slide_archetype: process
+    relative_position: 'bottom-row, left'
+    section_purpose: 'Depict the fifth and final customer-journey stage (Value Added Services) and its tactics'
+    expected_content_type: 'Clip-art icon + stage-name header bar + function-label sub-bar + 2 bullet tactics'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules: []
+  - section_id: sec-peer-learning
+    section_name: 'Learning from Peers Callout'
+    section_archetype: insight-card
+    parent_slide_archetype: process
+    relative_position: 'bottom-right'
+    section_purpose: 'Cite comparable companies'' tactics as benchmarks/inspiration for the proposed journey mechanics'
+    expected_content_type: 'Boxed numbered list of 5 company-name : tactic pairs under an italic underlined heading'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Framed box with a drop-shadow, distinguishing it from the borderless implementation-step cards above it'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'top-band: nav strip | below-nav: key-message sentence | main body: 5 implementation-step cards arranged in an S-shaped two-row flow (3 across the top, 2 across the bottom) connected by teal arrows | bottom-right: framed Learning-from-Peers callout box overlapping the bottom row'
+  reading_flow: 'Nav strip -> key message -> left-to-right across the top row (Need Recognition, Information Search, Evaluation of Objectives) -> arrow drops down -> right-to-left across the bottom row (Purchase, Post Purchase) -> Learning-from-Peers box read last as a side reference'
+  density: dense
+token_readings:
+  dominant_colors:
+    - '#1B4B66 (dark navy stage-name header bars)'
+    - '#2E86C1 (medium blue function-label sub-bars)'
+    - '#9DC3B8 (muted sage-green icon-tile backgrounds)'
+    - '#1B7A6E (teal connector arrows)'
+  font_tendency: 'Sans-serif throughout; bold white text on header/sub-bars, regular weight black bullet text'
+  weight_contrast: 'Moderate — bold stage titles against regular-weight tactic bullets'
+  spacing_rhythm: 'Five evenly sized cards in a strict two-row grid with uniform arrow gaps between them'
+  icon_style: 'Flat vector clip-art stick-figure illustrations with thought/speech bubbles, one per stage, denoting the customer''s mental state'
+  chart_treatments: 'n/a (process flow diagram, not a chart)'
+candidate_block_schemas:
+  - 'illustrated-persona step card: clip-art icon + dark stage-name header + secondary function-label bar + bullet tactics, repeated 5x in a connected flow'
+  - 'S-flow arrow connector: directional arrows linking cards left-to-right then dropping to continue right-to-left across a second row'
+  - 'framed numbered-list callout: drop-shadowed box with italic underlined heading and a numbered company:tactic list'
+family_hints:
+  - 'First appearance of illustrated stick-figure clip-art icons in this deck (distinct from the flat line-icons on p002''s digital-analysis table) — worth checking whether this icon family is used consistently for journey/process slides specifically'
+  - 'Navy-header convention continues, but here paired with a second (medium-blue) sub-header bar not seen on earlier pages'
+quality_flags: []

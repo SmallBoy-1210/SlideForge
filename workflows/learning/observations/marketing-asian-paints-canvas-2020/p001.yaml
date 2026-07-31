@@ -1,0 +1,62 @@
+observation_id: obs.marketing-asian-paints-canvas-2020.p001
+source_id: src.marketing-asian-paints-canvas-2020
+page: 1
+slide_archetype: title
+classification:
+  confidence: 0.95
+  classified_by: haiku-pass1
+  rationale: 'Textbook title slide for 2020 competition year. Displays case title ''CANVAS 2020'', team name ''Le Strawhats'', team member names with institution (IIM Calcutta), sparse layout with large typography, and hero product photography showing paint cans and DIY kit. Render confirms this reading exactly.'
+sections:
+  - section_id: sec-brand-lockup
+    section_name: 'Brand lockup + campaign title'
+    section_archetype: slide-title
+    parent_slide_archetype: title
+    relative_position: center-upper
+    section_purpose: 'Names the case competition and displays the client brand, functioning as the slide''s title.'
+    expected_content_type: 'AP infinity-loop logomark + ''asianpaints'' wordmark + ''CANVAS 2020'' title on a torn-paper red banner'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Torn-paper/brush-stroke banner treatment is used only behind the case-year title, not behind the wordmark.'
+      - 'Decorative purple/orange ribbon-swirl graphics occupy the top-left and top-right corners; they carry no text and are treated as background ornamentation attached to this section rather than a separate section.'
+  - section_id: sec-team-attribution
+    section_name: 'Team + institution attribution'
+    section_archetype: team-attribution
+    parent_slide_archetype: title
+    relative_position: center-lower
+    section_purpose: 'Identifies the presenting team and their institution beneath the brand lockup.'
+    expected_content_type: 'Team name line, pipe-separated list of 3 member names, institution name -- three centered text lines, no portraits'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+  - section_id: sec-hero-visual
+    section_name: 'Product lineup hero strip'
+    section_archetype: hero-visual
+    parent_slide_archetype: title
+    relative_position: bottom-band
+    section_purpose: 'Establishes the product category (paint/DIY) visually before any argument begins.'
+    expected_content_type: 'Aligned row of roughly 11 photorealistic product renders (paint cans, spray cans, tools, DIY kit box)'
+    visual_priority: 3
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Products are arranged in a single horizontal line along the bottom edge, roughly base-aligned, with no captions or labels.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-left and top-right corners: decorative purple/orange ribbon-swirl graphics with scattered dot accents. Center, upper-middle: AP logomark + wordmark + red torn-paper ''CANVAS 2020'' title, centered on the horizontal axis. Center-lower: team name, member list, institution, stacked centered lines. Bottom edge: full-width row of product photography.'
+  reading_flow: 'Top-down along the vertical center axis: logo -> campaign title -> team name -> members -> institution -> product hero row.'
+  density: sparse
+token_readings:
+  dominant_colors: ['#FFFFFF background', '#5B3A8E purple (logo half + swirl)', '#F5A623 orange (logo half + swirl)', '#E94B4B coral-red (CANVAS 2020 banner)']
+  font_tendencies: 'Clean sans-serif (Calibri/Segoe-like) for the wordmark and body text; the campaign-year title uses a bold brush/marker display face on a torn-paper texture for contrast.'
+  spacing_rhythm: 'Generous whitespace, strict vertical centering, wide line gaps between name/institution lines.'
+  icon_style: 'No flat icon set; photorealistic product renders instead.'
+  chart_treatments: 'none'
+candidate_block_schemas:
+  - 'Brand-lockup-with-campaign-banner: logo + wordmark stacked above a torn-paper/brush-stroke title banner naming the case year'
+  - 'Product-lineup hero strip: row of aligned photorealistic product renders spanning the canvas width'
+family_hints:
+  - 'Playful brush-stroke/torn-paper and ribbon-swirl ornamentation signals a consumer-marketing creative family, distinct from flat corporate-consulting title slides seen elsewhere in the corpus.'
+  - 'Strict centered-symmetric composition with large negative space above/below the lockup.'
+quality_flags: []

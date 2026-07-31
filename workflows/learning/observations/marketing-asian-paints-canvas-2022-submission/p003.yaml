@@ -1,0 +1,82 @@
+observation_id: obs.marketing-asian-paints-canvas-2022-submission.p003
+source_id: src.marketing-asian-paints-canvas-2022-submission
+page: 3
+slide_archetype: recommendation
+classification:
+  confidence: 0.80
+  classified_by: haiku-pass1
+  secondary_archetype: risk-mitigation
+  rationale: 'Verified against render: title banner reads ''Challenges with aggressive D2C Expansion''. Upper half is a 6-row risk-mitigation matrix (Problem / Hypothesis / Mitigation / Efforts-gauge / Impact-gauge), grouped into 3 row-pairs by a rotated left-axis label reading ''Brand value Scalability Partners''. Lower-left is a bordered recommendation panel (''The Big Campaign Idea: Aapke Ghar k saath nayi shuruvaat'') with 4 tactical bullets (YouTube tutorials, decor competitions, house tours, reels). Lower-right is a ''PHYGITAL - Beautiful Homes Experience Centres'' icon-and-arrow flow diagram. Primary communicative purpose (what the team proposes to do) sits in the recommendation panel and phygital diagram; the risk matrix is substantial supporting content, not the slide''s own point, so it is kept as secondary_archetype rather than primary. Pass-1 rationale confirmed accurate.'
+sections:
+  - section_id: sec-title
+    section_name: 'Slide title banner'
+    section_archetype: slide-title
+    parent_slide_archetype: recommendation
+    relative_position: 'top-band, full-width'
+    section_purpose: 'Names the topic the slide addresses (D2C expansion challenges) before the matrix and recommendation content.'
+    expected_content_type: 'short bold title phrase'
+    visual_priority: 2
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Same purple-bordered, pointed-edge banner shape as the p002 context banner, but here holding only a short title phrase (not a full scenario sentence) -- confirms the shape is a reusable title container, distinct per-slide in content type.'
+  - section_id: sec-risk-matrix
+    section_name: 'D2C risk-mitigation matrix'
+    section_archetype: risk-mitigation-box
+    parent_slide_archetype: recommendation
+    relative_position: 'upper-middle band, full-width (~55% of canvas height)'
+    section_purpose: 'Documents six identified risks of aggressive D2C expansion paired with a hypothesis, a mitigation, and effort/impact scoring, establishing the case for the recommendation that follows.'
+    expected_content_type: '6 rows x (problem label, hypothesis bullet, mitigation checkmark bullet, effort gauge, impact gauge)'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: repeated-fixed
+    section_specific_rules:
+      - 'Rows are grouped into 3 pairs by a rotated left-axis label reading ''Brand value / Scalability / Partners'' (one word per pair, bottom-to-top).'
+      - 'Hypothesis column uses arrow-chevron bullets; mitigation column uses checkmark bullets -- a consistent bullet-glyph convention distinguishing problem statements from solutions.'
+      - 'Effort and Impact columns use small semi-circular gauge icons (low/medium/high, green-yellow-red) rather than numeric scores.'
+  - section_id: sec-recommendation-panel
+    section_name: 'The Big Campaign Idea panel'
+    section_archetype: recommendation-panel
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-left quadrant'
+    section_purpose: 'States the core campaign recommendation and its concrete tactics.'
+    expected_content_type: 'bold headline + 4 tactical bullets'
+    visual_priority: 1
+    required_or_optional: required
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Headline set in an orange chevron-banner sub-header, matching the header styling used inside the risk matrix above it.'
+      - 'Bullets mix black body text with red-highlighted key phrases (tutorials, decor competitions, house tours, safe painting services).'
+  - section_id: sec-phygital-diagram
+    section_name: 'Phygital experience-centre flow diagram'
+    section_archetype: framework-diagram-zone
+    parent_slide_archetype: recommendation
+    relative_position: 'bottom-right quadrant'
+    section_purpose: 'Visualizes the customer flow through a proposed phygital (physical + digital) experience-centre concept that operationalizes the recommendation.'
+    expected_content_type: 'sequence of labeled icon nodes connected by directional arrows (Need Recognition -> One Stop Application -> Visits Store -> Creating an Experience -> Purchase -> Happy Customer)'
+    visual_priority: 2
+    required_or_optional: optional
+    repeat_behavior: unique
+    section_specific_rules:
+      - 'Each node pairs a simple blue line-icon with a bold label and 1-3 short sub-bullets underneath.'
+      - '''Offline in Online'' and ''Online in Offline'' captions label the two arrow paths, reinforcing the phygital concept.'
+layout:
+  canvas_aspect: '16:9'
+  zone_map: 'Top-band: bordered title banner + logo. Upper-middle: 5-column risk-mitigation matrix with a rotated 3-word axis label on the far left grouping the 6 rows into 3 pairs. Bottom-left quadrant: recommendation panel (bordered box, heading + bullets). Bottom-right quadrant: icon-and-arrow phygital process-flow diagram.'
+  reading_flow: 'Title banner, then matrix rows top-to-bottom / left-to-right across Problem-Hypothesis-Mitigation-Efforts-Impact, then bottom-left recommendation panel, then bottom-right flow diagram (left-to-right with a wrap).'
+  density: very-dense
+token_readings:
+  dominant_colors: 'orange header/sub-header fill (approx #F5A93B) with alternating peach row shading (approx #FBD9A8), purple banner border and title-adjacent accents (approx #6B2FA0), red bold title text (approx #ED1C24), blue line-icons and arrows in the phygital diagram (approx #2E5FAE), semaphore gauge colors (green/yellow/red)'
+  font_tendencies: 'bold red sans-serif for the main title; bold black sans-serif for matrix row labels and panel headline; regular black body text for hypothesis/mitigation/bullet copy; no serif or script fonts used'
+  spacing_rhythm: 'dense matrix rows with minimal cell padding; bottom half split evenly into two same-height quadrants (recommendation panel, phygital diagram)'
+  icon_style: 'checkmark glyphs for mitigation bullets, arrow-chevron glyphs for problem bullets, semi-circular gauge/speedometer icons for effort and impact, simple blue outline icons (device, storefront, tag/search, person-with-heart, cart, gift box) in the phygital diagram'
+  chart_treatments: 'gauge/speedometer mini-charts embedded per matrix row for effort and impact -- a distinctive chart type not used elsewhere in this batch (not a bar/line/pie chart)'
+candidate_block_schemas:
+  - 'risk-row block: bold problem label + chevron-bullet hypothesis + checkmark-bullet mitigation + effort gauge + impact gauge, repeated per row and grouped in pairs by a rotated axis label'
+  - 'recommendation-bullet box: orange sub-header banner + mixed black/red-highlight bullet list'
+  - 'icon-flow-diagram block: circular/square icon nodes connected by directional arrows describing a sequential customer journey, with captioned bold labels above or below each node'
+family_hints:
+  - 'gauge/speedometer icon is a recurring effort-vs-impact scoring device, distinct from the chart_zone bar-chart treatments seen later in this deck (p005)'
+  - 'consistent orange/purple/red brand palette across the title banner and matrix headers matches p001/p002 tokens, confirming a deck-level token family'
+  - 'checkmark-vs-chevron bullet convention (solution vs. problem) is a reusable micro-pattern worth capturing at block level'
+quality_flags: []

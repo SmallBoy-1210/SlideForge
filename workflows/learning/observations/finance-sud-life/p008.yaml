@@ -1,0 +1,108 @@
+observation_id: 'obs.finance-sud-life.p008'
+source_id: 'src.finance-sud-life'
+page: 8
+slide_archetype: 'implementation'
+classification:
+  confidence: 0.95
+  classified_by: 'haiku-pass1'
+  rationale: 'Confirmed on render (no disagreement). Textbook implementation roadmap: a 5-phase timeline (Define & Lock / Integrate & Harden / Pilot & Learn / Enable Commerce / Scale & Institutionalize) forms the column structure, crossed with 5 workstream rows (Product, Marketing, Principles, Entry gates, Risks). Each cell is phase-specific and the "Entry gates" row carries explicit Go/No-Go rules gating progression between phases — a clear phased-delivery-plan signal. Confidence retained from pass-1.'
+sections:
+  - section_id: 'sec-title'
+    section_name: 'Implementation Roadmap title'
+    section_archetype: 'slide-title'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'top-left'
+    section_purpose: 'Name the slide''s subject plainly ahead of the timeline grid'
+    expected_content_type: 'short bold red title, small SUD Life logo top-right'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'unique'
+  - section_id: 'sec-phase-strip'
+    section_name: 'Five-phase timeline strip'
+    section_archetype: 'phase-row'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'upper-band (full-width)'
+    section_purpose: 'Establish the 5 sequential phases and their month ranges that every workstream row below is organized under'
+    expected_content_type: 'red "Implementation Timeline" banner + 5 icon + phase-name boxes (Product-side names) each linked to a "Phase N (Mx-My)" label on a connecting horizontal line with circle nodes'
+    visual_priority: 1
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-product-lane'
+    section_name: 'Product workstream lane'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'r1 (5 columns, blue side-label "Product")'
+    section_purpose: 'Detail what gets built/shipped in each phase'
+    expected_content_type: '5 phase-specific boxes with bold sub-headers (e.g. "Finalize Bloom Index spec", "Deliver eKYC...") and short bullet descriptions'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-marketing-lane'
+    section_name: 'Marketing workstream lane'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'r2 (5 columns, red side-label "Marketing")'
+    section_purpose: 'Detail the campaign creative, in-app feature tie-in, and channels planned for each phase'
+    expected_content_type: '5 phase-specific boxes with icon + campaign name, "Creative hook" quote, "App feature" note, and "Channels" list'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-principles-lane'
+    section_name: 'Principles lane'
+    section_archetype: 'workstream-lane'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'r3 (5 columns, gray side-label "Principles")'
+    section_purpose: 'State the guiding operating principle for product and marketing in each phase'
+    expected_content_type: '5 phase-specific cells, each with 2 stacked one-line principle statements (blue = product discipline, red/pink = marketing discipline)'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+  - section_id: 'sec-entry-gates-lane'
+    section_name: 'Entry gates / Go-No-Go lane'
+    section_archetype: 'dependency-note'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'r4 (5 columns, gray side-label "Entry gates")'
+    section_purpose: 'Specify the measurable condition that must hold before a phase can begin, gating sequential progression'
+    expected_content_type: '5 phase-specific dashed boxes each with a "Must be true" statement and a bolded "Go/No-Go rule", connected by double-headed arrows between adjacent phases'
+    visual_priority: 2
+    required_or_optional: 'required'
+    repeat_behavior: 'repeated-fixed'
+    section_specific_rules:
+      - 'Double-headed arrows between phase cells make the dependency direction explicit, distinguishing this from a plain workstream-lane'
+  - section_id: 'sec-risks-lane'
+    section_name: 'Risks lane'
+    section_archetype: 'risk-mitigation-box'
+    parent_slide_archetype: 'implementation'
+    relative_position: 'r5 (5 columns, gray side-label "Risks")'
+    section_purpose: 'Name the product and marketing risks that could derail each phase'
+    expected_content_type: '5 phase-specific cells, each with a "Product risk" and "Marketing risk" one-line statement'
+    visual_priority: 3
+    required_or_optional: 'optional'
+    repeat_behavior: 'repeated-fixed'
+layout:
+  canvas_aspect: '16:9 widescreen'
+  zone_map: 'top-left: title | upper-band: red timeline banner + 5-phase icon strip with Phase N (month-range) labels | r1: Product lane (5 cols) | r2: Marketing lane (5 cols) | r3: Principles lane (5 cols) | r4: Entry gates lane (5 cols, with cross-phase arrows) | r5: Risks lane (5 cols) | far-right vertical label: "The Journey Continues"'
+  reading_flow: 'title -> phase strip left-to-right -> down each row within a phase column, or across a row left-to-right through all 5 phases, per reader preference (grid supports both)'
+  density: 'very-dense'
+token_readings:
+  dominant_colors:
+    - { hex: '#B03A2E', name: 'brick red', usage: '"Implementation Timeline" banner, marketing-lane side label and cell borders' }
+    - { hex: '#4472C4', name: 'medium blue', usage: 'Product lane side label and cell borders, phase-strip connecting line' }
+    - { hex: '#D9E4F5', name: 'pale blue', usage: 'Principles-lane product-discipline cell fill' }
+    - { hex: '#F6DDD3', name: 'pale pink', usage: 'Principles-lane marketing-discipline cell fill' }
+    - { hex: '#1B2A4A', name: 'navy', usage: '"The Journey Continues" side label, body text' }
+  typography:
+    family: 'sans-serif throughout'
+    weight_contrast: 'moderate — bold phase/lane headers vs. regular-weight cell body text, consistent small caption size (~8pt) across all 25 grid cells'
+  spacing_rhythm: 'strict 5-column x 5-row grid with uniform cell sizing; the most rigidly tabular layout observed in this deck'
+  icon_style: 'simple flat icons per phase (padlock, cross-arrows/handshake, rocket, handshake-with-money, bar-chart) at the top of each phase column'
+  chart_treatments: 'none — pure text/grid layout, no charts'
+candidate_block_schemas:
+  - 'phase-icon header: icon + phase name inside a bordered box, linked to a "Phase N (Mx-My)" label on the connecting timeline'
+  - 'workstream-lane cell: side-labeled row of 5 phase-specific text boxes sharing one purpose (Product/Marketing/Principles/Entry-gates/Risks)'
+  - 'entry-gate dependency cell: dashed box with "Must be true" + "Go/No-Go rule", linked to neighboring phases by double-headed arrows'
+family_hints:
+  - 'first slide in the deck built as a strict N-column x N-row workstream grid rather than the mixed boxed-panel style of p002/p003/p007 — a distinct "phased-delivery-grid" family member'
+  - 'red = marketing, blue = product color-coding introduced here is consistent with the red/blue split used for research vs. framework content elsewhere in the deck'
+  - 'phase-icon set (padlock, handshake, rocket) is a new icon family not seen in earlier feature/risk cards'
+quality_flags: []
