@@ -45,7 +45,16 @@ COLOR_TRAITS = {
 }
 SHAPE_TRAITS = {
     "chevron": lambda s: s.get("shape_type") == "chevron",
-    "pill": lambda s: s.get("shape_type") == "roundrect",
+    # A "pill" header is a rounded or tagged label shape. Corner radius does not survive into
+    # pptx-json, so pentagon/chevron (the tagged, arrow-tailed variants several families
+    # describe) and roundrect all satisfy it.
+    #
+    # KNOWN WEAKNESS, stated rather than hidden: because plain roundrect counts, a house-style
+    # slide built entirely from rounded cards passes this trait without drawing a pill header at
+    # all — the original BDC slide 5 did exactly that. This check is reliable on colour drift and
+    # on wholly-absent devices (chevron, dashed, photo, gradient); it is weak on shape nuance.
+    # Tightening it needs corner radius in the contract, not a cleverer predicate here.
+    "pill": lambda s: s.get("shape_type") in ("roundrect", "pentagon", "chevron"),
     "rounded": lambda s: s.get("shape_type") == "roundrect",
     "donut": lambda s: s.get("shape_type") == "donut"
     or (s.get("chart") or {}).get("type") == "donut",

@@ -12,9 +12,22 @@ family's own zone geometry — which is what this pass computes.
 where the answer was knowable before the first shape was emitted.
 
 **Mechanical where the data is machine-readable, silent where it is not.** A family's
-`layout_zones[].approx_size` carries real percentages, so zone capacity is computable.
-`content_fit_rules` are prose, so they are surfaced for the model to judge rather than
+`layout_zones[].approx_size` *sometimes* carries real percentages, so zone capacity is sometimes
+computable. `content_fit_rules` are prose, so they are surfaced for the model to judge rather than
 guessed at — this script never claims a verdict it cannot support.
+
+**How much of the library this check actually binds on.** Measured across the 127 family specs:
+only **32% of zones** declare a parseable `W% x H%` size. Full coverage on **18%** of families
+(the budget check is binding), partial on **30%**, none on **52%**. The zone-count, proof-mode and
+prose-surfacing checks run regardless; only the word budget depends on geometry.
+
+The partial case is the dangerous one and is handled explicitly. Summing just the parsed zones and
+comparing the *whole* slide's words against that total under-counts capacity — on
+`spec.appendix.branded-evidence-dossier.001`, 2 of 5 zones parse and the partial sum is 599 words
+against a real ~1497, so the check would BLOCK content that comfortably fits. **A false block is
+worse than no check**: it sends the author to re-plan a slide that was fine. Partial coverage is
+therefore extrapolated, labelled an estimate, and never allowed to block. Giving every zone a
+`W% x H%` `approx_size` is what makes the check binding for a family.
 
 Usage:
     python workflows/generation/prefit.py <slide-plan.json> --family <spec_id> [--slide <id>]
@@ -115,10 +128,17 @@ def check(entry, spec, min_pt):
     caps = [zone_capacity(*parse_size(z.get("approx_size")), min_pt) for z in zones]
     known = [c for c in caps if c]
     words = count_words(entry)
-    if known:
+    # must_include claims are compressed prose, not final copy: final text runs longer.
+    projected = int(words * 2.4)
+    # Coverage matters as much as the number. `approx_size` is prose in most specs — corpus-wide
+    # only 32% of zones parse, fully on 18% of families and partially on 30%. Summing just the
+    # parsed zones and comparing the *whole* slide's words against that total is the dangerous
+    # case: with 2 of 6 zones readable the budget is a third of reality, so the check BLOCKs
+    # content that fits. A false block is worse than no check — it sends the author to re-plan a
+    # slide that was fine. So a partial budget is extrapolated, reported as an estimate, and
+    # never allowed to block.
+    if known and len(known) == len(caps):
         total = sum(known)
-        # must_include claims are compressed prose, not final copy: final text runs longer.
-        projected = int(words * 2.4)
         if projected > total:
             findings.append(
                 f"BLOCK  must-include evidence projects to ~{projected} words but the family's "
@@ -129,6 +149,15 @@ def check(entry, spec, min_pt):
             notes.append(
                 f"tight: ~{projected} projected words against ~{total} capacity — expect "
                 f"text-fit warnings at build; trim before generating, not after.")
+    elif known:
+        est = int(sum(known) / len(known) * len(caps))
+        verdict = ("over budget" if projected > est
+                   else "tight" if projected > est * 0.85 else "within budget")
+        notes.append(
+            f"partial geometry: only {len(known)} of {len(caps)} zones declare a parseable "
+            f"approx_size, so capacity is extrapolated to ~{est} words (~{projected} projected — "
+            f"{verdict}). Estimate only; not blocking. Give every zone a `W% x H%` "
+            f"approx_size to make this check binding.")
     else:
         notes.append("family declares no machine-readable zone sizes; word budget unchecked.")
 

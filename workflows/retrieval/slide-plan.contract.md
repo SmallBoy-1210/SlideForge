@@ -13,7 +13,13 @@ opposite families: one carries four numbers and a recommendation, the other comp
 mandated ten-zone brief onto a single page. An archetype label cannot tell them apart; a density
 target and a proof mode can.
 
-Validated by `design-library/schemas/slide-plan.schema.json`.
+Validated by `design-library/schemas/slide-plan.schema.json`, plus one rule the schema cannot
+express: **`slide_id` uniqueness within a deck**. JSON Schema's `uniqueItems` compares whole
+entries, so two slides sharing an id but differing elsewhere pass it — and a duplicate makes every
+lookup by id ambiguous, since the id is the join key between plan, retrieval result and generated
+artifact. `validate_specs.py` enforces it over any `*.slide-plan.json` in the repo.
+
+A worked instance lives at [examples/chennai-water.slide-plan.json](../../examples/chennai-water.slide-plan.json).
 
 ## Shape
 

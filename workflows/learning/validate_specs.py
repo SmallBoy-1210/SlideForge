@@ -141,11 +141,48 @@ def check_deck_tokens() -> int:
     return fails
 
 
+def check_slide_plans() -> int:
+    """Validate any `*.slide-plan.json` against slide-plan.schema.json, plus one rule the schema
+    cannot express.
+
+    JSON Schema can require a kebab-case `slide_id` but not that ids are *unique within a deck* —
+    `uniqueItems` compares whole entries, so two slides sharing an id but differing elsewhere pass.
+    The contract calls `slide_id` "unique in the deck" and it is the join key between plan,
+    retrieval result and generated artifact, so a duplicate silently makes every lookup by id
+    ambiguous. Enforced here instead.
+    """
+    schema_path = SCHEMA_DIR / "slide-plan.schema.json"
+    if not schema_path.exists():
+        return 0
+    validator = Draft202012Validator(
+        json.loads(schema_path.read_text(encoding="utf-8")), registry=REGISTRY)
+    fails = 0
+    for f in sorted(REPO.glob("**/*.slide-plan.json")):
+        rel = f.relative_to(REPO).as_posix()
+        try:
+            plan = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            print(f"  FAIL {rel}: not valid JSON — {str(exc)[:120]}")
+            fails += 1
+            continue
+        for err in validator.iter_errors(plan):
+            print(f"  FAIL {rel}: {'/'.join(map(str, err.path))}: {err.message[:110]}")
+            fails += 1
+        ids = [s.get("slide_id") for s in plan.get("slides", []) if isinstance(s, dict)]
+        dupes = sorted({i for i in ids if i and ids.count(i) > 1})
+        if dupes:
+            print(f"  FAIL {rel}: duplicate slide_id(s) {', '.join(dupes)} — ids must be unique "
+                  f"within a deck; they are the join key into retrieval and generation")
+            fails += 1
+    return fails
+
+
 def main() -> int:
     total = check("families", "design-spec.schema.json")
     total += check("blocks", "block-schema.schema.json")
     total += check_observations()
     total += check_deck_tokens()
+    total += check_slide_plans()
     print(f"total failures: {total}")
     return 1 if total else 0
 

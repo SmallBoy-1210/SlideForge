@@ -864,6 +864,11 @@ class Builder:
         line = spec.get("line") or {}
         conn.line.color.rgb = rgb(line.get("color", "#5C6B79"))
         conn.line.width = Pt(float(line.get("width_pt", 1.25)))
+        # Connectors honour `dash` too. They did not until a family whose defining device is a
+        # "dashed colour-matched connector line" rendered every one of them solid — the dash was
+        # accepted in the JSON and silently dropped, the same failure class as the Office-default
+        # overrides. Shapes got apply_dash; connectors were simply forgotten.
+        apply_dash(conn.line._get_or_add_ln(), line.get("dash"))
         # Arrowheads are not exposed by python-pptx's line API, so the DrawingML is written
         # directly. `blk.process-flow-diagram.001` needs them: direction IS its content, and an
         # undirected node-link picture is a relationship map, not a process flow.
