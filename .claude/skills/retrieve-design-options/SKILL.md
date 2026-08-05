@@ -3,35 +3,36 @@ name: retrieve-design-options
 description: Retrieve candidate slide designs from the design library for a slide intent/content brief, scored at both slide-archetype and section-archetype level with warnings and gaps. Never selects a final design - the requesting project's orchestrator decides. Use when a downstream project asks for design options for a slide.
 ---
 
+> **Path resolution — `<LIB>` is the SlideForge library root.** Every `<LIB>/design-library/…`,
+> `<LIB>/workflows/…` and `<LIB>/docs/…` path below lives under `<LIB>`, which is `${CLAUDE_PLUGIN_ROOT}` when
+> SlideForge is installed as a plugin and the repository root when working inside the repo itself.
+> Substitute it before running anything. A **bare relative path is always wrong** outside the repo:
+> the cwd is the *consuming* project, so it resolves somewhere that simply does not exist and fails
+> as "file not found" rather than as a path bug. The bundled Python scripts anchor themselves
+> (`Path(__file__).resolve().parents[2]`), so once invoked with a correct `<LIB>` prefix they
+> resolve the library from any working directory.
+
 # Retrieve Design Options
 
-> **Path resolution.** Every `design-library/…`, `workflows/…` and `docs/…` path below is
-> relative to the **SlideForge library root** — the directory three levels above this `SKILL.md`
-> (`<root>/.claude/skills/<this-skill>/SKILL.md`). Resolve them against that root, **not** against
-> the current working directory. When SlideForge is installed as a plugin the cwd is the
-> *consuming* project, so a bare relative path silently resolves to the wrong place — and finds
-> nothing, rather than erroring. The bundled Python scripts already anchor themselves this way
-> (`Path(__file__).resolve().parents[2]`), so they can be invoked from any directory.
-
-Implements `workflows/retrieval/fit-scoring.md` (read it first — it is the contract).
+Implements `<LIB>/workflows/retrieval/fit-scoring.md` (read it first — it is the contract).
 Authority rule (FR-9, PRD §21): return ranked candidates with fit detail; NEVER pick for the
 requester or present one option as "the" design.
 
 ## Procedure
 
 1. **Parse the request.** The proper input is a **slide plan** entry
-   (`workflows/retrieval/slide-plan.contract.md`). If the requester supplied one, validate it
-   against `design-library/schemas/slide-plan.schema.json` and project it: `slide_intent`
-   (from `intent` + `slide_archetype_hint`, mapped via `docs/slide-archetype-taxonomy.md` —
+   (`<LIB>/workflows/retrieval/slide-plan.contract.md`). If the requester supplied one, validate it
+   against `<LIB>/design-library/schemas/slide-plan.schema.json` and project it: `slide_intent`
+   (from `intent` + `slide_archetype_hint`, mapped via `<LIB>/docs/slide-archetype-taxonomy.md` —
    note the mapping, and say so when you override the hint), `sections_wanted[]` (from
-   `proof_mode` + `must_include`, via `docs/section-archetype-taxonomy.md`), `content_profile`
+   `proof_mode` + `must_include`, via `<LIB>/docs/section-archetype-taxonomy.md`), `content_profile`
    (`density_target` + counted `must_include`), `register`, `style_hints`.
 
    If no plan was supplied, **offer to draft one** from the brief before scoring — it takes one
    pass and it is the difference between matching an archetype label and matching the
    communication job. Proceeding without one is allowed, but then no candidate is eligible
    (see step 4) and the response must say why.
-2. **Generate candidates** from `design-library/indexes/`:
+2. **Generate candidates** from `<LIB>/design-library/indexes/`:
    - `by-archetype.json` → primary-match family specs;
    - secondary matches (specs whose sources carried the intent as secondary) — mark
      `match_basis: secondary`;
@@ -63,7 +64,7 @@ requester or present one option as "the" design.
    issue-tree / 2x2 are entirely different slides; on `evidence-block` the candidates are all
    plausible evidence containers and the choice is low-stakes. Include the fit *notes*, not just
    numbers — say why each candidate fits or falls short. When a candidate includes an
-   `engineered` (non-corpus) block from `design-library/blocks/` — e.g. a 2x2 matrix, pyramid,
+   `engineered` (non-corpus) block from `<LIB>/design-library/blocks/` — e.g. a 2x2 matrix, pyramid,
    or issue-tree diagram — say so explicitly and surface its `engineering_rationale`; it has
    no confidence score and should never be presented as equivalent to corpus-grounded evidence.
 5. **Gap statement** when nothing reaches 0.4 overall: nearest archetypes, weak-archetype
@@ -74,7 +75,7 @@ requester or present one option as "the" design.
    applying a single uniform layout across a genuinely varied slide set is the most common
    and most damaging failure mode observed in downstream use (a rejected deck applying "one
    uniform navy-header + table/bullet template" to every slide is real, documented case
-   history — see `workflows/planning/checkpoint-3-library-review.md` era gap findings).
+   history — see `<LIB>/workflows/planning/checkpoint-3-library-review.md` era gap findings).
    Flag it explicitly if the requester's brief seems to invite that shortcut.
 7. **Single dense-page requests** (e.g. a strict 1-2 slide submission template): do not force
    a single slide-level archetype match. Prefer the section-composition path (step 2's third

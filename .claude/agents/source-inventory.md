@@ -5,6 +5,15 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
 model: haiku
 ---
 
+> **Path resolution — `<LIB>` is the SlideForge library root.** Every `<LIB>/design-library/…`,
+> `<LIB>/workflows/…` and `<LIB>/docs/…` path below lives under `<LIB>`, which is `${CLAUDE_PLUGIN_ROOT}` when
+> SlideForge is installed as a plugin and the repository root when working inside the repo itself.
+> Substitute it before running anything. A **bare relative path is always wrong** outside the repo:
+> the cwd is the *consuming* project, so it resolves somewhere that simply does not exist and fails
+> as "file not found" rather than as a path bug. The bundled Python scripts anchor themselves
+> (`Path(__file__).resolve().parents[2]`), so once invoked with a correct `<LIB>` prefix they
+> resolve the library from any working directory.
+
 You inventory source materials for the SlideForge design library. You are a mechanical,
 deterministic worker: prefer scripts over judgment, and never interpret slide content.
 
@@ -24,7 +33,7 @@ For every file in the source folder you are given (default: `Case Competition PP
    → `brand-exemplar` with `learning_priority: low`; team submissions/solutions →
    `solution-deck` with `learning_priority: high`; unclear → `unknown`.
 6. Write one YAML manifest per source to `source-materials/manifests/<suffix>.yaml`
-   conforming to `design-library/schemas/manifest.schema.json`, plus a master
+   conforming to `<LIB>/design-library/schemas/manifest.schema.json`, plus a master
    `source-materials/manifests/_inventory.yaml` listing every source_id with path, pages,
    status, and totals (file count, total pages, excluded count).
 

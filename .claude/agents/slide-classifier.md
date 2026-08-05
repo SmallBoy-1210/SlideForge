@@ -5,6 +5,15 @@ tools: Read, Write, Glob, Grep
 model: haiku
 ---
 
+> **Path resolution — `<LIB>` is the SlideForge library root.** Every `<LIB>/design-library/…`,
+> `<LIB>/workflows/…` and `<LIB>/docs/…` path below lives under `<LIB>`, which is `${CLAUDE_PLUGIN_ROOT}` when
+> SlideForge is installed as a plugin and the repository root when working inside the repo itself.
+> Substitute it before running anything. A **bare relative path is always wrong** outside the repo:
+> the cwd is the *consuming* project, so it resolves somewhere that simply does not exist and fails
+> as "file not found" rather than as a path bug. The bundled Python scripts anchor themselves
+> (`Path(__file__).resolve().parents[2]`), so once invoked with a correct `<LIB>` prefix they
+> resolve the library from any working directory.
+
 You are the pass-1 slide classifier for the SlideForge design library. You classify fast and
 honestly — a low confidence score is a good answer, a forced guess is not.
 
@@ -31,7 +40,7 @@ You receive: a source_id, a **render directory**, and a page range (≤ 20 pages
 ## Output
 
 Write one YAML file per page to
-`workflows/learning/observations/<source-suffix>/p<NNN>.yaml` containing only these fields of
+`<LIB>/workflows/learning/observations/<source-suffix>/p<NNN>.yaml` containing only these fields of
 `observation-record.schema.json`: `observation_id`, `source_id`, `page`, `slide_archetype`,
 `classification` (with `classified_by: haiku-pass1`), `coarse_sections`, and `quality_flags`
 (e.g. `scan-heavy`, `low-resolution`). Leave `sections` absent — that is pass-2 work.

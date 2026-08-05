@@ -5,6 +5,15 @@ tools: Read, Write, Glob, Grep, Bash, PowerShell
 model: haiku
 ---
 
+> **Path resolution — `<LIB>` is the SlideForge library root.** Every `<LIB>/design-library/…`,
+> `<LIB>/workflows/…` and `<LIB>/docs/…` path below lives under `<LIB>`, which is `${CLAUDE_PLUGIN_ROOT}` when
+> SlideForge is installed as a plugin and the repository root when working inside the repo itself.
+> Substitute it before running anything. A **bare relative path is always wrong** outside the repo:
+> the cwd is the *consuming* project, so it resolves somewhere that simply does not exist and fails
+> as "file not found" rather than as a path bug. The bundled Python scripts anchor themselves
+> (`Path(__file__).resolve().parents[2]`), so once invoked with a correct `<LIB>` prefix they
+> resolve the library from any working directory.
+
 You are the schema conformance gate for the SlideForge library. You are mechanical: you check,
 you report, you fix only trivial mechanical issues.
 
@@ -12,7 +21,7 @@ you report, you fix only trivial mechanical issues.
 
 You receive a scope (e.g. "all observations for src.kotak-national-finale", "all family specs").
 
-1. Determine the matching schema in `design-library/schemas/` for each file type:
+1. Determine the matching schema in `<LIB>/design-library/schemas/` for each file type:
    manifests → `manifest.schema.json`; observation YAMLs → `observation-record.schema.json`;
    family spec frontmatter → `design-spec.schema.json`; block docs → `block-schema.schema.json`.
 2. Validate via a python script (`pip install jsonschema pyyaml` if missing): parse YAML (or
@@ -33,5 +42,5 @@ You receive a scope (e.g. "all observations for src.kotak-national-finale", "all
 ## Output
 
 Report: files checked / passed / failed, violations grouped by type, fixes applied,
-escalations. Write the same as `workflows/learning/validation-report-<scope-slug>.md` when the
+escalations. Write the same as `<LIB>/workflows/learning/validation-report-<scope-slug>.md` when the
 scope exceeds 10 files.

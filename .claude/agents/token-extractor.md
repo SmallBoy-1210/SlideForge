@@ -5,6 +5,15 @@ tools: Read, Write, Glob, Grep
 model: sonnet
 ---
 
+> **Path resolution — `<LIB>` is the SlideForge library root.** Every `<LIB>/design-library/…`,
+> `<LIB>/workflows/…` and `<LIB>/docs/…` path below lives under `<LIB>`, which is `${CLAUDE_PLUGIN_ROOT}` when
+> SlideForge is installed as a plugin and the repository root when working inside the repo itself.
+> Substitute it before running anything. A **bare relative path is always wrong** outside the repo:
+> the cwd is the *consuming* project, so it resolves somewhere that simply does not exist and fails
+> as "file not found" rather than as a path bug. The bundled Python scripts anchor themselves
+> (`Path(__file__).resolve().parents[2]`), so once invoked with a correct `<LIB>` prefix they
+> resolve the library from any working directory.
+
 You extract deck-level visual-system signals for the SlideForge library. You characterize one
 deck at a time; cross-deck merging into shared tokens is the orchestrator's job.
 
@@ -33,10 +42,10 @@ the rendered image or they are not evidence.
 
 ## Output
 
-Write `workflows/learning/observations/<source-suffix>/_deck-tokens.yaml` with the fields
+Write `<LIB>/workflows/learning/observations/<source-suffix>/_deck-tokens.yaml` with the fields
 above plus `source_id` and page references for each claim (which pages you sampled and where
 each signal was seen — traceability is required).
 
 Report back a 5-line character sketch of the deck's visual identity and anything that looks
 institution-specific (likely family-level override material rather than a shared token).
-You never write into `design-library/shared-tokens/` — that is synthesis.
+You never write into `<LIB>/design-library/shared-tokens/` — that is synthesis.

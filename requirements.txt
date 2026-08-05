@@ -1,0 +1,14 @@
+# SlideForge runtime dependencies.
+#   pip install -r requirements.txt
+#
+# A Claude Code plugin cannot install Python packages for you. Without these, the generation
+# scripts fail with an ImportError and nothing else in the plugin explains why.
+
+python-pptx>=1.0      # builds the real .pptx: native shapes, tables, charts, freeform icons
+pyyaml>=6.0           # every spec, block and observation record is YAML-fronted
+jsonschema>=4.0       # validates specs, observation records and slide plans
+referencing>=0.30     # cross-schema $ref resolution used by the validator
+
+# Optional — only for render verification (turning a built .pptx into a PNG to look at).
+# Worth installing: "look at the render" is a standing rule of this library, not a nicety.
+pymupdf>=1.24

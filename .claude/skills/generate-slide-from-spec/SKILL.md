@@ -3,19 +3,20 @@ name: generate-slide-from-spec
 description: Generate an editable slide artifact (slide-spec JSON, PPTX-compatible JSON, PowerPoint VBA, or HTML preview) from a chosen design spec plus content. Use only AFTER a design spec has been selected by the requesting orchestrator - this skill renders, it does not choose designs.
 ---
 
+> **Path resolution — `<LIB>` is the SlideForge library root.** Every `<LIB>/design-library/…`,
+> `<LIB>/workflows/…` and `<LIB>/docs/…` path below lives under `<LIB>`, which is `${CLAUDE_PLUGIN_ROOT}` when
+> SlideForge is installed as a plugin and the repository root when working inside the repo itself.
+> Substitute it before running anything. A **bare relative path is always wrong** outside the repo:
+> the cwd is the *consuming* project, so it resolves somewhere that simply does not exist and fails
+> as "file not found" rather than as a path bug. The bundled Python scripts anchor themselves
+> (`Path(__file__).resolve().parents[2]`), so once invoked with a correct `<LIB>` prefix they
+> resolve the library from any working directory.
+
 # Generate Slide From Spec
 
-> **Path resolution.** Every `design-library/…`, `workflows/…` and `docs/…` path below is
-> relative to the **SlideForge library root** — the directory three levels above this `SKILL.md`
-> (`<root>/.claude/skills/<this-skill>/SKILL.md`). Resolve them against that root, **not** against
-> the current working directory. When SlideForge is installed as a plugin the cwd is the
-> *consuming* project, so a bare relative path silently resolves to the wrong place — and finds
-> nothing, rather than erroring. The bundled Python scripts already anchor themselves this way
-> (`Path(__file__).resolve().parents[2]`), so they can be invoked from any directory.
-
-Implements the four output contracts in `workflows/generation/`. Input = a chosen
+Implements the four output contracts in `<LIB>/workflows/generation/`. Input = a chosen
 `spec_id` (or a composed section plan from retrieval) + a **slide plan** entry
-(`workflows/retrieval/slide-plan.contract.md`) carrying the content, its `density_target`,
+(`<LIB>/workflows/retrieval/slide-plan.contract.md`) carrying the content, its `density_target`,
 `must_include` evidence and `forbidden_simplifications`. If no spec was chosen yet, stop and
 point the requester to `retrieve-design-options` — this skill never selects designs (FR-9).
 
@@ -25,26 +26,26 @@ incomplete generation.
 
 ## Procedure
 
-1. **Load the spec**: `design-library/families/<file>` for the spec_id (`indexes/by-family.json`
+1. **Load the spec**: `<LIB>/design-library/families/<file>` for the spec_id (`indexes/by-family.json`
    maps id → file). Read its `layout_zones`, `section_archetypes`, `block_schemas`,
    `content_fit_rules`, `replication_rules`, `anti_patterns`, `token_overrides`.
 2. **Resolve tokens**: shared-token guidance + the spec's `token_overrides`, flattened to
    concrete values. Warn when overrides are competition/client brands the requester likely
    must replace with their own (offer neutral defaults).
 3. **Fit the content**: map supplied content into block `content_slots`
-   (`design-library/blocks/*.md`). Enforce `content_fit_rules` — report violations
+   (`<LIB>/design-library/blocks/*.md`). Enforce `content_fit_rules` — report violations
    (e.g. 6 options into a 3-option grid) and propose the documented flex behavior instead of
    silently cramming. Required sections missing content → ask or use labeled placeholders.
-   - **Icon slots**: resolve via `design-library/shared-tokens/icon-vocabulary.md` (concept →
+   - **Icon slots**: resolve via `<LIB>/design-library/shared-tokens/icon-vocabulary.md` (concept →
      bundled SVG asset for HTML, native-shape recipe for PPTX/VBA). Never invent ad hoc icon
      sourcing per slide.
    - **Diagram blocks** (`blk.funnel-diagram.001`, `blk.flywheel-diagram.001`,
      `blk.two-by-two-matrix.001`, `blk.pyramid-diagram.001`, `blk.issue-tree.001`): build per
-     `workflows/generation/diagram-construction.md`. Check each block's `provenance` —
+     `<LIB>/workflows/generation/diagram-construction.md`. Check each block's `provenance` —
      `engineered` blocks (2x2, pyramid, issue tree) carry no corpus confidence; say so when
      presenting the result, same as any other review-required candidate.
 4. **Pre-fit feasibility — before any geometry exists.** Run
-   `python workflows/generation/prefit.py <plan>.json --family <spec_id> [--slide <id>]`.
+   `python <LIB>/workflows/generation/prefit.py <plan>.json --family <spec_id> [--slide <id>]`.
    It checks the plan entry's `density_target`, `must_include` volume, `proof_mode` and
    `register` against the family's declared zone geometry at the legibility floor, and prints
    the family's prose `content_fit_rules`, its `anti_patterns`, and the plan's
@@ -61,7 +62,7 @@ incomplete generation.
    word-budget check as unperformed rather than passing it silently.
 
 5. **Build the chassis before writing any drawing code.** Call
-   `chassis.starter_chassis(spec_id)` (`workflows/generation/chassis.py`). It names the structural
+   `chassis.starter_chassis(spec_id)` (`<LIB>/workflows/generation/chassis.py`). It names the structural
    devices the family declares and returns its `visual_summary` / `replication_rules` /
    `token_overrides` for you to read and fill in — frame weight and colour, nav tab count and
    fills, pill shape, connector dash, container style. Then render through the device functions in
@@ -77,13 +78,13 @@ incomplete generation.
    silently is the failure being prevented. Worked examples across three different device
    vocabularies: `examples/spec-conformant-slide.py` and `examples/chassis-two-families.py`.
 
-6. **Emit `slide-spec-json/v0`** first (contract: `workflows/generation/slide-spec-json.contract.md`)
+6. **Emit `slide-spec-json/v0`** first (contract: `<LIB>/workflows/generation/slide-spec-json.contract.md`)
    — it is the source of truth the other formats derive from. Honor `replication_rules`
    (fixed) vs `flexible_rules`; never violate a listed anti_pattern.
 7. **Derive the requested format(s)**:
    - **PPTX JSON** per `pptx-json.contract.md` — percent geometry, every shape carries
      `meta.section_id`, native constructs (real text boxes/tables/charts). **Then build the actual
-     file**: `python workflows/generation/build_pptx.py <slide>.pptx.json -o <slide>.pptx`. This is
+     file**: `python <LIB>/workflows/generation/build_pptx.py <slide>.pptx.json -o <slide>.pptx`. This is
      the deliverable format; HTML is only a preview. Pass `--min-pt` to enforce the legibility
      floor at build time — it reports every text run below it, which is stronger than catching it
      in a screenshot afterwards.
@@ -120,7 +121,7 @@ incomplete generation.
    validates a slide against its own geometry; none asks whether it drew the family it named.
    Run:
    ```
-   python workflows/generation/conformance.py <deck>.pptx.json
+   python <LIB>/workflows/generation/conformance.py <deck>.pptx.json
    ```
    It tests each slide's built shapes and colours against the defining traits in its family's
    `design_family` slug, and exits 1 on drift. On the first delivered deck this found 3 of 12
