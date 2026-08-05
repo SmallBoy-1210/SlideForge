@@ -14,7 +14,7 @@ anti-patterns.
 ## Install
 
 ```
-/plugin marketplace add <your-github-user>/SlideForge
+/plugin marketplace add SmallBoy-1210/SlideForge
 /plugin install slideforge@slideforge
 ```
 
